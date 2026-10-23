@@ -122,6 +122,28 @@ public static class JadeScreenAnimationChecks
             var interrupted = new Routine(presenter.Create(Fact(screen), state)); interrupted.Advance(presenter);
             presenter.CancelAndSync(state); interrupted.Finish(presenter); timeline = Find(root, screen.Id);
             Check(presenter.StateOf(screen.Id) == BattleEntityVisualState.Idle && timeline.RevealAmount == 1, "Skip did not restore a stable, visible screen."); NoEffects(timeline);
+            foreach (var cause in new[] { BattleEntityRemovalCause.CapacityDepleted, BattleEntityRemovalCause.Expired })
+            {
+                var skippedRemovalFact = Fact(screen); skippedRemovalFact.EntityRemovalCause = cause;
+                var skippedRemoval = new Routine(presenter.Remove(skippedRemovalFact));
+                for (var i = 0; i < 4; i++) Check(skippedRemoval.Advance(presenter), "Removal must be active before Skip.");
+                presenter.CancelAndSync(state); var rebuilt = Find(root, screen.Id); var liveCount = presenter.LiveCount;
+                skippedRemoval.Finish(presenter);
+                Check(rebuilt != null && ReferenceEquals(Find(root, screen.Id), rebuilt) && presenter.LiveCount == liveCount && presenter.StateOf(screen.Id) == BattleEntityVisualState.Idle,
+                    "A stale " + cause + " removal coroutine released the rebuilt view sharing its entity ID.");
+                NoEffects(rebuilt);
+            }
+            var reusedAction = Fact(screen); reusedAction.RootActionId = "skip-reused-action-id";
+            new Routine(presenter.BeginAction(reusedAction, state)).Finish(presenter);
+            var staleEnd = new Routine(presenter.EndAction(reusedAction)); staleEnd.Advance(presenter);
+            presenter.CancelAndSync(state);
+            var replayedBegin = new Routine(presenter.BeginAction(reusedAction, state)); replayedBegin.Advance(presenter);
+            staleEnd.Finish(presenter);
+            Check(presenter.IsResolving && presenter.StateOf(screen.Id) == BattleEntityVisualState.Acting,
+                "A cancelled action completion cleared a new playback token sharing its action ID.");
+            replayedBegin.Finish(presenter); new Routine(presenter.EndAction(reusedAction)).Finish(presenter);
+            Check(!presenter.IsResolving, "Replayed action did not release its own completion gate.");
+            timeline = Find(root, screen.Id);
             var ownerLoss = new Routine(presenter.Create(Fact(screen), state));
             for (var i = 0; i < 24; i++) ownerLoss.Advance(presenter);
             var partialPart = timeline.GetComponentsInChildren<Transform>(true).Single(t => t.name == "Rigid_Endcap_Left");
@@ -141,7 +163,7 @@ public static class JadeScreenAnimationChecks
             Check(root.GetComponentsInChildren<TextMesh>(true).Length == 0 && root.GetComponentsInChildren<Text>(true).Length == 0, "Summon animation added overhead text.");
             presenter.Tick(float.NaN); presenter.Tick(float.PositiveInfinity); presenter.Tick(-1);
             presenter.Clear(); Check(presenter.LiveCount == 0 && !presenter.IsResolving, "Scene exit left entity visuals or action gates behind.");
-            return "PASS: " + _assertions + " assertions; native animated catalog, fixed roots on both teams, entry and stable reveal, three bounded rapid-hit ripples, zero-yield absorption, immediate capacity fill, break, owner loss, Skip, replacement, invalid deltas and scene cleanup. Frames: spawn=" + spawn.frames + ", despawn=" + despawnFrames + ".";
+            return "PASS: " + _assertions + " assertions; native animated catalog, fixed roots on both teams, entry and stable reveal, three bounded rapid-hit ripples, zero-yield absorption, immediate capacity fill, break, owner loss, Skip during entry/break/despawn, replacement, invalid deltas and scene cleanup. Frames: spawn=" + spawn.frames + ", despawn=" + despawnFrames + ".";
         }
         finally { EditorSceneManager.ClosePreviewScene(scene); }
     }

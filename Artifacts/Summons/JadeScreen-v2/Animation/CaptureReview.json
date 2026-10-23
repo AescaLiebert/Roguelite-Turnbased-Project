@@ -1,0 +1,25 @@
+{
+  "status": "PASS at inspected fixture views",
+  "evidence": "Frames/ neutral30fps sequences, selected both-team battle views and four silent mp4/gif previews",
+  "observations": [
+    "Architecture begins after .27s, local rigid assembly and warm construction burst lead a rising .55-1.10s veil reveal.",
+    "Settled pose preserves the Step5 pastel gold/brown palette and long team-front silhouette.",
+    "Break releases existing rigid pieces, fine veil breakup and twelve owned low-poly fragments; quiet despawn has smaller movement.",
+    "Absorb ripple stays localized on the veil; no wall-root motion or text.",
+    "Both battle directions retain actor silhouettes through the veil."
+  ],
+  "removal_end_comparison_to_empty_fixture": {
+    "Breaking": {
+      "end_max_delta": 0,
+      "changed_pixels_over_3": 0
+    },
+    "Despawning": {
+      "end_max_delta": 0,
+      "changed_pixels_over_3": 0
+    }
+  },
+  "limits": [
+    "Silent fixture previews do not prove audio or human game-feel approval.",
+    "Exact source-game fidelity, every camera/occluder and target-device performance remain later acceptance."
+  ]
+}

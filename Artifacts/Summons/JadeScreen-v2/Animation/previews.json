@@ -1,0 +1,53 @@
+{
+  "previews": {
+    "Spawn": {
+      "source": "Appearing",
+      "authored_duration": 1.35,
+      "fps": 30,
+      "end_hold": 0.6,
+      "size": [
+        1280,
+        480
+      ],
+      "mp4": "Artifacts/Summons/JadeScreen-v2/Animation/JadeScreen-Spawn.mp4",
+      "gif": "Artifacts/Summons/JadeScreen-v2/Animation/JadeScreen-Spawn.gif"
+    },
+    "Break": {
+      "source": "Breaking",
+      "authored_duration": 0.85,
+      "fps": 30,
+      "end_hold": 0.6,
+      "size": [
+        1280,
+        480
+      ],
+      "mp4": "Artifacts/Summons/JadeScreen-v2/Animation/JadeScreen-Break.mp4",
+      "gif": "Artifacts/Summons/JadeScreen-v2/Animation/JadeScreen-Break.gif"
+    },
+    "Despawn": {
+      "source": "Despawning",
+      "authored_duration": 0.65,
+      "fps": 30,
+      "end_hold": 0.6,
+      "size": [
+        1280,
+        480
+      ],
+      "mp4": "Artifacts/Summons/JadeScreen-v2/Animation/JadeScreen-Despawn.mp4",
+      "gif": "Artifacts/Summons/JadeScreen-v2/Animation/JadeScreen-Despawn.gif"
+    },
+    "AbsorbHit": {
+      "source": "Absorbing",
+      "authored_duration": 0.42,
+      "fps": 30,
+      "end_hold": 0.6,
+      "size": [
+        1280,
+        480
+      ],
+      "mp4": "Artifacts/Summons/JadeScreen-v2/Animation/JadeScreen-AbsorbHit.mp4",
+      "gif": "Artifacts/Summons/JadeScreen-v2/Animation/JadeScreen-AbsorbHit.gif"
+    }
+  },
+  "scope": "Silent deterministic Unity visual fixtures. End holds are review padding, not resolver waits."
+}

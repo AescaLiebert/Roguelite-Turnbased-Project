@@ -118,7 +118,7 @@ namespace FightingAllstar.Presentation.Combat
                 yield return Wait(view, token, token.duration);
                 Pop(view, token);
             }
-            _actions.Remove(fact.RootActionId);
+            if (_actions.TryGetValue(fact.RootActionId, out var current) && ReferenceEquals(current, token)) _actions.Remove(fact.RootActionId);
         }
 
         public IEnumerator Absorb(BattleEvent fact)
@@ -155,7 +155,9 @@ namespace FightingAllstar.Presentation.Combat
             Cue(view, breaking ? view.profile?.breakSound : view.profile?.despawnSound);
             if (breaking) Emit(view, false);
             yield return Wait(view, token, token.duration);
-            Release(fact.EntityId);
+            // Skip/rebuild can reuse the authoritative ID while this cancelled coroutine
+            // resumes. Its old visual envelope may only release its own view generation.
+            if (_views.TryGetValue(fact.EntityId, out var current) && ReferenceEquals(current, view)) Release(fact.EntityId);
         }
 
         private EntityView Ensure(BattleEntityInstance entity, BattleState state)
@@ -254,7 +256,11 @@ namespace FightingAllstar.Presentation.Combat
         { view.playback.Remove(token); if (view.root != null) RefreshVisual(view); }
         private void Cancel(EntityView view)
         {
-            foreach (var token in view.playback) { token.cancelled = true; if (token.actionId != null) _actions.Remove(token.actionId); }
+            foreach (var token in view.playback)
+            {
+                token.cancelled = true;
+                if (token.actionId != null && _actions.TryGetValue(token.actionId, out var current) && ReferenceEquals(current, token)) _actions.Remove(token.actionId);
+            }
             view.playback.Clear(); view.audio.Stop(); view.particles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear); view.bolt.enabled = false;
             view.absorbElapsed = view.absorbDuration = 0;
         }

@@ -98,3 +98,92 @@ assembled pose differs by less than .00000006 in matrix values after grouping.
 These are measured serialization checks, not a claim of visual or performance
 approval. Unity playback, shader timing, interruption/Skip and formation readability
 are verified by the separate runtime integration fixtures and captures.
+
+## Unity build, binding and effects
+
+Unity's **Tools > Fighting Allstar > Summons > Build Jade Screen V2 Animation**
+menu runs `BuildJadeScreenAnimated.Build(true)` and `Validate()`. For a changed
+source, first use `Build(false)`, validate and inspect captures, then bind it. The
+animated FBX is `Assets/Project/Art/Summons/JadeScreen/V2/Models/jade_screen_v2_animated.fbx`.
+The live catalog now binds `V2/JadeScreenAnimatedPresentation.asset`, using
+`V2/Prefabs/JadeScreenAnimated.prefab` and native clips under `V2/Animation/` named
+`JadeScreen_{Spawn,Idle,AbsorbHit,Break,Despawn}.anim`.
+
+The builder checks animated FBX and retained textured FBX provenance. It extracts
+91 safe local-transform curves per clip across 13 groups and removes only proven
+constant root/controller/scale tracks. All five bindings resolve; no AnimationEvents,
+root motion or varying root/scale curves are accepted. The independently audited
+animated FBX SHA-256 is
+`27bf6771aa1c7a2537372e11f4e5bae33ad4d2d9873330073463b65884521a85`.
+
+`JadeScreenVisualTimeline` implements the optional `BattleEntityVisualTimeline`
+contract. `BattleEntityPresenter` supplies the sole presentation clock; the component
+does not run another animation timer. Starting visibility is 0.27–0.52 s; the veil
+reveals from 0.55–1.10 s, with the gold burst at 0.35 s and a glow at the reveal edge.
+The veil's breakup cell scale is 18. These are editable visual starting controls,
+not exact source-game measurements.
+
+Three fixed shader ripple slots project impact positions onto the original veil UVs.
+Rapid hits reuse the slots and absorption yields zero blocking frames. Removal clears
+the pulses. A removal during partial entry first freezes the current part-local pose,
+then fades its current opacity and reveal, preventing a snap to the assembled pose.
+Settled removal uses the authored Break/Despawn curves. Skip, replacement, owner loss
+and scene cleanup cancel the old timeline/wait; stale completion cannot restore Idle.
+Removal completion checks current-view identity, so Skip during Break or Despawn
+cannot delete a rebuilt view. Action completion/cancellation also checks current
+action-token identity; an old completion cannot clear a newer reused action gate.
+The placement root stays fixed for both teams. Capacity remains a fill-only UI with
+no overhead text.
+
+Owned entry/break VFX add one 128-triangle ring and twelve eight-triangle shards:
+**224 FX triangles**, or **314,574 total mesh triangles**, with zero skinned meshes.
+They share a third material; the architecture/veil retain their two shared materials.
+Sampled animated architectural bounds are about 19.59 × 5.49 × 0.70. This motion
+envelope is separate from the stable usable protective opening and is not a claim
+that every hardware performance target is met.
+
+## Captures and verification
+
+`BuildJadeScreenAnimated.CaptureFrame(stateName, elapsed, battle, shot)` scrubs the
+same imported curves and explicit visual clock used by the presenter.
+`CaptureSequence(stateName, battle)` records key frames. State names are `Appearing`,
+`Idle`, `Absorbing`, `Breaking` and `Despawning`. Full neutral state captures are
+stored at 30 fps under `Artifacts/Summons/JadeScreen-v2/Animation/Frames/`, alongside
+both-team key battle views. Fixtures use temporary unsaved scenes and restore the
+existing scene/lighting state.
+
+After those Unity frames exist, rebuild silent review previews with host Python
+(Pillow and `imageio_ffmpeg`):
+
+```powershell
+python ArtSource/Summons/JadeScreen/V2/make_animation_previews.py
+```
+
+`JadeScreen-{Spawn,Break,Despawn,AbsorbHit}.{mp4,gif}` are 1280 × 480 at 30 fps.
+The additional 0.6 s end hold is review padding, not an animation/resolver wait.
+`previews.json` records the outputs. Previews are silent; they do not establish
+audio feel or source-game sound fidelity.
+
+`Animation/CaptureReview.json` records the inspected warm assembly/reveal, localized
+hit response, distinct break/quiet release and readable actors in both battle
+directions. Break and Despawn endpoints exactly match the empty neutral fixture:
+maximum pixel difference 0, with zero pixels differing by more than 3. This is a
+limited fixture comparison, not certification of every camera or occluder.
+
+Current-run `Animation/UnityImport.json` and `Validation.json` pass with 111
+architectural meshes/314,350 triangles, five expected clips, positive scales,
+resolved curves, no root/scale curves or events, and zero shader errors.
+`JadeScreenAnimationChecks.Run()` passes 320 assertions: fixed roots on both teams,
+entry/stable reveal, three bounded rapid-hit ripples, immediate capacity fill,
+zero-yield absorption, break, owner loss, Skip during entry/break/despawn, replacement,
+stale view/action completions (including same-instance action reuse), invalid deltas
+and scene cleanup. At 60 Hz fixture stepping Spawn takes 82 frames and Despawn 39.
+`BattleEntityPlaybackChecks.Run()` and `TeamFrontEntityPlacementChecks.Run()` also
+pass: windup/recovery/absorption 29/19/0 frames and all 12 owner/arena combinations,
+including cross-owner/category replacement and no text. Results are retained in
+`Animation/PlaybackChecks.txt`.
+
+Step 6 is implemented and bound for in-game review. The detailed review record is
+`Doc_7DSGCCopyCat/Docs(Template)/3_Outputs/Specs/jade-screen-v2-step6-review.md`.
+Human reference-fidelity/game-feel approval, broader production integration and
+target-device frame/memory acceptance remain separate.
