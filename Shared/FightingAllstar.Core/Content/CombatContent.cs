@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace FightingAllstar.Core.Content
 {
-    public enum DamageFamily { Normal, True, Additional, DamageOverTime, Destructive, ElementalReaction }
+    public enum DamageFamily { Normal, True, Additional, DamageOverTime, Destructive, ElementalReaction, Spread }
     public enum StatScaling { Attack, Defense, MaxHealth, Fixed, SpecificStat }
     public enum SourceProvenance { Supplied, Derived, Proposal, GeneratedStartingValue }
     public enum StatId
@@ -15,11 +15,20 @@ namespace FightingAllstar.Core.Content
         // Append new values to keep numeric IDs in saved stat lines and authored content stable.
         DamageOverTimeDealt, DamageDealt, AdditionalDamageDealt
     }
-    public enum EffectKind { Damage, ApplyStatus, Heal, Cleanse, RemoveBuffs, RemoveDebuffs, ChangePowerGauge, ModifyCardRank, RemoveStance, None, Summon }
+    public enum EffectKind { Damage, ApplyStatus, Heal, Cleanse, RemoveBuffs, RemoveDebuffs, ChangePowerGauge, ModifyCardRank, RemoveStance, None, Summon, TransferStats }
     public enum StatusPolarity { Buff, Debuff, Neutral }
     public enum StatusColor { Normal, Grey }
     public enum ModifierOperation { Flat, PercentOfBase, PercentagePoints, Multiplier }
-    public enum ModifierTarget { Stat, AnyDamageDealt, AnyDamageReceived, FamilyDamageDealt, FamilyDamageReceived, FinalDamageReduction, FlatDamageReduction, StatBundle, UltimateDamageDealt }
+    // Keep the historical names and numeric IDs for authored Unity/JSON compatibility.
+    // FlatDamageReduction now means percentage damage reduction, not flat subtraction.
+    public enum ModifierTarget { Stat, AnyDamageDealt, AnyDamageReceived, FamilyDamageDealt, FamilyDamageReceived, FinalDamageReduction, FlatDamageReduction, StatBundle, UltimateDamageDealt, AttributeAdvantageDamageDealt }
+    public static class ModifierTargetDisplay
+    {
+        public static string Name(ModifierTarget target) => target == ModifierTarget.FlatDamageReduction ? "Damage Reduction" :
+            target == ModifierTarget.FinalDamageReduction ? "Actual Final Damage Reduction" :
+            target == ModifierTarget.AttributeAdvantageDamageDealt ? "Damage Dealt with Attribute Advantage" :
+            System.Text.RegularExpressions.Regex.Replace(target.ToString(), "([a-z])([A-Z])", "$1 $2");
+    }
     public enum StatBundleKind { None, AttackRelated, DefenseRelated, HpRelated, BasicStats, AllStats }
     public enum EffectTrigger
     {
@@ -168,7 +177,9 @@ namespace FightingAllstar.Core.Content
         public int FamilyReceivedIncreaseBp;
         public int FamilyReceivedDecreaseBp;
         public int AttributeFactorBp = 10000;
-        public int FlatReduction;
+        /// <summary>Normal-formula percentage reduction after variance, before elemental multipliers. 100 bp = 1%.</summary>
+        public int DamageReductionBp;
+        /// <summary>Normal-formula percentage reduction after all multipliers, before the final floor and damage cap.</summary>
         public int FinalReductionBp;
         public int DamageCap = int.MaxValue;
         public int FamilySpecificReductionBp;
@@ -246,6 +257,7 @@ namespace FightingAllstar.Core.Content
         public ElementId DamageElement;
         public ElementalApplicationDefinition ElementalApplication;
         public DamageAttackDefinition Attack = new DamageAttackDefinition();
+        public SpreadDefinition Spread;
         public int DamageHitCount => Kind == EffectKind.Damage ? Attack?.ResolvedHitCount ?? 1 : 1;
         public string Id;
         public EffectKind Kind = EffectKind.Damage;
@@ -258,6 +270,7 @@ namespace FightingAllstar.Core.Content
         public string KeywordId;
         public List<EffectConditionDefinition> Conditions = new List<EffectConditionDefinition>();
         public StatusRecipeDefinition StatusRecipe;
+        public StatTransferRecipeDefinition StatTransfer;
         // Native assets persist the authoritative entity graph in their Studio JSON payload.
         [field: NonSerialized]
         public BattleEntityDefinition Summon { get; set; }
@@ -290,6 +303,7 @@ namespace FightingAllstar.Core.Content
             copy.DamageElement = DamageElement;
             copy.ElementalApplication = ElementalApplication?.IsConfigured == true ? ElementalApplication.Clone() : null;
             copy.Attack = Attack?.Clone() ?? new DamageAttackDefinition();
+            copy.Spread = Spread?.Clone();
             copy.Id = Id;
             copy.Kind = Kind;
             copy.Family = Family;
@@ -301,6 +315,7 @@ namespace FightingAllstar.Core.Content
             copy.KeywordId = KeywordId;
             copy.Conditions = Conditions?.ConvertAll(c => c?.Clone()) ?? new List<EffectConditionDefinition>();
             copy.StatusRecipe = StatusRecipe?.Clone();
+            copy.StatTransfer = StatTransfer?.Clone();
             copy.Summon = Summon?.Clone();
             copy.StatusDurationOverride = StatusDurationOverride;
             copy.StatusStackCount = StatusStackCount;
@@ -586,6 +601,8 @@ namespace FightingAllstar.Core.Content
     public sealed class CharacterDefinition
     {
         public int CategoryId;
+        public CharacterMainPhase MainPhase;
+        public CharacterSubPhase SubPhase;
         public int SchemaVersion = 1;
         public bool RuntimeReady;
         public string Id;
@@ -619,7 +636,7 @@ namespace FightingAllstar.Core.Content
         public CharacterDefinition Clone()
         {
             var copy = new CharacterDefinition { SchemaVersion = SchemaVersion, RuntimeReady = RuntimeReady, Id = Id, SourceId = SourceId,
-                CategoryId = CategoryId, SourceRecord = SourceRecord, DisplayName = DisplayName, FamilyId = FamilyId, Role = Role,
+                CategoryId = CategoryId, MainPhase = MainPhase, SubPhase = SubPhase, SourceRecord = SourceRecord, DisplayName = DisplayName, FamilyId = FamilyId, Role = Role,
                 SeriesId = SeriesId, AttributeId = AttributeId, RarityId = RarityId, BaseStats = BaseStats == null ? null : BaseStats.Clone(),
                 PassiveId = PassiveId, StatsProvenance = StatsProvenance, StatGrowth = StatGrowth?.Clone(),
                 HasUltimateCardSettings = HasUltimateCardSettings, UltimateCategory = UltimateCategory,

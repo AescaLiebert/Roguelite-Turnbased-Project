@@ -16,6 +16,8 @@ MonoBehaviour:
   runtimeReady: 1
   familyId: family.ling-xiaoyu
   seriesId: series.tekken
+  mainPhase: 2
+  subPhase: 4
   role: 
   traitIds:
   - trait.women
@@ -29,7 +31,7 @@ MonoBehaviour:
   passiveRestriction: 0
   passiveDefinition: {fileID: 11400000, guid: 30e65fd9b0284154eb1fd47bd9a07ea1, type: 2}
   studioSchema: 1
-  studioMetadataJson: "{\"CategoryId\":9124,\"SchemaVersion\":1,\"RuntimeReady\":true,\"Id\":\"fighter.pre-release.ling-xiaoyu\",\"SourceId\":\"pre-release-character.csv#row-25\",\"SourceRecord\":25,\"DisplayName\":\"Ling
+  studioMetadataJson: "{\"CategoryId\":2325,\"MainPhase\":2,\"SubPhase\":4,\"SchemaVersion\":1,\"RuntimeReady\":true,\"Id\":\"fighter.pre-release.ling-xiaoyu\",\"SourceId\":\"pre-release-character.csv#row-25\",\"SourceRecord\":25,\"DisplayName\":\"Ling
     Xiaoyu\",\"FamilyId\":\"family.ling-xiaoyu\",\"Role\":\"\",\"SeriesId\":\"series.tekken\",\"AttributeId\":\"attribute.yellow\",\"RarityId\":\"rarity.ssr\",\"TraitIds\":[\"trait.women\",\"trait.tekken\"],\"BaseStats\":{\"Attack\":420,\"Defense\":260,\"MaxHealth\":7700,\"CombatClass\":3690,\"HasDerivedCombatClass\":false,\"CombatClassReferenceValue\":0,\"CombatClassFlatBonus\":0,\"CombatClassReferenceScore\":0,\"CombatClassGrowthScore\":0,\"PierceBp\":1500,\"ResistanceBp\":3500,\"RegenerationBp\":0,\"CritChanceBp\":3000,\"CritDamageBp\":12000,\"CritResistanceBp\":2500,\"CritDefenseBp\":3000,\"RecoveryBp\":14000,\"BlockChanceBp\":2000,\"BlockPowerBp\":1500,\"LifeStealBp\":300,\"EvadeBp\":0,\"PerceptionBp\":10000,\"ControlBp\":10000,\"AvoidanceBp\":10000,\"ReflectDamageBp\":0,\"DamageOverTimeDealtBp\":0,\"DamageDealtBp\":0,\"AdditionalDamageDealtBp\":0,\"ElementalModifiers\":[]},\"StatGrowth\":{\"AttackBp\":100,\"DefenseBp\":100,\"HealthBp\":100,\"CombatClassBp\":0},\"ArtifactLoadout\":[],\"Skills\":[],\"PassiveId\":\"fighter.pre-release.ling-xiaoyu.passive\",\"PassiveSource\":{\"SourceType\":\"\",\"Description\":\"\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E40\u0E08\u0E32\u0E40\u0E01\u0E23\u0E32\u0E30\u0E17\u0E35\u0E21
     \\\"Tekken7\\\" 10% \u0E17\u0E38\u0E01\u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19(\u0E2A\u0E39\u0E07\u0E2A\u0E38\u0E14
     40%)\\n[Rage Art : \u0E40\u0E21\u0E37\u0E48\u0E2D HP \u0E15\u0E48\u0E33\u0E01\u0E27\u0E48\u0E32
@@ -89,7 +91,7 @@ MonoBehaviour:
     value\",\"Color\":\"#FFD580\",\"Bold\":true,\"Italic\":false}],\"Snippets\":[{\"Id\":\"snippet.opening-gauge\",\"Name\":\"\",\"Category\":\"Wording\",\"UsageNotes\":\"\",\"Revision\":1,\"Inputs\":[{\"Id\":\"amount\",\"Kind\":0},{\"Id\":\"resource\",\"Kind\":1}],\"Templates\":[{\"Locale\":\"en\",\"Text\":\"At
     battle start, active allies gain {{value:$amount|integer}} {{term:$resource}}.\"},{\"Locale\":\"th\",\"Text\":\"\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E40\u0E23\u0E34\u0E48\u0E21\u0E15\u0E48\u0E2D\u0E2A\u0E39\u0E49
     \u0E40\u0E1E\u0E34\u0E48\u0E21{{term:$resource}} {{value:$amount|integer}} \u0E08\u0E38\u0E14\u0E43\u0E2B\u0E49\u0E1E\u0E31\u0E19\u0E18\u0E21\u0E34\u0E15\u0E23\u0E17\u0E35\u0E48\u0E2D\u0E22\u0E39\u0E48\u0E43\u0E19\u0E2A\u0E19\u0E32\u0E21\u0E41\u0E25\u0E30\u0E22\u0E31\u0E07\u0E21\u0E35\u0E0A\u0E35\u0E27\u0E34\u0E15\"}]}]}"
-  id: 9124
+  id: 2325
   fighterName: Ling Xiaoyu
   fighterPic: {fileID: 21300000, guid: 039797a1b6681b74a98eaf6a60e2cc0d, type: 3}
   fighterIcon: {fileID: 21300000, guid: 039797a1b6681b74a98eaf6a60e2cc0d, type: 3}

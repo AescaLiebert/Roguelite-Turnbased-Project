@@ -1,0 +1,61 @@
+{
+  "triangle_count": 314240,
+  "zero_area_uv_triangles": 29830,
+  "uv_sliver_world_area": 0.0011070721454187749,
+  "uv_sliver_world_area_fraction": 1.351969230291019e-05,
+  "significant_overlap_pairs": 0,
+  "overlap_tolerance_area_px": 0.25,
+  "maximum_overlap_area_px": 0.03224732984013187,
+  "positive_area_overlap_pairs": 6,
+  "total_positive_overlap_area": 4.958512040550589e-09,
+  "overlap_examples": [
+    [
+      118910,
+      126505,
+      1.5124308597732214e-10
+    ],
+    [
+      118910,
+      126504,
+      5.031319288169562e-10
+    ],
+    [
+      205857,
+      215104,
+      1.9220906400759144e-09
+    ],
+    [
+      205857,
+      215126,
+      5.190908245064043e-10
+    ],
+    [
+      205857,
+      206629,
+      1.671984839911713e-09
+    ],
+    [
+      215394,
+      222673,
+      1.9097072126227856e-10
+    ]
+  ],
+  "uv_min": [
+    0.0,
+    0.0
+  ],
+  "uv_max": [
+    0.999934196472168,
+    0.9999344348907471
+  ],
+  "opaque_atlas_coverage": 0.23417829910585997,
+  "island_count": 6430,
+  "minimum_island_gap_px": 17.729248046875,
+  "minimum_gap_islands": [
+    11,
+    2674
+  ],
+  "requested_per_island_padding_px": 8,
+  "requested_island_gap_px": 16,
+  "method": "Exact GEOS positive-area UV triangle intersections; UV-connected island boundary distance in atlas pixel units"
+}

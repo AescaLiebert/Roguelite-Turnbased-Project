@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using FightingAllstar.Core.Combat;
 using FightingAllstar.Core.Content;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace FightingAllstar.Presentation.Combat
 {
@@ -19,6 +20,8 @@ namespace FightingAllstar.Presentation.Combat
             public BattleEntityVisualState state;
             public float elapsed, duration;
             public bool cancelled;
+            public bool freezePose;
+            public float startVisibility = 1;
         }
         private sealed class EntityView
         {
@@ -30,27 +33,40 @@ namespace FightingAllstar.Presentation.Combat
             public ParticleSystem particles;
             public LineRenderer bolt;
             public Transform emit;
-            public TextMesh label;
-            public float idleTime, effectTime;
+            public RectTransform capacityBar;
+            public Image capacityFill;
+            public BattleEntityVisualTimeline timeline;
+            public Transform[] poseTransforms;
+            public Vector3[] posePositions, poseScales;
+            public Quaternion[] poseRotations;
+            public float idleTime, effectTime, presentationTime, absorbElapsed, absorbDuration, lastVisibility = 1;
+            public AnimationClip absorbClip;
+            public AnimationClip lastSampledClip;
+            public bool hasSampledPose;
+            public BattleEntityVisualState visualState = BattleEntityVisualState.Removed;
             public bool removing;
             public readonly List<Playback> playback = new List<Playback>();
             public readonly Dictionary<AnimationClip, AnimationClip> clips = new Dictionary<AnimationClip, AnimationClip>();
         }
         private readonly Dictionary<string, EntityView> _views = new Dictionary<string, EntityView>();
         private readonly Dictionary<string, Playback> _actions = new Dictionary<string, Playback>();
-        private readonly MaterialPropertyBlock _properties = new MaterialPropertyBlock();
+        private MaterialPropertyBlock _properties;
         private BattleEntityPresentationCatalog _catalog;
         private BattleStagePresenter _stage;
         private BattleState _display;
         private Material _effectMaterial;
+        private Sprite _capacitySprite;
         public float PlaybackSpeed { get; set; } = 1;
         public int LiveCount => _views.Count;
         public bool IsResolving => _actions.Count > 0;
-        public BattleEntityVisualState StateOf(string id) => _views.TryGetValue(id, out var v)
-            ? v.playback.Count > 0 ? v.playback[v.playback.Count - 1].state : BattleEntityVisualState.Idle : BattleEntityVisualState.Removed;
+        public BattleEntityVisualState StateOf(string id) => _views.TryGetValue(id, out var v) ? VisualState(v) : BattleEntityVisualState.Removed;
+        private static BattleEntityVisualState VisualState(EntityView view) => view.playback.Count > 0
+            ? view.playback[view.playback.Count - 1].state : view.absorbElapsed < view.absorbDuration
+                ? BattleEntityVisualState.Absorbing : BattleEntityVisualState.Idle;
 
         public void Initialize(BattleStagePresenter stage)
         {
+            if (_properties == null) _properties = new MaterialPropertyBlock();
             _stage = stage;
             _catalog = Resources.Load<BattleEntityPresentationCatalog>("BattleEntityPresentationCatalog");
         }
@@ -62,7 +78,7 @@ namespace FightingAllstar.Presentation.Combat
             foreach (var entity in state.Entities)
             {
                 var view = Ensure(entity, state);
-                if (view != null) view.entity = entity.Clone();
+                if (view != null) { view.entity = entity.Clone(); UpdateCapacity(view); }
             }
             foreach (var id in new List<string>(_views.Keys))
                 if (!state.Entities.Exists(e => e.Id == id) && !_views[id].removing) Release(id);
@@ -72,11 +88,11 @@ namespace FightingAllstar.Presentation.Combat
         {
             _display = display;
             var view = Ensure(fact.Entity, display);
-            if (view == null) yield break;
+            if (view == null || view.removing) yield break;
             var token = Push(view, null, view.profile?.spawn, BattleEntityVisualState.Appearing, .8f);
             Cue(view, view.profile?.spawnSound);
             yield return Wait(view, token, view.profile != null ? view.profile.revealTime : .28f);
-            Emit(view, false);
+            if (!token.cancelled) Emit(view, false);
             yield return Wait(view, token, token.duration);
             Pop(view, token);
         }
@@ -85,9 +101,8 @@ namespace FightingAllstar.Presentation.Combat
         {
             _display = display;
             var view = Ensure(fact.Entity, display);
-            if (view == null) yield break;
-            // A reaction follow-up may interrupt another action by this same entity.
-            // Stacking freezes its outer clip until this inner clip is complete.
+            if (view == null || view.removing) yield break;
+            // Layers choose the visible pose; every action retains an independent completion clock.
             var token = Push(view, fact.RootActionId, view.profile?.attack, BattleEntityVisualState.Acting, 1.25f);
             if (!string.IsNullOrEmpty(fact.RootActionId)) _actions[fact.RootActionId] = token;
             Cue(view, view.profile?.attackSound);
@@ -109,21 +124,34 @@ namespace FightingAllstar.Presentation.Combat
         public IEnumerator Absorb(BattleEvent fact)
         {
             if (!_views.TryGetValue(fact.EntityId, out var view)) yield break;
-            var token = Push(view, null, view.profile?.absorbHit, BattleEntityVisualState.Absorbing, .42f);
+            if (fact.Entity != null) view.entity = fact.Entity.Clone();
+            else view.entity.Capacity = fact.EntityCapacityAfter;
+            UpdateCapacity(view);
+            // An absorption is a bounded overlay, never another pose layer above entry/removal.
+            if (view.removing) yield break;
+            view.absorbClip = view.profile?.absorbHit;
+            view.absorbElapsed = 0;
+            view.absorbDuration = Mathf.Clamp(view.absorbClip != null ? view.absorbClip.length : .42f, .05f, 10f);
+            var hit = view.root.transform.position + Vector3.up * 1.2f;
+            if (!string.IsNullOrEmpty(fact.TargetId) && _stage.TryFighterPosition(fact.TargetId, out var target)) hit = target + Vector3.up * 1.2f;
+            view.timeline?.OnAbsorb(hit, view.presentationTime);
             Cue(view, view.profile?.absorbSound);
             view.effectTime = .42f;
-            yield return Wait(view, token, token.duration);
-            Pop(view, token);
+            RefreshVisual(view);
+            yield break;
         }
 
         public IEnumerator Remove(BattleEvent fact)
         {
-            if (!_views.TryGetValue(fact.EntityId, out var view)) yield break;
+            if (!_views.TryGetValue(fact.EntityId, out var view) || view.removing) yield break;
+            var removalVisibility = view.lastVisibility;
+            var interruptedEntry = view.timeline != null && VisualState(view) == BattleEntityVisualState.Appearing;
             Cancel(view);
             view.removing = true;
             var breaking = fact.EntityRemovalCause == BattleEntityRemovalCause.CapacityDepleted;
             var token = Push(view, null, breaking ? view.profile?.capacityBreak : view.profile?.despawn,
-                breaking ? BattleEntityVisualState.Breaking : BattleEntityVisualState.Despawning, breaking ? .85f : .65f);
+                breaking ? BattleEntityVisualState.Breaking : BattleEntityVisualState.Despawning, breaking ? .85f : .65f,
+                interruptedEntry, removalVisibility);
             Cue(view, breaking ? view.profile?.breakSound : view.profile?.despawnSound);
             if (breaking) Emit(view, false);
             yield return Wait(view, token, token.duration);
@@ -135,9 +163,13 @@ namespace FightingAllstar.Presentation.Combat
             if (entity == null) return null;
             if (_views.TryGetValue(entity.Id, out var old)) return old;
             var owner = BattleEntitySystem.FindOwner(state, entity);
-            if (owner == null || _stage == null || !_stage.TryEntityPlacement(owner, null, out var placement)) return null;
+            if (owner == null || _stage == null) return null;
             var profile = _catalog?.Find(entity.Definition.PresentationKey ?? entity.Definition.Id);
-            _stage.TryEntityPlacement(owner, profile, out placement);
+            if(!_stage.TryEntityPlacement(owner,profile,out var placement,entity.Definition.Placement))return null;
+            if(entity.Definition.Placement==BattleEntityPlacement.TeamFrontFixed&&profile!=null&&profile.usableTeamWidth>0&&
+                _stage.TryTeamFrontPlacement(owner.Side,out _,out var requiredWidth)&&profile.usableTeamWidth*profile.modelScale+.001f<requiredWidth)
+                Debug.LogWarning("Team-front presentation '"+profile.name+"' requires an authored span variant: clear width "+
+                    (profile.usableTeamWidth*profile.modelScale)+", required "+requiredWidth+". Ornamental geometry was not stretched.",this);
             var root = new GameObject(entity.Definition.NameKey + " · " + entity.Id);
             root.transform.SetParent(transform, false); root.transform.SetPositionAndRotation(placement.position, placement.rotation);
             var model = profile?.prefab != null ? Instantiate(profile.prefab, root.transform) : CreateFallback(entity, root.transform);
@@ -150,13 +182,17 @@ namespace FightingAllstar.Presentation.Combat
             foreach (var renderer in model.GetComponentsInChildren<SkinnedMeshRenderer>()) renderer.updateWhenOffscreen = true;
             foreach (var child in model.GetComponentsInChildren<Transform>()) if (child.name == "Emit") view.emit = child;
             if (view.emit == null) view.emit = model.transform;
+            view.poseTransforms = model.GetComponentsInChildren<Transform>(true);
+            view.posePositions = new Vector3[view.poseTransforms.Length]; view.poseScales = new Vector3[view.poseTransforms.Length];
+            view.poseRotations = new Quaternion[view.poseTransforms.Length];
+            for (var i = 0; i < view.poseTransforms.Length; i++)
+            { view.posePositions[i] = view.poseTransforms[i].localPosition; view.poseScales[i] = view.poseTransforms[i].localScale; view.poseRotations[i] = view.poseTransforms[i].localRotation; }
+            view.timeline = model.GetComponentInChildren<BattleEntityVisualTimeline>(true);
+            view.timeline?.Initialize(view.renderers);
             AddEffects(view);
-            var labelObject = new GameObject("Owner, lifetime and shared capacity");labelObject.transform.SetParent(root.transform, false);
-            labelObject.transform.localPosition = Vector3.up * (profile != null ? profile.presentationBounds.max.y*profile.modelScale+.2f : 1.8f);
-            view.label = labelObject.AddComponent<TextMesh>();view.label.characterSize=.07f;view.label.fontSize=48;
-            view.label.anchor=TextAnchor.MiddleCenter;view.label.alignment=TextAlignment.Center;view.label.color=new Color(1,.94f,.72f);
+            if (entity.MaximumCapacity > 0) CreateCapacityBar(view);
             _views.Add(entity.Id, view);
-            Sample(view, profile?.idle, 0);
+            RefreshVisual(view);
             return view;
         }
 
@@ -165,35 +201,88 @@ namespace FightingAllstar.Presentation.Combat
             var root = new GameObject("Missing presentation: " + entity.Definition.Id); root.transform.SetParent(parent, false);
             var body = GameObject.CreatePrimitive(PrimitiveType.Sphere); body.transform.SetParent(root.transform, false);
             body.transform.localPosition = Vector3.up; body.transform.localScale = Vector3.one * .5f;
-            var collider = body.GetComponent<Collider>(); if (collider != null) Destroy(collider);
-            var label = root.AddComponent<TextMesh>(); label.text = entity.Definition.NameKey; label.characterSize = .12f;
-            label.anchor = TextAnchor.MiddleCenter; label.color = Color.white;
+            var collider = body.GetComponent<Collider>(); if (collider != null) DisposeOwned(collider);
             return root;
         }
 
-        private Playback Push(EntityView view, string actionId, AnimationClip clip, BattleEntityVisualState state, float fallback)
+        private void CreateCapacityBar(EntityView view)
+        {
+            if (_capacitySprite == null) _capacitySprite = Sprite.Create(Texture2D.whiteTexture,new Rect(0,0,2,2),new Vector2(.5f,.5f));
+            var obj = new GameObject("Shared capacity", typeof(RectTransform), typeof(Canvas));
+            obj.transform.SetParent(view.root.transform, false);
+            obj.GetComponent<Canvas>().renderMode = RenderMode.WorldSpace;
+            var rect = obj.GetComponent<RectTransform>();view.capacityBar = rect;
+            rect.sizeDelta = new Vector2(100, 8);rect.localScale = Vector3.one * .012f;
+            rect.localPosition = Vector3.up * (view.profile != null ? view.profile.presentationBounds.max.y*view.profile.modelScale+.2f : 1.8f);
+            foreach (var filled in new[] { false, true })
+            {
+                var child = new GameObject(filled ? "Fill" : "Background",typeof(RectTransform),typeof(CanvasRenderer),typeof(Image));
+                child.transform.SetParent(rect,false);
+                var r=child.GetComponent<RectTransform>();r.anchorMin=Vector2.zero;r.anchorMax=Vector2.one;
+                r.offsetMin=filled ? new Vector2(2,2) : Vector2.zero;r.offsetMax=filled ? new Vector2(-2,-2) : Vector2.zero;
+                var image=child.GetComponent<Image>();image.raycastTarget=false;
+                image.sprite=_capacitySprite;
+                image.color=filled ? new Color(1,.74f,.25f) : new Color(.08f,.08f,.10f,.9f);
+                if(filled) { image.type=Image.Type.Filled;image.fillMethod=Image.FillMethod.Horizontal;view.capacityFill=image; }
+            }
+            UpdateCapacity(view);
+        }
+        private static void UpdateCapacity(EntityView view)
+        {
+            if (view.capacityFill != null) view.capacityFill.fillAmount = view.entity.MaximumCapacity > 0
+                ? Mathf.Clamp01((float)view.entity.Capacity/view.entity.MaximumCapacity) : 0;
+        }
+
+        private Playback Push(EntityView view, string actionId, AnimationClip clip, BattleEntityVisualState state, float fallback,
+            bool freezePose = false, float startVisibility = 1)
         {
             var token = new Playback { actionId = actionId, clip = clip, state = state,
-                duration = Mathf.Clamp(clip != null ? clip.length : fallback, .05f, 10f) };
-            view.playback.Add(token); Sample(view, clip, 0); return token;
+                duration = Mathf.Clamp(clip != null ? clip.length : fallback, .05f, 10f),
+                freezePose = freezePose, startVisibility = startVisibility };
+            view.playback.Add(token); RefreshVisual(view); return token;
         }
-        private static IEnumerator Wait(EntityView view, Playback token, float until)
-        { while (view.root != null && !token.cancelled && token.elapsed < Mathf.Min(until, token.duration)) yield return null; }
+        private IEnumerator Wait(EntityView view, Playback token, float until)
+        {
+            // A disabled/destroyed presenter cannot strand the controller coroutine.
+            while (view.root != null && !token.cancelled && token.elapsed < Mathf.Min(until, token.duration))
+            {
+                if (!isActiveAndEnabled) { token.cancelled=true;yield break; }
+                yield return null;
+            }
+        }
         private void Pop(EntityView view, Playback token)
-        { view.playback.Remove(token); if (view.playback.Count == 0) Sample(view, view.profile?.idle, view.idleTime); }
+        { view.playback.Remove(token); if (view.root != null) RefreshVisual(view); }
         private void Cancel(EntityView view)
         {
             foreach (var token in view.playback) { token.cancelled = true; if (token.actionId != null) _actions.Remove(token.actionId); }
             view.playback.Clear(); view.audio.Stop(); view.particles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear); view.bolt.enabled = false;
+            view.absorbElapsed = view.absorbDuration = 0;
         }
         private void Sample(EntityView view, AnimationClip clip, float time)
         {
+            // Restore omitted curves at clip transitions. A running clip already overwrites
+            // its own curves; static architecture need not be reset on every frame.
+            if (!view.hasSampledPose || view.lastSampledClip != clip)
+            {
+                for (var i = 0; i < view.poseTransforms.Length; i++)
+                    if (view.poseTransforms[i] != null)
+                    { view.poseTransforms[i].localPosition = view.posePositions[i]; view.poseTransforms[i].localRotation = view.poseRotations[i]; view.poseTransforms[i].localScale = view.poseScales[i]; }
+                view.lastSampledClip = clip; view.hasSampledPose = true;
+            }
             if (clip == null) return;
             if (!view.clips.TryGetValue(clip, out var safe))
-            { safe = Instantiate(clip); safe.events = Array.Empty<AnimationEvent>(); view.clips.Add(clip, safe); }
-            safe.SampleAnimation(view.model, Mathf.Min(time, clip.length));
+            {
+                safe = Instantiate(clip);
+#if UNITY_EDITOR
+                UnityEditor.AnimationUtility.SetAnimationEvents(safe, Array.Empty<AnimationEvent>());
+#else
+                safe.events = Array.Empty<AnimationEvent>();
+#endif
+                view.clips.Add(clip, safe);
+            }
+            safe.SampleAnimation(view.model, Mathf.Clamp(time, 0, clip.length));
         }
-        private void Update() => Tick(Time.unscaledDeltaTime * Mathf.Clamp(PlaybackSpeed, .1f, 8f));
+        private void Update() => Tick(Time.unscaledDeltaTime * (float.IsNaN(PlaybackSpeed) || float.IsInfinity(PlaybackSpeed) ? 1 : Mathf.Clamp(PlaybackSpeed, .1f, 8f)));
 
         // Explicit delta permits deterministic scrubbing/tests without reading authoritative clocks.
         public void Tick(float delta)
@@ -201,44 +290,55 @@ namespace FightingAllstar.Presentation.Combat
             foreach (var view in _views.Values)
             {
                 if (view.root == null) continue;
-                view.idleTime += Mathf.Max(0, delta);
-                if (_display != null && view.label != null)
+                delta = float.IsNaN(delta) || float.IsInfinity(delta) ? 0 : Mathf.Max(0,delta);
+                view.idleTime += delta; view.presentationTime += delta; view.absorbElapsed += delta;
+                if (view.capacityBar != null && Camera.main != null) view.capacityBar.rotation=Camera.main.transform.rotation;
+                for(var i=view.playback.Count-1;i>=0;i--)
                 {
-                    var owner = BattleEntitySystem.FindOwner(_display, view.entity);
-                    var remaining = owner?.Statuses?.Instances?.Find(s=>s.InstanceId==view.entity.MarkerStatusInstanceId)?.RemainingDuration ?? 0;
-                    var live = _display.Entities.Find(e=>e.Id==view.entity.Id);
-                    var category = view.entity.Definition.Category==BattleEntityCategory.GeoConstruct ? "CONSTRUCT" : "SUMMON";
-                    view.label.text = category+" [LOCK]  "+view.entity.Definition.NameKey+" · "+remaining+" turns"+
-                        (view.entity.MaximumCapacity>0 ? "\n"+(live?.Capacity ?? view.entity.Capacity)+" / "+view.entity.MaximumCapacity+" shared capacity" : "\nActs at owner turn end")+
-                        "\n"+(owner?.Definition?.DisplayName ?? view.entity.OwnerFighterId);
-                    if(Camera.main!=null) view.label.transform.rotation=Camera.main.transform.rotation;
+                    var active=view.playback[i];active.elapsed+=delta;
                 }
-                if (view.profile?.followFormation == true && _display != null)
+                if (view.entity.Definition.Placement == BattleEntityPlacement.OwnerFormationFollow && _display != null)
                 {
                     var owner = BattleEntitySystem.FindOwner(_display, view.entity);
-                    if (owner != null && _stage.TryEntityPlacement(owner, view.profile, out var placement))
+                    if (owner != null && _stage.TryEntityPlacement(owner, view.profile, out var placement,view.entity.Definition.Placement))
                         view.root.transform.SetPositionAndRotation(placement.position, placement.rotation);
                 }
-                var visibility = 1f; var pulse = 0f;
-                if (view.playback.Count > 0)
-                {
-                    var token = view.playback[view.playback.Count - 1];token.elapsed += Mathf.Max(0, delta);
-                    Sample(view, token.clip, token.elapsed);
-                    var t = Mathf.Clamp01(token.elapsed / token.duration);
-                    if (token.state == BattleEntityVisualState.Appearing) visibility = Mathf.Clamp01(t * 3);
-                    if (token.state == BattleEntityVisualState.Breaking || token.state == BattleEntityVisualState.Despawning) visibility = 1-t;
-                    if (token.state == BattleEntityVisualState.Absorbing) pulse = Mathf.Sin(t*Mathf.PI);
-                    if (token.clip == null) view.model.transform.localScale = Vector3.one * (view.profile != null ? view.profile.modelScale : .7f) * Mathf.Max(.001f, visibility);
-                }
-                else if (view.profile?.idle != null) Sample(view, view.profile.idle, view.idleTime % view.profile.idle.length);
+                RefreshVisual(view);
                 view.effectTime -= delta;view.bolt.enabled = view.effectTime > 0 && view.entity.Definition.Id == "summon.oz";
-                foreach (var renderer in view.renderers)
-                {
-                    if (renderer == null) continue;
-                    renderer.GetPropertyBlock(_properties);_properties.SetFloat("_Visibility",visibility);
-                    _properties.SetFloat("_Pulse",pulse);renderer.SetPropertyBlock(_properties);
-                }
             }
+        }
+
+        private void RefreshVisual(EntityView view)
+        {
+            var state = VisualState(view); var visibility = 1f; var pulse = 0f;
+            var elapsed = view.idleTime; var duration = 1f;
+            if (view.absorbElapsed < view.absorbDuration) pulse = Mathf.Sin(Mathf.Clamp01(view.absorbElapsed / view.absorbDuration) * Mathf.PI);
+            if (view.playback.Count > 0)
+            {
+                var token = view.playback[view.playback.Count - 1]; elapsed = token.elapsed; duration = token.duration;
+                // Removal of a partially built entity retains that local pose. Rest-start
+                // removal curves would otherwise snap the unfinished architecture upright.
+                if (!token.freezePose) Sample(view, token.clip, elapsed);
+                var t = Mathf.Clamp01(elapsed / duration);
+                if (state == BattleEntityVisualState.Appearing) visibility = Mathf.Clamp01(t * 3);
+                if (state == BattleEntityVisualState.Breaking || state == BattleEntityVisualState.Despawning)
+                { visibility = token.startVisibility * (1 - t); pulse = 0; }
+                if (token.clip == null && view.timeline == null)
+                    view.model.transform.localScale = Vector3.one * (view.profile != null ? view.profile.modelScale : .7f) * Mathf.Max(.001f, visibility);
+            }
+            else if (state == BattleEntityVisualState.Absorbing && view.timeline == null)
+            { elapsed = view.absorbElapsed; duration = view.absorbDuration; Sample(view, view.absorbClip, elapsed); }
+            else Sample(view, view.profile?.idle, view.profile?.idle != null && view.profile.idle.length > 0 ? view.idleTime % view.profile.idle.length : 0);
+            if (view.timeline != null) visibility = Mathf.Clamp01(view.timeline.EvaluateVisibility(state, elapsed, duration, visibility));
+            foreach (var renderer in view.renderers)
+            {
+                if (renderer == null) continue;
+                renderer.GetPropertyBlock(_properties); _properties.SetFloat("_Visibility", visibility);
+                _properties.SetFloat("_Pulse", pulse); renderer.SetPropertyBlock(_properties);
+            }
+            if (view.visualState != state) { view.timeline?.OnState(state, view.presentationTime); view.visualState = state; }
+            view.lastVisibility = visibility;
+            view.timeline?.Sample(state, elapsed, duration, view.presentationTime, visibility, pulse);
         }
 
         private void AddEffects(EntityView view)
@@ -260,6 +360,7 @@ namespace FightingAllstar.Presentation.Combat
         }
         private void Emit(EntityView view, bool attack)
         {
+            if (view.timeline != null && !view.timeline.UsesPresenterEffects) return;
             var start = view.emit.position;var end = start + view.root.transform.forward * 4;
             if (attack && _display != null)
             {
@@ -281,12 +382,14 @@ namespace FightingAllstar.Presentation.Combat
         private void Release(string id)
         {
             if (!_views.TryGetValue(id, out var view)) return;
-            Cancel(view);foreach (var clip in view.clips.Values) if (clip != null) Destroy(clip);
-            if (view.root != null) Destroy(view.root);_views.Remove(id);
+            Cancel(view);view.timeline?.Clear();foreach (var clip in view.clips.Values) if (clip != null) DisposeOwned(clip);
+            if (view.root != null) DisposeOwned(view.root);_views.Remove(id);
         }
         public void Clear()
         { foreach (var id in new List<string>(_views.Keys)) Release(id);_display = null; }
         private void OnDisable() => Clear();
-        private void OnDestroy() { Clear(); if (_effectMaterial != null) Destroy(_effectMaterial); }
+        private static void DisposeOwned(UnityEngine.Object value)
+        { if (value == null) return; if(Application.isPlaying) Destroy(value);else DestroyImmediate(value); }
+        private void OnDestroy() { Clear(); DisposeOwned(_effectMaterial); DisposeOwned(_capacitySprite); }
     }
 }

@@ -11,6 +11,8 @@ namespace FightingAllstar.Core.Combat
         public FighterState EffectOwner;
         public FighterState Actor;
         public FighterState SelectedTarget;
+        /// <summary>Original attack target, retained when a sequence operation applies to another recipient.</summary>
+        public FighterState ActionTarget;
         public string RootActionId;
         public string SkillId;
         public int UltimateTier;
@@ -23,6 +25,8 @@ namespace FightingAllstar.Core.Combat
         /// <summary>Owner Crit Chance used for the critical hit that unlocked this sequence, before target resistance.</summary>
         public int? ActionCritChanceBp;
         public bool WasBlocked;
+        /// <summary>The primary attack landed positive damage against an advantage target in this action.</summary>
+        public bool ActionHitAttributeAdvantage;
         public int HitIndex;
         public int HitCount;
         public bool IsFinalHit;
@@ -212,6 +216,7 @@ namespace FightingAllstar.Core.Combat
                 case EffectConditionKind.ActorHasAttributeAdvantage:
                     return subject != null && AttributeRules.GetAffinity(source?.Definition?.AttributeId,
                         subject.Definition?.AttributeId) == AttributeAffinity.Advantage;
+                case EffectConditionKind.ActionHitAttributeAdvantage: return context.ActionHitAttributeAdvantage;
                 case EffectConditionKind.ActorHasAttributeDisadvantage:
                     return subject != null && AttributeRules.GetAffinity(source?.Definition?.AttributeId,
                         subject.Definition?.AttributeId) == AttributeAffinity.Disadvantage;
@@ -358,6 +363,7 @@ namespace FightingAllstar.Core.Combat
                      filter.Relation == PassiveRelation.Allies ? fighter.Side == owner.Side : fighter.Side != owner.Side);
                 if (!related || !string.IsNullOrEmpty(filter.AttributeId) && fighter.Definition?.AttributeId != filter.AttributeId ||
                     !string.IsNullOrEmpty(filter.SeriesId) && fighter.Definition?.SeriesId != filter.SeriesId ||
+                    !string.IsNullOrEmpty(filter.FamilyId) && fighter.Definition?.FamilyId != filter.FamilyId ||
                     !string.IsNullOrEmpty(filter.TraitId) && fighter.Definition?.TraitIds?.Contains(filter.TraitId) != true)
                     continue;
                 count++;
@@ -445,7 +451,7 @@ namespace FightingAllstar.Core.Combat
         public static FighterState EventTarget(CardEffectContext context)
         {
             var id = context?.EventFact?.TargetId;
-            if (string.IsNullOrEmpty(id)) return context?.SelectedTarget;
+            if (string.IsNullOrEmpty(id)) return context?.ActionTarget ?? context?.SelectedTarget;
             return context.Battle?.Player.FindFighter(id) ?? context.Battle?.Opponent.FindFighter(id);
         }
 

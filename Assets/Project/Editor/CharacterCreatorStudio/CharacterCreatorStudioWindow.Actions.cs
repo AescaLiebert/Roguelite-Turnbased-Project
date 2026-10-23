@@ -111,19 +111,25 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             Button(parent, "+ Add step", () => Edit("Add action", () => children.Add(NewAction((StudioActionKind)addKind.value).Id), true));
         }
 
-        private void DrawCommand(VisualElement parent, StudioActionNode node, bool native = false, bool? calculationOverride = null)
+        private void DrawCommand(VisualElement parent, StudioActionNode node, bool native = false, bool? calculationOverride = null,
+            PassiveEventKind? triggerOverride = null)
         {
             var command = node.Command;
-            var calculation = calculationOverride ?? (_document.Rules.Find(r => r.Id == _selectedRule)?.Trigger == PassiveEventKind.BeforeDamage);
+            var trigger = triggerOverride ?? _document.Rules.Find(r => r.Id == _selectedRule)?.Trigger;
+            var incoming = trigger == PassiveEventKind.BeforeDamageCommit;
+            var calculation = calculationOverride ?? (trigger == PassiveEventKind.BeforeDamage);
             bool Local(PassiveCommandKind k) => k == PassiveCommandKind.IncreaseCurrentAttackPercent || k == PassiveCommandKind.IncreaseCurrentCritChancePercent ||
                 k == PassiveCommandKind.IncreaseCurrentDamageDealtPercent || k == PassiveCommandKind.IgnoreCurrentTargetCritDefensePercent ||
                 k == PassiveCommandKind.IncreaseCurrentDamageDealtByBaseStatPercent;
-            var kinds = Enum.GetValues(typeof(PassiveCommandKind)).Cast<PassiveCommandKind>().Where(k => Local(k) == calculation || k == command.Kind).ToArray();
+            var kinds = Enum.GetValues(typeof(PassiveCommandKind)).Cast<PassiveCommandKind>()
+                .Where(k => (incoming ? k == PassiveCommandKind.ExecuteEffect : Local(k) == calculation) || k == command.Kind).ToArray();
+            if (incoming) Body(parent, "Block and critical results are known. Reduce only this incoming hit before shields and HP loss; no status is applied.", "studio-subtle");
             if (calculation) Body(parent, "This stage accepts fixed modifiers for the current hit. State-changing actions are rejected by validation.", "studio-subtle");
             ChoiceControl(parent, "Command", kinds.Select(k => k.ToString()).ToList(), command.Kind.ToString(), v =>
             {
                 command.Kind = (PassiveCommandKind)Enum.Parse(typeof(PassiveCommandKind), v);
-                if (command.Kind == PassiveCommandKind.ExecuteEffect && command.Effect == null) command.Effect = NewOperation(CardEffectOperationKind.ChangePowerGauge);
+                if (command.Kind == PassiveCommandKind.ExecuteEffect && command.Effect == null)
+                    command.Effect = NewOperation(incoming ? CardEffectOperationKind.ReduceCurrentDamage : CardEffectOperationKind.ChangePowerGauge);
             }, true);
             if (command.Kind == PassiveCommandKind.SetAbilityVariant)
             {
@@ -134,7 +140,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 ToggleControl(parent, "Unlocked", command.VariantUnlocked, v => command.VariantUnlocked = v);
                 return;
             }
-            if (command.Kind == PassiveCommandKind.ExecuteEffect) DrawOperation(parent, node, native);
+            if (command.Kind == PassiveCommandKind.ExecuteEffect) DrawOperation(parent, node, native, incoming);
             else
             {
                 if (command.Kind == PassiveCommandKind.IncrementCounter || command.Kind == PassiveCommandKind.SetCounter)
@@ -151,7 +157,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                     EnumControl(parent, "Source base stat", command.ScalingStat, v => command.ScalingStat = (StatId)v);
                 if (!native) ParameterBinding(parent, "Amount source", node.AmountParameterId, StudioParameterUnit.Integer, v => node.AmountParameterId = v);
             }
-            if (native) return;
+            if (native || incoming) return;
             var expression = new Foldout { text = "Event values and typed bindings", value = false }; parent.Add(expression);
             ChoiceControl(expression, "Value basis", AvailableValueSources(node.Id).Select(v => v.ToString()).ToList(), command.ValueSource.ToString(),
                 v => command.ValueSource = (PassiveValueSource)Enum.Parse(typeof(PassiveValueSource), v), true);
@@ -170,16 +176,26 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
         }
 
         private static CardEffectOperationDefinition NewOperation(CardEffectOperationKind kind) => new CardEffectOperationDefinition {
-            Kind = kind, Target = EffectTargetScope.TriggerTarget, Magnitude = 1,
+            Kind = kind, Target = EffectTargetScope.TriggerTarget, Magnitude = kind == CardEffectOperationKind.ReduceCurrentDamage ? 0 : 1,
             Damage = kind == CardEffectOperationKind.Damage ? new DamageEffectRecipe { CoefficientBp = 10000 } : null,
             Value = kind == CardEffectOperationKind.Heal ? new EffectValueDefinition { Source = EffectValueSource.TargetMaxHealth, CoefficientBp = 2000 } : null,
             Status = kind == CardEffectOperationKind.ApplyStatus ? new StatusApplicationRecipe { StatusRecipeId = StandardEffectDatabase.CreateStatusRecipes().FirstOrDefault()?.Id } : null };
 
-        private void DrawOperation(VisualElement parent, StudioActionNode node, bool native = false)
+        private void DrawOperation(VisualElement parent, StudioActionNode node, bool native = false, bool incoming = false)
         {
             var op = node.Command.Effect;
-            ChoiceControl(parent, "Operation", StudioAuthoringCatalog.Operations.Select(k => k.ToString()).ToList(), op.Kind.ToString(),
+            ChoiceControl(parent, "Operation", StudioAuthoringCatalog.Operations
+                .Where(k => incoming ? k == CardEffectOperationKind.ReduceCurrentDamage : k != CardEffectOperationKind.ReduceCurrentDamage)
+                .Select(k => k.ToString()).ToList(), op.Kind.ToString(),
                 v => node.Command.Effect = NewOperation((CardEffectOperationKind)Enum.Parse(typeof(CardEffectOperationKind), v)), true);
+            if (op.Kind == CardEffectOperationKind.ReduceCurrentDamage)
+            {
+                ChoiceControl(parent, "Operation target", new List<string> { "Self", "TriggerTarget" }, op.Target.ToString(),
+                    v => op.Target = (EffectTargetScope)Enum.Parse(typeof(EffectTargetScope), v));
+                BasisPointPercentControl(parent, "Damage reduction (%)", op.Magnitude, v => op.Magnitude = v);
+                if (!native) ParameterBinding(parent, "Reduction source", node.AmountParameterId, StudioParameterUnit.BasisPoints, v => node.AmountParameterId = v);
+                return;
+            }
             EnumControl(parent, "Operation target", op.Target, v => op.Target = (EffectTargetScope)v);
             ToggleControl(parent, "Use target query", op.TargetQuery != null, v => op.TargetQuery = v ? NewQuery(op.Target) : null, true);
             if (op.TargetQuery != null) DrawQuery(parent, op.TargetQuery);
@@ -218,6 +234,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 IntControl(parent, "Fixed damage", damage.FixedAmount, v => damage.FixedAmount = v);
                 ToggleControl(parent, "Cannot crit", damage.CannotCrit, v => damage.CannotCrit = v);
                 ToggleControl(parent, "Cannot block", damage.CannotBlock, v => damage.CannotBlock = v);
+                ToggleControl(parent, "Delayed after-action follow-up", damage.AfterActionFollowUp, v => damage.AfterActionFollowUp = v);
                 ToggleControl(parent, "Explicit damage profile", damage.Profile != null, v => damage.Profile = v ? new DamageProfileDefinition { Id = id + ".profile" } : null, true);
                 if (damage.Profile != null) DrawDamageProfile(parent, damage.Profile);
         }
@@ -242,6 +259,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 EnumControl(parent, "Break / source lifetime", s.BreakRule, v => s.BreakRule = (StatusBreakRule)v);
                 TextControl(parent, "Tags (comma separated)", string.Join(", ", s.Tags), v => s.Tags = v.Split(',').Select(t => t.Trim()).Where(t => t.Length > 0).Distinct().ToList());
                 ToggleControl(parent, "Prevents recovery", (s.Behavior & StatusBehavior.PreventsRecovery) != 0, v => s.Behavior = v ? s.Behavior | StatusBehavior.PreventsRecovery : s.Behavior & ~StatusBehavior.PreventsRecovery);
+                ToggleControl(parent, "Debuff immunity", s.DebuffImmunity, v => s.DebuffImmunity = v);
                 ToggleControl(parent, "Additional damage immunity", s.AdditionalDamageImmunity, v => s.AdditionalDamageImmunity = v);
                 foreach (var m in s.Modifiers.ToArray())
                 {
@@ -304,8 +322,8 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             ToggleControl(parent, "Bypass defense", p.BypassDefense, v => p.BypassDefense = v);
             ToggleControl(parent, "Bypass resistance", p.BypassResistance, v => p.BypassResistance = v);
             ToggleControl(parent, "Bypass generic reduction", p.BypassGenericReduction, v => p.BypassGenericReduction = v);
-            ToggleControl(parent, "Bypass final reduction", p.BypassFinalReduction, v => p.BypassFinalReduction = v);
-            ToggleControl(parent, "Bypass flat reduction", p.BypassFlatReduction, v => p.BypassFlatReduction = v);
+            ToggleControl(parent, "Bypass actual final damage reduction", p.BypassFinalReduction, v => p.BypassFinalReduction = v);
+            ToggleControl(parent, "Bypass damage reduction", p.BypassFlatReduction, v => p.BypassFlatReduction = v);
             ToggleControl(parent, "Bypass shield", p.BypassShield, v => p.BypassShield = v);
             ToggleControl(parent, "Bypass bypassable cap", p.BypassDamageCap, v => p.BypassDamageCap = v);
             ToggleControl(parent, "Bypass bypassable fatal save", p.BypassFatalSave, v => p.BypassFatalSave = v);

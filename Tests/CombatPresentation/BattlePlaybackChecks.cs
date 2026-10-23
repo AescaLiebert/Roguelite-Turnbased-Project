@@ -17,6 +17,13 @@ internal static partial class BattlePlaybackChecks
 
     public static void Main(string[] args)
     {
+        if (args.Contains("--spread")) { SpreadAndFinalImpactChecks(); AdditionalDamageChecks(); HitReactionChecks(); return; }
+        if (args.Contains("--ralf-ultimate")) { Ralf98UltimateChecks(); return; }
+        if (args.Contains("--kensou98-passive")) { Kensou98PassiveChecks(); return; }
+        if (args.Contains("--family-passive")) { ClarkFamilyPassiveChecks(); return; }
+        if (args.Contains("--kasumi-gauge")) { KasumiGaugePassiveChecks(); return; }
+        if (args.Contains("--damage-stages")) { DamageReductionStageChecks(); return; }
+        if (args.Contains("--current-damage")) { CurrentDamageReductionChecks(); return; }
         if (args.Contains("--skill-effects")) { SkillEffectOwnershipChecks(); return; }
         if (args.Contains("--elemental-ai")) { ElementalAiChecks(); ElementalAcceptanceChecks(); EnemyAiPlannerTacticalChecks(); Console.WriteLine("PASS: " + _assertions + " total G–H and existing tactical AI assertions."); return; }
         if (args.Contains("--elemental")) { ElementalSliceChecks(); ElementalExpansionChecks(); GenshinKitChecks(); return; }
@@ -77,7 +84,13 @@ internal static partial class BattlePlaybackChecks
             Console.WriteLine("PASS: " + _assertions + " ignite independent assertions.");
             return;
         }
+        SpreadAndFinalImpactChecks();
         HitReactionChecks();
+        CurrentDamageReductionChecks();
+        ClarkFamilyPassiveChecks();
+        KasumiGaugePassiveChecks();
+        Ralf98UltimateChecks();
+        DamageReductionStageChecks();
         DungeonEnemyRefactorChecks();
         if (args.Contains("--hit-reactions")) { Console.WriteLine("PASS: " + _assertions + " reaction assertions."); return; }
         StatTransferChecks();

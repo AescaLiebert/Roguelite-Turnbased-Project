@@ -20,7 +20,7 @@ namespace FightingAllstar.Core.Content
 
         public static int CoefficientFor(StatusRecipeDefinition recipe)
         {
-            if (recipe == null) return 0;
+            if (recipe == null || recipe.StructuralEntityMarker) return 0;
             var coefficient = CoefficientFor(recipe.Id);
             if (coefficient != 0) return coefficient;
             if (recipe.Tags != null) foreach (var tag in recipe.Tags)

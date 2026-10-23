@@ -77,11 +77,11 @@ namespace CharacterCreatorStudio.Checks
             DamageResult Resolve(DamagePolicy policy) => DamageResolver.Resolve(new DamagePacket {
                 BaseAmount = 100, Policy = policy }, attacker, defender, 10000, 1000, -1, -1);
             var legacy = new DamagePolicy { Family = DamageFamily.True, BypassShield = true,
-                IncomingDecreaseBp = 5000, FinalReductionBp = 5000, FlatReduction = 10 };
+                IncomingDecreaseBp = 5000, FinalReductionBp = 5000, DamageReductionBp = 1000 };
             Check(Resolve(legacy).CalculatedDamage == 130 && Resolve(legacy).ShieldLost == 0,
                 "null profiles preserve legacy True +30%, defenses/final reduction bypass and shield behavior");
             var explicitPolicy = new DamagePolicy { Family = DamageFamily.True,
-                IncomingDecreaseBp = 5000, FinalReductionBp = 5000, FlatReduction = 10 };
+                IncomingDecreaseBp = 5000, FinalReductionBp = 5000, DamageReductionBp = 1000 };
             var full = new DamageProfileDefinition { Id = "profile.true.explicit", ExplicitTrueDamage = true,
                 TrueDamageBonusBp = 2000, BypassDefense = true, BypassResistance = true,
                 BypassGenericReduction = true, BypassFinalReduction = true, BypassFlatReduction = true,
@@ -91,11 +91,11 @@ namespace CharacterCreatorStudio.Checks
                 "explicit True profile uses authored +20% and explicit bypass stages");
             var finite = new DamagePolicy { Family = DamageFamily.True,
                 BypassShield = true, BypassDefense = true, BypassResistance = true, BypassGenericReduction = true,
-                IncomingDecreaseBp = 5000, FinalReductionBp = 5000, FlatReduction = 10 };
+                IncomingDecreaseBp = 5000, FinalReductionBp = 5000, DamageReductionBp = 1000 };
             CombatPolicySystem.ApplyProfile(finite, new DamageProfileDefinition { ExplicitTrueDamage = true,
                 TrueDamageBonusBp = 0 });
-            Check(Resolve(finite).CalculatedDamage == 12 && Resolve(finite).HealthLost == 0 && Resolve(finite).ShieldLost == 12,
-                "explicit profile can opt into defense, generic/final/flat reduction and shields");
+            Check(Resolve(finite).CalculatedDamage == 20 && Resolve(finite).HealthLost == 0 && Resolve(finite).ShieldLost == 20,
+                "explicit profile can opt into defense, generic/normal/actual-final percentage reduction and shields");
             var copy = explicitPolicy.Clone(); copy.AuthoredProfile.TrueDamageBonusBp = 9900;
             Check(explicitPolicy.AuthoredProfile.TrueDamageBonusBp == 2000, "runtime damage profile clone owns its authored payload");
         }

@@ -140,9 +140,48 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 character.Skill1=a;character.Skill2=b;character.Ultimate=u;
                 var links=new SerializedObject(character);links.FindProperty("passiveDefinition").objectReferenceValue=p;links.ApplyModifiedPropertiesWithoutUndo();
                 var roundtrip=CharacterObjectCatalogBuilder.CreateDefinition(character);
-                if(GameplayHash(roundtrip)!=GameplayHash(definition))throw new InvalidOperationException("The native SO adapter cannot preserve this definition. Publishing was blocked.");
+                var expectedGameplay=StudioCompiler.GameplayProjection(definition);
+                var actualGameplay=StudioCompiler.GameplayProjection(roundtrip);
+                if(!JToken.DeepEquals(actualGameplay,expectedGameplay))
+                {
+                    var differences=new List<string>();
+                    DescribeGameplayDifferences(expectedGameplay,actualGameplay,"$",differences,8);
+                    throw new InvalidOperationException("The native SO adapter cannot preserve this definition. Publishing was blocked. First gameplay differences: " +
+                        (differences.Count==0 ? "canonical gameplay hashes differ." : string.Join("; ",differences)));
+                }
             }
             finally { foreach(var obj in new Object[]{character,a,b,u,p})Object.DestroyImmediate(obj); }
+        }
+        private static void DescribeGameplayDifferences(JToken expected,JToken actual,string path,List<string> differences,int limit)
+        {
+            if(differences.Count>=limit || JToken.DeepEquals(expected,actual))return;
+            if(expected is JObject expectedObject && actual is JObject actualObject)
+            {
+                foreach(var name in expectedObject.Properties().Select(p=>p.Name).Union(actualObject.Properties().Select(p=>p.Name),StringComparer.Ordinal).OrderBy(n=>n,StringComparer.Ordinal))
+                {
+                    if(differences.Count>=limit)return;
+                    DescribeGameplayDifferences(expectedObject.Property(name)?.Value,actualObject.Property(name)?.Value,path+"."+name,differences,limit);
+                }
+                return;
+            }
+            if(expected is JArray expectedArray && actual is JArray actualArray)
+            {
+                if(expectedArray.Count!=actualArray.Count)
+                {
+                    differences.Add(path+" length expected "+expectedArray.Count+" but got "+actualArray.Count);
+                    return;
+                }
+                for(var i=0;i<expectedArray.Count && differences.Count<limit;i++)
+                    DescribeGameplayDifferences(expectedArray[i],actualArray[i],path+"["+i+"]",differences,limit);
+                return;
+            }
+            differences.Add(path+" expected "+GameplayValue(expected)+" but got "+GameplayValue(actual));
+        }
+        private static string GameplayValue(JToken value)
+        {
+            if(value==null)return "<missing>";
+            var text=value.ToString(Formatting.None);
+            return text.Length<=120 ? text : text.Substring(0,117)+"...";
         }
         private static void Apply(CharacterObject character,SkillCardSO a,SkillCardSO b,UltimateCardSO ultimate,PassiveDefinitionSO passive,CharacterDefinition d,CharacterObject source,string hash)
         {
@@ -151,6 +190,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             data.FindProperty("definitionId").stringValue=d.Id;data.FindProperty("runtimeReady").boolValue=true;
             data.FindProperty("id").intValue=d.CategoryId;data.FindProperty("fighterName").stringValue=d.DisplayName;
             data.FindProperty("familyId").stringValue=d.FamilyId ?? "";data.FindProperty("seriesId").stringValue=d.SeriesId ?? "";data.FindProperty("role").stringValue=d.Role ?? "";
+            data.FindProperty("mainPhase").intValue=(int)d.MainPhase;data.FindProperty("subPhase").intValue=(int)d.SubPhase;
             var traits=data.FindProperty("traitIds");traits.arraySize=d.TraitIds.Count;for(var i=0;i<traits.arraySize;i++)traits.GetArrayElementAtIndex(i).stringValue=d.TraitIds[i];
             data.FindProperty("passiveDefinition").objectReferenceValue=passive;
             data.FindProperty("passiveSourceDescription").stringValue=d.PassiveSource?.Description ?? "";

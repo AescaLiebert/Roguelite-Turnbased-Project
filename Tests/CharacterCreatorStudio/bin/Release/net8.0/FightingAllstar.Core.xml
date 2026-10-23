@@ -146,6 +146,15 @@
         <member name="T:FightingAllstar.Core.Combat.CardEffectContext">
             <summary>Facts available to card and passive conditions. It contains IDs and resolved outcomes, never presentation state.</summary>
         </member>
+        <member name="F:FightingAllstar.Core.Combat.CardEffectContext.ActionTarget">
+            <summary>Original attack target, retained when a sequence operation applies to another recipient.</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Combat.CardEffectContext.ActionCritChanceBp">
+            <summary>Owner Crit Chance used for the critical hit that unlocked this sequence, before target resistance.</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Combat.CardEffectContext.ActionHitAttributeAdvantage">
+            <summary>The primary attack landed positive damage against an advantage target in this action.</summary>
+        </member>
         <member name="T:FightingAllstar.Core.Combat.CardEffectSystem">
             <summary>Resolves ordered recipe operations and ownership-aware conditions without mutating battle state.</summary>
         </member>
@@ -172,6 +181,9 @@
         </member>
         <member name="M:FightingAllstar.Core.Combat.CharacterPassiveRuntime.ChangePowerGauge(FightingAllstar.Core.Combat.BattleState,FightingAllstar.Core.Combat.FighterState,FightingAllstar.Core.Combat.FighterState,System.Int32,System.String,System.Boolean,System.Boolean)">
             <summary>Single gateway for effect-driven gauge changes. Positive passive refunds cannot be mistaken for card drains.</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Combat.CharacterPassiveRuntime.NotifyPowerGaugeChanged(FightingAllstar.Core.Combat.BattleState,FightingAllstar.Core.Combat.FighterState,FightingAllstar.Core.Combat.FighterState,System.Int32,System.Int32,System.String,System.Boolean,System.Boolean,System.String)">
+            <summary>Publishes a gauge change that was already applied by the card/gauge rules layer.</summary>
         </member>
         <member name="M:FightingAllstar.Core.Combat.CharacterPassiveRuntime.EmitInterceptFact(FightingAllstar.Core.Combat.BattleState,FightingAllstar.Core.Combat.PassiveFact)">
             <summary>Interception is synchronous; facts emitted by its commands retain the root queue and budget.</summary>
@@ -208,6 +220,9 @@
         </member>
         <member name="T:FightingAllstar.Core.Combat.LocalBattleSession">
             <summary>Development-only authority host. It is intentionally not an economy or run-reward service.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Combat.ImpactPresentationRules">
+            <summary>Presentation grouping only; authoritative event order stays intact.</summary>
         </member>
         <member name="T:FightingAllstar.Core.Combat.PassiveExecutionException">
             <summary>A bounded root failed. The caller must discard its working snapshot.</summary>
@@ -293,6 +308,12 @@
         <member name="T:FightingAllstar.Core.Content.StatBlock">
             <summary>All ratios are stored as basis points. 10,000 basis points equals 100%.</summary>
         </member>
+        <member name="F:FightingAllstar.Core.Content.DamagePolicy.DamageReductionBp">
+            <summary>Normal-formula percentage reduction after variance, before elemental multipliers. 100 bp = 1%.</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Content.DamagePolicy.FinalReductionBp">
+            <summary>Normal-formula percentage reduction after all multipliers, before the final floor and damage cap.</summary>
+        </member>
         <member name="T:FightingAllstar.Core.Content.EffectOperationDefinition">
             <summary>Non-recursive effect payload shared by root effects and sequence steps.</summary>
         </member>
@@ -307,6 +328,9 @@
         </member>
         <member name="F:FightingAllstar.Core.Content.EffectOperationDefinition.StatusApplyChanceBp">
             <summary>Authored status proc chance in basis points; 10000 is 100% and zero is 0%.</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Content.EffectOperationDefinition.StatusApplyChanceBonusStat">
+            <summary>Adds a fraction of the effect owner's current stat to the authored status proc chance.</summary>
         </member>
         <member name="F:FightingAllstar.Core.Content.EffectDefinition.AttributeAdvantageDamageBonusBp">
             <summary>Extra damage dealt when this card hits a target with attribute advantage, in basis points.</summary>
@@ -341,6 +365,9 @@
         <member name="M:FightingAllstar.Core.Content.StatusRecipeDefinition.NormalizePolarity">
             <summary>Preserves authored Neutral statuses and migrates legacy stance/healing buffs.</summary>
         </member>
+        <member name="F:FightingAllstar.Core.Content.DamageEffectRecipe.AfterActionFollowUp">
+            <summary>Explicit delayed follow-up; excluded from the triggering action's Final Spread.</summary>
+        </member>
         <member name="T:FightingAllstar.Core.Content.ElementalApplicationDefinition">
             <summary>Legacy serialized contact metadata. Only Element is used as a fallback; new content uses DamageElement.</summary>
         </member>
@@ -361,6 +388,9 @@
         </member>
         <member name="T:FightingAllstar.Core.Content.SnapshotJson">
             <summary>Serializes plain combat snapshots, including recursive effect-condition trees.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Content.SpreadDefinition">
+            <summary>Local formation splash. Overlapping origins use the largest contribution per recipient.</summary>
         </member>
         <member name="T:FightingAllstar.Core.Content.StandardCharacterPassives">
             <summary>Source-authored starter passives. Content mapping only; the resolver has no fighter-id branches.</summary>
@@ -433,6 +463,12 @@
         </member>
         <member name="T:FightingAllstar.Core.Studio.StudioPassiveEditing">
             <summary>Semantic import and ownership operations, independent of Unity and view controls.</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Studio.StudioPassiveEditing.UpgradeClarkRalfAttack(FightingAllstar.Core.Studio.StudioDocument)">
+            <summary>Replace Clark's timed Attack Up workaround with a family-gated continuous modifier.</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Studio.StudioPassiveEditing.UpgradeChizuruBlockReduction(FightingAllstar.Core.Studio.StudioDocument)">
+            <summary>Upgrades the shipped Chizuru block-status workaround in the editable rule graph.</summary>
         </member>
         <member name="T:FightingAllstar.Core.Studio.StudioPassiveView">
             <summary>Pure presentation projections. The same projection drives initial and live summaries.</summary>

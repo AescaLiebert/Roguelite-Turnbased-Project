@@ -102,7 +102,8 @@ namespace FightingAllstar.Core.Content
         private static void ValidateAddedOperation(string source, EffectOperationDefinition effect, List<string> errors)
         {
             // Preserve existing legacy validation while applying the new contracts to ordinary cards too.
-            if (effect.Kind == EffectKind.Summon || effect.Summon != null) ValidateEffect(source, effect, errors);
+            if (effect.Kind == EffectKind.Summon || effect.Kind == EffectKind.TransferStats || effect.Summon != null ||
+                effect.Kind == EffectKind.ApplyStatus && effect.StatusRecipe?.StructuralEntityMarker == true) ValidateEffect(source, effect, errors);
             else ValidateSourceLayers(source, effect, errors);
         }
 
@@ -152,6 +153,10 @@ namespace FightingAllstar.Core.Content
                 errors.Add(source + ": gauge change must be -5 through 5.");
             if (effect.Kind == EffectKind.ModifyCardRank && (effect.Magnitude == 0 || effect.Magnitude < -2 || effect.Magnitude > 2))
                 errors.Add(source + ": rank change must be -2, -1, 1 or 2.");
+            if (effect.Kind == EffectKind.TransferStats)
+                foreach (var error in EffectRecipeValidator.ValidateStatTransfer(effect.StatTransfer)) errors.Add(source + ": " + error);
+            else if (EffectRecipeValidator.IsStatTransferConfigured(effect.StatTransfer))
+                errors.Add(source + ": a stat-transfer recipe requires the TransferStats operation kind.");
         }
 
         private static void ValidateOverrides(string owner, List<AbilityValueOverride> values,

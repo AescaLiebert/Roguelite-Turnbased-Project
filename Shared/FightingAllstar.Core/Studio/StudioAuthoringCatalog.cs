@@ -17,7 +17,7 @@ namespace FightingAllstar.Core.Studio
         public static IReadOnlyList<CardEffectOperationKind> Operations => new[] {
             CardEffectOperationKind.Damage, CardEffectOperationKind.ApplyStatus, CardEffectOperationKind.RemoveStatus,
             CardEffectOperationKind.Cleanse, CardEffectOperationKind.Heal, CardEffectOperationKind.ChangePowerGauge,
-            CardEffectOperationKind.ModifyCardRank, CardEffectOperationKind.Summon }.ToList().AsReadOnly();
+            CardEffectOperationKind.ModifyCardRank, CardEffectOperationKind.Summon, CardEffectOperationKind.ReduceCurrentDamage }.ToList().AsReadOnly();
 
         public static string Summary(StudioActionNode node)
         {
@@ -28,8 +28,12 @@ namespace FightingAllstar.Core.Studio
                 var command = node.Command;
                 if (command == null) return "Missing command";
                 if (command.Kind == PassiveCommandKind.ExecuteEffect)
+                {
+                    if (command.Effect?.Kind == CardEffectOperationKind.ReduceCurrentDamage)
+                        return "Reduce current damage · " + (command.Effect.Magnitude / 100m).ToString("0.##", System.Globalization.CultureInfo.InvariantCulture) + "% · qualifying hit only";
                     return command.Effect?.Kind + " → " + command.Effect?.Target + " · " +
                         (string.IsNullOrEmpty(node.AmountParameterId) ? (command.Effect?.Magnitude ?? 0).ToString() : node.AmountParameterId);
+                }
                 return command.Kind + " · " + command.CounterKey + " · " +
                     (string.IsNullOrEmpty(node.AmountParameterId) ? command.Amount.ToString() : node.AmountParameterId);
             }

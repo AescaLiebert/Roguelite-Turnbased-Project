@@ -35,6 +35,7 @@ namespace FightingAllstar.Contracts.Projections
         public string MarkerStatusInstanceId;
         public string Name;
         public string Category;
+        public string Placement;
         public string PresentationKey;
         public string Side;
         public long SpawnOrder;
@@ -127,6 +128,10 @@ namespace FightingAllstar.Contracts.Projections
     [Serializable]
     public sealed class BattleEventView
     {
+        public long ImpactBatchId;
+        public string ImpactOriginId;
+        public long SpreadBasisAmount;
+        public string DamageFamily;
         public BattleEntityView Entity;
         public string EntityId;
         public string EntityOwnerFighterId;

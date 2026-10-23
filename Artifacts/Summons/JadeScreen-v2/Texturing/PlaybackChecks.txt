@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "ownersChecked": 12,
+  "usableWidth": 13.44,
+  "playerPosition": "(1.79, 0.00, -3.65)",
+  "opponentPosition": "(1.79, 0.00, 3.65)",
+  "invariants": [
+    "owner-independent",
+    "all-three-slots",
+    "owner-offset-ignored",
+    "no-turning",
+    "fixed-after-death-and-promotion",
+    "opposing-teams",
+    "rotated-authored-anchor",
+    "sparse-slot-inference",
+    "initial-reserves-excluded",
+    "native-cross-owner-cross-category-replacement",
+    "replacement-cancels-action-wait",
+    "owner-summons-and-enemy-screen-preserved",
+    "capacity-only-no-text"
+  ]
+}
+PASS: interleaved completion clocks, windup/recovery gates, nonblocking absorption, capacity fill, Skip/rebuild, owner removal, and no text. Frames: windup=29, recovery=19, absorption=0

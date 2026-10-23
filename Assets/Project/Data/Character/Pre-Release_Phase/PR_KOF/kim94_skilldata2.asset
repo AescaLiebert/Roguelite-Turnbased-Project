@@ -32,11 +32,16 @@ MonoBehaviour:
         BypassFinalReduction: 0
         BypassFlatReduction: 0
         BypassShield: 0
+        BypassConstruct: 0
         BypassDamageCap: 0
         BypassFatalSave: 0
       Explosion: 0
       ConsumeTargetRecipeId: 
       DamagePerConsumedStackBp: 0
+      SourceStackRecipeId: 
+      SourceStackDamageBp: 0
+      SourceStackDotScaleBp: 0
+      ConsumeSourceStacks: 0
       OnKillSelfHealMaxHealthBp: 0
       DamageElement: 0
       ElementalApplication:
@@ -49,6 +54,10 @@ MonoBehaviour:
         Range: 0
         Reaction: 0
         ReactionTiming: 0
+      Spread:
+        Timing: 0
+        RatioBp: 0
+        IncludeAdditionalDamage: 0
       Id: 
       Kind: 0
       Family: 0
@@ -60,13 +69,24 @@ MonoBehaviour:
       KeywordId: 
       Conditions: []
       StatusRecipe:
+        StructuralEntityMarker: 0
         PowerGaugeGainBp: 0
         EndTurnPowerGaugeLoss: 0
         PhysicalDamageReceivedBp: 0
         SourceOnlyDamageReductionBp: 0
         SkipApplyingTurnEnd: 0
         NaturalExpiryAttack:
+          Spread:
+            Timing: 0
+            RatioBp: 0
+            IncludeAdditionalDamage: 0
+          Attack:
+            HitCount: 1
+            Range: 0
+            Reaction: 0
+            ReactionTiming: 0
           Element: 0
+          DamageBonusBp: 0
           AttackCoefficientBp: 0
           ReceivedDamageCoefficientBp: 0
           Explosion: 0
@@ -75,7 +95,17 @@ MonoBehaviour:
           StatusStackCount: 1
           SelfHealDamageBp: 0
         Retaliation:
+          Spread:
+            Timing: 0
+            RatioBp: 0
+            IncludeAdditionalDamage: 0
+          Attack:
+            HitCount: 1
+            Range: 0
+            Reaction: 0
+            ReactionTiming: 0
           Element: 0
+          DamageBonusBp: 0
           AttackCoefficientBp: 0
           ReceivedDamageCoefficientBp: 0
           Explosion: 0
@@ -129,6 +159,10 @@ MonoBehaviour:
         CounterTarget: 1
         CounterConditions: []
         CounterEffect:
+          Spread:
+            Timing: 0
+            RatioBp: 0
+            IncludeAdditionalDamage: 0
           Attack:
             HitCount: 1
             Range: 0
@@ -161,6 +195,8 @@ MonoBehaviour:
       StatusStackCount: 1
       StatusPotencyBp: 0
       StatusApplyChanceBp: 10000
+      StatusApplyChanceBonusStat: 7
+      StatusApplyChanceBonusCoefficientBp: 0
       HealValue:
         Source: 0
         FixedAmount: 0
@@ -189,11 +225,16 @@ MonoBehaviour:
         BypassFinalReduction: 0
         BypassFlatReduction: 0
         BypassShield: 0
+        BypassConstruct: 0
         BypassDamageCap: 0
         BypassFatalSave: 0
       Explosion: 0
       ConsumeTargetRecipeId: 
       DamagePerConsumedStackBp: 0
+      SourceStackRecipeId: 
+      SourceStackDamageBp: 0
+      SourceStackDotScaleBp: 0
+      ConsumeSourceStacks: 0
       OnKillSelfHealMaxHealthBp: 0
       DamageElement: 0
       ElementalApplication:
@@ -206,6 +247,10 @@ MonoBehaviour:
         Range: 0
         Reaction: 0
         ReactionTiming: 0
+      Spread:
+        Timing: 0
+        RatioBp: 0
+        IncludeAdditionalDamage: 0
       Id: 
       Kind: 0
       Family: 0
@@ -217,13 +262,24 @@ MonoBehaviour:
       KeywordId: 
       Conditions: []
       StatusRecipe:
+        StructuralEntityMarker: 0
         PowerGaugeGainBp: 0
         EndTurnPowerGaugeLoss: 0
         PhysicalDamageReceivedBp: 0
         SourceOnlyDamageReductionBp: 0
         SkipApplyingTurnEnd: 0
         NaturalExpiryAttack:
+          Spread:
+            Timing: 0
+            RatioBp: 0
+            IncludeAdditionalDamage: 0
+          Attack:
+            HitCount: 1
+            Range: 0
+            Reaction: 0
+            ReactionTiming: 0
           Element: 0
+          DamageBonusBp: 0
           AttackCoefficientBp: 0
           ReceivedDamageCoefficientBp: 0
           Explosion: 0
@@ -232,7 +288,17 @@ MonoBehaviour:
           StatusStackCount: 1
           SelfHealDamageBp: 0
         Retaliation:
+          Spread:
+            Timing: 0
+            RatioBp: 0
+            IncludeAdditionalDamage: 0
+          Attack:
+            HitCount: 1
+            Range: 0
+            Reaction: 0
+            ReactionTiming: 0
           Element: 0
+          DamageBonusBp: 0
           AttackCoefficientBp: 0
           ReceivedDamageCoefficientBp: 0
           Explosion: 0
@@ -286,6 +352,10 @@ MonoBehaviour:
         CounterTarget: 1
         CounterConditions: []
         CounterEffect:
+          Spread:
+            Timing: 0
+            RatioBp: 0
+            IncludeAdditionalDamage: 0
           Attack:
             HitCount: 1
             Range: 0
@@ -318,6 +388,8 @@ MonoBehaviour:
       StatusStackCount: 1
       StatusPotencyBp: 0
       StatusApplyChanceBp: 10000
+      StatusApplyChanceBonusStat: 7
+      StatusApplyChanceBonusCoefficientBp: 0
       HealValue:
         Source: 0
         FixedAmount: 0
@@ -346,11 +418,16 @@ MonoBehaviour:
         BypassFinalReduction: 0
         BypassFlatReduction: 0
         BypassShield: 0
+        BypassConstruct: 0
         BypassDamageCap: 0
         BypassFatalSave: 0
       Explosion: 0
       ConsumeTargetRecipeId: 
       DamagePerConsumedStackBp: 0
+      SourceStackRecipeId: 
+      SourceStackDamageBp: 0
+      SourceStackDotScaleBp: 0
+      ConsumeSourceStacks: 0
       OnKillSelfHealMaxHealthBp: 0
       DamageElement: 0
       ElementalApplication:
@@ -363,6 +440,10 @@ MonoBehaviour:
         Range: 0
         Reaction: 0
         ReactionTiming: 0
+      Spread:
+        Timing: 0
+        RatioBp: 0
+        IncludeAdditionalDamage: 0
       Id: 
       Kind: 0
       Family: 0
@@ -374,13 +455,24 @@ MonoBehaviour:
       KeywordId: 
       Conditions: []
       StatusRecipe:
+        StructuralEntityMarker: 0
         PowerGaugeGainBp: 0
         EndTurnPowerGaugeLoss: 0
         PhysicalDamageReceivedBp: 0
         SourceOnlyDamageReductionBp: 0
         SkipApplyingTurnEnd: 0
         NaturalExpiryAttack:
+          Spread:
+            Timing: 0
+            RatioBp: 0
+            IncludeAdditionalDamage: 0
+          Attack:
+            HitCount: 1
+            Range: 0
+            Reaction: 0
+            ReactionTiming: 0
           Element: 0
+          DamageBonusBp: 0
           AttackCoefficientBp: 0
           ReceivedDamageCoefficientBp: 0
           Explosion: 0
@@ -389,7 +481,17 @@ MonoBehaviour:
           StatusStackCount: 1
           SelfHealDamageBp: 0
         Retaliation:
+          Spread:
+            Timing: 0
+            RatioBp: 0
+            IncludeAdditionalDamage: 0
+          Attack:
+            HitCount: 1
+            Range: 0
+            Reaction: 0
+            ReactionTiming: 0
           Element: 0
+          DamageBonusBp: 0
           AttackCoefficientBp: 0
           ReceivedDamageCoefficientBp: 0
           Explosion: 0
@@ -443,6 +545,10 @@ MonoBehaviour:
         CounterTarget: 1
         CounterConditions: []
         CounterEffect:
+          Spread:
+            Timing: 0
+            RatioBp: 0
+            IncludeAdditionalDamage: 0
           Attack:
             HitCount: 1
             Range: 0
@@ -475,6 +581,8 @@ MonoBehaviour:
       StatusStackCount: 1
       StatusPotencyBp: 0
       StatusApplyChanceBp: 10000
+      StatusApplyChanceBonusStat: 7
+      StatusApplyChanceBonusCoefficientBp: 0
       HealValue:
         Source: 0
         FixedAmount: 0
@@ -488,13 +596,13 @@ MonoBehaviour:
       Batches: []
       Sequence: []
   studioSchema: 1
-  studioDefinitionJson: "{\"Id\":\"fighter.pre-release.kim94.skill.2\",\"Slot\":2,\"Category\":0,\"TargetScope\":1,\"SourceTarget\":\"SelectedEnemy\",\"SourceType\":\"Attack\",\"SourceEffectTags\":null,\"Ranks\":[{\"Rank\":1,\"HasCardKind\":true,\"Category\":0,\"TargetScope\":1,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":2,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Id\":\"fighter.pre-release.kim94.skill2.damage-heal.r1\",\"Kind\":2,\"Family\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"HealValue\":{\"Source\":1,\"FixedAmount\":0,\"CoefficientBp\":4000,\"MaximumAmount\":2147483647,\"IsConfigured\":true},\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":0,\"DamageHitCount\":1}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Id\":\"fighter.pre-release.kim94.skill2.damage.r1\",\"Kind\":0,\"Family\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":25000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":1,\"DamageHitCount\":1},\"DescriptionKey\":null,\"Description\":\"250%
+  studioDefinitionJson: "{\"Id\":\"fighter.pre-release.kim94.skill.2\",\"Slot\":2,\"Category\":0,\"TargetScope\":3,\"DamageAnimation\":{\"HitCount\":2,\"Range\":0,\"Reaction\":4,\"ReactionTiming\":0,\"ResolvedHitCount\":2},\"SourceTarget\":\"SelectedEnemy\",\"SourceType\":\"Attack\",\"SourceEffectTags\":null,\"Ranks\":[{\"Rank\":1,\"HasCardKind\":false,\"Category\":0,\"TargetScope\":3,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":2,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.kim94.skill2.damage-heal.r1\",\"Kind\":2,\"Family\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":{\"Source\":1,\"FixedAmount\":0,\"CoefficientBp\":4000,\"MaximumAmount\":2147483647,\"IsConfigured\":true},\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":0,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":2,\"Range\":0,\"Reaction\":4,\"ReactionTiming\":0,\"ResolvedHitCount\":2},\"Spread\":null,\"Id\":\"fighter.pre-release.kim94.skill2.damage.r1\",\"Kind\":0,\"Family\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":13000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":2,\"Summon\":null},\"DescriptionKey\":null,\"Description\":\"250%
     \u0E1F\u0E37\u0E49\u0E19\u0E1F\u0E39\u0E40\u0E25\u0E37\u0E2D\u0E14\u0E15\u0E32\u0E21\u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48\u0E2A\u0E23\u0E49\u0E32\u0E07
     40%\",\"SourceDescription\":\"250% \u0E1F\u0E37\u0E49\u0E19\u0E1F\u0E39\u0E40\u0E25\u0E37\u0E2D\u0E14\u0E15\u0E32\u0E21\u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48\u0E2A\u0E23\u0E49\u0E32\u0E07
-    40%\",\"Provenance\":0,\"Wording\":null},{\"Rank\":2,\"HasCardKind\":true,\"Category\":0,\"TargetScope\":1,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":2,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Id\":\"fighter.pre-release.kim94.skill2.damage-heal.r2\",\"Kind\":2,\"Family\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"HealValue\":{\"Source\":1,\"FixedAmount\":0,\"CoefficientBp\":4000,\"MaximumAmount\":2147483647,\"IsConfigured\":true},\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":0,\"DamageHitCount\":1}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Id\":\"fighter.pre-release.kim94.skill2.damage.r2\",\"Kind\":0,\"Family\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":25000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":1,\"DamageHitCount\":1},\"DescriptionKey\":null,\"Description\":\"250%
+    40%\",\"Provenance\":0,\"Wording\":null},{\"Rank\":2,\"HasCardKind\":false,\"Category\":0,\"TargetScope\":3,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":2,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.kim94.skill2.damage-heal.r2\",\"Kind\":2,\"Family\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":{\"Source\":1,\"FixedAmount\":0,\"CoefficientBp\":4000,\"MaximumAmount\":2147483647,\"IsConfigured\":true},\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":0,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":2,\"Range\":0,\"Reaction\":4,\"ReactionTiming\":0,\"ResolvedHitCount\":2},\"Spread\":null,\"Id\":\"fighter.pre-release.kim94.skill2.damage.r2\",\"Kind\":0,\"Family\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":19500,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":2,\"Summon\":null},\"DescriptionKey\":null,\"Description\":\"250%
     \u0E1F\u0E37\u0E49\u0E19\u0E1F\u0E39\u0E40\u0E25\u0E37\u0E2D\u0E14\u0E15\u0E32\u0E21\u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48\u0E2A\u0E23\u0E49\u0E32\u0E07
     40%\",\"SourceDescription\":\"250% \u0E1F\u0E37\u0E49\u0E19\u0E1F\u0E39\u0E40\u0E25\u0E37\u0E2D\u0E14\u0E15\u0E32\u0E21\u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48\u0E2A\u0E23\u0E49\u0E32\u0E07
-    40%\",\"Provenance\":0,\"Wording\":null},{\"Rank\":3,\"HasCardKind\":true,\"Category\":0,\"TargetScope\":1,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":2,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Id\":\"fighter.pre-release.kim94.skill2.damage-heal.r3\",\"Kind\":2,\"Family\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"HealValue\":{\"Source\":1,\"FixedAmount\":0,\"CoefficientBp\":4000,\"MaximumAmount\":2147483647,\"IsConfigured\":true},\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":0,\"DamageHitCount\":1}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Id\":\"fighter.pre-release.kim94.skill2.damage.r3\",\"Kind\":0,\"Family\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":25000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":1,\"DamageHitCount\":1},\"DescriptionKey\":null,\"Description\":\"250%
+    40%\",\"Provenance\":0,\"Wording\":null},{\"Rank\":3,\"HasCardKind\":false,\"Category\":0,\"TargetScope\":3,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":2,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.kim94.skill2.damage-heal.r3\",\"Kind\":2,\"Family\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":{\"Source\":1,\"FixedAmount\":0,\"CoefficientBp\":4000,\"MaximumAmount\":2147483647,\"IsConfigured\":true},\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":0,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":2,\"Range\":0,\"Reaction\":4,\"ReactionTiming\":0,\"ResolvedHitCount\":2},\"Spread\":null,\"Id\":\"fighter.pre-release.kim94.skill2.damage.r3\",\"Kind\":0,\"Family\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":32500,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":2,\"Summon\":null},\"DescriptionKey\":null,\"Description\":\"250%
     \u0E1F\u0E37\u0E49\u0E19\u0E1F\u0E39\u0E40\u0E25\u0E37\u0E2D\u0E14\u0E15\u0E32\u0E21\u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48\u0E2A\u0E23\u0E49\u0E32\u0E07
     40%\",\"SourceDescription\":\"250% \u0E1F\u0E37\u0E49\u0E19\u0E1F\u0E39\u0E40\u0E25\u0E37\u0E2D\u0E14\u0E15\u0E32\u0E21\u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48\u0E2A\u0E23\u0E49\u0E32\u0E07
     40%\",\"Provenance\":0,\"Wording\":null}],\"Variants\":[],\"ValueOverrides\":[]}"

@@ -4,6 +4,7 @@ using System.Collections.Generic;
 namespace FightingAllstar.Core.Content
 {
     public enum BattleEntityCategory { Summon, GeoConstruct }
+    public enum BattleEntityPlacement { OwnerRelativeFixed, OwnerFormationFollow, TeamFrontFixed }
     public enum BattleEntityRemovalCause { Expired, CapacityDepleted, OwnerDefeated, Replaced, BattleEnded, ScriptedLifecycle }
 
     /// <summary>Authoritative battle-local object content. Presentation never supplies combat behavior.</summary>
@@ -15,6 +16,8 @@ namespace FightingAllstar.Core.Content
         public string NameKey;
         public string PresentationKey;
         public BattleEntityCategory Category;
+        // TeamFrontFixed occupies the one shared entity slot on its owning team.
+        public BattleEntityPlacement Placement;
         public int Duration = 2;
         public StatusRecipeDefinition MarkerRecipe;
         public TriggeredElementalAttackDefinition TurnEndAttack;
@@ -50,6 +53,7 @@ namespace FightingAllstar.Core.Content
             if (SchemaVersion != 1) errors.Add("Unsupported summon definition schema version.");
             if (string.IsNullOrWhiteSpace(Id)) errors.Add("A summon requires a stable definition id.");
             if (!Enum.IsDefined(typeof(BattleEntityCategory), Category)) errors.Add("Invalid entity category.");
+            if (!Enum.IsDefined(typeof(BattleEntityPlacement), Placement)) errors.Add("Invalid entity placement.");
             if (Duration <= 0) errors.Add("A summon requires a positive owner-turn lifetime.");
             if (CapacityCoefficientBp < 0 || !Enum.IsDefined(typeof(StatId), CapacitySourceStat)) errors.Add("Invalid construct capacity formula.");
             if (MarkerRecipe != null && string.IsNullOrWhiteSpace(MarkerRecipe.Id)) errors.Add("A marker requires a stable recipe id.");

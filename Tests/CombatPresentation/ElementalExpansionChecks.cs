@@ -256,7 +256,7 @@ internal static partial class BattlePlaybackChecks
             snapshot:new StatusSnapshot { SourceAttack=123 });
         var before=SnapshotJson.Serialize(legacy);
         Check(BattleEngine.TryResolvePlan(legacy,new PlanDraft(legacy).BuildPlan("multiplier-migration"),out var updated,out var migrationError),migrationError);
-        Check(updated.ElementalRules.ContentVersion=="elemental-auras-v6" && updated.ElementalRules.ReactionDamageCap==1234 &&
+        Check(updated.ElementalRules.ContentVersion==ElementalRuleSet.CurrentContentVersion && updated.ElementalRules.ReactionDamageCap==1234 &&
             updated.ElementalRules.Reactions.Any(r=>r.Id==ElementalReactionId.Shatter && r.AttackCoefficientBp==30000) &&
             updated.ElementalRules.Reactions.Where(r=>r.Id==ElementalReactionId.Overload).Select(r=>r.AttackCoefficientBp).OrderBy(n=>n).SequenceEqual(new[] { 17777,20000 }) &&
             updated.ElementalRules.Reactions.Where(r=>r.Id==ElementalReactionId.Superconduct).All(r=>r.AttackCoefficientBp==15000) &&

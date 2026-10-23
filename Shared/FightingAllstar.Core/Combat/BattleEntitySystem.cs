@@ -43,7 +43,7 @@ namespace FightingAllstar.Core.Combat
         public static BattleEntityInstance CreateOrReplace(BattleState state, FighterState owner,
             BattleEntityDefinition definition, string rootActionId = null)
         {
-            if (state == null || owner == null || !owner.IsAlive || owner.Health <= 0 || definition == null ||
+            if (state == null || owner == null || string.IsNullOrWhiteSpace(owner.Id) || !owner.IsAlive || owner.Health <= 0 || definition == null ||
                 state.Winner.HasValue || state.IsDraw || state.Phase == BattlePhase.Complete) return null;
             if (!ReferenceEquals(state.Team(owner.Side).FindFighter(owner.Id), owner)) return null;
             var errors = definition.Validate();
@@ -71,7 +71,9 @@ namespace FightingAllstar.Core.Combat
             marker.NaturalExpiryAttack = null;
             marker.Retaliation = null;
             foreach (var previous in new List<BattleEntityInstance>(state.Entities))
-                if (previous.OwnerFighterId == owner.Id && previous.Definition?.Id == definition.Id)
+                if ((previous.OwnerFighterId == owner.Id && previous.Definition?.Id == definition.Id) ||
+                    (definition.Placement == BattleEntityPlacement.TeamFrontFixed && previous.Side == owner.Side &&
+                        previous.Definition?.Placement == BattleEntityPlacement.TeamFrontFixed))
                     Remove(state, previous.Id, BattleEntityRemovalCause.Replaced, rootActionId);
             var sequence = ++state.EntitySequence;
             var id = state.MatchId + ":entity:" + sequence;
@@ -156,6 +158,7 @@ namespace FightingAllstar.Core.Combat
             var entityIds = new HashSet<string>(StringComparer.Ordinal);
             var markerIds = new HashSet<string>(StringComparer.Ordinal);
             var ownerDefinitions = new HashSet<string>(StringComparer.Ordinal);
+            var teamFrontSlots = new HashSet<TeamSide>();
             foreach (var entity in state.Entities)
             {
                 if (entity == null || string.IsNullOrWhiteSpace(entity.Id) || !entityIds.Add(entity.Id) ||
@@ -163,10 +166,13 @@ namespace FightingAllstar.Core.Combat
                     entity.Definition == null || entity.Definition.Validate().Count != 0 ||
                     !ownerDefinitions.Add(entity.OwnerFighterId + "::" + entity.Definition.Id))
                     throw new InvalidOperationException("Invalid or duplicate persisted battle entity.");
+                if (entity.Definition.Placement == BattleEntityPlacement.TeamFrontFixed && !teamFrontSlots.Add(entity.Side))
+                    throw new InvalidOperationException("Only one persisted TeamFrontFixed entity can occupy each team slot.");
                 var owner = FindOwner(state, entity);
                 var marker = owner?.Statuses?.Instances?.Find(s => s.InstanceId == entity.MarkerStatusInstanceId);
                 if (owner == null || !owner.IsAlive || owner.Health <= 0 || owner.Side != entity.Side || marker == null || marker.EntityInstanceId != entity.Id ||
                     marker.SourceFighterId != owner.Id || marker.TargetFighterId != owner.Id || marker.Recipe?.StructuralEntityMarker != true ||
+                    marker.Recipe.Behavior != StatusBehavior.None || marker.Recipe.PeriodicDamage != null || marker.Recipe.PeriodicHealing != null ||
                     marker.Recipe.Color != StatusColor.Grey || marker.Recipe.Polarity != StatusPolarity.Buff || marker.RemainingDuration <= 0 ||
                     marker.Recipe.DurationClock != StatusDurationClock.TargetTurnEnd || marker.Recipe.BreakRule != StatusBreakRule.OnSourceDefeated ||
                     marker.Recipe.Stacking != StatusStackingPolicy.ReplaceAlways || marker.Recipe.Identity != StatusIdentityScope.RecipeAndSource ||

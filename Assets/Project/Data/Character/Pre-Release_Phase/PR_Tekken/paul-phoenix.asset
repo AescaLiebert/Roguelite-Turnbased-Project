@@ -16,6 +16,8 @@ MonoBehaviour:
   runtimeReady: 1
   familyId: family.paul-phoenix
   seriesId: series.tekken
+  mainPhase: 2
+  subPhase: 5
   role: 
   traitIds:
   - trait.male
@@ -32,7 +34,7 @@ MonoBehaviour:
   passiveRestriction: 0
   passiveDefinition: {fileID: 11400000, guid: ea1bef70b7c60464cb3f8c351453704e, type: 2}
   studioSchema: 1
-  studioMetadataJson: "{\"CategoryId\":9126,\"SchemaVersion\":1,\"RuntimeReady\":true,\"Id\":\"fighter.pre-release.paul-phoenix\",\"SourceId\":\"pre-release-character.csv#row-27\",\"SourceRecord\":27,\"DisplayName\":\"Paul
+  studioMetadataJson: "{\"CategoryId\":2427,\"MainPhase\":2,\"SubPhase\":5,\"SchemaVersion\":1,\"RuntimeReady\":true,\"Id\":\"fighter.pre-release.paul-phoenix\",\"SourceId\":\"pre-release-character.csv#row-27\",\"SourceRecord\":27,\"DisplayName\":\"Paul
     Phoenix\",\"FamilyId\":\"family.paul-phoenix\",\"Role\":\"\",\"SeriesId\":\"series.tekken\",\"AttributeId\":\"attribute.green\",\"RarityId\":\"rarity.ssr\",\"TraitIds\":[\"trait.male\",\"trait.tekken\"],\"BaseStats\":{\"Attack\":520,\"Defense\":350,\"MaxHealth\":6500,\"CombatClass\":3710,\"HasDerivedCombatClass\":false,\"CombatClassReferenceValue\":0,\"CombatClassFlatBonus\":0,\"CombatClassReferenceScore\":0,\"CombatClassGrowthScore\":0,\"PierceBp\":7000,\"ResistanceBp\":2500,\"RegenerationBp\":1000,\"CritChanceBp\":1000,\"CritDamageBp\":13000,\"CritResistanceBp\":1500,\"CritDefenseBp\":1500,\"RecoveryBp\":12000,\"BlockChanceBp\":1000,\"BlockPowerBp\":1000,\"LifeStealBp\":500,\"EvadeBp\":0,\"PerceptionBp\":10000,\"ControlBp\":10000,\"AvoidanceBp\":10000,\"ReflectDamageBp\":0,\"DamageOverTimeDealtBp\":0,\"DamageDealtBp\":0,\"AdditionalDamageDealtBp\":0,\"ElementalModifiers\":[]},\"StatGrowth\":{\"AttackBp\":100,\"DefenseBp\":100,\"HealthBp\":100,\"CombatClassBp\":0},\"ArtifactLoadout\":[],\"Skills\":[],\"PassiveId\":\"fighter.pre-release.paul-phoenix.passive\",\"PassiveSource\":{\"SourceType\":\"\",\"Description\":\"\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2A\u0E01\u0E34\u0E25\u0E15\u0E35\u0E40\u0E14\u0E35\u0E48\u0E22\u0E27
     50% \u0E40\u0E21\u0E37\u0E48\u0E2D\u0E42\u0E08\u0E21\u0E15\u0E35\u0E28\u0E31\u0E15\u0E23\u0E39\u0E15\u0E31\u0E27\u0E40\u0E14\u0E34\u0E21\u0E43\u0E19\u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\u0E40\u0E14\u0E35\u0E22\u0E27\u0E01\u0E31\u0E19
     \u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E08\u0E32\u0E01 Max HP 16% \u0E1F\u0E37\u0E49\u0E19\u0E1F\u0E39\u0E40\u0E25\u0E37\u0E2D\u0E14\u0E15\u0E19\u0E40\u0E2D\u0E07
@@ -97,7 +99,7 @@ MonoBehaviour:
     value\",\"Color\":\"#FFD580\",\"Bold\":true,\"Italic\":false}],\"Snippets\":[{\"Id\":\"snippet.opening-gauge\",\"Name\":\"\",\"Category\":\"Wording\",\"UsageNotes\":\"\",\"Revision\":1,\"Inputs\":[{\"Id\":\"amount\",\"Kind\":0},{\"Id\":\"resource\",\"Kind\":1}],\"Templates\":[{\"Locale\":\"en\",\"Text\":\"At
     battle start, active allies gain {{value:$amount|integer}} {{term:$resource}}.\"},{\"Locale\":\"th\",\"Text\":\"\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E40\u0E23\u0E34\u0E48\u0E21\u0E15\u0E48\u0E2D\u0E2A\u0E39\u0E49
     \u0E40\u0E1E\u0E34\u0E48\u0E21{{term:$resource}} {{value:$amount|integer}} \u0E08\u0E38\u0E14\u0E43\u0E2B\u0E49\u0E1E\u0E31\u0E19\u0E18\u0E21\u0E34\u0E15\u0E23\u0E17\u0E35\u0E48\u0E2D\u0E22\u0E39\u0E48\u0E43\u0E19\u0E2A\u0E19\u0E32\u0E21\u0E41\u0E25\u0E30\u0E22\u0E31\u0E07\u0E21\u0E35\u0E0A\u0E35\u0E27\u0E34\u0E15\"}]}]}"
-  id: 9126
+  id: 2427
   fighterName: Paul Phoenix
   fighterPic: {fileID: 21300000, guid: 7236902187914fd4aaaf9ae6f3480081, type: 3}
   fighterIcon: {fileID: 21300000, guid: 7236902187914fd4aaaf9ae6f3480081, type: 3}

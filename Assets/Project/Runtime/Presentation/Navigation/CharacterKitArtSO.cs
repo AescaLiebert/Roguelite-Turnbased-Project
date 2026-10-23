@@ -37,27 +37,21 @@ namespace FightingAllstar.Presentation.Navigation
             };
         }
 
-        public IEnumerable<(Sprite icon, string label)> PassiveConditions(string sourceType, string restriction = null, IEnumerable<PassiveGate> availability = null)
+        public IEnumerable<(Sprite icon, string label)> PassiveConditions(string sourceType, string restriction = null)
         {
-            var gates = availability?.Where(g => g != null).ToArray();
-            if (gates != null && gates.Length == 0) yield break;
-            if (gates?.Length > 0)
-            {
-                if (gates.Any(g => g.Presence == PassivePresence.LivingActive || g.Presence == PassivePresence.LivingRoster)) yield return (passiveOnField, "On-Field");
-                if (gates.Any(g => g.Presence == PassivePresence.LivingReserve || g.Presence == PassivePresence.LivingRoster)) yield return (passiveSub, "Off-Field");
-                var modes = gates.Aggregate((BattleModeMask)0, (mask, gate) => mask | gate.Modes);
-                if (modes == BattleModeMask.PvP) yield return (passivePvp, "PVP only");
-                else if (modes == BattleModeMask.PvE) yield return (passivePve, "PVE only");
-                else yield return (passiveAll, "All battle modes");
-                yield break;
-            }
-            var source = sourceType ?? string.Empty;
-            if (source.IndexOf("SUB", StringComparison.OrdinalIgnoreCase) >= 0 || source.IndexOf("Off-Field", StringComparison.OrdinalIgnoreCase) >= 0) yield return (passiveSub, "Off-Field");
-            else if (source.IndexOf("On-Field", StringComparison.OrdinalIgnoreCase) >= 0) yield return (passiveOnField, "Active on the field");
-            if (string.Equals(restriction, "PVP", StringComparison.OrdinalIgnoreCase)) source = "PVP";
-            else if (string.Equals(restriction, "PVE", StringComparison.OrdinalIgnoreCase)) source = "PVE";
-            if (source.IndexOf("PVP", StringComparison.OrdinalIgnoreCase) >= 0) yield return (passivePvp, "PVP only");
-            else if (source.IndexOf("PVE", StringComparison.OrdinalIgnoreCase) >= 0) yield return (passivePve, "PVE only");
+            var passiveSource = CharacterPassiveMetadata.ParseSourceType(sourceType);
+            if (passiveSource == PassiveSourceType.Sub || passiveSource == PassiveSourceType.SubPvpOnly)
+                yield return (passiveSub, "Off-Field");
+            else if (passiveSource == PassiveSourceType.OnField)
+                yield return (passiveOnField, "Active on the field");
+
+            var passiveRestriction = CharacterPassiveMetadata.ParseRestriction(restriction);
+            if (passiveRestriction == PassiveRestriction.PvP ||
+                passiveRestriction == PassiveRestriction.Unknown && (passiveSource == PassiveSourceType.SubPvpOnly || string.Equals(sourceType?.Trim(), "PVP", StringComparison.OrdinalIgnoreCase)))
+                yield return (passivePvp, "PVP only");
+            else if (passiveRestriction == PassiveRestriction.PvE ||
+                     passiveRestriction == PassiveRestriction.Unknown && string.Equals(sourceType?.Trim(), "PVE", StringComparison.OrdinalIgnoreCase))
+                yield return (passivePve, "PVE only");
             else yield return (passiveAll, "All battle modes");
         }
     }

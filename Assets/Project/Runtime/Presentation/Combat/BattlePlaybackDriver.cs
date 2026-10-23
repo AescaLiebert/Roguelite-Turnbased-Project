@@ -184,7 +184,7 @@ namespace FightingAllstar.Presentation.Combat
                 var defeated=rows.LastOrDefault(r=>r.Time<=time && (r.Fact.TargetId ?? r.Fact.SourceId)==rig.Key && r.Fact.Kind==BattleEventKind.FighterDefeated);
                 if(defeated != null) { if(!SampleClip(rig.Value,rig.Value.Profile.Resolve("Death",rig.Value.Animator),time-defeated.Time)) rig.Value.Root.transform.rotation*=Quaternion.Euler(0,0,-80*Mathf.Clamp01((time-defeated.Time)/.5f)); continue; }
                 var hit=rows.Where(r=>r.Time<=time && time-r.Time<=.5f && r.Fact.TargetId==rig.Key && r.Fact.Kind==BattleEventKind.DamageApplied)
-                    .OrderBy(r=>r.Fact.HasHitReaction && r.Fact.Reaction!=HitReaction.None ? (int)r.Fact.Reaction+1 : r.Fact.HasHitReaction ? 0:1).ThenBy(r=>r.Time).LastOrDefault();
+                    .OrderBy(r=>HitReactionRules.ImpactPriority(r.Fact)).ThenBy(r=>r.Time).LastOrDefault();
                 if(hit==null || time-hit.Time>.5f) continue;
                 var fact=hit.Fact; var reaction=fact.HasHitReaction ? fact.Reaction : HitReaction.Hit;
                 if(reaction==HitReaction.None) continue;

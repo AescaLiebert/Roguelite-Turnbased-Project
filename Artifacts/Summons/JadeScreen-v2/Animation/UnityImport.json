@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "boundInLiveCatalog": true,
+  "triangles": 314350,
+  "architecturalMeshes": 111,
+  "effectsTriangles": 224,
+  "rootLocked": true,
+  "rig": "Generic rigid transforms",
+  "skinnedMeshes": 0,
+  "shaderDrivenRipples": 3,
+  "clips": [
+    {
+      "name": "Spawn",
+      "length": 1.35,
+      "loop": false,
+      "bindings": 91
+    },
+    {
+      "name": "Idle",
+      "length": 3.0,
+      "loop": true,
+      "bindings": 91
+    },
+    {
+      "name": "AbsorbHit",
+      "length": 0.42,
+      "loop": false,
+      "bindings": 91
+    },
+    {
+      "name": "Break",
+      "length": 0.85,
+      "loop": false,
+      "bindings": 91
+    },
+    {
+      "name": "Despawn",
+      "length": 0.65,
+      "loop": false,
+      "bindings": 91
+    }
+  ],
+  "animatedBoundsCenter": "(0.00, 1.47, 0.05)",
+  "animatedBoundsSize": "(19.59, 5.49, 0.70)",
+  "profile": "Assets/Project/Art/Summons/JadeScreen/V2/JadeScreenAnimatedPresentation.asset",
+  "fbxSha256": "27bf6771aa1c7a2537372e11f4e5bae33ad4d2d9873330073463b65884521a85"
+}

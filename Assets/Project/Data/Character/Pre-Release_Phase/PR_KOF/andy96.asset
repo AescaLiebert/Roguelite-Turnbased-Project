@@ -16,6 +16,8 @@ MonoBehaviour:
   runtimeReady: 1
   familyId: family.andy
   seriesId: series.kof
+  mainPhase: 2
+  subPhase: 1
   role: 
   traitIds:
   - trait.fatal-fury
@@ -27,7 +29,7 @@ MonoBehaviour:
   passiveRestriction: 0
   passiveDefinition: {fileID: 11400000, guid: e29121310455ff24dad76ad450c383a4, type: 2}
   studioSchema: 1
-  studioMetadataJson: "{\"CategoryId\":9101,\"SchemaVersion\":1,\"RuntimeReady\":true,\"Id\":\"fighter.pre-release.andy96\",\"SourceId\":\"pre-release-character.csv#row-2\",\"SourceRecord\":2,\"DisplayName\":\"Andy
+  studioMetadataJson: "{\"CategoryId\":2002,\"MainPhase\":2,\"SubPhase\":1,\"SchemaVersion\":1,\"RuntimeReady\":true,\"Id\":\"fighter.pre-release.andy96\",\"SourceId\":\"pre-release-character.csv#row-2\",\"SourceRecord\":2,\"DisplayName\":\"Andy
     Bogard96\",\"FamilyId\":\"family.andy\",\"Role\":\"\",\"SeriesId\":\"series.kof\",\"AttributeId\":\"attribute.green\",\"RarityId\":\"rarity.sr\",\"TraitIds\":[\"trait.fatal-fury\",\"trait.series-kof\",\"trait.male\"],\"BaseStats\":{\"Attack\":270,\"Defense\":375,\"MaxHealth\":3900,\"CombatClass\":2860,\"HasDerivedCombatClass\":false,\"CombatClassReferenceValue\":0,\"CombatClassFlatBonus\":0,\"CombatClassReferenceScore\":0,\"CombatClassGrowthScore\":0,\"PierceBp\":2000,\"ResistanceBp\":2000,\"RegenerationBp\":0,\"CritChanceBp\":500,\"CritDamageBp\":11000,\"CritResistanceBp\":0,\"CritDefenseBp\":4000,\"RecoveryBp\":12500,\"BlockChanceBp\":0,\"BlockPowerBp\":1500,\"LifeStealBp\":700,\"EvadeBp\":0,\"PerceptionBp\":10000,\"ControlBp\":10000,\"AvoidanceBp\":10000,\"ReflectDamageBp\":0,\"DamageOverTimeDealtBp\":0,\"DamageDealtBp\":0,\"AdditionalDamageDealtBp\":0,\"ElementalModifiers\":[]},\"StatGrowth\":{\"AttackBp\":2135,\"DefenseBp\":2135,\"HealthBp\":2135,\"CombatClassBp\":0},\"ArtifactLoadout\":[],\"Skills\":[],\"PassiveId\":\"fighter.pre-release.andy96.passive\",\"PassiveSource\":{\"SourceType\":\"Off-Field\",\"Description\":\"[\u0E40\u0E09\u0E1E\u0E32\u0E30
     PvP] \u0E40\u0E1E\u0E34\u0E48\u0E21\u0E04\u0E27\u0E32\u0E21\u0E2A\u0E32\u0E21\u0E32\u0E23\u0E16\u0E14\u0E49\u0E32\u0E19\u0E1E\u0E25\u0E31\u0E07\u0E1B\u0E49\u0E2D\u0E07\u0E01\u0E31\u0E19\u0E43\u0E2B\u0E49\u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E19\u0E23\u0E48\u0E27\u0E21\u0E17\u0E35\u0E21
     20%\",\"Restriction\":\"\",\"Provenance\":\"ArtDirection/Character Database/Pre-Release-Character.csv\",\"Wording\":{\"Text\":\"<color=#fbbf24><b>[PVP
@@ -83,7 +85,7 @@ MonoBehaviour:
     value\",\"Color\":\"#FFD580\",\"Bold\":true,\"Italic\":false}],\"Snippets\":[{\"Id\":\"snippet.opening-gauge\",\"Name\":\"\",\"Category\":\"Wording\",\"UsageNotes\":\"\",\"Revision\":1,\"Inputs\":[{\"Id\":\"amount\",\"Kind\":0},{\"Id\":\"resource\",\"Kind\":1}],\"Templates\":[{\"Locale\":\"en\",\"Text\":\"At
     battle start, active allies gain {{value:$amount|integer}} {{term:$resource}}.\"},{\"Locale\":\"th\",\"Text\":\"\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E40\u0E23\u0E34\u0E48\u0E21\u0E15\u0E48\u0E2D\u0E2A\u0E39\u0E49
     \u0E40\u0E1E\u0E34\u0E48\u0E21{{term:$resource}} {{value:$amount|integer}} \u0E08\u0E38\u0E14\u0E43\u0E2B\u0E49\u0E1E\u0E31\u0E19\u0E18\u0E21\u0E34\u0E15\u0E23\u0E17\u0E35\u0E48\u0E2D\u0E22\u0E39\u0E48\u0E43\u0E19\u0E2A\u0E19\u0E32\u0E21\u0E41\u0E25\u0E30\u0E22\u0E31\u0E07\u0E21\u0E35\u0E0A\u0E35\u0E27\u0E34\u0E15\"}]}]}"
-  id: 9101
+  id: 2002
   fighterName: Andy Bogard96
   fighterPic: {fileID: 21300000, guid: 538ebb9230cd2d141a1a2e24b8d3b51b, type: 3}
   fighterIcon: {fileID: 21300000, guid: 50b8e7e164e764c44a571d8288d88c83, type: 3}

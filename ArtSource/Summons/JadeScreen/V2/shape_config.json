@@ -1,0 +1,19 @@
+{
+  "stage": "Steps 1-2 only: editable reference trace and clay blockout",
+  "source_units_per_pixel": 0.019704433497536946,
+  "usable_veil_width": 14.0,
+  "source_veil_width_pixels": 388,
+  "lowest_point_height": 0.2,
+  "architectural_depth": 0.32,
+  "trim_depth": 0.07,
+  "curve_samples_per_cubic": 12,
+  "geometry_bevel": 0.012,
+  "render_samples": 32,
+  "preview_only": true,
+  "notes": [
+    "Starting blockout dimensions: preserve source height and ornament proportions; extend central spans to width.",
+    "No complete-asset X scaling; each left/right ornament moves outward without deformation.",
+    "Curved lower corners reduce coverage near the lowest edge; validate at character foot and shoulder heights.",
+    "Clay preview materials are diagnostic only, not the gold/veil material proof of Step 3."
+  ]
+}

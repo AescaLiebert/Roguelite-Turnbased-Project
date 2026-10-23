@@ -88,6 +88,7 @@ namespace FightingAllstar.Core.Combat
                 filter.Relation == PassiveRelation.Enemies && fighter.Side == owner.Side) return false;
             return (string.IsNullOrEmpty(filter.AttributeId) || fighter.Definition?.AttributeId == filter.AttributeId) &&
                 (string.IsNullOrEmpty(filter.SeriesId) || fighter.Definition?.SeriesId == filter.SeriesId) &&
+                (string.IsNullOrEmpty(filter.FamilyId) || fighter.Definition?.FamilyId == filter.FamilyId) &&
                 (string.IsNullOrEmpty(filter.TraitId) || fighter.Definition?.TraitIds?.Contains(filter.TraitId) == true);
         }
 

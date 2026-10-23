@@ -16,6 +16,8 @@ MonoBehaviour:
   runtimeReady: 1
   familyId: family.rugal94
   seriesId: series.kof
+  mainPhase: 2
+  subPhase: 2
   role: 
   traitIds:
   - trait.boss-syndrome
@@ -28,7 +30,7 @@ MonoBehaviour:
   passiveRestriction: 0
   passiveDefinition: {fileID: 11400000, guid: 3c2af157cf05aa14a870d4f7dde6372b, type: 2}
   studioSchema: 1
-  studioMetadataJson: "{\"CategoryId\":9108,\"SchemaVersion\":1,\"RuntimeReady\":true,\"Id\":\"fighter.pre-release.rugal94\",\"SourceId\":\"pre-release-character.csv#row-9\",\"SourceRecord\":9,\"DisplayName\":\"Rugal94\",\"FamilyId\":\"family.rugal94\",\"Role\":\"\",\"SeriesId\":\"series.kof\",\"AttributeId\":\"attribute.blue\",\"RarityId\":\"rarity.sr\",\"TraitIds\":[\"trait.boss-syndrome\",\"trait.series-kof\",\"trait.male\",\"trait.orochi-blood\"],\"BaseStats\":{\"Attack\":300,\"Defense\":150,\"MaxHealth\":4500,\"CombatClass\":3100,\"HasDerivedCombatClass\":false,\"CombatClassReferenceValue\":0,\"CombatClassFlatBonus\":0,\"CombatClassReferenceScore\":0,\"CombatClassGrowthScore\":0,\"PierceBp\":4000,\"ResistanceBp\":0,\"RegenerationBp\":0,\"CritChanceBp\":1000,\"CritDamageBp\":11000,\"CritResistanceBp\":5000,\"CritDefenseBp\":0,\"RecoveryBp\":10000,\"BlockChanceBp\":1000,\"BlockPowerBp\":0,\"LifeStealBp\":2000,\"EvadeBp\":0,\"PerceptionBp\":10000,\"ControlBp\":10000,\"AvoidanceBp\":10000,\"ReflectDamageBp\":0,\"DamageOverTimeDealtBp\":0,\"DamageDealtBp\":0,\"AdditionalDamageDealtBp\":0,\"ElementalModifiers\":[]},\"StatGrowth\":{\"AttackBp\":100,\"DefenseBp\":100,\"HealthBp\":100,\"CombatClassBp\":0},\"ArtifactLoadout\":[],\"Skills\":[],\"PassiveId\":\"fighter.pre-release.rugal94.passive\",\"PassiveSource\":{\"SourceType\":\"\",\"Description\":\"\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E2D\u0E31\u0E15\u0E23\u0E32\u0E2B\u0E25\u0E35\u0E01\u0E40\u0E25\u0E35\u0E48\u0E22\u0E07\u0E43\u0E2B\u0E49\u0E17\u0E35\u0E21
+  studioMetadataJson: "{\"CategoryId\":2109,\"MainPhase\":2,\"SubPhase\":2,\"SchemaVersion\":1,\"RuntimeReady\":true,\"Id\":\"fighter.pre-release.rugal94\",\"SourceId\":\"pre-release-character.csv#row-9\",\"SourceRecord\":9,\"DisplayName\":\"Rugal94\",\"FamilyId\":\"family.rugal94\",\"Role\":\"\",\"SeriesId\":\"series.kof\",\"AttributeId\":\"attribute.blue\",\"RarityId\":\"rarity.sr\",\"TraitIds\":[\"trait.boss-syndrome\",\"trait.series-kof\",\"trait.male\",\"trait.orochi-blood\"],\"BaseStats\":{\"Attack\":300,\"Defense\":150,\"MaxHealth\":4500,\"CombatClass\":3100,\"HasDerivedCombatClass\":false,\"CombatClassReferenceValue\":0,\"CombatClassFlatBonus\":0,\"CombatClassReferenceScore\":0,\"CombatClassGrowthScore\":0,\"PierceBp\":4000,\"ResistanceBp\":0,\"RegenerationBp\":0,\"CritChanceBp\":1000,\"CritDamageBp\":11000,\"CritResistanceBp\":5000,\"CritDefenseBp\":0,\"RecoveryBp\":10000,\"BlockChanceBp\":1000,\"BlockPowerBp\":0,\"LifeStealBp\":2000,\"EvadeBp\":0,\"PerceptionBp\":10000,\"ControlBp\":10000,\"AvoidanceBp\":10000,\"ReflectDamageBp\":0,\"DamageOverTimeDealtBp\":0,\"DamageDealtBp\":0,\"AdditionalDamageDealtBp\":0,\"ElementalModifiers\":[]},\"StatGrowth\":{\"AttackBp\":100,\"DefenseBp\":100,\"HealthBp\":100,\"CombatClassBp\":0},\"ArtifactLoadout\":[],\"Skills\":[],\"PassiveId\":\"fighter.pre-release.rugal94.passive\",\"PassiveSource\":{\"SourceType\":\"\",\"Description\":\"\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E2D\u0E31\u0E15\u0E23\u0E32\u0E2B\u0E25\u0E35\u0E01\u0E40\u0E25\u0E35\u0E48\u0E22\u0E07\u0E43\u0E2B\u0E49\u0E17\u0E35\u0E21
     30%\",\"Restriction\":\"\",\"Provenance\":\"ArtDirection/Character Database/Pre-Release-Character.csv\",\"Wording\":null},\"Passive\":null,\"HolyRelicSource\":null,\"ReviewNotes\":[\"Source:
     ArtDirection/Character Database/Pre-Release-Character.csv, CSV row 9; release
     label: Pre-Begin.\",\"The source provides one value per Skill and Ultimate. That
@@ -79,7 +81,7 @@ MonoBehaviour:
     value\",\"Color\":\"#FFD580\",\"Bold\":true,\"Italic\":false}],\"Snippets\":[{\"Id\":\"snippet.opening-gauge\",\"Name\":\"\",\"Category\":\"Wording\",\"UsageNotes\":\"\",\"Revision\":1,\"Inputs\":[{\"Id\":\"amount\",\"Kind\":0},{\"Id\":\"resource\",\"Kind\":1}],\"Templates\":[{\"Locale\":\"en\",\"Text\":\"At
     battle start, active allies gain {{value:$amount|integer}} {{term:$resource}}.\"},{\"Locale\":\"th\",\"Text\":\"\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E40\u0E23\u0E34\u0E48\u0E21\u0E15\u0E48\u0E2D\u0E2A\u0E39\u0E49
     \u0E40\u0E1E\u0E34\u0E48\u0E21{{term:$resource}} {{value:$amount|integer}} \u0E08\u0E38\u0E14\u0E43\u0E2B\u0E49\u0E1E\u0E31\u0E19\u0E18\u0E21\u0E34\u0E15\u0E23\u0E17\u0E35\u0E48\u0E2D\u0E22\u0E39\u0E48\u0E43\u0E19\u0E2A\u0E19\u0E32\u0E21\u0E41\u0E25\u0E30\u0E22\u0E31\u0E07\u0E21\u0E35\u0E0A\u0E35\u0E27\u0E34\u0E15\"}]}]}"
-  id: 9108
+  id: 2109
   fighterName: Rugal94
   fighterPic: {fileID: 21300000, guid: b96097f640106df4e9c1f070ef790473, type: 3}
   fighterIcon: {fileID: 21300000, guid: 9e225cd48d70ae94b94c26581eb26ed7, type: 3}

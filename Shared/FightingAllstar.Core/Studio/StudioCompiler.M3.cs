@@ -61,6 +61,7 @@ namespace FightingAllstar.Core.Studio
                         if (operation == null || !StudioAuthoringCatalog.Operations.Contains(operation.Kind))
                             Error(result, "action.operation", action.Id, "The effect operation is missing or unsupported.");
                         else ValidateOperation(operation, action.Id, result);
+                        if (operation?.Kind == CardEffectOperationKind.ReduceCurrentDamage) amountUnit = StudioParameterUnit.BasisPoints;
                     }
                     else if ((command.Kind == PassiveCommandKind.IncrementCounter || command.Kind == PassiveCommandKind.SetCounter) &&
                         (string.IsNullOrWhiteSpace(command.CounterKey) || command.CounterCap < 1 || command.Amount < 0))
@@ -153,6 +154,10 @@ namespace FightingAllstar.Core.Studio
         {
             if (!Enum.IsDefined(typeof(EffectTargetScope), operation.Target)) Error(result, "operation.target", id, "Unsupported operation target.");
             ValidateQuery(operation.TargetQuery, id, result);
+            if (operation.Kind == CardEffectOperationKind.ReduceCurrentDamage &&
+                (operation.Magnitude < 0 || operation.Magnitude > 10000 || operation.TargetQuery != null ||
+                 operation.Target != EffectTargetScope.Self && operation.Target != EffectTargetScope.TriggerTarget))
+                Error(result, "operation.current-damage", id, "Current damage reduction requires 0–100%, Self or TriggerTarget, and no target query.");
             if (operation.Kind == CardEffectOperationKind.Summon)
             {
                 if (operation.Summon == null) Error(result, "operation.summon", id, "Summon requires an entity definition.");

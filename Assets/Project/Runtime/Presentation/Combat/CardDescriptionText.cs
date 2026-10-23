@@ -51,6 +51,21 @@ namespace FightingAllstar.Presentation.Combat
 
         public static string Format(string authoredText, EffectDefinition effect, AuthoredDescription wording = null, int tier = 0)
         {
+            var text = FormatCore(authoredText, effect, wording, tier);
+            var spread = SpreadClause(effect);
+            return spread.Length > 0 && text.IndexOf(spread, StringComparison.OrdinalIgnoreCase) < 0
+                ? text.TrimEnd('.') + ", and " + spread + "." : text;
+        }
+
+        private static string SpreadClause(EffectOperationDefinition effect) => effect?.Spread?.IsConfigured == true
+            ? "spread " + (effect.Spread.RatioBp / 100m).ToString("0.##", CultureInfo.InvariantCulture) + "% " + SpreadDamageType(effect) + " damage to surrounding enemies" : "";
+
+        private static string SpreadDamageType(EffectOperationDefinition effect) => effect.DamageElement != ElementId.None
+            ? effect.DamageElement.ToString() : effect.Family == DamageFamily.DamageOverTime ? "DOT" :
+            effect.Family == DamageFamily.ElementalReaction ? "elemental" : effect.Family.ToString().ToLowerInvariant();
+
+        private static string FormatCore(string authoredText, EffectDefinition effect, AuthoredDescription wording, int tier)
+        {
             if (wording != null) return AuthoredCombatText.Render(wording, effect, tier);
             var text = NormalizeProse(authoredText);
             if (effect == null) return Finish(text);
@@ -133,12 +148,14 @@ namespace FightingAllstar.Presentation.Combat
                 damageType = "<color=#" + color + ">" + elementName + "</color> " + damageType;
             }
             var target = TargetName(effect.Target);
+            var spreadClause = SpreadClause(effect);
+            var spread = spreadClause.Length > 0 ? ", and " + spreadClause : "";
             if (effect.Scaling == StatScaling.Fixed)
-                return "Inflict " + damageType + " equal to " + effect.Magnitude.ToString(CultureInfo.InvariantCulture) + " on " + target;
+                return "Inflict " + damageType + " equal to " + effect.Magnitude.ToString(CultureInfo.InvariantCulture) + " on " + target + spread;
             var stat = effect.Scaling == StatScaling.Defense ? StatId.Defense : effect.Scaling == StatScaling.MaxHealth ? StatId.MaxHealth :
                 effect.Scaling == StatScaling.SpecificStat ? effect.ScalingStat : StatId.Attack;
             return "Inflict " + damageType + " equal to " + (effect.CoefficientBp / 100d).ToString("0.##", CultureInfo.InvariantCulture) +
-                "% of the hero's " + CombatTextCatalog.StatName(stat) + " on " + target;
+                "% of the hero's " + CombatTextCatalog.StatName(stat) + " on " + target + spread;
         }
 
         private static string DescribePreEffect(EffectOperationDefinition effect) => effect.Kind switch

@@ -429,6 +429,14 @@
     display: none;
 }
 
+/* The root UXML uses ArchivoBlack; set the Chinese font directly on battle-card text. */
+.execution-label,
+.card-tooltip,
+.card-tooltip-container Label,
+.card-execution-overlay Label {
+    -unity-font-definition: url("../Resources/UI/zh-cn.ttf");
+}
+
 .action-panel {
     flex-direction: row;
     justify-content: center;

@@ -16,6 +16,8 @@ MonoBehaviour:
   runtimeReady: 1
   familyId: family.kyo
   seriesId: series.kof
+  mainPhase: 2
+  subPhase: 1
   role: 
   traitIds:
   - trait.fire-elements
@@ -32,7 +34,7 @@ MonoBehaviour:
   passiveRestriction: 0
   passiveDefinition: {fileID: 11400000, guid: 9c781d8bf0a56a240b1f375643f37e39, type: 2}
   studioSchema: 1
-  studioMetadataJson: "{\"CategoryId\":9104,\"SchemaVersion\":1,\"RuntimeReady\":true,\"Id\":\"fighter.pre-release.kyo95\",\"SourceId\":\"pre-release-character.csv#row-5\",\"SourceRecord\":5,\"DisplayName\":\"Kyo95\",\"FamilyId\":\"family.kyo\",\"Role\":\"\",\"SeriesId\":\"series.kof\",\"AttributeId\":\"attribute.blue\",\"RarityId\":\"rarity.ssr\",\"TraitIds\":[\"trait.fire-elements\",\"trait.hero-team\",\"trait.japan\",\"trait.series-kof\",\"trait.male\",\"trait.sacred-treasure\"],\"BaseStats\":{\"Attack\":540,\"Defense\":290,\"MaxHealth\":6600,\"CombatClass\":3840,\"HasDerivedCombatClass\":false,\"CombatClassReferenceValue\":0,\"CombatClassFlatBonus\":0,\"CombatClassReferenceScore\":0,\"CombatClassGrowthScore\":0,\"PierceBp\":3000,\"ResistanceBp\":1500,\"RegenerationBp\":0,\"CritChanceBp\":4000,\"CritDamageBp\":14000,\"CritResistanceBp\":1500,\"CritDefenseBp\":3000,\"RecoveryBp\":10500,\"BlockChanceBp\":0,\"BlockPowerBp\":0,\"LifeStealBp\":700,\"EvadeBp\":0,\"PerceptionBp\":10000,\"ControlBp\":10000,\"AvoidanceBp\":10000,\"ReflectDamageBp\":0,\"DamageOverTimeDealtBp\":0,\"DamageDealtBp\":0,\"AdditionalDamageDealtBp\":0,\"ElementalModifiers\":[]},\"StatGrowth\":{\"AttackBp\":100,\"DefenseBp\":100,\"HealthBp\":100,\"CombatClassBp\":0},\"ArtifactLoadout\":[],\"Skills\":[],\"PassiveId\":\"fighter.pre-release.kyo95.passive\",\"PassiveSource\":{\"SourceType\":\"\",\"Description\":\"\u0E40\u0E2A\u0E23\u0E34\u0E21\u0E40\u0E2D\u0E1F\u0E40\u0E1F\u0E04\u0E40\u0E1C\u0E32\u0E44\u0E2B\u0E21\u0E49\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E02\u0E36\u0E49\u0E19
+  studioMetadataJson: "{\"CategoryId\":2005,\"MainPhase\":2,\"SubPhase\":1,\"SchemaVersion\":1,\"RuntimeReady\":true,\"Id\":\"fighter.pre-release.kyo95\",\"SourceId\":\"pre-release-character.csv#row-5\",\"SourceRecord\":5,\"DisplayName\":\"Kyo95\",\"FamilyId\":\"family.kyo\",\"Role\":\"\",\"SeriesId\":\"series.kof\",\"AttributeId\":\"attribute.blue\",\"RarityId\":\"rarity.ssr\",\"TraitIds\":[\"trait.fire-elements\",\"trait.hero-team\",\"trait.japan\",\"trait.series-kof\",\"trait.male\",\"trait.sacred-treasure\"],\"BaseStats\":{\"Attack\":540,\"Defense\":290,\"MaxHealth\":6600,\"CombatClass\":3840,\"HasDerivedCombatClass\":false,\"CombatClassReferenceValue\":0,\"CombatClassFlatBonus\":0,\"CombatClassReferenceScore\":0,\"CombatClassGrowthScore\":0,\"PierceBp\":3000,\"ResistanceBp\":1500,\"RegenerationBp\":0,\"CritChanceBp\":4000,\"CritDamageBp\":14000,\"CritResistanceBp\":1500,\"CritDefenseBp\":3000,\"RecoveryBp\":10500,\"BlockChanceBp\":0,\"BlockPowerBp\":0,\"LifeStealBp\":700,\"EvadeBp\":0,\"PerceptionBp\":10000,\"ControlBp\":10000,\"AvoidanceBp\":10000,\"ReflectDamageBp\":0,\"DamageOverTimeDealtBp\":0,\"DamageDealtBp\":0,\"AdditionalDamageDealtBp\":0,\"ElementalModifiers\":[]},\"StatGrowth\":{\"AttackBp\":100,\"DefenseBp\":100,\"HealthBp\":100,\"CombatClassBp\":0},\"ArtifactLoadout\":[],\"Skills\":[],\"PassiveId\":\"fighter.pre-release.kyo95.passive\",\"PassiveSource\":{\"SourceType\":\"\",\"Description\":\"\u0E40\u0E2A\u0E23\u0E34\u0E21\u0E40\u0E2D\u0E1F\u0E40\u0E1F\u0E04\u0E40\u0E1C\u0E32\u0E44\u0E2B\u0E21\u0E49\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E02\u0E36\u0E49\u0E19
     50% \u0E40\u0E21\u0E37\u0E48\u0E2D\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E42\u0E08\u0E21\u0E15\u0E35\u0E08\u0E30\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E14\u0E2D\u0E17\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E40\u0E15\u0E34\u0E21\u0E08\u0E32\u0E01
     70% \u0E02\u0E2D\u0E07\u0E1E\u0E25\u0E31\u0E07\u0E42\u0E08\u0E21\u0E15\u0E35\\n[\u0E2B\u0E32\u0E01\u0E17\u0E35\u0E21\u0E28\u0E31\u0E15\u0E23\u0E39\u0E21\u0E35\u0E2D\u0E34\u0E42\u0E2D\u0E23\u0E34\u0E08\u0E30\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E1E\u0E25\u0E31\u0E07\u0E42\u0E08\u0E21\u0E15\u0E35\u0E15\u0E19\u0E40\u0E2D\u0E07
     20% \u0E01\u0E31\u0E1A\u0E40\u0E1B\u0E49\u0E32\u0E2B\u0E21\u0E32\u0E22]\",\"Restriction\":\"\",\"Provenance\":\"ArtDirection/Character
@@ -87,7 +89,7 @@ MonoBehaviour:
     value\",\"Color\":\"#FFD580\",\"Bold\":true,\"Italic\":false}],\"Snippets\":[{\"Id\":\"snippet.opening-gauge\",\"Name\":\"\",\"Category\":\"Wording\",\"UsageNotes\":\"\",\"Revision\":1,\"Inputs\":[{\"Id\":\"amount\",\"Kind\":0},{\"Id\":\"resource\",\"Kind\":1}],\"Templates\":[{\"Locale\":\"en\",\"Text\":\"At
     battle start, active allies gain {{value:$amount|integer}} {{term:$resource}}.\"},{\"Locale\":\"th\",\"Text\":\"\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E40\u0E23\u0E34\u0E48\u0E21\u0E15\u0E48\u0E2D\u0E2A\u0E39\u0E49
     \u0E40\u0E1E\u0E34\u0E48\u0E21{{term:$resource}} {{value:$amount|integer}} \u0E08\u0E38\u0E14\u0E43\u0E2B\u0E49\u0E1E\u0E31\u0E19\u0E18\u0E21\u0E34\u0E15\u0E23\u0E17\u0E35\u0E48\u0E2D\u0E22\u0E39\u0E48\u0E43\u0E19\u0E2A\u0E19\u0E32\u0E21\u0E41\u0E25\u0E30\u0E22\u0E31\u0E07\u0E21\u0E35\u0E0A\u0E35\u0E27\u0E34\u0E15\"}]}]}"
-  id: 9104
+  id: 2005
   fighterName: Kyo95
   fighterPic: {fileID: 21300000, guid: de6ece002a180f2499036769eaa48247, type: 3}
   fighterIcon: {fileID: 21300000, guid: e24b4687015d8b04c8f4e3925225cb51, type: 3}

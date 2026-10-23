@@ -41,6 +41,7 @@ namespace FightingAllstar.Core.Content
         public bool BypassResistance;
         public bool BypassGenericReduction;
         public bool BypassFinalReduction;
+        // Serialized name retained: bypasses normal percentage damage reduction.
         public bool BypassFlatReduction;
         public bool BypassShield;
         public bool BypassConstruct;

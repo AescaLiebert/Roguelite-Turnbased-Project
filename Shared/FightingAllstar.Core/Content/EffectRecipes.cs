@@ -79,7 +79,7 @@ namespace FightingAllstar.Core.Content
 
     public enum CardCategory { Attack, Debuff, Buff, Recovery, Stance, AttackDebuff, Ultimate }
     public enum EffectTargetScope { Self, SelectedEnemy, SelectedAlly, AllEnemies, AllAllies, TriggerActor, TriggerTarget, StatusOwner, OperationTarget }
-    public enum CardEffectOperationKind { Damage, ApplyStatus, RemoveStatus, Cleanse, Heal, ChangePowerGauge, RemoveCard, ModifyCardRank, TransferStats, Summon }
+    public enum CardEffectOperationKind { Damage, ApplyStatus, RemoveStatus, Cleanse, Heal, ChangePowerGauge, RemoveCard, ModifyCardRank, TransferStats, Summon, ReduceCurrentDamage }
     public enum CardEffectWindow { BeforeAction, Damaging, Damage, AfterDamage, AfterAction }
     public enum EffectConditionKind
     {
@@ -109,7 +109,8 @@ namespace FightingAllstar.Core.Content
         ActorHasAttributeDisadvantage,
         ResourceEnteredAtLeast, ResourceExitedBelow, RemovedLayersAtLeast, BindingValueAtLeast,
         OwnerCardsPlayedThisTurnAtLeast, OwnerCardsPlayedPreviousTurnAtLeast, OwnerLevelAtLeast,
-        OwnerTierAtLeast, CardRankAtLeast, RemovedStatusFromEffectOwner
+        OwnerTierAtLeast, CardRankAtLeast, RemovedStatusFromEffectOwner,
+        ActionHitAttributeAdvantage
     }
     public enum ConditionLogic { Leaf, All, Any, Not }
     public enum ConditionSubject { OperationTarget, Owner, Actor, EventTarget }
@@ -212,6 +213,7 @@ namespace FightingAllstar.Core.Content
     [Serializable]
     public class CounterOperationDefinition
     {
+        public SpreadDefinition Spread;
         public DamageAttackDefinition Attack = new DamageAttackDefinition();
         public EffectKind Kind = EffectKind.Damage;
         public EffectTargetScope Target = EffectTargetScope.SelectedEnemy;
@@ -232,6 +234,7 @@ namespace FightingAllstar.Core.Content
         public int StatusPotencyBp;
         public int PowerGaugeAmount;
           public EffectDefinition ToEffect() => new EffectDefinition {
+              Spread = Spread?.Clone(),
               Attack = Attack?.Clone() ?? new DamageAttackDefinition(),
             Kind = Kind, Target = Target, Family = Family, Scaling = Scaling,
             CoefficientBp = CoefficientBp, Magnitude = Magnitude, KeywordId = KeywordId,
@@ -245,6 +248,7 @@ namespace FightingAllstar.Core.Content
         public CounterOperationDefinition CloneOperation()
         {
               var copy = (CounterOperationDefinition)MemberwiseClone();
+              copy.Spread = Spread?.Clone();
               copy.Attack = Attack?.Clone() ?? new DamageAttackDefinition();
             return copy;
         }
@@ -333,6 +337,8 @@ namespace FightingAllstar.Core.Content
         /// <summary>Preserves authored Neutral statuses and migrates legacy stance/healing buffs.</summary>
         public void NormalizePolarity()
         {
+            // Entity markers carry typed lifecycle identity; their definition names are not status categories.
+            if (StructuralEntityMarker) return;
             if (Polarity != StatusPolarity.Buff) return;
             if ((Behavior & (StatusBehavior.Stance | StatusBehavior.Heal)) != 0)
                 Polarity = StatusPolarity.Neutral;
@@ -417,6 +423,8 @@ namespace FightingAllstar.Core.Content
     [Serializable]
     public sealed class DamageEffectRecipe
     {
+        /// <summary>Explicit delayed follow-up; excluded from the triggering action's Final Spread.</summary>
+        public bool AfterActionFollowUp;
         public DamageProfileDefinition Profile;
         public DamageFamily Family;
         public StatScaling Scaling = StatScaling.Attack;
@@ -538,6 +546,12 @@ namespace FightingAllstar.Core.Content
 
     public static class EffectRecipeValidator
     {
+        // Unity can materialize this nested field on every effect, so require a status identity
+        // before treating a non-TransferStats operation's default recipe as authored content.
+        public static bool IsStatTransferConfigured(StatTransferRecipeDefinition transfer) => transfer != null &&
+            (!string.IsNullOrWhiteSpace(transfer.SourceStatus?.Id) ||
+             !string.IsNullOrWhiteSpace(transfer.TargetStatus?.Id));
+
         public static List<string> ValidateStatTransfer(StatTransferRecipeDefinition transfer)
         {
             var errors = new List<string>();
@@ -581,6 +595,7 @@ namespace FightingAllstar.Core.Content
                 {
                     if (status == null || string.IsNullOrWhiteSpace(status.Id)) { errors.Add("Status recipe has no stable id."); continue; }
                     if (!statusIds.Add(status.Id)) errors.Add("Duplicate status recipe id: " + status.Id);
+                    if (status.StructuralEntityMarker) errors.Add(status.Id + ": structural markers are created only by Summon operations.");
                     ElementalContentValidator.ValidateModifiers(status.ElementalModifiers, errors);
                     if (status.DurationClock != StatusDurationClock.Permanent && status.DefaultDuration <= 0)
                         errors.Add(status.Id + " requires a positive default duration.");
@@ -637,6 +652,9 @@ namespace FightingAllstar.Core.Content
                         if (operation.Damage != null && !string.IsNullOrEmpty(operation.Damage.AttackEffectId) &&
                             !attackIds.Contains(operation.Damage.AttackEffectId))
                             errors.Add(card.Id + "/" + operation.Id + " references an unknown attack-effect recipe.");
+                        if (operation.Kind == CardEffectOperationKind.ApplyStatus &&
+                            operation.Status?.InlineRecipe?.StructuralEntityMarker == true)
+                            errors.Add(card.Id + "/" + operation.Id + ": structural markers are created only by Summon operations.");
                         if (operation.Kind == CardEffectOperationKind.ApplyStatus &&
                             (operation.Status == null || !statusIds.Contains(operation.Status.StatusRecipeId)))
                             errors.Add(card.Id + "/" + operation.Id + " references an unknown status recipe.");

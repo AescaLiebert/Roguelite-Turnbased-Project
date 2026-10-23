@@ -5,6 +5,8 @@ namespace FightingAllstar.Core.Combat
     /// <summary>Authoritative visual facts, independent of the presentation's current stance aura.</summary>
     public static class HitReactionRules
     {
+        public static int ImpactPriority(BattleEvent fact) => fact == null ? -1 : fact.WasStanceCancelled ? 100 :
+            !fact.HasHitReaction ? 0 : fact.Reaction == HitReaction.None ? 1 : fact.Reaction == HitReaction.Hit ? 2 : 3 + (int)fact.Reaction;
         public static bool IsInStance(FighterState target) => target?.Statuses?.Instances != null &&
             target.Statuses.Instances.Exists(s => s?.Recipe != null &&
                 ((s.Recipe.Behavior & StatusBehavior.Stance) != 0 || s.Recipe.Tags?.Contains(CombatTags.Stance) == true));

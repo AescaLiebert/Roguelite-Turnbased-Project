@@ -16,6 +16,8 @@ MonoBehaviour:
   runtimeReady: 1
   familyId: family.goro
   seriesId: series.kof
+  mainPhase: 2
+  subPhase: 1
   role: 
   traitIds:
   - trait.hero-team
@@ -25,14 +27,15 @@ MonoBehaviour:
   passiveSourceDescription: "\u0E25\u0E14\u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48
     \"\u0E17\u0E35\u0E21\u0E0D\u0E35\u0E48\u0E1B\u0E38\u0E48\u0E19\" \u0E44\u0E14\u0E49\u0E23\u0E31\u0E1A
     20%"
-  passiveSourceType: 0
-  passiveRestriction: 0
+  passiveSourceType: 2
+  passiveRestriction: 1
   passiveDefinition: {fileID: 11400000, guid: 5bd594eb4d0a0f04ba85ae9f09aa8495, type: 2}
   studioSchema: 1
-  studioMetadataJson: "{\"CategoryId\":9102,\"SchemaVersion\":1,\"RuntimeReady\":true,\"Id\":\"fighter.pre-release.goro95\",\"SourceId\":\"pre-release-character.csv#row-3\",\"SourceRecord\":3,\"DisplayName\":\"Goro
-    Daimon95\",\"FamilyId\":\"family.goro\",\"Role\":\"\",\"SeriesId\":\"series.kof\",\"AttributeId\":\"attribute.red\",\"RarityId\":\"rarity.ssr\",\"TraitIds\":[\"trait.hero-team\",\"trait.japan\",\"trait.series-kof\",\"trait.male\"],\"BaseStats\":{\"Attack\":510,\"Defense\":350,\"MaxHealth\":7000,\"CombatClass\":3690,\"HasDerivedCombatClass\":false,\"CombatClassReferenceValue\":0,\"CombatClassFlatBonus\":0,\"CombatClassReferenceScore\":0,\"CombatClassGrowthScore\":0,\"PierceBp\":4000,\"ResistanceBp\":0,\"RegenerationBp\":0,\"CritChanceBp\":1500,\"CritDamageBp\":15000,\"CritResistanceBp\":3000,\"CritDefenseBp\":2000,\"RecoveryBp\":11000,\"BlockChanceBp\":0,\"BlockPowerBp\":0,\"LifeStealBp\":1500,\"EvadeBp\":0,\"PerceptionBp\":10000,\"ControlBp\":10000,\"AvoidanceBp\":10000,\"ReflectDamageBp\":0,\"DamageOverTimeDealtBp\":0,\"DamageDealtBp\":0,\"AdditionalDamageDealtBp\":0,\"ElementalModifiers\":[]},\"StatGrowth\":{\"AttackBp\":100,\"DefenseBp\":100,\"HealthBp\":100,\"CombatClassBp\":0},\"ArtifactLoadout\":[],\"Skills\":[],\"PassiveId\":\"fighter.pre-release.goro95.passive\",\"PassiveSource\":{\"SourceType\":\"\",\"Description\":\"\u0E25\u0E14\u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48
+  studioMetadataJson: "{\"CategoryId\":2003,\"MainPhase\":2,\"SubPhase\":1,\"SchemaVersion\":1,\"RuntimeReady\":true,\"Id\":\"fighter.pre-release.goro95\",\"SourceId\":\"pre-release-character.csv#row-3\",\"SourceRecord\":3,\"DisplayName\":\"Goro
+    Daimon95\",\"FamilyId\":\"family.goro\",\"Role\":\"\",\"SeriesId\":\"series.kof\",\"AttributeId\":\"attribute.red\",\"RarityId\":\"rarity.ssr\",\"TraitIds\":[\"trait.hero-team\",\"trait.japan\",\"trait.series-kof\",\"trait.male\"],\"BaseStats\":{\"Attack\":510,\"Defense\":350,\"MaxHealth\":7000,\"CombatClass\":3690,\"HasDerivedCombatClass\":false,\"CombatClassReferenceValue\":0,\"CombatClassFlatBonus\":0,\"CombatClassReferenceScore\":0,\"CombatClassGrowthScore\":0,\"PierceBp\":4000,\"ResistanceBp\":0,\"RegenerationBp\":0,\"CritChanceBp\":1500,\"CritDamageBp\":15000,\"CritResistanceBp\":3000,\"CritDefenseBp\":2000,\"RecoveryBp\":11000,\"BlockChanceBp\":0,\"BlockPowerBp\":0,\"LifeStealBp\":1500,\"EvadeBp\":0,\"PerceptionBp\":10000,\"ControlBp\":10000,\"AvoidanceBp\":10000,\"ReflectDamageBp\":0,\"DamageOverTimeDealtBp\":0,\"DamageDealtBp\":0,\"AdditionalDamageDealtBp\":0,\"ElementalModifiers\":[]},\"StatGrowth\":{\"AttackBp\":2135,\"DefenseBp\":2135,\"HealthBp\":2135,\"CombatClassBp\":0},\"ArtifactLoadout\":[],\"Skills\":[],\"PassiveId\":\"fighter.pre-release.goro95.passive\",\"PassiveSource\":{\"SourceType\":\"Off-Field\",\"Description\":\"\u0E25\u0E14\u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48
     \\\"\u0E17\u0E35\u0E21\u0E0D\u0E35\u0E48\u0E1B\u0E38\u0E48\u0E19\\\" \u0E44\u0E14\u0E49\u0E23\u0E31\u0E1A
-    20%\",\"Restriction\":\"\",\"Provenance\":\"ArtDirection/Character Database/Pre-Release-Character.csv\",\"Wording\":null},\"Passive\":null,\"HolyRelicSource\":null,\"ReviewNotes\":[\"Source:
+    20%\",\"Restriction\":\"ALL\",\"Provenance\":\"ArtDirection/Character Database/Pre-Release-Character.csv\",\"Wording\":{\"Text\":\"Reduce
+    Damage Taken of <color=#60A5FA><b>Japan Team</b></color> by <color=#fbbf24><b>20%</b></color>\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},\"Passive\":null,\"HolyRelicSource\":null,\"ReviewNotes\":[\"Source:
     ArtDirection/Character Database/Pre-Release-Character.csv, CSV row 3; release
     label: Pre-Lunch.\",\"The source provides one value per Skill and Ultimate. That
     value is preserved across ranks 1-3 and Ultimate tiers C0-C5 until progression
@@ -70,8 +73,8 @@ MonoBehaviour:
     supplied\",\"SourceValue\":100.0,\"Unit\":\"percent\",\"Provenance\":\"Project
     neutral default; absent from CSV\",\"Value\":10000.0},{\"StatId\":\"Avoidance\",\"SourceField\":\"Not
     supplied\",\"SourceValue\":100.0,\"Unit\":\"percent\",\"Provenance\":\"Project
-    neutral default; absent from CSV\",\"Value\":10000.0}],\"UltimateTiers\":[],\"StatsProvenance\":0}"
-  studioBundleHash: studio-bundle-v1:595fc052f0151972053edab795f48b758041fa976fe2999ff8af32773b4ddb43
+    neutral default; absent from CSV\",\"Value\":10000.0}],\"UltimateTiers\":[],\"HasUltimateCardSettings\":true,\"UltimateCategory\":0,\"UltimateTargetScope\":1,\"UltimateDamageAnimation\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"StatsProvenance\":0}"
+  studioBundleHash: studio-bundle-v1:bfe5b3fe7094a5f1a85e4287e2fe81936c8ecd66769b89b39ff9db1a8f05a197
   studioAuthoringJson: "{\"SchemaVersion\":5,\"Id\":\"studio.pre-release.goro95\",\"Name\":\"Goro
     Daimon95\",\"SourceCharacterId\":\"fighter.pre-release.goro95\",\"LegacyCharacter\":null,\"AuthoredCharacter\":null,\"OwnsOpeningGauge\":false,\"ReplacedNativeReactionIds\":[],\"NativeReactionOrder\":[],\"CompatibilityReasons\":{},\"Parameters\":[],\"Rules\":[],\"Conditions\":[],\"Actions\":[],\"Modules\":[],\"Resources\":[],\"Statuses\":[],\"Policies\":[],\"AbilityVariants\":[],\"AbilityOverrides\":[],\"Description\":{\"SchemaVersion\":1,\"Id\":\"description.default\",\"OwnerId\":\"studio.pre-release.goro95\",\"DefaultLocale\":\"en\",\"Locales\":[{\"Locale\":\"en\",\"ReviewState\":\"Draft\",\"ReviewedTextHash\":\"\",\"ReviewedGameplayHash\":\"\",\"Blocks\":[{\"Id\":\"paragraph.main\",\"Kind\":0,\"StyleId\":\"\",\"Source\":\"\u0E25\u0E14\u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48
     \\\"\u0E17\u0E35\u0E21\u0E0D\u0E35\u0E48\u0E1B\u0E38\u0E48\u0E19\\\" \u0E44\u0E14\u0E49\u0E23\u0E31\u0E1A
@@ -82,7 +85,7 @@ MonoBehaviour:
     value\",\"Color\":\"#FFD580\",\"Bold\":true,\"Italic\":false}],\"Snippets\":[{\"Id\":\"snippet.opening-gauge\",\"Name\":\"\",\"Category\":\"Wording\",\"UsageNotes\":\"\",\"Revision\":1,\"Inputs\":[{\"Id\":\"amount\",\"Kind\":0},{\"Id\":\"resource\",\"Kind\":1}],\"Templates\":[{\"Locale\":\"en\",\"Text\":\"At
     battle start, active allies gain {{value:$amount|integer}} {{term:$resource}}.\"},{\"Locale\":\"th\",\"Text\":\"\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E40\u0E23\u0E34\u0E48\u0E21\u0E15\u0E48\u0E2D\u0E2A\u0E39\u0E49
     \u0E40\u0E1E\u0E34\u0E48\u0E21{{term:$resource}} {{value:$amount|integer}} \u0E08\u0E38\u0E14\u0E43\u0E2B\u0E49\u0E1E\u0E31\u0E19\u0E18\u0E21\u0E34\u0E15\u0E23\u0E17\u0E35\u0E48\u0E2D\u0E22\u0E39\u0E48\u0E43\u0E19\u0E2A\u0E19\u0E32\u0E21\u0E41\u0E25\u0E30\u0E22\u0E31\u0E07\u0E21\u0E35\u0E0A\u0E35\u0E27\u0E34\u0E15\"}]}]}"
-  id: 9102
+  id: 2003
   fighterName: Goro Daimon95
   fighterPic: {fileID: 21300000, guid: 4b427a10a08d3534da886dd0b177a48f, type: 3}
   fighterIcon: {fileID: 21300000, guid: f6109f76fa2dbe6408c4190bf257c00c, type: 3}
@@ -104,9 +107,9 @@ MonoBehaviour:
   fighterAwakening: 0
   fighterUltimateLevel: 1
   LevelGrowth:
-    AttackBp: 100
-    DefenseBp: 100
-    HealthBp: 100
+    AttackBp: 2135
+    DefenseBp: 2135
+    HealthBp: 2135
   Classpower: 3690
   attack: 510
   defense: 350

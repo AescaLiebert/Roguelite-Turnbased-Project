@@ -16,6 +16,8 @@ MonoBehaviour:
   runtimeReady: 1
   familyId: family.heidern95
   seriesId: series.kof
+  mainPhase: 2
+  subPhase: 3
   role: 
   traitIds:
   - trait.ikari-team
@@ -25,11 +27,11 @@ MonoBehaviour:
   - trait.secret-agent
   passiveSourceDescription: "\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E04\u0E27\u0E32\u0E21\u0E2A\u0E32\u0E21\u0E32\u0E23\u0E16\u0E14\u0E49\u0E32\u0E19\u0E1E\u0E25\u0E31\u0E07\u0E0A\u0E35\u0E27\u0E34\u0E15\u0E17\u0E35\u0E21\u0E2A\u0E35\u0E19\u0E49\u0E33\u0E40\u0E07\u0E34\u0E19
     20%"
-  passiveSourceType: 0
+  passiveSourceType: 2
   passiveRestriction: 0
   passiveDefinition: {fileID: 11400000, guid: 4f88d0d322dc60b48a9682c7bc2c8574, type: 2}
   studioSchema: 1
-  studioMetadataJson: "{\"CategoryId\":9117,\"SchemaVersion\":1,\"RuntimeReady\":true,\"Id\":\"fighter.pre-release.heidern95\",\"SourceId\":\"pre-release-character.csv#row-18\",\"SourceRecord\":18,\"DisplayName\":\"Heidern95\",\"FamilyId\":\"family.heidern95\",\"Role\":\"\",\"SeriesId\":\"series.kof\",\"AttributeId\":\"attribute.blue\",\"RarityId\":\"rarity.ssr\",\"TraitIds\":[\"trait.ikari-team\",\"trait.series-kof\",\"trait.male\",\"trait.rival-team\",\"trait.secret-agent\"],\"BaseStats\":{\"Attack\":450,\"Defense\":300,\"MaxHealth\":6000,\"CombatClass\":3400,\"HasDerivedCombatClass\":false,\"CombatClassReferenceValue\":0,\"CombatClassFlatBonus\":0,\"CombatClassReferenceScore\":0,\"CombatClassGrowthScore\":0,\"PierceBp\":4000,\"ResistanceBp\":0,\"RegenerationBp\":1000,\"CritChanceBp\":1000,\"CritDamageBp\":14000,\"CritResistanceBp\":2000,\"CritDefenseBp\":2000,\"RecoveryBp\":15000,\"BlockChanceBp\":1000,\"BlockPowerBp\":1000,\"LifeStealBp\":1500,\"EvadeBp\":0,\"PerceptionBp\":10000,\"ControlBp\":10000,\"AvoidanceBp\":10000,\"ReflectDamageBp\":0,\"DamageOverTimeDealtBp\":0,\"DamageDealtBp\":0,\"AdditionalDamageDealtBp\":0,\"ElementalModifiers\":[]},\"StatGrowth\":{\"AttackBp\":100,\"DefenseBp\":100,\"HealthBp\":100,\"CombatClassBp\":0},\"ArtifactLoadout\":[],\"Skills\":[],\"PassiveId\":\"fighter.pre-release.heidern95.passive\",\"PassiveSource\":{\"SourceType\":\"\",\"Description\":\"\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E04\u0E27\u0E32\u0E21\u0E2A\u0E32\u0E21\u0E32\u0E23\u0E16\u0E14\u0E49\u0E32\u0E19\u0E1E\u0E25\u0E31\u0E07\u0E0A\u0E35\u0E27\u0E34\u0E15\u0E17\u0E35\u0E21\u0E2A\u0E35\u0E19\u0E49\u0E33\u0E40\u0E07\u0E34\u0E19
+  studioMetadataJson: "{\"CategoryId\":2218,\"MainPhase\":2,\"SubPhase\":3,\"SchemaVersion\":1,\"RuntimeReady\":true,\"Id\":\"fighter.pre-release.heidern95\",\"SourceId\":\"pre-release-character.csv#row-18\",\"SourceRecord\":18,\"DisplayName\":\"Heidern95\",\"FamilyId\":\"family.heidern95\",\"Role\":\"\",\"SeriesId\":\"series.kof\",\"AttributeId\":\"attribute.blue\",\"RarityId\":\"rarity.ssr\",\"TraitIds\":[\"trait.ikari-team\",\"trait.series-kof\",\"trait.male\",\"trait.rival-team\",\"trait.secret-agent\"],\"BaseStats\":{\"Attack\":450,\"Defense\":300,\"MaxHealth\":6000,\"CombatClass\":3400,\"HasDerivedCombatClass\":false,\"CombatClassReferenceValue\":0,\"CombatClassFlatBonus\":0,\"CombatClassReferenceScore\":0,\"CombatClassGrowthScore\":0,\"PierceBp\":4000,\"ResistanceBp\":0,\"RegenerationBp\":1000,\"CritChanceBp\":1000,\"CritDamageBp\":14000,\"CritResistanceBp\":2000,\"CritDefenseBp\":2000,\"RecoveryBp\":15000,\"BlockChanceBp\":1000,\"BlockPowerBp\":1000,\"LifeStealBp\":1500,\"EvadeBp\":0,\"PerceptionBp\":10000,\"ControlBp\":10000,\"AvoidanceBp\":10000,\"ReflectDamageBp\":0,\"DamageOverTimeDealtBp\":0,\"DamageDealtBp\":0,\"AdditionalDamageDealtBp\":0,\"ElementalModifiers\":[]},\"StatGrowth\":{\"AttackBp\":2135,\"DefenseBp\":2135,\"HealthBp\":2135,\"CombatClassBp\":0},\"ArtifactLoadout\":[],\"Skills\":[],\"PassiveId\":\"fighter.pre-release.heidern95.passive\",\"PassiveSource\":{\"SourceType\":\"Off-Field\",\"Description\":\"\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E04\u0E27\u0E32\u0E21\u0E2A\u0E32\u0E21\u0E32\u0E23\u0E16\u0E14\u0E49\u0E32\u0E19\u0E1E\u0E25\u0E31\u0E07\u0E0A\u0E35\u0E27\u0E34\u0E15\u0E17\u0E35\u0E21\u0E2A\u0E35\u0E19\u0E49\u0E33\u0E40\u0E07\u0E34\u0E19
     20%\",\"Restriction\":\"\",\"Provenance\":\"ArtDirection/Character Database/Pre-Release-Character.csv\",\"Wording\":null},\"Passive\":null,\"HolyRelicSource\":null,\"ReviewNotes\":[\"Source:
     ArtDirection/Character Database/Pre-Release-Character.csv, CSV row 18; release
     label: Pre-Middle.\",\"The source provides one value per Skill and Ultimate.
@@ -69,8 +71,8 @@ MonoBehaviour:
     supplied\",\"SourceValue\":100.0,\"Unit\":\"percent\",\"Provenance\":\"Project
     neutral default; absent from CSV\",\"Value\":10000.0},{\"StatId\":\"Avoidance\",\"SourceField\":\"Not
     supplied\",\"SourceValue\":100.0,\"Unit\":\"percent\",\"Provenance\":\"Project
-    neutral default; absent from CSV\",\"Value\":10000.0}],\"UltimateTiers\":[],\"StatsProvenance\":0}"
-  studioBundleHash: studio-bundle-v1:ce324289f6719aba40a86c5324e6ab4afc4baf73ae7198a7c0c951b0c8985dd5
+    neutral default; absent from CSV\",\"Value\":10000.0}],\"UltimateTiers\":[],\"HasUltimateCardSettings\":true,\"UltimateCategory\":5,\"UltimateTargetScope\":1,\"UltimateDamageAnimation\":{\"HitCount\":10,\"Range\":0,\"Reaction\":3,\"ReactionTiming\":0,\"ResolvedHitCount\":10},\"StatsProvenance\":0}"
+  studioBundleHash: studio-bundle-v1:72ecaa62ac3ef084d7fbfcede2ee6cdbafc9efe605b9ce411fb4f6cbdcf78db7
   studioAuthoringJson: "{\"SchemaVersion\":5,\"Id\":\"studio.pre-release.heidern95\",\"Name\":\"Heidern95\",\"SourceCharacterId\":\"fighter.pre-release.heidern95\",\"LegacyCharacter\":null,\"AuthoredCharacter\":null,\"OwnsOpeningGauge\":false,\"ReplacedNativeReactionIds\":[],\"NativeReactionOrder\":[],\"CompatibilityReasons\":{},\"Parameters\":[],\"Rules\":[],\"Conditions\":[],\"Actions\":[],\"Modules\":[],\"Resources\":[],\"Statuses\":[],\"Policies\":[],\"AbilityVariants\":[],\"AbilityOverrides\":[],\"Description\":{\"SchemaVersion\":1,\"Id\":\"description.default\",\"OwnerId\":\"studio.pre-release.heidern95\",\"DefaultLocale\":\"en\",\"Locales\":[{\"Locale\":\"en\",\"ReviewState\":\"Draft\",\"ReviewedTextHash\":\"\",\"ReviewedGameplayHash\":\"\",\"Blocks\":[{\"Id\":\"paragraph.main\",\"Kind\":0,\"StyleId\":\"\",\"Source\":\"\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E04\u0E27\u0E32\u0E21\u0E2A\u0E32\u0E21\u0E32\u0E23\u0E16\u0E14\u0E49\u0E32\u0E19\u0E1E\u0E25\u0E31\u0E07\u0E0A\u0E35\u0E27\u0E34\u0E15\u0E17\u0E35\u0E21\u0E2A\u0E35\u0E19\u0E49\u0E33\u0E40\u0E07\u0E34\u0E19
     20%\",\"MechanicIds\":[],\"HasFallback\":true,\"Branches\":[],\"DetachedSnippetOrigins\":[]}]}],\"Bindings\":[]},\"Presentation\":{\"Id\":\"presentation.default\",\"ActorAssetGuid\":null,\"ActionClipGuid\":null,\"ReactionClipGuid\":null,\"DurationMilliseconds\":1000}}"
   studioLibraryJson: "{\"SchemaVersion\":1,\"Terms\":[{\"Id\":\"keyword.power-gauge\",\"Revision\":1,\"Category\":\"Resource\",\"GameplayDefinitionId\":\"\",\"StyleId\":\"style.keyword\",\"Names\":[{\"Locale\":\"en\",\"Text\":\"Power
@@ -79,7 +81,7 @@ MonoBehaviour:
     value\",\"Color\":\"#FFD580\",\"Bold\":true,\"Italic\":false}],\"Snippets\":[{\"Id\":\"snippet.opening-gauge\",\"Name\":\"\",\"Category\":\"Wording\",\"UsageNotes\":\"\",\"Revision\":1,\"Inputs\":[{\"Id\":\"amount\",\"Kind\":0},{\"Id\":\"resource\",\"Kind\":1}],\"Templates\":[{\"Locale\":\"en\",\"Text\":\"At
     battle start, active allies gain {{value:$amount|integer}} {{term:$resource}}.\"},{\"Locale\":\"th\",\"Text\":\"\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E40\u0E23\u0E34\u0E48\u0E21\u0E15\u0E48\u0E2D\u0E2A\u0E39\u0E49
     \u0E40\u0E1E\u0E34\u0E48\u0E21{{term:$resource}} {{value:$amount|integer}} \u0E08\u0E38\u0E14\u0E43\u0E2B\u0E49\u0E1E\u0E31\u0E19\u0E18\u0E21\u0E34\u0E15\u0E23\u0E17\u0E35\u0E48\u0E2D\u0E22\u0E39\u0E48\u0E43\u0E19\u0E2A\u0E19\u0E32\u0E21\u0E41\u0E25\u0E30\u0E22\u0E31\u0E07\u0E21\u0E35\u0E0A\u0E35\u0E27\u0E34\u0E15\"}]}]}"
-  id: 9117
+  id: 2218
   fighterName: Heidern95
   fighterPic: {fileID: 21300000, guid: 9e1c151eebc57bb4d886487c6a758705, type: 3}
   fighterIcon: {fileID: 21300000, guid: d25acc9ba57bfc146bcacecb394e8d3e, type: 3}
@@ -101,9 +103,9 @@ MonoBehaviour:
   fighterAwakening: 0
   fighterUltimateLevel: 1
   LevelGrowth:
-    AttackBp: 100
-    DefenseBp: 100
-    HealthBp: 100
+    AttackBp: 2135
+    DefenseBp: 2135
+    HealthBp: 2135
   Classpower: 3400
   attack: 450
   defense: 300

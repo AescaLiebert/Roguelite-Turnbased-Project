@@ -24,6 +24,7 @@ internal static partial class Program
             KitChecks();
             IntegrationChecks();
             AuditChecks();
+            TeamFrontChecks();
             Console.WriteLine("PASS: " + assertions + " summon assertions: structural lifetime, clone/JSON/AI isolation, replay/public projection, autonomous actions, shared absorption, overflow, bypass, and Guoba/Oz/Jade Screen kits.");
         }
         catch (Exception error)

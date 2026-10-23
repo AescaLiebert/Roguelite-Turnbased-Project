@@ -113,7 +113,8 @@ namespace FightingAllstar.Presentation.Navigation
             private void Refresh()
             {
                 Text("hub-name", _character.FighterName);
-                Text("hub-meta", _character.FighterRarity + " · " + _character.FighterAttribute.ToString().ToUpperInvariant() + "\n" + DungeonProfile.SeriesDisplayName(_character.SeriesId));
+                Text("hub-meta", DungeonProfile.SeriesDisplayName(_character.SeriesId));
+                RefreshIdentityTags();
                 Text("hub-progression", "LEVEL " + Level + " / " + Cap + "   ·   C" + Tier + "/5");
                 Text("hub-kit-level", "LEVEL " + Level + " / " + Cap);
                 var portrait = _panel.Q<Image>("hub-portrait");
@@ -124,6 +125,32 @@ namespace FightingAllstar.Presentation.Navigation
                 BasicStatPreview.Render(_panel.Q("hub-stats"), stats);
                 RefreshCards(); RefreshUpgrade(stats); BuildConstellation();
                 ArtifactWorkshopView.Display(_root, _panel.Q("hub-page-artifacts"), _character);
+            }
+
+            private void RefreshIdentityTags()
+            {
+                var tags = _panel.Q("hub-identity-tags");
+                if (tags == null) return;
+                tags.Clear();
+
+                var mainPhase = CharacterPhaseRules.MainPhaseLabel(_character.MainPhase).ToUpperInvariant();
+                var subPhase = CharacterPhaseRules.SubPhaseLabel(_character.SubPhase).ToUpperInvariant();
+                var phaseTag = new Label(mainPhase + "  ·  " + subPhase) { name = "hub-phase-tag" };
+                phaseTag.AddToClassList("hub-identity-tag");
+                phaseTag.AddToClassList("hub-phase-tag");
+                phaseTag.tooltip = "Main Phase: " + mainPhase + "\nSub Phase: " + subPhase;
+                tags.Add(phaseTag);
+
+                foreach (var trait in _character.TraitIds ?? Array.Empty<string>())
+                {
+                    if (string.IsNullOrWhiteSpace(trait)) continue;
+                    var label = trait.StartsWith("trait.", StringComparison.OrdinalIgnoreCase) ? trait.Substring(6) : trait;
+                    label = label.Replace('.', ' ').Replace('-', ' ').ToUpperInvariant();
+                    var traitTag = new Label(label) { tooltip = trait };
+                    traitTag.AddToClassList("hub-identity-tag");
+                    traitTag.AddToClassList("hub-trait-tag");
+                    tags.Add(traitTag);
+                }
             }
 
             private void RefreshCards()
@@ -169,7 +196,7 @@ namespace FightingAllstar.Presentation.Navigation
                 Text("hub-current-level", "LEVEL " + Level + " / " + Cap);
                 Text("hub-upgrade-cap-preview", atMax ? "Final level reached" : limitBreak ? "Level cap  " + Cap + " → " + (Cap + 10) : "Next level  " + Level + " → " + (Level + 1));
                 BasicStatPreview.Render(_panel.Q("hub-upgrade-stats"), current, !limitBreak && !atMax ? next : null);
-                var valid = CharacterProgression.TryCosts(_character.ID, _character.SeriesId, Level, Cap, limitBreak, out var costs, out var error);
+                var valid = CharacterProgression.TryCosts(_character.MainPhase, _character.SubPhase, _character.SeriesId, Level, Cap, limitBreak, out var costs, out var error);
                 var affordable = valid && Affordable(costs);
                 Materials("hub-upgrade-materials", costs.Where(c => c.ItemId != ItemCatalog.Coin));
                 var materials = _panel.Q("hub-upgrade-material-section");

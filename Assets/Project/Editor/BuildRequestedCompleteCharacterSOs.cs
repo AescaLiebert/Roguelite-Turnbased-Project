@@ -686,11 +686,14 @@ public static class BuildRequestedCompleteCharacterSOs
     [MenuItem("Fighting Allstar/Content/Configure Iori95 Kit")]
     public static void ConfigureIori95Kit()
     {
-        const string characterPath = "Assets/Project/Data/Character/iori95.asset";
-        const string passivePath = "Assets/Project/Data/Character/iori95_Passive.asset";
-        const string skill1Path = "Assets/Project/Data/Character/iori95_skilldata1.asset";
-        const string skill2Path = "Assets/Project/Data/Character/iori95_skilldata2.asset";
-        const string ultimatePath = "Assets/Project/Data/Character/iori95_ultdata1.asset";
+        var folder = AssetDatabase.LoadAssetAtPath<CharacterObject>("Assets/Project/Data/Character/iori95.asset") != null
+            ? "Assets/Project/Data/Character/"
+            : "Assets/Project/Data/Character/WIP_Phase/";
+        var characterPath = folder + "iori95.asset";
+        var passivePath = folder + "iori95_Passive.asset";
+        var skill1Path = folder + "iori95_skilldata1.asset";
+        var skill2Path = folder + "iori95_skilldata2.asset";
+        var ultimatePath = folder + "iori95_ultdata1.asset";
         var character = AssetDatabase.LoadAssetAtPath<CharacterObject>(characterPath);
         var passiveAsset = AssetDatabase.LoadAssetAtPath<PassiveDefinitionSO>(passivePath);
         var skill1 = AssetDatabase.LoadAssetAtPath<SkillCardSO>(skill1Path);
@@ -761,45 +764,6 @@ public static class BuildRequestedCompleteCharacterSOs
                             KeywordFactorBp = 10000,
                             CannotCrit = true,
                             CannotBlock = true
-                        }
-                    }
-                }
-            }
-        });
-        passive.Reactions.Add(new FightingAllstar.Core.Content.PassiveReactionDefinition
-        {
-            Id = "ultimate-steal-stats",
-            Gate = IoriGate(),
-            Trigger = FightingAllstar.Core.Content.PassiveEventKind.DamageResolved,
-            DamageTiming = FightingAllstar.Core.Content.PassiveDamageTiming.FinalHit,
-            ActorRelation = FightingAllstar.Core.Content.PassiveRelation.Self,
-            TargetRelation = FightingAllstar.Core.Content.PassiveRelation.Enemies,
-            CardOriginOnly = true,
-            FilterCategory = true,
-            Category = FightingAllstar.Core.Content.CardCategory.Ultimate,
-            LimitScope = FightingAllstar.Core.Content.PassiveLimitScope.RootActionTarget,
-            MaximumActivations = 1,
-            Commands =
-            {
-                new FightingAllstar.Core.Content.PassiveCommandDefinition
-                {
-                    Kind = FightingAllstar.Core.Content.PassiveCommandKind.ExecuteEffect,
-                    Amount = 1,
-                    Effect = new FightingAllstar.Core.Content.CardEffectOperationDefinition
-                    {
-                        Id = "iori95.ultimate.steal-stats",
-                        Window = FightingAllstar.Core.Content.CardEffectWindow.Damaging,
-                        Kind = FightingAllstar.Core.Content.CardEffectOperationKind.TransferStats,
-                        Target = FightingAllstar.Core.Content.EffectTargetScope.TriggerTarget,
-                        StatTransfer = new FightingAllstar.Core.Content.StatTransferRecipeDefinition
-                        {
-                            CoefficientBp = 5000,
-                            SourceStatus = BuildIoriTransferStatus("status.buff.extort",
-                                FightingAllstar.Core.Content.StatusPolarity.Buff,
-                                FightingAllstar.Core.Content.StatusDurationClock.TargetTurnStart),
-                            TargetStatus = BuildIoriTransferStatus("status.debuff.extort",
-                                FightingAllstar.Core.Content.StatusPolarity.Debuff,
-                                FightingAllstar.Core.Content.StatusDurationClock.TargetTurnEnd)
                         }
                     }
                 }
@@ -1031,6 +995,39 @@ public static class BuildRequestedCompleteCharacterSOs
             KeywordFactorBp = 10000,
             Target = FightingAllstar.Core.Content.EffectTargetScope.SelectedEnemy
         };
+        effect.Sequence.Add(new FightingAllstar.Core.Content.CardEffectStep
+        {
+            Timing = FightingAllstar.Core.Content.CardEffectTiming.AfterDamage,
+            Effect = new FightingAllstar.Core.Content.EffectStepDefinition
+            {
+                Id = effect.Id + ".extort",
+                Kind = FightingAllstar.Core.Content.EffectKind.TransferStats,
+                Target = FightingAllstar.Core.Content.EffectTargetScope.SelectedEnemy,
+                Conditions = new List<FightingAllstar.Core.Content.EffectConditionDefinition>
+                {
+                    new FightingAllstar.Core.Content.EffectConditionDefinition
+                    {
+                        Kind = FightingAllstar.Core.Content.EffectConditionKind.TargetIsAlive,
+                        Subject = FightingAllstar.Core.Content.ConditionSubject.OperationTarget
+                    }
+                },
+                StatTransfer = new FightingAllstar.Core.Content.StatTransferRecipeDefinition
+                {
+                    CoefficientBp = 5000,
+                    Stats = new List<FightingAllstar.Core.Content.StatId>
+                    {
+                        FightingAllstar.Core.Content.StatId.Attack,
+                        FightingAllstar.Core.Content.StatId.Defense
+                    },
+                    SourceStatus = BuildIoriTransferStatus("status.buff.extort",
+                        FightingAllstar.Core.Content.StatusPolarity.Buff,
+                        FightingAllstar.Core.Content.StatusDurationClock.TargetTurnStart),
+                    TargetStatus = BuildIoriTransferStatus("status.debuff.extort",
+                        FightingAllstar.Core.Content.StatusPolarity.Debuff,
+                        FightingAllstar.Core.Content.StatusDurationClock.TargetTurnEnd)
+                }
+            }
+        });
         return effect;
     }
 

@@ -1,0 +1,96 @@
+{
+  "stage": "Step 5 editable Blender painted preview",
+  "source": "ArtSource/Summons/JadeScreen/V2/jade_screen_textured.blend",
+  "source_sha256": "76bdf9c689a60b35b9e8775e2629c2c0e28493284e34b31353f8e6c70000f8b7",
+  "geometry_before": {
+    "sha256": "3ed64ff04ee0431945a663ab108bb2bd24239e3b858f9c4aef3ce92ccd758258",
+    "mesh_parts": 174,
+    "triangles": 327206,
+    "vertices": 163994
+  },
+  "geometry_after": {
+    "sha256": "3ed64ff04ee0431945a663ab108bb2bd24239e3b858f9c4aef3ce92ccd758258",
+    "mesh_parts": 174,
+    "triangles": 327206,
+    "vertices": 163994
+  },
+  "target_geometry": {
+    "sha256": "d00db31b2ebbf3fc393461dfffcfe43daffbccef474a4233c09913ac98101813",
+    "mesh_parts": 111,
+    "triangles": 314350,
+    "vertices": 157372
+  },
+  "geometry_topology_uv_names_transforms_preserved": true,
+  "objects_actions_preserved": true,
+  "fbx_exported": false,
+  "fbx_sha256_before": "2ee6f197ea0e6f0ee63bb36259fb5dbb396d5bbe7099437f62b09109c53bd01a",
+  "fbx_sha256_after": "2ee6f197ea0e6f0ee63bb36259fb5dbb396d5bbe7099437f62b09109c53bd01a",
+  "packed_final_images": [
+    {
+      "name": "ANIME_PACKED_BaseColor",
+      "size": [
+        4096,
+        4096
+      ],
+      "color_space": "sRGB",
+      "packed": true,
+      "sha256": "465f579a7843960e12608d85e1e17de4d34e96842664133ab6bfa8781879657f",
+      "unpack_relative_path": "//..\\..\\..\\..\\Assets\\Project\\Art\\Summons\\JadeScreen\\V2\\Textures\\Anime\\JadeScreen_BaseColor.png"
+    },
+    {
+      "name": "ANIME_PACKED_ShadowColor",
+      "size": [
+        4096,
+        4096
+      ],
+      "color_space": "sRGB",
+      "packed": true,
+      "sha256": "0d44333049dc5fa5860ad07bd638bf8b134335d80d20f3b63fe1a9aba8f6caba",
+      "unpack_relative_path": "//..\\..\\..\\..\\Assets\\Project\\Art\\Summons\\JadeScreen\\V2\\Textures\\Anime\\JadeScreen_ShadowColor.png"
+    },
+    {
+      "name": "ANIME_PACKED_Surface",
+      "size": [
+        4096,
+        4096
+      ],
+      "color_space": "Non-Color",
+      "packed": true,
+      "sha256": "91a90b4fc0e5c903275862480108955d908956664457c008566370b856b60b93",
+      "unpack_relative_path": "//..\\..\\..\\..\\Assets\\Project\\Art\\Summons\\JadeScreen\\V2\\Textures\\Anime\\JadeScreen_Surface.png"
+    },
+    {
+      "name": "ANIME_PACKED_Normal",
+      "size": [
+        4096,
+        4096
+      ],
+      "color_space": "Non-Color",
+      "packed": true,
+      "sha256": "aab19d1a661c5cfe236e129cfa1ca462649b30b7cc1b28812f1423b79c9d5fe3",
+      "unpack_relative_path": "//..\\..\\..\\..\\Assets\\Project\\Art\\Summons\\JadeScreen\\V2\\Textures\\Anime\\JadeScreen_Normal.png"
+    },
+    {
+      "name": "ANIME_PACKED_VeilMask",
+      "size": [
+        4096,
+        1024
+      ],
+      "color_space": "Non-Color",
+      "packed": true,
+      "sha256": "ebf21704c8c2da747505e6210684d25cb44241722cd58d665eca4a12a20ef644",
+      "unpack_relative_path": "//..\\..\\..\\..\\Assets\\Project\\Art\\Summons\\JadeScreen\\V2\\Textures\\Anime\\JadeScreen_VeilMask.png"
+    }
+  ],
+  "material_names": [
+    "ANIME_PREVIEW_PaintedArchitecture",
+    "ANIME_PREVIEW_PaintedVeil"
+  ],
+  "engine": "Eevee",
+  "view_transform": "Standard",
+  "authoritative_runtime_shaders": [
+    "FightingAllstar/JadeScreenAnime",
+    "FightingAllstar/JadeScreenVeil"
+  ],
+  "limitations": "Static authoring approximation: Eevee Shader-to-RGB colored light/shadow bands and layered veil alpha. Unity owns exact band response, visibility, shadow passes, pulse, reveal and breakup. Surface B/A remain editable packed source channels."
+}

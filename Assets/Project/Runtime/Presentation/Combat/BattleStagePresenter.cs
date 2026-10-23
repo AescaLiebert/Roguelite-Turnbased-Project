@@ -42,7 +42,6 @@ namespace FightingAllstar.Presentation.Combat
                 _planningRotation = _camera.transform.rotation;
             }
             foreach (var pair in views) RememberPose(pair.Key);
-            InitializeEntities();
             var playerAnchor = GameObject.Find("CharHeroPosition2");
             var enemyAnchor = GameObject.Find("EnemyHeroPosition2");
             if (playerAnchor != null && enemyAnchor != null)
@@ -54,6 +53,8 @@ namespace FightingAllstar.Presentation.Combat
                 _planningPosition = _arenaCenter - forward * 17f + Vector3.up * 13.5f;
                 _planningRotation = Quaternion.LookRotation(_arenaCenter + Vector3.up * 1.3f - _planningPosition);
             }
+            CaptureEntityTeamFrames(state);
+            InitializeEntities();
         }
 
         public void RememberPose(string id)

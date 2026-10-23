@@ -16,6 +16,8 @@ MonoBehaviour:
   runtimeReady: 1
   familyId: family.razor
   seriesId: series.genshin-impact
+  mainPhase: 2
+  subPhase: 4
   role: 
   traitIds:
   - trait.genshin-impact
@@ -35,7 +37,7 @@ MonoBehaviour:
   passiveRestriction: 0
   passiveDefinition: {fileID: 11400000, guid: f305b861011ced244b4b05d65d7833e6, type: 2}
   studioSchema: 1
-  studioMetadataJson: "{\"CategoryId\":9121,\"SchemaVersion\":1,\"RuntimeReady\":true,\"Id\":\"fighter.pre-release.razor\",\"SourceId\":\"pre-release-character.csv#row-22\",\"SourceRecord\":22,\"DisplayName\":\"Razor\",\"FamilyId\":\"family.razor\",\"Role\":\"\",\"SeriesId\":\"series.genshin-impact\",\"AttributeId\":\"attribute.purple\",\"RarityId\":\"rarity.sr\",\"TraitIds\":[\"trait.genshin-impact\",\"trait.genshin-electro\",\"trait.genshin-hexerei\",\"trait.region.mondstadt\",\"trait.male\"],\"BaseStats\":{\"Attack\":400,\"Defense\":120,\"MaxHealth\":3200,\"CombatClass\":3335,\"HasDerivedCombatClass\":false,\"CombatClassReferenceValue\":0,\"CombatClassFlatBonus\":0,\"CombatClassReferenceScore\":0,\"CombatClassGrowthScore\":0,\"PierceBp\":2000,\"ResistanceBp\":500,\"RegenerationBp\":1000,\"CritChanceBp\":3500,\"CritDamageBp\":15000,\"CritResistanceBp\":4500,\"CritDefenseBp\":0,\"RecoveryBp\":11000,\"BlockChanceBp\":0,\"BlockPowerBp\":0,\"LifeStealBp\":2500,\"EvadeBp\":0,\"PerceptionBp\":10000,\"ControlBp\":10000,\"AvoidanceBp\":10000,\"ReflectDamageBp\":0,\"DamageOverTimeDealtBp\":0,\"DamageDealtBp\":0,\"AdditionalDamageDealtBp\":0,\"ElementalModifiers\":[]},\"StatGrowth\":{\"AttackBp\":100,\"DefenseBp\":100,\"HealthBp\":100,\"CombatClassBp\":0},\"ArtifactLoadout\":[],\"Skills\":[],\"PassiveId\":\"fighter.pre-release.razor.passive\",\"PassiveSource\":{\"SourceType\":\"\",\"Description\":\"\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E42\u0E08\u0E21\u0E15\u0E35\u0E28\u0E31\u0E15\u0E23\u0E39\u0E17\u0E35\u0E48\u0E15\u0E34\u0E14\u0E2A\u0E16\u0E32\u0E19\u0E30
+  studioMetadataJson: "{\"CategoryId\":2322,\"MainPhase\":2,\"SubPhase\":4,\"SchemaVersion\":1,\"RuntimeReady\":true,\"Id\":\"fighter.pre-release.razor\",\"SourceId\":\"pre-release-character.csv#row-22\",\"SourceRecord\":22,\"DisplayName\":\"Razor\",\"FamilyId\":\"family.razor\",\"Role\":\"\",\"SeriesId\":\"series.genshin-impact\",\"AttributeId\":\"attribute.purple\",\"RarityId\":\"rarity.sr\",\"TraitIds\":[\"trait.genshin-impact\",\"trait.genshin-electro\",\"trait.genshin-hexerei\",\"trait.region.mondstadt\",\"trait.male\"],\"BaseStats\":{\"Attack\":400,\"Defense\":120,\"MaxHealth\":3200,\"CombatClass\":3335,\"HasDerivedCombatClass\":false,\"CombatClassReferenceValue\":0,\"CombatClassFlatBonus\":0,\"CombatClassReferenceScore\":0,\"CombatClassGrowthScore\":0,\"PierceBp\":2000,\"ResistanceBp\":500,\"RegenerationBp\":1000,\"CritChanceBp\":3500,\"CritDamageBp\":15000,\"CritResistanceBp\":4500,\"CritDefenseBp\":0,\"RecoveryBp\":11000,\"BlockChanceBp\":0,\"BlockPowerBp\":0,\"LifeStealBp\":2500,\"EvadeBp\":0,\"PerceptionBp\":10000,\"ControlBp\":10000,\"AvoidanceBp\":10000,\"ReflectDamageBp\":0,\"DamageOverTimeDealtBp\":0,\"DamageDealtBp\":0,\"AdditionalDamageDealtBp\":0,\"ElementalModifiers\":[]},\"StatGrowth\":{\"AttackBp\":100,\"DefenseBp\":100,\"HealthBp\":100,\"CombatClassBp\":0},\"ArtifactLoadout\":[],\"Skills\":[],\"PassiveId\":\"fighter.pre-release.razor.passive\",\"PassiveSource\":{\"SourceType\":\"\",\"Description\":\"\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E42\u0E08\u0E21\u0E15\u0E35\u0E28\u0E31\u0E15\u0E23\u0E39\u0E17\u0E35\u0E48\u0E15\u0E34\u0E14\u0E2A\u0E16\u0E32\u0E19\u0E30
     \u201CElectro\\\" \u0E08\u0E30\u0E21\u0E2D\u0E1A \u201CElectro Sigil\\\" \u0E43\u0E2B\u0E49\u0E15\u0E19\u0E40\u0E2D\u0E07
     1 \u0E40\u0E40\u0E2A\u0E15\u0E17\\n\u203B Electro Sigil: \u0E40\u0E1E\u0E34\u0E48\u0E21\u0E04\u0E27\u0E32\u0E21\u0E2A\u0E32\u0E21\u0E32\u0E23\u0E16\u0E14\u0E49\u0E32\u0E19\u0E1E\u0E25\u0E31\u0E07\u0E42\u0E08\u0E21\u0E15\u0E35
     +10%\\n\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E42\u0E08\u0E21\u0E15\u0E35\u0E15\u0E34\u0E14\u0E04\u0E23\u0E34\u0E43\u0E2A\u0E48\u0E28\u0E31\u0E15\u0E23\u0E39\u0E17\u0E35\u0E48\u0E15\u0E34\u0E14
@@ -103,7 +105,7 @@ MonoBehaviour:
     value\",\"Color\":\"#FFD580\",\"Bold\":true,\"Italic\":false}],\"Snippets\":[{\"Id\":\"snippet.opening-gauge\",\"Name\":\"\",\"Category\":\"Wording\",\"UsageNotes\":\"\",\"Revision\":1,\"Inputs\":[{\"Id\":\"amount\",\"Kind\":0},{\"Id\":\"resource\",\"Kind\":1}],\"Templates\":[{\"Locale\":\"en\",\"Text\":\"At
     battle start, active allies gain {{value:$amount|integer}} {{term:$resource}}.\"},{\"Locale\":\"th\",\"Text\":\"\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E40\u0E23\u0E34\u0E48\u0E21\u0E15\u0E48\u0E2D\u0E2A\u0E39\u0E49
     \u0E40\u0E1E\u0E34\u0E48\u0E21{{term:$resource}} {{value:$amount|integer}} \u0E08\u0E38\u0E14\u0E43\u0E2B\u0E49\u0E1E\u0E31\u0E19\u0E18\u0E21\u0E34\u0E15\u0E23\u0E17\u0E35\u0E48\u0E2D\u0E22\u0E39\u0E48\u0E43\u0E19\u0E2A\u0E19\u0E32\u0E21\u0E41\u0E25\u0E30\u0E22\u0E31\u0E07\u0E21\u0E35\u0E0A\u0E35\u0E27\u0E34\u0E15\"}]}]}"
-  id: 9121
+  id: 2322
   fighterName: Razor
   fighterPic: {fileID: 21300000, guid: 988baea74231d8940893b2e06718a739, type: 3}
   fighterIcon: {fileID: 21300000, guid: 0aece2275f84ef24681469c671a5b1f9, type: 3}

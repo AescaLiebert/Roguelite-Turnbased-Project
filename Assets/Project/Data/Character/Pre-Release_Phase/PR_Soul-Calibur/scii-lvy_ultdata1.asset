@@ -125,7 +125,48 @@ MonoBehaviour:
       Target: 1
       AttributeAdvantageDamageBonusBp: 0
       Batches: []
-      Sequence: []
+      Sequence:
+      - Timing: 2
+        Effect:
+          Id: fighter.scii-ivy.ultimate.0.extort
+          Kind: 11
+          Target: 1
+          Conditions:
+          - Kind: 21
+            RecipeId:
+            Tag:
+            StringValue:
+            Threshold: 0
+            Negate: 0
+            Logic: 0
+            Subject: 0
+            InitialRoster: 0
+            Children: []
+          StatTransfer:
+            CoefficientBp: 5000
+            Stats: 0000000001000000
+            SourceStatus:
+              Id: status.buff.extort
+              NameKey: status.buff.extort
+              Polarity: 0
+              Behavior: 1
+              Stacking: 1
+              DurationClock: 0
+              DefaultDuration: 2
+              MaxStacks: 1
+              Tags:
+              - status.extort
+            TargetStatus:
+              Id: status.debuff.extort
+              NameKey: status.debuff.extort
+              Polarity: 1
+              Behavior: 1
+              Stacking: 1
+              DurationClock: 1
+              DefaultDuration: 2
+              MaxStacks: 1
+              Tags:
+              - status.extort
   - level: 1
     description: Deals 520% ATK damage to one enemy and steals 50% of their Attack
       and Defense, reducing their stats and increasing Ivy's stats by 50% for 2 turns.
@@ -233,7 +274,48 @@ MonoBehaviour:
       Target: 1
       AttributeAdvantageDamageBonusBp: 0
       Batches: []
-      Sequence: []
+      Sequence:
+      - Timing: 2
+        Effect:
+          Id: fighter.scii-ivy.ultimate.1.extort
+          Kind: 11
+          Target: 1
+          Conditions:
+          - Kind: 21
+            RecipeId:
+            Tag:
+            StringValue:
+            Threshold: 0
+            Negate: 0
+            Logic: 0
+            Subject: 0
+            InitialRoster: 0
+            Children: []
+          StatTransfer:
+            CoefficientBp: 5000
+            Stats: 0000000001000000
+            SourceStatus:
+              Id: status.buff.extort
+              NameKey: status.buff.extort
+              Polarity: 0
+              Behavior: 1
+              Stacking: 1
+              DurationClock: 0
+              DefaultDuration: 2
+              MaxStacks: 1
+              Tags:
+              - status.extort
+            TargetStatus:
+              Id: status.debuff.extort
+              NameKey: status.debuff.extort
+              Polarity: 1
+              Behavior: 1
+              Stacking: 1
+              DurationClock: 1
+              DefaultDuration: 2
+              MaxStacks: 1
+              Tags:
+              - status.extort
   - level: 2
     description: Deals 540% ATK damage to one enemy and steals 50% of their Attack
       and Defense, reducing their stats and increasing Ivy's stats by 50% for 2 turns.
@@ -341,7 +423,48 @@ MonoBehaviour:
       Target: 1
       AttributeAdvantageDamageBonusBp: 0
       Batches: []
-      Sequence: []
+      Sequence:
+      - Timing: 2
+        Effect:
+          Id: fighter.scii-ivy.ultimate.2.extort
+          Kind: 11
+          Target: 1
+          Conditions:
+          - Kind: 21
+            RecipeId:
+            Tag:
+            StringValue:
+            Threshold: 0
+            Negate: 0
+            Logic: 0
+            Subject: 0
+            InitialRoster: 0
+            Children: []
+          StatTransfer:
+            CoefficientBp: 5000
+            Stats: 0000000001000000
+            SourceStatus:
+              Id: status.buff.extort
+              NameKey: status.buff.extort
+              Polarity: 0
+              Behavior: 1
+              Stacking: 1
+              DurationClock: 0
+              DefaultDuration: 2
+              MaxStacks: 1
+              Tags:
+              - status.extort
+            TargetStatus:
+              Id: status.debuff.extort
+              NameKey: status.debuff.extort
+              Polarity: 1
+              Behavior: 1
+              Stacking: 1
+              DurationClock: 1
+              DefaultDuration: 2
+              MaxStacks: 1
+              Tags:
+              - status.extort
   - level: 3
     description: Deals 560% ATK damage to one enemy and steals 50% of their Attack
       and Defense, reducing their stats and increasing Ivy's stats by 50% for 2 turns.
@@ -449,7 +572,48 @@ MonoBehaviour:
       Target: 1
       AttributeAdvantageDamageBonusBp: 0
       Batches: []
-      Sequence: []
+      Sequence:
+      - Timing: 2
+        Effect:
+          Id: fighter.scii-ivy.ultimate.3.extort
+          Kind: 11
+          Target: 1
+          Conditions:
+          - Kind: 21
+            RecipeId:
+            Tag:
+            StringValue:
+            Threshold: 0
+            Negate: 0
+            Logic: 0
+            Subject: 0
+            InitialRoster: 0
+            Children: []
+          StatTransfer:
+            CoefficientBp: 5000
+            Stats: 0000000001000000
+            SourceStatus:
+              Id: status.buff.extort
+              NameKey: status.buff.extort
+              Polarity: 0
+              Behavior: 1
+              Stacking: 1
+              DurationClock: 0
+              DefaultDuration: 2
+              MaxStacks: 1
+              Tags:
+              - status.extort
+            TargetStatus:
+              Id: status.debuff.extort
+              NameKey: status.debuff.extort
+              Polarity: 1
+              Behavior: 1
+              Stacking: 1
+              DurationClock: 1
+              DefaultDuration: 2
+              MaxStacks: 1
+              Tags:
+              - status.extort
   - level: 4
     description: Deals 580% ATK damage to one enemy and steals 50% of their Attack
       and Defense, reducing their stats and increasing Ivy's stats by 50% for 2 turns.
@@ -557,7 +721,48 @@ MonoBehaviour:
       Target: 1
       AttributeAdvantageDamageBonusBp: 0
       Batches: []
-      Sequence: []
+      Sequence:
+      - Timing: 2
+        Effect:
+          Id: fighter.scii-ivy.ultimate.4.extort
+          Kind: 11
+          Target: 1
+          Conditions:
+          - Kind: 21
+            RecipeId:
+            Tag:
+            StringValue:
+            Threshold: 0
+            Negate: 0
+            Logic: 0
+            Subject: 0
+            InitialRoster: 0
+            Children: []
+          StatTransfer:
+            CoefficientBp: 5000
+            Stats: 0000000001000000
+            SourceStatus:
+              Id: status.buff.extort
+              NameKey: status.buff.extort
+              Polarity: 0
+              Behavior: 1
+              Stacking: 1
+              DurationClock: 0
+              DefaultDuration: 2
+              MaxStacks: 1
+              Tags:
+              - status.extort
+            TargetStatus:
+              Id: status.debuff.extort
+              NameKey: status.debuff.extort
+              Polarity: 1
+              Behavior: 1
+              Stacking: 1
+              DurationClock: 1
+              DefaultDuration: 2
+              MaxStacks: 1
+              Tags:
+              - status.extort
   - level: 5
     description: Deals 600% ATK damage to one enemy and steals 50% of their Attack
       and Defense, reducing their stats and increasing Ivy's stats by 50% for 2 turns.
@@ -665,4 +870,45 @@ MonoBehaviour:
       Target: 1
       AttributeAdvantageDamageBonusBp: 0
       Batches: []
-      Sequence: []
+      Sequence:
+      - Timing: 2
+        Effect:
+          Id: fighter.scii-ivy.ultimate.5.extort
+          Kind: 11
+          Target: 1
+          Conditions:
+          - Kind: 21
+            RecipeId:
+            Tag:
+            StringValue:
+            Threshold: 0
+            Negate: 0
+            Logic: 0
+            Subject: 0
+            InitialRoster: 0
+            Children: []
+          StatTransfer:
+            CoefficientBp: 5000
+            Stats: 0000000001000000
+            SourceStatus:
+              Id: status.buff.extort
+              NameKey: status.buff.extort
+              Polarity: 0
+              Behavior: 1
+              Stacking: 1
+              DurationClock: 0
+              DefaultDuration: 2
+              MaxStacks: 1
+              Tags:
+              - status.extort
+            TargetStatus:
+              Id: status.debuff.extort
+              NameKey: status.debuff.extort
+              Polarity: 1
+              Behavior: 1
+              Stacking: 1
+              DurationClock: 1
+              DefaultDuration: 2
+              MaxStacks: 1
+              Tags:
+              - status.extort

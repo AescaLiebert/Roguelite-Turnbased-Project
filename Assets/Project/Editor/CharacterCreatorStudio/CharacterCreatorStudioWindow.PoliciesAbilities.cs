@@ -210,6 +210,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             Magnitude = kind == EffectKind.ModifyCardRank ? 1 : 0,
             Target = kind == EffectKind.Heal ? EffectTargetScope.Self : EffectTargetScope.SelectedEnemy,
             StatusRecipe = kind == EffectKind.ApplyStatus ? NewVariantStatus() : null,
+            StatTransfer = kind == EffectKind.TransferStats ? new StatTransferRecipeDefinition() : null,
             HealValue = kind == EffectKind.Heal ? new EffectValueDefinition { Source = EffectValueSource.TargetMaxHealth, CoefficientBp = 2000 } : null };
     }
 }

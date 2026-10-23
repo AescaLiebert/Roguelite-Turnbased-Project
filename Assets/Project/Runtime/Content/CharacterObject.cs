@@ -57,6 +57,9 @@ public static class CharacterPassiveMetadata
                         case "SUB": return PassiveSourceType.Sub;
                         case "OFF-FIELD": return PassiveSourceType.Sub;
                         case "SUB, PVP-ONLY": return PassiveSourceType.SubPvpOnly;
+                        case "LIVINGROSTER":
+                        case "LIVING ROSTER":
+                        case "ON-FIELD & OFF-FIELD": return PassiveSourceType.OnField;
                         default: return PassiveSourceType.Unknown;
                 }
         }
@@ -107,6 +110,8 @@ public static class CharacterPassiveMetadata
         [SerializeField] private string familyId;
         [SerializeField] private string seriesId;
         [SerializeField] private string role;
+        [SerializeField] private CharacterMainPhase mainPhase;
+        [SerializeField] private CharacterSubPhase subPhase;
         [SerializeField] private string[] traitIds = Array.Empty<string>();
         [SerializeField, TextArea] private string passiveSourceDescription;
         [SerializeField] private PassiveSourceType passiveSourceType;
@@ -186,6 +191,8 @@ public static class CharacterPassiveMetadata
         public string FamilyId => familyId;
         public string SeriesId => seriesId;
         public string Role => role;
+        public CharacterMainPhase MainPhase => CharacterPhaseRules.ResolveMainPhase(mainPhase, id);
+        public CharacterSubPhase SubPhase => CharacterPhaseRules.ResolveSubPhase(subPhase, id);
         public string[] TraitIds => traitIds;
         public string PassiveSourceDescription => passiveSourceDescription;
         public PassiveSourceType PassiveSourceType => passiveSourceType;

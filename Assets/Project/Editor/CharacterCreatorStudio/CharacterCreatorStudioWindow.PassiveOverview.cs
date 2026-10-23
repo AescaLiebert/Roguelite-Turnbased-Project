@@ -59,6 +59,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 var box = new VisualElement { name = "studio-kit-aura" }; parent.Add(box);
                 var settings = PassiveEditorGrid(box);
                 var when = Node(settings, "WHEN · AVAILABILITY"); DrawGate(when, auraSelection.Gate);
+                BuildPassiveRosterRequirement(when, auraSelection);
                 var who = Node(settings, "WHO · RECIPIENTS"); DrawFilter(who, auraSelection.Targets);
                 Section(box, "DO · MODIFIERS");
                 var modifiers = PassiveEditorGrid(box);
@@ -119,6 +120,23 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             }; render();
         }
 
+        private void BuildPassiveRosterRequirement(VisualElement parent, PassiveAuraDefinition aura)
+        {
+            ToggleControl(parent, "Require team composition", aura.RequireRoster, value => {
+                aura.RequireRoster = value;
+                if (value && (aura.RosterRequirement == null || aura.RosterRequirement.Kind != EffectConditionKind.RosterCountAtLeast))
+                    aura.RosterRequirement = new EffectConditionDefinition { Kind = EffectConditionKind.RosterCountAtLeast, Threshold = 1, Subject = ConditionSubject.Owner,
+                        RosterFilter = new PassiveTargetFilter { Relation = PassiveRelation.Allies, IncludeOwner = false, IncludeReserve = true } };
+            }, true);
+            if (!aura.RequireRoster || aura.RosterRequirement == null) return;
+            var requirement = aura.RosterRequirement;
+            var box = Node(parent, "WHILE · TEAM REQUIREMENT");
+            DrawFilter(box, requirement.RosterFilter);
+            IntControl(box, "Minimum matching members", requirement.Threshold, value => requirement.Threshold = value);
+            ToggleControl(box, "Use initial roster snapshot", requirement.InitialRoster, value => requirement.InitialRoster = value);
+            Body(box, "The modifier applies directly while this requirement is met. It creates no status.", "studio-subtle");
+        }
+
         private void BuildPassiveAssetSaveFoldout(VisualElement parent)
         {
             var assets = new Foldout { text = "Asset & save", value = false, name = "studio-passive-asset-save" };
@@ -139,30 +157,29 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             var source = CharacterPassiveMetadata.ParseSourceType(metadata?.SourceType);
             var mode = CharacterPassiveMetadata.ParseRestriction(metadata?.Restriction);
             var gate = new PassiveGate {
-                Presence = source == PassiveSourceType.Sub || source == PassiveSourceType.SubPvpOnly ? PassivePresence.LivingReserve : PassivePresence.LivingActive,
+                Presence = source == PassiveSourceType.Sub || source == PassiveSourceType.SubPvpOnly ? PassivePresence.LivingReserve :
+                    PassivePresence.LivingActive,
                 Modes = mode == PassiveRestriction.PvP ? BattleModeMask.PvP : mode == PassiveRestriction.PvE ? BattleModeMask.PvE :
                     mode == PassiveRestriction.All ? BattleModeMask.All : source == PassiveSourceType.SubPvpOnly ? BattleModeMask.PvP : BattleModeMask.All
             };
             var existing = StudioPassiveView.Gates(_document).Where(g => g != null).ToArray();
             var positions = existing.Select(g => g.Presence).Distinct().ToArray();
             var modes = existing.Select(g => g.Modes).Distinct().ToArray();
-            if (positions.Length == 1 && positions[0] != PassivePresence.LivingRoster) gate.Presence = positions[0];
+            if (positions.Length == 1) gate.Presence = positions[0];
             if (modes.Length == 1) gate.Modes = modes[0];
             return gate;
         }
 
-        private string PassivePositionChoice()
+        private string TopLevelPassiveAvailabilityChoice()
         {
-            var positions = StudioPassiveView.Gates(_document).Where(g => g != null).Select(g => g.Presence).Distinct().ToArray();
-            if (positions.Length == 0) positions = new[] { NewPassiveGate().Presence };
-            return positions.Length != 1 ? "Mixed · per mechanic" : positions[0] == PassivePresence.LivingActive ? "On-Field" : positions[0] == PassivePresence.LivingReserve ? "Off-Field" : "Both positions (existing)";
+            var source = CharacterPassiveMetadata.ParseSourceType(_document.EditingCharacter?.PassiveSource?.SourceType);
+            return source == PassiveSourceType.Sub || source == PassiveSourceType.SubPvpOnly ? "Off-Field" : "On-Field";
         }
 
-        private string PassiveModeChoice()
+        private string TopLevelPassiveModeChoice()
         {
-            var modes = StudioPassiveView.Gates(_document).Where(g => g != null).Select(g => g.Modes).Distinct().ToArray();
-            if (modes.Length == 0) modes = new[] { NewPassiveGate().Modes };
-            return modes.Length != 1 ? "Mixed · per mechanic" : modes[0] == BattleModeMask.PvP ? "PVP" : modes[0] == BattleModeMask.PvE ? "PVE" : "ALL";
+            var mode = CharacterPassiveMetadata.ParseRestriction(_document.EditingCharacter?.PassiveSource?.Restriction);
+            return mode == PassiveRestriction.PvP ? "PVP" : mode == PassiveRestriction.PvE ? "PVE" : "ALL";
         }
 
         private void RefreshPassiveAvailability()
@@ -174,32 +191,30 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 if (!field.choices.Contains(value)) field.choices.Add(value);
                 field.SetValueWithoutNotify(value);
             }
-            Refresh("studio-passive-position", PassivePositionChoice());
-            Refresh("studio-passive-mode", PassiveModeChoice());
+            Refresh("studio-passive-position", TopLevelPassiveAvailabilityChoice());
+            Refresh("studio-passive-mode", TopLevelPassiveModeChoice());
         }
 
         private void BuildPassiveAvailability(VisualElement parent)
         {
             var box = Node(parent, "PASSIVE AVAILABILITY"); box.name = "studio-passive-availability-settings";
             var controls = new VisualElement(); controls.AddToClassList("studio-passive-availability-controls"); box.Add(controls);
-            ChoiceControl(controls, "Active position", new List<string> { "On-Field", "Off-Field" },
-                PassivePositionChoice(),
-                v => { if (v == "On-Field" || v == "Off-Field") SetPassiveAvailability(v == "On-Field" ? PassivePresence.LivingActive : PassivePresence.LivingReserve, null); }, true);
+            ChoiceControl(controls, "Top-level availability", new List<string> { "On-Field", "Off-Field" },
+                TopLevelPassiveAvailabilityChoice(),
+                v => { if (v == "On-Field" || v == "Off-Field") SetTopLevelPassiveAvailability(v == "On-Field" ? PassivePresence.LivingActive : PassivePresence.LivingReserve); }, true);
             controls[controls.childCount - 1].name = "studio-passive-position";
             ChoiceControl(controls, "Battle mode", new List<string> { "ALL", "PVP", "PVE" },
-                PassiveModeChoice(),
-                v => { if (v == "ALL" || v == "PVP" || v == "PVE") SetPassiveAvailability(null, v == "PVP" ? BattleModeMask.PvP : v == "PVE" ? BattleModeMask.PvE : BattleModeMask.All); }, true);
+                TopLevelPassiveModeChoice(),
+                v => { if (v == "ALL" || v == "PVP" || v == "PVE") SetTopLevelPassiveMode(v == "PVP" ? BattleModeMask.PvP : v == "PVE" ? BattleModeMask.PvE : BattleModeMask.All); }, true);
             controls[controls.childCount - 1].name = "studio-passive-mode";
-            if (_document.EditingCharacter?.Passive?.Support?.IsConfigured == true)
-            {
-                controls[controls.childCount - 1].SetEnabled(false);
-                Body(box, "Preserved support hooks run in all battle modes. Migrate or remove those compatibility mechanics before changing the entire passive's battle mode.", "studio-subtle");
-            }
-            Body(box, "Changing either choice applies it to every character passive mechanic. Configure recipient filters inside each card.", "studio-subtle");
+            Body(box, "Top-level position and battle mode drive the PassiveIcon. Each individual node keeps its own availability and does not change these icons.", "studio-subtle");
         }
 
-        private void SetPassiveAvailability(PassivePresence? presence, BattleModeMask? modes)
-            => StudioPassiveEditing.SetAvailability(_document, presence, modes);
+        private void SetTopLevelPassiveAvailability(PassivePresence presence)
+            => StudioPassiveEditing.SetTopLevelPassiveAvailability(_document, presence);
+
+        private void SetTopLevelPassiveMode(BattleModeMask modes)
+            => StudioPassiveEditing.SetTopLevelPassiveMode(_document, modes);
     }
 }
 #endif

@@ -208,6 +208,11 @@ namespace FightingAllstar.Core.Combat
     [Serializable]
     public sealed class BattleEvent
     {
+        // Stable contact identity; final-impact packets share the last HitStarted event ID.
+        public long ImpactBatchId;
+        public string ImpactOriginId;
+        public long SpreadBasisAmount;
+        public DamageFamily DamageFamily;
         public EffectOrigin EffectOrigin;
         public string EffectId;
         public string GrantingAbilityId;

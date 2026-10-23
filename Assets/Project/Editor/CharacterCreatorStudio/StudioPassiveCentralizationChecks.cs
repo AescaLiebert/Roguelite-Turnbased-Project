@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using FightingAllstar.Core.Content;
 using FightingAllstar.Core.Studio;
+using FightingAllstar.Presentation.Navigation;
 using FightingAllstar.Presentation.Content;
 using Newtonsoft.Json;
 using UnityEditor;
@@ -56,6 +57,10 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             if (EditorApplication.isCompiling || EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Stable Edit Mode is required.");
             var checks = new List<string>();
             void Check(bool ok, string text) { if (!ok) throw new InvalidOperationException(text); checks.Add(text); }
+            var legacyPositionConditions = Resources.Load<CharacterKitArtSO>("UI/CharacterKitArt")?
+                .PassiveConditions("On-Field & Off-Field").Select(condition => condition.label).ToArray() ?? Array.Empty<string>();
+            Check(legacyPositionConditions.Contains("Active on the field") && !legacyPositionConditions.Contains("Off-Field"),
+                "Legacy combined top-level metadata is normalized before selecting PassiveIcon conditions.");
             var originals = CharacterObjectRegistrySO.LoadAll().SelectMany(c => new UnityEngine.Object[] { c, c.Skill1, c.Skill2, c.Ultimate, c.PassiveDefinition })
                 .Where(o => o != null).Select(AssetDatabase.GetAssetPath).Distinct().ToDictionary(p => p, File.ReadAllBytes);
             var scene = SceneManager.GetActiveScene(); var sceneDirty = scene.isDirty;
@@ -130,10 +135,18 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 root.Q<Foldout>("passive.open.native.check.aura").value = false;
                 Check(root.Q<VisualElement>("studio-kit-aura") == null, "Expanded mechanic can be collapsed without leaving Passive Overview.");
                 root.Q<Foldout>("passive.open.native.check.aura").value = true;
-                Field<PopupField<string>>(root.Q<VisualElement>("studio-kit-aura"), "Active position").value = "Off-Field";
-                Check(root.Q<PopupField<string>>("studio-passive-position").value.Contains("Mixed"), "Overview availability refreshes when an individual mechanic diverges.");
+                Field<PopupField<string>>(root, "Top-level availability").value = "On-Field";
+                var topLevelAvailability = root.Q<PopupField<string>>("studio-passive-position").value;
+                var passiveIconConditions = root.Q<VisualElement>("studio-native-passive-badges").Query<Image>().ToList().Select(i => i.tooltip).ToArray();
+                Field<PopupField<string>>(root.Q<VisualElement>("studio-kit-aura"), "Availability").value = "Off-Field";
+                Check(root.Q<PopupField<string>>("studio-passive-position").value == topLevelAvailability,
+                    "Changing an individual mechanic leaves top-level passive availability and the PassiveIcon independent.");
+                Check(root.Q<VisualElement>("studio-native-passive-badges").Query<Image>().ToList().Select(i => i.tooltip).SequenceEqual(passiveIconConditions),
+                    "Aura availability changes do not change PassiveIcon condition badges.");
                 Check(root.Q<Label>("passive.availability.native.check.aura").text.Contains("Off-Field"), "Continuous-rule inventory availability refreshes immediately.");
-                Check(root.Q<VisualElement>("studio-native-passive-badges").Query<Image>().ToList().Any(i => i.tooltip == "Off-Field"), "Preview badges include the executable off-field composition.");
+                var currentPassiveIconConditions = root.Q<VisualElement>("studio-native-passive-badges").Query<Image>().ToList().Select(i => i.tooltip).ToArray();
+                Check(currentPassiveIconConditions.Contains("Active on the field") && !currentPassiveIconConditions.Contains("Off-Field"),
+                    "An Off-Field aura does not replace the top-level On-Field PassiveIcon condition.");
                 var auraEditor = root.Q<VisualElement>("studio-kit-aura");
                 Field<EnumField>(auraEditor, "Modifier target").value = ModifierTarget.StatBundle;
                 Check(auraEditor.Q<EnumField>("studio-modifier-bundle") != null && auraEditor.Q<EnumField>("studio-modifier-family") == null &&

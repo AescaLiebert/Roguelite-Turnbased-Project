@@ -16,6 +16,7 @@ namespace FightingAllstar.Core.Combat
 
     public sealed class ElementalForecastLine
     {
+        public bool AtFinalImpact;
         public int ActionIndex;
         public string TargetId;
         public ElementalReactionId Reaction;
@@ -28,9 +29,18 @@ namespace FightingAllstar.Core.Combat
 
     public sealed class ElementalForecastResult
     {
+        public readonly List<SpreadForecastLine> SpreadLines = new List<SpreadForecastLine>();
         public readonly List<ElementalForecastLine> Lines = new List<ElementalForecastLine>();
         public bool Truncated;
         public string Condition = "On contact, if the shown targets remain alive. Elemental auras apply on contact independently of debuff rolls.";
+    }
+
+    public sealed class SpreadForecastLine
+    {
+        public int ActionIndex;
+        public string OriginId;
+        public SpreadTiming Timing;
+        public readonly List<string> TargetIds = new List<string>();
     }
 
     /// <summary>Bounded symbolic preview. Inputs contain public fighters and the recipient's known cards only; no RNG or authority snapshot.</summary>
@@ -45,6 +55,24 @@ namespace FightingAllstar.Core.Combat
         public static ElementalForecastResult Build(BattleView view, ElementalRuleSet rules, IReadOnlyList<ElementalForecastAction> actions)
         {
             var result = new ElementalForecastResult();
+            if (view != null && actions != null)
+            {
+                var enemies = view.OpponentTeam.Fighters.Where(f => f.IsAlive && !f.IsReserve).OrderBy(f => f.FormationSlot).ToList();
+                for (var index = 0; index < Math.Min(actions.Count, Math.Max(0, view.ActionBudget)); index++)
+                {
+                    var action = actions[index];
+                    if (action?.Effect?.Spread?.IsConfigured != true || action.Effect.Kind != EffectKind.Damage) continue;
+                    var origins = enemies.Where(f => action.Effect.Target == EffectTargetScope.AllEnemies || f.FighterId == action.TargetId).ToList();
+                    if (action.Effect.Target == EffectTargetScope.SelectedEnemy && enemies.Any(f => f.HasTaunt) && !origins.Any(f => f.HasTaunt))
+                        origins = enemies.Where(f => f.HasTaunt).Take(1).ToList();
+                    foreach (var origin in origins.Where(f => !f.EvadesAttacks))
+                    {
+                        var line = new SpreadForecastLine { ActionIndex = index, OriginId = origin.FighterId, Timing = action.Effect.Spread.Timing };
+                        line.TargetIds.AddRange(enemies.Where(f => Math.Abs(f.FormationSlot - origin.FormationSlot) == 1).Select(f => f.FighterId));
+                        result.SpreadLines.Add(line);
+                    }
+                }
+            }
             if (view?.OwnTeam?.ElementalReactionsEnabled != true || rules == null || actions == null) return result;
             var publicTargets = view.OpponentTeam.Fighters.Where(f => f.IsAlive && !f.IsReserve).OrderBy(f => f.FormationSlot).ToList();
             var targets = publicTargets.Select(f => {
@@ -88,6 +116,7 @@ namespace FightingAllstar.Core.Combat
             var swirls = new List<(FighterState target, ElementalReactionDecision decision)>();
             var receipts = new HashSet<string>();
             var deferredFreezes = new List<(FighterState target, ElementalForecastLine line, bool immune)>();
+            var deferredOutputs = new List<(FighterState target, ElementalReactionDecision decision)>();
             foreach (var fighter in scope)
                 if (!fighter.EvadesAttacks) RecordShatter(branch, branch.Targets.Find(t => t.Id == fighter.FighterId), action, result);
             // Snapshot every source before any root consumption, matching authoritative hit batches.
@@ -105,7 +134,7 @@ namespace FightingAllstar.Core.Combat
                 if (decision.Reaction.Id == ElementalReactionId.Swirl) { swirls.Add((target, decision)); continue; }
                 if (decision.Reaction.PreserveFuel) AddFuel(target, rules, incoming, "forecast:" + action + ":" + i);
                 var rootLine = Record(branch, target, decision, action, result);
-                ApplyForecastOwnStatus(branch, target, decision, action, result);
+                deferredOutputs.Add((target, decision));
                 deferredFreezes.Add((target, rootLine, scope[i].FreezeImmune));
                 receipts.Add(target.Id + ":" + decision.Reaction.Id);
             }
@@ -127,7 +156,7 @@ namespace FightingAllstar.Core.Combat
                         {
                             if (decision.Reaction.PreserveFuel) AddFuel(recipient, rules, swirl.decision.Reaction.OutputElement, "forecast:" + action + ":" + recipient.Id);
                             var childLine = Record(branch, recipient, decision, action, result);
-                            ApplyForecastOwnStatus(branch, recipient, decision, action, result);
+                            deferredOutputs.Add((recipient, decision));
                             deferredFreezes.Add((recipient, childLine, publicTarget?.FreezeImmune == true));
                         }
                     }
@@ -135,6 +164,7 @@ namespace FightingAllstar.Core.Combat
                         AddFuel(recipient, rules, swirl.decision.Reaction.OutputElement, "forecast:" + action + ":spread:" + recipient.Id);
                 }
             }
+            foreach (var pending in deferredOutputs) ApplyForecastOwnStatus(branch, pending.target, pending.decision, action, result);
             foreach (var pending in deferredFreezes) ApplyForecastFreeze(pending.target, pending.line, pending.immune);
         }
 
@@ -145,6 +175,8 @@ namespace FightingAllstar.Core.Combat
             if (line == null)
             {
                 line = new ElementalForecastLine { ActionIndex = action, TargetId = target.Id, Reaction = decision.Reaction.Id, Conditional = branch.Conditional };
+                line.AtFinalImpact = decision.Reaction.Id == ElementalReactionId.Shatter || decision.Reaction.Id == ElementalReactionId.Overload ||
+                    decision.Reaction.Id == ElementalReactionId.Superconduct || decision.Reaction.Id == ElementalReactionId.ElectroCharged || decision.Reaction.Id == ElementalReactionId.Burning;
                 result.Lines.Add(line);
             }
             line.Conditional |= branch.Conditional;

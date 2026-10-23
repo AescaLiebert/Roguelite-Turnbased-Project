@@ -16,6 +16,8 @@ MonoBehaviour:
   runtimeReady: 1
   familyId: family.noelle
   seriesId: series.genshin-impact
+  mainPhase: 2
+  subPhase: 4
   role: 
   traitIds:
   - trait.women
@@ -35,7 +37,7 @@ MonoBehaviour:
   passiveRestriction: 0
   passiveDefinition: {fileID: 11400000, guid: 8ba23436995098d40a8aeb5ab98fbb0e, type: 2}
   studioSchema: 1
-  studioMetadataJson: "{\"CategoryId\":9122,\"SchemaVersion\":1,\"RuntimeReady\":true,\"Id\":\"fighter.pre-release.noelle\",\"SourceId\":\"pre-release-character.csv#row-23\",\"SourceRecord\":23,\"DisplayName\":\"Noelle\",\"FamilyId\":\"family.noelle\",\"Role\":\"\",\"SeriesId\":\"series.genshin-impact\",\"AttributeId\":\"attribute.yellow\",\"RarityId\":\"rarity.sr\",\"TraitIds\":[\"trait.women\",\"trait.genshin-impact\",\"trait.genshin-geo\",\"trait.region.mondstadt\"],\"BaseStats\":{\"Attack\":300,\"Defense\":400,\"MaxHealth\":3300,\"CombatClass\":2970,\"HasDerivedCombatClass\":false,\"CombatClassReferenceValue\":0,\"CombatClassFlatBonus\":0,\"CombatClassReferenceScore\":0,\"CombatClassGrowthScore\":0,\"PierceBp\":4000,\"ResistanceBp\":2000,\"RegenerationBp\":500,\"CritChanceBp\":1000,\"CritDamageBp\":13000,\"CritResistanceBp\":3000,\"CritDefenseBp\":2000,\"RecoveryBp\":11000,\"BlockChanceBp\":3000,\"BlockPowerBp\":1500,\"LifeStealBp\":300,\"EvadeBp\":0,\"PerceptionBp\":10000,\"ControlBp\":10000,\"AvoidanceBp\":10000,\"ReflectDamageBp\":0,\"DamageOverTimeDealtBp\":0,\"DamageDealtBp\":0,\"AdditionalDamageDealtBp\":0,\"ElementalModifiers\":[]},\"StatGrowth\":{\"AttackBp\":100,\"DefenseBp\":100,\"HealthBp\":100,\"CombatClassBp\":0},\"ArtifactLoadout\":[],\"Skills\":[],\"PassiveId\":\"fighter.pre-release.noelle.passive\",\"PassiveSource\":{\"SourceType\":\"\",\"Description\":\"\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E1B\u0E23\u0E34\u0E21\u0E32\u0E13\u0E42\u0E25\u0E48\u0E17\u0E35\u0E21
+  studioMetadataJson: "{\"CategoryId\":2323,\"MainPhase\":2,\"SubPhase\":4,\"SchemaVersion\":1,\"RuntimeReady\":true,\"Id\":\"fighter.pre-release.noelle\",\"SourceId\":\"pre-release-character.csv#row-23\",\"SourceRecord\":23,\"DisplayName\":\"Noelle\",\"FamilyId\":\"family.noelle\",\"Role\":\"\",\"SeriesId\":\"series.genshin-impact\",\"AttributeId\":\"attribute.yellow\",\"RarityId\":\"rarity.sr\",\"TraitIds\":[\"trait.women\",\"trait.genshin-impact\",\"trait.genshin-geo\",\"trait.region.mondstadt\"],\"BaseStats\":{\"Attack\":300,\"Defense\":400,\"MaxHealth\":3300,\"CombatClass\":2970,\"HasDerivedCombatClass\":false,\"CombatClassReferenceValue\":0,\"CombatClassFlatBonus\":0,\"CombatClassReferenceScore\":0,\"CombatClassGrowthScore\":0,\"PierceBp\":4000,\"ResistanceBp\":2000,\"RegenerationBp\":500,\"CritChanceBp\":1000,\"CritDamageBp\":13000,\"CritResistanceBp\":3000,\"CritDefenseBp\":2000,\"RecoveryBp\":11000,\"BlockChanceBp\":3000,\"BlockPowerBp\":1500,\"LifeStealBp\":300,\"EvadeBp\":0,\"PerceptionBp\":10000,\"ControlBp\":10000,\"AvoidanceBp\":10000,\"ReflectDamageBp\":0,\"DamageOverTimeDealtBp\":0,\"DamageDealtBp\":0,\"AdditionalDamageDealtBp\":0,\"ElementalModifiers\":[]},\"StatGrowth\":{\"AttackBp\":100,\"DefenseBp\":100,\"HealthBp\":100,\"CombatClassBp\":0},\"ArtifactLoadout\":[],\"Skills\":[],\"PassiveId\":\"fighter.pre-release.noelle.passive\",\"PassiveSource\":{\"SourceType\":\"\",\"Description\":\"\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E1B\u0E23\u0E34\u0E21\u0E32\u0E13\u0E42\u0E25\u0E48\u0E17\u0E35\u0E21
     50%\\n\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E42\u0E08\u0E21\u0E15\u0E35\u0E43\u0E19\u0E02\u0E19\u0E32\u0E14\u0E17\u0E35\u0E48\u0E2D\u0E22\u0E39\u0E48\u0E42\u0E25\u0E48\u0E08\u0E30\u0E1F\u0E37\u0E49\u0E19\u0E1F\u0E39
     HP \u0E43\u0E2B\u0E49\u0E17\u0E35\u0E21 10% \u0E02\u0E2D\u0E07\u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48\u0E17\u0E33\u0E44\u0E14\u0E49
     +25% \u0E02\u0E2D\u0E07\u0E1E\u0E25\u0E31\u0E07\u0E1B\u0E49\u0E2D\u0E07\u0E01\u0E31\u0E19\u0E15\u0E19\u0E40\u0E2D\u0E07\\n\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E17\u0E35\u0E21
@@ -104,7 +106,7 @@ MonoBehaviour:
     value\",\"Color\":\"#FFD580\",\"Bold\":true,\"Italic\":false}],\"Snippets\":[{\"Id\":\"snippet.opening-gauge\",\"Name\":\"\",\"Category\":\"Wording\",\"UsageNotes\":\"\",\"Revision\":1,\"Inputs\":[{\"Id\":\"amount\",\"Kind\":0},{\"Id\":\"resource\",\"Kind\":1}],\"Templates\":[{\"Locale\":\"en\",\"Text\":\"At
     battle start, active allies gain {{value:$amount|integer}} {{term:$resource}}.\"},{\"Locale\":\"th\",\"Text\":\"\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E40\u0E23\u0E34\u0E48\u0E21\u0E15\u0E48\u0E2D\u0E2A\u0E39\u0E49
     \u0E40\u0E1E\u0E34\u0E48\u0E21{{term:$resource}} {{value:$amount|integer}} \u0E08\u0E38\u0E14\u0E43\u0E2B\u0E49\u0E1E\u0E31\u0E19\u0E18\u0E21\u0E34\u0E15\u0E23\u0E17\u0E35\u0E48\u0E2D\u0E22\u0E39\u0E48\u0E43\u0E19\u0E2A\u0E19\u0E32\u0E21\u0E41\u0E25\u0E30\u0E22\u0E31\u0E07\u0E21\u0E35\u0E0A\u0E35\u0E27\u0E34\u0E15\"}]}]}"
-  id: 9122
+  id: 2323
   fighterName: Noelle
   fighterPic: {fileID: 21300000, guid: 6eba60c01b2464d4992ca27a71536ee5, type: 3}
   fighterIcon: {fileID: 21300000, guid: 5e042d5ed863baf478d1be206958daec, type: 3}

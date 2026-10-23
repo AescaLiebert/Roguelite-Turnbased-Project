@@ -1,0 +1,13 @@
+{
+  "stage": "Step 5 anime paint; sRGB starting palette",
+  "palette": {
+    "85": {"name":"gold","light":[244,213,154],"highlight":[255,239,195],"shadow":[207,127,52],"deep":[175,86,39],"roughness":0.88},
+    "170": {"name":"edge","light":[255,232,183],"highlight":[255,246,215],"shadow":[225,153,66],"deep":[190,104,43],"roughness":0.85},
+    "255": {"name":"recess","light":[136,81,52],"highlight":[180,116,65],"shadow":[111,52,40],"deep":[100,43,36],"roughness":0.94}
+  },
+  "notes": [
+    "Pastel lit colors, saturated amber/red-brown shadows, no black occlusion baked into base paint.",
+    "Starting values: compare front/rear/crest/battle cameras; lighten deep palette if recesses lose their shape, lower specular if a chrome-like streak appears.",
+    "Optional non-destructive 4096x4096 RGBA paint correction layers: Textures/PaintLayers/BaseColor.png and ShadowColor.png."
+  ]
+}

@@ -35,6 +35,10 @@ namespace FightingAllstar.Core.Combat
 
         public static CombatPolicyReceipt PrepareIncomingDamage(BattleState state, FighterState source,
             FighterState target, DamageResult damage, DamagePolicy damagePolicy, string rootActionId = null)
+            => PrepareIncomingDamage(state, source, target, damage, damagePolicy, rootActionId, null);
+
+        public static CombatPolicyReceipt PrepareIncomingDamage(BattleState state, FighterState source,
+            FighterState target, DamageResult damage, DamagePolicy damagePolicy, string rootActionId, CardEffectContext origin)
         {
             var receipt = new CombatPolicyReceipt { BypassFatalSave = damagePolicy?.BypassFatalSave == true };
             if (state == null || target == null || damage == null || damage.CalculatedDamage <= 0) return receipt;
@@ -43,6 +47,19 @@ namespace FightingAllstar.Core.Combat
                 damage.FormulaDamage = damage.CalculatedDamage;
                 DamageResolver.Allocate(damage, damagePolicy ?? new DamagePolicy(), target.Health, target.Shield);
             }
+            var contact = new PassiveFact { Kind = PassiveEventKind.BeforeDamageCommit,
+                ActorId = source?.Id, TargetId = target.Id, RootActionId = rootActionId, TurnSide = state.ActingSide,
+                DamageAmount = damage.FormulaDamage, DamageFamily = damagePolicy?.Family ?? DamageFamily.Normal,
+                DamageElement = damagePolicy?.Element ?? ElementId.None, WasCritical = damage.WasCritical, WasBlocked = damage.WasBlocked,
+                CardOrigin = origin != null && !origin.ReactionOrigin, IsUltimate = origin?.IsUltimate ?? false,
+                CardCategory = origin?.CardCategory ?? CardCategory.Attack, CardRank = origin?.CardRank ?? 0,
+                HitIndex = origin?.HitIndex ?? 1, HitCount = origin?.HitCount ?? 1,
+                ReactionOrigin = origin?.ReactionOrigin ?? false, PendingDamage = damage };
+            // Outcomes are known; reduce only this contact before construct/shield allocation and caps.
+            var originalDamage = damage.FormulaDamage;
+            CharacterPassiveRuntime.EmitInterceptFact(state, contact);
+            if (damage.FormulaDamage != originalDamage)
+                DamageResolver.Allocate(damage, damagePolicy ?? new DamagePolicy(), target.Health, target.Shield);
             if (damage.ConstructAbsorbed == 0 && damagePolicy?.BypassConstruct != true)
             {
                 damage.ConstructAbsorbed = BattleEntitySystem.Absorb(state, source, target, damage.FormulaDamage, rootActionId);

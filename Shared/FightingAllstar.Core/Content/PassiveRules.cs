@@ -10,7 +10,7 @@ namespace FightingAllstar.Core.Content
     public enum PassiveScaling { Constant, FieldStatusStacks, OwnerCounter, OwnerStat }
     public enum PassiveEventKind { BattleStarted, TeamTurnStarted, TeamTurnEnded, GaugeChanged,
         BeforeAction, BeforeDamage, DamageResolved, AfterAction, FighterDefeated, StatusApplied, StatusRemoved, Healed, ReserveEntered,
-        ResourceChanged, BeforeDefeat, DamageCapReached }
+        ResourceChanged, BeforeDefeat, DamageCapReached, BeforeDamageCommit }
     public enum PassiveCommandKind
     {
         IncrementCounter, ChangePowerGauge, ExecuteEffect, SetCounter,
@@ -43,6 +43,7 @@ namespace FightingAllstar.Core.Content
         public string AttributeId;
         public string TraitId;
         public string SeriesId;
+        public string FamilyId;
         public PassiveTargetFilter Clone() => (PassiveTargetFilter)MemberwiseClone();
     }
 
@@ -52,6 +53,9 @@ namespace FightingAllstar.Core.Content
         public string Id;
         public PassiveGate Gate = new PassiveGate();
         public PassiveTargetFilter Targets = new PassiveTargetFilter();
+        // Optional continuous roster gate; only RosterCountAtLeast leaf conditions are supported.
+        public bool RequireRoster;
+        public EffectConditionDefinition RosterRequirement;
         public PassiveScaling Scaling;
         // Status tag for FieldStatusStacks; counter key for OwnerCounter.
         public string ScalingKey;
@@ -64,6 +68,7 @@ namespace FightingAllstar.Core.Content
         {
             var copy = (PassiveAuraDefinition)MemberwiseClone();
             copy.Gate = Gate?.Clone(); copy.Targets = Targets?.Clone();
+            copy.RosterRequirement = RosterRequirement?.Clone();
             copy.Modifiers = new List<StatModifierDefinition>();
             if (Modifiers != null) foreach (var modifier in Modifiers) copy.Modifiers.Add(modifier?.Clone());
             return copy;
@@ -204,6 +209,10 @@ namespace FightingAllstar.Core.Content
             {
                 if (rule == null) { errors.Add("Null passive aura."); continue; }
                 ValidateRule(rule.Id, rule.Gate, ids, errors);
+                if (rule.RequireRoster && (rule.RosterRequirement == null || rule.RosterRequirement.Kind != EffectConditionKind.RosterCountAtLeast ||
+                    rule.RosterRequirement.Logic != ConditionLogic.Leaf || rule.RosterRequirement.Threshold < 1 ||
+                    rule.RosterRequirement.RosterFilter == null || !Enum.IsDefined(typeof(PassiveRelation), rule.RosterRequirement.RosterFilter.Relation)))
+                    errors.Add(rule.Id + ": continuous roster requirement needs a roster-count leaf, positive threshold and valid filter.");
                 if (rule.Targets == null || !Enum.IsDefined(typeof(PassiveRelation), rule.Targets.Relation))
                     errors.Add(rule.Id + ": target filter required.");
                 if (!Enum.IsDefined(typeof(PassiveScaling), rule.Scaling) ||
@@ -229,10 +238,12 @@ namespace FightingAllstar.Core.Content
                         Enum.IsDefined(typeof(StatBundleKind), modifier.ResolvedBundle) && modifier.ResolvedBundle != StatBundleKind.None;
                     var damageModifier = modifier != null &&
                         (modifier.ResolvedTarget == ModifierTarget.AnyDamageDealt || modifier.ResolvedTarget == ModifierTarget.UltimateDamageDealt ||
+                         modifier.ResolvedTarget == ModifierTarget.AttributeAdvantageDamageDealt ||
                          modifier.ResolvedTarget == ModifierTarget.AnyDamageReceived ||
                          modifier.ResolvedTarget == ModifierTarget.FamilyDamageDealt || modifier.ResolvedTarget == ModifierTarget.FamilyDamageReceived) &&
                         modifier.ResolvedOperation == ModifierOperation.PercentagePoints;
-                    var finalReduction = modifier != null && modifier.ResolvedTarget == ModifierTarget.FinalDamageReduction &&
+                    var finalReduction = modifier != null && (modifier.ResolvedTarget == ModifierTarget.FinalDamageReduction ||
+                        modifier.ResolvedTarget == ModifierTarget.FlatDamageReduction) &&
                         modifier.ResolvedOperation == ModifierOperation.PercentagePoints && modifier.Amount >= 0 && modifier.Amount <= 10000;
                     if (modifier == null || modifier.ScaleByStatusPotency ||
                         (!statModifier && !bundleModifier && !damageModifier && !finalReduction))
@@ -249,6 +260,16 @@ namespace FightingAllstar.Core.Content
                 !Enum.IsDefined(typeof(PassiveValueSource), command.ValueSource) || command.Amount < 0 ||
                 !Enum.IsDefined(typeof(PassiveEffectBindingField), command.EffectBinding))
             { errors.Add(rule.Id + ": invalid command."); return; }
+            var reduction = command.Kind == PassiveCommandKind.ExecuteEffect &&
+                command.Effect?.Kind == CardEffectOperationKind.ReduceCurrentDamage;
+            if (rule.Trigger == PassiveEventKind.BeforeDamageCommit &&
+                (!reduction || rule.ExecutionVersion != 1 || command.ValueSource != PassiveValueSource.Fixed ||
+                 command.EffectBinding != PassiveEffectBindingField.None || command.Amount != 1))
+                errors.Add(rule.Id + ": BeforeDamageCommit accepts only fixed current-damage reduction operations.");
+            if (reduction && (rule.Trigger != PassiveEventKind.BeforeDamageCommit ||
+                command.Effect.Magnitude < 0 || command.Effect.Magnitude > 10000 || command.Effect.TargetQuery != null ||
+                command.Effect.Target != EffectTargetScope.Self && command.Effect.Target != EffectTargetScope.TriggerTarget))
+                errors.Add(rule.Id + ": current-damage reduction requires BeforeDamageCommit, 0–10000 bp, and Self or TriggerTarget without a query.");
             if (rule.ExecutionVersion == 1 && command.ScalingCoefficientBp < 0)
                 errors.Add(rule.Id + ": computed value scale cannot be negative.");
             if (command.ValueSource == PassiveValueSource.Binding &&
@@ -296,6 +317,9 @@ namespace FightingAllstar.Core.Content
                 errors.Add(rule.Id + ": crit-defense ignore cannot exceed 100%.");
             if (command.Kind == PassiveCommandKind.ExecuteEffect && command.Effect == null)
                 errors.Add(rule.Id + ": effect command requires an operation.");
+            if (command.Kind == PassiveCommandKind.ExecuteEffect && command.Effect?.Kind == CardEffectOperationKind.ApplyStatus &&
+                command.Effect.Status?.InlineRecipe?.StructuralEntityMarker == true)
+                errors.Add(rule.Id + ": structural markers are created only by Summon operations.");
             if (command.Kind == PassiveCommandKind.ExecuteEffect && command.Effect?.Kind == CardEffectOperationKind.Summon)
             {
                 if (command.Effect.Summon == null) errors.Add(rule.Id + ": Summon requires an entity definition.");
@@ -329,6 +353,9 @@ namespace FightingAllstar.Core.Content
                 if (action == null || string.IsNullOrWhiteSpace(action.Id) || !Enum.IsDefined(typeof(PassiveActionKind), action.Kind))
                 { errors.Add(rule.Id + ": composed action requires an id and supported kind."); continue; }
                 if (!path.Add(action)) { errors.Add(rule.Id + ": composed action cycle at " + action.Id); continue; }
+                if (rule.Trigger == PassiveEventKind.BeforeDamageCommit && action.Kind != PassiveActionKind.Command &&
+                    action.Kind != PassiveActionKind.Sequence && action.Kind != PassiveActionKind.Branch)
+                    errors.Add(rule.Id + ": BeforeDamageCommit supports only ordered or conditional current-damage operations.");
                 if (action.Kind == PassiveActionKind.ForEachTarget && (action.MaximumTargets < 1 || action.MaximumTargets > 32))
                     errors.Add(rule.Id + "/" + action.Id + ": target loop bound must be between 1 and 32.");
                 var query = action.Query;

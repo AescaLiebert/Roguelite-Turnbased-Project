@@ -16,7 +16,7 @@ foreach ($textFolder in @('Cut', 'Icon')) {
 Copy-Item -LiteralPath "$textRepo/Assets/Resources" -Destination "$textProject/Assets" -Recurse -Force
 Copy-Item -LiteralPath "$textRepo/Assets/UI Toolkit" -Destination "$textProject/Assets" -Recurse -Force
 Copy-Item -LiteralPath "$textRepo/Assets/Project/Scenes/Fixed1920PanelSettings.asset", "$textRepo/Assets/Project/Scenes/Fixed1920PanelSettings.asset.meta" -Destination "$textProject/Assets/Project/Scenes"
-Copy-Item -LiteralPath "$PSScriptRoot/CombatTextChecks.cs" -Destination "$textProject/Assets/Editor"
+Copy-Item -LiteralPath "$PSScriptRoot/CombatTextChecks.cs", "$PSScriptRoot/StatusIconBundleChecks.cs" -Destination "$textProject/Assets/Editor"
 Copy-Item -LiteralPath "$textRepo/ProjectSettings/ProjectVersion.txt" -Destination "$textProject/ProjectSettings/ProjectVersion.txt"
 Copy-Item -LiteralPath "$textRepo/Assets/Project/Plugins/FightingAllstar.Core.dll", "$textRepo/Assets/Project/Plugins/FightingAllstar.Contracts.dll" -Destination "$textProject/Assets/Plugins"
 foreach ($textDependency in @('UnityEngine.UI.dll', 'Unity.TextMeshPro.dll', 'Unity.InputSystem.dll', 'UnityEditor.UI.dll', 'UnityEditor.UI.Analytics.dll', 'Unity.InternalAPIEngineBridge.004.dll')) {

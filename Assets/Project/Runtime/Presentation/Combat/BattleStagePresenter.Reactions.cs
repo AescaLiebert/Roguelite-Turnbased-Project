@@ -60,7 +60,7 @@ namespace FightingAllstar.Presentation.Combat
             {
                 if (item == null || string.IsNullOrEmpty(item.TargetId)) continue;
                 if (!facts.TryGetValue(item.TargetId, out var existing) || item.WasStanceCancelled ||
-                    !existing.WasStanceCancelled && (item.HasHitReaction || !existing.HasHitReaction))
+                    !existing.WasStanceCancelled && HitReactionRules.ImpactPriority(item) > HitReactionRules.ImpactPriority(existing))
                     facts[item.TargetId] = item;
             }
             var entries = new List<ReactionPose>();
@@ -106,7 +106,7 @@ namespace FightingAllstar.Presentation.Combat
                     continue;
                 }
                 if (kind == HitReaction.None) continue;
-                var away = TryView(item.SourceId, out var source) ? target.position - source.position : -target.forward;
+                var away = TryView(item.ImpactOriginId ?? item.SourceId, out var source) ? target.position - source.position : -target.forward;
                 away = GroundDirection(away, -target.forward);
                 var bounds = TryGetFighterBounds(target, out var visibleBounds) ? visibleBounds : FighterBounds(target);
                 var entry = new ReactionPose { Target = target, Position = target.position, Rotation = target.rotation,

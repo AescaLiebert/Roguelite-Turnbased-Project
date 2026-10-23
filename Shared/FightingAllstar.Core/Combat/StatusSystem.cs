@@ -246,7 +246,7 @@ namespace FightingAllstar.Core.Combat
             return (int)Math.Min(int.MaxValue, shieldBefore - shieldAfter);
         }
 
-        private static bool IsStance(StatusInstance status) => status?.Recipe != null &&
+        private static bool IsStance(StatusInstance status) => status?.Recipe != null && !status.Recipe.StructuralEntityMarker &&
             ((status.Recipe.Behavior & StatusBehavior.Stance) != 0 ||
              status.Recipe.Tags?.Contains(CombatTags.Stance) == true);
 
@@ -340,6 +340,7 @@ namespace FightingAllstar.Core.Combat
             var matches = new List<StatusInstance>();
             foreach (var instance in Instances)
                 if (instance != null && string.IsNullOrEmpty(instance.ParentInstanceId) && instance.RecipeId == recipe.Id &&
+                    instance.Recipe?.StructuralEntityMarker == recipe.StructuralEntityMarker &&
                     (recipe.Identity == StatusIdentityScope.Recipe || instance.SourceFighterId == sourceFighterId))
                     matches.Add(instance);
             matches.Sort((a, b) => a.AppliedOrder.CompareTo(b.AppliedOrder));
@@ -534,7 +535,7 @@ namespace FightingAllstar.Core.Combat
 
         private static bool IsStunOrParalyze(StatusRecipeDefinition recipe)
         {
-            if (recipe == null) return false;
+            if (recipe == null || recipe.StructuralEntityMarker) return false;
             if (recipe.Tags?.Contains(CombatTags.Stun) == true ||
                 recipe.Tags?.Contains(CombatTags.Paralyze) == true) return true;
             return string.Equals(recipe.Id, "stun", StringComparison.OrdinalIgnoreCase) ||
@@ -719,7 +720,8 @@ namespace FightingAllstar.Core.Combat
                 var affinity = AttributeRules.GetAffinity(attacker?.Definition?.AttributeId, defender?.Definition?.AttributeId);
                 policy.AttributeFactorBp = AttributeRules.GetFactorBp(affinity);
             }
-            Accumulate(attacker, family, true, isUltimate, policy);
+            Accumulate(attacker, family, true, isUltimate, policy,
+                AttributeRules.GetAffinity(attacker?.Definition?.AttributeId, defender?.Definition?.AttributeId) == AttributeAffinity.Advantage);
             Accumulate(defender, family, false, isUltimate, policy);
             var attackStats = GetEffectiveStats(attacker);
             var globalDamage = Math.Max(0, attackStats.DamageDealtBp);
@@ -783,7 +785,7 @@ namespace FightingAllstar.Core.Combat
         }
 
         private static void Accumulate(FighterState fighter, DamageFamily family, bool dealt,
-            bool isUltimate, DamagePolicy policy)
+            bool isUltimate, DamagePolicy policy, bool attributeAdvantage = false)
         {
             if (fighter?.PassiveContributions != null)
                 foreach (var contribution in fighter.PassiveContributions)
@@ -795,6 +797,9 @@ namespace FightingAllstar.Core.Combat
                     {
                         case ModifierTarget.AnyDamageDealt when dealt:
                             if (amount >= 0) policy.OutgoingIncreaseBp += amount; else policy.OutgoingDecreaseBp += -amount;
+                            break;
+                        case ModifierTarget.AttributeAdvantageDamageDealt when dealt && attributeAdvantage:
+                            AddConditionalDamageDealt(policy, family, amount);
                             break;
                         case ModifierTarget.UltimateDamageDealt when dealt && isUltimate:
                             if (amount >= 0) policy.OutgoingIncreaseBp += amount; else policy.OutgoingDecreaseBp += -amount;
@@ -815,6 +820,9 @@ namespace FightingAllstar.Core.Combat
                         case ModifierTarget.FinalDamageReduction when !dealt:
                             policy.FinalReductionBp += amount;
                             break;
+                        case ModifierTarget.FlatDamageReduction when !dealt:
+                            policy.DamageReductionBp += amount;
+                            break;
                     }
                 }
             var statuses = fighter?.Statuses?.Instances;
@@ -832,6 +840,8 @@ namespace FightingAllstar.Core.Combat
                     {
                         case ModifierTarget.AnyDamageDealt when dealt:
                             if (amount >= 0) policy.OutgoingIncreaseBp += amount; else policy.OutgoingDecreaseBp += -amount; break;
+                        case ModifierTarget.AttributeAdvantageDamageDealt when dealt && attributeAdvantage:
+                            AddConditionalDamageDealt(policy, family, amount); break;
                         case ModifierTarget.UltimateDamageDealt when dealt && isUltimate:
                             if (amount >= 0) policy.OutgoingIncreaseBp += amount; else policy.OutgoingDecreaseBp += -amount; break;
                         case ModifierTarget.AnyDamageReceived when !dealt:
@@ -847,10 +857,17 @@ namespace FightingAllstar.Core.Combat
                             else if (amount >= 0) policy.FamilyReceivedIncreaseBp += amount; else policy.FamilyReceivedDecreaseBp += -amount;
                             break;
                         case ModifierTarget.FinalDamageReduction when !dealt: policy.FinalReductionBp += amount; break;
-                        case ModifierTarget.FlatDamageReduction when !dealt: policy.FlatReduction += amount; break;
+                        case ModifierTarget.FlatDamageReduction when !dealt: policy.DamageReductionBp += amount; break;
                     }
                 }
             }
+        }
+
+        private static void AddConditionalDamageDealt(DamagePolicy policy, DamageFamily family, int amount)
+        {
+            if (family == DamageFamily.Normal || family == DamageFamily.True || family == DamageFamily.Destructive)
+            { if (amount >= 0) policy.OutgoingIncreaseBp += amount; else policy.OutgoingDecreaseBp -= amount; }
+            else if (amount >= 0) policy.FamilyDealtIncreaseBp += amount; else policy.FamilyDealtDecreaseBp -= amount;
         }
 
         /// <summary>Explicit family bonuses only; global bonuses already present on Normal must not cross a second time.</summary>

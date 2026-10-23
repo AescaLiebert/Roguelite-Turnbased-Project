@@ -17,6 +17,8 @@ MonoBehaviour:
   familyId: family.kensou
   seriesId: series.kof
   role: 
+  mainPhase: 2
+  subPhase: 1
   traitIds:
   - trait.chinese
   - trait.series-kof
@@ -24,14 +26,16 @@ MonoBehaviour:
   - trait.psycho-soldier
   passiveSourceDescription: "\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E43\u0E0A\u0E49\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E2D\u0E31\u0E19\u0E15\u0E34\u0E17\u0E35\u0E21\u0E44\u0E14\u0E49\u0E23\u0E31\u0E1A\u0E1A\u0E31\u0E1E\u0E25\u0E14\u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48\u0E44\u0E14\u0E49\u0E23\u0E31\u0E1A
     35% 3 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19"
-  passiveSourceType: 0
-  passiveRestriction: 0
+  passiveSourceType: 1
+  passiveRestriction: 1
   passiveDefinition: {fileID: 11400000, guid: 640856a172d4d5b49a54aba8c9e8b4ea, type: 2}
   studioSchema: 1
-  studioMetadataJson: "{\"CategoryId\":9107,\"SchemaVersion\":1,\"RuntimeReady\":true,\"Id\":\"fighter.pre-release.kensou98\",\"SourceId\":\"pre-release-character.csv#row-8\",\"SourceRecord\":8,\"DisplayName\":\"Sie
-    Kensou98\",\"FamilyId\":\"family.kensou\",\"Role\":\"\",\"SeriesId\":\"series.kof\",\"AttributeId\":\"attribute.red\",\"RarityId\":\"rarity.ssr\",\"TraitIds\":[\"trait.chinese\",\"trait.series-kof\",\"trait.male\",\"trait.psycho-soldier\"],\"BaseStats\":{\"Attack\":540,\"Defense\":300,\"MaxHealth\":6000,\"CombatClass\":3390,\"HasDerivedCombatClass\":false,\"CombatClassReferenceValue\":0,\"CombatClassFlatBonus\":0,\"CombatClassReferenceScore\":0,\"CombatClassGrowthScore\":0,\"PierceBp\":2000,\"ResistanceBp\":3000,\"RegenerationBp\":2000,\"CritChanceBp\":3000,\"CritDamageBp\":17000,\"CritResistanceBp\":2000,\"CritDefenseBp\":2000,\"RecoveryBp\":14000,\"BlockChanceBp\":2000,\"BlockPowerBp\":1000,\"LifeStealBp\":1500,\"EvadeBp\":0,\"PerceptionBp\":10000,\"ControlBp\":10000,\"AvoidanceBp\":10000,\"ReflectDamageBp\":0,\"DamageOverTimeDealtBp\":0,\"DamageDealtBp\":0,\"AdditionalDamageDealtBp\":0,\"ElementalModifiers\":[]},\"StatGrowth\":{\"AttackBp\":100,\"DefenseBp\":100,\"HealthBp\":100,\"CombatClassBp\":0},\"ArtifactLoadout\":[],\"Skills\":[],\"PassiveId\":\"fighter.pre-release.kensou98.passive\",\"PassiveSource\":{\"SourceType\":\"\",\"Description\":\"\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E43\u0E0A\u0E49\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E2D\u0E31\u0E19\u0E15\u0E34\u0E17\u0E35\u0E21\u0E44\u0E14\u0E49\u0E23\u0E31\u0E1A\u0E1A\u0E31\u0E1E\u0E25\u0E14\u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48\u0E44\u0E14\u0E49\u0E23\u0E31\u0E1A
-    35% 3 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\",\"Restriction\":\"\",\"Provenance\":\"ArtDirection/Character
-    Database/Pre-Release-Character.csv\",\"Wording\":null},\"Passive\":null,\"HolyRelicSource\":null,\"ReviewNotes\":[\"Source:
+  studioMetadataJson: "{\"CategoryId\":2008,\"MainPhase\":2,\"SubPhase\":1,\"SchemaVersion\":1,\"RuntimeReady\":true,\"Id\":\"fighter.pre-release.kensou98\",\"SourceId\":\"pre-release-character.csv#row-8\",\"SourceRecord\":8,\"DisplayName\":\"Sie
+    Kensou98\",\"FamilyId\":\"family.kensou\",\"Role\":\"\",\"SeriesId\":\"series.kof\",\"AttributeId\":\"attribute.red\",\"RarityId\":\"rarity.ssr\",\"TraitIds\":[\"trait.chinese\",\"trait.series-kof\",\"trait.male\",\"trait.psycho-soldier\"],\"BaseStats\":{\"Attack\":540,\"Defense\":300,\"MaxHealth\":6000,\"CombatClass\":3390,\"HasDerivedCombatClass\":false,\"CombatClassReferenceValue\":0,\"CombatClassFlatBonus\":0,\"CombatClassReferenceScore\":0,\"CombatClassGrowthScore\":0,\"PierceBp\":2000,\"ResistanceBp\":3000,\"RegenerationBp\":2000,\"CritChanceBp\":3000,\"CritDamageBp\":17000,\"CritResistanceBp\":2000,\"CritDefenseBp\":2000,\"RecoveryBp\":14000,\"BlockChanceBp\":2000,\"BlockPowerBp\":1000,\"LifeStealBp\":1500,\"EvadeBp\":0,\"PerceptionBp\":10000,\"ControlBp\":10000,\"AvoidanceBp\":10000,\"ReflectDamageBp\":0,\"DamageOverTimeDealtBp\":0,\"DamageDealtBp\":0,\"AdditionalDamageDealtBp\":0,\"ElementalModifiers\":[]},\"StatGrowth\":{\"AttackBp\":100,\"DefenseBp\":100,\"HealthBp\":100,\"CombatClassBp\":0},\"ArtifactLoadout\":[],\"Skills\":[],\"PassiveId\":\"fighter.pre-release.kensou98.passive\",\"PassiveSource\":{\"SourceType\":\"On-Field\",\"Description\":\"\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E43\u0E0A\u0E49\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E2D\u0E31\u0E19\u0E15\u0E34\u0E17\u0E35\u0E21\u0E44\u0E14\u0E49\u0E23\u0E31\u0E1A\u0E1A\u0E31\u0E1E\u0E25\u0E14\u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48\u0E44\u0E14\u0E49\u0E23\u0E31\u0E1A
+    35% 3 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\",\"Restriction\":\"ALL\",\"Provenance\":\"ArtDirection/Character
+    Database/Pre-Release-Character.csv\",\"Wording\":{\"Text\":\"When hero use ult,
+    all allies will Reduce Damage Taken by <color=#FBBF24><b>35%</b></color> for
+    <color=#FBBF24><b>3 turns</b></color>\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},\"Passive\":null,\"HolyRelicSource\":null,\"ReviewNotes\":[\"Source:
     ArtDirection/Character Database/Pre-Release-Character.csv, CSV row 8; release
     label: Pre-Lunch.\",\"The source provides one value per Skill and Ultimate. That
     value is preserved across ranks 1-3 and Ultimate tiers C0-C5 until progression
@@ -70,10 +74,12 @@ MonoBehaviour:
     supplied\",\"SourceValue\":100.0,\"Unit\":\"percent\",\"Provenance\":\"Project
     neutral default; absent from CSV\",\"Value\":10000.0},{\"StatId\":\"Avoidance\",\"SourceField\":\"Not
     supplied\",\"SourceValue\":100.0,\"Unit\":\"percent\",\"Provenance\":\"Project
-    neutral default; absent from CSV\",\"Value\":10000.0}],\"UltimateTiers\":[],\"StatsProvenance\":0}"
-  studioBundleHash: studio-bundle-v1:c5df7b453f79265672ac844e3b9778450aff186f74bc47bc169f7e6213072197
+    neutral default; absent from CSV\",\"Value\":10000.0}],\"UltimateTiers\":[],\"HasUltimateCardSettings\":true,\"UltimateCategory\":3,\"UltimateTargetScope\":2,\"UltimateDamageAnimation\":null,\"StatsProvenance\":0}"
+  studioBundleHash: studio-bundle-v1:327774654f9113e971708a33a9e8d008a03a3f2ffefd72667539c8f66dc38353
   studioAuthoringJson: "{\"SchemaVersion\":5,\"Id\":\"studio.pre-release.kensou98\",\"Name\":\"Sie
-    Kensou98\",\"SourceCharacterId\":\"fighter.pre-release.kensou98\",\"LegacyCharacter\":null,\"AuthoredCharacter\":null,\"OwnsOpeningGauge\":false,\"ReplacedNativeReactionIds\":[],\"NativeReactionOrder\":[],\"CompatibilityReasons\":{},\"Parameters\":[],\"Rules\":[],\"Conditions\":[],\"Actions\":[],\"Modules\":[],\"Resources\":[],\"Statuses\":[],\"Policies\":[],\"AbilityVariants\":[],\"AbilityOverrides\":[],\"Description\":{\"SchemaVersion\":1,\"Id\":\"description.default\",\"OwnerId\":\"studio.pre-release.kensou98\",\"DefaultLocale\":\"en\",\"Locales\":[{\"Locale\":\"en\",\"ReviewState\":\"Draft\",\"ReviewedTextHash\":\"\",\"ReviewedGameplayHash\":\"\",\"Blocks\":[{\"Id\":\"paragraph.main\",\"Kind\":0,\"StyleId\":\"\",\"Source\":\"\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E43\u0E0A\u0E49\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E2D\u0E31\u0E19\u0E15\u0E34\u0E17\u0E35\u0E21\u0E44\u0E14\u0E49\u0E23\u0E31\u0E1A\u0E1A\u0E31\u0E1E\u0E25\u0E14\u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48\u0E44\u0E14\u0E49\u0E23\u0E31\u0E1A
+    Kensou98\",\"SourceCharacterId\":\"fighter.pre-release.kensou98\",\"LegacyCharacter\":null,\"AuthoredCharacter\":null,\"OwnsOpeningGauge\":false,\"ReplacedNativeReactionIds\":[\"fighter.pre-release.kensou98.ultimate-team-reduction\"],\"NativeReactionOrder\":[\"fighter.pre-release.kensou98.ultimate-team-reduction\"],\"CompatibilityReasons\":{},\"Parameters\":[],\"Rules\":[{\"Id\":\"fighter.pre-release.kensou98.ultimate-team-reduction\",\"Name\":\"fighter.pre-release.kensou98.ultimate-team-reduction\",\"Enabled\":true,\"Trigger\":7,\"Gate\":{\"MinimumTier\":0,\"MaximumTier\":5,\"Modes\":3,\"Presence\":0,\"AllowDefeatedOwner\":false},\"ConditionRootId\":\"fighter.pre-release.kensou98.ultimate-team-reduction.eligibility\",\"Target\":4,\"AmountParameterId\":null,\"ActionRootId\":\"fighter.pre-release.kensou98.ultimate-team-reduction.commands\",\"ElseActionRootId\":null,\"RuntimeVersion\":1,\"Imported\":true,\"StatusId\":null,\"Settings\":{\"ExecutionVersion\":1,\"Phase\":1,\"Priority\":0,\"EventResourceKey\":null,\"EventStatusRecipeId\":null,\"FilterRemovalReason\":false,\"RemovalReason\":0,\"Id\":\"fighter.pre-release.kensou98.ultimate-team-reduction\",\"Gate\":{\"MinimumTier\":0,\"MaximumTier\":5,\"Modes\":3,\"Presence\":0,\"AllowDefeatedOwner\":false},\"Trigger\":7,\"DamageTiming\":0,\"OwnTeamTurnOnly\":false,\"ActorRelation\":1,\"TargetRelation\":0,\"CardOriginOnly\":true,\"ExcludeUltimate\":false,\"RequireGaugeLoss\":false,\"RequireCritical\":false,\"RequireBlocked\":false,\"AllowReactionOrigin\":false,\"FilterDamageFamily\":false,\"RequiredDamageElement\":0,\"DamageFamily\":0,\"FilterCategory\":true,\"Category\":6,\"MinimumRank\":0,\"LimitScope\":0,\"MaximumActivations\":1,\"CooldownOwnerTurns\":0,\"Conditions\":[],\"Commands\":[{\"Kind\":2,\"CounterKey\":null,\"CounterCap\":2147483647,\"ValueSource\":0,\"ValueBinding\":null,\"EffectBinding\":0,\"Amount\":1,\"ScalingStat\":0,\"ScalingCoefficientBp\":10000,\"Effect\":{\"TargetQuery\":null,\"Id\":\"fighter.pre-release.kensou98.passive-ultimate-reduction\",\"Order\":0,\"Window\":4,\"Kind\":1,\"Target\":4,\"Conditions\":[],\"Damage\":null,\"Status\":{\"StatusRecipeId\":\"fighter.pre-release.kensou98.status.passive-ultimate-reduction\",\"DurationOverride\":3,\"StackCount\":1,\"PotencySource\":0,\"PotencySourceRecipeId\":null,\"PotencyBp\":0,\"ProcChanceBp\":10000,\"InlineRecipe\":{\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"SourceOnlyDamageReductionBp\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"fighter.pre-release.kensou98.status.passive-ultimate-reduction\",\"NameKey\":\"Damage
+    Reduction\",\"Polarity\":0,\"Color\":0,\"Behavior\":1,\"Stacking\":1,\"Identity\":0,\"DurationClock\":1,\"DefaultDuration\":3,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[],\"Modifiers\":[{\"Target\":5,\"Stat\":0,\"Bundle\":0,\"Family\":0,\"Operation\":2,\"Amount\":3500,\"ScaleByStatusPotency\":false,\"PotencyCoefficientBp\":10000,\"SerializedTarget\":-1,\"SerializedStat\":-1,\"SerializedBundle\":-1,\"SerializedFamily\":-1,\"SerializedOperation\":-1,\"ResolvedTarget\":5,\"ResolvedStat\":0,\"ResolvedBundle\":0,\"ResolvedFamily\":0,\"ResolvedOperation\":2}],\"PeriodicDamage\":null,\"PeriodicHealing\":null,\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":null,\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"HasTaunt\":false,\"Reactions\":[]}},\"StatTransfer\":null,\"RemovePolarity\":0,\"RemoveRecipeId\":null,\"RemoveAll\":true,\"Magnitude\":0,\"StatusDurationOverride\":0,\"Value\":null,\"Summon\":null},\"SkillId\":null,\"VariantId\":null,\"VariantUnlocked\":false}],\"ElseCommands\":[],\"Actions\":[]}}],\"Conditions\":[{\"Id\":\"fighter.pre-release.kensou98.ultimate-team-reduction.eligibility\",\"Logic\":0,\"Kind\":0,\"Subject\":0,\"Threshold\":0,\"ThresholdParameterId\":null,\"StringValue\":null,\"RecipeId\":null,\"Tag\":null,\"RosterFilter\":{\"Relation\":2,\"IncludeOwner\":true,\"IncludeReserve\":true,\"AttributeId\":null,\"TraitId\":null,\"SeriesId\":null,\"FamilyId\":null},\"InitialRoster\":false,\"Negate\":false,\"Children\":[]}],\"Actions\":[{\"Id\":\"fighter.pre-release.kensou98.ultimate-team-reduction.commands\",\"Name\":null,\"Kind\":0,\"ConditionRootId\":null,\"Children\":[\"fighter.pre-release.kensou98.ultimate-team-reduction.commands.command\"],\"ElseChildren\":[],\"ModuleId\":null,\"Command\":{\"Kind\":2,\"CounterKey\":null,\"CounterCap\":2147483647,\"ValueSource\":0,\"ValueBinding\":null,\"EffectBinding\":0,\"Amount\":1,\"ScalingStat\":0,\"ScalingCoefficientBp\":10000,\"Effect\":{\"TargetQuery\":null,\"Id\":null,\"Order\":0,\"Window\":0,\"Kind\":5,\"Target\":0,\"Conditions\":[],\"Damage\":null,\"Status\":null,\"StatTransfer\":null,\"RemovePolarity\":0,\"RemoveRecipeId\":null,\"RemoveAll\":true,\"Magnitude\":1,\"StatusDurationOverride\":0,\"Value\":null,\"Summon\":null},\"SkillId\":null,\"VariantId\":null,\"VariantUnlocked\":false},\"AmountParameterId\":null,\"CoefficientParameterId\":null,\"MultiplierParameterId\":null,\"Target\":0,\"MaximumTargets\":16,\"Query\":null,\"ResourceKey\":null,\"Amount\":1,\"ResourceCap\":2147483647,\"StatusRecipeId\":null,\"StatusOwnerOnly\":true,\"RequireFullAmount\":true,\"RemovalReason\":5,\"ResultBinding\":null},{\"Id\":\"fighter.pre-release.kensou98.ultimate-team-reduction.commands.command\",\"Name\":null,\"Kind\":3,\"ConditionRootId\":null,\"Children\":[],\"ElseChildren\":[],\"ModuleId\":null,\"Command\":{\"Kind\":2,\"CounterKey\":null,\"CounterCap\":2147483647,\"ValueSource\":0,\"ValueBinding\":null,\"EffectBinding\":0,\"Amount\":1,\"ScalingStat\":0,\"ScalingCoefficientBp\":10000,\"Effect\":{\"TargetQuery\":null,\"Id\":\"fighter.pre-release.kensou98.passive-ultimate-reduction\",\"Order\":0,\"Window\":4,\"Kind\":1,\"Target\":4,\"Conditions\":[],\"Damage\":null,\"Status\":{\"StatusRecipeId\":\"fighter.pre-release.kensou98.status.passive-ultimate-reduction\",\"DurationOverride\":3,\"StackCount\":1,\"PotencySource\":0,\"PotencySourceRecipeId\":null,\"PotencyBp\":0,\"ProcChanceBp\":10000,\"InlineRecipe\":{\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"SourceOnlyDamageReductionBp\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"status.reduce.damage-taken\",\"NameKey\":\"Damage
+    Reduction\",\"Polarity\":0,\"Color\":0,\"Behavior\":1,\"Stacking\":1,\"Identity\":0,\"DurationClock\":0,\"DefaultDuration\":3,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[],\"Modifiers\":[{\"Target\":6,\"Stat\":0,\"Bundle\":0,\"Family\":0,\"Operation\":2,\"Amount\":3500,\"ScaleByStatusPotency\":false,\"PotencyCoefficientBp\":10000,\"SerializedTarget\":-1,\"SerializedStat\":-1,\"SerializedBundle\":-1,\"SerializedFamily\":-1,\"SerializedOperation\":-1,\"ResolvedTarget\":6,\"ResolvedStat\":0,\"ResolvedBundle\":0,\"ResolvedFamily\":0,\"ResolvedOperation\":2}],\"PeriodicDamage\":null,\"PeriodicHealing\":null,\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":null,\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"HasTaunt\":false,\"Reactions\":[]}},\"StatTransfer\":null,\"RemovePolarity\":0,\"RemoveRecipeId\":null,\"RemoveAll\":true,\"Magnitude\":0,\"StatusDurationOverride\":0,\"Value\":null,\"Summon\":null},\"SkillId\":null,\"VariantId\":null,\"VariantUnlocked\":false},\"AmountParameterId\":null,\"CoefficientParameterId\":null,\"MultiplierParameterId\":null,\"Target\":0,\"MaximumTargets\":16,\"Query\":null,\"ResourceKey\":null,\"Amount\":1,\"ResourceCap\":2147483647,\"StatusRecipeId\":null,\"StatusOwnerOnly\":true,\"RequireFullAmount\":true,\"RemovalReason\":5,\"ResultBinding\":null}],\"Modules\":[],\"Resources\":[],\"Statuses\":[],\"Policies\":[],\"AbilityVariants\":[],\"AbilityOverrides\":[],\"Description\":{\"SchemaVersion\":1,\"Id\":\"description.default\",\"OwnerId\":\"studio.pre-release.kensou98\",\"DefaultLocale\":\"en\",\"Locales\":[{\"Locale\":\"en\",\"ReviewState\":\"Draft\",\"ReviewedTextHash\":\"\",\"ReviewedGameplayHash\":\"\",\"Blocks\":[{\"Id\":\"paragraph.main\",\"Kind\":0,\"StyleId\":\"\",\"Source\":\"\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E43\u0E0A\u0E49\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E2D\u0E31\u0E19\u0E15\u0E34\u0E17\u0E35\u0E21\u0E44\u0E14\u0E49\u0E23\u0E31\u0E1A\u0E1A\u0E31\u0E1E\u0E25\u0E14\u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48\u0E44\u0E14\u0E49\u0E23\u0E31\u0E1A
     35% 3 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\",\"MechanicIds\":[],\"HasFallback\":true,\"Branches\":[],\"DetachedSnippetOrigins\":[]}]}],\"Bindings\":[]},\"Presentation\":{\"Id\":\"presentation.default\",\"ActorAssetGuid\":null,\"ActionClipGuid\":null,\"ReactionClipGuid\":null,\"DurationMilliseconds\":1000}}"
   studioLibraryJson: "{\"SchemaVersion\":1,\"Terms\":[{\"Id\":\"keyword.power-gauge\",\"Revision\":1,\"Category\":\"Resource\",\"GameplayDefinitionId\":\"\",\"StyleId\":\"style.keyword\",\"Names\":[{\"Locale\":\"en\",\"Text\":\"Power
     Gauge\"},{\"Locale\":\"th\",\"Text\":\"\u0E40\u0E01\u0E08\u0E1E\u0E25\u0E31\u0E07\"}],\"Definitions\":[{\"Locale\":\"en\",\"Text\":\"Resource
@@ -81,8 +87,8 @@ MonoBehaviour:
     value\",\"Color\":\"#FFD580\",\"Bold\":true,\"Italic\":false}],\"Snippets\":[{\"Id\":\"snippet.opening-gauge\",\"Name\":\"\",\"Category\":\"Wording\",\"UsageNotes\":\"\",\"Revision\":1,\"Inputs\":[{\"Id\":\"amount\",\"Kind\":0},{\"Id\":\"resource\",\"Kind\":1}],\"Templates\":[{\"Locale\":\"en\",\"Text\":\"At
     battle start, active allies gain {{value:$amount|integer}} {{term:$resource}}.\"},{\"Locale\":\"th\",\"Text\":\"\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E40\u0E23\u0E34\u0E48\u0E21\u0E15\u0E48\u0E2D\u0E2A\u0E39\u0E49
     \u0E40\u0E1E\u0E34\u0E48\u0E21{{term:$resource}} {{value:$amount|integer}} \u0E08\u0E38\u0E14\u0E43\u0E2B\u0E49\u0E1E\u0E31\u0E19\u0E18\u0E21\u0E34\u0E15\u0E23\u0E17\u0E35\u0E48\u0E2D\u0E22\u0E39\u0E48\u0E43\u0E19\u0E2A\u0E19\u0E32\u0E21\u0E41\u0E25\u0E30\u0E22\u0E31\u0E07\u0E21\u0E35\u0E0A\u0E35\u0E27\u0E34\u0E15\"}]}]}"
-  id: 9107
-  fighterName: Sie Kensou98
+  id: 0
+  fighterName: Kensou98
   fighterPic: {fileID: 21300000, guid: 6def7918d092e6f40be1e964c8a72c75, type: 3}
   fighterIcon: {fileID: 21300000, guid: d2db7bfa3c0015e4da4ddc1ed923acac, type: 3}
   fighterFull: {fileID: 21300000, guid: 6def7918d092e6f40be1e964c8a72c75, type: 3}
@@ -90,10 +96,10 @@ MonoBehaviour:
   fighterCard1: {fileID: 0}
   fighterCard2: {fileID: 0}
   fighterUltimate: {fileID: 0}
-  fighter3DPrefab: {fileID: 413966902510188558, guid: e90363883aa40f44caa193cce3ffdb5b, type: 3}
-  fighter3DMesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
-  fighter3DMaterial: {fileID: 2100000, guid: 33ebcb9046a6de04f8eb4e3f80eb3c70, type: 2}
-  fighterModelYawOffset: 0
+  fighter3DPrefab: {fileID: 0}
+  fighter3DMesh: {fileID: 0}
+  fighter3DMaterial: {fileID: 0}
+  fighterModelYawOffset: 180
   Skill1: {fileID: 11400000, guid: db8822f840b331240b252e21d7e0d9a0, type: 2}
   Skill2: {fileID: 11400000, guid: 41896e97034e22e48bc58037bd3d1e3d, type: 2}
   Ultimate: {fileID: 11400000, guid: 2efc5247aff118941a02a7c797d1731a, type: 2}
@@ -106,22 +112,22 @@ MonoBehaviour:
     AttackBp: 100
     DefenseBp: 100
     HealthBp: 100
-  Classpower: 3390
-  attack: 540
-  defense: 300
-  health: 6000
+  Classpower: 0
+  attack: 0
+  defense: 0
+  health: 0
   SecondaryStats:
-    PierceRate: 20
-    Resistance: 30
-    Regenerate: 20
-    CritChance: 30
-    CritDmg: 170
-    CritResistance: 20
-    CritDefense: 20
-    RecoveryRate: 140
-    BlockChance: 20
-    BlockPower: 10
-    LifeSteal: 15
+    PierceRate: 0
+    Resistance: 0
+    Regenerate: 0
+    CritChance: 0
+    CritDmg: 0
+    CritResistance: 0
+    CritDefense: 0
+    RecoveryRate: 0
+    BlockChance: 0
+    BlockPower: 0
+    LifeSteal: 0
     AvoidanceRate: 100
     EvadeRate: 0
     ControlRate: 100

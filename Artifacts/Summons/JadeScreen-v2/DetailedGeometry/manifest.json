@@ -1,0 +1,2304 @@
+{
+  "stage": "Step 4 architecture and controlled relief",
+  "finalized": true,
+  "source_blockout": "jade_screen_v2_blockout.blend",
+  "source_trace_sha256": "dff79ada5ea1c7d2917596c6ce360e31b21e322bb14f81f53a807f75b4d94b60",
+  "shapely_version": "2.1.2",
+  "config": {
+    "stage": "Step 4 detailed architecture and controlled relief",
+    "units": "meters",
+    "trace_curve_samples": 36,
+    "relief_grid_pitch": 0.008,
+    "architectural_grid_pitch": 0.08,
+    "relief_height": 0.085,
+    "rear_relief_height": 0.035,
+    "relief_rim_width": 0.012,
+    "relief_channel_center": 0.028,
+    "relief_channel_width": 0.014,
+    "relief_channel_depth": 0.012,
+    "profile_bevel_width": 0.012,
+    "profile_bevel_segments": 4,
+    "recess_depth": 0.31,
+    "structural_depth": 0.32,
+    "carved_depth": 0.24,
+    "trim_depth": 0.09,
+    "body_rim_width": 0.022,
+    "lip_width": 0.012,
+    "lip_projection": 0.025,
+    "maximum_triangles": 1500000,
+    "source_blockout": "jade_screen_v2_blockout.blend",
+    "veil_uv": {
+      "u_min": -7.0,
+      "u_max": 7.0,
+      "v_min": 0.3182266009852217,
+      "v_max": 3.2147783251231528
+    },
+    "notes": [
+      "Controlled selected relief derives only from traced outline distance; no noise/whole-asset remesh.",
+      "All values are starting refinement settings, retained only if neutral raking-light comparison proves a visible improvement.",
+      "The complete entity triangle ceiling includes all simultaneously visible geometry; this export contains one intact entity and no breakup representation.",
+      "Single veil sheet; masks and opaque surface maps belong to the material/texture workflow."
+    ]
+  },
+  "measurements": {
+    "evaluated_triangles": 314350,
+    "near_zero_area_triangles": 0,
+    "nonmanifold_edges": 112,
+    "bounds_min": [
+      -8.792234420776367,
+      -0.29753416776657104,
+      0.220774307847023
+    ],
+    "bounds_max": [
+      8.792234420776367,
+      0.26999998092651367,
+      4.215816497802734
+    ],
+    "dimensions": [
+      17.584468841552734,
+      0.5675341486930847,
+      3.9950421899557114
+    ],
+    "parts": [
+      {
+        "name": "CanopyUpper_Left",
+        "role": "structure",
+        "source_path": "CanopyUpper",
+        "triangles": 1168,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "gold"
+        ],
+        "material_slot_triangle_counts": [
+          1168
+        ],
+        "used_material_slot_roles": [
+          "gold"
+        ]
+      },
+      {
+        "name": "CanopyUpper_Left_FrontLip",
+        "role": "trim",
+        "source_path": "CanopyUpper",
+        "triangles": 2064,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          2064
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "CanopyUpper_Left_RearLip",
+        "role": "trim",
+        "source_path": "CanopyUpper",
+        "triangles": 2064,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          2064
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "CanopyUpper_Right",
+        "role": "structure",
+        "source_path": "CanopyUpper",
+        "triangles": 1168,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "gold"
+        ],
+        "material_slot_triangle_counts": [
+          1168
+        ],
+        "used_material_slot_roles": [
+          "gold"
+        ]
+      },
+      {
+        "name": "CanopyUpper_Right_FrontLip",
+        "role": "trim",
+        "source_path": "CanopyUpper",
+        "triangles": 2064,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          2064
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "CanopyUpper_Right_RearLip",
+        "role": "trim",
+        "source_path": "CanopyUpper",
+        "triangles": 2064,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          2064
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "CanopyLower_Left",
+        "role": "structure",
+        "source_path": "CanopyLower",
+        "triangles": 1740,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "gold"
+        ],
+        "material_slot_triangle_counts": [
+          1740
+        ],
+        "used_material_slot_roles": [
+          "gold"
+        ]
+      },
+      {
+        "name": "CanopyLower_Left_FrontLip",
+        "role": "trim",
+        "source_path": "CanopyLower",
+        "triangles": 2720,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          2720
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "CanopyLower_Left_RearLip",
+        "role": "trim",
+        "source_path": "CanopyLower",
+        "triangles": 2720,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          2720
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "CanopyLower_Right",
+        "role": "structure",
+        "source_path": "CanopyLower",
+        "triangles": 1740,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "gold"
+        ],
+        "material_slot_triangle_counts": [
+          1740
+        ],
+        "used_material_slot_roles": [
+          "gold"
+        ]
+      },
+      {
+        "name": "CanopyLower_Right_FrontLip",
+        "role": "trim",
+        "source_path": "CanopyLower",
+        "triangles": 2720,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          2720
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "CanopyLower_Right_RearLip",
+        "role": "trim",
+        "source_path": "CanopyLower",
+        "triangles": 2720,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          2720
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "CornerRecess_Left",
+        "role": "recess",
+        "source_path": "CornerRecess",
+        "triangles": 2860,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "dark"
+        ],
+        "material_slot_triangle_counts": [
+          2860
+        ],
+        "used_material_slot_roles": [
+          "dark"
+        ]
+      },
+      {
+        "name": "CornerRecess_Left_FrontRim",
+        "role": "trim",
+        "source_path": "CornerRecess",
+        "triangles": 4272,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          4272
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "CornerRecess_Left_RearRim",
+        "role": "trim",
+        "source_path": "CornerRecess",
+        "triangles": 4272,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          4272
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "CornerRecess_Right",
+        "role": "recess",
+        "source_path": "CornerRecess",
+        "triangles": 2860,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "dark"
+        ],
+        "material_slot_triangle_counts": [
+          2860
+        ],
+        "used_material_slot_roles": [
+          "dark"
+        ]
+      },
+      {
+        "name": "CornerRecess_Right_FrontRim",
+        "role": "trim",
+        "source_path": "CornerRecess",
+        "triangles": 4272,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          4272
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "CornerRecess_Right_RearRim",
+        "role": "trim",
+        "source_path": "CornerRecess",
+        "triangles": 4272,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          4272
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "EndcapEave_Left",
+        "role": "structure",
+        "source_path": "EndcapEave",
+        "triangles": 376,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "gold"
+        ],
+        "material_slot_triangle_counts": [
+          376
+        ],
+        "used_material_slot_roles": [
+          "gold"
+        ]
+      },
+      {
+        "name": "EndcapEave_Left_FrontLip",
+        "role": "trim",
+        "source_path": "EndcapEave",
+        "triangles": 496,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          496
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "EndcapEave_Left_RearLip",
+        "role": "trim",
+        "source_path": "EndcapEave",
+        "triangles": 496,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          496
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "EndcapEave_Right",
+        "role": "structure",
+        "source_path": "EndcapEave",
+        "triangles": 376,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "gold"
+        ],
+        "material_slot_triangle_counts": [
+          376
+        ],
+        "used_material_slot_roles": [
+          "gold"
+        ]
+      },
+      {
+        "name": "EndcapEave_Right_FrontLip",
+        "role": "trim",
+        "source_path": "EndcapEave",
+        "triangles": 496,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          496
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "EndcapEave_Right_RearLip",
+        "role": "trim",
+        "source_path": "EndcapEave",
+        "triangles": 496,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          496
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "EndcapMeander_Left",
+        "role": "trim",
+        "source_path": "EndcapMeander",
+        "triangles": 4240,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          4240
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "EndcapMeander_Left_Rear",
+        "role": "trim",
+        "source_path": "EndcapMeander",
+        "triangles": 4240,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          4240
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "EndcapMeander_Right",
+        "role": "trim",
+        "source_path": "EndcapMeander",
+        "triangles": 4240,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          4240
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "EndcapMeander_Right_Rear",
+        "role": "trim",
+        "source_path": "EndcapMeander",
+        "triangles": 4240,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          4240
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "CornerInlay_Left",
+        "role": "trim",
+        "source_path": "CornerInlay",
+        "triangles": 6312,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          6312
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "CornerInlay_Left_Rear",
+        "role": "trim",
+        "source_path": "CornerInlay",
+        "triangles": 6312,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          6312
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "CornerInlay_Right",
+        "role": "trim",
+        "source_path": "CornerInlay",
+        "triangles": 6312,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          6312
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "CornerInlay_Right_Rear",
+        "role": "trim",
+        "source_path": "CornerInlay",
+        "triangles": 6312,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          6312
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "CornerReturn_Left",
+        "role": "trim",
+        "source_path": "CornerReturn",
+        "triangles": 3748,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          3748
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "CornerReturn_Left_Rear",
+        "role": "trim",
+        "source_path": "CornerReturn",
+        "triangles": 3748,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          3748
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "CornerReturn_Right",
+        "role": "trim",
+        "source_path": "CornerReturn",
+        "triangles": 3748,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          3748
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "CornerReturn_Right_Rear",
+        "role": "trim",
+        "source_path": "CornerReturn",
+        "triangles": 3748,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          3748
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "CornerPlinth_Left",
+        "role": "structure",
+        "source_path": "CornerPlinth",
+        "triangles": 300,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "gold"
+        ],
+        "material_slot_triangle_counts": [
+          300
+        ],
+        "used_material_slot_roles": [
+          "gold"
+        ]
+      },
+      {
+        "name": "CornerPlinth_Left_FrontLip",
+        "role": "trim",
+        "source_path": "CornerPlinth",
+        "triangles": 384,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          384
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "CornerPlinth_Left_RearLip",
+        "role": "trim",
+        "source_path": "CornerPlinth",
+        "triangles": 384,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          384
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "CornerPlinth_Right",
+        "role": "structure",
+        "source_path": "CornerPlinth",
+        "triangles": 300,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "gold"
+        ],
+        "material_slot_triangle_counts": [
+          300
+        ],
+        "used_material_slot_roles": [
+          "gold"
+        ]
+      },
+      {
+        "name": "CornerPlinth_Right_FrontLip",
+        "role": "trim",
+        "source_path": "CornerPlinth",
+        "triangles": 384,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          384
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "CornerPlinth_Right_RearLip",
+        "role": "trim",
+        "source_path": "CornerPlinth",
+        "triangles": 384,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          384
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "CornerScrollUpper_Left",
+        "role": "relief",
+        "source_path": "CornerScrollUpper",
+        "triangles": 8508,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "gold",
+          "dark"
+        ],
+        "material_slot_triangle_counts": [
+          8508,
+          0
+        ],
+        "used_material_slot_roles": [
+          "gold"
+        ]
+      },
+      {
+        "name": "CornerScrollUpper_Right",
+        "role": "relief",
+        "source_path": "CornerScrollUpper",
+        "triangles": 8484,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "gold",
+          "dark"
+        ],
+        "material_slot_triangle_counts": [
+          8484,
+          0
+        ],
+        "used_material_slot_roles": [
+          "gold"
+        ]
+      },
+      {
+        "name": "CornerScrollLower_Left",
+        "role": "relief",
+        "source_path": "CornerScrollLower",
+        "triangles": 6136,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "gold",
+          "dark"
+        ],
+        "material_slot_triangle_counts": [
+          6136,
+          0
+        ],
+        "used_material_slot_roles": [
+          "gold"
+        ]
+      },
+      {
+        "name": "CornerScrollLower_Right",
+        "role": "relief",
+        "source_path": "CornerScrollLower",
+        "triangles": 6128,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "gold",
+          "dark"
+        ],
+        "material_slot_triangle_counts": [
+          6128,
+          0
+        ],
+        "used_material_slot_roles": [
+          "gold"
+        ]
+      },
+      {
+        "name": "CornerScrollTail_Left",
+        "role": "trim",
+        "source_path": "CornerScrollTail",
+        "triangles": 6276,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          6276
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "CornerScrollTail_Left_Rear",
+        "role": "trim",
+        "source_path": "CornerScrollTail",
+        "triangles": 6276,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          6276
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "CornerScrollTail_Right",
+        "role": "trim",
+        "source_path": "CornerScrollTail",
+        "triangles": 6276,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          6276
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "CornerScrollTail_Right_Rear",
+        "role": "trim",
+        "source_path": "CornerScrollTail",
+        "triangles": 6276,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          6276
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "RailLeafA_Left",
+        "role": "relief",
+        "source_path": "RailLeafA",
+        "triangles": 2580,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "gold",
+          "dark"
+        ],
+        "material_slot_triangle_counts": [
+          2580,
+          0
+        ],
+        "used_material_slot_roles": [
+          "gold"
+        ]
+      },
+      {
+        "name": "RailLeafA_Right",
+        "role": "relief",
+        "source_path": "RailLeafA",
+        "triangles": 2520,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "gold",
+          "dark"
+        ],
+        "material_slot_triangle_counts": [
+          2520,
+          0
+        ],
+        "used_material_slot_roles": [
+          "gold"
+        ]
+      },
+      {
+        "name": "RailLeafB_Left",
+        "role": "relief",
+        "source_path": "RailLeafB",
+        "triangles": 1692,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "gold",
+          "dark"
+        ],
+        "material_slot_triangle_counts": [
+          1692,
+          0
+        ],
+        "used_material_slot_roles": [
+          "gold"
+        ]
+      },
+      {
+        "name": "RailLeafB_Right",
+        "role": "relief",
+        "source_path": "RailLeafB",
+        "triangles": 1676,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "gold",
+          "dark"
+        ],
+        "material_slot_triangle_counts": [
+          1676,
+          0
+        ],
+        "used_material_slot_roles": [
+          "gold"
+        ]
+      },
+      {
+        "name": "RailLeafC_Left",
+        "role": "relief",
+        "source_path": "RailLeafC",
+        "triangles": 4432,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "gold",
+          "dark"
+        ],
+        "material_slot_triangle_counts": [
+          4432,
+          0
+        ],
+        "used_material_slot_roles": [
+          "gold"
+        ]
+      },
+      {
+        "name": "RailLeafC_Right",
+        "role": "relief",
+        "source_path": "RailLeafC",
+        "triangles": 4448,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "gold",
+          "dark"
+        ],
+        "material_slot_triangle_counts": [
+          4448,
+          0
+        ],
+        "used_material_slot_roles": [
+          "gold"
+        ]
+      },
+      {
+        "name": "CrestOuter_Left",
+        "role": "structure",
+        "source_path": "CrestOuter",
+        "triangles": 16896,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "gold",
+          "dark"
+        ],
+        "material_slot_triangle_counts": [
+          16896,
+          0
+        ],
+        "used_material_slot_roles": [
+          "gold"
+        ]
+      },
+      {
+        "name": "CrestOuter_Right",
+        "role": "structure",
+        "source_path": "CrestOuter",
+        "triangles": 16872,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "gold",
+          "dark"
+        ],
+        "material_slot_triangle_counts": [
+          16872,
+          0
+        ],
+        "used_material_slot_roles": [
+          "gold"
+        ]
+      },
+      {
+        "name": "CrestInner_Left",
+        "role": "structure",
+        "source_path": "CrestInner",
+        "triangles": 7604,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "gold",
+          "dark"
+        ],
+        "material_slot_triangle_counts": [
+          7604,
+          0
+        ],
+        "used_material_slot_roles": [
+          "gold"
+        ]
+      },
+      {
+        "name": "CrestInner_Right",
+        "role": "structure",
+        "source_path": "CrestInner",
+        "triangles": 7640,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "gold",
+          "dark"
+        ],
+        "material_slot_triangle_counts": [
+          7640,
+          0
+        ],
+        "used_material_slot_roles": [
+          "gold"
+        ]
+      },
+      {
+        "name": "CrestBase_Left",
+        "role": "structure",
+        "source_path": "CrestBase",
+        "triangles": 3216,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "gold"
+        ],
+        "material_slot_triangle_counts": [
+          3216
+        ],
+        "used_material_slot_roles": [
+          "gold"
+        ]
+      },
+      {
+        "name": "CrestBase_Left_FrontLip",
+        "role": "trim",
+        "source_path": "CrestBase",
+        "triangles": 5008,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          5008
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "CrestBase_Left_RearLip",
+        "role": "trim",
+        "source_path": "CrestBase",
+        "triangles": 5008,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          5008
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "CrestBase_Right",
+        "role": "structure",
+        "source_path": "CrestBase",
+        "triangles": 3216,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "gold"
+        ],
+        "material_slot_triangle_counts": [
+          3216
+        ],
+        "used_material_slot_roles": [
+          "gold"
+        ]
+      },
+      {
+        "name": "CrestBase_Right_FrontLip",
+        "role": "trim",
+        "source_path": "CrestBase",
+        "triangles": 5008,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          5008
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "CrestBase_Right_RearLip",
+        "role": "trim",
+        "source_path": "CrestBase",
+        "triangles": 5008,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          5008
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "CrestBaseCurl_Left",
+        "role": "trim",
+        "source_path": "CrestBaseCurl",
+        "triangles": 6688,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          6688
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "CrestBaseCurl_Left_Rear",
+        "role": "trim",
+        "source_path": "CrestBaseCurl",
+        "triangles": 6688,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          6688
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "CrestBaseCurl_Right",
+        "role": "trim",
+        "source_path": "CrestBaseCurl",
+        "triangles": 6688,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          6688
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "CrestBaseCurl_Right_Rear",
+        "role": "trim",
+        "source_path": "CrestBaseCurl",
+        "triangles": 6688,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          6688
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "SmallPendant_Left",
+        "role": "structure",
+        "source_path": "SmallPendant",
+        "triangles": 224,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "gold"
+        ],
+        "material_slot_triangle_counts": [
+          224
+        ],
+        "used_material_slot_roles": [
+          "gold"
+        ]
+      },
+      {
+        "name": "SmallPendant_Left_FrontLip",
+        "role": "trim",
+        "source_path": "SmallPendant",
+        "triangles": 288,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          288
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "SmallPendant_Left_RearLip",
+        "role": "trim",
+        "source_path": "SmallPendant",
+        "triangles": 288,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          288
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "SmallPendant_Right",
+        "role": "structure",
+        "source_path": "SmallPendant",
+        "triangles": 224,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "gold"
+        ],
+        "material_slot_triangle_counts": [
+          224
+        ],
+        "used_material_slot_roles": [
+          "gold"
+        ]
+      },
+      {
+        "name": "SmallPendant_Right_FrontLip",
+        "role": "trim",
+        "source_path": "SmallPendant",
+        "triangles": 288,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          288
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "SmallPendant_Right_RearLip",
+        "role": "trim",
+        "source_path": "SmallPendant",
+        "triangles": 288,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          288
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "SmallPendantInlay_Left",
+        "role": "trim",
+        "source_path": "SmallPendantInlay",
+        "triangles": 1124,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          1124
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "SmallPendantInlay_Left_Rear",
+        "role": "trim",
+        "source_path": "SmallPendantInlay",
+        "triangles": 1124,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          1124
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "SmallPendantInlay_Right",
+        "role": "trim",
+        "source_path": "SmallPendantInlay",
+        "triangles": 1124,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          1124
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "SmallPendantInlay_Right_Rear",
+        "role": "trim",
+        "source_path": "SmallPendantInlay",
+        "triangles": 1124,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          1124
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "HangingDiamond_Left",
+        "role": "facet",
+        "source_path": "HangingDiamond",
+        "triangles": 348,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "gold",
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          268,
+          80
+        ],
+        "used_material_slot_roles": [
+          "gold",
+          "edge"
+        ]
+      },
+      {
+        "name": "HangingDiamond_Right",
+        "role": "facet",
+        "source_path": "HangingDiamond",
+        "triangles": 348,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "gold",
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          272,
+          76
+        ],
+        "used_material_slot_roles": [
+          "gold",
+          "edge"
+        ]
+      },
+      {
+        "name": "HangingDiamondNeck_Left",
+        "role": "structure",
+        "source_path": "HangingDiamondNeck",
+        "triangles": 300,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "gold"
+        ],
+        "material_slot_triangle_counts": [
+          300
+        ],
+        "used_material_slot_roles": [
+          "gold"
+        ]
+      },
+      {
+        "name": "HangingDiamondNeck_Left_FrontLip",
+        "role": "trim",
+        "source_path": "HangingDiamondNeck",
+        "triangles": 384,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          384
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "HangingDiamondNeck_Left_RearLip",
+        "role": "trim",
+        "source_path": "HangingDiamondNeck",
+        "triangles": 384,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          384
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "HangingDiamondNeck_Right",
+        "role": "structure",
+        "source_path": "HangingDiamondNeck",
+        "triangles": 300,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "gold"
+        ],
+        "material_slot_triangle_counts": [
+          300
+        ],
+        "used_material_slot_roles": [
+          "gold"
+        ]
+      },
+      {
+        "name": "HangingDiamondNeck_Right_FrontLip",
+        "role": "trim",
+        "source_path": "HangingDiamondNeck",
+        "triangles": 384,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          384
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "HangingDiamondNeck_Right_RearLip",
+        "role": "trim",
+        "source_path": "HangingDiamondNeck",
+        "triangles": 384,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          384
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "HangingDiamondTip_Left",
+        "role": "facet",
+        "source_path": "HangingDiamondTip",
+        "triangles": 348,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "gold",
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          248,
+          100
+        ],
+        "used_material_slot_roles": [
+          "gold",
+          "edge"
+        ]
+      },
+      {
+        "name": "HangingDiamondTip_Right",
+        "role": "facet",
+        "source_path": "HangingDiamondTip",
+        "triangles": 348,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "gold",
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          254,
+          94
+        ],
+        "used_material_slot_roles": [
+          "gold",
+          "edge"
+        ]
+      },
+      {
+        "name": "LowerOrnament_Left",
+        "role": "structure",
+        "source_path": "LowerOrnament",
+        "triangles": 908,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "gold"
+        ],
+        "material_slot_triangle_counts": [
+          908
+        ],
+        "used_material_slot_roles": [
+          "gold"
+        ]
+      },
+      {
+        "name": "LowerOrnament_Left_FrontLip",
+        "role": "trim",
+        "source_path": "LowerOrnament",
+        "triangles": 1232,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          1232
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "LowerOrnament_Left_RearLip",
+        "role": "trim",
+        "source_path": "LowerOrnament",
+        "triangles": 1232,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          1232
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "LowerOrnament_Right",
+        "role": "structure",
+        "source_path": "LowerOrnament",
+        "triangles": 908,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "gold"
+        ],
+        "material_slot_triangle_counts": [
+          908
+        ],
+        "used_material_slot_roles": [
+          "gold"
+        ]
+      },
+      {
+        "name": "LowerOrnament_Right_FrontLip",
+        "role": "trim",
+        "source_path": "LowerOrnament",
+        "triangles": 1232,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          1232
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "LowerOrnament_Right_RearLip",
+        "role": "trim",
+        "source_path": "LowerOrnament",
+        "triangles": 1232,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          1232
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "LowerInset_Left",
+        "role": "recess",
+        "source_path": "LowerInset",
+        "triangles": 452,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "dark"
+        ],
+        "material_slot_triangle_counts": [
+          452
+        ],
+        "used_material_slot_roles": [
+          "dark"
+        ]
+      },
+      {
+        "name": "LowerInset_Left_FrontRim",
+        "role": "trim",
+        "source_path": "LowerInset",
+        "triangles": 672,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          672
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "LowerInset_Left_RearRim",
+        "role": "trim",
+        "source_path": "LowerInset",
+        "triangles": 672,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          672
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "LowerInset_Right",
+        "role": "recess",
+        "source_path": "LowerInset",
+        "triangles": 452,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "dark"
+        ],
+        "material_slot_triangle_counts": [
+          452
+        ],
+        "used_material_slot_roles": [
+          "dark"
+        ]
+      },
+      {
+        "name": "LowerInset_Right_FrontRim",
+        "role": "trim",
+        "source_path": "LowerInset",
+        "triangles": 672,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          672
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "LowerInset_Right_RearRim",
+        "role": "trim",
+        "source_path": "LowerInset",
+        "triangles": 672,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          672
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "LowerLip_Left",
+        "role": "trim",
+        "source_path": "LowerLip",
+        "triangles": 1652,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          1652
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "LowerLip_Left_Rear",
+        "role": "trim",
+        "source_path": "LowerLip",
+        "triangles": 1652,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          1652
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "LowerLip_Right",
+        "role": "trim",
+        "source_path": "LowerLip",
+        "triangles": 1652,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          1652
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "LowerLip_Right_Rear",
+        "role": "trim",
+        "source_path": "LowerLip",
+        "triangles": 1652,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          1652
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "Veil",
+        "role": "veil",
+        "source_path": "Veil",
+        "triangles": 110,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 112,
+        "material_slot_roles": [
+          "veil"
+        ],
+        "material_slot_triangle_counts": [
+          110
+        ],
+        "used_material_slot_roles": [
+          "veil"
+        ]
+      },
+      {
+        "name": "LowerLip_Left_SteppedRearTier",
+        "role": "structure",
+        "source_path": "LowerLip",
+        "triangles": 1652,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          1652
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "HangingDiamondNeck_Left_SteppedRearTier",
+        "role": "structure",
+        "source_path": "HangingDiamondNeck",
+        "triangles": 300,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "gold"
+        ],
+        "material_slot_triangle_counts": [
+          300
+        ],
+        "used_material_slot_roles": [
+          "gold"
+        ]
+      },
+      {
+        "name": "LowerLip_Right_SteppedRearTier",
+        "role": "structure",
+        "source_path": "LowerLip",
+        "triangles": 1652,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "edge"
+        ],
+        "material_slot_triangle_counts": [
+          1652
+        ],
+        "used_material_slot_roles": [
+          "edge"
+        ]
+      },
+      {
+        "name": "HangingDiamondNeck_Right_SteppedRearTier",
+        "role": "structure",
+        "source_path": "HangingDiamondNeck",
+        "triangles": 300,
+        "near_zero_area_triangles": 0,
+        "nonmanifold_edges": 0,
+        "material_slot_roles": [
+          "gold"
+        ],
+        "material_slot_triangle_counts": [
+          300
+        ],
+        "used_material_slot_roles": [
+          "gold"
+        ]
+      }
+    ]
+  },
+  "contour_repairs": [
+    {
+      "valid_before": true,
+      "source_area": 0.7886280611150921,
+      "clean_area": 0.7886280611150921,
+      "components": 1,
+      "name": "CanopyUpper_Left"
+    },
+    {
+      "valid_before": true,
+      "source_area": 0.7886280611150921,
+      "clean_area": 0.7886280611150921,
+      "components": 1,
+      "name": "CanopyUpper_Right"
+    },
+    {
+      "valid_before": true,
+      "source_area": 0.8331821495956587,
+      "clean_area": 0.8331821495956587,
+      "components": 1,
+      "name": "CanopyLower_Left"
+    },
+    {
+      "valid_before": true,
+      "source_area": 0.8331821495956587,
+      "clean_area": 0.8331821495956587,
+      "components": 1,
+      "name": "CanopyLower_Right"
+    },
+    {
+      "valid_before": true,
+      "source_area": 1.215492115890768,
+      "clean_area": 1.215492115890768,
+      "components": 1,
+      "name": "CornerRecess_Left"
+    },
+    {
+      "valid_before": true,
+      "source_area": 1.215492115890768,
+      "clean_area": 1.215492115890768,
+      "components": 1,
+      "name": "CornerRecess_Right"
+    },
+    {
+      "valid_before": true,
+      "source_area": 0.2473245672821017,
+      "clean_area": 0.2473245672821017,
+      "components": 1,
+      "name": "EndcapEave_Left"
+    },
+    {
+      "valid_before": true,
+      "source_area": 0.2473245672821017,
+      "clean_area": 0.2473245672821017,
+      "components": 1,
+      "name": "EndcapEave_Right"
+    },
+    {
+      "valid_before": true,
+      "source_area": 0.07085831135402224,
+      "clean_area": 0.07085831135402224,
+      "components": 1,
+      "name": "CornerPlinth_Left"
+    },
+    {
+      "valid_before": true,
+      "source_area": 0.07085831135402224,
+      "clean_area": 0.07085831135402224,
+      "components": 1,
+      "name": "CornerPlinth_Right"
+    },
+    {
+      "valid_before": true,
+      "source_area": 0.11511438812796737,
+      "clean_area": 0.11511438812796737,
+      "components": 1,
+      "name": "CornerScrollUpper_Left"
+    },
+    {
+      "valid_before": true,
+      "source_area": 0.11511438812796737,
+      "clean_area": 0.11511438812796737,
+      "components": 1,
+      "name": "CornerScrollUpper_Right"
+    },
+    {
+      "valid_before": true,
+      "source_area": 0.08414434422552168,
+      "clean_area": 0.08414434422552168,
+      "components": 1,
+      "name": "CornerScrollLower_Left"
+    },
+    {
+      "valid_before": true,
+      "source_area": 0.08414434422552168,
+      "clean_area": 0.08414434422552168,
+      "components": 1,
+      "name": "CornerScrollLower_Right"
+    },
+    {
+      "valid_before": true,
+      "source_area": 0.030533511829641254,
+      "clean_area": 0.030533511829641254,
+      "components": 1,
+      "name": "RailLeafA_Left"
+    },
+    {
+      "valid_before": true,
+      "source_area": 0.030533511829641254,
+      "clean_area": 0.030533511829641254,
+      "components": 1,
+      "name": "RailLeafA_Right"
+    },
+    {
+      "valid_before": true,
+      "source_area": 0.022262138360461876,
+      "clean_area": 0.022262138360461876,
+      "components": 1,
+      "name": "RailLeafB_Left"
+    },
+    {
+      "valid_before": true,
+      "source_area": 0.022262138360461876,
+      "clean_area": 0.022262138360461876,
+      "components": 1,
+      "name": "RailLeafB_Right"
+    },
+    {
+      "valid_before": true,
+      "source_area": 0.061856705737162836,
+      "clean_area": 0.061856705737162836,
+      "components": 1,
+      "name": "RailLeafC_Left"
+    },
+    {
+      "valid_before": true,
+      "source_area": 0.061856705737162836,
+      "clean_area": 0.061856705737162836,
+      "components": 1,
+      "name": "RailLeafC_Right"
+    },
+    {
+      "valid_before": true,
+      "source_area": 0.2389089938286001,
+      "clean_area": 0.2389089938286001,
+      "components": 1,
+      "name": "CrestOuter_Left"
+    },
+    {
+      "valid_before": true,
+      "source_area": 0.2389089938286001,
+      "clean_area": 0.2389089938286001,
+      "components": 1,
+      "name": "CrestOuter_Right"
+    },
+    {
+      "valid_before": true,
+      "source_area": 0.10548525233595396,
+      "clean_area": 0.10548525233595396,
+      "components": 1,
+      "name": "CrestInner_Left"
+    },
+    {
+      "valid_before": true,
+      "source_area": 0.10548525233595396,
+      "clean_area": 0.10548525233595396,
+      "components": 1,
+      "name": "CrestInner_Right"
+    },
+    {
+      "valid_before": true,
+      "source_area": 0.0866812171007175,
+      "clean_area": 0.0866812171007175,
+      "components": 1,
+      "name": "CrestBase_Left"
+    },
+    {
+      "valid_before": true,
+      "source_area": 0.0866812171007175,
+      "clean_area": 0.0866812171007175,
+      "components": 1,
+      "name": "CrestBase_Right"
+    },
+    {
+      "valid_before": true,
+      "source_area": 0.037855808197238494,
+      "clean_area": 0.037855808197238494,
+      "components": 1,
+      "name": "SmallPendant_Left"
+    },
+    {
+      "valid_before": true,
+      "source_area": 0.037855808197238494,
+      "clean_area": 0.037855808197238494,
+      "components": 1,
+      "name": "SmallPendant_Right"
+    },
+    {
+      "valid_before": true,
+      "source_area": 0.2853745541022591,
+      "clean_area": 0.2853745541022591,
+      "components": 1,
+      "name": "HangingDiamond_Left"
+    },
+    {
+      "valid_before": true,
+      "source_area": 0.2853745541022591,
+      "clean_area": 0.2853745541022591,
+      "components": 1,
+      "name": "HangingDiamond_Right"
+    },
+    {
+      "valid_before": true,
+      "source_area": 0.034167296514603915,
+      "clean_area": 0.034167296514603915,
+      "components": 1,
+      "name": "HangingDiamondNeck_Left"
+    },
+    {
+      "valid_before": true,
+      "source_area": 0.034167296514603915,
+      "clean_area": 0.034167296514603915,
+      "components": 1,
+      "name": "HangingDiamondNeck_Right"
+    },
+    {
+      "valid_before": true,
+      "source_area": 0.05979276371666385,
+      "clean_area": 0.05979276371666385,
+      "components": 1,
+      "name": "HangingDiamondTip_Left"
+    },
+    {
+      "valid_before": true,
+      "source_area": 0.05979276371666385,
+      "clean_area": 0.05979276371666385,
+      "components": 1,
+      "name": "HangingDiamondTip_Right"
+    },
+    {
+      "valid_before": true,
+      "source_area": 0.40398941386249065,
+      "clean_area": 0.40398941386249065,
+      "components": 1,
+      "name": "LowerOrnament_Left"
+    },
+    {
+      "valid_before": true,
+      "source_area": 0.40398941386249065,
+      "clean_area": 0.40398941386249065,
+      "components": 1,
+      "name": "LowerOrnament_Right"
+    },
+    {
+      "valid_before": true,
+      "source_area": 0.12210924797980995,
+      "clean_area": 0.12210924797980995,
+      "components": 1,
+      "name": "LowerInset_Left"
+    },
+    {
+      "valid_before": true,
+      "source_area": 0.12210924797980995,
+      "clean_area": 0.12210924797980995,
+      "components": 1,
+      "name": "LowerInset_Right"
+    },
+    {
+      "valid_before": true,
+      "source_area": 40.14676732378492,
+      "clean_area": 40.14676732378492,
+      "components": 1,
+      "name": "Veil"
+    }
+  ],
+  "source_axes": "Blender+Zup/-Yfront; FBX -Zforward/+Yup. Import correction stays on child below gameplay placement root.",
+  "usable_veil_width": 14,
+  "veil_uv0_contract": {
+    "u_min": -7.0,
+    "u_max": 7.0,
+    "v_min": 0.3182266009852217,
+    "v_max": 3.2147783251231528
+  },
+  "veil_sheet_count": 1,
+  "graphics_omitted_from_geometry": [
+    "VeilBorder",
+    "VeilDivider0",
+    "VeilDivider1",
+    "VeilDivider2",
+    "CloudBorder",
+    "EmblemOuter",
+    "EmblemRingRight",
+    "EmblemRingInner",
+    "EmblemLowerTail"
+  ],
+  "graphics_delivery": "Step 3 proof mask owns veil cloud/emblem/divisions; retained source curves are not exported geometry.",
+  "unity_imported_triangles": 314350,
+  "no_new_animation": true,
+  "uncertainty": [
+    "Rear uses the same traced motifs in reduced relief depth; hidden original rear details are unavailable."
+  ],
+  "remaining_steps": [
+    "Final UVs and texture bakes/paint",
+    "Entry animation and root-lock validation",
+    "Final performance and target-device proof"
+  ],
+  "export_file": "Assets/Project/Art/Summons/JadeScreen/V2/Models/jade_screen_v2_detailed.fbx",
+  "export_sha256": "3fed9195f055c36bacffc7a1d25073a3a4512cdc1e1c1a12edb2a7a2504bb890",
+  "unity_imported_mesh_renderers": 111,
+  "unity_count_verified_fbx_sha256": "3fed9195f055c36bacffc7a1d25073a3a4512cdc1e1c1a12edb2a7a2504bb890",
+  "fbx_round_trip_audit": "Artifacts/Summons/JadeScreen-v2/DetailedGeometry/fbx-round-trip-audit.json",
+  "import_count_note": "Unity imported total equals evaluated Blender and FBX round-trip counts; zero near-zero-area triangles."
+}

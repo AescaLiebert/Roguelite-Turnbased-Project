@@ -365,7 +365,7 @@ public sealed class PlayerInventoryService : MonoBehaviour
         var character = owned == null ? null : FindDefinition(owned.definitionId);
         if (character == null || !character.RuntimeReady || string.IsNullOrWhiteSpace(_loadedSubjectId))
         { error = "Choose an owned, battle-ready fighter on a loaded account."; return false; }
-        if (!CharacterProgression.TryCosts(character.ID, character.SeriesId, owned.level, owned.levelCap,
+        if (!CharacterProgression.TryCosts(character.MainPhase, character.SubPhase, character.SeriesId, owned.level, owned.levelCap,
             limitBreak, out var costs, out error)) return false;
         if (!snapshot.items.TrySpend(costs, UpgradeResourceUse.CharacterUpgrade, out var next, out error)) return false;
         var previousItems = snapshot.items; var previousLevel = owned.level; var previousCap = owned.levelCap;

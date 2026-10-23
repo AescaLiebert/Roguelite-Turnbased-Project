@@ -38,6 +38,8 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             }
             StudioPassiveEditing.Normalize(doc);
             StudioPassiveEditing.ImportReactions(doc, library);
+            StudioPassiveEditing.UpgradeChizuruBlockReduction(doc);
+            StudioPassiveEditing.UpgradeClarkRalfAttack(doc);
             var session = ScriptableObject.CreateInstance<StudioDraftAsset>(); session.name = source.name + " · editing";
             session.hideFlags = HideFlags.HideInHierarchy;
             session.SourceCharacter = source; session.ImportedSourceHash = SourceFingerprint(source);

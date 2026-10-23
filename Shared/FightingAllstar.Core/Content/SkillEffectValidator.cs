@@ -22,10 +22,13 @@ namespace FightingAllstar.Core.Content
                     if (c.Logic != ConditionLogic.Leaf && c.Children.Count == 0) errors.Add(path + ": condition group requires children.");
                     if (c.Logic == ConditionLogic.Leaf)
                     {
-                        if (!outcomes && (c.Kind == EffectConditionKind.WasCritical || c.Kind == EffectConditionKind.WasBlocked))
+                        if (!outcomes && (c.Kind == EffectConditionKind.WasCritical || c.Kind == EffectConditionKind.WasBlocked ||
+                            c.Kind == EffectConditionKind.ActionHitAttributeAdvantage))
                             errors.Add(path + ": hit outcomes are unavailable before primary damage resolves.");
                         var resourcePredicate = c.Kind == EffectConditionKind.ResourceEnteredAtLeast || c.Kind == EffectConditionKind.ResourceExitedBelow;
                         var removalPredicate = c.Kind == EffectConditionKind.RemovedLayersAtLeast || c.Kind == EffectConditionKind.RemovedStatusFromEffectOwner;
+                        if (c.Kind == EffectConditionKind.ActionHitAttributeAdvantage && trigger.HasValue)
+                            errors.Add(path + ": action-hit outcomes belong to card sequences, not passive event conditions.");
                         if (resourcePredicate && trigger != PassiveEventKind.ResourceChanged || removalPredicate && trigger != PassiveEventKind.StatusRemoved ||
                             c.Kind == EffectConditionKind.BindingValueAtLeast)
                             errors.Add(path + ": this predicate requires its matching event/action-program context.");
@@ -51,6 +54,13 @@ namespace FightingAllstar.Core.Content
             {
                 if (op == null) return;
                 Conditions(op.Conditions, path, outcomes);
+                if (op.Spread != null)
+                {
+                    if (op.Spread.IsConfigured && (!root || op.Kind != EffectKind.Damage || op.Target != EffectTargetScope.SelectedEnemy && op.Target != EffectTargetScope.AllEnemies))
+                        errors.Add(path + ": Spread belongs to a primary enemy-targeting damage action.");
+                    if (!Enum.IsDefined(typeof(SpreadTiming), op.Spread.Timing) || op.Spread.RatioBp < 0)
+                        errors.Add(path + ": invalid Spread timing or ratio.");
+                }
                 if (op.DamageRecipe != null)
                 {
                     var d = op.DamageRecipe;
@@ -60,6 +70,10 @@ namespace FightingAllstar.Core.Content
                         !Enum.IsDefined(typeof(StatScaling), d.Scaling) || !Enum.IsDefined(typeof(StatId), d.ScalingStat)) errors.Add(path + ": invalid damage packet.");
                 }
                 Status(op.StatusRecipe, path, 0);
+                if (op.Kind == EffectKind.TransferStats)
+                    errors.AddRange(EffectRecipeValidator.ValidateStatTransfer(op.StatTransfer).ConvertAll(error => path + ": " + error));
+                else if (EffectRecipeValidator.IsStatTransferConfigured(op.StatTransfer))
+                    errors.Add(path + ": a stat-transfer recipe requires the TransferStats action.");
             }
             void Effect(EffectDefinition effect, string path)
             {

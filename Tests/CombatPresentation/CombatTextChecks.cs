@@ -26,6 +26,7 @@ public static class CombatTextChecks
         var report = new StringBuilder("# Combat description audit\n\n");
         try
         {
+            assertions += StatusIconBundleChecks.Run();
             Check(CombatDetailFormatter.BuildKeywordsExplanation("Increases allies' Recovery Rate by 40%.") == "", "Recovery Rate must not create a status glossary.");
             Check(CombatDetailFormatter.BuildKeywordsExplanation("Increases Pierce Rate by 20%.") == "", "Pierce Rate must not create a Pierce glossary.");
             Check(Regex.Matches(CombatDetailFormatter.BuildKeywordsExplanation("Weak Point and Weakpoint; Removes Buffs and Remove Buff."), "※").Count == 2,

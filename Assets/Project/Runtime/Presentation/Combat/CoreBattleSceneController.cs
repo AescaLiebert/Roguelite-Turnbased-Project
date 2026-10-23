@@ -494,7 +494,8 @@ namespace FightingAllstar.Presentation.Combat
                 ? null : hand.Hand.Find(item => item.Id == _tooltipCardId);
             if (card == null)
             {
-                ScreenMotion.Hide(_tooltipContainer); ScreenMotion.Hide(_tooltipText);
+                if (_tooltipContainer != null) _tooltipContainer.style.display = DisplayStyle.None;
+                if (_tooltipText != null) _tooltipText.style.display = DisplayStyle.None;
                 return;
             }
 
@@ -515,8 +516,6 @@ namespace FightingAllstar.Presentation.Combat
         {
             _tooltipCardId = id;
             RenderTooltip();
-            if (_tooltipContainer != null) ScreenMotion.ShowModal(_tooltipContainer);
-            else ScreenMotion.Show(_tooltipText);
         }
 
         private void HideTooltip()
@@ -769,14 +768,18 @@ namespace FightingAllstar.Presentation.Combat
             {
                 var item = events[index];
                 if (item.Kind == BattleEventKind.CardPlayed || item.Kind == BattleEventKind.CounterStarted)
+                {
                     _actionFramingReaction = SnapshotActionReaction(events, index);
+                    _actionFeedbackTargets = SnapshotActionFeedbackTargets(events, index);
+                }
                 _hasQueuedCardExecution = HasQueuedExecution(events, index);
                 if (IsExecutionEvent(item) && _executionIndex < 0) PrepareExecution(events, index);
 
-                if (IsSimultaneousFeedback(item.Kind))
+                if (ImpactPresentationRules.IsImpactMember(item))
                 {
                     var batch = new List<BattleEvent> { item };
-                    while (index + 1 < events.Count && IsSimultaneousFeedback(events[index + 1].Kind))
+                    while (index + 1 < events.Count && ImpactPresentationRules.IsImpactMember(events[index + 1]) &&
+                        (item.ImpactBatchId == 0 || events[index + 1].ImpactBatchId == 0 || events[index + 1].ImpactBatchId == item.ImpactBatchId))
                         batch.Add(events[++index]);
                     yield return PresentFeedbackBatch(batch);
                     foreach (var presented in batch) RecordLabPresented(presented);

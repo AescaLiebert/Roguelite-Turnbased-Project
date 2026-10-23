@@ -1,0 +1,22 @@
+{
+  "status": "PASS at inspected views and resolutions",
+  "captures": "Unity/ neutral front,rear,grazing,crest,corner; battle player,opponent,overlap,single,baseline",
+  "visual_review": {
+    "palette": "Cream-gold lit faces, saturated warm orange facets and brown recesses; no environment-metal reflection bands.",
+    "uv_and_mips": "No obvious seams, pinholes or color bleed visible in 1920px front/crest/corner and distant grazing/battle captures. Tiny bounded UV exceptions remain documented; arbitrary zoom and target-device performance are not certified.",
+    "veil": "Actors remain legible through the single and opposing-team sheets; artwork is pale with a very low-alpha body.",
+    "fade": "Five static visibility samples reviewed; zero contains background/floor only, no solid frame or veil residue.",
+    "normal": "Crest relief shading follows retained geometry without visible inversion at inspected angles."
+  },
+  "fade_changed_pixels_over_3bytes_vs_zero": {
+    "0": 0,
+    "25": 68803,
+    "50": 438261,
+    "75": 508122,
+    "100": 526382
+  },
+  "limits": [
+    "Static visibility probes do not certify future entry choreography.",
+    "Human reference-fidelity approval and target-device performance remain pending."
+  ]
+}

@@ -20,6 +20,7 @@
                         <ui:VisualElement class="hub-identity-copy">
                             <ui:Label name="hub-name" text="FIGHTER" class="hub-name heavy"/>
                             <ui:Label name="hub-meta" class="hub-meta condensed"/>
+                            <ui:VisualElement name="hub-identity-tags" class="hub-identity-tags"/>
                         </ui:VisualElement>
                     </ui:VisualElement>
                     <ui:VisualElement class="hub-card hub-column" style="background-color: rgba(8, 18, 31, 0);">

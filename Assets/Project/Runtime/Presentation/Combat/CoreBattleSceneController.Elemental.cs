@@ -13,8 +13,19 @@ namespace FightingAllstar.Presentation.Combat
         }
         private IEnumerator PresentReactionFeedback(BattleEvent evt)
         {
+            if (evt.ImpactBatchId > 0)
+            {
+                _stage.PlayCue(10 + (int)evt.ElementalReaction);
+                _stage.Pulse(evt.TargetId, GenshinCombatTextStyle.ReactionColor(evt.ElementalReaction));
+                if (ShouldShowReactionCaption(evt))
+                    FloatText(evt.TargetId, GenshinCombatTextStyle.ReactionName(evt.ElementalReaction) + (evt.ReactionOutputBlocked ? " · Immune" : ""), "reaction",
+                        reaction: evt.ElementalReaction, styleSourceId: evt.SourceId);
+            }
             if (evt.ElementalReaction == FightingAllstar.Core.Content.ElementalReactionId.ElectroCharged && evt.TargetIds.Count > 0 && _stage != null)
-                yield return _stage.ElectrifySpread(evt.TargetIds[0], evt.TargetId);
+            {
+                if (evt.ImpactBatchId > 0) StartCoroutine(_stage.ElectrifySpread(evt.TargetIds[0], evt.TargetId));
+                else yield return _stage.ElectrifySpread(evt.TargetIds[0], evt.TargetId);
+            }
             if (_effectsLayer?.panel == null || Camera.main == null ||
                 !_fighterViews.TryGetValue(evt.TargetId, out var view) || view == null) yield break;
             var viewport = Camera.main.WorldToViewportPoint(view.transform.position + Vector3.up * 2.75f);
@@ -49,6 +60,7 @@ namespace FightingAllstar.Presentation.Combat
                 group.style.opacity = Mathf.Lerp(.5f, 1f, t);
             }, false);
             group.RemoveFromHierarchy();
+            if (evt.ImpactBatchId > 0) yield break;
             _stage.PlayCue(10 + (int)evt.ElementalReaction);
             _stage.Pulse(evt.TargetId, GenshinCombatTextStyle.ReactionColor(evt.ElementalReaction));
             if (ShouldShowReactionCaption(evt))

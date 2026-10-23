@@ -18,11 +18,12 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             ToggleControl(parent, "Card origin only", s.CardOriginOnly, v => s.CardOriginOnly = v);
             if (rule.RuntimeVersion == 1) ToggleControl(parent, "Allow reaction-origin facts", s.AllowReactionOrigin, v => s.AllowReactionOrigin = v);
             ToggleControl(parent, "Exclude ultimate", s.ExcludeUltimate, v => s.ExcludeUltimate = v);
-            if (rule.Trigger == PassiveEventKind.DamageResolved || rule.Trigger == PassiveEventKind.BeforeDamage)
+            if (rule.Trigger == PassiveEventKind.DamageResolved || rule.Trigger == PassiveEventKind.BeforeDamage || rule.Trigger == PassiveEventKind.BeforeDamageCommit)
             {
-                if (rule.Trigger == PassiveEventKind.DamageResolved)
+                if (rule.Trigger != PassiveEventKind.BeforeDamage)
                 {
-                EnumControl(parent, "Damage timing", s.DamageTiming, v => s.DamageTiming = (PassiveDamageTiming)v);
+                if (rule.Trigger == PassiveEventKind.DamageResolved)
+                    EnumControl(parent, "Damage timing", s.DamageTiming, v => s.DamageTiming = (PassiveDamageTiming)v);
                 ToggleControl(parent, "Critical required", s.RequireCritical, v => s.RequireCritical = v);
                 ToggleControl(parent, "Blocked required", s.RequireBlocked, v => s.RequireBlocked = v);
                 }
@@ -80,12 +81,14 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             Body(block, node.Id, "studio-code");
         }
 
-        private void DrawConditionPredicate(VisualElement parent, StudioConditionNode node, Action apply = null)
+        private void DrawConditionPredicate(VisualElement parent, StudioConditionNode node, Action apply = null, bool actionSequence = false)
         {
-                ChoiceControl(parent, "Condition", StudioAuthoringCatalog.Conditions.Select(k => k.ToString()).ToList(), node.Kind.ToString(), v =>
+                ChoiceControl(parent, "Condition", StudioAuthoringCatalog.Conditions.Where(k => actionSequence || k != EffectConditionKind.ActionHitAttributeAdvantage).Select(k => k.ToString()).ToList(), node.Kind.ToString(), v =>
                 { node.Kind = (EffectConditionKind)Enum.Parse(typeof(EffectConditionKind), v); node.ThresholdParameterId = null; node.Threshold = IsHealthCondition(node.Kind) ? 10000 : 1; apply?.Invoke(); }, true);
-                EnumControl(parent, "Subject", node.Subject, v => { node.Subject = (ConditionSubject)v; apply?.Invoke(); });
-                if (node.Kind != EffectConditionKind.Always)
+                var actionOutcome = node.Kind == EffectConditionKind.ActionHitAttributeAdvantage;
+                if (actionOutcome) Body(parent, "True after this action lands damage against an attribute-advantage target. Remains available to self-targeted after-action effects.", "studio-subtle");
+                else EnumControl(parent, "Subject", node.Subject, v => { node.Subject = (ConditionSubject)v; apply?.Invoke(); });
+                if (node.Kind != EffectConditionKind.Always && !actionOutcome)
                 {
                     IntControl(parent, IsHealthCondition(node.Kind) ? "Threshold (basis points)" : "Threshold (count)", node.Threshold, v => { node.Threshold = v; apply?.Invoke(); });
                     if (apply == null) ParameterBinding(parent, "Threshold source", node.ThresholdParameterId, IsHealthCondition(node.Kind) ? StudioParameterUnit.BasisPoints : StudioParameterUnit.Integer, v => node.ThresholdParameterId = v);
@@ -104,9 +107,11 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
 
         private void DrawGate(VisualElement parent, PassiveGate gate)
         {
-            ChoiceControl(parent, "Active position", new List<string> { "On-Field", "Off-Field" },
-                gate.Presence == PassivePresence.LivingActive ? "On-Field" : gate.Presence == PassivePresence.LivingReserve ? "Off-Field" : "Both positions (existing)",
-                v => { if (v == "On-Field" || v == "Off-Field") gate.Presence = v == "On-Field" ? PassivePresence.LivingActive : PassivePresence.LivingReserve; });
+            ChoiceControl(parent, "Availability", new List<string> { "On-Field", "Off-Field", "Both positions" },
+                gate.Presence == PassivePresence.LivingActive ? "On-Field" :
+                    gate.Presence == PassivePresence.LivingReserve ? "Off-Field" : "Both positions",
+                v => gate.Presence = v == "On-Field" ? PassivePresence.LivingActive :
+                    v == "Off-Field" ? PassivePresence.LivingReserve : PassivePresence.LivingRoster);
             ChoiceControl(parent, "Battle mode", new List<string> { "ALL", "PVP", "PVE" },
                 gate.Modes == BattleModeMask.PvP ? "PVP" : gate.Modes == BattleModeMask.PvE ? "PVE" : "ALL",
                 v => gate.Modes = v == "PVP" ? BattleModeMask.PvP : v == "PVE" ? BattleModeMask.PvE : BattleModeMask.All);
@@ -120,6 +125,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             EnumControl(parent, "Relation", filter.Relation, v => { filter.Relation = (PassiveRelation)v; apply?.Invoke(); });
             TextControl(parent, "Trait ID", filter.TraitId, v => { filter.TraitId = v; apply?.Invoke(); });
             TextControl(parent, "Series ID", filter.SeriesId, v => { filter.SeriesId = v; apply?.Invoke(); });
+            TextControl(parent, "Family ID", filter.FamilyId, v => { filter.FamilyId = v; apply?.Invoke(); });
             TextControl(parent, "Attribute ID", filter.AttributeId, v => { filter.AttributeId = v; apply?.Invoke(); });
             ToggleControl(parent, "Include reserve", filter.IncludeReserve, v => { filter.IncludeReserve = v; apply?.Invoke(); });
             ToggleControl(parent, "Include owner", filter.IncludeOwner, v => { filter.IncludeOwner = v; apply?.Invoke(); });
@@ -156,7 +162,17 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
         private void ToggleControl(VisualElement p, string label, bool value, Action<bool> setter, bool rebuild = false)
         { var f = new Toggle(label) { value = value }; f.RegisterValueChangedCallback(e => Edit("Edit " + label, () => setter(e.newValue), rebuild)); p.Add(f); }
         private void EnumControl(VisualElement p, string label, Enum value, Action<Enum> setter, bool rebuild = false)
-        { var f = new EnumField(label, value); f.RegisterValueChangedCallback(e => Edit("Edit " + label, () => setter(e.newValue), rebuild)); p.Add(f); }
+        {
+            if (value is ModifierTarget target)
+            {
+                var targets = Enum.GetValues(typeof(ModifierTarget)).Cast<ModifierTarget>().ToList();
+                var names = targets.Select(ModifierTargetDisplay.Name).ToList();
+                var field = new PopupField<string>(label, names, targets.IndexOf(target));
+                field.RegisterValueChangedCallback(e => Edit("Edit " + label, () => setter(targets[names.IndexOf(e.newValue)]), rebuild));
+                p.Add(field); return;
+            }
+            var f = new EnumField(label, value); f.RegisterValueChangedCallback(e => Edit("Edit " + label, () => setter(e.newValue), rebuild)); p.Add(f);
+        }
         private void ChoiceControl(VisualElement p, string label, List<string> choices, string value, Action<string> setter, bool rebuild = false)
         {
             if (choices.Count == 0) { Body(p, label + ": no available choice", "studio-warning"); return; }

@@ -1,0 +1,57 @@
+{
+  "stage": "Step 3 veil graphic/material proof; final paint and animation pending",
+  "texture": "Assets/Project/Art/Summons/JadeScreen/V2/Textures/Proof/JadeScreenVeilMask.png",
+  "size": [
+    4096,
+    1024
+  ],
+  "numeric_data": true,
+  "sRGB": false,
+  "channels": {
+    "R": "retained flowing emblem + mirrored cloud artwork",
+    "G": "curved outer/lower border",
+    "B": "three dark panel dividers",
+    "A": "veil coverage, including curved lower corners"
+  },
+  "uv0": {
+    "U": "(source Blender x + 7) / 14",
+    "V": "(source Blender z - bottom) / height",
+    "source_world_rect_xywh": [
+      -7.0,
+      0.3182266009852217,
+      14.0,
+      2.896551724137931
+    ],
+    "V_increases": "up",
+    "png_row0": "top (Unity importer handles image row convention)",
+    "aspect_note": "4096x1024 non-square texel density; UV/world rectangle restores artwork proportions"
+  },
+  "paths": [
+    "Veil",
+    "VeilBorder",
+    "VeilDivider0",
+    "VeilDivider1",
+    "VeilDivider2",
+    "CloudBorder",
+    "CloudBorder_mirrored",
+    "EmblemOuter",
+    "EmblemRingRight",
+    "EmblemRingInner",
+    "EmblemLowerTail"
+  ],
+  "trace_sha256": "dff79ada5ea1c7d2917596c6ce360e31b21e322bb14f81f53a807f75b4d94b60",
+  "mask_sha256": "ebf21704c8c2da747505e6210684d25cb44241722cd58d665eca4a12a20ef644",
+  "import": {
+    "wrap": "Clamp",
+    "filter": "Trilinear",
+    "mipmaps": true,
+    "alphaIsTransparency": false,
+    "maxTextureSize": 4096,
+    "compression": "Uncompressed for proof; evaluate compressed platform variants later"
+  },
+  "limitations": [
+    "Retained emblem is a manual trace approximation from low-resolution references.",
+    "No background, screenshot pixels, HUD, watermark or baked scene illumination.",
+    "No final opaque UV/bakes/paint, animation or runtime timing authored here."
+  ]
+}

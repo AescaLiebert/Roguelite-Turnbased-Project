@@ -1,0 +1,31 @@
+{
+  "stage": "Step 4 detailed architecture and controlled relief",
+  "units": "meters",
+  "trace_curve_samples": 36,
+  "relief_grid_pitch": 0.008,
+  "architectural_grid_pitch": 0.08,
+  "relief_height": 0.085,
+  "rear_relief_height": 0.035,
+  "relief_rim_width": 0.012,
+  "relief_channel_center": 0.028,
+  "relief_channel_width": 0.014,
+  "relief_channel_depth": 0.012,
+  "profile_bevel_width": 0.012,
+  "profile_bevel_segments": 4,
+  "recess_depth": 0.31,
+  "structural_depth": 0.32,
+  "carved_depth": 0.24,
+  "trim_depth": 0.09,
+  "body_rim_width": 0.022,
+  "lip_width": 0.012,
+  "lip_projection": 0.025,
+  "maximum_triangles": 1500000,
+  "source_blockout": "jade_screen_v2_blockout.blend",
+  "veil_uv": {"u_min": -7.0,"u_max": 7.0,"v_min": 0.3182266009852217,"v_max": 3.2147783251231528},
+  "notes": [
+    "Controlled selected relief derives only from traced outline distance; no noise/whole-asset remesh.",
+    "All values are starting refinement settings, retained only if neutral raking-light comparison proves a visible improvement.",
+    "The complete entity triangle ceiling includes all simultaneously visible geometry; this export contains one intact entity and no breakup representation.",
+    "Single veil sheet; masks and opaque surface maps belong to the material/texture workflow."
+  ]
+}

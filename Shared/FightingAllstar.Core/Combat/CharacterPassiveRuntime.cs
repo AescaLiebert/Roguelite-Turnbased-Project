@@ -55,6 +55,9 @@ namespace FightingAllstar.Core.Combat
         public int HealingAmount;
         public StatusRemovalSnapshot RemovedStatus;
         public StatusInstance AppliedStatus;
+        // Only synchronous interception can access the contact currently being committed.
+        [NonSerialized, Newtonsoft.Json.JsonIgnore]
+        internal DamageResult PendingDamage;
         public PassiveFact Clone()
         {
             var copy = (PassiveFact)MemberwiseClone();
@@ -326,6 +329,9 @@ namespace FightingAllstar.Core.Combat
             foreach (var rule in rules)
             {
                 if (!IsAvailable(state, owner, rule.Gate) || (rule.Scaling == PassiveScaling.OwnerStat) != statLayer) continue;
+                if (rule.RequireRoster && (rule.RosterRequirement == null || !CardEffectSystem.ConditionsPass(
+                    new List<EffectConditionDefinition> { rule.RosterRequirement },
+                    new CardEffectContext { Battle = state, Actor = owner, EffectOwner = owner, SelectedTarget = owner }, owner))) continue;
                 long units = 1;
                 if (rule.Scaling == PassiveScaling.OwnerCounter) units = Counter(owner, rule.ScalingKey);
                 else if (rule.Scaling == PassiveScaling.FieldStatusStacks)
@@ -361,6 +367,7 @@ namespace FightingAllstar.Core.Combat
             (filter.IncludeOwner || owner.Id != target.Id) && Related(owner, target, filter.Relation) &&
             (string.IsNullOrEmpty(filter.AttributeId) || target.Definition.AttributeId == filter.AttributeId) &&
             (string.IsNullOrEmpty(filter.SeriesId) || target.Definition.SeriesId == filter.SeriesId) &&
+            (string.IsNullOrEmpty(filter.FamilyId) || target.Definition.FamilyId == filter.FamilyId) &&
             (string.IsNullOrEmpty(filter.TraitId) || target.Definition.TraitIds?.Contains(filter.TraitId) == true);
 
         private static bool Related(FighterState owner, FighterState subject, PassiveRelation relation) =>
@@ -480,6 +487,16 @@ namespace FightingAllstar.Core.Combat
             return fact.GaugeDelta;
         }
 
+        /// <summary>Publishes a gauge change that was already applied by the card/gauge rules layer.</summary>
+        public static void NotifyPowerGaugeChanged(BattleState state, FighterState actor, FighterState target,
+            int previousGauge, int previousRemainderBp, string rootActionId = null, bool cardOrigin = false,
+            bool isUltimate = false, string message = "Power gauge changed.")
+        {
+            var fact = CreateGaugeChangeFact(state, actor, target, previousGauge, previousRemainderBp,
+                rootActionId, cardOrigin, isUltimate, message);
+            if (fact != null) Dispatch(state, fact);
+        }
+
         private static PassiveFact CommitGauge(BattleState state, FighterState actor, FighterState target, int delta,
             string rootActionId, bool cardOrigin, bool ultimate, int? exactDeltaBp = null)
         {
@@ -491,13 +508,9 @@ namespace FightingAllstar.Core.Combat
                 beforeBp + (exactDeltaBp.HasValue ? exactDeltaBp.Value : (long)delta * 10000)));
             target.PowerGauge = (int)(afterBp / 10000);
             target.PowerGaugeRemainderBp = (int)(afterBp % 10000);
-            var actual = target.PowerGauge - before;
-            var actualBp = (int)(afterBp - beforeBp);
-            if (actualBp == 0) return null;
-            var item = Emit(state, BattleEventKind.PowerGaugeChanged, actor?.Id, target.Id, rootActionId, actual, "Power gauge changed.");
-            item.PowerGaugeAfter = target.PowerGauge;
-            item.PowerGaugeRemainderAfter = target.PowerGaugeRemainderBp;
-            item.GaugeDeltaBp = actualBp;
+            var fact = CreateGaugeChangeFact(state, actor, target, before, (int)(beforeBp % 10000),
+                rootActionId, cardOrigin, ultimate, "Power gauge changed.");
+            if (fact == null) return null;
             if (target.PowerGauge < CardRules.UltimateGaugeCost)
             {
                 var hand = state.Team(target.Side).Hand;
@@ -522,9 +535,26 @@ namespace FightingAllstar.Core.Combat
                     }
                 }
             }
+            return fact;
+        }
+
+        private static PassiveFact CreateGaugeChangeFact(BattleState state, FighterState actor, FighterState target,
+            int previousGauge, int previousRemainderBp, string rootActionId, bool cardOrigin, bool ultimate, string message)
+        {
+            if (state == null || target == null) return null;
+            var beforeBp = (long)previousGauge * 10000 + Math.Max(0, Math.Min(9999, previousRemainderBp));
+            var afterBp = (long)target.PowerGauge * 10000 + Math.Max(0, Math.Min(9999, target.PowerGaugeRemainderBp));
+            var deltaBp = (int)Math.Max(int.MinValue, Math.Min(int.MaxValue, afterBp - beforeBp));
+            if (deltaBp == 0) return null;
+            var delta = target.PowerGauge - previousGauge;
+            var item = Emit(state, BattleEventKind.PowerGaugeChanged, actor?.Id, target.Id, rootActionId,
+                delta, message ?? "Power gauge changed.");
+            item.PowerGaugeAfter = target.PowerGauge;
+            item.PowerGaugeRemainderAfter = target.PowerGaugeRemainderBp;
+            item.GaugeDeltaBp = deltaBp;
             return new PassiveFact { Kind = PassiveEventKind.GaugeChanged, ActorId = actor?.Id, TargetId = target.Id,
                 RootActionId = rootActionId, TurnSide = state.ActingSide, CardOrigin = cardOrigin, IsUltimate = ultimate,
-                GaugeDelta = actual, GaugeDeltaBp = actualBp };
+                GaugeDelta = delta, GaugeDeltaBp = deltaBp };
         }
 
         private static void Dispatch(BattleState state, PassiveFact first, PassiveDamageTiming? timingFilter = null)
@@ -563,12 +593,14 @@ namespace FightingAllstar.Core.Combat
                         if (rule == null || rule.Trigger != fact.Kind) continue;
                         var eventStart = state.Events.Count;
                         if (
-                            timingFilter.HasValue && rule.DamageTiming != timingFilter.Value ||
+                            timingFilter.HasValue && ImpactDamageTiming(rule) != timingFilter.Value ||
+                            state.ActiveImpactContext != null && !timingFilter.HasValue && fact.Kind == PassiveEventKind.DamageResolved && fact.CardOrigin &&
+                                ImpactDamageTiming(rule) == PassiveDamageTiming.FinalHit ||
                             !(fact.Kind == PassiveEventKind.BeforeDefeat && owner.Id == fact.TargetId && owner.IsAlive
                                 ? binding.StatusOwned || GateAvailableAtPendingDefeat(state, owner, rule.Gate)
                                 : ReactionAvailable(state, owner, binding)) ||
                             fact.Kind == PassiveEventKind.DamageResolved &&
-                                rule.DamageTiming == PassiveDamageTiming.FinalHit && fact.HitIndex < fact.HitCount ||
+                                ImpactDamageTiming(rule) == PassiveDamageTiming.FinalHit && fact.HitIndex < fact.HitCount ||
                             rule.OwnTeamTurnOnly && fact.TurnSide != owner.Side || rule.CardOriginOnly && !fact.CardOrigin ||
                             rule.ExcludeUltimate && fact.IsUltimate || rule.RequireGaugeLoss && GaugeDeltaInBp(fact) >= 0 ||
                             rule.RequireCritical && !fact.WasCritical || rule.RequireBlocked && !fact.WasBlocked ||
@@ -734,8 +766,10 @@ namespace FightingAllstar.Core.Combat
         public static void EmitInterceptFact(BattleState state, PassiveFact fact)
         {
             if (state == null || fact == null) return;
-            if (fact.Kind != PassiveEventKind.BeforeDefeat)
-                throw new ArgumentOutOfRangeException(nameof(fact), "Only BeforeDefeat is an interception fact.");
+            if (fact.Kind != PassiveEventKind.BeforeDefeat && fact.Kind != PassiveEventKind.BeforeDamageCommit)
+                throw new ArgumentOutOfRangeException(nameof(fact), "Unsupported interception fact.");
+            if (fact.Kind == PassiveEventKind.BeforeDamageCommit &&
+                !ScheduledBindings(state, fact).Exists(s => s.Binding.Rule.Trigger == fact.Kind)) return;
             using (BeginRootResolution(state, fact.RootActionId))
             {
                 var frozen = fact.Clone();

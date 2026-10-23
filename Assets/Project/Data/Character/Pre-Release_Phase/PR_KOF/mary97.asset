@@ -16,6 +16,8 @@ MonoBehaviour:
   runtimeReady: 1
   familyId: family.mary97
   seriesId: series.kof
+  mainPhase: 2
+  subPhase: 3
   role: 
   traitIds:
   - trait.fatal-fury
@@ -28,7 +30,7 @@ MonoBehaviour:
   passiveRestriction: 0
   passiveDefinition: {fileID: 11400000, guid: 30930a62937dd2c4a9f0701a28b78f01, type: 2}
   studioSchema: 1
-  studioMetadataJson: "{\"CategoryId\":9116,\"SchemaVersion\":1,\"RuntimeReady\":true,\"Id\":\"fighter.pre-release.mary97\",\"SourceId\":\"pre-release-character.csv#row-17\",\"SourceRecord\":17,\"DisplayName\":\"Blue
+  studioMetadataJson: "{\"CategoryId\":2217,\"MainPhase\":2,\"SubPhase\":3,\"SchemaVersion\":1,\"RuntimeReady\":true,\"Id\":\"fighter.pre-release.mary97\",\"SourceId\":\"pre-release-character.csv#row-17\",\"SourceRecord\":17,\"DisplayName\":\"Blue
     Mary97\",\"FamilyId\":\"family.mary97\",\"Role\":\"\",\"SeriesId\":\"series.kof\",\"AttributeId\":\"attribute.blue\",\"RarityId\":\"rarity.ssr\",\"TraitIds\":[\"trait.fatal-fury\",\"trait.women\",\"trait.series-kof\",\"trait.secret-agent\",\"trait.women-fighter-team\"],\"BaseStats\":{\"Attack\":500,\"Defense\":380,\"MaxHealth\":6300,\"CombatClass\":3700,\"HasDerivedCombatClass\":false,\"CombatClassReferenceValue\":0,\"CombatClassFlatBonus\":0,\"CombatClassReferenceScore\":0,\"CombatClassGrowthScore\":0,\"PierceBp\":0,\"ResistanceBp\":4000,\"RegenerationBp\":2000,\"CritChanceBp\":3000,\"CritDamageBp\":14000,\"CritResistanceBp\":4000,\"CritDefenseBp\":5000,\"RecoveryBp\":15000,\"BlockChanceBp\":2500,\"BlockPowerBp\":2000,\"LifeStealBp\":300,\"EvadeBp\":0,\"PerceptionBp\":10000,\"ControlBp\":10000,\"AvoidanceBp\":10000,\"ReflectDamageBp\":0,\"DamageOverTimeDealtBp\":0,\"DamageDealtBp\":0,\"AdditionalDamageDealtBp\":0,\"ElementalModifiers\":[]},\"StatGrowth\":{\"AttackBp\":100,\"DefenseBp\":100,\"HealthBp\":100,\"CombatClassBp\":0},\"ArtifactLoadout\":[],\"Skills\":[],\"PassiveId\":\"fighter.pre-release.mary97.passive\",\"PassiveSource\":{\"SourceType\":\"\",\"Description\":\"\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E2D\u0E31\u0E15\u0E23\u0E32\u0E17\u0E19\u0E17\u0E32\u0E19\u0E15\u0E32\u0E21\u0E2A\u0E31\u0E14\u0E2A\u0E48\u0E27\u0E19\u0E1E\u0E25\u0E31\u0E07\u0E0A\u0E35\u0E27\u0E34\u0E15\u0E17\u0E35\u0E48\u0E25\u0E14\u0E25\u0E07\",\"Restriction\":\"\",\"Provenance\":\"ArtDirection/Character
     Database/Pre-Release-Character.csv\",\"Wording\":null},\"Passive\":null,\"HolyRelicSource\":null,\"ReviewNotes\":[\"Source:
     ArtDirection/Character Database/Pre-Release-Character.csv, CSV row 17; release
@@ -83,7 +85,7 @@ MonoBehaviour:
     value\",\"Color\":\"#FFD580\",\"Bold\":true,\"Italic\":false}],\"Snippets\":[{\"Id\":\"snippet.opening-gauge\",\"Name\":\"\",\"Category\":\"Wording\",\"UsageNotes\":\"\",\"Revision\":1,\"Inputs\":[{\"Id\":\"amount\",\"Kind\":0},{\"Id\":\"resource\",\"Kind\":1}],\"Templates\":[{\"Locale\":\"en\",\"Text\":\"At
     battle start, active allies gain {{value:$amount|integer}} {{term:$resource}}.\"},{\"Locale\":\"th\",\"Text\":\"\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E40\u0E23\u0E34\u0E48\u0E21\u0E15\u0E48\u0E2D\u0E2A\u0E39\u0E49
     \u0E40\u0E1E\u0E34\u0E48\u0E21{{term:$resource}} {{value:$amount|integer}} \u0E08\u0E38\u0E14\u0E43\u0E2B\u0E49\u0E1E\u0E31\u0E19\u0E18\u0E21\u0E34\u0E15\u0E23\u0E17\u0E35\u0E48\u0E2D\u0E22\u0E39\u0E48\u0E43\u0E19\u0E2A\u0E19\u0E32\u0E21\u0E41\u0E25\u0E30\u0E22\u0E31\u0E07\u0E21\u0E35\u0E0A\u0E35\u0E27\u0E34\u0E15\"}]}]}"
-  id: 9116
+  id: 2217
   fighterName: Blue Mary97
   fighterPic: {fileID: 21300000, guid: e9cccd7f20079a640babe2f0deae6f78, type: 3}
   fighterIcon: {fileID: 21300000, guid: 44c7b16ab6d2244449f03f63c575fea8, type: 3}

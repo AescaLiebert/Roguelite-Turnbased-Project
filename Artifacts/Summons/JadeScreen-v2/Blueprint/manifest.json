@@ -1,0 +1,339 @@
+{
+  "stage": "Reference blueprint + clay blockout ONLY",
+  "schema_version": 1,
+  "source_coordinates": "Blender +Z up, -Y front; FBX explicit -Z forward / +Y up",
+  "unity_expected_coordinates": "X width, Y height, +Z normal; root scale one; verify import orientation before live use",
+  "usable_veil_width": 14.0,
+  "source_reference_veil_width": 7.645320197044335,
+  "central_extension": 6.354679802955665,
+  "veil_bottom_height": 0.3182266009852217,
+  "veil_top_height": 3.2147783251231528,
+  "dimensions_blender": [
+    17.574861526489258,
+    0.5200000107288361,
+    3.991475284099579
+  ],
+  "evaluated_triangles": 32428,
+  "parts": [
+    {
+      "name": "CanopyUpper_Left",
+      "triangles": 452
+    },
+    {
+      "name": "CanopyUpper_Right",
+      "triangles": 452
+    },
+    {
+      "name": "CanopyLower_Left",
+      "triangles": 396
+    },
+    {
+      "name": "CanopyLower_Right",
+      "triangles": 396
+    },
+    {
+      "name": "CornerRecess_Left",
+      "triangles": 164
+    },
+    {
+      "name": "CornerRecess_Right",
+      "triangles": 164
+    },
+    {
+      "name": "EndcapEave_Left",
+      "triangles": 120
+    },
+    {
+      "name": "EndcapEave_Right",
+      "triangles": 120
+    },
+    {
+      "name": "EndcapMeander_Left",
+      "triangles": 612
+    },
+    {
+      "name": "EndcapMeander_Right",
+      "triangles": 612
+    },
+    {
+      "name": "CornerInlay_Left",
+      "triangles": 1004
+    },
+    {
+      "name": "CornerInlay_Right",
+      "triangles": 1004
+    },
+    {
+      "name": "CornerReturn_Left",
+      "triangles": 396
+    },
+    {
+      "name": "CornerReturn_Right",
+      "triangles": 396
+    },
+    {
+      "name": "CornerPlinth_Left",
+      "triangles": 108
+    },
+    {
+      "name": "CornerPlinth_Right",
+      "triangles": 108
+    },
+    {
+      "name": "CornerScrollUpper_Left",
+      "triangles": 1336
+    },
+    {
+      "name": "CornerScrollUpper_Right",
+      "triangles": 1336
+    },
+    {
+      "name": "CornerScrollLower_Left",
+      "triangles": 904
+    },
+    {
+      "name": "CornerScrollLower_Right",
+      "triangles": 904
+    },
+    {
+      "name": "CornerScrollTail_Left",
+      "triangles": 708
+    },
+    {
+      "name": "CornerScrollTail_Right",
+      "triangles": 708
+    },
+    {
+      "name": "RailLeafA_Left",
+      "triangles": 712
+    },
+    {
+      "name": "RailLeafA_Right",
+      "triangles": 712
+    },
+    {
+      "name": "RailLeafB_Left",
+      "triangles": 344
+    },
+    {
+      "name": "RailLeafB_Right",
+      "triangles": 344
+    },
+    {
+      "name": "RailLeafC_Left",
+      "triangles": 696
+    },
+    {
+      "name": "RailLeafC_Right",
+      "triangles": 696
+    },
+    {
+      "name": "CrestOuter_Left",
+      "triangles": 2004
+    },
+    {
+      "name": "CrestOuter_Right",
+      "triangles": 2004
+    },
+    {
+      "name": "CrestInner_Left",
+      "triangles": 1096
+    },
+    {
+      "name": "CrestInner_Right",
+      "triangles": 1096
+    },
+    {
+      "name": "CrestBase_Left",
+      "triangles": 672
+    },
+    {
+      "name": "CrestBase_Right",
+      "triangles": 672
+    },
+    {
+      "name": "CrestBaseCurl_Left",
+      "triangles": 660
+    },
+    {
+      "name": "CrestBaseCurl_Right",
+      "triangles": 660
+    },
+    {
+      "name": "SmallPendant_Left",
+      "triangles": 80
+    },
+    {
+      "name": "SmallPendant_Right",
+      "triangles": 80
+    },
+    {
+      "name": "SmallPendantInlay_Left",
+      "triangles": 164
+    },
+    {
+      "name": "SmallPendantInlay_Right",
+      "triangles": 164
+    },
+    {
+      "name": "HangingDiamond_Left",
+      "triangles": 8
+    },
+    {
+      "name": "HangingDiamond_Right",
+      "triangles": 8
+    },
+    {
+      "name": "HangingDiamondNeck_Left",
+      "triangles": 108
+    },
+    {
+      "name": "HangingDiamondNeck_Right",
+      "triangles": 108
+    },
+    {
+      "name": "HangingDiamondTip_Left",
+      "triangles": 10
+    },
+    {
+      "name": "HangingDiamondTip_Right",
+      "triangles": 10
+    },
+    {
+      "name": "LowerOrnament_Left",
+      "triangles": 316
+    },
+    {
+      "name": "LowerOrnament_Right",
+      "triangles": 316
+    },
+    {
+      "name": "LowerInset_Left",
+      "triangles": 20
+    },
+    {
+      "name": "LowerInset_Right",
+      "triangles": 20
+    },
+    {
+      "name": "LowerLip_Left",
+      "triangles": 332
+    },
+    {
+      "name": "LowerLip_Right",
+      "triangles": 332
+    },
+    {
+      "name": "Veil",
+      "triangles": 156
+    },
+    {
+      "name": "VeilBorder",
+      "triangles": 220
+    },
+    {
+      "name": "VeilDivider0",
+      "triangles": 12
+    },
+    {
+      "name": "VeilDivider1",
+      "triangles": 12
+    },
+    {
+      "name": "VeilDivider2",
+      "triangles": 12
+    },
+    {
+      "name": "CloudBorder_Left",
+      "triangles": 1644
+    },
+    {
+      "name": "CloudBorder_Right",
+      "triangles": 1644
+    },
+    {
+      "name": "EmblemOuter",
+      "triangles": 528
+    },
+    {
+      "name": "EmblemRingRight",
+      "triangles": 192
+    },
+    {
+      "name": "EmblemRingInner",
+      "triangles": 828
+    },
+    {
+      "name": "EmblemLowerTail",
+      "triangles": 336
+    }
+  ],
+  "veil_coverage_cross_sections": [
+    {
+      "height": 0.4,
+      "usable_width": 12.753474351379442,
+      "meets_13_44m": false
+    },
+    {
+      "height": 0.6,
+      "usable_width": 13.429892436486973,
+      "meets_13_44m": false
+    },
+    {
+      "height": 0.8,
+      "usable_width": 13.766907498008827,
+      "meets_13_44m": true
+    },
+    {
+      "height": 1.0,
+      "usable_width": 13.937755165453325,
+      "meets_13_44m": true
+    },
+    {
+      "height": 1.5,
+      "usable_width": 14.0,
+      "meets_13_44m": true
+    },
+    {
+      "height": 2.2,
+      "usable_width": 14.0,
+      "meets_13_44m": true
+    },
+    {
+      "height": 3.0,
+      "usable_width": 14.0,
+      "meets_13_44m": true
+    }
+  ],
+  "bounds_blender": {
+    "min": [
+      -8.787430763244629,
+      -0.30000001192092896,
+      0.2242153286933899
+    ],
+    "max": [
+      8.787430763244629,
+      0.2199999988079071,
+      4.215690612792969
+    ]
+  },
+  "source_curves": 63,
+  "reference_trace_groups": 36,
+  "export_file": "Assets/Project/Art/Summons/JadeScreen/V2/Models/jade_screen_v2_blockout.fbx",
+  "export_sha256": "ee06ab68b9098c3e8b35900535feb6b63e64ee3a6f7c725fe7fa4677320ca184",
+  "no_animations": true,
+  "no_production_materials": true,
+  "no_runtime_profile_change": true,
+  "coverage_warning": "Rounded corners narrow the bottom .9 m of the veil. Check actor slot volumes at relevant heights.",
+  "uncertainty": [
+    "Hidden rear carving and depth are inferred symmetric blockout.",
+    "Front image darkness hides fine corner details; current curves represent major forms only.",
+    "Emblem trace is interpretive against low-resolution footage and close picture; refine during graphic stage.",
+    "Perspective in lit image gives different corner proportions; frontal silhouette has priority."
+  ],
+  "evaluated_zero_area_triangles": 1800,
+  "unity_imported_triangles": 30636,
+  "unity_count_verified_fbx_sha256": "ee06ab68b9098c3e8b35900535feb6b63e64ee3a6f7c725fe7fa4677320ca184",
+  "triangle_count_note": "Only CornerScrollUpper_Left/Right differ: Unity drops 896 zero-area tessellation triangles from each. Eight zero-area triangles elsewhere remain. Counts describe different pipeline stages, not missing visible geometry.",
+  "triangle_count_audit": "Artifacts/Summons/JadeScreen-v2/Blueprint/source-triangle-audit.json"
+}

@@ -2,6 +2,8 @@ Elemental aura refactor: see [ElementalAuras.md](ElementalAuras.md). `Run.ps1 -E
 
 # Battle presentation checks
 
+Spread and final-hit reaction timing: see [SpreadAndFinalImpact.md](SpreadAndFinalImpact.md). Run `Run.ps1 -SpreadOnly` for accounting/replay checks and `RunSpreadVisualChecks.ps1` for simultaneous final numbers, effects, reactions, descriptions, and cleanup.
+
 Elemental A–F: run `./Tests/CombatPresentation/Run.ps1 -ElementalOnly` for 440 feature assertions. G–H: use `-ElementalAiOnly` for ordering, retained DOT/control, hidden-hand/RNG invariance, 24-turn save/replay/privacy and existing tactical AI checks. `RunGenshinPracticeChecks.ps1` verifies the saved characters through the actual picker/context and all ranks/ultimates; `RunGenshinFeedbackVisual.ps1` renders feedback and checks audio/cleanup. See [G–H evidence](../../Artifacts/GenshinElementSystem/ImplementationGH.md) and [D–F evidence](../../Artifacts/GenshinElementSystem/ImplementationDF.md). Android runtime remains pending by owner choice. The broad runner's `First-hit status ran late` failure was reproduced in the pre-elemental baseline and remains separately tracked.
 
 Actor-driven camera and animation phases, the card/rank contract and the isolated Unity fixture are described in [ActorDrivenExecution.md](ActorDrivenExecution.md). Run `RunActorExecutionVisual.ps1` for the current camera/state checks.

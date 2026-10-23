@@ -5,7 +5,7 @@ namespace FightingAllstar.Core.Content
 {
     public enum ElementId { None, Pyro, Hydro, Electro, Cryo, Dendro, Anemo, Geo }
     public enum ElementalReactionId { None, Melt, Vaporize, ReverseMelt, ReverseVaporize, Overload, Swirl, Crystallize, Superconduct, ElectroCharged, Freeze, Burning, Shatter }
-    public enum ElementalDamageOrigin { Unspecified, Card, Reaction, DamageOverTime, Reflection, TriggeredAttack, Summon }
+    public enum ElementalDamageOrigin { Unspecified, Card, Reaction, DamageOverTime, Reflection, TriggeredAttack, Summon, Spread }
 
     [Serializable]
     public sealed class ElementalModifierDefinition
@@ -60,7 +60,8 @@ namespace FightingAllstar.Core.Content
         public const int ShatterCoefficientBp = 30000;
         public const int CurrentSchemaVersion = 2;
         public int SchemaVersion = CurrentSchemaVersion;
-        public string ContentVersion = "elemental-auras-v6";
+        public const string CurrentContentVersion = "elemental-auras-v7-final-impact";
+        public string ContentVersion = CurrentContentVersion;
         // Reaction base damage is character level * 500 before reaction multipliers.
         public int ReactionDamagePerLevel = 500;
         public int ReactionDamageCap = int.MaxValue;
@@ -73,7 +74,7 @@ namespace FightingAllstar.Core.Content
             return copy;
         }
 
-        public bool NeedsDefaultUpgrade() => ContentVersion == "elemental-auras-v5" ||
+        public bool NeedsDefaultUpgrade() => ContentVersion == "elemental-auras-v6" || ContentVersion == "elemental-auras-v5" ||
             ContentVersion == "elemental-auras-v4" ||
             ContentVersion == "elemental-auras-v3" ||
             ContentVersion == "elemental-auras-v2";
@@ -82,6 +83,7 @@ namespace FightingAllstar.Core.Content
         public void UpgradeLegacyDefaults()
         {
             if (!NeedsDefaultUpgrade()) return;
+            if (ContentVersion == "elemental-auras-v6") { ContentVersion = CurrentContentVersion; return; }
             ReactionDamagePerLevel = 500;
             if (Reactions != null)
             {
@@ -99,7 +101,7 @@ namespace FightingAllstar.Core.Content
                 else
                     shatter.AttackCoefficientBp = ShatterCoefficientBp;
             }
-            ContentVersion = "elemental-auras-v6";
+            ContentVersion = CurrentContentVersion;
         }
 
         public static ElementalRuleSet CreateSliceAC() => new ElementalRuleSet {
@@ -121,7 +123,7 @@ namespace FightingAllstar.Core.Content
         public static ElementalRuleSet CreateDefault()
         {
             var rules = CreateSliceAC();
-            rules.ContentVersion = "elemental-auras-v6";
+            rules.ContentVersion = CurrentContentVersion;
             foreach (var aura in new[] { ElementId.Pyro, ElementId.Hydro, ElementId.Electro, ElementId.Cryo })
             {
                 // Starting spread coefficient; compare single-target and AOE total output in balance fixtures.

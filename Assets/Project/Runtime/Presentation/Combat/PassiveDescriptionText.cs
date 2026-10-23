@@ -28,7 +28,7 @@ namespace FightingAllstar.Presentation.Combat
             var sentences = new List<string>();
             foreach (var aura in passive.Auras)
             {
-                if (aura?.Modifiers == null || aura.Modifiers.Count == 0 || aura.Targets == null ||
+                if (aura?.Modifiers == null || aura.Modifiers.Count == 0 || aura.Targets == null || aura.RequireRoster ||
                     aura.Scaling == PassiveScaling.OwnerCounter || aura.Gate == null ||
                     aura.Gate.MinimumTier != 0 || aura.Gate.MaximumTier != 5)
                     return Finish(fallbackAuthored);
@@ -54,19 +54,20 @@ namespace FightingAllstar.Presentation.Combat
                     else
                     {
                         var value = aura.Scaling == PassiveScaling.OwnerStat ? Percent(amount) + " of the hero's " + CombatTextCatalog.StatName(aura.SourceStat) :
-                            (modifier.ResolvedTarget == ModifierTarget.Stat && modifier.ResolvedOperation == ModifierOperation.Flat || modifier.ResolvedTarget == ModifierTarget.FlatDamageReduction)
+                            (modifier.ResolvedTarget == ModifierTarget.Stat && modifier.ResolvedOperation == ModifierOperation.Flat)
                                 ? amount.ToString(CultureInfo.InvariantCulture) : Percent(amount);
                         switch (modifier.ResolvedTarget)
                         {
                             case ModifierTarget.Stat: case ModifierTarget.StatBundle:
                                 sentence = verb + Possessive(target) + " " + label + " by " + value; break;
                             case ModifierTarget.AnyDamageDealt: sentence = verb + "damage dealt by " + target + " by " + value; break;
+                            case ModifierTarget.AttributeAdvantageDamageDealt: sentence = verb + "damage dealt by " + target + " with attribute advantage by " + value; break;
                             case ModifierTarget.AnyDamageReceived: sentence = verb + "damage taken by " + target + " by " + value; break;
-                            case ModifierTarget.FinalDamageReduction: sentence = verb + "damage reduction for " + target + " by " + value; break;
+                            case ModifierTarget.FinalDamageReduction: sentence = verb + "actual final damage reduction for " + target + " by " + value; break;
                             case ModifierTarget.UltimateDamageDealt: sentence = verb + "Ultimate damage dealt by " + target + " by " + value; break;
                             case ModifierTarget.FamilyDamageDealt: sentence = verb + Family(modifier.ResolvedFamily) + " damage dealt by " + target + " by " + value; break;
                             case ModifierTarget.FamilyDamageReceived: sentence = verb + Family(modifier.ResolvedFamily) + " damage taken by " + target + " by " + value; break;
-                            case ModifierTarget.FlatDamageReduction: sentence = verb + "flat damage reduction for " + target + " by " + value; break;
+                            case ModifierTarget.FlatDamageReduction: sentence = verb + "damage reduction for " + target + " by " + value; break;
                             default: return Finish(fallbackAuthored);
                         }
                     }
@@ -89,7 +90,7 @@ namespace FightingAllstar.Presentation.Combat
         {
             if (filter.Relation == PassiveRelation.Self) return "the hero";
             var qualifiers = new List<string>();
-            foreach (var id in new[] { filter.AttributeId, filter.TraitId, filter.SeriesId })
+            foreach (var id in new[] { filter.AttributeId, filter.TraitId, filter.SeriesId, filter.FamilyId })
             {
                 if (string.IsNullOrWhiteSpace(id)) continue;
                 var token = id.Substring(id.LastIndexOf('.') + 1).Replace('-', ' ');

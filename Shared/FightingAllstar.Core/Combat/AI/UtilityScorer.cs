@@ -36,7 +36,9 @@ namespace FightingAllstar.Core.Combat.AI
             float survivePenalty  = EstimateSurviveRisk(candidate, situation);
             float wastedSlots     = (situation.ActionBudget - candidate.Actions.Count) * -2.0f;
 
-            if (evaluateElemental && state?.Team(state.ActingSide).ElementalReactionsEnabled == true)
+            var hasSpread = state != null && state.Team(state.ActingSide).Hand.Any(card =>
+                AbilityVariantSystem.TryResolve(state.Team(state.ActingSide).FindFighter(card.OwnerFighterId), card, out var effect) && effect.Spread?.IsConfigured == true);
+            if (evaluateElemental && (state?.Team(state.ActingSide).ElementalReactionsEnabled == true || hasSpread))
             {
                 var outcomes = PlanSimulator.EvaluateElemental(candidate, state);
                 scored.ElementalValue = outcomes;

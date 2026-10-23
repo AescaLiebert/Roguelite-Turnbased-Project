@@ -51,6 +51,9 @@ namespace FightingAllstar.Core.Combat
             var started = BattleEntitySystem.Emit(state, BattleEventKind.EntityActionStarted, entity, actionId);
             started.ParentEventId = parentEventId;
             var pending = sharedPendingDefeats ?? new List<FighterState>();
+            var impactCard = new CardState { Id = actionId, OwnerFighterId = owner.Id };
+            var impact = new ActionResolutionContext { EventStart = state.Events.Count, ImpactEventStart = state.Events.Count, HitIndex = 1 };
+            using var entityImpact = OpenImpact(state, impact, owner, impactCard, TriggeredImpactEffect(payload));
             var contacts = new List<Action>();
             var freezes = new List<Action>();
             foreach (var target in targets)
@@ -79,6 +82,11 @@ namespace FightingAllstar.Core.Combat
             }
             // Capture and commit the whole root hit batch before any reaction can alter a neighbour.
             foreach (var complete in contacts) complete();
+            var impactStart = state.Events.Count;
+            if (payload.Spread?.Timing == SpreadTiming.Normal) ResolveSpread(state, impact, impact.HitContacts.Values);
+            ResolveFinalImpact(state, owner, targets, impactCard, impact.Effect, rng, impact);
+            foreach (var defeated in impact.PendingDefeats) if (!pending.Contains(defeated)) pending.Add(defeated);
+            StampEntityFacts(state, entity, actionId, impactStart);
             var freezeStart = state.Events.Count;
             foreach (var freeze in freezes) freeze();
             StampEntityFacts(state, entity, actionId, freezeStart);
@@ -137,7 +145,8 @@ namespace FightingAllstar.Core.Combat
                 filter.Relation == PassiveRelation.Enemies && owner.Side == target.Side) return false;
             return (string.IsNullOrEmpty(filter.AttributeId) || target.Definition.AttributeId == filter.AttributeId) &&
                 (string.IsNullOrEmpty(filter.TraitId) || target.Definition.TraitIds?.Contains(filter.TraitId) == true) &&
-                (string.IsNullOrEmpty(filter.SeriesId) || target.Definition.SeriesId == filter.SeriesId);
+                (string.IsNullOrEmpty(filter.SeriesId) || target.Definition.SeriesId == filter.SeriesId) &&
+                (string.IsNullOrEmpty(filter.FamilyId) || target.Definition.FamilyId == filter.FamilyId);
         }
 
         internal static void QueueEntityReactionFollowUps(BattleState state, FighterState source, FighterState target,

@@ -50,6 +50,13 @@ namespace FightingAllstar.Core.Content
         public static bool TryCosts(int categoryId, string seriesId, int level, int cap, bool limitBreak,
             out List<ItemAmount> costs, out string error)
         {
+            CharacterPhaseRules.TryDecodeCategoryId(categoryId, out var mainPhase, out var subPhase);
+            return TryCosts(mainPhase, subPhase, seriesId, level, cap, limitBreak, out costs, out error);
+        }
+
+        public static bool TryCosts(CharacterMainPhase mainPhase, CharacterSubPhase subPhase, string seriesId,
+            int level, int cap, bool limitBreak, out List<ItemAmount> costs, out string error)
+        {
             costs = new List<ItemAmount>(); error = null;
             if (level < 1 || level > MaxLevel || cap < InitialCap || cap > MaxLevel || cap % 10 != 0 || level > cap)
             { error = "Invalid fighter progression."; return false; }
@@ -60,7 +67,8 @@ namespace FightingAllstar.Core.Content
                 costs.Add(new ItemAmount { ItemId = ItemCatalog.Coin, Amount = LevelCoinCost(level) }); return true;
             }
             if (level != cap || cap == MaxLevel) { error = "Reach the current level cap before limit breaking."; return false; }
-            var phase = categoryId / 1000; var sub = categoryId / 100 % 10;
+            var phase = CharacterPhaseRules.MainPhaseCode(mainPhase);
+            var sub = CharacterPhaseRules.SubPhaseCode(subPhase);
             if (phase < 1 || phase > 9 || sub < 0 || sub > 4 || string.IsNullOrWhiteSpace(seriesId) ||
                 ItemCatalog.Find(ItemCatalog.SeriesId(seriesId)) == null)
             { error = "This fighter needs a valid phase, sub-phase and series identity."; return false; }

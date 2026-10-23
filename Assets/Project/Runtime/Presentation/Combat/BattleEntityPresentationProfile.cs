@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using FightingAllstar.Core.Content;
 
 namespace FightingAllstar.Presentation.Combat
 {
@@ -12,6 +13,10 @@ namespace FightingAllstar.Presentation.Combat
         public Sprite portrait;
         public bool teamFront;
         public bool followFormation;
+        public BattleEntityPlacement placement;
+        public BattleEntityPlacement Placement => teamFront ? BattleEntityPlacement.TeamFrontFixed :
+            followFormation ? BattleEntityPlacement.OwnerFormationFollow : placement;
+        [Min(0)] public float usableTeamWidth;
         public Vector3 placementOffset;
         public float modelScale = 1;
         public float modelYaw = 180;

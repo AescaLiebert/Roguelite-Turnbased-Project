@@ -37,6 +37,7 @@ namespace FightingAllstar.Core.Content
         public static BattleEntityDefinition CreateOz() => new BattleEntityDefinition
         {
             Id = OzId, NameKey = "Oz", PresentationKey = OzId, Duration = 2,
+            Placement = BattleEntityPlacement.OwnerFormationFollow,
             MarkerRecipe = Marker(OzId, "Oz", "summon.oz"),
             ActionTarget = EffectTargetScope.AllEnemies,
             TurnEndAttack = Attack(ElementId.Electro, 25000),
@@ -67,6 +68,7 @@ namespace FightingAllstar.Core.Content
         {
             Id = JadeScreenId, NameKey = "Jade Screen", PresentationKey = JadeScreenId,
             Category = BattleEntityCategory.GeoConstruct, Duration = 2,
+            Placement = BattleEntityPlacement.TeamFrontFixed,
             MarkerRecipe = Marker(JadeScreenId, "Jade Screen", "geo-construct.jade-screen"),
             CapacityCoefficientBp = 2000, CapacitySourceStat = StatId.MaxHealth,
             DepletedStatus = ElementalStatus("fighter.pre-release.ningguang.status.jade-screen-geo-damage",

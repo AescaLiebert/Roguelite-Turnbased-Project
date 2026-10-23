@@ -1,0 +1,158 @@
+{
+  "stage": "Step 5 anime paint",
+  "palette": {
+    "85": {
+      "name": "gold",
+      "light": [
+        244,
+        213,
+        154
+      ],
+      "highlight": [
+        255,
+        239,
+        195
+      ],
+      "shadow": [
+        207,
+        127,
+        52
+      ],
+      "deep": [
+        175,
+        86,
+        39
+      ],
+      "roughness": 0.88
+    },
+    "170": {
+      "name": "edge",
+      "light": [
+        255,
+        232,
+        183
+      ],
+      "highlight": [
+        255,
+        246,
+        215
+      ],
+      "shadow": [
+        225,
+        153,
+        66
+      ],
+      "deep": [
+        190,
+        104,
+        43
+      ],
+      "roughness": 0.85
+    },
+    "255": {
+      "name": "recess",
+      "light": [
+        136,
+        81,
+        52
+      ],
+      "highlight": [
+        180,
+        116,
+        65
+      ],
+      "shadow": [
+        111,
+        52,
+        40
+      ],
+      "deep": [
+        100,
+        43,
+        36
+      ],
+      "roughness": 0.94
+    }
+  },
+  "atlas_size": [
+    4096,
+    4096
+  ],
+  "files": [
+    {
+      "path": "Assets/Project/Art/Summons/JadeScreen/V2/Textures/Anime/JadeScreen_BaseColor.png",
+      "size": [
+        4096,
+        4096
+      ],
+      "sha256": "465f579a7843960e12608d85e1e17de4d34e96842664133ab6bfa8781879657f"
+    },
+    {
+      "path": "Assets/Project/Art/Summons/JadeScreen/V2/Textures/Anime/JadeScreen_ShadowColor.png",
+      "size": [
+        4096,
+        4096
+      ],
+      "sha256": "0d44333049dc5fa5860ad07bd638bf8b134335d80d20f3b63fe1a9aba8f6caba"
+    },
+    {
+      "path": "Assets/Project/Art/Summons/JadeScreen/V2/Textures/Anime/JadeScreen_Surface.png",
+      "size": [
+        4096,
+        4096
+      ],
+      "sha256": "91a90b4fc0e5c903275862480108955d908956664457c008566370b856b60b93"
+    },
+    {
+      "path": "Assets/Project/Art/Summons/JadeScreen/V2/Textures/Anime/JadeScreen_Normal.png",
+      "size": [
+        4096,
+        4096
+      ],
+      "sha256": "aab19d1a661c5cfe236e129cfa1ca462649b30b7cc1b28812f1423b79c9d5fe3"
+    },
+    {
+      "path": "Assets/Project/Art/Summons/JadeScreen/V2/Textures/Anime/JadeScreen_VeilMask.png",
+      "size": [
+        4096,
+        1024
+      ],
+      "sha256": "ebf21704c8c2da747505e6210684d25cb44241722cd58d665eca4a12a20ef644"
+    }
+  ],
+  "paint_layers": {},
+  "config_sha256": "d0d53bbeac6ba9de4f12db2a3cd18d1d1fcc867dbd1ac303265a59a2169cbbad",
+  "atlas_contract_sha256": "ece5526592676b6ec5e7830eeb997f442d066c83e022b6041dbe2533273fec5f",
+  "input_hashes": {
+    "MaterialRoles": "89a1b12e669a92efd7ae5aff924a8ffd4de4463d5c56da497bc266ad2be23b38",
+    "WorldPosition": "ae7fe3a3eb30021c67667b35d226e4339ebec4080433b16b077478bef14dc25a",
+    "Curvature": "ad61c2ad779ff9d48a2c9b0b8aa7bae0784e61ecddd736d279a7d11cc6d2b1e2",
+    "AO": "ca5c0a362bde73dcd3c3395e7a60c95be341f2bcff285676245f13eceed61239",
+    "Normal": "20356b7a75e3c05578bab34b400029c08436a23efa7e4b2b50b208190dfdde6c",
+    "Height": "7f4cf9181f7960b751d5dcfd50522ef905d6bb9f183e45daa8ab1d68b744cf76"
+  },
+  "surface_channels": {
+    "R": "metallic zero; shader does not sample metal reflection",
+    "G": "genuine Cycles AO",
+    "B": "geometric curvature relief influence",
+    "A": "roughness, high is matte"
+  },
+  "base_color_space": "sRGB",
+  "shadow_color_space": "sRGB",
+  "normal_and_surface_space": "linear numeric",
+  "role_codes": {
+    "85": 4678753,
+    "170": 6170067,
+    "255": 723709
+  },
+  "covered_texels": 11572529,
+  "metallic_max": 0,
+  "roughness_min_byte": 217,
+  "mean_shadow_saturation": 0.7195646641771895,
+  "method": "Role palettes plus gentle curvature/height-aware painted highlights. No directional light, HUD, watermark, screenshot pixels, random grain or black AO are painted into base color.",
+  "bake_provenance": "uv_bake.py and its atlas metadata document actual AO, tangent normal and geometric curvature/depth fields.",
+  "remaining": [
+    "Entry/impact/break animation",
+    "Target-device performance acceptance"
+  ]
+}

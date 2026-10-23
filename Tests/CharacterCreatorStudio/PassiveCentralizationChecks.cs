@@ -13,6 +13,11 @@ namespace CharacterCreatorStudio.Checks
             var count = 0;
             void Check(bool ok, string message) { if (!ok) throw new InvalidOperationException("Passive centralization: " + message); count++; }
             var d = StudioDocumentService.ImportCharacter(baseline); StudioPassiveEditing.Normalize(d);
+            var blankMetadata = baseline.Clone(); blankMetadata.PassiveSource = new PassiveSourceDefinition();
+            var normalizedMetadata = StudioDocumentService.ImportCharacter(blankMetadata); StudioPassiveEditing.Normalize(normalizedMetadata);
+            Check(normalizedMetadata.EditingCharacter.PassiveSource.SourceType == "On-Field" &&
+                normalizedMetadata.EditingCharacter.PassiveSource.Restriction == "ALL",
+                "Missing top-level icon metadata receives explicit On-Field and ALL defaults when opened for editing.");
             var opening = d.Rules[0]; opening.Settings.ActorRelation = PassiveRelation.Enemies;
             opening.Settings.TargetRelation = PassiveRelation.Self; opening.Settings.LimitScope = PassiveLimitScope.Battle; opening.Settings.CooldownOwnerTurns = 3;
             var c = StudioCompiler.Compile(d);
@@ -113,7 +118,8 @@ namespace CharacterCreatorStudio.Checks
             var bundleModifier = new StatModifierDefinition { Target = ModifierTarget.StatBundle, Bundle = StatBundleKind.BasicStats, Amount = 1500 };
             Check(StudioPassiveView.Modifier(bundleModifier).Contains("Basic Stats bundle") && StudioPassiveView.Modifier(bundleModifier).Contains("15%"), "Bundle summaries never report the unrelated Stat field or flat units.");
             var flatModifier = new StatModifierDefinition { Target = ModifierTarget.FlatDamageReduction, Amount = 250 };
-            Check(StudioPassiveView.Modifier(flatModifier).Contains("250") && !StudioPassiveView.Modifier(flatModifier).Contains("%"), "Flat reduction summaries retain flat units.");
+            Check(StudioPassiveView.Modifier(flatModifier) == "Damage Reduction · 2.5%", "Historical flat-reduction target now uses percentage semantics.");
+            Check(StudioPassiveView.Modifier(new StatModifierDefinition { Target = ModifierTarget.FinalDamageReduction, Amount = 250 }) == "Actual Final Damage Reduction · 2.5%", "Final reduction summary identifies the last formula stage.");
             foreach (var targetKind in Enum.GetValues(typeof(ModifierTarget)).Cast<ModifierTarget>())
             {
                 var modifier = new StatModifierDefinition { Target = targetKind, Stat = StatId.Attack, Amount = 2000 };
@@ -122,21 +128,86 @@ namespace CharacterCreatorStudio.Checks
             }
             d = StudioDocumentService.ImportCharacter(baseline);
             var snapshot = SnapshotJson.Serialize(d);
+            var positionsBeforeIconEdit = StudioPassiveView.Gates(d).Select(g => g.Presence).ToArray();
+            var modesBeforeIconEdit = StudioPassiveView.Gates(d).Select(g => g.Modes).ToArray();
+            var supportPresenceBeforeIconEdit = d.EditingCharacter.Passive.Support.Presence;
+            var restrictionBeforeIconEdit = d.EditingCharacter.PassiveSource.Restriction;
             var rejected = false;
-            try { StudioPassiveEditing.SetAvailability(d, PassivePresence.LivingReserve, BattleModeMask.PvP); }
-            catch (InvalidOperationException) { rejected = true; }
-            Check(rejected && SnapshotJson.Serialize(d) == snapshot, "Unsupported support-mode changes reject atomically before altering presence or imported content.");
-            StudioPassiveEditing.SetAvailability(d, PassivePresence.LivingReserve, null);
-            Check(StudioPassiveView.Gates(d).All(g => g.Presence == PassivePresence.LivingReserve), "Position changes include preserved support availability.");
+            try { StudioPassiveEditing.SetTopLevelPassiveAvailability(d, PassivePresence.LivingRoster); }
+            catch (ArgumentException) { rejected = true; }
+            Check(rejected && SnapshotJson.Serialize(d) == snapshot, "Both-position availability is rejected for the top-level passive without altering imported content.");
+            StudioPassiveEditing.SetTopLevelPassiveAvailability(d, PassivePresence.LivingReserve);
+            Check(StudioPassiveView.Gates(d).Select(g => g.Presence).SequenceEqual(positionsBeforeIconEdit) &&
+                StudioPassiveView.Gates(d).Select(g => g.Modes).SequenceEqual(modesBeforeIconEdit) &&
+                d.EditingCharacter.Passive.Support.Presence == supportPresenceBeforeIconEdit &&
+                StudioDocumentService.BeginKitEditing(d).PassiveSource.SourceType == "Off-Field" &&
+                d.EditingCharacter.PassiveSource.Restriction == restrictionBeforeIconEdit,
+                "Top-level passive availability changes without modifying per-node position or battle-mode availability.");
+            var sourceTypeBeforeModeEdit = d.EditingCharacter.PassiveSource.SourceType;
+            StudioPassiveEditing.SetTopLevelPassiveMode(d, BattleModeMask.PvP);
+            Check(StudioPassiveView.Gates(d).Select(g => g.Presence).SequenceEqual(positionsBeforeIconEdit) &&
+                StudioPassiveView.Gates(d).Select(g => g.Modes).SequenceEqual(modesBeforeIconEdit) &&
+                d.EditingCharacter.PassiveSource.SourceType == sourceTypeBeforeModeEdit &&
+                d.EditingCharacter.PassiveSource.Restriction == "PVP",
+                "Top-level battle mode changes icon metadata without modifying the position or any mechanic gate.");
+            StudioPassiveEditing.SetTopLevelPassiveMode(d, BattleModeMask.PvE);
+            Check(d.EditingCharacter.PassiveSource.Restriction == "PVE", "Top-level mode can be changed to PVE.");
+            StudioPassiveEditing.SetTopLevelPassiveMode(d, BattleModeMask.All);
+            Check(d.EditingCharacter.PassiveSource.Restriction == "ALL", "Top-level mode can be changed to ALL.");
+            var snapshotBeforeBadMode = SnapshotJson.Serialize(d);
+            rejected = false;
+            try { StudioPassiveEditing.SetTopLevelPassiveMode(d, (BattleModeMask)0); }
+            catch (ArgumentException) { rejected = true; }
+            Check(rejected && SnapshotJson.Serialize(d) == snapshotBeforeBadMode, "Unsupported combined mode is rejected without changing the document.");
             var frozenSource = SnapshotJson.Serialize(d.LegacyCharacter);
             var kit = StudioDocumentService.BeginKitEditing(d); kit.Passive.Support = null;
             kit.Passive.Auras.Add(new PassiveAuraDefinition { Id = "availability.aura" });
             var localRule = new StudioRule { Id = "status.local", StatusId = "status.fixture" }; d.Rules.Add(localRule);
-            StudioPassiveEditing.SetAvailability(d, PassivePresence.LivingActive, BattleModeMask.PvE);
-            Check(StudioPassiveView.Gates(d).All(g => g.Presence == PassivePresence.LivingActive && g.Modes == BattleModeMask.PvE), "Availability edits consistently update character rules and continuous mechanics.");
+            var mechanicPositionsBeforeEdit = StudioPassiveView.Gates(d).Select(g => g.Presence).ToArray();
+            var mechanicModesBeforeEdit = StudioPassiveView.Gates(d).Select(g => g.Modes).ToArray();
+            StudioPassiveEditing.SetTopLevelPassiveAvailability(d, PassivePresence.LivingActive);
+            Check(StudioPassiveView.Gates(d).Select(g => g.Presence).SequenceEqual(mechanicPositionsBeforeEdit) &&
+                StudioPassiveView.Gates(d).Select(g => g.Modes).SequenceEqual(mechanicModesBeforeEdit),
+                "Top-level availability leaves each node's position and battle-mode availability intact.");
             Check(localRule.Gate.Presence == PassivePresence.LivingRoster && localRule.Gate.Modes == BattleModeMask.All, "Character availability edits preserve status-local trigger gates.");
-            Check(kit.PassiveSource.SourceType == "On-Field" && kit.PassiveSource.Restriction == "PVE", "Native metadata follows explicit availability edits.");
+            Check(kit.PassiveSource.SourceType == "On-Field" && kit.PassiveSource.Restriction == "ALL", "Top-level position and mode are retained as icon metadata.");
             Check(SnapshotJson.Serialize(d.LegacyCharacter) == frozenSource, "Availability editing preserves the frozen source definition.");
+            var chizuruSource = baseline.Clone();
+            chizuruSource.Id = "fighter.pre-release.chizuru96";
+            chizuruSource.Passive.Support = null;
+            chizuruSource.Passive.Reactions.Clear();
+            var oldBlock = new PassiveReactionDefinition { Id = chizuruSource.Id + ".blocked-damage-reduction",
+                Trigger = PassiveEventKind.DamageResolved, RequireBlocked = true,
+                ActorRelation = PassiveRelation.Enemies, TargetRelation = PassiveRelation.Self,
+                Commands = { new PassiveCommandDefinition { Kind = PassiveCommandKind.ExecuteEffect,
+                    Effect = new CardEffectOperationDefinition { Id = chizuruSource.Id + ".passive-block-reduction",
+                        Kind = CardEffectOperationKind.ApplyStatus, Target = EffectTargetScope.Self,
+                        Status = new StatusApplicationRecipe { InlineRecipe = new StatusRecipeDefinition {
+                            Id = chizuruSource.Id + ".status.passive-block-reduction", Behavior = StatusBehavior.Stat,
+                            Modifiers = { new StatModifierDefinition { Target = ModifierTarget.FinalDamageReduction,
+                                Operation = ModifierOperation.PercentagePoints, Amount = 4500 } } } } } } } };
+            chizuruSource.Passive.Reactions.Add(oldBlock);
+            d = StudioDocumentService.ImportCharacter(chizuruSource);
+            StudioPassiveEditing.ImportReactions(d);
+            var editedKit = StudioDocumentService.BeginKitEditing(d);
+            editedKit.DisplayName = "Unsaved Chizuru name"; editedKit.BaseStats.Attack += 37;
+            var originalAttack = editedKit.BaseStats.Attack;
+            var frozenChizuru = SnapshotJson.Serialize(d.LegacyCharacter);
+            Check(StudioPassiveEditing.UpgradeChizuruBlockReduction(d), "Legacy embedded Chizuru rule graph migrates.");
+            Check(d.Rules.Single().Trigger == PassiveEventKind.BeforeDamageCommit && d.Rules.Single().RuntimeVersion == 1,
+                "The editable trigger and execution version change together.");
+            var migratedCommand = d.Actions.Single(a => a.Kind == StudioActionKind.Command).Command;
+            Check(migratedCommand.Effect.Kind == CardEffectOperationKind.ReduceCurrentDamage && migratedCommand.Effect.Magnitude == 4500 && migratedCommand.Effect.Status == null,
+                "The actual editable action replaces the old status payload.");
+            Check(editedKit.DisplayName == "Unsaved Chizuru name" && editedKit.BaseStats.Attack == originalAttack &&
+                SnapshotJson.Serialize(d.LegacyCharacter) == frozenChizuru, "Migration preserves pending kit edits and the frozen source.");
+            Check(!StudioPassiveEditing.UpgradeChizuruBlockReduction(d), "The content migration is idempotent.");
+            c = StudioCompiler.Compile(d);
+            Check(c.Success && c.Character.Passive.Reactions.Single().Trigger == PassiveEventKind.BeforeDamageCommit,
+                "Migrated embedded authoring compiles without resurrecting the native status action: " + string.Join("; ", c.Diagnostics));
+            var restoredBlock = SnapshotJson.Deserialize<StudioDocument>(SnapshotJson.Serialize(d));
+            Check(!StudioPassiveEditing.UpgradeChizuruBlockReduction(restoredBlock) && StudioCompiler.Compile(restoredBlock).Hashes.Gameplay == c.Hashes.Gameplay,
+                "Restoring the migrated authoring session retains its gameplay without another migration.");
             Console.WriteLine("PASS: " + count + " passive centralization assertions."); return count;
         }
     }

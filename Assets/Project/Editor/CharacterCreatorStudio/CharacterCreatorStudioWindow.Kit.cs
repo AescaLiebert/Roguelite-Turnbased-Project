@@ -79,6 +79,18 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             TextControl(identity, "Family ID", c.FamilyId, v => { c.FamilyId = v; SetNativeCharacterStringPreview(source, "familyId", v, "Edit family ID"); });
             TextControl(identity, "Series ID", c.SeriesId, v => { c.SeriesId = v; SetNativeCharacterStringPreview(source, "seriesId", v, "Edit series ID"); });
             TextControl(identity, "Role", c.Role, v => { c.Role = v; SetNativeCharacterStringPreview(source, "role", v, "Edit role"); });
+            EnumControl(identity, "Main Phase", c.MainPhase, value =>
+            {
+                var selected = (CharacterMainPhase)value;
+                c.MainPhase = selected;
+                SetNativeCharacterPhasePreview(source, "mainPhase", selected, "Edit character main phase");
+            });
+            EnumControl(identity, "Sub Phase", c.SubPhase, value =>
+            {
+                var selected = (CharacterSubPhase)value;
+                c.SubPhase = selected;
+                SetNativeCharacterPhasePreview(source, "subPhase", selected, "Edit character sub phase");
+            });
             EnumControl(identity, "Attribute", ParseContentEnum(c.AttributeId, "attribute.", source?.FighterAttribute ?? FighterAttribute.Blue), value =>
             {
                 var selected = (FighterAttribute)value;
@@ -121,9 +133,12 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             KitLiveLabel(details, () => character.DisplayName, "studio-profile-name");
             KitLiveLabel(details, () => character.SeriesId + "   ·   " + character.Role, "studio-profile-meta");
             var tags = new VisualElement(); tags.AddToClassList("studio-profile-tags"); details.Add(tags);
-            AddProfileTag(tags, () => character.AttributeId);
-            AddProfileTag(tags, () => character.RarityId);
-            AddProfileTag(tags, () => character.FamilyId);
+            AddProfileTag(tags, () => CharacterPhaseRules.MainPhaseLabel(character.MainPhase) + " · " + CharacterPhaseRules.SubPhaseLabel(character.SubPhase));
+            foreach (var trait in character.TraitIds ?? new List<string>())
+            {
+                var selectedTrait = trait;
+                AddProfileTag(tags, () => ProfileTraitLabel(selectedTrait));
+            }
             if (!includeStats) return;
             var stats = new VisualElement(); stats.AddToClassList("studio-profile-stats"); banner.Add(stats);
             AddProfileStat(stats, "ATK", () => character.BaseStats.Attack.ToString());
@@ -141,6 +156,13 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
         {
             var label = new Label(getText() ?? "—") { userData = getText };
             label.AddToClassList("studio-profile-tag"); label.AddToClassList("studio-kit-live-summary"); parent.Add(label);
+        }
+
+        private static string ProfileTraitLabel(string traitId)
+        {
+            var label = traitId ?? string.Empty;
+            if (label.StartsWith("trait.", StringComparison.OrdinalIgnoreCase)) label = label.Substring(6);
+            return label.Replace('.', ' ').Replace('-', ' ').ToUpperInvariant();
         }
 
         private static void AddProfileStat(VisualElement parent, string label, Func<string> getValue)
@@ -360,6 +382,20 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             RecordKitSourcePreviewChange(source);
         }
 
+        private void SetNativeCharacterPhasePreview(CharacterObject source, string propertyName, Enum value, string undoLabel)
+        {
+            if (source == null) return;
+            var serialized = new SerializedObject(source);
+            serialized.Update();
+            var property = serialized.FindProperty(propertyName);
+            if (property == null) return;
+            Undo.RecordObject(source, undoLabel);
+            property.intValue = Convert.ToInt32(value);
+            serialized.ApplyModifiedProperties();
+            EditorUtility.SetDirty(source);
+            RecordKitSourcePreviewChange(source);
+        }
+
         private void SetNativeCharacterTraitsPreview(CharacterObject source, IList<string> traits)
         {
             if (source == null) return;
@@ -538,7 +574,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             Body(title, "Passive", "studio-live-card-title");
             var passiveBadges = new VisualElement(); passiveBadges.AddToClassList("studio-live-card-badges"); heading.Add(passiveBadges);
             var kitArt = Resources.Load<CharacterKitArtSO>("UI/CharacterKitArt");
-            foreach (var condition in kitArt?.PassiveConditions(details.SourceType, details.Restriction, StudioPassiveView.Gates(_document, true)) ?? Enumerable.Empty<(Sprite icon, string label)>())
+            foreach (var condition in kitArt?.PassiveConditions(details.SourceType, details.Restriction) ?? Enumerable.Empty<(Sprite icon, string label)>())
                 AddPreviewBadge(passiveBadges, condition.icon, condition.label);
             foreach (var status in details.Statuses ?? new List<CombatStatusBadgeData>())
                 AddPreviewBadge(passiveBadges, status.Icon, status.Name);
@@ -589,7 +625,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 EnumControl(fields, "Modifier target", m.ResolvedTarget, v => {
                     m.Target = (ModifierTarget)v; m.SerializedTarget = -1;
                     if (m.Target != ModifierTarget.Stat && m.Target != ModifierTarget.StatBundle)
-                    { m.Operation = m.Target == ModifierTarget.FlatDamageReduction ? ModifierOperation.Flat : ModifierOperation.PercentagePoints; m.SerializedOperation = -1; }
+                    { m.Operation = ModifierOperation.PercentagePoints; m.SerializedOperation = -1; }
                     if (m.Target == ModifierTarget.StatBundle && m.ResolvedBundle == StatBundleKind.None)
                     { m.Bundle = StatBundleKind.BasicStats; m.SerializedBundle = -1; }
                     render();
@@ -612,22 +648,36 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                     EnumControl(fields, "Damage family", m.ResolvedFamily, v => { m.Family = (DamageFamily)v; m.SerializedFamily = -1; });
                     fields[fields.childCount - 1].name = "studio-modifier-family";
                 }
-                var flat = target == ModifierTarget.FlatDamageReduction || target == ModifierTarget.Stat && m.ResolvedOperation == ModifierOperation.Flat;
-                if (!m.ScaleByStatusPotency) IntControl(fields, flat ? "Amount (flat units)" : "Amount (100 bp = 1%)", m.Amount, v => m.Amount = v);
+                var flat = target == ModifierTarget.Stat && m.ResolvedOperation == ModifierOperation.Flat;
+                if (!m.ScaleByStatusPotency)
+                {
+                    if (target == ModifierTarget.FlatDamageReduction || target == ModifierTarget.FinalDamageReduction)
+                        BasisPointPercentControl(fields, "Amount (%)", m.Amount, v => m.Amount = v);
+                    else IntControl(fields, flat ? "Amount (flat units)" : "Amount (100 bp = 1%)", m.Amount, v => m.Amount = v);
+                }
+                DrawReductionStageHelp(fields, target);
                 if (!continuous)
                 {
                     ToggleControl(fields, "Scale by status potency", m.ScaleByStatusPotency, v => { m.ScaleByStatusPotency = v; render(); });
                     if (m.ScaleByStatusPotency)
                     { IntControl(fields, "Potency coefficient (100 bp = 1%)", m.PotencyCoefficientBp, v => m.PotencyCoefficientBp = v); fields[fields.childCount - 1].name = "studio-modifier-potency"; }
                 }
-                else if (target == ModifierTarget.FlatDamageReduction || m.ScaleByStatusPotency)
+                else if (m.ScaleByStatusPotency)
                 {
-                    Body(fields, "Flat reduction and status-potency scaling require a status modifier; continuous rules do not support them.", "studio-warning");
+                    Body(fields, "Status-potency scaling requires a status modifier; continuous rules do not support it.", "studio-warning");
                     if (m.ScaleByStatusPotency) Button(fields, "Clear unsupported potency scaling", () => Edit("Clear potency scaling", () => { m.ScaleByStatusPotency = false; render(); }));
                 }
                 ApplyEditorFont();
             };
             render();
+        }
+
+        private void DrawReductionStageHelp(VisualElement parent, ModifierTarget target)
+        {
+            if (target == ModifierTarget.FlatDamageReduction)
+                Body(parent, "Reduces damage by a percentage after variance, before elemental multipliers. 30% leaves 70% damage.", "studio-subtle");
+            else if (target == ModifierTarget.FinalDamageReduction)
+                Body(parent, "Last formula reduction, after all multipliers and before rounding and the damage cap. Applies to Normal, Destructive and explicit True damage unless bypassed.", "studio-subtle");
         }
 
         private void KitWording(VisualElement parent, string label, string value, Action<string> setter)
@@ -669,6 +719,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
         {
             if (model == null) return;
             if (model is StatModifierDefinition modifier) { DrawKitModifier(parent, modifier); return; }
+            if (model is CounterOperationDefinition counter) { DrawStanceCounterOperation(parent, counter, path); return; }
             var contract = KitContracts.ResolveContract(model.GetType()) as JsonObjectContract;
             if (contract == null) return;
             foreach (var property in contract.Properties.Where(p => !p.Ignored && p.Readable && p.Writable && !excluded.Contains(p.PropertyName)))

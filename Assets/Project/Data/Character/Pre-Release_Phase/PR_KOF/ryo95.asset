@@ -16,6 +16,8 @@ MonoBehaviour:
   runtimeReady: 1
   familyId: family.ryo
   seriesId: series.kof
+  mainPhase: 2
+  subPhase: 1
   role: 
   traitIds:
   - trait.art-of-fighting
@@ -28,7 +30,7 @@ MonoBehaviour:
   passiveRestriction: 0
   passiveDefinition: {fileID: 11400000, guid: 6d00a5962ce84da47b8925799ffd0212, type: 2}
   studioSchema: 1
-  studioMetadataJson: "{\"CategoryId\":9105,\"SchemaVersion\":1,\"RuntimeReady\":true,\"Id\":\"fighter.pre-release.ryo95\",\"SourceId\":\"pre-release-character.csv#row-6\",\"SourceRecord\":6,\"DisplayName\":\"Ryo95\",\"FamilyId\":\"family.ryo\",\"Role\":\"\",\"SeriesId\":\"series.kof\",\"AttributeId\":\"attribute.red\",\"RarityId\":\"rarity.ssr\",\"TraitIds\":[\"trait.art-of-fighting\",\"trait.japan\",\"trait.series-kof\",\"trait.male\"],\"BaseStats\":{\"Attack\":470,\"Defense\":300,\"MaxHealth\":7300,\"CombatClass\":3480,\"HasDerivedCombatClass\":false,\"CombatClassReferenceValue\":0,\"CombatClassFlatBonus\":0,\"CombatClassReferenceScore\":0,\"CombatClassGrowthScore\":0,\"PierceBp\":1000,\"ResistanceBp\":4000,\"RegenerationBp\":1000,\"CritChanceBp\":1500,\"CritDamageBp\":12000,\"CritResistanceBp\":2000,\"CritDefenseBp\":3000,\"RecoveryBp\":12500,\"BlockChanceBp\":2500,\"BlockPowerBp\":2500,\"LifeStealBp\":200,\"EvadeBp\":0,\"PerceptionBp\":10000,\"ControlBp\":10000,\"AvoidanceBp\":10000,\"ReflectDamageBp\":0,\"DamageOverTimeDealtBp\":0,\"DamageDealtBp\":0,\"AdditionalDamageDealtBp\":0,\"ElementalModifiers\":[]},\"StatGrowth\":{\"AttackBp\":100,\"DefenseBp\":100,\"HealthBp\":100,\"CombatClassBp\":0},\"ArtifactLoadout\":[],\"Skills\":[],\"PassiveId\":\"fighter.pre-release.ryo95.passive\",\"PassiveSource\":{\"SourceType\":\"\",\"Description\":\"\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E17\u0E33\u0E01\u0E32\u0E23\u0E2A\u0E23\u0E49\u0E32\u0E07\u0E14\u0E32\u0E40\u0E21\u0E08\u0E22\u0E49\u0E2D\u0E19\u0E01\u0E25\u0E31\u0E1A\u0E08\u0E30\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E2D\u0E31\u0E15\u0E23\u0E32\u0E17\u0E19\u0E17\u0E32\u0E19
+  studioMetadataJson: "{\"CategoryId\":2006,\"MainPhase\":2,\"SubPhase\":1,\"SchemaVersion\":1,\"RuntimeReady\":true,\"Id\":\"fighter.pre-release.ryo95\",\"SourceId\":\"pre-release-character.csv#row-6\",\"SourceRecord\":6,\"DisplayName\":\"Ryo95\",\"FamilyId\":\"family.ryo\",\"Role\":\"\",\"SeriesId\":\"series.kof\",\"AttributeId\":\"attribute.red\",\"RarityId\":\"rarity.ssr\",\"TraitIds\":[\"trait.art-of-fighting\",\"trait.japan\",\"trait.series-kof\",\"trait.male\"],\"BaseStats\":{\"Attack\":470,\"Defense\":300,\"MaxHealth\":7300,\"CombatClass\":3480,\"HasDerivedCombatClass\":false,\"CombatClassReferenceValue\":0,\"CombatClassFlatBonus\":0,\"CombatClassReferenceScore\":0,\"CombatClassGrowthScore\":0,\"PierceBp\":1000,\"ResistanceBp\":4000,\"RegenerationBp\":1000,\"CritChanceBp\":1500,\"CritDamageBp\":12000,\"CritResistanceBp\":2000,\"CritDefenseBp\":3000,\"RecoveryBp\":12500,\"BlockChanceBp\":2500,\"BlockPowerBp\":2500,\"LifeStealBp\":200,\"EvadeBp\":0,\"PerceptionBp\":10000,\"ControlBp\":10000,\"AvoidanceBp\":10000,\"ReflectDamageBp\":0,\"DamageOverTimeDealtBp\":0,\"DamageDealtBp\":0,\"AdditionalDamageDealtBp\":0,\"ElementalModifiers\":[]},\"StatGrowth\":{\"AttackBp\":100,\"DefenseBp\":100,\"HealthBp\":100,\"CombatClassBp\":0},\"ArtifactLoadout\":[],\"Skills\":[],\"PassiveId\":\"fighter.pre-release.ryo95.passive\",\"PassiveSource\":{\"SourceType\":\"\",\"Description\":\"\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E17\u0E33\u0E01\u0E32\u0E23\u0E2A\u0E23\u0E49\u0E32\u0E07\u0E14\u0E32\u0E40\u0E21\u0E08\u0E22\u0E49\u0E2D\u0E19\u0E01\u0E25\u0E31\u0E1A\u0E08\u0E30\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E2D\u0E31\u0E15\u0E23\u0E32\u0E17\u0E19\u0E17\u0E32\u0E19
     12%(\u0E2A\u0E39\u0E07\u0E2A\u0E38\u0E14 60%)\",\"Restriction\":\"\",\"Provenance\":\"ArtDirection/Character
     Database/Pre-Release-Character.csv\",\"Wording\":null},\"Passive\":null,\"HolyRelicSource\":null,\"ReviewNotes\":[\"Source:
     ArtDirection/Character Database/Pre-Release-Character.csv, CSV row 6; release
@@ -78,7 +80,7 @@ MonoBehaviour:
     value\",\"Color\":\"#FFD580\",\"Bold\":true,\"Italic\":false}],\"Snippets\":[{\"Id\":\"snippet.opening-gauge\",\"Name\":\"\",\"Category\":\"Wording\",\"UsageNotes\":\"\",\"Revision\":1,\"Inputs\":[{\"Id\":\"amount\",\"Kind\":0},{\"Id\":\"resource\",\"Kind\":1}],\"Templates\":[{\"Locale\":\"en\",\"Text\":\"At
     battle start, active allies gain {{value:$amount|integer}} {{term:$resource}}.\"},{\"Locale\":\"th\",\"Text\":\"\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E40\u0E23\u0E34\u0E48\u0E21\u0E15\u0E48\u0E2D\u0E2A\u0E39\u0E49
     \u0E40\u0E1E\u0E34\u0E48\u0E21{{term:$resource}} {{value:$amount|integer}} \u0E08\u0E38\u0E14\u0E43\u0E2B\u0E49\u0E1E\u0E31\u0E19\u0E18\u0E21\u0E34\u0E15\u0E23\u0E17\u0E35\u0E48\u0E2D\u0E22\u0E39\u0E48\u0E43\u0E19\u0E2A\u0E19\u0E32\u0E21\u0E41\u0E25\u0E30\u0E22\u0E31\u0E07\u0E21\u0E35\u0E0A\u0E35\u0E27\u0E34\u0E15\"}]}]}"
-  id: 9105
+  id: 2006
   fighterName: Ryo95
   fighterPic: {fileID: 21300000, guid: 34db9b570cd628748a8a56d9b650d501, type: 3}
   fighterIcon: {fileID: 21300000, guid: ec786c75a5068bc4da98275e53b8e8c8, type: 3}

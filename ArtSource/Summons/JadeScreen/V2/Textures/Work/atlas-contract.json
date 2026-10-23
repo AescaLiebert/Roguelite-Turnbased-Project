@@ -1,0 +1,118 @@
+{
+  "config": {
+    "size": 4096,
+    "padding_px": 8,
+    "island_gap_target_px": 16,
+    "native_pack_padding_px": 16,
+    "initial_padding_starting_value_px": 16,
+    "atlas_method": "xatlas 0.0.11 chart parametrization and padded shared packing; mapping verified against original triangle indices",
+    "ao_distance_m": 0.35,
+    "ao_samples": 32,
+    "cycles_samples": 32,
+    "roles": {
+      "gold": 85,
+      "edge": 170,
+      "dark": 255
+    },
+    "position_channels": {
+      "R": "normalized source X",
+      "G": "normalized source Y depth",
+      "B": "normalized source Z height"
+    },
+    "curvature_channels": {
+      "R": "convex discrete signed dihedral average",
+      "G": "concave discrete signed dihedral average",
+      "B": "128 neutral reference"
+    },
+    "height": "absolute source Y depth normalized by maximum absolute export Y; geometric field, not microdisplacement",
+    "tangent_normal": "Cycles same-geometry tangent normal (+X,+Y,+Z); near-neutral expected because retained sculpt is real geometry",
+    "selected_to_active": false,
+    "cage": null
+  },
+  "cpu_maps": {
+    "rasterized_triangles": 153126,
+    "covered_pixels": 3925593,
+    "padded_pixels": 11572529,
+    "world_bounds_min": [
+      -8.792234420776367,
+      -0.29753416776657104,
+      0.220774307847023
+    ],
+    "world_bounds_max": [
+      8.792234420776367,
+      0.26999998092651367,
+      4.215816497802734
+    ],
+    "height_maximum_absolute_Y": 0.29753416776657104,
+    "file_row0": "top; UV V increases upward",
+    "background_rgba": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "padding_method": "8 iterations 8-neighbor color extension; alpha includes padding"
+  },
+  "uv_audit": {
+    "triangle_count": 314240,
+    "zero_area_uv_triangles": 29830,
+    "uv_sliver_world_area": 0.0011070721454187749,
+    "uv_sliver_world_area_fraction": 1.351969230291019e-05,
+    "significant_overlap_pairs": 0,
+    "overlap_tolerance_area_px": 0.25,
+    "maximum_overlap_area_px": 0.03224732984013187,
+    "positive_area_overlap_pairs": 6,
+    "total_positive_overlap_area": 4.958512040550589e-09,
+    "overlap_examples": [
+      [
+        118910,
+        126505,
+        1.5124308597732214e-10
+      ],
+      [
+        118910,
+        126504,
+        5.031319288169562e-10
+      ],
+      [
+        205857,
+        215104,
+        1.9220906400759144e-09
+      ],
+      [
+        205857,
+        215126,
+        5.190908245064043e-10
+      ],
+      [
+        205857,
+        206629,
+        1.671984839911713e-09
+      ],
+      [
+        215394,
+        222673,
+        1.9097072126227856e-10
+      ]
+    ],
+    "uv_min": [
+      0.0,
+      0.0
+    ],
+    "uv_max": [
+      0.999934196472168,
+      0.9999344348907471
+    ],
+    "opaque_atlas_coverage": 0.23417829910585997,
+    "island_count": 6430,
+    "minimum_island_gap_px": 17.729248046875,
+    "minimum_gap_islands": [
+      11,
+      2674
+    ],
+    "requested_per_island_padding_px": 8,
+    "requested_island_gap_px": 16,
+    "method": "Exact GEOS positive-area UV triangle intersections; UV-connected island boundary distance in atlas pixel units"
+  },
+  "export_sha256": "2ee6f197ea0e6f0ee63bb36259fb5dbb396d5bbe7099437f62b09109c53bd01a"
+}

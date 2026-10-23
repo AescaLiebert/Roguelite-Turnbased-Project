@@ -8,25 +8,55 @@ namespace FightingAllstar.Core.Studio
     /// <summary>Semantic import and ownership operations, independent of Unity and view controls.</summary>
     public static class StudioPassiveEditing
     {
-        public static void SetAvailability(StudioDocument document, PassivePresence? presence, BattleModeMask? modes)
+        /// <summary>Replace Clark's timed Attack Up workaround with a family-gated continuous modifier.</summary>
+        public static bool UpgradeClarkRalfAttack(StudioDocument document)
         {
-            if (presence.HasValue && presence != PassivePresence.LivingActive && presence != PassivePresence.LivingReserve)
-                throw new ArgumentException("Choose On-Field or Off-Field.", nameof(presence));
-            if (modes.HasValue && modes != BattleModeMask.All && modes != BattleModeMask.PvP && modes != BattleModeMask.PvE)
-                throw new ArgumentException("Choose ALL, PVP or PVE.", nameof(modes));
-            if (modes.HasValue && modes != BattleModeMask.All && document.EditingCharacter?.Passive?.Support?.IsConfigured == true)
-                throw new InvalidOperationException("Preserved support hooks do not support a battle-mode restriction.");
+            const string characterId = "fighter.pre-release.clark98";
+            const string effectId = characterId + ".passive-turn-attack";
+            const string auraId = characterId + ".ralf-team-attack";
+            if (document?.SourceCharacterId != characterId) return false;
+            bool OldAttack(PassiveCommandDefinition command) => command?.Kind == PassiveCommandKind.ExecuteEffect &&
+                command.Effect?.Kind == CardEffectOperationKind.ApplyStatus && command.Effect.Id == effectId;
+            var oldNodes = new HashSet<string>(document.Actions.Where(a => OldAttack(a.Command)).Select(a => a.Id));
+            var native = document.EditingCharacter?.Passive;
+            if (oldNodes.Count == 0 && native?.Reactions.Any(r => r.Commands.Any(OldAttack)) != true) return false;
             var character = StudioDocumentService.BeginKitEditing(document);
-            foreach (var gate in StudioPassiveView.Gates(document).Where(g => g != null))
-            { if (presence.HasValue) gate.Presence = presence.Value; if (modes.HasValue) gate.Modes = modes.Value; }
+            foreach (var action in document.Actions)
+            { action.Children.RemoveAll(oldNodes.Contains); action.ElseChildren.RemoveAll(oldNodes.Contains); }
+            document.Actions.RemoveAll(a => oldNodes.Contains(a.Id));
+            foreach (var rule in document.Rules)
+            { rule.Settings?.Commands.RemoveAll(OldAttack); rule.Settings?.ElseCommands.RemoveAll(OldAttack); }
+            foreach (var reaction in character.Passive.Reactions)
+            { reaction.Commands.RemoveAll(OldAttack); reaction.ElseCommands.RemoveAll(OldAttack); }
+            if (!character.Passive.Auras.Any(a => a.Id == auraId))
+                character.Passive.Auras.Add(new PassiveAuraDefinition {
+                    Id = auraId, Gate = document.Rules.FirstOrDefault(r => r.Id == characterId + ".ralf-team-turn-buff")?.Gate.Clone() ?? new PassiveGate(),
+                    Targets = new PassiveTargetFilter { Relation = PassiveRelation.Self }, RequireRoster = true,
+                    RosterRequirement = new EffectConditionDefinition { Kind = EffectConditionKind.RosterCountAtLeast, Threshold = 1,
+                        Subject = ConditionSubject.Owner, RosterFilter = new PassiveTargetFilter { Relation = PassiveRelation.Allies,
+                            IncludeOwner = false, IncludeReserve = true, FamilyId = "family.ralf" } },
+                    Modifiers = { new StatModifierDefinition { Target = ModifierTarget.Stat, Stat = StatId.Attack,
+                        Operation = ModifierOperation.PercentOfBase, Amount = 3000 } }
+                });
+            return true;
+        }
+
+        public static void SetTopLevelPassiveAvailability(StudioDocument document, PassivePresence presence)
+        {
+            if (presence != PassivePresence.LivingActive && presence != PassivePresence.LivingReserve)
+                throw new ArgumentException("Top-level passive availability can be On-Field or Off-Field.", nameof(presence));
+            var character = StudioDocumentService.BeginKitEditing(document);
             if (character.PassiveSource == null) character.PassiveSource = new PassiveSourceDefinition();
-            if (presence.HasValue)
-            {
-                character.PassiveSource.SourceType = presence == PassivePresence.LivingReserve ? "Off-Field" : "On-Field";
-                if (character.Passive?.Support != null)
-                { character.Passive.Support.Presence = presence.Value; character.Passive.Support.SwirlPresence = presence.Value; }
-            }
-            if (modes.HasValue) character.PassiveSource.Restriction = modes == BattleModeMask.PvP ? "PVP" : modes == BattleModeMask.PvE ? "PVE" : "ALL";
+            character.PassiveSource.SourceType = presence == PassivePresence.LivingReserve ? "Off-Field" : "On-Field";
+        }
+
+        public static void SetTopLevelPassiveMode(StudioDocument document, BattleModeMask modes)
+        {
+            if (modes != BattleModeMask.All && modes != BattleModeMask.PvP && modes != BattleModeMask.PvE)
+                throw new ArgumentException("Top-level passive mode can be ALL, PVP, or PVE.", nameof(modes));
+            var character = StudioDocumentService.BeginKitEditing(document);
+            if (character.PassiveSource == null) character.PassiveSource = new PassiveSourceDefinition();
+            character.PassiveSource.Restriction = modes == BattleModeMask.PvP ? "PVP" : modes == BattleModeMask.PvE ? "PVE" : "ALL";
         }
 
         public static void RemoveSupportClause(StudioDocument document, string mechanicId)
@@ -48,6 +78,13 @@ namespace FightingAllstar.Core.Studio
         }
         public static void Normalize(StudioDocument document)
         {
+            var character = document?.EditingCharacter;
+            if (character != null)
+            {
+                if (character.PassiveSource == null) character.PassiveSource = new PassiveSourceDefinition();
+                if (string.IsNullOrWhiteSpace(character.PassiveSource.SourceType)) character.PassiveSource.SourceType = "On-Field";
+                if (string.IsNullOrWhiteSpace(character.PassiveSource.Restriction)) character.PassiveSource.Restriction = "ALL";
+            }
             foreach (var rule in document.Rules.Where(r => string.IsNullOrEmpty(r.ActionRootId)).ToArray())
             {
                 var id = Unique(document, rule.Id + ".opening");
@@ -57,6 +94,49 @@ namespace FightingAllstar.Core.Studio
                             Target = rule.Target, Magnitude = document.Parameters.FirstOrDefault(p => p.Id == rule.AmountParameterId)?.Value ?? 0 } } });
                 rule.ActionRootId = id; rule.RuntimeVersion = 1;
             }
+        }
+
+        /// <summary>Upgrades the shipped Chizuru block-status workaround in the editable rule graph.</summary>
+        public static bool UpgradeChizuruBlockReduction(StudioDocument document)
+        {
+            const string characterId = "fighter.pre-release.chizuru96";
+            if (document?.SourceCharacterId != characterId) return false;
+            var rule = document.Rules.FirstOrDefault(r => r.Id == characterId + ".blocked-damage-reduction");
+            if (rule?.Trigger != PassiveEventKind.DamageResolved || rule.Settings?.RequireBlocked != true) return false;
+            bool Upgrade(PassiveCommandDefinition command)
+            {
+                var operation = command?.Effect;
+                var recipe = operation?.Status?.InlineRecipe;
+                if (command?.Kind != PassiveCommandKind.ExecuteEffect || operation?.Kind != CardEffectOperationKind.ApplyStatus ||
+                    recipe?.Id != characterId + ".status.passive-block-reduction" || recipe.Modifiers.Count != 1) return false;
+                var modifier = recipe.Modifiers[0];
+                if (modifier?.ResolvedTarget != ModifierTarget.FinalDamageReduction ||
+                    modifier.ResolvedOperation != ModifierOperation.PercentagePoints || modifier.Amount < 0 || modifier.Amount > 10000) return false;
+                command.Effect = new CardEffectOperationDefinition { Id = operation.Id,
+                    Kind = CardEffectOperationKind.ReduceCurrentDamage, Target = EffectTargetScope.Self,
+                    Magnitude = modifier.Amount, Conditions = operation.Conditions.ConvertAll(c => c?.Clone()) };
+                return true;
+            }
+            var visited = new HashSet<string>();
+            var changed = false;
+            void Visit(string id)
+            {
+                if (string.IsNullOrEmpty(id) || !visited.Add(id)) return;
+                var action = document.Actions.FirstOrDefault(a => a.Id == id);
+                if (action == null) return;
+                if (action.Kind == StudioActionKind.Command) changed |= Upgrade(action.Command);
+                foreach (var child in action.Children) Visit(child);
+                foreach (var child in action.ElseChildren) Visit(child);
+            }
+            Visit(rule.ActionRootId);
+            if (!changed) return false;
+            foreach (var command in rule.Settings.Commands) Upgrade(command);
+            rule.Trigger = rule.Settings.Trigger = PassiveEventKind.BeforeDamageCommit;
+            rule.RuntimeVersion = rule.Settings.ExecutionVersion = 1;
+            rule.Settings.LimitScope = PassiveLimitScope.Event;
+            rule.Settings.MaximumActivations = 1;
+            rule.Settings.AllowReactionOrigin = true;
+            return true;
         }
 
         public static void ImportReactions(StudioDocument document, DescriptionLibrary library = null)

@@ -47,7 +47,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                     condition.Kind = node.Kind; condition.Subject = node.Subject; condition.Threshold = node.Threshold;
                     condition.Tag = node.Tag; condition.RecipeId = node.RecipeId; condition.StringValue = node.StringValue;
                     condition.RosterFilter = node.RosterFilter; condition.InitialRoster = node.InitialRoster;
-                });
+                }, true);
             }
             else
             {
@@ -72,12 +72,84 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 DrawStatusIdentity(box, child.Id, child.NameKey, "STATUS");
                 TextControl(box, "Status ID", child.Id, v => child.Id = v);
                 TextControl(box, "Name", child.NameKey, v => child.NameKey = v);
-                KitFold(box, "Status definition & modifiers", childPath + ".definition", p => KitMembers(p, child, childPath, 0, "Id", "NameKey", "Reactions"));
+                Body(box, "This child is applied with its root stance and ends when the root ends. Set the lifetime on the root stance.", "studio-subtle");
+                DrawStanceSettings(box, child, childPath, child.Taunt, v => child.Taunt = v);
+                KitFold(box, "Stat & damage modifiers", childPath + ".modifiers", p => DrawStatusModifiers(p, child.Modifiers, childPath));
                 DrawGrantedReactions(box, child.Id, child.NameKey, child.Reactions, childPath);
                 Button(box, "Remove child status", () => Edit("Remove stance child", () => status.StanceChildren.Remove(child), true));
             }
             Button(children, "+ Child status", () => Edit("Add stance child", () => status.StanceChildren.Add(new StanceChildDefinition {
                 Id = status.Id + ".child." + Guid.NewGuid().ToString("N"), NameKey = "New stance effect" }), true));
+        }
+
+        private void DrawStatusFields(VisualElement parent, object model, string path, params string[] names)
+        {
+            var contract = KitContracts.ResolveContract(model.GetType()) as Newtonsoft.Json.Serialization.JsonObjectContract;
+            if (contract == null) return;
+            foreach (var name in names)
+            {
+                var member = contract.Properties.FirstOrDefault(p => p.PropertyName == name && !p.Ignored && p.Readable && p.Writable);
+                if (member != null)
+                    KitValue(parent, Humanize(name), member.PropertyType, member.ValueProvider.GetValue(model),
+                        v => member.ValueProvider.SetValue(model, v), path + "." + name);
+            }
+        }
+
+        // Both root stances and owned children use the same stance and counter controls.
+        private void DrawStanceSettings(VisualElement parent, object stance, string path, bool taunt, Action<bool> setTaunt)
+        {
+            KitFold(parent, "Stance settings", path + ".stance", p => {
+                DrawStatusFields(p, stance, path, "DebuffImmunity", "AdditionalDamageImmunity", "EvadeAttacks");
+                ToggleControl(p, "Taunt", taunt, setTaunt, true);
+                DrawStatusFields(p, stance, path, "RecoverDamageTakenBp");
+                DrawStatusCounter(p, stance, path);
+            });
+        }
+
+        private void DrawStatusCounter(VisualElement parent, object stance, string path)
+        {
+            var root = stance as StatusRecipeDefinition;
+            var child = stance as StanceChildDefinition;
+            var enabled = root != null ? root.CounterEnabled : child.CounterEnabled;
+            ToggleControl(parent, "Counter enabled", enabled, v => {
+                if (root != null) root.CounterEnabled = v; else child.CounterEnabled = v;
+            }, true);
+            if (enabled)
+                DrawStatusFields(parent, stance, path, "CounterCategory", "CounterTarget", "CounterConditions", "CounterEffect");
+        }
+
+        private void DrawStanceCounterOperation(VisualElement parent, CounterOperationDefinition operation, string path)
+        {
+            EnumControl(parent, "Action", operation.Kind, v => operation.Kind = (EffectKind)v, true);
+            EnumControl(parent, "Affects", operation.Target, v => operation.Target = (EffectTargetScope)v);
+            if (!(operation is CounterEffectDefinition))
+                EnumControl(parent, "Run", operation.Timing, v => operation.Timing = (CardEffectTiming)v);
+            switch (operation.Kind)
+            {
+                case EffectKind.Damage:
+                    if (operation is CounterEffectDefinition) DrawSpreadSettings(parent, operation.Spread, value => operation.Spread = value);
+                    if (operation is CounterEffectDefinition) DrawStatusFields(parent, operation, path, "Attack");
+                    DrawStatusFields(parent, operation, path, "Family");
+                    EnumControl(parent, "Scale from", operation.Scaling, v => operation.Scaling = (StatScaling)v, true);
+                    DrawStatusFields(parent, operation, path, operation.Scaling == StatScaling.Fixed ? "Magnitude" : "CoefficientBp", "KeywordId");
+                    break;
+                case EffectKind.ApplyStatus:
+                    DrawStatusFields(parent, operation, path, "StatusRecipeId", "StatusPolarity", "StatusApplyChanceBp",
+                        "StatusDurationOverride", "StatusStackCount", "StatusPotencyBp");
+                    break;
+                case EffectKind.Heal:
+                    EnumControl(parent, "Recover from", operation.HealSource, v => operation.HealSource = (EffectValueSource)v, true);
+                    DrawStatusFields(parent, operation, path, operation.HealSource == EffectValueSource.Fixed ? "HealAmount" : "HealCoefficientBp");
+                    break;
+                case EffectKind.ChangePowerGauge:
+                    DrawStatusFields(parent, operation, path, "PowerGaugeAmount");
+                    break;
+                case EffectKind.ModifyCardRank:
+                    DrawStatusFields(parent, operation, path, "Magnitude");
+                    break;
+            }
+            if (operation is CounterEffectDefinition)
+                DrawStatusFields(parent, operation, path, "Sequence");
         }
 
         private void DrawStatusIdentity(VisualElement parent, string id, string name, string prefix, StatusPolarity polarity = StatusPolarity.Neutral)
@@ -114,7 +186,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 foreach (var command in reaction.Commands.ToArray())
                 {
                     DrawCommand(actions, new StudioActionNode { Id = path + "." + reaction.Id + ".command" + reaction.Commands.IndexOf(command), Command = command },
-                        true, reaction.Trigger == PassiveEventKind.BeforeDamage);
+                        true, reaction.Trigger == PassiveEventKind.BeforeDamage, reaction.Trigger);
                     Button(actions, "Remove action", () => Edit("Remove status action", () => reaction.Commands.Remove(command), true));
                 }
                 Button(actions, "+ Action", () => Edit("Add status action", () => reaction.Commands.Add(new PassiveCommandDefinition {

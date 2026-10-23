@@ -1,0 +1,610 @@
+{
+  "export_sha256": "27bf6771aa1c7a2537372e11f4e5bae33ad4d2d9873330073463b65884521a85",
+  "mesh_parts": 111,
+  "triangles": 314350,
+  "maximum_ordered_uv_error": 0.0,
+  "maximum_ordered_world_corner_error": 6.854534149169922e-07,
+  "exact_per_mesh_ordered_triangle_corner_correspondence": true,
+  "positive_scales": true,
+  "root_transform_unkeyed": true,
+  "exactly_five_source_actions": true,
+  "packed_step5_images": [
+    {
+      "name": "ANIME_PACKED_BaseColor",
+      "sha256": "465f579a7843960e12608d85e1e17de4d34e96842664133ab6bfa8781879657f",
+      "size": [
+        4096,
+        4096
+      ]
+    },
+    {
+      "name": "ANIME_PACKED_ShadowColor",
+      "sha256": "0d44333049dc5fa5860ad07bd638bf8b134335d80d20f3b63fe1a9aba8f6caba",
+      "size": [
+        4096,
+        4096
+      ]
+    },
+    {
+      "name": "ANIME_PACKED_Surface",
+      "sha256": "91a90b4fc0e5c903275862480108955d908956664457c008566370b856b60b93",
+      "size": [
+        4096,
+        4096
+      ]
+    },
+    {
+      "name": "ANIME_PACKED_Normal",
+      "sha256": "aab19d1a661c5cfe236e129cfa1ca462649b30b7cc1b28812f1423b79c9d5fe3",
+      "size": [
+        4096,
+        4096
+      ]
+    },
+    {
+      "name": "ANIME_PACKED_VeilMask",
+      "sha256": "ebf21704c8c2da747505e6210684d25cb44241722cd58d665eca4a12a20ef644",
+      "size": [
+        4096,
+        1024
+      ]
+    }
+  ],
+  "parts": {
+    "CanopyUpper_Left": {
+      "triangles": 1168,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 6.109476089477539e-07
+    },
+    "CanopyUpper_Left_FrontLip": {
+      "triangles": 2064,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 6.109476089477539e-07
+    },
+    "CanopyUpper_Left_RearLip": {
+      "triangles": 2064,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 6.109476089477539e-07
+    },
+    "CanopyUpper_Right": {
+      "triangles": 1168,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 6.109476089477539e-07
+    },
+    "CanopyUpper_Right_FrontLip": {
+      "triangles": 2064,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 6.109476089477539e-07
+    },
+    "CanopyUpper_Right_RearLip": {
+      "triangles": 2064,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 6.109476089477539e-07
+    },
+    "CanopyLower_Left": {
+      "triangles": 1740,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 5.364418029785156e-07
+    },
+    "CanopyLower_Left_FrontLip": {
+      "triangles": 2720,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 5.364418029785156e-07
+    },
+    "CanopyLower_Left_RearLip": {
+      "triangles": 2720,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 5.364418029785156e-07
+    },
+    "CanopyLower_Right": {
+      "triangles": 1740,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 5.364418029785156e-07
+    },
+    "CanopyLower_Right_FrontLip": {
+      "triangles": 2720,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 5.364418029785156e-07
+    },
+    "CanopyLower_Right_RearLip": {
+      "triangles": 2720,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 5.364418029785156e-07
+    },
+    "CornerRecess_Left": {
+      "triangles": 2860,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 6.407499313354492e-07
+    },
+    "CornerRecess_Left_FrontRim": {
+      "triangles": 4272,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 6.407499313354492e-07
+    },
+    "CornerRecess_Left_RearRim": {
+      "triangles": 4272,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 6.407499313354492e-07
+    },
+    "CornerRecess_Right": {
+      "triangles": 2860,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 6.407499313354492e-07
+    },
+    "CornerRecess_Right_FrontRim": {
+      "triangles": 4272,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 6.407499313354492e-07
+    },
+    "CornerRecess_Right_RearRim": {
+      "triangles": 4272,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 6.407499313354492e-07
+    },
+    "EndcapEave_Left": {
+      "triangles": 376,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 6.556510925292969e-07
+    },
+    "EndcapEave_Left_FrontLip": {
+      "triangles": 496,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 6.556510925292969e-07
+    },
+    "EndcapEave_Left_RearLip": {
+      "triangles": 496,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 6.556510925292969e-07
+    },
+    "EndcapEave_Right": {
+      "triangles": 376,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 6.556510925292969e-07
+    },
+    "EndcapEave_Right_FrontLip": {
+      "triangles": 496,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 6.556510925292969e-07
+    },
+    "EndcapEave_Right_RearLip": {
+      "triangles": 496,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 6.556510925292969e-07
+    },
+    "EndcapMeander_Left": {
+      "triangles": 4240,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 6.258487701416016e-07
+    },
+    "EndcapMeander_Left_Rear": {
+      "triangles": 4240,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 6.258487701416016e-07
+    },
+    "EndcapMeander_Right": {
+      "triangles": 4240,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 6.258487701416016e-07
+    },
+    "EndcapMeander_Right_Rear": {
+      "triangles": 4240,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 6.258487701416016e-07
+    },
+    "CornerInlay_Left": {
+      "triangles": 6312,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 5.513429641723633e-07
+    },
+    "CornerInlay_Left_Rear": {
+      "triangles": 6312,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 5.513429641723633e-07
+    },
+    "CornerInlay_Right": {
+      "triangles": 6312,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 5.513429641723633e-07
+    },
+    "CornerInlay_Right_Rear": {
+      "triangles": 6312,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 5.513429641723633e-07
+    },
+    "CornerReturn_Left": {
+      "triangles": 3748,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 5.662441253662109e-07
+    },
+    "CornerReturn_Left_Rear": {
+      "triangles": 3748,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 5.662441253662109e-07
+    },
+    "CornerReturn_Right": {
+      "triangles": 3748,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 5.662441253662109e-07
+    },
+    "CornerReturn_Right_Rear": {
+      "triangles": 3748,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 5.662441253662109e-07
+    },
+    "CornerPlinth_Left": {
+      "triangles": 300,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 4.172325134277344e-07
+    },
+    "CornerPlinth_Left_FrontLip": {
+      "triangles": 384,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 4.172325134277344e-07
+    },
+    "CornerPlinth_Left_RearLip": {
+      "triangles": 384,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 4.172325134277344e-07
+    },
+    "CornerPlinth_Right": {
+      "triangles": 300,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 4.172325134277344e-07
+    },
+    "CornerPlinth_Right_FrontLip": {
+      "triangles": 384,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 4.172325134277344e-07
+    },
+    "CornerPlinth_Right_RearLip": {
+      "triangles": 384,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 4.172325134277344e-07
+    },
+    "CornerScrollUpper_Left": {
+      "triangles": 8508,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 6.258487701416016e-07
+    },
+    "CornerScrollUpper_Right": {
+      "triangles": 8484,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 6.258487701416016e-07
+    },
+    "CornerScrollLower_Left": {
+      "triangles": 6136,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 5.960464477539062e-07
+    },
+    "CornerScrollLower_Right": {
+      "triangles": 6128,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 5.960464477539062e-07
+    },
+    "CornerScrollTail_Left": {
+      "triangles": 6276,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 5.513429641723633e-07
+    },
+    "CornerScrollTail_Left_Rear": {
+      "triangles": 6276,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 5.513429641723633e-07
+    },
+    "CornerScrollTail_Right": {
+      "triangles": 6276,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 5.513429641723633e-07
+    },
+    "CornerScrollTail_Right_Rear": {
+      "triangles": 6276,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 5.513429641723633e-07
+    },
+    "RailLeafA_Left": {
+      "triangles": 2580,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 5.662441253662109e-07
+    },
+    "RailLeafA_Right": {
+      "triangles": 2520,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 5.662441253662109e-07
+    },
+    "RailLeafB_Left": {
+      "triangles": 1692,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 5.662441253662109e-07
+    },
+    "RailLeafB_Right": {
+      "triangles": 1676,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 5.662441253662109e-07
+    },
+    "RailLeafC_Left": {
+      "triangles": 4432,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 5.811452865600586e-07
+    },
+    "RailLeafC_Right": {
+      "triangles": 4448,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 5.811452865600586e-07
+    },
+    "CrestOuter_Left": {
+      "triangles": 16896,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 6.854534149169922e-07
+    },
+    "CrestOuter_Right": {
+      "triangles": 16872,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 6.854534149169922e-07
+    },
+    "CrestInner_Left": {
+      "triangles": 7604,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 6.407499313354492e-07
+    },
+    "CrestInner_Right": {
+      "triangles": 7640,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 6.407499313354492e-07
+    },
+    "CrestBase_Left": {
+      "triangles": 3216,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 5.662441253662109e-07
+    },
+    "CrestBase_Left_FrontLip": {
+      "triangles": 5008,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 5.662441253662109e-07
+    },
+    "CrestBase_Left_RearLip": {
+      "triangles": 5008,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 5.662441253662109e-07
+    },
+    "CrestBase_Right": {
+      "triangles": 3216,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 5.662441253662109e-07
+    },
+    "CrestBase_Right_FrontLip": {
+      "triangles": 5008,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 5.662441253662109e-07
+    },
+    "CrestBase_Right_RearLip": {
+      "triangles": 5008,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 5.662441253662109e-07
+    },
+    "CrestBaseCurl_Left": {
+      "triangles": 6688,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 5.364418029785156e-07
+    },
+    "CrestBaseCurl_Left_Rear": {
+      "triangles": 6688,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 5.364418029785156e-07
+    },
+    "CrestBaseCurl_Right": {
+      "triangles": 6688,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 5.364418029785156e-07
+    },
+    "CrestBaseCurl_Right_Rear": {
+      "triangles": 6688,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 5.364418029785156e-07
+    },
+    "SmallPendant_Left": {
+      "triangles": 224,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 5.21540641784668e-07
+    },
+    "SmallPendant_Left_FrontLip": {
+      "triangles": 288,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 5.21540641784668e-07
+    },
+    "SmallPendant_Left_RearLip": {
+      "triangles": 288,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 5.21540641784668e-07
+    },
+    "SmallPendant_Right": {
+      "triangles": 224,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 5.21540641784668e-07
+    },
+    "SmallPendant_Right_FrontLip": {
+      "triangles": 288,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 5.21540641784668e-07
+    },
+    "SmallPendant_Right_RearLip": {
+      "triangles": 288,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 5.21540641784668e-07
+    },
+    "SmallPendantInlay_Left": {
+      "triangles": 1124,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 5.140900611877441e-07
+    },
+    "SmallPendantInlay_Left_Rear": {
+      "triangles": 1124,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 5.066394805908203e-07
+    },
+    "SmallPendantInlay_Right": {
+      "triangles": 1124,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 5.140900611877441e-07
+    },
+    "SmallPendantInlay_Right_Rear": {
+      "triangles": 1124,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 5.066394805908203e-07
+    },
+    "HangingDiamond_Left": {
+      "triangles": 348,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 4.0116719901561737e-07
+    },
+    "HangingDiamond_Right": {
+      "triangles": 348,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 4.0116719901561737e-07
+    },
+    "HangingDiamondNeck_Left": {
+      "triangles": 300,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 4.023313522338867e-07
+    },
+    "HangingDiamondNeck_Left_FrontLip": {
+      "triangles": 384,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 4.023313522338867e-07
+    },
+    "HangingDiamondNeck_Left_RearLip": {
+      "triangles": 384,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 4.023313522338867e-07
+    },
+    "HangingDiamondNeck_Right": {
+      "triangles": 300,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 4.023313522338867e-07
+    },
+    "HangingDiamondNeck_Right_FrontLip": {
+      "triangles": 384,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 4.023313522338867e-07
+    },
+    "HangingDiamondNeck_Right_RearLip": {
+      "triangles": 384,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 4.023313522338867e-07
+    },
+    "HangingDiamondTip_Left": {
+      "triangles": 348,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 3.0547380447387695e-07
+    },
+    "HangingDiamondTip_Right": {
+      "triangles": 348,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 3.0547380447387695e-07
+    },
+    "LowerOrnament_Left": {
+      "triangles": 908,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 1.9371509552001953e-07
+    },
+    "LowerOrnament_Left_FrontLip": {
+      "triangles": 1232,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 1.9371509552001953e-07
+    },
+    "LowerOrnament_Left_RearLip": {
+      "triangles": 1232,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 1.9371509552001953e-07
+    },
+    "LowerOrnament_Right": {
+      "triangles": 908,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 1.9371509552001953e-07
+    },
+    "LowerOrnament_Right_FrontLip": {
+      "triangles": 1232,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 1.9371509552001953e-07
+    },
+    "LowerOrnament_Right_RearLip": {
+      "triangles": 1232,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 1.9371509552001953e-07
+    },
+    "LowerInset_Left": {
+      "triangles": 452,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 1.4901161193847656e-07
+    },
+    "LowerInset_Left_FrontRim": {
+      "triangles": 672,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 1.4901161193847656e-07
+    },
+    "LowerInset_Left_RearRim": {
+      "triangles": 672,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 1.4901161193847656e-07
+    },
+    "LowerInset_Right": {
+      "triangles": 452,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 1.4901161193847656e-07
+    },
+    "LowerInset_Right_FrontRim": {
+      "triangles": 672,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 1.4901161193847656e-07
+    },
+    "LowerInset_Right_RearRim": {
+      "triangles": 672,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 1.4901161193847656e-07
+    },
+    "LowerLip_Left": {
+      "triangles": 1652,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 1.9371509552001953e-07
+    },
+    "LowerLip_Left_Rear": {
+      "triangles": 1652,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 1.9371509552001953e-07
+    },
+    "LowerLip_Right": {
+      "triangles": 1652,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 1.9371509552001953e-07
+    },
+    "LowerLip_Right_Rear": {
+      "triangles": 1652,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 1.9371509552001953e-07
+    },
+    "Veil": {
+      "triangles": 110,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 5.21540641784668e-07
+    },
+    "LowerLip_Left_SteppedRearTier": {
+      "triangles": 1652,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 1.8812716007232666e-07
+    },
+    "HangingDiamondNeck_Left_SteppedRearTier": {
+      "triangles": 300,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 4.172325134277344e-07
+    },
+    "LowerLip_Right_SteppedRearTier": {
+      "triangles": 1652,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 1.8812716007232666e-07
+    },
+    "HangingDiamondNeck_Right_SteppedRearTier": {
+      "triangles": 300,
+      "ordered_uv_error": 0.0,
+      "ordered_world_corner_error": 4.172325134277344e-07
+    }
+  }
+}

@@ -20,21 +20,34 @@ public class UltimateCardSO : ScriptableObject
     [SerializeField, HideInInspector] private CardCategory studioCategory = CardCategory.Attack;
     [SerializeField, HideInInspector] private EffectTargetScope studioTargetScope = EffectTargetScope.SelectedEnemy;
     [SerializeField, HideInInspector] private DamageAttackDefinition studioDamageAnimation;
+    // Unity can materialize a default instance for a null serialized class field.
+    // Version the authored bit so null remains distinct from an authored default animation.
+    [SerializeField, HideInInspector] private int studioCardSettingsVersion;
+    [SerializeField, HideInInspector] private bool hasStudioDamageAnimation;
     public bool StudioOwned => studioSchema != 0;
     public bool HasStudioCardSettings => hasStudioCardSettings;
     public CardCategory StudioCategory => studioCategory;
     public EffectTargetScope StudioTargetScope => studioTargetScope;
-    public DamageAttackDefinition StudioDamageAnimation => studioDamageAnimation;
+    public DamageAttackDefinition StudioDamageAnimation =>
+        studioCardSettingsVersion >= 1 ? (hasStudioDamageAnimation ? studioDamageAnimation : null) : studioDamageAnimation;
 
     public void SetStudioCardSettings(CardCategory category, EffectTargetScope target, DamageAttackDefinition damageAnimation)
     {
         studioCategory = category;
         studioTargetScope = target;
         studioDamageAnimation = damageAnimation?.Clone();
+        studioCardSettingsVersion = 1;
+        hasStudioDamageAnimation = damageAnimation != null;
         hasStudioCardSettings = true;
     }
 
-    public void ClearStudioCardSettings() => hasStudioCardSettings = false;
+    public void ClearStudioCardSettings()
+    {
+        hasStudioCardSettings = false;
+        studioDamageAnimation = null;
+        studioCardSettingsVersion = 1;
+        hasStudioDamageAnimation = false;
+    }
 
     public List<UltimateTierDefinition> CreateStudioDefinition()
     {

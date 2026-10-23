@@ -16,6 +16,8 @@ MonoBehaviour:
   runtimeReady: 1
   familyId: family.heihachi-mishima
   seriesId: series.tekken
+  mainPhase: 2
+  subPhase: 5
   role: 
   traitIds:
   - trait.male
@@ -29,7 +31,7 @@ MonoBehaviour:
   passiveRestriction: 0
   passiveDefinition: {fileID: 11400000, guid: 785e6fab8ee1226438d54798e8f27b7a, type: 2}
   studioSchema: 1
-  studioMetadataJson: "{\"CategoryId\":9127,\"SchemaVersion\":1,\"RuntimeReady\":true,\"Id\":\"fighter.pre-release.heihachi-mishima\",\"SourceId\":\"pre-release-character.csv#row-28\",\"SourceRecord\":28,\"DisplayName\":\"Heihachi
+  studioMetadataJson: "{\"CategoryId\":2428,\"MainPhase\":2,\"SubPhase\":5,\"SchemaVersion\":1,\"RuntimeReady\":true,\"Id\":\"fighter.pre-release.heihachi-mishima\",\"SourceId\":\"pre-release-character.csv#row-28\",\"SourceRecord\":28,\"DisplayName\":\"Heihachi
     Mishima\",\"FamilyId\":\"family.heihachi-mishima\",\"Role\":\"\",\"SeriesId\":\"series.tekken\",\"AttributeId\":\"attribute.red\",\"RarityId\":\"rarity.ssr\",\"TraitIds\":[\"trait.male\",\"trait.tekken\"],\"BaseStats\":{\"Attack\":650,\"Defense\":290,\"MaxHealth\":5600,\"CombatClass\":4150,\"HasDerivedCombatClass\":false,\"CombatClassReferenceValue\":0,\"CombatClassFlatBonus\":0,\"CombatClassReferenceScore\":0,\"CombatClassGrowthScore\":0,\"PierceBp\":2000,\"ResistanceBp\":0,\"RegenerationBp\":500,\"CritChanceBp\":5000,\"CritDamageBp\":16000,\"CritResistanceBp\":1000,\"CritDefenseBp\":1000,\"RecoveryBp\":11000,\"BlockChanceBp\":0,\"BlockPowerBp\":0,\"LifeStealBp\":1000,\"EvadeBp\":0,\"PerceptionBp\":10000,\"ControlBp\":10000,\"AvoidanceBp\":10000,\"ReflectDamageBp\":0,\"DamageOverTimeDealtBp\":0,\"DamageDealtBp\":0,\"AdditionalDamageDealtBp\":0,\"ElementalModifiers\":[]},\"StatGrowth\":{\"AttackBp\":100,\"DefenseBp\":100,\"HealthBp\":100,\"CombatClassBp\":0},\"ArtifactLoadout\":[],\"Skills\":[],\"PassiveId\":\"fighter.pre-release.heihachi-mishima.passive\",\"PassiveSource\":{\"SourceType\":\"\",\"Description\":\"\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E42\u0E08\u0E21\u0E15\u0E35\u0E04\u0E23\u0E34\u0E42\u0E14\u0E19\u0E28\u0E31\u0E15\u0E23\u0E39\u0E15\u0E34\u0E14\u0E44\u0E1F\u0E0A\u0E4A\u0E2D\u0E15\u0E08\u0E30\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E40\u0E15\u0E34\u0E21
     50% \u0E40\u0E40\u0E25\u0E30\u0E25\u0E1A\u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E2D\u0E2D\u0E01\u0E40\u0E40\u0E25\u0E30\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E2D\u0E31\u0E15\u0E23\u0E32\u0E04\u0E23\u0E34\u0E40\u0E40\u0E25\u0E30\u0E14\u0E32\u0E40\u0E21\u0E08\u0E04\u0E23\u0E34
     7% (\u0E2A\u0E39\u0E07\u0E2A\u0E38\u0E14 56%)\\n[Rage Art : \u0E40\u0E21\u0E37\u0E48\u0E2D
@@ -88,7 +90,7 @@ MonoBehaviour:
     value\",\"Color\":\"#FFD580\",\"Bold\":true,\"Italic\":false}],\"Snippets\":[{\"Id\":\"snippet.opening-gauge\",\"Name\":\"\",\"Category\":\"Wording\",\"UsageNotes\":\"\",\"Revision\":1,\"Inputs\":[{\"Id\":\"amount\",\"Kind\":0},{\"Id\":\"resource\",\"Kind\":1}],\"Templates\":[{\"Locale\":\"en\",\"Text\":\"At
     battle start, active allies gain {{value:$amount|integer}} {{term:$resource}}.\"},{\"Locale\":\"th\",\"Text\":\"\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E40\u0E23\u0E34\u0E48\u0E21\u0E15\u0E48\u0E2D\u0E2A\u0E39\u0E49
     \u0E40\u0E1E\u0E34\u0E48\u0E21{{term:$resource}} {{value:$amount|integer}} \u0E08\u0E38\u0E14\u0E43\u0E2B\u0E49\u0E1E\u0E31\u0E19\u0E18\u0E21\u0E34\u0E15\u0E23\u0E17\u0E35\u0E48\u0E2D\u0E22\u0E39\u0E48\u0E43\u0E19\u0E2A\u0E19\u0E32\u0E21\u0E41\u0E25\u0E30\u0E22\u0E31\u0E07\u0E21\u0E35\u0E0A\u0E35\u0E27\u0E34\u0E15\"}]}]}"
-  id: 9127
+  id: 2428
   fighterName: Heihachi Mishima
   fighterPic: {fileID: 21300000, guid: 2fa78a76119dc35448a1df4bd9e44ceb, type: 3}
   fighterIcon: {fileID: 21300000, guid: 2fa78a76119dc35448a1df4bd9e44ceb, type: 3}

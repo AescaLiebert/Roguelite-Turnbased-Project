@@ -160,7 +160,7 @@ namespace FightingAllstar.Presentation.Combat
             passiveIcon.sizeDelta = new Vector2(110, 110); passiveIcon.anchoredPosition = Vector2.zero;
             var row = Box(content, "Own passive", new Color(.325f, .282f, .224f));
             Height(row, 112);
-            var conditions = Resources.Load<CharacterKitArtSO>("UI/CharacterKitArt")?.PassiveConditions(passive.SourceType, passive.Restriction, passive.Availability).Where(c => c.icon != null).ToList();
+            var conditions = Resources.Load<CharacterKitArtSO>("UI/CharacterKitArt")?.PassiveConditions(passive.SourceType, passive.Restriction).Where(c => c.icon != null).ToList();
             var badgeCount = (passive.Statuses?.Count ?? 0) + (conditions?.Count ?? 0);
             var badgeIndex = 0;
             if (conditions != null)
@@ -406,7 +406,7 @@ namespace FightingAllstar.Presentation.Combat
         {var r=Box(parent,name,sprite==null?new Color(.12f,.2f,.27f):Color.white);var image=r.GetComponent<Image>();image.sprite=sprite;image.preserveAspect=true;image.raycastTarget=false;return r;}
         private static TMP_FontAsset inspectorFont;
         private static TextMeshProUGUI Text(Transform parent,string value,float size,Color? color=null)
-        {var g=new GameObject("Text",typeof(RectTransform));g.transform.SetParent(parent,false);var t=g.AddComponent<TextMeshProUGUI>();if(inspectorFont==null)inspectorFont=Resources.Load<TMP_FontAsset>("UI/BarlowCondensed-SemiBoldItalic SDF");if(inspectorFont!=null)t.font=inspectorFont;t.text=value;t.fontSize=size;t.color=color??new Color(.91f,.95f,1);t.raycastTarget=false;return t;}
+        {var g=new GameObject("Text",typeof(RectTransform));g.transform.SetParent(parent,false);var t=g.AddComponent<TextMeshProUGUI>();if(inspectorFont==null)inspectorFont=Resources.Load<TMP_FontAsset>("UI/zh-cn SDF");if(inspectorFont!=null)t.font=inspectorFont;t.text=value;t.fontSize=size;t.color=color??new Color(.91f,.95f,1);t.raycastTarget=false;return t;}
         private static RectTransform Button(Transform parent,string name,string text,Action action,bool selected=false)
         {var r=Box(parent,name,selected?new Color(.09f,.30f,.38f):Raised);var button=r.gameObject.AddComponent<UnityEngine.UI.Button>();button.onClick.AddListener(()=>action());var label=Text(r,text,19,selected?Accent:Color.white);Stretch(label.rectTransform,6,3,6,3);label.alignment=TextAlignmentOptions.Center;return r;}
         private static void Heading(Transform parent,string text){var t=Text(parent,text,15,Accent);Height(t.rectTransform,30);}

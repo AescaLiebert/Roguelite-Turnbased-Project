@@ -10,6 +10,11 @@ namespace FightingAllstar.Core.Combat
             ElementalContactCommit contact, ElementalActionContext context, List<FighterState> pendingDefeats)
         {
             var id = contact.Decision?.Reaction.Id ?? ElementalReactionId.None;
+            if (context.DeferOutputs && IsFinalElementalOutput(id))
+            {
+                if (!context.FinalOutputs.Contains(contact)) context.FinalOutputs.Add(contact);
+                return;
+            }
             switch (id)
             {
                 case ElementalReactionId.Overload:

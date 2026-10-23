@@ -21,7 +21,8 @@ public sealed class PassiveAuraDefinitionPropertyDrawer : PropertyDrawer
     public override float GetPropertyHeight(SerializedProperty property, GUIContent label)
     {
         var scaling = PassiveDrawerFields.EnumValue<PassiveScaling>(property, "Scaling");
-        var fields = new List<string> { "Id", "Gate", "Targets", "Scaling" };
+        var fields = new List<string> { "Id", "Gate", "Targets", "RequireRoster", "Scaling" };
+        if (PassiveDrawerFields.BoolValue(property, "RequireRoster")) fields.Add("RosterRequirement");
         if (scaling == PassiveScaling.FieldStatusStacks || scaling == PassiveScaling.OwnerCounter)
             fields.Add("ScalingKey");
         if (scaling == PassiveScaling.FieldStatusStacks) fields.Add("ScalingRelation");
@@ -34,7 +35,8 @@ public sealed class PassiveAuraDefinitionPropertyDrawer : PropertyDrawer
     public override void OnGUI(Rect position, SerializedProperty property, GUIContent label)
     {
         var scaling = PassiveDrawerFields.EnumValue<PassiveScaling>(property, "Scaling");
-        var fields = new List<string> { "Id", "Gate", "Targets", "Scaling" };
+        var fields = new List<string> { "Id", "Gate", "Targets", "RequireRoster", "Scaling" };
+        if (PassiveDrawerFields.BoolValue(property, "RequireRoster")) fields.Add("RosterRequirement");
         if (scaling == PassiveScaling.FieldStatusStacks || scaling == PassiveScaling.OwnerCounter)
             fields.Add("ScalingKey");
         if (scaling == PassiveScaling.FieldStatusStacks) fields.Add("ScalingRelation");
@@ -88,8 +90,10 @@ public sealed class StatModifierDefinitionPropertyDrawer : PropertyDrawer
                 if (child == null) continue;
                 y += Spacing;
                 var rect = new Rect(position.x, y, position.width, EditorGUIUtility.singleLineHeight);
+                var reduction = PassiveDrawerFields.EnumValue<ModifierTarget>(property, "Target") == ModifierTarget.FlatDamageReduction ||
+                    PassiveDrawerFields.EnumValue<ModifierTarget>(property, "Target") == ModifierTarget.FinalDamageReduction;
                 var content = name == "Amount"
-                    ? new GUIContent("Amount", "For Percent Of Base, -2,500 means -25% of the base stat.")
+                    ? new GUIContent(reduction ? "Amount (100 bp = 1%)" : "Amount", reduction ? "Percentage reduction; 3,000 = 30%." : "For Percent Of Base, -2,500 means -25% of the base stat.")
                     : new GUIContent(child.displayName);
                 EditorGUI.PropertyField(rect, child, content, true);
                 y += EditorGUIUtility.singleLineHeight;
@@ -111,7 +115,15 @@ public sealed class StatModifierDefinitionPropertyDrawer : PropertyDrawer
         y += Spacing;
         var rect = new Rect(position.x, y, position.width, EditorGUIUtility.singleLineHeight);
         EditorGUI.BeginChangeCheck();
-        var selected = EditorGUI.EnumPopup(rect, displayName, (T)System.Enum.ToObject(typeof(T), value));
+        System.Enum selected;
+        if (typeof(T) == typeof(ModifierTarget))
+        {
+            var targets = (ModifierTarget[])System.Enum.GetValues(typeof(ModifierTarget));
+            var labels = System.Array.ConvertAll(targets, ModifierTargetDisplay.Name);
+            var index = System.Array.IndexOf(targets, (ModifierTarget)value);
+            selected = targets[EditorGUI.Popup(rect, displayName, System.Math.Max(0, index), labels)];
+        }
+        else selected = EditorGUI.EnumPopup(rect, displayName, (T)System.Enum.ToObject(typeof(T), value));
         if (EditorGUI.EndChangeCheck())
         {
             var selectedValue = System.Convert.ToInt32(selected);

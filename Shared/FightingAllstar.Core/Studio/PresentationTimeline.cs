@@ -39,7 +39,7 @@ namespace FightingAllstar.Core.Studio
                 }
                 var time = previous;
                 var contact = ContactId(fact.HitIndex);
-                if (fact.Kind == BattleEventKind.DamageApplied && fact.HitIndex > 0 && fact.HitCount > 0)
+                if ((fact.Kind == BattleEventKind.DamageApplied || fact.Kind == BattleEventKind.HitStarted) && fact.HitIndex > 0 && fact.HitCount > 0)
                 {
                     var fraction = (float)fact.HitIndex / fact.HitCount;
                     if (contacts != null && contacts.TryGetValue(fact.HitIndex, out var authored))

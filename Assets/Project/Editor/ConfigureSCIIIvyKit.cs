@@ -84,42 +84,6 @@ public static class ConfigureSCIIIvyKit
         });
         definition.Reactions.Add(criticalBuffReaction);
 
-        var stealStats = new PassiveReactionDefinition
-        {
-            Id = "ultimate-steal-stats",
-            Trigger = PassiveEventKind.DamageResolved,
-            DamageTiming = PassiveDamageTiming.FinalHit,
-            ActorRelation = PassiveRelation.Self,
-            TargetRelation = PassiveRelation.Enemies,
-            CardOriginOnly = true,
-            FilterCategory = true,
-            Category = CardCategory.Ultimate,
-            LimitScope = PassiveLimitScope.RootActionTarget,
-            MaximumActivations = 1
-        };
-        stealStats.Commands.Add(new PassiveCommandDefinition
-        {
-            Kind = PassiveCommandKind.ExecuteEffect,
-            Amount = 1,
-            Effect = new CardEffectOperationDefinition
-            {
-                Id = "ivy.ultimate.steal-stats",
-                Window = CardEffectWindow.Damaging,
-                Kind = CardEffectOperationKind.TransferStats,
-                Target = EffectTargetScope.TriggerTarget,
-                StatTransfer = new StatTransferRecipeDefinition
-                {
-                    CoefficientBp = 5000,
-                    Stats = new List<StatId> { StatId.Attack, StatId.Defense },
-                    SourceStatus = TransferStatus("status.buff.extort", StatusPolarity.Buff,
-                        StatusDurationClock.TargetTurnStart),
-                    TargetStatus = TransferStatus("status.debuff.extort", StatusPolarity.Debuff,
-                        StatusDurationClock.TargetTurnEnd)
-                }
-            }
-        });
-        definition.Reactions.Add(stealStats);
-
         var errors = PassiveRuleValidator.Validate(definition);
         if (errors.Count > 0) throw new InvalidOperationException(string.Join("\n", errors));
         passiveAsset.SetDefinition(definition);
@@ -172,13 +136,15 @@ public static class ConfigureSCIIIvyKit
         for (var tier = 0; tier <= 5; tier++)
         {
             var coefficient = 50000 + tier * 2000;
+            var effect = Damage($"fighter.scii-ivy.ultimate.{tier}", EffectTargetScope.SelectedEnemy,
+                coefficient, null, 1, AttackRange.Close);
+            effect.Sequence.Add(ExtortStep(effect.Id + ".extort"));
             ultimate.levels.Add(new UltimateLevelData
             {
                 level = tier,
                 skillType = SkillType.Ultimate,
                 description = $"Deals {coefficient / 100}% ATK damage to one enemy and steals 50% of their Attack and Defense, reducing their stats and increasing Ivy's stats by 50% for 2 turns.",
-                runtimeEffect = Damage($"fighter.scii-ivy.ultimate.{tier}", EffectTargetScope.SelectedEnemy,
-                    coefficient, null, 1, AttackRange.Close)
+                runtimeEffect = effect
             });
         }
 
@@ -278,4 +244,29 @@ public static class ConfigureSCIIIvyKit
             MaxStacks = 1,
             Tags = new List<string> { "status.extort" }
         };
+
+    private static CardEffectStep ExtortStep(string id) => new CardEffectStep
+    {
+        Timing = CardEffectTiming.AfterDamage,
+        Effect = new EffectStepDefinition
+        {
+            Id = id,
+            Kind = EffectKind.TransferStats,
+            Target = EffectTargetScope.SelectedEnemy,
+            Conditions = new List<EffectConditionDefinition>
+            {
+                new EffectConditionDefinition { Kind = EffectConditionKind.TargetIsAlive,
+                    Subject = ConditionSubject.OperationTarget }
+            },
+            StatTransfer = new StatTransferRecipeDefinition
+            {
+                CoefficientBp = 5000,
+                Stats = new List<StatId> { StatId.Attack, StatId.Defense },
+                SourceStatus = TransferStatus("status.buff.extort", StatusPolarity.Buff,
+                    StatusDurationClock.TargetTurnStart),
+                TargetStatus = TransferStatus("status.debuff.extort", StatusPolarity.Debuff,
+                    StatusDurationClock.TargetTurnEnd)
+            }
+        }
+    };
 }

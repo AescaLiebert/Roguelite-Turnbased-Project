@@ -1,0 +1,72 @@
+{
+  "export_sha256": "23516243c8874747dba32e5bc4b181dc12f492bb8efa9006205317f04245951b",
+  "take_names": [
+    "Spawn",
+    "Idle",
+    "AbsorbHit",
+    "Break",
+    "Despawn"
+  ],
+  "clips": {
+    "Spawn": {
+      "duration_seconds": 1.35,
+      "group_count": 2,
+      "maximum_world_matrix_error": 3.2584136988589307e-07,
+      "largest_group_translation_m": 1.000000000000053,
+      "ordinary_transform_channels": [
+        "location",
+        "rotation_euler",
+        "scale"
+      ]
+    },
+    "Idle": {
+      "duration_seconds": 3.0,
+      "group_count": 2,
+      "maximum_world_matrix_error": 3.2584136988589307e-07,
+      "largest_group_translation_m": 3.2584136988589307e-07,
+      "ordinary_transform_channels": [
+        "location",
+        "rotation_euler",
+        "scale"
+      ]
+    },
+    "AbsorbHit": {
+      "duration_seconds": 0.42,
+      "group_count": 2,
+      "maximum_world_matrix_error": 3.2584136988589307e-07,
+      "largest_group_translation_m": 3.2584136988589307e-07,
+      "ordinary_transform_channels": [
+        "location",
+        "rotation_euler",
+        "scale"
+      ]
+    },
+    "Break": {
+      "duration_seconds": 0.85,
+      "group_count": 2,
+      "maximum_world_matrix_error": 0.00012612342834472656,
+      "largest_group_translation_m": 1.268778924382124,
+      "ordinary_transform_channels": [
+        "location",
+        "rotation_euler",
+        "scale"
+      ]
+    },
+    "Despawn": {
+      "duration_seconds": 0.65,
+      "group_count": 2,
+      "maximum_world_matrix_error": 3.6716461181640625e-05,
+      "largest_group_translation_m": 0.23221760869891245,
+      "ordinary_transform_channels": [
+        "location",
+        "rotation_euler",
+        "scale"
+      ]
+    }
+  },
+  "mesh_parts": 1,
+  "triangles": 12,
+  "matching_mesh_names": true,
+  "actual_pose_trajectories_verified": true,
+  "no_runtime_driver_dependency": true
+}

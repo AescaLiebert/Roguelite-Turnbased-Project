@@ -78,6 +78,8 @@ namespace FightingAllstar.Presentation.Content
                 RuntimeReady = true,
                 Id = character.DefinitionId,
                 CategoryId = character.ID,
+                MainPhase = character.MainPhase,
+                SubPhase = character.SubPhase,
                 SourceId = character.DefinitionId,
                 SourceRecord = 0,
                 DisplayName = character.FighterName,
@@ -221,7 +223,11 @@ namespace FightingAllstar.Presentation.Content
                 if (baseTier == null) return;
                 definition.UltimateCategory = baseTier.Category;
                 definition.UltimateTargetScope = baseTier.Effect?.Target ?? EffectTargetScope.SelectedEnemy;
-                definition.UltimateDamageAnimation = FirstDamageAnimation(baseTier.Effect);
+                // A Studio-owned Ultimate without shared card settings has no authored
+                // root animation. Its C0 Effect can retain a default Attack object, so
+                // inferring one here invents settings that the Studio definition omitted.
+                if (!card.StudioOwned)
+                    definition.UltimateDamageAnimation = FirstDamageAnimation(baseTier.Effect);
             }
         }
 

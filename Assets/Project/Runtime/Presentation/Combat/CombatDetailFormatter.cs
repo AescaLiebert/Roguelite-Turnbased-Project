@@ -58,7 +58,6 @@ namespace FightingAllstar.Presentation.Combat
         public string Keywords;
         public List<CombatStatusBadgeData> Statuses;
         public Sprite Icon;
-        public List<PassiveGate> Availability = new List<PassiveGate>();
     }
 
     /// <summary>
@@ -77,16 +76,18 @@ namespace FightingAllstar.Presentation.Combat
                 case ModifierTarget.Stat: label = CombatTextCatalog.StatName(modifier.ResolvedStat); break;
                 case ModifierTarget.StatBundle: label = "Stats"; break;
                 case ModifierTarget.AnyDamageDealt: label = "Damage dealt"; break;
+                case ModifierTarget.AttributeAdvantageDamageDealt: label = "Damage dealt with attribute advantage"; break;
                 case ModifierTarget.AnyDamageReceived: label = "Damage taken"; break;
                 case ModifierTarget.FamilyDamageDealt: label = DisplayLabel(modifier.ResolvedFamily.ToString()) + " damage dealt"; break;
                 case ModifierTarget.FamilyDamageReceived: label = DisplayLabel(modifier.ResolvedFamily.ToString()) + " damage taken"; break;
                 case ModifierTarget.UltimateDamageDealt: label = "Ultimate damage dealt"; break;
-                case ModifierTarget.FinalDamageReduction: label = "Damage reduction"; break;
-                case ModifierTarget.FlatDamageReduction: label = "Flat damage reduction"; break;
+                case ModifierTarget.FinalDamageReduction: label = "Actual final damage reduction"; break;
+                case ModifierTarget.FlatDamageReduction: label = "Damage reduction"; break;
                 default: label = DisplayLabel(target.ToString()); break;
             }
 
-            var value = modifier.ResolvedOperation == ModifierOperation.Flat
+            var value = modifier.ResolvedOperation == ModifierOperation.Flat &&
+                target != ModifierTarget.FlatDamageReduction && target != ModifierTarget.FinalDamageReduction
                 ? amount.ToString("+0;-0;0")
                 : (amount / 100d).ToString("+0.##;-0.##;0") + "%";
             return label + " " + value;
@@ -193,13 +194,13 @@ namespace FightingAllstar.Presentation.Combat
             var charName = character?.FighterName ?? owner?.Definition?.DisplayName ?? "Fighter";
             var title = charName + " Passive";
 
-            string sourceType = "Character passive";
+            string sourceType = "On-Field";
             if (!string.IsNullOrWhiteSpace(owner?.Definition?.PassiveSource?.SourceType))
                 sourceType = owner.Definition.PassiveSource.SourceType;
             else if (character != null && character.PassiveSourceType != PassiveSourceType.Unknown)
                 sourceType = CharacterPassiveMetadata.SourceTypeLabel(character.PassiveSourceType);
 
-            string restriction = string.Empty;
+            string restriction = "ALL";
             if (!string.IsNullOrWhiteSpace(owner?.Definition?.PassiveSource?.Restriction))
                 restriction = owner.Definition.PassiveSource.Restriction;
             else if (character != null && character.PassiveRestriction != PassiveRestriction.Unknown)
@@ -237,7 +238,7 @@ namespace FightingAllstar.Presentation.Combat
             }
 
             // Aura contributions are passive rules, not applied status effects.
-            // Their description, passive portrait and restriction icons carry this information.
+            // Their description carries their behavior; top-level metadata alone drives PassiveIcon condition badges.
             var wording = owner?.Definition?.PassiveSource?.Wording;
             rawDesc = PassiveDescriptionText.Format(rawDesc, owner?.Definition?.Passive, wording, owner?.ConstellationTier ?? 0);
 
@@ -245,18 +246,6 @@ namespace FightingAllstar.Presentation.Combat
             var keywordsExplanation = wording?.AutomaticKeywords == false ? wording.KeywordNotes ?? "" : BuildKeywordsExplanation(rawDesc, null, statuses);
 
             Sprite passiveIcon = character?.FighterPassive;
-            var passive = owner?.Definition?.Passive;
-            var availability = new List<PassiveGate>();
-            if (passive != null)
-            {
-                availability.AddRange(passive.Auras.Select(a => a.Gate).Concat(passive.Reactions.Select(r => r.Gate)).Concat(passive.Policies.Select(p => p.Gate)).Where(g => g != null).Select(g => g.Clone()));
-                if (passive.Support?.IsConfigured == true)
-                {
-                    availability.Add(new PassiveGate { Presence = passive.Support.Presence });
-                    if (passive.Support.SwirlStrengthBp != 0) availability.Add(new PassiveGate { Presence = passive.Support.SwirlPresence });
-                }
-            }
-
             return new PassiveDetailData
             {
                 Title = title,
@@ -266,8 +255,7 @@ namespace FightingAllstar.Presentation.Combat
                 FormattedDescription = highlightedDesc,
                 Keywords = keywordsExplanation,
                 Statuses = statuses,
-                Icon = passiveIcon,
-                Availability = availability
+                Icon = passiveIcon
             };
         }
 
@@ -300,10 +288,15 @@ namespace FightingAllstar.Presentation.Combat
         private static void AddEffectBadges(EffectDefinition root, Action<string, StatusPolarity, string> addBadge)
         {
             if (root == null || addBadge == null) return;
+            var steps = root.Sequence ?? new List<CardEffectStep>();
+            // Execution visits phases in this order, preserving source order within each phase.
+            foreach (var step in steps.Where(s => s?.Effect != null &&
+                (s.Timing == CardEffectTiming.BeforeAction || s.Timing == CardEffectTiming.Damaging)).OrderBy(s => s.Timing))
+                AddEffectBadge(step.Effect, addBadge);
             AddEffectBadge(root, addBadge);
-            if (root.Sequence == null) return;
-            foreach (var step in root.Sequence)
-                if (step?.Effect != null) AddEffectBadge(step.Effect, addBadge);
+            foreach (var step in steps.Where(s => s?.Effect != null &&
+                (s.Timing == CardEffectTiming.AfterDamage || s.Timing == CardEffectTiming.AfterAction)).OrderBy(s => s.Timing))
+                AddEffectBadge(step.Effect, addBadge);
         }
 
         private static void AddEffectBadge(EffectOperationDefinition effect, Action<string, StatusPolarity, string> addBadge)
@@ -358,7 +351,7 @@ namespace FightingAllstar.Presentation.Combat
             // Select art from the stat and direction, never from an unrelated recipe name.
             if (IsPlainStatRecipe(recipe))
             {
-                foreach (var modifier in recipe.Modifiers.Where(m => m != null))
+                foreach (var modifier in VisualModifiers(recipe.Modifiers))
                 {
                     var amount = modifier.ScaleByStatusPotency ? (long)modifier.PotencyCoefficientBp *
                         (potencyBp ?? recipe.DefaultPotencyBp) / 10000 : modifier.Amount;
@@ -457,6 +450,35 @@ namespace FightingAllstar.Presentation.Combat
             recipe.Tags?.Contains(CombatTags.Ignite) != true &&
             !(recipe.Id ?? "").Equals("status.debuff.ignite", StringComparison.OrdinalIgnoreCase);
 
+        private static IEnumerable<StatModifierDefinition> VisualModifiers(IEnumerable<StatModifierDefinition> modifiers)
+        {
+            foreach (var modifier in modifiers.Where(m => m != null))
+            {
+                if (modifier.ResolvedTarget != ModifierTarget.StatBundle || modifier.ResolvedBundle != StatBundleKind.BasicStats)
+                { yield return modifier; continue; }
+                foreach (var stat in new[] { StatId.Attack, StatId.Defense, StatId.MaxHealth })
+                {
+                    var visual = modifier.Clone();
+                    visual.Target = ModifierTarget.Stat; visual.SerializedTarget = -1;
+                    visual.Stat = stat; visual.SerializedStat = -1;
+                    visual.Operation = ModifierOperation.PercentOfBase; visual.SerializedOperation = -1;
+                    yield return visual;
+                }
+            }
+        }
+
+        /// <summary>Visual projections of one live Basic Stats status; all icons share its identity and lifetime.</summary>
+        public static List<CombatStatusBadgeData> BasicStatBundleIcons(StatusInstance status)
+        {
+            var result = new List<CombatStatusBadgeData>();
+            var recipe = status?.Recipe;
+            if (!IsPlainStatRecipe(recipe) || !recipe.Modifiers.Any(m => m?.ResolvedTarget == ModifierTarget.StatBundle &&
+                m.ResolvedBundle == StatBundleKind.BasicStats)) return result;
+            AddStatusRecipeBadge(recipe, (name, polarity, iconId) => result.Add(new CombatStatusBadgeData(name,
+                StatusVisualData.GetSprite(iconId, polarity), polarity)), status.PotencyBp);
+            return result;
+        }
+
         // Artwork IDs are stable asset identities. Player-facing stat names can be
         // normalized or reworded without changing which authored sprite is selected.
         private static string ModifierIconId(StatModifierDefinition modifier, long amount)
@@ -487,6 +509,7 @@ namespace FightingAllstar.Presentation.Combat
                         case StatBundleKind.HpRelated: return prefix + (increase ? "hp.related" : "hp-related");
                         default: return null;
                     }
+                case ModifierTarget.AttributeAdvantageDamageDealt:
                 case ModifierTarget.AnyDamageDealt: return increase ? "status.increase.damage-dealt" : null;
                 case ModifierTarget.AnyDamageReceived: return increase ? "status.increase.damage-taken" : "status.reduce.damage-taken";
                 case ModifierTarget.FlatDamageReduction:

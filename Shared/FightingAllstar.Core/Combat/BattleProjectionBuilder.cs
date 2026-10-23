@@ -116,6 +116,10 @@ namespace FightingAllstar.Core.Combat
             var privateCardDraw = battleEvent.Kind == BattleEventKind.CardDrawn && source != null && source.Side != recipientSide;
             return new BattleEventView
             {
+                ImpactBatchId = battleEvent.ImpactBatchId,
+                ImpactOriginId = battleEvent.ImpactOriginId,
+                SpreadBasisAmount = battleEvent.SpreadBasisAmount,
+                DamageFamily = battleEvent.DamageFamily.ToString(),
                 Entity = battleEvent.Entity == null ? null : BuildEntity(state, battleEvent.Entity, battleEvent.EntityRemainingDuration),
                 EntityId = battleEvent.EntityId,
                 EntityOwnerFighterId = battleEvent.EntityOwnerFighterId,
@@ -182,7 +186,8 @@ namespace FightingAllstar.Core.Combat
             return new BattleEntityView {
                 EntityId = entity.Id, DefinitionId = entity.Definition?.Id, OwnerFighterId = entity.OwnerFighterId,
                 MarkerStatusInstanceId = entity.MarkerStatusInstanceId, Name = entity.Definition?.NameKey,
-                Category = entity.Definition?.Category.ToString(), PresentationKey = entity.Definition?.PresentationKey,
+                Category = entity.Definition?.Category.ToString(), Placement = entity.Definition?.Placement.ToString(),
+                PresentationKey = entity.Definition?.PresentationKey,
                 Side = entity.Side.ToString(), SpawnOrder = entity.SpawnOrder,
                 RemainingDuration = remainingDuration ?? marker?.RemainingDuration ?? 0,
                 Capacity = entity.Capacity, MaximumCapacity = entity.MaximumCapacity

@@ -6,6 +6,11 @@ namespace FightingAllstar.Core.Combat
 {
     public static partial class BattleEngine
     {
+        private static EffectDefinition TriggeredImpactEffect(TriggeredElementalAttackDefinition attack) => new EffectDefinition {
+            Family = attack.ReceivedDamageCoefficientBp > 0 ? DamageFamily.ElementalReaction : DamageFamily.Normal,
+            DamageElement = attack.Element, Spread = attack.Spread?.Clone(), Attack = new DamageAttackDefinition {
+                HitCount = 1, Reaction = attack.Attack?.Reaction ?? HitReaction.Hit,
+                ReactionTiming = attack.Attack?.ReactionTiming ?? HitReactionTiming.LastHit } };
         private static void ResolveNaturalExpiryAttacks(BattleState state, List<StatusInstance> expired, DeterministicRandom rng)
         {
             var pending = new List<FighterState>();
@@ -54,6 +59,11 @@ namespace FightingAllstar.Core.Combat
             long parent, DeterministicRandom rng, List<FighterState> pendingDefeats,
             List<Action> deferredContacts = null, List<Action> deferredFreezes = null)
         {
+            var activeImpact = CurrentImpact(state, card.Id);
+            var ownsImpact = activeImpact == null;
+            var impact = activeImpact ?? new ActionResolutionContext { EventStart = state.Events.Count,
+                ImpactEventStart = state.Events.Count, HitIndex = 1 };
+            using var triggeredImpact = ownsImpact ? OpenImpact(state, impact, source, card, TriggeredImpactEffect(attack)) : null;
             if (target.Statuses.Instances.Exists(s => s.Recipe?.EvadeAttacks == true))
             {
                 AddEvent(state, BattleEventKind.AttackEvaded, source.Id, target.Id, card.Id, 0, "Evade");
@@ -86,6 +96,9 @@ namespace FightingAllstar.Core.Combat
             var evt = state.Events[state.Events.Count - 1];
             SetElementalFacts(evt, contact, card.Id);
             evt.DamageOrigin = ElementalDamageOrigin.TriggeredAttack;
+            if (impact.ImpactBatchId == 0) impact.ImpactBatchId = evt.Id;
+            RecordImpactDamage(impact, target, damage, evt);
+            SetImpactReaction(state, impact, target, evt);
             evt.DamageElement = attack.Element;
             evt.HealthAfter = target.Health;
             evt.ShieldAfter = target.Shield;
@@ -104,7 +117,7 @@ namespace FightingAllstar.Core.Combat
             void ResolveContactEffects()
             {
                 var childEventStart = state.Events.Count;
-                var context = new ElementalActionContext();
+                var context = impact.Elemental;
                 if (hitLanded && freezeBroken) QueueShatter(state, target, evt, context);
                 if (hitLanded) ResolvePendingShatters(state, source, card, context, pendingDefeats);
                 if (hitLanded && decision != null)
@@ -127,16 +140,29 @@ namespace FightingAllstar.Core.Combat
                 if (attack.SelfHealDamageBp > 0 && source.Health > 0)
                     TryApplyRecovery(state, source, source, (int)((long)contact.HealthDamage * attack.SelfHealDamageBp / 10000),
                         StatusSystem.GetEffectiveStats(source).MaxHealth, card.Id, "Retaliation recovery.");
-                long ownedHealthDamage = contact.HealthDamage;
-                for (var eventIndex = childEventStart; eventIndex < state.Events.Count; eventIndex++)
+                // Preserve each contact's support-healing receipt after its deferred reaction children settle.
+                impact.FinalImpactFollowUps.Add(() =>
                 {
-                    var item = state.Events[eventIndex];
-                    if (item.Kind == BattleEventKind.DamageApplied && item.CardId == card.Id && item.SourceId == source.Id)
-                        ownedHealthDamage += item.HealthLost;
-                }
-                HealLowestAllyFromDamage(state, source, ownedHealthDamage, card.Id);
+                    long ownedHealthDamage = contact.HealthDamage;
+                    var parents = new HashSet<long> { contact.ParentEventId };
+                    var end = state.Events.Count;
+                    for (var eventIndex = childEventStart; eventIndex < end; eventIndex++)
+                    {
+                        var item = state.Events[eventIndex];
+                        if (item.CardId != card.Id || !parents.Contains(item.ParentEventId)) continue;
+                        if (item.DamageOrigin == ElementalDamageOrigin.Spread) continue;
+                        parents.Add(item.Id);
+                        if (item.Kind == BattleEventKind.DamageApplied && item.SourceId == source.Id) ownedHealthDamage += item.HealthLost;
+                    }
+                    HealLowestAllyFromDamage(state, source, ownedHealthDamage, card.Id);
+                });
                 ResolvePendingShatters(state, source, card, context, pendingDefeats);
-                FlushEntityReactionFollowUps(state, rng, pendingDefeats);
+                if (ownsImpact)
+                {
+                    if (attack.Spread?.Timing == SpreadTiming.Normal) ResolveSpread(state, impact, impact.HitContacts.Values);
+                    ResolveFinalImpact(state, source, new List<FighterState> { target }, card, impact.Effect, rng, impact);
+                    foreach (var defeated in impact.PendingDefeats) if (!pendingDefeats.Contains(defeated)) pendingDefeats.Add(defeated);
+                }
                 if (deferredFreezes == null) ResolveDeferredFreezes(state, source, card, context);
                 else deferredFreezes.Add(() => ResolveDeferredFreezes(state, source, card, context));
                 if (target.Health <= 0 && !target.CannotDie && !pendingDefeats.Contains(target)) pendingDefeats.Add(target);

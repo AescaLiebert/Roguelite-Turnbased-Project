@@ -183,6 +183,8 @@ namespace FightingAllstar.Core.Studio
             if (n.Logic != ConditionLogic.Leaf) return;
             if (!StudioAuthoringCatalog.Conditions.Contains(n.Kind))
                 Error(result, "condition.unsupported", n.Id, "This condition is not enabled for Studio authoring.");
+            if (n.Kind == EffectConditionKind.ActionHitAttributeAdvantage)
+                Error(result, "condition.context", n.Id, "Action-hit outcomes belong to card sequence conditions after damage.");
             if (!Enum.IsDefined(typeof(ConditionSubject), n.Subject)) Error(result, "condition.subject", n.Id, "Unknown subject.");
             var value = n.Threshold;
             if (!string.IsNullOrEmpty(n.ThresholdParameterId))

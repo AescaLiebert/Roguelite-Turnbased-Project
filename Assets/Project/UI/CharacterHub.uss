@@ -8,7 +8,11 @@
 .hub-character-icon { flex-shrink: 0; margin-right: 16px; }
 .hub-identity-copy { flex-grow: 1; min-width: 0; }
 .hub-name { font-size: 54px; white-space: normal; }
-.hub-meta { font-size: 28px; color: rgb(110, 235, 204); white-space: normal; }
+.hub-meta { font-size: 20px; color: rgb(110, 235, 204); white-space: normal; }
+.hub-identity-tags { flex-direction: row; flex-wrap: wrap; min-width: 0; margin-top: 5px; }
+.hub-identity-tag { max-width: 100%; margin-right: 6px; margin-bottom: 5px; padding: 4px 8px; border-width: 1px; border-radius: 12px; font-size: 15px; white-space: normal; }
+.hub-phase-tag { border-color: rgb(71, 190, 173); background-color: rgba(21, 89, 87, .92); color: rgb(189, 255, 237); }
+.hub-trait-tag { border-color: rgb(78, 113, 153); background-color: rgba(20, 38, 60, .94); color: rgb(205, 220, 241); }
 .hub-progression { font-size: 24px; margin-top: 8px; color: rgb(176, 205, 234); white-space: normal; }
 .hub-details { flex-grow: 1; flex-basis: 0; min-width: 0; min-height: 0; padding: 24px 28px 24px 12px; }
 .hub-tabs { flex-direction: row; flex-shrink: 0; margin-bottom: 18px; }
@@ -68,7 +72,8 @@
 .compact-layout .hub-details { padding: 16px; }
 .compact-layout .hub-identity { left: 12px; bottom: 16px; padding: 12px; }
 .compact-layout .hub-name { font-size: 38px; }
-.compact-layout .hub-meta { font-size: 22px; }
+.compact-layout .hub-meta { font-size: 18px; }
+.compact-layout .hub-identity-tag { font-size: 12px; padding: 3px 6px; }
 .compact-layout .hub-progression { font-size: 20px; }
 .compact-layout .hub-tab { min-height: 52px; font-size: 20px; }
 .compact-layout .hub-tabs { margin-bottom: 12px; }

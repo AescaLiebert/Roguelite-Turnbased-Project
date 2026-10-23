@@ -8,6 +8,8 @@ namespace FightingAllstar.Core.Combat
     {
         private sealed class ElementalActionContext
         {
+            public bool DeferOutputs;
+            public readonly List<ElementalContactCommit> FinalOutputs = new List<ElementalContactCommit>();
             public readonly Dictionary<string, int> AmplificationByTarget = new Dictionary<string, int>(StringComparer.Ordinal);
             public readonly Dictionary<string, int> ConsumedStackCounts = new Dictionary<string, int>(StringComparer.Ordinal);
             public readonly HashSet<string> BonusTargets = new HashSet<string>(StringComparer.Ordinal);
@@ -145,7 +147,7 @@ namespace FightingAllstar.Core.Combat
                 ResolveSwirl(state, source, card, contact, resolution.Elemental, rng, pendingDefeats);
             ResolvePendingShatters(state, source, card, resolution.Elemental, pendingDefeats);
             resolution.Elemental.Pending.Clear();
-            FlushEntityReactionFollowUps(state, rng, pendingDefeats);
+            if (!resolution.Elemental.DeferOutputs) FlushEntityReactionFollowUps(state, rng, pendingDefeats);
         }
 
         // A successful attack breaks the shell once; the extra packet resolves after the root hit batch.
@@ -163,6 +165,7 @@ namespace FightingAllstar.Core.Combat
         private static void ResolvePendingShatters(BattleState state, FighterState source, CardState card,
             ElementalActionContext context, List<FighterState> pendingDefeats)
         {
+            if (context.DeferOutputs) return;
             if (context.PendingShatters.Count == 0) return;
             var pending = new List<ElementalContactCommit>(context.PendingShatters);
             context.PendingShatters.Clear();
@@ -188,6 +191,14 @@ namespace FightingAllstar.Core.Combat
                 removal.ElementalReactionStatusesAfter = contact.Target.ElementStatuses.ReactionStatuses.ConvertAll(s => s.Clone());
                 removal.ConsumedStatusInstanceIds.AddRange(decision.ConsumedInstanceIds);
             }
+            if (context.DeferOutputs && IsFinalElementalOutput(decision.Reaction.Id)) return;
+            EmitReactionTrigger(state, source, card, contact);
+        }
+
+        private static void EmitReactionTrigger(BattleState state, FighterState source, CardState card,
+            ElementalContactCommit contact)
+        {
+            var decision = contact.Decision;
             AddEvent(state, BattleEventKind.ElementalReactionTriggered, source.Id, contact.Target.Id, card.Id,
                 decision.Reaction.AmplificationBp, decision.Reaction.Id.ToString());
             var reaction = state.Events[state.Events.Count - 1];
@@ -199,6 +210,33 @@ namespace FightingAllstar.Core.Combat
             reaction.ConsumedStatusInstanceIds.AddRange(decision.ConsumedInstanceIds);
             if (decision.IncomingElement == ElementId.Electro || decision.Reaction.ExistingElement == ElementId.Electro)
                 QueueEntityReactionFollowUps(state, source, contact.Target, card.Id, reaction.Id);
+        }
+
+        private static bool IsFinalElementalOutput(ElementalReactionId id) =>
+            id == ElementalReactionId.Shatter || id == ElementalReactionId.Overload ||
+            id == ElementalReactionId.Superconduct || id == ElementalReactionId.ElectroCharged || id == ElementalReactionId.Burning;
+
+        private static void ResolveFinalElementalOutputs(BattleState state, FighterState source, CardState card,
+            ElementalActionContext context, List<FighterState> pendingDefeats, int hitCount)
+        {
+            context.DeferOutputs = false;
+            ResolvePendingShatters(state, source, card, context, pendingDefeats);
+            context.FinalOutputs.Sort((a, b) => {
+                var parent = a.ParentEventId.CompareTo(b.ParentEventId);
+                if (parent != 0) return parent;
+                var slot = a.Target.FormationSlot.CompareTo(b.Target.FormationSlot);
+                return slot != 0 ? slot : a.Decision.Reaction.Id.CompareTo(b.Decision.Reaction.Id);
+            });
+            foreach (var contact in context.FinalOutputs)
+            {
+                contact.HitIndex = contact.HitCount = Math.Max(1, hitCount);
+                if (contact.ReactionEventId == 0) EmitReactionTrigger(state, source, card, contact);
+                ResolveReactionOutput(state, source, card, contact, context, pendingDefeats);
+            }
+            context.FinalOutputs.Clear();
+            // Damage children can break existing shells, but cannot generate another attack or Spread.
+            while (context.PendingShatters.Count > 0)
+                ResolvePendingShatters(state, source, card, context, pendingDefeats);
         }
 
         private static void ResolveOverload(BattleState state, FighterState source, CardState card,

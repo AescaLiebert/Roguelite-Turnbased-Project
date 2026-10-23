@@ -16,6 +16,8 @@ MonoBehaviour:
   runtimeReady: 1
   familyId: family.saisyu
   seriesId: series.kof
+  mainPhase: 2
+  subPhase: 1
   role: 
   traitIds:
   - trait.fire-elements
@@ -30,7 +32,7 @@ MonoBehaviour:
   passiveRestriction: 0
   passiveDefinition: {fileID: 11400000, guid: 2c23ef85cfe71174f86767e8d10f9893, type: 2}
   studioSchema: 1
-  studioMetadataJson: "{\"CategoryId\":9103,\"SchemaVersion\":1,\"RuntimeReady\":true,\"Id\":\"fighter.pre-release.saisyu95\",\"SourceId\":\"pre-release-character.csv#row-4\",\"SourceRecord\":4,\"DisplayName\":\"Saisyu95\",\"FamilyId\":\"family.saisyu\",\"Role\":\"\",\"SeriesId\":\"series.kof\",\"AttributeId\":\"attribute.blue\",\"RarityId\":\"rarity.ssr\",\"TraitIds\":[\"trait.fire-elements\",\"trait.japan\",\"trait.series-kof\",\"trait.male\"],\"BaseStats\":{\"Attack\":540,\"Defense\":300,\"MaxHealth\":6000,\"CombatClass\":3590,\"HasDerivedCombatClass\":false,\"CombatClassReferenceValue\":0,\"CombatClassFlatBonus\":0,\"CombatClassReferenceScore\":0,\"CombatClassGrowthScore\":0,\"PierceBp\":500,\"ResistanceBp\":3000,\"RegenerationBp\":2000,\"CritChanceBp\":4500,\"CritDamageBp\":14500,\"CritResistanceBp\":500,\"CritDefenseBp\":1500,\"RecoveryBp\":10000,\"BlockChanceBp\":0,\"BlockPowerBp\":0,\"LifeStealBp\":700,\"EvadeBp\":0,\"PerceptionBp\":10000,\"ControlBp\":10000,\"AvoidanceBp\":10000,\"ReflectDamageBp\":0,\"DamageOverTimeDealtBp\":0,\"DamageDealtBp\":0,\"AdditionalDamageDealtBp\":0,\"ElementalModifiers\":[]},\"StatGrowth\":{\"AttackBp\":100,\"DefenseBp\":100,\"HealthBp\":100,\"CombatClassBp\":0},\"ArtifactLoadout\":[],\"Skills\":[],\"PassiveId\":\"fighter.pre-release.saisyu95.passive\",\"PassiveSource\":{\"SourceType\":\"\",\"Description\":\"\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E40\u0E25\u0E37\u0E2D\u0E14\u0E40\u0E2B\u0E25\u0E37\u0E2D\u0E15\u0E48\u0E33\u0E01\u0E27\u0E48\u0E32
+  studioMetadataJson: "{\"CategoryId\":2004,\"MainPhase\":2,\"SubPhase\":1,\"SchemaVersion\":1,\"RuntimeReady\":true,\"Id\":\"fighter.pre-release.saisyu95\",\"SourceId\":\"pre-release-character.csv#row-4\",\"SourceRecord\":4,\"DisplayName\":\"Saisyu95\",\"FamilyId\":\"family.saisyu\",\"Role\":\"\",\"SeriesId\":\"series.kof\",\"AttributeId\":\"attribute.blue\",\"RarityId\":\"rarity.ssr\",\"TraitIds\":[\"trait.fire-elements\",\"trait.japan\",\"trait.series-kof\",\"trait.male\"],\"BaseStats\":{\"Attack\":540,\"Defense\":300,\"MaxHealth\":6000,\"CombatClass\":3590,\"HasDerivedCombatClass\":false,\"CombatClassReferenceValue\":0,\"CombatClassFlatBonus\":0,\"CombatClassReferenceScore\":0,\"CombatClassGrowthScore\":0,\"PierceBp\":500,\"ResistanceBp\":3000,\"RegenerationBp\":2000,\"CritChanceBp\":4500,\"CritDamageBp\":14500,\"CritResistanceBp\":500,\"CritDefenseBp\":1500,\"RecoveryBp\":10000,\"BlockChanceBp\":0,\"BlockPowerBp\":0,\"LifeStealBp\":700,\"EvadeBp\":0,\"PerceptionBp\":10000,\"ControlBp\":10000,\"AvoidanceBp\":10000,\"ReflectDamageBp\":0,\"DamageOverTimeDealtBp\":0,\"DamageDealtBp\":0,\"AdditionalDamageDealtBp\":0,\"ElementalModifiers\":[]},\"StatGrowth\":{\"AttackBp\":100,\"DefenseBp\":100,\"HealthBp\":100,\"CombatClassBp\":0},\"ArtifactLoadout\":[],\"Skills\":[],\"PassiveId\":\"fighter.pre-release.saisyu95.passive\",\"PassiveSource\":{\"SourceType\":\"\",\"Description\":\"\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E40\u0E25\u0E37\u0E2D\u0E14\u0E40\u0E2B\u0E25\u0E37\u0E2D\u0E15\u0E48\u0E33\u0E01\u0E27\u0E48\u0E32
     50% \u0E08\u0E30\u0E21\u0E2D\u0E1A\u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E40\u0E1C\u0E32\u0E44\u0E2B\u0E21\u0E49\u0E43\u0E2B\u0E49\u0E28\u0E31\u0E15\u0E23\u0E39
     2 \u0E2D\u0E31\u0E19 3 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19 \u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E17\u0E33\u0E44\u0E14\u0E49\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E02\u0E36\u0E49\u0E19
     20%\",\"Restriction\":\"\",\"Provenance\":\"ArtDirection/Character Database/Pre-Release-Character.csv\",\"Wording\":null},\"Passive\":null,\"HolyRelicSource\":null,\"ReviewNotes\":[\"Source:
@@ -83,7 +85,7 @@ MonoBehaviour:
     value\",\"Color\":\"#FFD580\",\"Bold\":true,\"Italic\":false}],\"Snippets\":[{\"Id\":\"snippet.opening-gauge\",\"Name\":\"\",\"Category\":\"Wording\",\"UsageNotes\":\"\",\"Revision\":1,\"Inputs\":[{\"Id\":\"amount\",\"Kind\":0},{\"Id\":\"resource\",\"Kind\":1}],\"Templates\":[{\"Locale\":\"en\",\"Text\":\"At
     battle start, active allies gain {{value:$amount|integer}} {{term:$resource}}.\"},{\"Locale\":\"th\",\"Text\":\"\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E40\u0E23\u0E34\u0E48\u0E21\u0E15\u0E48\u0E2D\u0E2A\u0E39\u0E49
     \u0E40\u0E1E\u0E34\u0E48\u0E21{{term:$resource}} {{value:$amount|integer}} \u0E08\u0E38\u0E14\u0E43\u0E2B\u0E49\u0E1E\u0E31\u0E19\u0E18\u0E21\u0E34\u0E15\u0E23\u0E17\u0E35\u0E48\u0E2D\u0E22\u0E39\u0E48\u0E43\u0E19\u0E2A\u0E19\u0E32\u0E21\u0E41\u0E25\u0E30\u0E22\u0E31\u0E07\u0E21\u0E35\u0E0A\u0E35\u0E27\u0E34\u0E15\"}]}]}"
-  id: 9103
+  id: 2004
   fighterName: Saisyu95
   fighterPic: {fileID: 21300000, guid: 2c0d2656af1a74549abe7eb061879523, type: 3}
   fighterIcon: {fileID: 21300000, guid: 1b2a11075b79b1943b8717abb3ccd524, type: 3}

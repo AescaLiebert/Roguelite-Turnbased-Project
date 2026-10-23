@@ -23,6 +23,20 @@ namespace FightingAllstar.Presentation.Combat
         private readonly List<BattleEvent> _executionEvents = new List<BattleEvent>();
         private HitReaction _actionFramingReaction;
         private BattleEvent _pendingActionMotion;
+        private List<string> _actionFeedbackTargets;
+
+        private static List<string> SnapshotActionFeedbackTargets(IReadOnlyList<BattleEvent> events, int start)
+        {
+            var ids = new List<string>(events[start].TargetIds ?? new List<string>());
+            for (var i = start + 1; i < events.Count; i++)
+            {
+                var fact = events[i];
+                if (fact.Kind == BattleEventKind.ActionCompleted || fact.Kind == BattleEventKind.CounterEnded ||
+                    fact.Kind == BattleEventKind.CardPlayed || fact.Kind == BattleEventKind.CounterStarted) break;
+                if (fact.Kind == BattleEventKind.DamageApplied && !string.IsNullOrEmpty(fact.TargetId) && !ids.Contains(fact.TargetId)) ids.Add(fact.TargetId);
+            }
+            return ids;
+        }
         private readonly Stack<BattlePresentationPhase> _entityPhaseStack = new Stack<BattlePresentationPhase>();
 
         private static HitReaction SnapshotActionReaction(IReadOnlyList<BattleEvent> events, int start)
@@ -441,6 +455,7 @@ namespace FightingAllstar.Presentation.Combat
         private IEnumerator PresentFeedbackBatch(IReadOnlyList<BattleEvent> batch)
         {
             var impacts = new List<BattleEvent>();
+            var spreadOrigins = new HashSet<string>();
             var hitCount = 1;
             var visible = false;
             foreach (var item in batch)
@@ -453,6 +468,12 @@ namespace FightingAllstar.Presentation.Combat
                     RefreshCardAvailability(item.TargetId);
                 switch (item.Kind)
                 {
+                    case BattleEventKind.EntityAbsorbedDamage:
+                        StartCoroutine(_stage.Entities.Absorb(item));
+                        break;
+                    case BattleEventKind.EntityRemoved:
+                        StartCoroutine(_stage.Entities.Remove(item));
+                        break;
                     case BattleEventKind.ElementStatusApplied:
                         visible = true;
                         FloatText(item.TargetId, item.DamageElement.ToString(), "status", element: item.DamageElement, styleSourceId: item.SourceId);
@@ -466,6 +487,8 @@ namespace FightingAllstar.Presentation.Combat
                         StartCoroutine(PresentReactionFeedback(item));
                         break;
                     case BattleEventKind.DamageApplied:
+                        if (item.DamageOrigin == ElementalDamageOrigin.Spread && spreadOrigins.Add(item.ImpactOriginId ?? item.TargetId))
+                            StartCoroutine(_stage.SpreadBurst(item.ImpactOriginId, item.Message == "Final Spread"));
                         hitCount = Mathf.Max(hitCount, item.HitCount);
                         visible = true;
                         FloatText(item.TargetId, item.WasEndured ? "Patience" :
@@ -540,6 +563,7 @@ namespace FightingAllstar.Presentation.Combat
             var action = _pendingActionMotion;
             _pendingActionMotion = null;
             if (action == null) yield break;
+            _stage.ReserveImpactTargets(action.SourceId, _actionFeedbackTargets, _actionFramingReaction);
             if (_profilePlayback?.CanPlay(action) == true) { yield return _profilePlayback.BeginAction(action); yield break; }
             var targetIds = action.TargetIds != null && action.TargetIds.Count > 0
                 ? action.TargetIds : new List<string> { action.TargetId };
@@ -583,7 +607,6 @@ namespace FightingAllstar.Presentation.Combat
                     yield break;
                 case BattleEventKind.EntityAbsorbedDamage:
                     BattlePlaybackState.Apply(_displayState, item);
-                    FloatText(item.TargetId, "SCREEN  −" + item.EntityAbsorbedAmount.ToString("N0"), "shield");
                     yield return _stage.Entities.Absorb(item);
                     yield break;
                 case BattleEventKind.EntityRemoved:

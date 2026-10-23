@@ -64,6 +64,8 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             if (c?.Kind != PassiveCommandKind.ExecuteEffect) return Humanize(c?.Kind.ToString()) + " " + Amount(node.AmountParameterId, c?.Amount ?? 0) + " " + DisplayChoice(c?.CounterKey);
             var op = c.Effect;
             if (op == null) return "Choose an operation";
+            if (op.Kind == CardEffectOperationKind.ReduceCurrentDamage)
+                return "Reduce current damage " + Amount(node.AmountParameterId, op.Magnitude, true) + " · qualifying hit only";
             var detail = op.Kind == CardEffectOperationKind.Heal ? Amount(node.CoefficientParameterId, op.Value?.CoefficientBp ?? 0, true) + " of " + Humanize(op.Value?.Source.ToString()) :
                 op.Kind == CardEffectOperationKind.Damage ? Amount(node.CoefficientParameterId, op.Damage?.CoefficientBp ?? 0, true) + " " + Humanize(op.Damage?.Scaling.ToString()) :
                 op.Kind == CardEffectOperationKind.ApplyStatus ? Amount(node.AmountParameterId, op.Status?.StackCount ?? 1) + " layers of " + DisplayChoice(op.Status?.InlineRecipe?.Id ?? op.Status?.StatusRecipeId) :
@@ -233,6 +235,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 {
                     ChoiceControl(_inspector, "Trigger", StudioAuthoringCatalog.Triggers.Select(t => t.ToString()).ToList(), rule.Trigger.ToString(), v => rule.Trigger = (PassiveEventKind)Enum.Parse(typeof(PassiveEventKind), v), true);
                     if (rule.Trigger == PassiveEventKind.BeforeDamage) Body(_inspector, "Calculation stage · fixed modifiers affect this hit only. Critical/blocked outcomes are not known yet.", "studio-subtle");
+                    if (rule.Trigger == PassiveEventKind.BeforeDamageCommit) Body(_inspector, "Block and critical results are known. Current-damage reduction affects this hit before shield and HP loss.", "studio-subtle");
                 }
                 Section(_inspector, "FREQUENCY");
                 var frequency = new VisualElement(); _inspector.Add(frequency);

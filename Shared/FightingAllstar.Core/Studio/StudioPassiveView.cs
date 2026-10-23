@@ -20,7 +20,7 @@ namespace FightingAllstar.Core.Studio
     {
         private static string Words(object value) => Regex.Replace(value?.ToString() ?? "", "([a-z])([A-Z])", "$1 $2");
         public static string Availability(PassiveGate gate) => gate == null ? "Missing availability" :
-            (gate.Presence == PassivePresence.LivingActive ? "On-Field" : gate.Presence == PassivePresence.LivingReserve ? "Off-Field" : "On-Field & Off-Field") +
+            (gate.Presence == PassivePresence.LivingActive ? "On-Field" : gate.Presence == PassivePresence.LivingReserve ? "Off-Field" : "Both positions") +
             " · " + (gate.Modes == BattleModeMask.PvP ? "PVP" : gate.Modes == BattleModeMask.PvE ? "PVE" : "ALL") +
             (gate.MinimumTier == 0 && gate.MaximumTier == 5 ? "" : " · C" + gate.MinimumTier + "–C" + gate.MaximumTier);
         public static string AvailabilitySummary(StudioDocument document)
@@ -50,8 +50,8 @@ namespace FightingAllstar.Core.Studio
             var label = target == ModifierTarget.Stat ? Words(modifier.ResolvedStat) :
                 target == ModifierTarget.StatBundle ? Words(modifier.ResolvedBundle) + " bundle" :
                 target == ModifierTarget.FamilyDamageDealt ? Words(modifier.ResolvedFamily) + " damage dealt" :
-                target == ModifierTarget.FamilyDamageReceived ? Words(modifier.ResolvedFamily) + " damage received" : Words(target);
-            var flat = target == ModifierTarget.FlatDamageReduction || target == ModifierTarget.Stat && modifier.ResolvedOperation == ModifierOperation.Flat;
+                target == ModifierTarget.FamilyDamageReceived ? Words(modifier.ResolvedFamily) + " damage received" : ModifierTargetDisplay.Name(target);
+            var flat = target == ModifierTarget.Stat && modifier.ResolvedOperation == ModifierOperation.Flat;
             var amount = flat ? modifier.Amount.ToString(System.Globalization.CultureInfo.InvariantCulture) :
                 (modifier.Amount / 100m).ToString("0.##", System.Globalization.CultureInfo.InvariantCulture) + "%";
             return label + " · " + (target == ModifierTarget.Stat ? Words(modifier.ResolvedOperation) + " · " : "") +
@@ -61,6 +61,7 @@ namespace FightingAllstar.Core.Studio
         {
             var s = rule.Settings;
             var when = Words(rule.Trigger) + (rule.Trigger == PassiveEventKind.BeforeDamage ? " · synchronous calculation modifiers only" : "") +
+                (rule.Trigger == PassiveEventKind.BeforeDamageCommit ? " · current hit before shield / HP loss" : "") +
                 (rule.Trigger == PassiveEventKind.DamageResolved ? " · " + Words(s.DamageTiming) : "") +
                 (s.RequireCritical ? " · critical required" : "") + (s.RequireBlocked ? " · blocked required" : "") +
                 (s.RequireGaugeLoss ? " · gauge loss" : "") + (!string.IsNullOrEmpty(s.EventStatusRecipeId) ? " · " + s.EventStatusRecipeId : "") +
@@ -73,19 +74,29 @@ namespace FightingAllstar.Core.Studio
                 (rule.RuntimeVersion == 0 ? "Native receipts preserved; advanced frequency controls unavailable" :
                 (s.LimitScope == PassiveLimitScope.None ? "No activation limit" : s.MaximumActivations + " per " + Words(s.LimitScope)) + " · cooldown " + s.CooldownOwnerTurns + " owner turns") };
         }
+        private static string RosterRequirementSummary(PassiveAuraDefinition aura)
+        {
+            var requirement = aura.RosterRequirement;
+            if (!aura.RequireRoster || requirement == null) return "";
+            var filter = requirement.RosterFilter;
+            var ids = new[] { filter?.FamilyId, filter?.TraitId, filter?.SeriesId, filter?.AttributeId }.Where(id => !string.IsNullOrEmpty(id));
+            return " · " + (requirement.Negate ? "fewer than " : "at least ") + requirement.Threshold + " " + Words(filter?.Relation) +
+                " matching " + string.Join(", ", ids) + (filter?.IncludeReserve == true ? " (including reserve)" : " (on-field)") +
+                (requirement.InitialRoster ? " · initial roster" : " · living roster");
+        }
         public static List<StudioPassiveMechanicView> Mechanics(StudioDocument document)
         {
             var output = new List<StudioPassiveMechanicView>(); var passive = document.EditingCharacter?.Passive;
             foreach (var rule in document.Rules)
             {
                 var view = Rule(rule);
-                output.Add(new StudioPassiveMechanicView { Id = rule.Id, Name = rule.Name, Enabled = rule.Enabled, Kind = rule.Trigger == PassiveEventKind.BeforeDamage ? "Calculation rule" : "Event rule", Availability = view.Availability,
+                output.Add(new StudioPassiveMechanicView { Id = rule.Id, Name = rule.Name, Enabled = rule.Enabled, Kind = rule.Trigger == PassiveEventKind.BeforeDamage || rule.Trigger == PassiveEventKind.BeforeDamageCommit ? "Calculation rule" : "Event rule", Availability = view.Availability,
                     Summary = view.When + " · " + view.Who, State = (rule.Enabled ? "" : "Disabled · ") + (rule.RuntimeVersion == 0 ? "Editable · native receipt semantics" : "Supported") });
             }
             if (passive == null) return output;
             foreach (var aura in passive.Auras)
                 output.Add(new StudioPassiveMechanicView { Id = aura.Id, Name = aura.Modifiers.Count == 0 ? "Continuous modifiers" : Modifier(aura.Modifiers[0]), Kind = "Continuous rule", Availability = Availability(aura.Gate),
-                    Summary = "While available → " + Words(aura.Targets.Relation) + " " + aura.Targets.AttributeId + " · " + string.Join(", ", aura.Modifiers.Select(Modifier)), State = "Supported" });
+                    Summary = "While available" + RosterRequirementSummary(aura) + " → " + Words(aura.Targets.Relation) + " " + aura.Targets.AttributeId + " · " + string.Join(", ", aura.Modifiers.Select(Modifier)), State = "Supported" });
             foreach (var reaction in passive.Reactions.Where(r => !document.ReplacedNativeReactionIds.Contains(r.Id)))
                 output.Add(new StudioPassiveMechanicView { Id = reaction.Id, Name = reaction.Id, Kind = "Compatibility event", Availability = Availability(reaction.Gate),
                     Summary = Words(reaction.Trigger), State = "Read-only · " + (document.CompatibilityReasons.TryGetValue(reaction.Id, out var reason) ? reason : "unsupported import timing or program") });

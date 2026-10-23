@@ -1,0 +1,29 @@
+{
+  "stage": "Step 6 rigid assembly, localized impact and removal presentation",
+  "timing_policy": "Starting values. Spawn must become readable by 0.8 s and settle before 1.35 s; hit must not move the wall or wait on the combat resolver. Review both team cameras and replacement/Skip interruptions. Shorten holds if assembly feels delayed; reduce rotations if ornaments obscure the formation.",
+  "fps": 100,
+  "root": "JadeScreenRig",
+  "controller": "MotionClock",
+  "source_collection": "Export_Textured_JadeScreen",
+  "export_collection": "Export_Animated_JadeScreen",
+  "clips": {
+    "Spawn": {"duration": 1.35, "loop": false},
+    "Idle": {"duration": 3.0, "loop": true},
+    "AbsorbHit": {"duration": 0.42, "loop": false},
+    "Break": {"duration": 0.85, "loop": false},
+    "Despawn": {"duration": 0.65, "loop": false}
+  },
+  "markers": {
+    "assembly_begins": 0.35,
+    "gold_burst": 0.35,
+    "architecture_readable": 0.8,
+    "stable": 1.35
+  },
+  "runtime_shader_contract": {
+    "Spawn": "The runtime drives veil reveal, whole-entity visibility and one bounded gold pulse; authored transforms assemble rigid parts.",
+    "Idle": "All geometry is stationary. Any pulse is shader-only and optional.",
+    "AbsorbHit": "All geometry is stationary. Runtime drives a localized veil UV hit ring and a short gold pulse.",
+    "Break": "Existing rigid groups release outward and down while runtime fades visibility. No second wall or alternate full-mesh representation.",
+    "Despawn": "Existing rigid groups settle slightly downward while runtime fades visibility."
+  }
+}

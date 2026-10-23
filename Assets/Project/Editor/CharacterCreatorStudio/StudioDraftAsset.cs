@@ -79,6 +79,10 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                     throw new InvalidOperationException(string.Join("\n", diagnostics));
                 library = SnapshotJson.Deserialize<DescriptionLibrary>(asset.LibraryJson);
                 if (library == null) throw new InvalidOperationException("Description library is missing; source was preserved.");
+                var upgraded = StudioPassiveEditing.UpgradeChizuruBlockReduction(document);
+                if (StudioPassiveEditing.UpgradeClarkRalfAttack(document)) upgraded = true;
+                if (upgraded)
+                    asset.DocumentJson = SnapshotJson.Serialize(document);
                 return true;
             }
             catch (Exception exception) { error = exception.Message; return false; }

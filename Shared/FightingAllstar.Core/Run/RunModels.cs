@@ -77,22 +77,24 @@ namespace FightingAllstar.Core.Run
         public string SeriesId;
         public int Phase;
         public int SubPhase;
-        public static readonly string[] PhaseNames = { "WIP-Phase", "Pre-Release", "Official-Release", "Season2", "Season3", "Season4", "MidGame", "LateGame", "META" };
-        public static readonly string[] SubPhaseNames = { "Launch", "Begin", "Middle", "Late", "META" };
+        public static readonly string[] PhaseNames = CharacterPhaseRules.MainPhaseNames;
+        public static readonly string[] SubPhaseNames = CharacterPhaseRules.SubPhaseNames;
 
         public bool Accepts(CharacterDefinition character) => character != null &&
             (string.IsNullOrEmpty(SeriesId) || string.Equals(NormalizeSeriesId(SeriesId), NormalizeSeriesId(character.SeriesId), StringComparison.OrdinalIgnoreCase)) &&
-            (Phase == 0 || IncludesCategory(character.CategoryId)) &&
+            (Phase == 0 || IncludesCharacter(character)) &&
             (EligibleCharacterIds == null || EligibleCharacterIds.Count == 0 || EligibleCharacterIds.Contains(character.Id));
 
         // IDs encode phase / sub-phase / character index. The chosen stage is an inclusive
         // release cutoff, so every earlier phase and sub-phase remains eligible.
-        private bool IncludesCategory(int categoryId)
+        private bool IncludesCharacter(CharacterDefinition character)
         {
-            if (categoryId < 1000 || categoryId > 9499) return false;
-            var phase = categoryId / 1000;
-            var subPhase = categoryId / 100 % 10;
-            return subPhase <= 4 && (phase < Phase || phase == Phase && subPhase <= SubPhase);
+            var mainPhase = CharacterPhaseRules.ResolveMainPhase(character.MainPhase, character.CategoryId);
+            var subPhase = CharacterPhaseRules.ResolveSubPhase(character.SubPhase, character.CategoryId);
+            var phaseCode = (int)mainPhase;
+            var subPhaseCode = CharacterPhaseRules.SubPhaseCode(subPhase);
+            if (phaseCode < 1 || subPhaseCode < 0) return false;
+            return phaseCode < Phase || phaseCode == Phase && subPhaseCode <= SubPhase;
         }
 
         public static string SeriesDisplayName(string seriesId)

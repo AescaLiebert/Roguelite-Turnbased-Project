@@ -16,6 +16,8 @@ MonoBehaviour:
   runtimeReady: 1
   familyId: family.mature96
   seriesId: series.kof
+  mainPhase: 2
+  subPhase: 2
   role: 
   traitIds:
   - trait.women
@@ -30,7 +32,7 @@ MonoBehaviour:
   passiveRestriction: 0
   passiveDefinition: {fileID: 11400000, guid: 5d7b9a42d1466a14fb858e9b83d8275a, type: 2}
   studioSchema: 1
-  studioMetadataJson: "{\"CategoryId\":9113,\"SchemaVersion\":1,\"RuntimeReady\":true,\"Id\":\"fighter.pre-release.mature96\",\"SourceId\":\"pre-release-character.csv#row-14\",\"SourceRecord\":14,\"DisplayName\":\"Mature96\",\"FamilyId\":\"family.mature96\",\"Role\":\"\",\"SeriesId\":\"series.kof\",\"AttributeId\":\"attribute.yellow\",\"RarityId\":\"rarity.ssr\",\"TraitIds\":[\"trait.women\",\"trait.series-kof\",\"trait.orochi-blood\",\"trait.rival-team\"],\"BaseStats\":{\"Attack\":570,\"Defense\":375,\"MaxHealth\":6500,\"CombatClass\":3990,\"HasDerivedCombatClass\":false,\"CombatClassReferenceValue\":0,\"CombatClassFlatBonus\":0,\"CombatClassReferenceScore\":0,\"CombatClassGrowthScore\":0,\"PierceBp\":5000,\"ResistanceBp\":500,\"RegenerationBp\":1000,\"CritChanceBp\":5000,\"CritDamageBp\":15000,\"CritResistanceBp\":2000,\"CritDefenseBp\":1500,\"RecoveryBp\":11000,\"BlockChanceBp\":0,\"BlockPowerBp\":0,\"LifeStealBp\":1500,\"EvadeBp\":0,\"PerceptionBp\":10000,\"ControlBp\":10000,\"AvoidanceBp\":10000,\"ReflectDamageBp\":0,\"DamageOverTimeDealtBp\":0,\"DamageDealtBp\":0,\"AdditionalDamageDealtBp\":0,\"ElementalModifiers\":[]},\"StatGrowth\":{\"AttackBp\":100,\"DefenseBp\":100,\"HealthBp\":100,\"CombatClassBp\":0},\"ArtifactLoadout\":[],\"Skills\":[],\"PassiveId\":\"fighter.pre-release.mature96.passive\",\"PassiveSource\":{\"SourceType\":\"\",\"Description\":\"\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E08\u0E31\u0E14\u0E1E\u0E23\u0E49\u0E2D\u0E21
+  studioMetadataJson: "{\"CategoryId\":2114,\"MainPhase\":2,\"SubPhase\":2,\"SchemaVersion\":1,\"RuntimeReady\":true,\"Id\":\"fighter.pre-release.mature96\",\"SourceId\":\"pre-release-character.csv#row-14\",\"SourceRecord\":14,\"DisplayName\":\"Mature96\",\"FamilyId\":\"family.mature96\",\"Role\":\"\",\"SeriesId\":\"series.kof\",\"AttributeId\":\"attribute.yellow\",\"RarityId\":\"rarity.ssr\",\"TraitIds\":[\"trait.women\",\"trait.series-kof\",\"trait.orochi-blood\",\"trait.rival-team\"],\"BaseStats\":{\"Attack\":570,\"Defense\":375,\"MaxHealth\":6500,\"CombatClass\":3990,\"HasDerivedCombatClass\":false,\"CombatClassReferenceValue\":0,\"CombatClassFlatBonus\":0,\"CombatClassReferenceScore\":0,\"CombatClassGrowthScore\":0,\"PierceBp\":5000,\"ResistanceBp\":500,\"RegenerationBp\":1000,\"CritChanceBp\":5000,\"CritDamageBp\":15000,\"CritResistanceBp\":2000,\"CritDefenseBp\":1500,\"RecoveryBp\":11000,\"BlockChanceBp\":0,\"BlockPowerBp\":0,\"LifeStealBp\":1500,\"EvadeBp\":0,\"PerceptionBp\":10000,\"ControlBp\":10000,\"AvoidanceBp\":10000,\"ReflectDamageBp\":0,\"DamageOverTimeDealtBp\":0,\"DamageDealtBp\":0,\"AdditionalDamageDealtBp\":0,\"ElementalModifiers\":[]},\"StatGrowth\":{\"AttackBp\":100,\"DefenseBp\":100,\"HealthBp\":100,\"CombatClassBp\":0},\"ArtifactLoadout\":[],\"Skills\":[],\"PassiveId\":\"fighter.pre-release.mature96.passive\",\"PassiveSource\":{\"SourceType\":\"\",\"Description\":\"\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E08\u0E31\u0E14\u0E1E\u0E23\u0E49\u0E2D\u0E21
     \\\"\u0E44\u0E27\u0E0A\u0E4C\\\" \u0E40\u0E1E\u0E34\u0E48\u0E21\u0E2D\u0E31\u0E15\u0E23\u0E32\u0E14\u0E39\u0E14\u0E40\u0E25\u0E37\u0E2D\u0E14
     20% \u0E40\u0E40\u0E25\u0E30\u0E2D\u0E31\u0E19\u0E15\u0E34\u0E08\u0E30\u0E15\u0E34\u0E14\u0E04\u0E23\u0E34
     100%\",\"Restriction\":\"\",\"Provenance\":\"ArtDirection/Character Database/Pre-Release-Character.csv\",\"Wording\":null},\"Passive\":null,\"HolyRelicSource\":null,\"ReviewNotes\":[\"Source:
@@ -84,7 +86,7 @@ MonoBehaviour:
     value\",\"Color\":\"#FFD580\",\"Bold\":true,\"Italic\":false}],\"Snippets\":[{\"Id\":\"snippet.opening-gauge\",\"Name\":\"\",\"Category\":\"Wording\",\"UsageNotes\":\"\",\"Revision\":1,\"Inputs\":[{\"Id\":\"amount\",\"Kind\":0},{\"Id\":\"resource\",\"Kind\":1}],\"Templates\":[{\"Locale\":\"en\",\"Text\":\"At
     battle start, active allies gain {{value:$amount|integer}} {{term:$resource}}.\"},{\"Locale\":\"th\",\"Text\":\"\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E40\u0E23\u0E34\u0E48\u0E21\u0E15\u0E48\u0E2D\u0E2A\u0E39\u0E49
     \u0E40\u0E1E\u0E34\u0E48\u0E21{{term:$resource}} {{value:$amount|integer}} \u0E08\u0E38\u0E14\u0E43\u0E2B\u0E49\u0E1E\u0E31\u0E19\u0E18\u0E21\u0E34\u0E15\u0E23\u0E17\u0E35\u0E48\u0E2D\u0E22\u0E39\u0E48\u0E43\u0E19\u0E2A\u0E19\u0E32\u0E21\u0E41\u0E25\u0E30\u0E22\u0E31\u0E07\u0E21\u0E35\u0E0A\u0E35\u0E27\u0E34\u0E15\"}]}]}"
-  id: 9113
+  id: 2114
   fighterName: Mature96
   fighterPic: {fileID: 21300000, guid: 8bb949e07dc8af043b79582a768e5522, type: 3}
   fighterIcon: {fileID: 21300000, guid: 0dcc4d58852653c44840fcc50cc962d9, type: 3}

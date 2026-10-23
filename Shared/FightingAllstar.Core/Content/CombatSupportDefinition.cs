@@ -31,6 +31,8 @@ namespace FightingAllstar.Core.Content
     [Serializable]
     public sealed class TriggeredElementalAttackDefinition
     {
+        public SpreadDefinition Spread;
+        public DamageAttackDefinition Attack = new DamageAttackDefinition();
         public ElementId Element;
         public int DamageBonusBp;
         public int AttackCoefficientBp;
@@ -41,7 +43,11 @@ namespace FightingAllstar.Core.Content
         public int StatusStackCount = 1;
         public int SelfHealDamageBp;
         public bool IsConfigured => Element != ElementId.None || DamageBonusBp != 0 || AttackCoefficientBp != 0 || ReceivedDamageCoefficientBp != 0 ||
-            Explosion || !string.IsNullOrEmpty(StatusRecipeId) || StatusDuration != 0 || StatusStackCount != 1 || SelfHealDamageBp != 0;
-        public TriggeredElementalAttackDefinition Clone() => (TriggeredElementalAttackDefinition)MemberwiseClone();
+            Explosion || !string.IsNullOrEmpty(StatusRecipeId) || StatusDuration != 0 || StatusStackCount != 1 || SelfHealDamageBp != 0 || Spread?.IsConfigured == true;
+        public TriggeredElementalAttackDefinition Clone()
+        {
+            var copy = (TriggeredElementalAttackDefinition)MemberwiseClone();
+            copy.Spread = Spread?.Clone(); copy.Attack = Attack?.Clone(); return copy;
+        }
     }
 }

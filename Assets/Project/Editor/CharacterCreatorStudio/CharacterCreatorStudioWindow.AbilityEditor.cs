@@ -8,6 +8,7 @@ using FightingAllstar.Core.Studio;
 using FightingAllstar.Presentation.Combat;
 using FightingAllstar.Presentation.Navigation;
 using UnityEditor;
+using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -290,7 +291,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 root.Sequence.Add(new CardEffectStep { Timing = (CardEffectTiming)newTiming.value, Effect = operation });
             }, true)).name = "studio-kit-add-step";
             KitFold(parent, "Advanced card rules", path + ".advanced", p => KitMembers(p, root, path, 0,
-                "Sequence", "Attack", "Kind", "Target", "Scaling", "ScalingStat", "CoefficientBp", "Magnitude", "Family", "DamageElement", "KeywordId", "StatusRecipe", "StatusStackCount", "StatusApplyChanceBp", "StatusDurationOverride", "HealValue", "HealCoefficientBp", "HealScalingStat", "PowerGaugeAmount", "Conditions"));
+                "Sequence", "Attack", "Kind", "Target", "Scaling", "ScalingStat", "CoefficientBp", "Magnitude", "Family", "DamageElement", "KeywordId", "StatusRecipe", "StatTransfer", "StatusStackCount", "StatusApplyChanceBp", "StatusDurationOverride", "HealValue", "HealCoefficientBp", "HealScalingStat", "PowerGaugeAmount", "Conditions"));
         }
 
         private VisualElement AbilityFlowNode(VisualElement parent, string title, string tone, string key, EffectOperationDefinition effect)
@@ -335,6 +336,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 effect.Kind = (EffectKind)v;
                 if (effect.Kind != EffectKind.Damage) effect.DamageRecipe = null;
                 if (effect.Kind == EffectKind.ApplyStatus && effect.StatusRecipe == null) effect.StatusRecipe = NewVariantStatus();
+                if (effect.Kind == EffectKind.TransferStats && effect.StatTransfer == null) effect.StatTransfer = new StatTransferRecipeDefinition();
             }, true);
             if (!primary && effect.Kind == EffectKind.Damage)
             {
@@ -365,6 +367,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                     BasisPointPercentControl(parent, "Damage (%)", effect.CoefficientBp, v => effect.CoefficientBp = v);
                 }
                 EnumControl(parent, "Element", effect.DamageElement, v => effect.DamageElement = (ElementId)v);
+                if (primary) DrawSpreadSettings(parent, effect.Spread, value => effect.Spread = value);
                 var keywordRecipes = StandardEffectDatabase.CreateAttackEffects();
                 var keywords = new List<string> { "None" }; keywords.AddRange(keywordRecipes.Select(r => CombatTextCatalog.CanonicalKeyword(r.Id)).Distinct());
                 ChoiceControl(parent, "Keyword", keywords, string.IsNullOrEmpty(effect.KeywordId) ? "None" : CombatTextCatalog.CanonicalKeyword(effect.KeywordId), v =>
@@ -387,10 +390,11 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 if (effect.StatusRecipe != null)
                 {
                     DrawStatusIdentity(parent, effect.StatusRecipe.Id, effect.StatusRecipe.NameKey, "STATUS", effect.StatusRecipe.Polarity);
+                    DrawAbilityStatusBasics(parent, effect.StatusRecipe, path + ".status");
                     IntControl(parent, "Turns (0 = status default)", effect.StatusDurationOverride, v => effect.StatusDurationOverride = v);
                     IntControl(parent, "Stacks", effect.StatusStackCount, v => effect.StatusStackCount = v);
                     BasisPointPercentControl(parent, "Apply chance (%)", effect.StatusApplyChanceBp, v => effect.StatusApplyChanceBp = v);
-                    KitFold(parent, "Status definition & modifiers", path + ".status", p => DrawAbilityStatusDefinition(p, effect.StatusRecipe, path + ".status"));
+                    DrawAbilityStatusDefinition(parent, effect.StatusRecipe, path + ".status");
                     DrawGrantedReactions(parent, effect.StatusRecipe, path + ".status");
                     if ((effect.StatusRecipe.Behavior & StatusBehavior.Stance) != 0 || effect.StatusRecipe.StanceChildren.Count > 0)
                         DrawStanceChildren(parent, effect.StatusRecipe, path + ".status");
@@ -412,39 +416,107 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             }
             else if (effect.Kind == EffectKind.ChangePowerGauge) IntControl(parent, "Power Gauge change", effect.PowerGaugeAmount, v => effect.PowerGaugeAmount = v);
             else if (effect.Kind == EffectKind.ModifyCardRank) IntControl(parent, "Rank change", effect.Magnitude, v => effect.Magnitude = v);
+            else if (effect.Kind == EffectKind.TransferStats) DrawStatusFields(parent, effect, path, "StatTransfer");
+            else if (effect.Kind == EffectKind.Summon)
+                DrawStatusFields(parent, effect, path, "Summon");
 
             if (effect.Kind != EffectKind.Damage) DrawAbilityConditions(parent, effect.Conditions, path + ".conditions");
-            if (!primary) KitFold(parent, "Advanced action fields", path + ".advanced", p => KitMembers(p, effect, path, 0,
-                "DamageRecipe", "Attack", "Kind", "Target", "Conditions", "Scaling", "ScalingStat", "CoefficientBp", "Magnitude", "DamageElement", "KeywordId", "StatusRecipe", "StatusDurationOverride", "StatusStackCount", "StatusApplyChanceBp", "HealValue", "HealScalingStat", "HealCoefficientBp", "PowerGaugeAmount"));
+            if (effect.Kind == EffectKind.ApplyStatus)
+                KitFold(parent, "Advanced application rules", path + ".application", p => DrawStatusFields(p, effect, path,
+                    "StatusPotencyBp", "StatusApplyChanceBonusStat", "StatusApplyChanceBonusCoefficientBp"));
+            else if (effect.Kind == EffectKind.Damage)
+                DrawAbilityAdvancedDamage(parent, effect, path);
+        }
+
+        private void DrawAbilityAdvancedDamage(VisualElement parent, EffectOperationDefinition effect, string path)
+            => KitFold(parent, "Advanced damage rules", path + ".advanced", p => DrawStatusFields(p, effect, path,
+                "Explosion", "KeywordFactorBp", "ConsumeTargetRecipeId", "DamagePerConsumedStackBp",
+                "SourceStackRecipeId", "SourceStackDamageBp", "SourceStackDotScaleBp", "ConsumeSourceStacks",
+                "OnKillSelfHealMaxHealthBp", "ElementalApplication"));
+
+        private void DrawAbilityStatusBasics(VisualElement parent, StatusRecipeDefinition status, string path)
+        {
+            var basics = Node(parent, "BASIC STATUS SETTINGS"); basics.name = path + ".basics";
+            TextControl(basics, "Status ID", status.Id, v => status.Id = v);
+            TextControl(basics, "Name", status.NameKey, v => status.NameKey = v);
+            EnumControl(basics, "Polarity", status.Polarity, v => status.Polarity = (StatusPolarity)v);
+            EnumControl(basics, "Color", status.Color, v => status.Color = (StatusColor)v);
+            var behavior = new EnumFlagsField("Behaviour", status.Behavior) { name = path + ".Behavior" };
+            behavior.RegisterValueChangedCallback(e => Edit("Edit status behaviour", () => status.Behavior = (StatusBehavior)e.newValue, true));
+            basics.Add(behavior);
+            EnumControl(basics, "Stacking", status.Stacking, v => status.Stacking = (StatusStackingPolicy)v, true);
+            EnumControl(basics, "Duration clock", status.DurationClock, v => status.DurationClock = (StatusDurationClock)v, true);
+            if (status.DurationClock != StatusDurationClock.Permanent)
+                IntControl(basics, "Default turns", status.DefaultDuration, v => status.DefaultDuration = v);
+            if (status.Stacking == StatusStackingPolicy.AddStacks || status.Stacking == StatusStackingPolicy.IndependentStacks)
+                IntControl(basics, "Maximum stacks", status.MaxStacks, v => status.MaxStacks = v);
         }
 
         private void DrawAbilityStatusDefinition(VisualElement parent, StatusRecipeDefinition status, string path)
         {
-            TextControl(parent, "Name", status.NameKey, v => status.NameKey = v);
-            EnumControl(parent, "Polarity", status.Polarity, v => status.Polarity = (StatusPolarity)v);
-            IntControl(parent, "Default turns", status.DefaultDuration, v => status.DefaultDuration = v);
-            IntControl(parent, "Maximum stacks", status.MaxStacks, v => status.MaxStacks = v);
-            foreach (var modifier in status.Modifiers.ToArray())
+            var behavior = status.Behavior;
+            var stance = (behavior & StatusBehavior.Stance) != 0;
+            if ((behavior & StatusBehavior.Stat) != 0 || stance)
+                KitFold(parent, "Stat & damage modifiers", path + ".modifiers", p => {
+                    DrawStatusModifiers(p, status.Modifiers, path);
+                    DrawStatusFields(p, status, path, "ElementalModifiers", "PhysicalDamageReceivedBp");
+                });
+            if ((behavior & StatusBehavior.DamageOverTime) != 0)
+                KitFold(parent, "Damage over time", path + ".dot", p => DrawStatusFields(p, status, path, "PeriodicDamage"));
+            if ((behavior & (StatusBehavior.Stat | StatusBehavior.DamageOverTime | StatusBehavior.Stance)) != 0)
+                KitFold(parent, "Status potency", path + ".potency", p => DrawStatusFields(p, status, path, "DefaultPotencyBp"));
+            if ((behavior & StatusBehavior.Heal) != 0)
+                KitFold(parent, "Periodic healing", path + ".healing", p => DrawStatusFields(p, status, path, "PeriodicHealing"));
+            if ((behavior & StatusBehavior.Barrier) != 0)
+                KitFold(parent, "Barrier", path + ".barrier", p => DrawStatusFields(p, status, path,
+                    "BarrierSourceStat", "BarrierCoefficientBp", "BarrierMaxHealthCapBp", "BarrierDurationPolicy", "BarrierAmountPolicy"));
+            if ((behavior & StatusBehavior.Disable) != 0)
+                KitFold(parent, "Disable cards", path + ".disable", p => DrawStatusFields(p, status, path, "DisableMask"));
+            if (!stance)
+                KitFold(parent, "Protection & immunity", path + ".immunity", p => DrawStatusFields(p, status, path,
+                    "DebuffImmunity", "AdditionalDamageImmunity"));
+            if (stance)
+                DrawStanceSettings(parent, status, path, status.HasTaunt, v => {
+                    status.Taunt = false;
+                    status.Behavior = v ? status.Behavior | StatusBehavior.Taunt : status.Behavior & ~StatusBehavior.Taunt;
+                });
+            if ((behavior & StatusBehavior.Triggered) != 0)
+                KitFold(parent, "Triggered effects", path + ".triggered", p => {
+                    DrawStatusFields(p, status, path, "NaturalExpiryAttack", "Retaliation");
+                    if (!stance) DrawStatusCounter(p, status, path);
+                });
+            if ((behavior & (StatusBehavior.Stance | StatusBehavior.Triggered)) != 0)
+                KitFold(parent, "Special combat rules", path + ".combat", p => DrawStatusFields(p, status, path,
+                    "SurviveLethalCharges", "IgnoreCritResistanceBp", "IgnoreCritDefenseBp", "ImmuneStatusTags", "SourceOnlyDamageReductionBp"));
+            KitFold(parent, "Lifetime & status rules", path + ".lifetime", p => DrawStatusFields(p, status, path,
+                "Identity", "BreakRule", "SkipApplyingTurnEnd", "BypassDebuffImmunity", "Tags"));
+            KitFold(parent, "Power gauge rules", path + ".gauge", p => DrawStatusFields(p, status, path,
+                "PowerGaugeGainBp", "EndTurnPowerGaugeLoss"));
+        }
+
+        private void DrawStatusModifiers(VisualElement parent, List<StatModifierDefinition> modifiers, string path)
+        {
+            foreach (var modifier in modifiers.ToArray())
             {
+                if (modifier == null) continue;
                 var box = Node(parent, "MODIFY STAT / DAMAGE");
                 EnumControl(box, "Modify", modifier.ResolvedTarget, v => { modifier.Target = (ModifierTarget)v; modifier.SerializedTarget = -1; }, true);
                 if (modifier.ResolvedTarget == ModifierTarget.Stat)
                     EnumControl(box, "Stat", modifier.ResolvedStat, v => { modifier.Stat = (StatId)v; modifier.SerializedStat = -1; }, true);
                 if (modifier.ResolvedTarget == ModifierTarget.StatBundle)
                     EnumControl(box, "Stat group", modifier.ResolvedBundle, v => { modifier.Bundle = (StatBundleKind)v; modifier.SerializedBundle = -1; });
-                EnumControl(box, "Change by", modifier.ResolvedOperation, v => { modifier.Operation = (ModifierOperation)v; modifier.SerializedOperation = -1; }, true);
-                var percentage = modifier.ResolvedOperation != ModifierOperation.Flat ||
+                if (modifier.ResolvedTarget == ModifierTarget.Stat)
+                    EnumControl(box, "Change by", modifier.ResolvedOperation, v => { modifier.Operation = (ModifierOperation)v; modifier.SerializedOperation = -1; }, true);
+                var percentage = modifier.ResolvedTarget != ModifierTarget.Stat || modifier.ResolvedOperation != ModifierOperation.Flat ||
                     (modifier.ResolvedTarget == ModifierTarget.Stat && modifier.ResolvedStat >= StatId.Pierce);
                 if (percentage) BasisPointPercentControl(box, "Amount (%)", modifier.Amount, v => modifier.Amount = v);
                 else IntControl(box, "Amount", modifier.Amount, v => modifier.Amount = v);
-                KitFold(box, "Advanced modifier", path + ".modifier" + status.Modifiers.IndexOf(modifier), p => KitMembers(p, modifier, path, 0));
-                Button(box, "Remove modifier", () => Edit("Remove status modifier", () => status.Modifiers.Remove(modifier), true));
+                DrawReductionStageHelp(box, modifier.ResolvedTarget);
+                KitFold(box, "Advanced modifier", path + ".modifier" + modifiers.IndexOf(modifier), p => KitMembers(p, modifier, path, 0));
+                Button(box, "Remove modifier", () => Edit("Remove status modifier", () => modifiers.Remove(modifier), true));
             }
-            Button(parent, "+ Stat / damage modifier", () => Edit("Add status modifier", () => status.Modifiers.Add(new StatModifierDefinition {
+            Button(parent, "+ Stat / damage modifier", () => Edit("Add status modifier", () => modifiers.Add(new StatModifierDefinition {
                 Stat = StatId.Attack, Operation = ModifierOperation.PercentOfBase, Amount = 1000 }), true));
-            KitFold(parent, "Advanced status rules", path + ".advanced", p => KitMembers(p, status, path, 0,
-                "NameKey", "Polarity", "DefaultDuration", "MaxStacks", "Modifiers", "Reactions", "StanceChildren"));
-
         }
     }
 }

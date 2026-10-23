@@ -9,7 +9,8 @@ namespace FightingAllstar.Core.Combat
         public const int UltimateGaugeCost = 5;
 
         public static void DrawOpeningHand(BattleTeamState team, DeterministicRandom rng,
-            List<CardState> drawnCards = null, List<string> mergedCardIds = null, List<BattleEvent> timeline = null)
+            List<CardState> drawnCards = null, List<string> mergedCardIds = null, List<BattleEvent> timeline = null,
+            Action<FighterState, int, int> gaugeChanged = null)
         {
             // Deal Pos3 first and Pos1 last. The hand presents appended cards from right to left,
             // leaving the random draw on the left and the Pos3 group on the right.
@@ -22,14 +23,16 @@ namespace FightingAllstar.Core.Combat
                 for (var index = 0; index < skills.Count && index < 2; index++)
                 {
                     RecordDraw(AddCard(team, fighter, skills[index], 1, CardKind.Skill, 0), drawnCards, timeline);
-                    MergeAdjacent(team, mergedCardIds, timeline, grantGauge: true);
+                    MergeAdjacent(team, mergedCardIds, timeline, grantGauge: true, gaugeChanged: gaugeChanged);
                 }
             }
-            DrawRandomUntilCapacity(team, rng, drawnCards, mergedCardIds, GetHandCapacity(team), timeline, grantGauge: true);
+            DrawRandomUntilCapacity(team, rng, drawnCards, mergedCardIds, GetHandCapacity(team), timeline,
+                grantGauge: true, gaugeChanged: gaugeChanged);
         }
 
         public static void StartTurn(BattleTeamState team, DeterministicRandom rng,
-            List<CardState> drawnCards = null, List<string> mergedCardIds = null, List<BattleEvent> timeline = null)
+            List<CardState> drawnCards = null, List<string> mergedCardIds = null, List<BattleEvent> timeline = null,
+            Action<FighterState, int, int> gaugeChanged = null)
         {
             if (team.TrainingDeck) { DealTrainingHand(team, drawnCards, timeline); return; }
             var capacity = GetHandCapacity(team);
@@ -41,7 +44,8 @@ namespace FightingAllstar.Core.Combat
                     RecordDraw(AddCard(team, fighter, null, 1, CardKind.Ultimate, fighter.ConstellationTier), drawnCards, timeline);
                 }
             }
-            DrawRandomUntilCapacity(team, rng, drawnCards, mergedCardIds, capacity, timeline, grantGauge: true);
+            DrawRandomUntilCapacity(team, rng, drawnCards, mergedCardIds, capacity, timeline,
+                grantGauge: true, gaugeChanged: gaugeChanged);
         }
 
         // Every surviving formation member contributes to hand size, including an off-field SUB.
@@ -69,7 +73,8 @@ namespace FightingAllstar.Core.Combat
             => TryMove(team, from, to, grantGauge, out reason, null);
 
         public static bool TryMove(BattleTeamState team, int from, int to, bool grantGauge, out string reason,
-            List<string> mergedCardIds, List<BattleEvent> timeline = null)
+            List<string> mergedCardIds, List<BattleEvent> timeline = null,
+            Action<FighterState, int, int> gaugeChanged = null)
         {
             reason = null;
             if (from < 0 || from >= team.Hand.Count || to < 0 || to >= team.Hand.Count) { reason = "Card slot is outside the hand."; return false; }
@@ -80,18 +85,25 @@ namespace FightingAllstar.Core.Combat
             if (grantGauge)
             {
                 var owner = team.FindFighter(card.OwnerFighterId);
-                if (owner != null && owner.IsAlive && !owner.IsReserve) PowerGaugeRules.GainForAction(owner);
+                if (owner != null && owner.IsAlive && !owner.IsReserve)
+                {
+                    var previousGauge = owner.PowerGauge;
+                    var previousRemainderBp = owner.PowerGaugeRemainderBp;
+                    PowerGaugeRules.GainForAction(owner);
+                    gaugeChanged?.Invoke(owner, previousGauge, previousRemainderBp);
+                }
             }
             timeline?.Add(new BattleEvent { Kind = BattleEventKind.CardMoved, SourceId = card.OwnerFighterId,
                 CardId = card.Id, Card = card.Clone(), DestinationIndex = to,
                 PowerGaugeAfter = team.FindFighter(card.OwnerFighterId)?.PowerGauge ?? -1, Message = "Card moved." });
             if (timeline != null) timeline[timeline.Count - 1].PowerGaugeRemainderAfter = team.FindFighter(card.OwnerFighterId)?.PowerGaugeRemainderBp ?? -1;
-            MergeAdjacent(team, mergedCardIds, timeline, grantGauge);
+            MergeAdjacent(team, mergedCardIds, timeline, grantGauge, gaugeChanged);
             return true;
         }
 
         public static bool MergeAdjacent(BattleTeamState team, List<string> mergedCardIds = null,
-            List<BattleEvent> timeline = null, bool grantGauge = true)
+            List<BattleEvent> timeline = null, bool grantGauge = true,
+            Action<FighterState, int, int> gaugeChanged = null)
         {
             bool any = false;
             for (var i = 0; i + 1 < team.Hand.Count;)
@@ -108,7 +120,10 @@ namespace FightingAllstar.Core.Combat
                     var owner = team.FindFighter(left.OwnerFighterId);
                     if (grantGauge && owner != null && owner.IsAlive && !owner.IsReserve && !owner.PowerGaugeDisabled)
                     {
+                        var previousGauge = owner.PowerGauge;
+                        var previousRemainderBp = owner.PowerGaugeRemainderBp;
                         PowerGaugeRules.GainForAction(owner);
+                        gaugeChanged?.Invoke(owner, previousGauge, previousRemainderBp);
                     }
                     timeline?.Add(new BattleEvent { Kind = BattleEventKind.CardsMerged, SourceId = left.OwnerFighterId,
                         CardId = left.Id, Card = left.Clone(), ConsumedCardId = right.Id, Amount = left.Rank,
@@ -208,10 +223,10 @@ namespace FightingAllstar.Core.Combat
 
         private static void DrawRandomUntilCapacity(BattleTeamState team, DeterministicRandom rng,
             List<CardState> drawnCards, List<string> mergedCardIds, int targetCapacity, List<BattleEvent> timeline,
-            bool grantGauge = true)
+            bool grantGauge = true, Action<FighterState, int, int> gaugeChanged = null)
         {
             while (team != null && team.Hand.Count < targetCapacity && DrawRandomCard(team, rng, drawnCards, timeline))
-                MergeAdjacent(team, mergedCardIds, timeline, grantGauge);
+                MergeAdjacent(team, mergedCardIds, timeline, grantGauge, gaugeChanged);
         }
 
         private static bool DrawRandomCard(BattleTeamState team, DeterministicRandom rng, List<CardState> drawnCards, List<BattleEvent> timeline)

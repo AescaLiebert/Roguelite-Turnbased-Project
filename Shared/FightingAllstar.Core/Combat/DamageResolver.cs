@@ -24,7 +24,14 @@ namespace FightingAllstar.Core.Combat
             var critical = false;
             var blocked = false;
 
-            if (normalFormula)
+            if (family == DamageFamily.Spread)
+            {
+                // Copied settled damage: no second offense/crit/defense/element formula.
+                Multiply(ref numerator, ref denominator, Math.Max(0, 10000L - policy.IncomingDecreaseBp), 10000);
+                Multiply(ref numerator, ref denominator, Math.Max(0, 10000L - policy.DamageReductionBp), 10000);
+                Multiply(ref numerator, ref denominator, Math.Max(0, 10000L - policy.FinalReductionBp), 10000);
+            }
+            else if (normalFormula)
             {
                 var baseAmount = Math.Max(0, packet.BaseAmount);
                 var coeffBp = Math.Max(0, packet.CoefficientBp);
@@ -93,13 +100,8 @@ namespace FightingAllstar.Core.Combat
                             (policy.Element == ElementId.None ? policy.PhysicalReceivedIncreaseBp : 0)), 10000);
 
                 Multiply(ref numerator, ref denominator, Math.Max(0, packet.VarianceBp), 10000);
-                if (!legacyTrue)
-                {
-                    if (profile?.BypassFinalReduction != true)
-                        Multiply(ref numerator, ref denominator, Math.Max(0, 10000 - policy.FinalReductionBp), 10000);
-                    if (profile?.BypassFlatReduction != true)
-                        numerator -= new BigInteger(Math.Max(0, policy.FlatReduction)) * denominator;
-                }
+                if (!legacyTrue && profile?.BypassFlatReduction != true)
+                    Multiply(ref numerator, ref denominator, Math.Max(0L, 10000L - Math.Max(0, policy.DamageReductionBp)), 10000);
                 numerator = BigInteger.Max(BigInteger.Zero, numerator);
             }
             else
@@ -116,7 +118,7 @@ namespace FightingAllstar.Core.Combat
                     Math.Max(0, 10000 - policy.FamilySpecificReductionBp), 10000);
             }
 
-            if (!normalFormula && policy.Element == ElementId.None)
+            if (!normalFormula && family != DamageFamily.Spread && policy.Element == ElementId.None)
                 Multiply(ref numerator, ref denominator, Math.Max(0, 10000L + policy.PhysicalReceivedIncreaseBp), 10000);
 
             // Element stages remain exact until the shared final floor/cap; legacy packets use neutral factors.
@@ -125,6 +127,10 @@ namespace FightingAllstar.Core.Combat
             Multiply(ref numerator, ref denominator, Math.Max(0, policy.ElementResistanceFactorBp), 10000);
             Multiply(ref numerator, ref denominator, Math.Max(0, policy.AmplificationBp), 10000);
             Multiply(ref numerator, ref denominator, Math.Max(0, policy.ExplosionFactorBp), 10000);
+            // Actual final reduction is the last formula multiplier, before rounding/capping.
+            // Preserve family/profile eligibility, including the legacy True-damage bypass.
+            if (normalFormula && !legacyTrue && profile?.BypassFinalReduction != true)
+                Multiply(ref numerator, ref denominator, Math.Max(0L, 10000L - Math.Max(0, policy.FinalReductionBp)), 10000);
             var unbounded = numerator <= 0 ? BigInteger.Zero : BigInteger.Divide(numerator, denominator);
             var familyIgnoresCap = family == DamageFamily.Additional || family == DamageFamily.DamageOverTime;
             var capped = !policy.BypassDamageCap && !familyIgnoresCap && unbounded >= Math.Max(0, policy.DamageCap);

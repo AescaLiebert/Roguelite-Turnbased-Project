@@ -5,10 +5,10 @@ using FightingAllstar.Core.Content;
 
 internal static partial class BattlePlaybackChecks
 {
-    private static void MultiHitChecks()
+    private static void MultiHitFormulaPartitionChecks()
     {
         // Full-formula partitioning must conserve totals even with non-divisible damage,
-        // defense, pierce, flat reduction, caps, shields and each supported damage family.
+        // defense, pierce, percentage reduction, caps, shields and each supported damage family.
         var attacker = new StatBlock { Attack = 137, PierceBp = 1700, CritChanceBp = 5000, CritDamageBp = 17500 };
         var defender = new StatBlock { Defense = 23, ResistanceBp = 1300, BlockChanceBp = 8000, BlockPowerBp = 3500 };
         foreach (DamageFamily family in Enum.GetValues(typeof(DamageFamily)))
@@ -17,7 +17,7 @@ internal static partial class BattlePlaybackChecks
         for (var hits = 1; hits <= 10; hits++)
         {
             var packet = new DamagePacket { BaseAmount = 137, CoefficientBp = 17321,
-                Policy = new DamagePolicy { Family = family, FlatReduction = 7, DamageCap = cap } };
+                Policy = new DamagePolicy { Family = family, DamageReductionBp = 700, DamageCap = cap } };
             var single = DamageResolver.Resolve(packet, attacker, defender, 5000, 31, roll, 0);
             var hp = 5000; var shield = 31; var total = 0;
             packet.HitCount = hits;
@@ -31,6 +31,11 @@ internal static partial class BattlePlaybackChecks
                 $"{family}: {hits} hits changed the total formula or shield accounting.");
         }
 
+    }
+
+    private static void MultiHitChecks()
+    {
+        MultiHitFormulaPartitionChecks();
         for (var count = 1; count <= 10; count++)
         foreach (var area in new[] { false, true })
         {

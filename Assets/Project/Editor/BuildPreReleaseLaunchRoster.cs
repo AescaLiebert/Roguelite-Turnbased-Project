@@ -6,6 +6,7 @@ using System.IO;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
+using FightingAllstar.Core.Combat;
 using FightingAllstar.Core.Content;
 using FightingAllstar.Core.Studio;
 using FightingAllstar.EditorTools.CharacterCreatorStudio;
@@ -36,6 +37,8 @@ namespace FightingAllstar.EditorTools
             public string IconFile, FullFile;
             public bool IconInFullRoot;
             public int CategoryId;
+            public CharacterMainPhase MainPhase;
+            public CharacterSubPhase SubPhase;
             public FighterAttribute NativeAttribute;
             public FighterRarity NativeRarity;
             public StatBlock Stats;
@@ -106,23 +109,22 @@ namespace FightingAllstar.EditorTools
                 throw new InvalidOperationException("Expected exactly " + expectedCount + " " + launchLabel + " rows; found " + launches.Count + ". No assets were written.");
 
             var existing = CharacterObjectRegistrySO.LoadAll().Where(character => character != null).ToArray();
-            var usedIds = new HashSet<int>(existing.Select(character => character.ID));
             var existingByDefinition = existing.ToDictionary(character => character.DefinitionId, StringComparer.Ordinal);
-            var nextCategoryId = 9101;
+            var importedIds = new HashSet<string>(launches.Select(fighter => fighter.DefinitionId), StringComparer.Ordinal);
+            var usedIds = new HashSet<int>(existing.Where(character => !importedIds.Contains(character.DefinitionId)).Select(character => character.ID));
             foreach (var fighter in launches)
             {
                 if (existingByDefinition.TryGetValue(fighter.DefinitionId, out var published))
                 {
                     if (!published.StudioOwned)
                         throw new InvalidOperationException("Launch fighter exists outside a Character Creator Studio package: " + fighter.DefinitionId + ". No assets were written.");
-                    fighter.CategoryId = published.ID;
                 }
-                else
-                {
-                    while (usedIds.Contains(nextCategoryId)) nextCategoryId++;
-                    fighter.CategoryId = nextCategoryId;
-                    usedIds.Add(nextCategoryId++);
-                }
+
+                if (!CharacterPhaseRules.TryParseRoadmap(fighter.Roadmap, out fighter.MainPhase, out fighter.SubPhase))
+                    throw new InvalidOperationException("Unsupported Pre-Release roadmap '" + fighter.Roadmap + "' for " + fighter.Name + ". No assets were written.");
+                fighter.CategoryId = CharacterPhaseRules.CategoryId(fighter.MainPhase, fighter.SubPhase, fighter.CsvRow);
+                if (!usedIds.Add(fighter.CategoryId))
+                    throw new InvalidOperationException("Phase-based category ID " + fighter.CategoryId + " is already assigned to another character. No assets were written.");
             }
 
             // Review every exact package revision before the first asset is created.
@@ -224,6 +226,9 @@ namespace FightingAllstar.EditorTools
             };
             var ultimateTiers = new List<UltimateTierDefinition>();
             for (var tier = 0; tier <= 5; tier++)
+            {
+                var tierEffect = CloneWithSuffix(ultimateEffect, ".c" + tier);
+                if (source.Slug == "ralf98") tierEffect.CoefficientBp = 80000 + tier * 5000;
                 ultimateTiers.Add(new UltimateTierDefinition
                 {
                     Tier = tier,
@@ -231,9 +236,10 @@ namespace FightingAllstar.EditorTools
                     SourceLabel = source.Name + " · Ultimate",
                     Description = source.UltimateText,
                     SourceDescription = source.UltimateText,
-                    Effect = CloneWithSuffix(ultimateEffect, ".c" + tier),
+                    Effect = tierEffect,
                     Provenance = SourceProvenance.Supplied
                 });
+            }
 
             var definition = new CharacterDefinition
             {
@@ -243,6 +249,8 @@ namespace FightingAllstar.EditorTools
                 SourceId = "pre-release-character.csv#row-" + source.CsvRow,
                 SourceRecord = source.CsvRow,
                 DisplayName = source.Name,
+                MainPhase = source.MainPhase,
+                SubPhase = source.SubPhase,
                 FamilyId = source.Family,
                 Role = string.Empty,
                 SeriesId = source.SeriesId,
@@ -706,14 +714,17 @@ namespace FightingAllstar.EditorTools
                 }
                 case "ralf98":
                 {
-                    var effect = KeywordAttack(source, "ultimate", 800, "attack.breakthrough");
-                    AddAttributeBonus(effect, source, "ultimate-red-bonus", 140, "attribute.red");
-                    var redDamageUp = ApplyStatus(source, "ultimate-red-damage-up", "Damage Up vs Red", EffectTargetScope.Self,
-                        StatRecipe(source, "ultimate-red-damage-up", "Damage Up", StatusPolarity.Buff, 2,
-                            new StatModifierDefinition { Target = ModifierTarget.AnyDamageDealt, Operation = ModifierOperation.PercentagePoints, Amount = 6000 }), 2);
-                    redDamageUp.Conditions.Add(new EffectConditionDefinition { Kind = EffectConditionKind.TargetAttributeIs,
-                        Subject = ConditionSubject.EventTarget, StringValue = "attribute.red" });
-                    AddStep(effect, redDamageUp, CardEffectTiming.AfterDamage);
+                    var effect = Attack(source, "ultimate", 800, EffectTargetScope.SelectedEnemy);
+                    var additional = Attack(source, "ultimate-advantage-bonus", 140, EffectTargetScope.SelectedEnemy);
+                    additional.DamageRecipe = new DamageEffectRecipe { Family = DamageFamily.Additional, Scaling = StatScaling.Attack,
+                        CoefficientBp = 14000, CannotCrit = true, CannotBlock = true };
+                    additional.Conditions.Add(new EffectConditionDefinition { Kind = EffectConditionKind.ActorHasAttributeAdvantage });
+                    AddStep(effect, additional, CardEffectTiming.AfterDamage);
+                    var advantageDamageUp = ApplyStatus(source, "ultimate-advantage-damage-up", "Damage Up with Attribute Advantage", EffectTargetScope.Self,
+                        StatRecipe(source, "ultimate-advantage-damage-up", "Damage Up with Attribute Advantage", StatusPolarity.Buff, 2,
+                            new StatModifierDefinition { Target = ModifierTarget.AttributeAdvantageDamageDealt, Operation = ModifierOperation.PercentagePoints, Amount = 6000 }), 2);
+                    advantageDamageUp.Conditions.Add(new EffectConditionDefinition { Kind = EffectConditionKind.ActionHitAttributeAdvantage });
+                    AddStep(effect, advantageDamageUp, CardEffectTiming.AfterAction);
                     return effect;
                 }
                 case "mature96":
@@ -1009,7 +1020,7 @@ namespace FightingAllstar.EditorTools
                                 Kind = CardEffectOperationKind.Heal,
                                 Target = EffectTargetScope.Self,
                                 Value = new EffectValueDefinition { Source = EffectValueSource.Fixed }
-                            }, PassiveValueSource.EventDamage, 10000, PassiveEffectBindingField.HealFixedAmount)
+                            }, PassiveValueSource.EventDamage, 1, PassiveEffectBindingField.HealFixedAmount)
                         }
                     });
                     passive.Reactions.Add(KimUltimateSplash(source));
@@ -1019,6 +1030,7 @@ namespace FightingAllstar.EditorTools
                     passive.Reactions.Add(new PassiveReactionDefinition
                     {
                         Id = source.DefinitionId + ".ultimate-team-reduction",
+                        ExecutionVersion = 1,
                         Trigger = PassiveEventKind.AfterAction,
                         ActorRelation = PassiveRelation.Self,
                         TargetRelation = PassiveRelation.Any,
@@ -1043,14 +1055,13 @@ namespace FightingAllstar.EditorTools
                         StatModifier(StatId.BlockChance, ModifierOperation.PercentagePoints, 2000)));
                     passive.Reactions.Add(new PassiveReactionDefinition
                     {
-                        Id = source.DefinitionId + ".blocked-damage-reduction", Trigger = PassiveEventKind.DamageResolved,
+                        Id = source.DefinitionId + ".blocked-damage-reduction", Trigger = PassiveEventKind.BeforeDamageCommit,
+                        ExecutionVersion = 1, LimitScope = PassiveLimitScope.Event, MaximumActivations = 1, AllowReactionOrigin = true,
                         ActorRelation = PassiveRelation.Enemies, TargetRelation = PassiveRelation.Self, RequireBlocked = true,
                         Commands = new List<PassiveCommandDefinition>
                         {
-                            Execute(ToPassiveStatusOperation(ApplyStatus(source, "passive-block-reduction", "Damage Reduction", EffectTargetScope.Self,
-                                StatRecipe(source, "passive-block-reduction", "Damage Reduction", StatusPolarity.Buff, 1,
-                                    new StatModifierDefinition { Target = ModifierTarget.FinalDamageReduction,
-                                        Operation = ModifierOperation.PercentagePoints, Amount = 4500 }), 1)))
+                            Execute(new CardEffectOperationDefinition { Id = source.DefinitionId + ".passive-block-reduction",
+                                Kind = CardEffectOperationKind.ReduceCurrentDamage, Target = EffectTargetScope.Self, Magnitude = 4500 })
                         }
                     });
                     break;
@@ -1061,6 +1072,13 @@ namespace FightingAllstar.EditorTools
                 case "clark98":
                 {
                     var pairedTeam = RosterTraitAtLeast("trait.ikari-team", 2);
+                    var attackAura = Aura(source, "ralf-team-attack", PassivePresence.LivingRoster, PassiveRelation.Self,
+                        StatModifier(StatId.Attack, ModifierOperation.PercentOfBase, 3000));
+                    attackAura.RequireRoster = true;
+                    attackAura.RosterRequirement = new EffectConditionDefinition { Kind = EffectConditionKind.RosterCountAtLeast,
+                        Threshold = 1, Subject = ConditionSubject.Owner, RosterFilter = new PassiveTargetFilter {
+                            Relation = PassiveRelation.Allies, IncludeOwner = false, IncludeReserve = true, FamilyId = "family.ralf" } };
+                    passive.Auras.Add(attackAura);
                     passive.Reactions.Add(new PassiveReactionDefinition
                     {
                         Id = source.DefinitionId + ".ralf-team-turn-buff", Trigger = PassiveEventKind.TeamTurnStarted,
@@ -1070,10 +1088,7 @@ namespace FightingAllstar.EditorTools
                         {
                             Execute(new CardEffectOperationDefinition { Id = source.DefinitionId + ".passive-turn-heal",
                                 Kind = CardEffectOperationKind.Heal, Target = EffectTargetScope.Self,
-                                Value = new EffectValueDefinition { Source = EffectValueSource.TargetMaxHealth, CoefficientBp = 800 } }),
-                            Execute(ToPassiveStatusOperation(ApplyStatus(source, "passive-turn-attack", "Attack Up", EffectTargetScope.Self,
-                                StatRecipe(source, "passive-turn-attack", "Attack Up", StatusPolarity.Buff, 1,
-                                    StatModifier(StatId.Attack, ModifierOperation.PercentOfBase, 3000)), 1)))
+                                Value = new EffectValueDefinition { Source = EffectValueSource.TargetMaxHealth, CoefficientBp = 800 } })
                         }
                     });
                     break;
@@ -1164,12 +1179,15 @@ namespace FightingAllstar.EditorTools
                     passive.Reactions.Add(new PassiveReactionDefinition
                     {
                         Id = source.DefinitionId + ".enemy-gauge-attack-down", Trigger = PassiveEventKind.GaugeChanged,
-                        ActorRelation = PassiveRelation.Enemies, TargetRelation = PassiveRelation.Enemies,
+                        ActorRelation = PassiveRelation.Any, TargetRelation = PassiveRelation.Enemies,
+                        Conditions = new List<EffectConditionDefinition> { new EffectConditionDefinition
+                            { Kind = EffectConditionKind.TargetGaugeAtLeast, Subject = ConditionSubject.EventTarget,
+                                Threshold = CardRules.UltimateGaugeCost } },
                         Commands = new List<PassiveCommandDefinition>
                         {
-                            Execute(ToPassiveStatusOperation(ApplyStatus(source, "passive-gauge-attack-down", "Attack Down", EffectTargetScope.TriggerActor,
+                            Execute(ToPassiveStatusOperation(ApplyStatus(source, "passive-gauge-attack-down", "Attack Down", EffectTargetScope.TriggerTarget,
                                 StatRecipe(source, "passive-gauge-attack-down", "Attack Down", StatusPolarity.Debuff, 2,
-                                    StatModifier(StatId.Attack, ModifierOperation.PercentOfBase, -4000)), 2)))
+                                    BundleModifier(StatBundleKind.AttackRelated, ModifierOperation.PercentOfBase, -4000)), 2)))
                         }
                     });
                     break;
@@ -1520,7 +1538,8 @@ namespace FightingAllstar.EditorTools
                 Category = CardCategory.Attack,
                 Commands = new List<PassiveCommandDefinition>
                 {
-                    Execute(splash, PassiveValueSource.EventDamage, 3000, PassiveEffectBindingField.DamageFixedAmount)
+                    Execute(splash, PassiveValueSource.EventDamage, 1, PassiveEffectBindingField.DamageFixedAmount,
+                        scalingCoefficientBp: 3000)
                 }
             };
         }
@@ -1583,14 +1602,15 @@ namespace FightingAllstar.EditorTools
             return aura;
         }
 
+        // Amount is a scalar multiplier; use scalingCoefficientBp for a percentage of an event value.
         private static PassiveCommandDefinition Execute(CardEffectOperationDefinition effect,
             PassiveValueSource valueSource = PassiveValueSource.Fixed, int amount = 1,
-            PassiveEffectBindingField binding = PassiveEffectBindingField.None) => new PassiveCommandDefinition
+            PassiveEffectBindingField binding = PassiveEffectBindingField.None, int scalingCoefficientBp = 10000) => new PassiveCommandDefinition
         {
             Kind = PassiveCommandKind.ExecuteEffect,
             ValueSource = valueSource,
             Amount = amount,
-            ScalingCoefficientBp = 10000,
+            ScalingCoefficientBp = scalingCoefficientBp,
             EffectBinding = binding,
             Effect = effect
         };

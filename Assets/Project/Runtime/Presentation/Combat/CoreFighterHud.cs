@@ -692,7 +692,8 @@ namespace FightingAllstar.Presentation.Combat
                     if (entry.Root != null)
                     {
                         entry.Root.transform.SetParent(panel != null ? panel.transform.parent : transform, true);
-                        Destroy(entry.Root);
+                        if (Application.isPlaying) Destroy(entry.Root);
+                        else DestroyImmediate(entry.Root);
                     }
                 }
                 views.Clear();
@@ -760,37 +761,42 @@ namespace FightingAllstar.Presentation.Combat
                 // Debuffs follow them in a separate floor for each color group.
                 var polarityOrder = polarity == StatusPolarity.Debuff ? 1 : 0;
                 var category = (isGrey ? 0 : 2) + polarityOrder;
+                var bundleIcons = CombatDetailFormatter.BasicStatBundleIcons(status);
 
                 for (var s = 0; s < allowedStacks; s++)
                 {
                     var stackIndex = currentRecipeStacks + s;
-                    var stackKey = $"{baseId}_{s}";
-                    currentIds.Add(stackKey);
+                    for (var visualIndex = 0; visualIndex < Math.Max(1, bundleIcons.Count); visualIndex++)
+                    {
+                        var stackKey = $"{baseId}_{s}" + (bundleIcons.Count == 0 ? "" : "_basic_" + visualIndex);
+                        currentIds.Add(stackKey);
 
-                    if (views.TryGetValue(stackKey, out var entry) && entry != null && entry.Root != null)
-                    {
-                        entry.RemainingDuration = remDur;
-                        if (remDur > entry.MaxDuration && !isPermanent) entry.MaxDuration = remDur;
-                        entry.IsPermanent = isPermanent;
-                        UpdateDurationFill(entry, remDur, entry.MaxDuration);
-                        orderedViews[category].Add(entry);
-                    }
-                    else
-                    {
-                        var newEntry = CreateStatusView(status, stackIndex, panel?.transform);
-                        if (newEntry != null)
+                        if (views.TryGetValue(stackKey, out var entry) && entry != null && entry.Root != null)
                         {
-                            if (elemental)
+                            entry.RemainingDuration = remDur;
+                            if (remDur > entry.MaxDuration && !isPermanent) entry.MaxDuration = remDur;
+                            entry.IsPermanent = isPermanent;
+                            UpdateDurationFill(entry, remDur, entry.MaxDuration);
+                            orderedViews[category].Add(entry);
+                        }
+                        else
+                        {
+                            var newEntry = CreateStatusView(status, stackIndex, panel?.transform,
+                                bundleIcons.Count == 0 ? (CombatStatusBadgeData?)null : bundleIcons[visualIndex]);
+                            if (newEntry != null)
                             {
-                                newEntry.Root.name = "ElementStatus_" + status.Recipe.NameKey;
-                                newEntry.MaxDuration = status.Recipe.DefaultDuration > 0
-                                    ? status.Recipe.DefaultDuration : ElementStatusContainer.Duration;
-                                UpdateDurationFill(newEntry, remDur, newEntry.MaxDuration);
+                                if (elemental)
+                                {
+                                    newEntry.Root.name = "ElementStatus_" + status.Recipe.NameKey;
+                                    newEntry.MaxDuration = status.Recipe.DefaultDuration > 0
+                                        ? status.Recipe.DefaultDuration : ElementStatusContainer.Duration;
+                                    UpdateDurationFill(newEntry, remDur, newEntry.MaxDuration);
+                                }
+                                views[stackKey] = newEntry;
+                                orderedViews[category].Add(newEntry);
+                                if (isActiveAndEnabled) newEntry.Routine = StartCoroutine(AnimateStatusEnter(newEntry));
+                                else ResetStatusFeedbackVisual(newEntry);
                             }
-                            views[stackKey] = newEntry;
-                            orderedViews[category].Add(newEntry);
-                            if (isActiveAndEnabled) newEntry.Routine = StartCoroutine(AnimateStatusEnter(newEntry));
-                            else ResetStatusFeedbackVisual(newEntry);
                         }
                     }
                 }
@@ -821,7 +827,8 @@ namespace FightingAllstar.Presentation.Combat
                         _departingStatusViews.Add(entry);
                         entry.Routine = StartCoroutine(AnimateStatusExit(entry));
                     }
-                    else Destroy(entry.Root);
+                    else if (Application.isPlaying) Destroy(entry.Root);
+                    else DestroyImmediate(entry.Root);
                 }
             }
 
@@ -842,13 +849,29 @@ namespace FightingAllstar.Presentation.Combat
 
         public RectTransform CreateInspectorStatusIcon(StatusInstance status, Transform parent)
         {
-            var entry = CreateStatusView(status, 0);
-            if (entry == null) return null;
-            entry.Root.transform.SetParent(parent, false);
             var duration = Math.Max(status.RemainingDuration, status.Recipe?.DefaultDuration ?? 1);
             foreach (var live in AllStatusViews())
                 if (!string.IsNullOrEmpty(status.InstanceId) && live.InstanceId == status.InstanceId)
                 { duration = live.MaxDuration; break; }
+            var bundleIcons = CombatDetailFormatter.BasicStatBundleIcons(status);
+            if (bundleIcons.Count > 0)
+            {
+                var group = new GameObject("BasicStatsIcons", typeof(RectTransform)).GetComponent<RectTransform>();
+                group.SetParent(parent, false);
+                for (var i = 0; i < bundleIcons.Count; i++)
+                {
+                    var icon = CreateStatusView(status, 0, group, bundleIcons[i]);
+                    if (icon?.Rect == null) continue;
+                    UpdateDurationFill(icon, status.RemainingDuration, duration);
+                    icon.Rect.anchorMin = new Vector2((float)i / bundleIcons.Count, 0.25f);
+                    icon.Rect.anchorMax = new Vector2((float)(i + 1) / bundleIcons.Count, 0.75f);
+                    icon.Rect.offsetMin = icon.Rect.offsetMax = Vector2.zero;
+                }
+                return group;
+            }
+            var entry = CreateStatusView(status, 0);
+            if (entry == null) return null;
+            entry.Root.transform.SetParent(parent, false);
             UpdateDurationFill(entry, status.RemainingDuration, duration);
             return entry.Rect;
         }
@@ -891,7 +914,7 @@ namespace FightingAllstar.Presentation.Combat
                     entry.FeedbackParts[i].anchoredPosition = entry.FeedbackPartPositions[i] + Vector2.up * offsetY;
         }
 
-        private StatusViewEntry CreateStatusView(StatusInstance status, int stackIndex, Transform parent = null)
+        private StatusViewEntry CreateStatusView(StatusInstance status, int stackIndex, Transform parent = null, CombatStatusBadgeData? badge = null)
         {
             var targetParent = parent != null ? parent : (_statusPanel != null ? _statusPanel.transform : transform);
             GameObject obj = null;
@@ -961,7 +984,7 @@ namespace FightingAllstar.Presentation.Combat
             {
                 iconImage.enabled = true;
                 iconImage.color = Color.white;
-                iconImage.sprite = ResolveStatusSprite(status.RecipeId, polarity);
+                iconImage.sprite = badge?.Icon ?? ResolveStatusSprite(status.RecipeId, polarity);
                 if (iconImage.type == Image.Type.Filled)
                 {
                     iconImage.fillAmount = 1f;

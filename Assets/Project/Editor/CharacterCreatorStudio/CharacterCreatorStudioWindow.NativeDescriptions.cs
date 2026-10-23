@@ -126,7 +126,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 keywords.text = details.Keywords;
                 keywords.style.display = string.IsNullOrWhiteSpace(details.Keywords) ? DisplayStyle.None : DisplayStyle.Flex;
                 badges.Clear();
-                foreach (var condition in kitArt?.PassiveConditions(details.SourceType, details.Restriction, StudioPassiveView.Gates(_document, true)) ?? Enumerable.Empty<(Sprite icon, string label)>())
+                foreach (var condition in kitArt?.PassiveConditions(details.SourceType, details.Restriction) ?? Enumerable.Empty<(Sprite icon, string label)>())
                     AddPreviewBadge(badges, condition.icon, condition.label);
                 foreach (var status in details.Statuses) AddPreviewBadge(badges, status.Icon, status.Name);
             }; _kitAbilityPreviewRefresh();

@@ -1,5 +1,7 @@
 # Elemental auras and reaction refactor
 
+Final-impact timing update: [SpreadAndFinalImpact.md](SpreadAndFinalImpact.md) supersedes contact-time output timing for Shatter, Overload, Superconduct, Electro-Charged, and Burning. Their outputs now join the last hit and additional damage in one feedback batch; aura consumption remains on contact and Freeze remains deferred.
+
 Elemental auras live in `FighterState.ElementStatuses` (`ElementStatusContainer`). They never enter the combat `StatusContainer`. A presentation adapter creates neutral icon descriptions without granting actual statuses.
 
 ## Rules
