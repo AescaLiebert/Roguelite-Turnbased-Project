@@ -25,14 +25,14 @@ namespace FightingAllstar.Presentation.Combat
         }
 
         /// <summary>Single state synchronization entry point for persistent actor status visuals.</summary>
-        public void SyncActorVisualEffects(FighterState fighter)
+        public void SyncActorVisualEffects(FighterState fighter, BattleEvent cause = null)
         {
             if (fighter == null) return;
             var visible = fighter.IsAlive && !fighter.IsReserve;
             var stance = visible && fighter.Statuses?.Instances.Exists(s =>
                 s?.Recipe != null && (s.Recipe.Behavior & StatusBehavior.Stance) != 0) == true;
             SetStance(fighter.Id, stance);
-            SetShieldAura(fighter.Id, visible && fighter.Shield > 0);
+            SetShieldAura(fighter.Id, SyncProfiledShields(fighter, cause) > 0);
             var effect = ActorEffects(fighter.Id);
             if (effect == null) return;
             if (!visible) { _explosionRecipes.Remove(fighter.Id); effect.ClearAll(preserveImpact: !fighter.IsAlive); return; }
@@ -53,8 +53,9 @@ namespace FightingAllstar.Presentation.Combat
             if (item == null || string.IsNullOrEmpty(item.TargetId)) return 0;
             var applied = item.StatusesAfter?.Find(s => s.InstanceId == item.StatusInstanceId) ??
                 item.StatusesAfter?.Find(s => s.RecipeId == item.StatusRecipeId);
-            StatusFeedback(item.TargetId, item.Kind == BattleEventKind.StatusRemoved,
-                applied?.Recipe?.Polarity == StatusPolarity.Debuff);
+            if (!UsesShieldProfile(item.StatusRecipeId))
+                StatusFeedback(item.TargetId, item.Kind == BattleEventKind.StatusRemoved,
+                    applied?.Recipe?.Polarity == StatusPolarity.Debuff);
             if (item.Kind != BattleEventKind.StatusApplied || applied == null ||
                 item.StatusOutcome == StatusApplyOutcome.Rejected || item.StatusOutcome == StatusApplyOutcome.IgnoredWeaker) return 0;
             var effect = ActorEffects(item.TargetId);
@@ -69,7 +70,7 @@ namespace FightingAllstar.Presentation.Combat
                 { explosionIds = new HashSet<string>(); _explosionRecipes.Add(item.TargetId, explosionIds); }
                 explosionIds.Add(applied.RecipeId ?? applied.Recipe.Id);
             }
-            if (item.ShieldChanged && item.ShieldAfter > 0) ShieldActivated(item.TargetId);
+            if (item.ShieldChanged && item.ShieldAfter > 0) ShieldActivated(item.TargetId, item.StatusRecipeId);
             if (kinds.Count > 0 || debuff != ActorVisualEffectKind.None) PlayCue(applied.Recipe.Polarity == StatusPolarity.Debuff ? 1 : 3);
             return Mathf.Max(kinds.Count > 0 ? effect.GrantDuration : 0,
                 debuff != ActorVisualEffectKind.None ? effect.DebuffEnterDuration : 0);
@@ -111,6 +112,7 @@ namespace FightingAllstar.Presentation.Combat
 
         private void ClearActorVisualEffects(bool transientOnly = false)
         {
+            if (!transientOnly) ClearProfiledShields();
             if (!transientOnly) _explosionRecipes.Clear();
             foreach (var effect in _actorEffects.Values)
                 if (effect != null) { if (transientOnly) effect.ClearTransient(); else effect.ClearAll(); }
@@ -147,6 +149,7 @@ namespace FightingAllstar.Presentation.Combat
             SetAuraActive(_readyAuras, id, !hidden);
             SetAuraActive(_stanceAuras, id, !hidden);
             SetAuraActive(_shieldAuras, id, !hidden);
+            HideProfiledShields(id, hidden);
             if (_actorEffects.TryGetValue(id, out var effect) && effect != null) effect.SetHidden(hidden);
             if (TryView(id, out var view)) view.GetComponentInChildren<ActorHealVisual>()?.SetHidden(hidden);
         }
@@ -170,8 +173,9 @@ namespace FightingAllstar.Presentation.Combat
             if (auras.TryGetValue(id, out var aura) && aura != null) aura.SetActive(active);
         }
 
-        public void ShieldActivated(string id)
+        public void ShieldActivated(string id, string recipeId = null)
         {
+            if (UsesShieldProfile(recipeId)) return;
             if (!TryView(id, out var view)) return;
             TriggerIfPresent(view, "ShieldActive");
             StartCoroutine(AnimateShieldImpact(id, false, true));
@@ -179,6 +183,7 @@ namespace FightingAllstar.Presentation.Combat
 
         public void ShieldImpact(string id, bool broken)
         {
+            if (!GenericShieldImpact(id, ref broken)) return;
             StartCoroutine(AnimateShieldImpact(id, broken, false));
         }
 

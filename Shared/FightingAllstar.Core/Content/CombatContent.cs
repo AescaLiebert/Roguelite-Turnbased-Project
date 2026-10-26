@@ -13,15 +13,15 @@ namespace FightingAllstar.Core.Content
         BlockPower, LifeSteal, Evade, Perception, Control, Avoidance,
         ReflectDamage, // Hidden combat stat, stored as basis points.
         // Append new values to keep numeric IDs in saved stat lines and authored content stable.
-        DamageOverTimeDealt, DamageDealt, AdditionalDamageDealt
+        DamageOverTimeDealt, DamageDealt, AdditionalDamageDealt, ShieldEfficiency
     }
-    public enum EffectKind { Damage, ApplyStatus, Heal, Cleanse, RemoveBuffs, RemoveDebuffs, ChangePowerGauge, ModifyCardRank, RemoveStance, None, Summon, TransferStats }
+    public enum EffectKind { Damage, ApplyStatus, Heal, Cleanse, RemoveBuffs, RemoveDebuffs, ChangePowerGauge, ModifyCardRank, RemoveStance, None, Summon, TransferStats, ExecuteCommand }
     public enum StatusPolarity { Buff, Debuff, Neutral }
     public enum StatusColor { Normal, Grey }
     public enum ModifierOperation { Flat, PercentOfBase, PercentagePoints, Multiplier }
     // Keep the historical names and numeric IDs for authored Unity/JSON compatibility.
     // FlatDamageReduction now means percentage damage reduction, not flat subtraction.
-    public enum ModifierTarget { Stat, AnyDamageDealt, AnyDamageReceived, FamilyDamageDealt, FamilyDamageReceived, FinalDamageReduction, FlatDamageReduction, StatBundle, UltimateDamageDealt, AttributeAdvantageDamageDealt }
+    public enum ModifierTarget { Stat, AnyDamageDealt, AnyDamageReceived, FamilyDamageDealt, FamilyDamageReceived, FinalDamageReduction, FlatDamageReduction, StatBundle, UltimateDamageDealt, AttributeAdvantageDamageDealt, ElementalDamageDealt, ElementalResistance, EntityDamageDealt, SingleTargetDamageDealt }
     public static class ModifierTargetDisplay
     {
         public static string Name(ModifierTarget target) => target == ModifierTarget.FlatDamageReduction ? "Damage Reduction" :
@@ -35,7 +35,7 @@ namespace FightingAllstar.Core.Content
         OnBattleStart, OnTurnStart, OnTurnEnd, BeforeCard, AfterCard, AfterDamageDealt,
         AfterDamageTaken, AfterStatusApplied, OnFighterDefeated
     }
-    public enum CardEffectTiming { BeforeAction, Damaging, AfterDamage, AfterAction }
+    public enum CardEffectTiming { BeforeAction, Damaging, AfterDamage, AfterAction, BeforeDamage }
 
     /// <summary>Stable vocabulary for status tags and effect keywords; values are content IDs, not display text.</summary>
     public static class CombatTags
@@ -80,6 +80,7 @@ namespace FightingAllstar.Core.Content
         public int DamageOverTimeDealtBp;
         public int DamageDealtBp;
         public int AdditionalDamageDealtBp;
+        public int ShieldEfficiencyBp; // Bonus efficiency; zero is neutral (100% absorption per shield point).
 
         public List<ElementalModifierDefinition> ElementalModifiers = new List<ElementalModifierDefinition>();
         public StatBlock Clone()
@@ -116,6 +117,7 @@ namespace FightingAllstar.Core.Content
                 case StatId.DamageOverTimeDealt: return DamageOverTimeDealtBp;
                 case StatId.DamageDealt: return DamageDealtBp;
                 case StatId.AdditionalDamageDealt: return AdditionalDamageDealtBp;
+                case StatId.ShieldEfficiency: return ShieldEfficiencyBp;
                 default: throw new ArgumentOutOfRangeException(nameof(stat), stat, "Unknown combat stat.");
             }
         }
@@ -147,6 +149,7 @@ namespace FightingAllstar.Core.Content
                 case StatId.DamageOverTimeDealt: DamageOverTimeDealtBp = value; break;
                 case StatId.DamageDealt: DamageDealtBp = value; break;
                 case StatId.AdditionalDamageDealt: AdditionalDamageDealtBp = value; break;
+                case StatId.ShieldEfficiency: ShieldEfficiencyBp = value; break;
                 default: throw new ArgumentOutOfRangeException(nameof(stat), stat, "Unknown combat stat.");
             }
         }
@@ -192,6 +195,7 @@ namespace FightingAllstar.Core.Content
         public bool BypassConstruct;
         public bool BypassSurviveAtOne;
         public bool CannotCrit;
+        public bool GuaranteedCritical;
         public bool CannotBlock;
         public DamagePolicy Clone()
         {
@@ -240,6 +244,10 @@ namespace FightingAllstar.Core.Content
     [Serializable]
     public class EffectOperationDefinition
     {
+        /// <summary>Ability-owned calculation command. Valid only in a BeforeDamage sequence step.</summary>
+        [field: NonSerialized]
+        public PassiveCommandDefinition Command { get; set; }
+        public bool ShouldSerializeCommand() => Command != null;
         /// <summary>Optional packet payload for sequence damage; primary attacks keep their legacy fields.</summary>
         [field: NonSerialized]
         public DamageEffectRecipe DamageRecipe { get; set; }
@@ -249,8 +257,10 @@ namespace FightingAllstar.Core.Content
         public int DamagePerConsumedStackBp;
         /// <summary>Snapshot the owner's layers at the first hit, after BeforeAction effects.</summary>
         public string SourceStackRecipeId;
+        /// <summary>Source-layer contribution to the coefficient multiplier, in basis points per layer.</summary>
         public int SourceStackDamageBp;
         /// <summary>Zero leaves the per-stack coefficient unscaled; otherwise multiplies by explicit DOT Dealt.</summary>
+        /// <summary>Scales explicit DOT Dealt as an increase to the stack multiplier's 1.0 baseline.</summary>
         public int SourceStackDotScaleBp;
         public bool ConsumeSourceStacks;
         public int OnKillSelfHealMaxHealthBp;
@@ -290,6 +300,7 @@ namespace FightingAllstar.Core.Content
 
         internal void CopyOperationTo(EffectOperationDefinition copy)
         {
+            copy.Command = Command?.Clone();
             copy.DamageRecipe = DamageRecipe?.Clone();
             copy.DamageProfile = DamageProfile?.Clone();
             copy.Explosion = Explosion;
@@ -348,6 +359,8 @@ namespace FightingAllstar.Core.Content
     [Serializable]
     public sealed class EffectDefinition : EffectOperationDefinition
     {
+        public List<CardTargetingRuleDefinition> TargetingRules = new List<CardTargetingRuleDefinition>();
+        public bool ShouldSerializeTargetingRules() => TargetingRules?.Count > 0;
         /// <summary>Extra damage dealt when this card hits a target with attribute advantage, in basis points.</summary>
         public int AttributeAdvantageDamageBonusBp;
         public List<CardEffectBatchDefinition> Batches = new List<CardEffectBatchDefinition>();
@@ -359,6 +372,7 @@ namespace FightingAllstar.Core.Content
         {
             var copy = new EffectDefinition();
             CopyOperationTo(copy);
+            if (TargetingRules != null) foreach (var rule in TargetingRules) copy.TargetingRules.Add(rule?.Clone());
             copy.AttributeAdvantageDamageBonusBp = AttributeAdvantageDamageBonusBp;
             if (Batches != null) foreach (var batch in Batches) copy.Batches.Add(batch?.Clone());
             if (Sequence != null) foreach (var step in Sequence) copy.Sequence.Add(step == null ? null : step.Clone());
@@ -414,6 +428,13 @@ namespace FightingAllstar.Core.Content
         public DamageFamily Family;
         public ModifierOperation Operation;
         public int Amount;
+        /// <summary>Zero is constant; otherwise Amount applies per this many basis points of the status owner's missing HP.</summary>
+        public int MissingHealthStepBp;
+        public ElementId Element;
+        public string EntityDefinitionId;
+        /// <summary>Optional flat amount derived from the status applier's stat snapshot.</summary>
+        public StatId AdditiveSourceStat = StatId.Defense;
+        public int AdditiveSourceStatCoefficientBp;
         public bool ScaleByStatusPotency;
         public int PotencyCoefficientBp = 10000;
 
@@ -426,12 +447,14 @@ namespace FightingAllstar.Core.Content
         public int SerializedBundle = -1;
         public int SerializedFamily = -1;
         public int SerializedOperation = -1;
+        public int SerializedElement = -1;
 
         public ModifierTarget ResolvedTarget => SerializedTarget >= 0 ? (ModifierTarget)SerializedTarget : Target;
         public StatId ResolvedStat => SerializedStat >= 0 ? (StatId)SerializedStat : Stat;
         public StatBundleKind ResolvedBundle => SerializedBundle >= 0 ? (StatBundleKind)SerializedBundle : Bundle;
         public DamageFamily ResolvedFamily => SerializedFamily >= 0 ? (DamageFamily)SerializedFamily : Family;
         public ModifierOperation ResolvedOperation => SerializedOperation >= 0 ? (ModifierOperation)SerializedOperation : Operation;
+        public ElementId ResolvedElement => SerializedElement >= 0 ? (ElementId)SerializedElement : Element;
 
         public StatModifierDefinition Clone() => (StatModifierDefinition)MemberwiseClone();
     }

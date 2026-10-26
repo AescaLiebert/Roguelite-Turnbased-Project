@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "stage": "05-06-uv-painted-eevee-toon",
+  "scope": "UV atlas driven EEVEE material for the Guoba v2 art source. Unity requires the separately authored URP shader. No rig, animation, outline geometry, procedural anatomy masks or Cycles compatibility is provided by this module.",
+  "approximation": "Reference-guided authored anime rendering; not an extraction of Genshin Impact shader code or original texture data.",
+  "face_policy": "Closed cream muzzle and small coral nose. No visible mouth, mouth line, cavity or dark mouth marking.",
+  "uv_map": "GuobaUV",
+  "display_mode": "toon",
+  "lighting": {
+    "threshold": 0.43,
+    "transition_width": 0.14,
+    "intensity_scale": 1.0,
+    "diffuse_roughness": 0.0,
+    "ao_strength": 0.25,
+    "rim_strength": 0.06,
+    "rim_start": 0.60,
+    "rim_end": 0.96,
+    "spec_strength": 0.0,
+    "spec_threshold": 0.88,
+    "spec_width": 0.18
+  },
+  "texture_contract": {
+    "BaseColor": "sRGB RGB, authored lit palette; alpha unused",
+    "ShadowColor": "sRGB RGB, independently authored saturated shadow palette; alpha unused",
+    "ControlMap": "Non-Color RGBA: R=occlusion (1=open), G=rim weight, B=specular weight, A=outline weight. Never gamma decode control channels.",
+    "filter": "Linear, EXTEND, GuobaUV with padded atlas islands",
+    "default_control_rgba": [1.0, 0.3, 0.0, 1.0]
+  },
+  "starting_values_test_plan": {
+    "status": "Reference-guided starting values, not extracted game data. Tune under the locked Standard view transform and a white studio key.",
+    "micro_test": "Review base/shadow/control diagnostics and both poses at front, side, back and three-quarter cameras. Rotate the key light through -65, 0 and +65 degrees; inspect the closed muzzle, ivory eyes, belly, back emblem and paw pads.",
+    "pass": "Colour features stay fixed to the surface, the cream muzzle has no mouth, and colour edges survive close views without atlas bleeding. Lit gold is soft and pastel; shadow amber remains saturated. Gentle shadow transitions move smoothly with the key; no noisy fur, glossy facial highlights or bleached rims appear.",
+    "adjustment": "Correct painted colour or UV placement for likeness errors. Adjust threshold and transition width for global lighting changes. Keep fur specular disabled; raise rim only when the silhouette needs a small lift. Set Show Base, Show Shadow and Show Control back to zero for final renders."
+  }
+}

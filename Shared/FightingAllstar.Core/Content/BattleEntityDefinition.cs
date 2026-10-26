@@ -28,9 +28,11 @@ namespace FightingAllstar.Core.Content
         public List<PassiveAuraDefinition> Auras = new List<PassiveAuraDefinition>();
         // Zero capacity means this entity does not intercept, regardless of category.
         public int CapacityCoefficientBp;
+        public bool CapacityIsShield;
         public StatId CapacitySourceStat = StatId.MaxHealth;
         public int ProtectionPriority;
         public StatusRecipeDefinition DepletedStatus;
+        public List<BattleEntityRemovalCause> RewardRemovalCauses = new List<BattleEntityRemovalCause> { BattleEntityRemovalCause.CapacityDepleted };
         public PassiveTargetFilter DepletedTargets = new PassiveTargetFilter { IncludeReserve = false };
         public TriggeredElementalAttackDefinition ReactionFollowUp;
 
@@ -43,6 +45,7 @@ namespace FightingAllstar.Core.Content
             copy.OnHitStatuses = OnHitStatuses?.ConvertAll(s => s?.Clone()) ?? new List<StatusRecipeDefinition>();
             copy.Auras = Auras?.ConvertAll(a => a?.Clone()) ?? new List<PassiveAuraDefinition>();
             copy.DepletedStatus = DepletedStatus?.Clone();
+            copy.RewardRemovalCauses = RewardRemovalCauses == null ? new List<BattleEntityRemovalCause>() : new List<BattleEntityRemovalCause>(RewardRemovalCauses);
             copy.DepletedTargets = DepletedTargets?.Clone();
             return copy;
         }
@@ -54,7 +57,7 @@ namespace FightingAllstar.Core.Content
             if (string.IsNullOrWhiteSpace(Id)) errors.Add("A summon requires a stable definition id.");
             if (!Enum.IsDefined(typeof(BattleEntityCategory), Category)) errors.Add("Invalid entity category.");
             if (!Enum.IsDefined(typeof(BattleEntityPlacement), Placement)) errors.Add("Invalid entity placement.");
-            if (Duration <= 0) errors.Add("A summon requires a positive owner-turn lifetime.");
+            if (Duration <= 0) errors.Add("A summon requires a positive duration on its owner's target-turn-start clock.");
             if (CapacityCoefficientBp < 0 || !Enum.IsDefined(typeof(StatId), CapacitySourceStat)) errors.Add("Invalid construct capacity formula.");
             if (MarkerRecipe != null && string.IsNullOrWhiteSpace(MarkerRecipe.Id)) errors.Add("A marker requires a stable recipe id.");
             if (TurnEndAttack != null && ActionTarget != EffectTargetScope.AllEnemies && ActionTarget != EffectTargetScope.SelectedEnemy)
@@ -70,6 +73,8 @@ namespace FightingAllstar.Core.Content
             }
             if (DepletedStatus != null)
             {
+                if (RewardRemovalCauses == null || RewardRemovalCauses.Count == 0 || RewardRemovalCauses.Exists(c => !Enum.IsDefined(typeof(BattleEntityRemovalCause), c)))
+                    errors.Add("An entity reward requires valid removal causes.");
                 if (DepletedStatus.StructuralEntityMarker) errors.Add("A depletion reward cannot create an entity marker.");
                 errors.AddRange(EffectRecipeValidator.Validate(new[] { DepletedStatus }, null));
                 if (DepletedTargets == null || !Enum.IsDefined(typeof(PassiveRelation), DepletedTargets.Relation)) errors.Add("A depletion reward requires a valid target filter.");

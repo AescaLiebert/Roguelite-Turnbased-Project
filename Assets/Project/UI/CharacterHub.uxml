@@ -99,10 +99,12 @@
                     <ui:VisualElement class="hub-card hub-column">
                         <ui:Label name="hub-current-constellation" class="hub-eyebrow condensed"/>
                         <ui:Label name="hub-current-ultimate" class="hub-rules"/>
+                        <ui:Label name="hub-current-ultimate-keywords" class="hub-tooltip-keywords"/>
                     </ui:VisualElement>
                     <ui:VisualElement class="hub-card hub-column hub-ultimate">
                         <ui:Label name="hub-preview-constellation" class="hub-card-title heavy"/>
                         <ui:Label name="hub-preview-ultimate" class="hub-rules"/>
+                        <ui:Label name="hub-preview-ultimate-keywords" class="hub-tooltip-keywords"/>
                     </ui:VisualElement>
                     <ui:Button text="UNLOCK CONSTELLATION · PREVIEW ONLY" enabled="false" class="action-button primary-action hub-deferred"/>
                 </ui:VisualElement>

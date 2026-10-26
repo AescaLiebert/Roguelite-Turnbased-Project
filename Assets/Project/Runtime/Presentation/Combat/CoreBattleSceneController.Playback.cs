@@ -145,6 +145,8 @@ namespace FightingAllstar.Presentation.Combat
         private void SetPhase(BattlePresentationPhase phase)
         {
             PresentationPhase = phase;
+            UpdateTargetVisual();
+            UpdateTauntVisuals();
             if (_skipButton != null) _skipButton.style.display = phase == BattlePresentationPhase.Planning ||
                 phase == BattlePresentationPhase.Complete ? DisplayStyle.None : DisplayStyle.Flex;
             if (_phaseTurnLabel != null && _snapshot != null)
@@ -460,9 +462,9 @@ namespace FightingAllstar.Presentation.Combat
             var visible = false;
             foreach (var item in batch)
             {
-                if (item.Kind == BattleEventKind.DamageApplied) _stage.ActorStatusDamageFeedback(item);
+                if (item.Kind == BattleEventKind.DamageApplied && !item.WasDamageImmune) _stage.ActorStatusDamageFeedback(item);
                 BattlePlaybackState.Apply(_displayState, item);
-                UpdateDisplayedHud(item.TargetId);
+                UpdateDisplayedHud(item.TargetId, item);
                 if (item.Kind == BattleEventKind.StatusApplied || item.Kind == BattleEventKind.StatusRemoved ||
                     item.Kind == BattleEventKind.StatusesChanged || item.Kind == BattleEventKind.DamageApplied && item.StatusesAfter != null)
                     RefreshCardAvailability(item.TargetId);
@@ -487,6 +489,7 @@ namespace FightingAllstar.Presentation.Combat
                         StartCoroutine(PresentReactionFeedback(item));
                         break;
                     case BattleEventKind.DamageApplied:
+                        if (item.WasDamageImmune) break;
                         if (item.DamageOrigin == ElementalDamageOrigin.Spread && spreadOrigins.Add(item.ImpactOriginId ?? item.TargetId))
                             StartCoroutine(_stage.SpreadBurst(item.ImpactOriginId, item.Message == "Final Spread"));
                         hitCount = Mathf.Max(hitCount, item.HitCount);
@@ -522,7 +525,7 @@ namespace FightingAllstar.Presentation.Combat
                         if (item.StatusOutcome == StatusApplyOutcome.Refreshed)
                             PlayStatusRefreshFeedback(item, true);
                         FloatText(item.TargetId, FeedbackName(item), "status", styleSourceId: item.SourceId);
-                        _stage.Pulse(item.TargetId, new Color(.85f, .4f, 1f));
+                        if (!_stage.UsesShieldProfile(item.StatusRecipeId)) _stage.Pulse(item.TargetId, new Color(.85f, .4f, 1f));
                         break;
                     case BattleEventKind.StatusesChanged:
                         break;
@@ -537,7 +540,7 @@ namespace FightingAllstar.Presentation.Combat
                         break;
                     case BattleEventKind.AttackEvaded:
                         visible = true;
-                        FloatText(item.TargetId, "Evade", "evade");
+                        FloatText(item.TargetId, item.Message == "Invincible" ? "Invincible" : "Evade", "evade");
                         break;
                     case BattleEventKind.StatusImmuned:
                         visible = true;
@@ -664,34 +667,34 @@ namespace FightingAllstar.Presentation.Combat
                 case BattleEventKind.PowerGaugeChanged:
                 case BattleEventKind.StatusesChanged:
                     BattlePlaybackState.Apply(_displayState, item);
-                    UpdateDisplayedHud(item.TargetId);
+                    UpdateDisplayedHud(item.TargetId, item);
                     RefreshCardAvailability(item.TargetId);
                     yield break;
                 case BattleEventKind.ElementStatusesChanged:
                     BattlePlaybackState.Apply(_displayState, item);
-                    UpdateDisplayedHud(item.TargetId);
+                    UpdateDisplayedHud(item.TargetId, item);
                     yield break;
                 case BattleEventKind.ElementStatusApplied:
                     BattlePlaybackState.Apply(_displayState, item);
-                    UpdateDisplayedHud(item.TargetId);
+                    UpdateDisplayedHud(item.TargetId, item);
                     FloatText(item.TargetId, item.DamageElement.ToString(), "status", element: item.DamageElement, styleSourceId: item.SourceId);
                     _stage.Pulse(item.TargetId, GenshinCombatTextStyle.ElementColor(item.DamageElement));
                     _stage.PlayCue(3);
                     yield break;
                 case BattleEventKind.StatusApplied:
                     BattlePlaybackState.Apply(_displayState, item);
-                    UpdateDisplayedHud(item.TargetId);
+                    UpdateDisplayedHud(item.TargetId, item);
                     RefreshCardAvailability(item.TargetId);
                     var statusName = FeedbackName(item);
-                    if (item.ShieldChanged && item.ShieldAfter > 0) _stage.ShieldActivated(item.TargetId);
-                    else _stage.Pulse(item.TargetId, new Color(.85f, .4f, 1f));
+                    if (item.ShieldChanged && item.ShieldAfter > 0) _stage.ShieldActivated(item.TargetId, item.StatusRecipeId);
+                    else if (!_stage.UsesShieldProfile(item.StatusRecipeId)) _stage.Pulse(item.TargetId, new Color(.85f, .4f, 1f));
                     if (item.StatusOutcome == StatusApplyOutcome.Refreshed)
                         PlayStatusRefreshFeedback(item, true);
                     FloatText(item.TargetId, statusName, "status", styleSourceId: item.SourceId);
                     yield break;
                 case BattleEventKind.StatusRemoved:
                     BattlePlaybackState.Apply(_displayState, item);
-                    UpdateDisplayedHud(item.TargetId);
+                    UpdateDisplayedHud(item.TargetId, item);
                     RefreshCardAvailability(item.TargetId);
                     if (!string.IsNullOrEmpty(item.Message) && !IsExpiredStatusMessage(item.Message))
                     {
@@ -700,7 +703,7 @@ namespace FightingAllstar.Presentation.Combat
                     if (item.WasStanceCancelled) yield return _stage.React(item);
                     yield break;
                 case BattleEventKind.AttackEvaded:
-                    FloatText(item.TargetId, "Evade", "evade");
+                    FloatText(item.TargetId, item.Message == "Invincible" ? "Invincible" : "Evade", "evade");
                     yield break;
                 case BattleEventKind.StatusImmuned:
                     FloatText(item.TargetId, "Immunity", "immunity");
@@ -851,14 +854,17 @@ namespace FightingAllstar.Presentation.Combat
                         item.Card?.TargetScope == EffectTargetScope.AllEnemies || targetIds.Count > 1,
                         item.Card?.TargetScope == EffectTargetScope.Self, overlapBeforeAction: true);
                     _pendingActionMotion = item;
-                    if (targetIds.Count == 1 && _fighterViews.TryGetValue(item.TargetId, out var target) && _targetReticle != null)
-                    { _targetReticle.AttachTo(target.transform); _targetReticle.HighlightAttack(); }
-                    else if (_targetReticle != null) _targetReticle.SetVisible(false);
                     yield break;
                 case BattleEventKind.DamageApplied:
+                    if (item.WasDamageImmune)
+                    {
+                        BattlePlaybackState.Apply(_displayState, item);
+                        UpdateDisplayedHud(item.TargetId, item);
+                        yield break;
+                    }
                     _stage.ActorStatusDamageFeedback(item);
                     BattlePlaybackState.Apply(_displayState, item);
-                    UpdateDisplayedHud(item.TargetId);
+                    UpdateDisplayedHud(item.TargetId, item);
                     if (item.StatusesAfter != null) RefreshCardAvailability(item.TargetId);
                     var textLifetimeScale = item.HitCount > 3
                         ? Mathf.Clamp((1.2f / Mathf.Sqrt(item.HitCount)) / 1.45f, .65f, 1f) : 1f;
@@ -883,7 +889,7 @@ namespace FightingAllstar.Presentation.Combat
                     yield break;
                 case BattleEventKind.HealApplied:
                     BattlePlaybackState.Apply(_displayState, item);
-                    UpdateDisplayedHud(item.TargetId);
+                    UpdateDisplayedHud(item.TargetId, item);
                     FloatText(item.TargetId, "+" + item.Amount.ToString("N0"), "heal", styleSourceId: item.SourceId);
                     _stage.PlayHealFeedback(item.TargetId);
                     if (eventDelay > 0) yield return new WaitForSecondsRealtime(eventDelay);
@@ -1000,7 +1006,7 @@ namespace FightingAllstar.Presentation.Combat
             foreach (var item in batch)
             {
                 BattlePlaybackState.Apply(_displayState, item);
-                UpdateDisplayedHud(item.TargetId);
+                UpdateDisplayedHud(item.TargetId, item);
                 if (item.WasEndured)
                 {
                     FloatText(item.TargetId, "Patience", "status");
@@ -1029,7 +1035,7 @@ namespace FightingAllstar.Presentation.Combat
             foreach (var item in batch)
             {
                 BattlePlaybackState.Apply(_displayState, item);
-                UpdateDisplayedHud(item.TargetId);
+                UpdateDisplayedHud(item.TargetId, item);
                 FloatText(item.TargetId, "+" + item.Amount.ToString("N0"), "heal", styleSourceId: item.SourceId);
                 _stage.PlayHealFeedback(item.TargetId);
             }
@@ -1056,17 +1062,17 @@ namespace FightingAllstar.Presentation.Combat
             UpdateDisplayedHud(item.SourceId);
         }
 
-        private void UpdateDisplayedHud(string id)
+        private void UpdateDisplayedHud(string id, BattleEvent cause = null)
         {
             SyncUltimateReady();
             var fighter = _displayState.Player.FindFighter(id) ?? _displayState.Opponent.FindFighter(id);
             if (fighter == null) return;
-            _stage.SyncActorVisualEffects(fighter);
+            _stage.SyncActorVisualEffects(fighter, cause);
             if (!_fighterBillboards.TryGetValue(id, out var hud) || hud == null) return;
-            var maximumHealth = StatusSystem.GetEffectiveStats(fighter).MaxHealth;
-            hud.SetCoreHealth(fighter.Health, maximumHealth);
+            var currentMaxHealth = StatusSystem.GetEffectiveStats(fighter).MaxHealth;
+            hud.SetCoreHealth(fighter.Health, currentMaxHealth);
             hud.SetArtifactState(fighter);
-            hud.SetShield(fighter.Shield, maximumHealth);
+            hud.SetShield(fighter.Shield, currentMaxHealth);
             var shownStatuses = CoreFighterHud.DisplayStatuses(fighter);
             foreach (var status in shownStatuses)
             {
@@ -1382,16 +1388,20 @@ namespace FightingAllstar.Presentation.Combat
             ElementId element = ElementId.None, ElementalReactionId reaction = ElementalReactionId.None, string styleSourceId = null)
         {
             if (string.IsNullOrEmpty(fighterId) || _effectsLayer == null || !_fighterViews.TryGetValue(fighterId, out var view) || view == null || !view.activeInHierarchy) return;
-            _textLanes.TryGetValue(fighterId, out var lane);
             var genshin = UsesGenshinCombatText(styleSourceId ?? fighterId);
-            if (!(genshin && kind == "reaction")) _textLanes[fighterId] = (lane + 1) % 4;
+            var lane = 0;
+            if (genshin)
+            {
+                _textLanes.TryGetValue(fighterId, out lane);
+                if (kind != "reaction") _textLanes[fighterId] = (lane + 1) % 4;
+            }
             if (hitCount > 3 && durationScale >= 1f)
                 durationScale = Mathf.Clamp((1.2f / Mathf.Sqrt(hitCount)) / FctSettings.BaseDurationNumeric, FctSettings.MinMultiHitDurationScale, 1f);
 
             var isStatus = kind == "status" || kind == "passive" || kind == "reaction";
             var world = view.transform.position + Vector3.up * (isStatus && !(genshin && kind == "reaction") ? 2.6f : 2.25f);
             StartCoroutine(AnimateCombatText(world, text, kind, lane, durationScale, affinity, element, reaction,
-                genshin));
+                genshin, fighterId));
         }
 
         private bool UsesGenshinCombatText(string sourceId)
@@ -1402,7 +1412,7 @@ namespace FightingAllstar.Presentation.Combat
         }
 
         private IEnumerator AnimateCombatText(Vector3 world, string text, string kind, int lane, float durationScale = 1f, AttributeAffinity affinity = AttributeAffinity.Neutral,
-            ElementId element = ElementId.None, ElementalReactionId reaction = ElementalReactionId.None, bool genshin = false)
+            ElementId element = ElementId.None, ElementalReactionId reaction = ElementalReactionId.None, bool genshin = false, string fighterId = null)
         {
             if (_fctPool.TotalCount == 0 && _effectsLayer != null)
                 _fctPool.Initialize(_effectsLayer, 24, FctSettings);
@@ -1432,8 +1442,10 @@ namespace FightingAllstar.Presentation.Combat
             // The effects layer fills the camera viewport. Normalized coordinates also work
             // with DPI scaling and offscreen panels, unlike mixing Game View pixel sizes.
             var point = new Vector2(viewport.x * width, (1 - viewport.y) * height);
-            var x = Mathf.Clamp(point.x - 140 + (lane - 1.5f) * 24f, 4, Mathf.Max(4, width - 284));
-            var y = Mathf.Clamp(point.y - lane * 28f, 35, Mathf.Max(35, height - 210));
+            var x = 0f;
+            var y = 0f;
+            if (!genshin)
+                _fctPool.PlaceInGeneralStack(item, fighterId, point, new Vector2(width, height));
             if (genshin)
             {
                 var placement = GenshinCombatTextStyle.Placement(lane, kind == "reaction");
@@ -1557,6 +1569,8 @@ namespace FightingAllstar.Presentation.Combat
 
         private void OnDisable()
         {
+            if (_targetReticle != null) _targetReticle.SetVisible(false);
+            if (_opponentTauntReticle != null) _opponentTauntReticle.SetVisible(false);
             _profilePlayback?.Dispose(); _profilePlayback=null;
             _entityPhaseStack.Clear();
             _stage?.Entities?.Clear();

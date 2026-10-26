@@ -70,6 +70,7 @@ namespace FightingAllstar.Core.Combat.AI
         public float EstimatedDps;      // Based on Attack stat and role
         public bool HasStance;
         public bool HasTaunt;
+        public bool IsActiveTaunt;
         public int DebuffCount;
         public bool EstimatedKillable;  // Can the AI kill this fighter this turn?
         public int EstimatedDamageToKill;

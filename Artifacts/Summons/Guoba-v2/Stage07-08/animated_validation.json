@@ -1,0 +1,772 @@
+{
+  "stage": "07-08",
+  "generation_sha256": "cc230cf642d64dd3cc25f489f134f940cc2eac3e58c51f9b810fb7a22968bd00",
+  "blend": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\ArtSource\\Summons\\Guoba-v2\\guoba_animated.blend",
+  "blend_sha256": "955f27b451c4563825328e0bfcf8d17f072d29f187ac56dc31384a40e134017f",
+  "source_textured_unchanged": true,
+  "weights": [
+    {
+      "object": "Guoba_Source_Body",
+      "vertices": 3142,
+      "max_influences": 2,
+      "max_weight_sum_error": 0.0
+    },
+    {
+      "object": "Guoba_Source_Eye_L",
+      "vertices": 194,
+      "max_influences": 1,
+      "max_weight_sum_error": 0.0
+    },
+    {
+      "object": "Guoba_Source_Eye_R",
+      "vertices": 194,
+      "max_influences": 1,
+      "max_weight_sum_error": 0.0
+    },
+    {
+      "object": "Guoba_Source_Head",
+      "vertices": 2200,
+      "max_influences": 2,
+      "max_weight_sum_error": 0.0
+    },
+    {
+      "object": "Guoba_Source_Nose",
+      "vertices": 482,
+      "max_influences": 1,
+      "max_weight_sum_error": 0.0
+    },
+    {
+      "object": "Guoba_Source_Pepper",
+      "vertices": 354,
+      "max_influences": 1,
+      "max_weight_sum_error": 0.0
+    },
+    {
+      "object": "Guoba_Source_Stem",
+      "vertices": 66,
+      "max_influences": 1,
+      "max_weight_sum_error": 0.0
+    }
+  ],
+  "rest_bounds": {
+    "min": [
+      -0.6647785902023315,
+      -0.622417688369751,
+      -2.4430860889879114e-08
+    ],
+    "max": [
+      0.6095475554466248,
+      0.5003972053527832,
+      1.5847892761230469
+    ],
+    "triangles": 193440
+  },
+  "motion": {
+    "schema_version": 1,
+    "status": "PASS",
+    "fps": 30,
+    "config_sha256": "4dfd6743c1c6e836fecb0729247fad0c5652231f97edcac9fc8a4aab1cb3c60c",
+    "source": "Authored reference-guided presentation motion, not extracted game data",
+    "root_vertical_channel": "Root.location.y (bone local Y = world +Z)",
+    "visible_mouth": false,
+    "clips": [
+      {
+        "name": "Guoba_Idle",
+        "role": "idle",
+        "start_frame": 1,
+        "end_frame": 61,
+        "duration": 2.0,
+        "loop": true,
+        "samples": 61,
+        "fcurves": 207,
+        "root_height_range_m": [
+          0.0,
+          0.0
+        ],
+        "root_uniform_scale_range": [
+          1.0,
+          1.0
+        ],
+        "loop_endpoint_delta": 0.0,
+        "events": [],
+        "intent": "Small breathing sway and ear/tail response while the feet and chili grip remain stable.",
+        "review_frames": [
+          1,
+          16,
+          31,
+          46,
+          61
+        ]
+      },
+      {
+        "name": "Guoba_Summon",
+        "role": "summon",
+        "start_frame": 1,
+        "end_frame": 31,
+        "duration": 1.0,
+        "loop": false,
+        "samples": 31,
+        "fcurves": 207,
+        "root_height_range_m": [
+          0.0,
+          0.5499984482888997
+        ],
+        "root_uniform_scale_range": [
+          0.84,
+          1.0049995822316267
+        ],
+        "loop_endpoint_delta": null,
+        "events": [
+          {
+            "name": "Land",
+            "time": 0.6,
+            "marker_frame": 19,
+            "marker_time": 0.6,
+            "note": "Use exact seconds for Unity events; Blender pose markers are rounded to integer frames"
+          },
+          {
+            "name": "Ready",
+            "time": 1.0,
+            "marker_frame": 31,
+            "marker_time": 1.0,
+            "note": "Use exact seconds for Unity events; Blender pose markers are rounded to integer frames"
+          }
+        ],
+        "intent": "A short airborne arc with feet raised by the whole-body tilt, soft uniform compression at ground contact, then an exact idle join.",
+        "review_frames": [
+          1,
+          6,
+          15,
+          19,
+          24,
+          31
+        ]
+      },
+      {
+        "name": "Guoba_Attack",
+        "role": "attack",
+        "start_frame": 1,
+        "end_frame": 46,
+        "duration": 1.5,
+        "loop": false,
+        "samples": 46,
+        "fcurves": 207,
+        "root_height_range_m": [
+          0.0,
+          0.0
+        ],
+        "root_uniform_scale_range": [
+          1.0,
+          1.0
+        ],
+        "loop_endpoint_delta": null,
+        "events": [
+          {
+            "name": "FireStart",
+            "time": 0.48,
+            "marker_frame": 15,
+            "marker_time": 0.4666666666666667,
+            "note": "Use exact seconds for Unity events; Blender pose markers are rounded to integer frames"
+          },
+          {
+            "name": "FireEnd",
+            "time": 0.95,
+            "marker_frame": 29,
+            "marker_time": 0.9333333333333333,
+            "note": "Use exact seconds for Unity events; Blender pose markers are rounded to integer frames"
+          }
+        ],
+        "intent": "Readable backward preparation, forward breath with a closed muzzle and hidden emission socket, restrained recoil, exact idle recovery. Fire events are presentation hooks, not damage logic.",
+        "review_frames": [
+          1,
+          8,
+          15,
+          23,
+          29,
+          37,
+          46
+        ]
+      },
+      {
+        "name": "Guoba_Despawn",
+        "role": "despawn",
+        "start_frame": 1,
+        "end_frame": 19,
+        "duration": 0.6,
+        "loop": false,
+        "samples": 19,
+        "fcurves": 207,
+        "root_height_range_m": [
+          0.0,
+          0.32
+        ],
+        "root_uniform_scale_range": [
+          0.08,
+          1.0
+        ],
+        "loop_endpoint_delta": null,
+        "events": [
+          {
+            "name": "Hide",
+            "time": 0.6,
+            "marker_frame": 19,
+            "marker_time": 0.6,
+            "note": "Use exact seconds for Unity events; Blender pose markers are rounded to integer frames"
+          }
+        ],
+        "intent": "Subtle lift and uniform shrink inside the planned disappearance effect. Never scale a bind matrix to zero.",
+        "review_frames": [
+          1,
+          5,
+          11,
+          19
+        ]
+      }
+    ],
+    "test_plan": [
+      {
+        "test": "Idle seam",
+        "pass": "Frame 1 and 61 poses match within 1e-6; playback has no visible jump",
+        "adjust_if_failed": "Match endpoints and periodic tangent before increasing amplitude"
+      },
+      {
+        "test": "Land contact",
+        "pass": "Feet remain on or above the review floor after landing; no root tilt at contact",
+        "adjust_if_failed": "Correct root height to actual evaluated bounds; reduce compression if it changes contact readability"
+      },
+      {
+        "test": "Attack readability",
+        "pass": "At 160-pixel character height, backward anticipation is visible before FireStart; forward aim persists until FireEnd",
+        "adjust_if_failed": "Lengthen anticipation by 2 frames or raise Chest lean by 1 degree, then recheck contact"
+      },
+      {
+        "test": "Grip and silhouette",
+        "pass": "Hands remain at the pepper and no arm, foot or belly folds invert across all sampled frames",
+        "adjust_if_failed": "Correct skin weights first; reduce local spine/head angles before adding more motion"
+      },
+      {
+        "test": "Export event timing",
+        "pass": "Unity import preserves exact FireStart 0.48 s and FireEnd 0.95 s metadata; no damage or VFX receiver is required by this asset",
+        "adjust_if_failed": "Read events from seconds in this configuration, not rounded Blender marker frames"
+      }
+    ],
+    "hand_pepper_motion": "No separate channels deviate from identity; attachment follows Chest"
+  },
+  "export": {
+    "asset": "GuobaV2",
+    "source_blend": "guoba_animated.blend",
+    "fbx": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\ArtSource\\Summons\\Guoba-v2\\Export\\GuobaV2.fbx",
+    "fbx_sha256": "a386d0f8b5470a4d0eefedd9b1f0de5eed628a040e23a6046bcfeb34fe2316be",
+    "generation_sha256": "cc230cf642d64dd3cc25f489f134f940cc2eac3e58c51f9b810fb7a22968bd00",
+    "source_hashes": {
+      "guoba_textured.blend": "0abd3b410a62624f849a6b237176a771b226f56f35c4f1e5b2e4eeb582802b57",
+      "config\\guoba_animation.json": "cbbc93d249e9733919658848e9338e07ba88346a053e2d650673aa43de5eddcd",
+      "scripts\\guoba_rig.py": "6c376c8cd41af78683c31c3d39b6f55c3bcb400d613f0583cdc70ca54b1021a4",
+      "scripts\\guoba_motion.py": "d1be82a35bb878c78744b372f9cbf8f8a44143d6586b284e1fb78a4cc778ed0c",
+      "scripts\\build_animated.py": "8d40e148f2ee4bddcdc7d11d49257d4b0260ddbbcc9e7fbbd6b911351711c2c9"
+    },
+    "unit_meters": 1,
+    "source_forward": "-Y",
+    "source_up": "Z",
+    "fbx_forward": "-Z",
+    "fbx_up": "Y",
+    "armature": "Guoba_Rig",
+    "bones": [
+      {
+        "name": "Root",
+        "parent": null,
+        "deform": true
+      },
+      {
+        "name": "Pelvis",
+        "parent": "Root",
+        "deform": true
+      },
+      {
+        "name": "Spine",
+        "parent": "Pelvis",
+        "deform": true
+      },
+      {
+        "name": "Chest",
+        "parent": "Spine",
+        "deform": true
+      },
+      {
+        "name": "Neck",
+        "parent": "Chest",
+        "deform": true
+      },
+      {
+        "name": "Head",
+        "parent": "Neck",
+        "deform": true
+      },
+      {
+        "name": "Ear.L",
+        "parent": "Head",
+        "deform": true
+      },
+      {
+        "name": "Ear.R",
+        "parent": "Head",
+        "deform": true
+      },
+      {
+        "name": "FireSocket",
+        "parent": "Head",
+        "deform": false
+      },
+      {
+        "name": "UpperArm.L",
+        "parent": "Chest",
+        "deform": true
+      },
+      {
+        "name": "Forearm.L",
+        "parent": "UpperArm.L",
+        "deform": true
+      },
+      {
+        "name": "Hand.L",
+        "parent": "Forearm.L",
+        "deform": true
+      },
+      {
+        "name": "UpperArm.R",
+        "parent": "Chest",
+        "deform": true
+      },
+      {
+        "name": "Forearm.R",
+        "parent": "UpperArm.R",
+        "deform": true
+      },
+      {
+        "name": "Hand.R",
+        "parent": "Forearm.R",
+        "deform": true
+      },
+      {
+        "name": "Pepper",
+        "parent": "Chest",
+        "deform": true
+      },
+      {
+        "name": "Thigh.L",
+        "parent": "Pelvis",
+        "deform": true
+      },
+      {
+        "name": "Shin.L",
+        "parent": "Thigh.L",
+        "deform": true
+      },
+      {
+        "name": "Foot.L",
+        "parent": "Shin.L",
+        "deform": true
+      },
+      {
+        "name": "Thigh.R",
+        "parent": "Pelvis",
+        "deform": true
+      },
+      {
+        "name": "Shin.R",
+        "parent": "Thigh.R",
+        "deform": true
+      },
+      {
+        "name": "Foot.R",
+        "parent": "Shin.R",
+        "deform": true
+      },
+      {
+        "name": "Tail",
+        "parent": "Pelvis",
+        "deform": true
+      }
+    ],
+    "fire_bone_path": "Root/Pelvis/Spine/Chest/Neck/Head/FireSocket",
+    "closed_muzzle_no_visible_mouth": true,
+    "clips": [
+      {
+        "name": "Guoba_Idle",
+        "role": "idle",
+        "start_frame": 1,
+        "end_frame": 61,
+        "duration": 2.0,
+        "loop": true,
+        "samples": 61,
+        "fcurves": 207,
+        "root_height_range_m": [
+          0.0,
+          0.0
+        ],
+        "root_uniform_scale_range": [
+          1.0,
+          1.0
+        ],
+        "loop_endpoint_delta": 0.0,
+        "events": [],
+        "intent": "Small breathing sway and ear/tail response while the feet and chili grip remain stable.",
+        "review_frames": [
+          1,
+          16,
+          31,
+          46,
+          61
+        ]
+      },
+      {
+        "name": "Guoba_Summon",
+        "role": "summon",
+        "start_frame": 1,
+        "end_frame": 31,
+        "duration": 1.0,
+        "loop": false,
+        "samples": 31,
+        "fcurves": 207,
+        "root_height_range_m": [
+          0.0,
+          0.5499984482888997
+        ],
+        "root_uniform_scale_range": [
+          0.84,
+          1.0049995822316267
+        ],
+        "loop_endpoint_delta": null,
+        "events": [
+          {
+            "name": "Land",
+            "time": 0.6,
+            "marker_frame": 19,
+            "marker_time": 0.6,
+            "note": "Use exact seconds for Unity events; Blender pose markers are rounded to integer frames"
+          },
+          {
+            "name": "Ready",
+            "time": 1.0,
+            "marker_frame": 31,
+            "marker_time": 1.0,
+            "note": "Use exact seconds for Unity events; Blender pose markers are rounded to integer frames"
+          }
+        ],
+        "intent": "A short airborne arc with feet raised by the whole-body tilt, soft uniform compression at ground contact, then an exact idle join.",
+        "review_frames": [
+          1,
+          6,
+          15,
+          19,
+          24,
+          31
+        ]
+      },
+      {
+        "name": "Guoba_Attack",
+        "role": "attack",
+        "start_frame": 1,
+        "end_frame": 46,
+        "duration": 1.5,
+        "loop": false,
+        "samples": 46,
+        "fcurves": 207,
+        "root_height_range_m": [
+          0.0,
+          0.0
+        ],
+        "root_uniform_scale_range": [
+          1.0,
+          1.0
+        ],
+        "loop_endpoint_delta": null,
+        "events": [
+          {
+            "name": "FireStart",
+            "time": 0.48,
+            "marker_frame": 15,
+            "marker_time": 0.4666666666666667,
+            "note": "Use exact seconds for Unity events; Blender pose markers are rounded to integer frames"
+          },
+          {
+            "name": "FireEnd",
+            "time": 0.95,
+            "marker_frame": 29,
+            "marker_time": 0.9333333333333333,
+            "note": "Use exact seconds for Unity events; Blender pose markers are rounded to integer frames"
+          }
+        ],
+        "intent": "Readable backward preparation, forward breath with a closed muzzle and hidden emission socket, restrained recoil, exact idle recovery. Fire events are presentation hooks, not damage logic.",
+        "review_frames": [
+          1,
+          8,
+          15,
+          23,
+          29,
+          37,
+          46
+        ]
+      },
+      {
+        "name": "Guoba_Despawn",
+        "role": "despawn",
+        "start_frame": 1,
+        "end_frame": 19,
+        "duration": 0.6,
+        "loop": false,
+        "samples": 19,
+        "fcurves": 207,
+        "root_height_range_m": [
+          0.0,
+          0.32
+        ],
+        "root_uniform_scale_range": [
+          0.08,
+          1.0
+        ],
+        "loop_endpoint_delta": null,
+        "events": [
+          {
+            "name": "Hide",
+            "time": 0.6,
+            "marker_frame": 19,
+            "marker_time": 0.6,
+            "note": "Use exact seconds for Unity events; Blender pose markers are rounded to integer frames"
+          }
+        ],
+        "intent": "Subtle lift and uniform shrink inside the planned disappearance effect. Never scale a bind matrix to zero.",
+        "review_frames": [
+          1,
+          5,
+          11,
+          19
+        ]
+      }
+    ],
+    "lods": [
+      {
+        "lod": 0,
+        "subdivision": 2,
+        "triangles": 217056,
+        "bounds": {
+          "min": [
+            -0.6649591326713562,
+            -0.622417688369751,
+            -2.4430860889879114e-08
+          ],
+          "max": [
+            0.6095475554466248,
+            0.5003972053527832,
+            1.5847892761230469
+          ],
+          "triangles": 217056
+        },
+        "weights": [
+          {
+            "object": "Guoba_Body_LOD0",
+            "vertices": 50978,
+            "max_influences": 3,
+            "max_weight_sum_error": 1.1102230246251565e-16
+          },
+          {
+            "object": "Guoba_Eye_L_LOD0",
+            "vertices": 3330,
+            "max_influences": 1,
+            "max_weight_sum_error": 0.0
+          },
+          {
+            "object": "Guoba_Eye_R_LOD0",
+            "vertices": 3330,
+            "max_influences": 1,
+            "max_weight_sum_error": 0.0
+          },
+          {
+            "object": "Guoba_Head_LOD0",
+            "vertices": 35922,
+            "max_influences": 2,
+            "max_weight_sum_error": 0.0
+          },
+          {
+            "object": "Guoba_Nose_LOD0",
+            "vertices": 7938,
+            "max_influences": 1,
+            "max_weight_sum_error": 0.0
+          },
+          {
+            "object": "Guoba_Pepper_LOD0",
+            "vertices": 5890,
+            "max_influences": 1,
+            "max_weight_sum_error": 0.0
+          },
+          {
+            "object": "Guoba_Stem_LOD0",
+            "vertices": 1154,
+            "max_influences": 1,
+            "max_weight_sum_error": 0.0
+          }
+        ],
+        "objects": [
+          "Guoba_Body_LOD0",
+          "Guoba_Eye_L_LOD0",
+          "Guoba_Eye_R_LOD0",
+          "Guoba_Head_LOD0",
+          "Guoba_Nose_LOD0",
+          "Guoba_Pepper_LOD0",
+          "Guoba_Stem_LOD0"
+        ]
+      },
+      {
+        "lod": 1,
+        "subdivision": 1,
+        "triangles": 54264,
+        "bounds": {
+          "min": [
+            -0.6647785902023315,
+            -0.622417688369751,
+            0.0010871273698285222
+          ],
+          "max": [
+            0.6095475554466248,
+            0.5003972053527832,
+            1.584460735321045
+          ],
+          "triangles": 54264
+        },
+        "weights": [
+          {
+            "object": "Guoba_Body_LOD1",
+            "vertices": 12746,
+            "max_influences": 3,
+            "max_weight_sum_error": 1.1102230246251565e-16
+          },
+          {
+            "object": "Guoba_Eye_L_LOD1",
+            "vertices": 834,
+            "max_influences": 1,
+            "max_weight_sum_error": 0.0
+          },
+          {
+            "object": "Guoba_Eye_R_LOD1",
+            "vertices": 834,
+            "max_influences": 1,
+            "max_weight_sum_error": 0.0
+          },
+          {
+            "object": "Guoba_Head_LOD1",
+            "vertices": 8982,
+            "max_influences": 2,
+            "max_weight_sum_error": 0.0
+          },
+          {
+            "object": "Guoba_Nose_LOD1",
+            "vertices": 1986,
+            "max_influences": 1,
+            "max_weight_sum_error": 0.0
+          },
+          {
+            "object": "Guoba_Pepper_LOD1",
+            "vertices": 1474,
+            "max_influences": 1,
+            "max_weight_sum_error": 0.0
+          },
+          {
+            "object": "Guoba_Stem_LOD1",
+            "vertices": 290,
+            "max_influences": 1,
+            "max_weight_sum_error": 0.0
+          }
+        ],
+        "objects": [
+          "Guoba_Body_LOD1",
+          "Guoba_Eye_L_LOD1",
+          "Guoba_Eye_R_LOD1",
+          "Guoba_Head_LOD1",
+          "Guoba_Nose_LOD1",
+          "Guoba_Pepper_LOD1",
+          "Guoba_Stem_LOD1"
+        ]
+      },
+      {
+        "lod": 2,
+        "subdivision": 0,
+        "triangles": 13236,
+        "bounds": {
+          "min": [
+            -0.6670015454292297,
+            -0.6254041194915771,
+            -0.012272370047867298
+          ],
+          "max": [
+            0.6122356653213501,
+            0.50150465965271,
+            1.588075041770935
+          ],
+          "triangles": 13236
+        },
+        "weights": [
+          {
+            "object": "Guoba_Body_LOD2",
+            "vertices": 3142,
+            "max_influences": 2,
+            "max_weight_sum_error": 0.0
+          },
+          {
+            "object": "Guoba_Eye_L_LOD2",
+            "vertices": 194,
+            "max_influences": 1,
+            "max_weight_sum_error": 0.0
+          },
+          {
+            "object": "Guoba_Eye_R_LOD2",
+            "vertices": 194,
+            "max_influences": 1,
+            "max_weight_sum_error": 0.0
+          },
+          {
+            "object": "Guoba_Head_LOD2",
+            "vertices": 2200,
+            "max_influences": 2,
+            "max_weight_sum_error": 0.0
+          },
+          {
+            "object": "Guoba_Nose_LOD2",
+            "vertices": 482,
+            "max_influences": 1,
+            "max_weight_sum_error": 0.0
+          },
+          {
+            "object": "Guoba_Pepper_LOD2",
+            "vertices": 354,
+            "max_influences": 1,
+            "max_weight_sum_error": 0.0
+          },
+          {
+            "object": "Guoba_Stem_LOD2",
+            "vertices": 66,
+            "max_influences": 1,
+            "max_weight_sum_error": 0.0
+          }
+        ],
+        "objects": [
+          "Guoba_Body_LOD2",
+          "Guoba_Eye_L_LOD2",
+          "Guoba_Eye_R_LOD2",
+          "Guoba_Head_LOD2",
+          "Guoba_Nose_LOD2",
+          "Guoba_Pepper_LOD2",
+          "Guoba_Stem_LOD2"
+        ]
+      }
+    ],
+    "maximum_triangles": 1500000,
+    "outline_geometry": false,
+    "root_motion": "in-place horizontal; vertical travel and uniform scale baked on Root bone",
+    "skinning": "Linear, normalized at most four influences after subdivision baking; nonuniform root/object scale not used",
+    "textures": {
+      "BaseColor": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\ArtSource\\Summons\\Guoba-v2\\Textures\\Guoba_BaseColor.png",
+      "ShadowColor": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\ArtSource\\Summons\\Guoba-v2\\Textures\\Guoba_ShadowColor.png",
+      "ControlMap": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\ArtSource\\Summons\\Guoba-v2\\Textures\\Guoba_ControlMap.png"
+    }
+  }
+}

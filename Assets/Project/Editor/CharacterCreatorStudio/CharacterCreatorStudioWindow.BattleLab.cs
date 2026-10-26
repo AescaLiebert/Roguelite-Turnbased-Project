@@ -27,6 +27,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             public string Status = "None";
         }
         [SerializeField] private BattleLabMode _labMode;
+        [SerializeField] private BattleModeMask _labPassiveMode = BattleModeMask.PvE;
         [SerializeField] private BattleLabFirstTurn _labFirst;
         [SerializeField] private int _labSeed = 12345, _labActorCount = 1, _labTargetCount = 1;
         [SerializeField] private bool _labDraft = true;
@@ -69,6 +70,11 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             Body(_host, "Quick 3D simulation in the existing battle scene. Configure actors and targets, launch, and restart freely. No scenario asset or file is required.", "studio-subtle");
             EnsureLabSlots();
             var mode = new EnumField("Battle mode", _labMode); mode.RegisterValueChangedCallback(e => { _labMode = (BattleLabMode)e.newValue; Rebuild(); }); _host.Add(mode);
+            var passiveMode = new DropdownField("PvP/PvE passive rules", new List<string> { "PVE", "PVP" },
+                _labPassiveMode == BattleModeMask.PvP ? 1 : 0);
+            passiveMode.RegisterValueChangedCallback(e => _labPassiveMode = e.newValue == "PVP" ? BattleModeMask.PvP : BattleModeMask.PvE);
+            _host.Add(passiveMode);
+            Body(_host, "The PvP/PvE selection controls mode-restricted passives. Elemental reaction base damage is character level × 100.", "studio-subtle");
             Body(_host, _labMode == BattleLabMode.RealBattle ? "REAL BATTLE · runtime HP, resources, RNG, enemy AI, status/DOT clocks, FCT and character inspector. Defeat and turn limits apply."
                 : "TRAINING BATTLE · one actor and one idle target · no defeat · all skill ranks and free ultimate · actual animation, hit contacts, authored VFX and SFX.", "studio-code");
             var seed = new IntegerField("RNG seed") { value = _labSeed }; seed.RegisterValueChangedCallback(e => _labSeed = Math.Max(0, e.newValue)); _host.Add(seed);
@@ -135,7 +141,8 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
         public BattleLabConfiguration BuildLabConfiguration()
         {
             EnsureLabSlots();
-            var config = new BattleLabConfiguration { Mode = _labMode, FirstTurn = _labFirst, Seed = (ulong)Math.Max(0, _labSeed) };
+            var config = new BattleLabConfiguration { Mode = _labMode, PassiveMode = _labPassiveMode,
+                FirstTurn = _labFirst, Seed = (ulong)Math.Max(0, _labSeed) };
             for (var team = 0; team < 2; team++)
             {
                 var slots = team == 0 ? _labActors : _labTargets;

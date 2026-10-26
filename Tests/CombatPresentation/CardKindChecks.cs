@@ -220,7 +220,7 @@ internal static partial class BattlePlaybackChecks
         StatusSystem.Apply(defender, defender.Id, defender.Side, CounterStance(true), "stance", "action", 1);
         var card = state.Player.Hand[0];
         var draft = new PlanDraft(state);
-        Check(!draft.QueuePlay(card.Id, state.Opponent.LivingActive()[1].Id, out _), "Taunt must block other single enemy targets.");
+        Check(draft.QueuePlay(card.Id, state.Opponent.LivingActive()[1].Id, out _), "Taunt must preserve the chosen fallback until execution.");
         before = state.Events.Count;
         next = PlayKind(state, CardCategory.Attack, EffectTargetScope.SelectedEnemy,
             new EffectDefinition { KeywordId = "attack.cancel-stance" }, defender.Id);

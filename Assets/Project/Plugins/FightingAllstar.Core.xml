@@ -113,6 +113,9 @@
             the team's personality profile weights.
             </summary>
         </member>
+        <member name="T:FightingAllstar.Core.Combat.AttackCommandSystem">
+            <summary>Changes only a local hit calculation. No statuses, persistent stats, extra packets or passive activations.</summary>
+        </member>
         <member name="T:FightingAllstar.Core.Combat.AttackEffectSystem">
             <summary>Builds a local damage-calculation view for source-backed attack keywords.</summary>
         </member>
@@ -122,10 +125,13 @@
         <member name="M:FightingAllstar.Core.Combat.BattleEngine.SourceStackCoefficient(FightingAllstar.Core.Combat.FighterState,FightingAllstar.Core.Content.EffectDefinition,FightingAllstar.Core.Combat.BattleEngine.ActionResolutionContext)">
             <summary>Generic owner-layer damage scaling; no character identity is required by the engine.</summary>
         </member>
+        <member name="M:FightingAllstar.Core.Combat.BattleEngine.ResolveActionReactionBarriers(FightingAllstar.Core.Combat.BattleState,System.String)">
+            <summary>Commit one reaction barrier per source and action after every owned damage packet has resolved.</summary>
+        </member>
         <member name="T:FightingAllstar.Core.Combat.BattleEntitySystem">
             <summary>Owns entity identity and lifetime links; damage allocation is a separate capability.</summary>
         </member>
-        <member name="M:FightingAllstar.Core.Combat.BattleEntitySystem.Absorb(FightingAllstar.Core.Combat.BattleState,FightingAllstar.Core.Combat.FighterState,FightingAllstar.Core.Combat.FighterState,System.Int32,System.String)">
+        <member name="M:FightingAllstar.Core.Combat.BattleEntitySystem.Absorb(FightingAllstar.Core.Combat.BattleState,FightingAllstar.Core.Combat.FighterState,FightingAllstar.Core.Combat.FighterState,System.Int32,System.String,System.Nullable{System.Int32})">
             <summary>Consumes shared pools once, after formula resolution and before personal barriers.</summary>
         </member>
         <member name="M:FightingAllstar.Core.Combat.BattleEntitySystem.ValidateSnapshot(FightingAllstar.Core.Combat.BattleState)">
@@ -164,17 +170,20 @@
         <member name="M:FightingAllstar.Core.Combat.CardRules.ApplySharedDamageSettings(FightingAllstar.Core.Content.EffectDefinition,FightingAllstar.Core.Content.EffectTargetScope,FightingAllstar.Core.Content.DamageAttackDefinition)">
             <summary>Applies card-root targeting and optional shared choreography to each top-level damage action.</summary>
         </member>
-        <member name="T:FightingAllstar.Core.Combat.PassiveFact">
-            <summary>Committed facts, not presentation/animation callbacks. Only supported facts are exposed.</summary>
+        <member name="M:FightingAllstar.Core.Combat.CardTargetingSystem.GetActiveTaunter(FightingAllstar.Core.Combat.BattleTeamState)">
+            <summary>The most recently applied living, active taunt wins until it is removed.</summary>
         </member>
         <member name="M:FightingAllstar.Core.Combat.CharacterPassiveRuntime.ApplyBeforeDamageReactions(FightingAllstar.Core.Combat.BattleState,FightingAllstar.Core.Combat.FighterState,FightingAllstar.Core.Combat.FighterState,FightingAllstar.Core.Content.DamageFamily,FightingAllstar.Core.Combat.CardState,FightingAllstar.Core.Combat.AttackEffectCalculation)">
             <summary>Applies Before Damage reaction commands to the local hit calculation.</summary>
         </member>
         <member name="M:FightingAllstar.Core.Combat.CharacterPassiveRuntime.Refresh(FightingAllstar.Core.Combat.BattleState,System.Collections.Generic.ISet{System.String},System.Collections.Generic.IReadOnlyDictionary{System.String,System.Int32})">
-            <summary>Rebuild derived contributions after authoritative mutations. Never adds/removes real statuses.</summary>
+            <summary>Reconcile stance links, then rebuild derived contributions after authoritative mutations.</summary>
         </member>
         <member name="M:FightingAllstar.Core.Combat.CharacterPassiveRuntime.ResolveActionDamageReactions(FightingAllstar.Core.Combat.BattleState,System.String)">
             <summary>Evaluate attack facts against the statuses left by this action, with any-hit crit/block facts.</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Combat.CharacterPassiveRuntime.ResolveAfterActionDamageReactions(FightingAllstar.Core.Combat.BattleState,System.String)">
+            <summary>Resolve completed-action damage totals. RootActionTarget limits count each qualifying enemy once.</summary>
         </member>
         <member name="M:FightingAllstar.Core.Combat.CharacterPassiveRuntime.ResolveFinalHitDamageReactions(FightingAllstar.Core.Combat.BattleState,System.String)">
             <summary>Resolve final-hit reactions while the attack is still in its damage presentation window.</summary>
@@ -190,6 +199,9 @@
         </member>
         <member name="M:FightingAllstar.Core.Combat.CharacterPassiveRuntime.BeginRootResolution(FightingAllstar.Core.Combat.BattleState,System.String)">
             <summary>All effects and nested facts inside the lease share one deterministic budget.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Combat.PassiveFact">
+            <summary>Committed facts, not presentation/animation callbacks. Only supported facts are exposed.</summary>
         </member>
         <member name="T:FightingAllstar.Core.Combat.CombatPolicySystem">
             <summary>One interception pipeline for card, generated, periodic and reflected contacts.</summary>
@@ -245,6 +257,18 @@
         <member name="T:FightingAllstar.Core.Combat.PlanDraft">
             <summary>A disposable preview. Reset rebuilds from the captured authority snapshot and never advances RNG.</summary>
         </member>
+        <member name="M:FightingAllstar.Core.Combat.PowerGaugeRules.HighestActiveGauge(FightingAllstar.Core.Combat.BattleState)">
+            <summary>Current whole gauge points across both living, on-field teams; reserves do not contribute.</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Combat.StatusSnapshot.ResolvedDamage">
+            <summary>Final resolved damage summed by the granting operation, independently of HP/shield allocation.</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Combat.StatusSystem.RescaleCurrentHealthForMaxHealthChange(FightingAllstar.Core.Combat.FighterState,System.Int32)">
+            <summary>Keep a living fighter's current-HP percentage when effective MaxHP changes.</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Combat.StatusSystem.ClampCurrentHealthToEffectiveMax(FightingAllstar.Core.Combat.FighterState)">
+            <summary>Clamp current HP when damage or another non-MaxHP operation exceeds the effective maximum.</summary>
+        </member>
         <member name="M:FightingAllstar.Core.Combat.StatusSystem.GetExplicitFamilyDamageDealtBp(FightingAllstar.Core.Combat.FighterState,FightingAllstar.Core.Content.DamageFamily)">
             <summary>Explicit family bonuses only; global bonuses already present on Normal must not cross a second time.</summary>
         </member>
@@ -253,6 +277,9 @@
         </member>
         <member name="T:FightingAllstar.Core.Combat.TurnLedger">
             <summary>Queries authoritative committed inputs. Moving/merging a card is not using it; a fizzled card is not a play.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Content.CardTargetingRuleDefinition">
+            <summary>Ability-owned selection policy, evaluated before choosing a target and again at execution.</summary>
         </member>
         <member name="T:FightingAllstar.Core.Content.AbilityVariantDefinition">
             <summary>Alternate skill ranks selected from authoritative readiness at card resolution.</summary>
@@ -323,14 +350,21 @@
         <member name="T:FightingAllstar.Core.Content.EffectOperationDefinition">
             <summary>Non-recursive effect payload shared by root effects and sequence steps.</summary>
         </member>
+        <member name="P:FightingAllstar.Core.Content.EffectOperationDefinition.Command">
+            <summary>Ability-owned calculation command. Valid only in a BeforeDamage sequence step.</summary>
+        </member>
         <member name="P:FightingAllstar.Core.Content.EffectOperationDefinition.DamageRecipe">
             <summary>Optional packet payload for sequence damage; primary attacks keep their legacy fields.</summary>
         </member>
         <member name="F:FightingAllstar.Core.Content.EffectOperationDefinition.SourceStackRecipeId">
             <summary>Snapshot the owner's layers at the first hit, after BeforeAction effects.</summary>
         </member>
+        <member name="F:FightingAllstar.Core.Content.EffectOperationDefinition.SourceStackDamageBp">
+            <summary>Source-layer contribution to the coefficient multiplier, in basis points per layer.</summary>
+        </member>
         <member name="F:FightingAllstar.Core.Content.EffectOperationDefinition.SourceStackDotScaleBp">
             <summary>Zero leaves the per-stack coefficient unscaled; otherwise multiplies by explicit DOT Dealt.</summary>
+            <summary>Scales explicit DOT Dealt as an increase to the stack multiplier's 1.0 baseline.</summary>
         </member>
         <member name="F:FightingAllstar.Core.Content.EffectOperationDefinition.StatusApplyChanceBp">
             <summary>Authored status proc chance in basis points; 10000 is 100% and zero is 0%.</summary>
@@ -340,6 +374,12 @@
         </member>
         <member name="F:FightingAllstar.Core.Content.EffectDefinition.AttributeAdvantageDamageBonusBp">
             <summary>Extra damage dealt when this card hits a target with attribute advantage, in basis points.</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Content.StatModifierDefinition.MissingHealthStepBp">
+            <summary>Zero is constant; otherwise Amount applies per this many basis points of the status owner's missing HP.</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Content.StatModifierDefinition.AdditiveSourceStat">
+            <summary>Optional flat amount derived from the status applier's stat snapshot.</summary>
         </member>
         <member name="T:FightingAllstar.Core.Content.StatBundleRules">
             <summary>Defines which stats a bundle modifier affects and the operation used for each member.</summary>
@@ -377,14 +417,35 @@
         <member name="T:FightingAllstar.Core.Content.ElementalApplicationDefinition">
             <summary>Legacy serialized contact metadata. Only Element is used as a fallback; new content uses DamageElement.</summary>
         </member>
+        <member name="F:FightingAllstar.Core.Content.ElementalReactionDefinition.AfterActionBarrier">
+            <summary>One barrier output after the action, scaled from its source's final resolved enemy damage.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Content.GenshinGeoKits">
+            <summary>Explicit authoring migration. Runtime combat executes the saved generic definitions.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Content.GenshinRazorKit">
+            <summary>Explicit authoring migration; combat executes the saved generic kit.</summary>
+        </member>
         <member name="T:FightingAllstar.Core.Content.GenshinStarterRoster">
             <summary>Source kits plus explicitly generated level-one stats and lower-rank starting values.</summary>
         </member>
         <member name="T:FightingAllstar.Core.Content.GenshinSummonKits">
             <summary>Source-backed upgrades for the three pre-release summon kits; safe to apply repeatedly.</summary>
         </member>
+        <member name="T:FightingAllstar.Core.Content.HeihachiPassive">
+            <summary>Authoring migration; combat executes the saved generic passive.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Content.JinPassive">
+            <summary>Explicit authoring upgrade for Jin's once-per-battle turn-start gauge copy.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Content.KazuyaPassive">
+            <summary>Authoring migration; runtime behavior is owned by the generic saved passive.</summary>
+        </member>
         <member name="T:FightingAllstar.Core.Content.PassiveActionDefinition">
             <summary>Compiled execution tree. Editor storage remains a flat stable-ID node table.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Content.PaulPhoenixKit">
+            <summary>Authoring migration. The saved generic passive owns all combat behavior.</summary>
         </member>
         <member name="T:FightingAllstar.Core.Content.SkillEffectOwnershipMigration">
             <summary>Explicit authoring migration. Never called by battle loading.</summary>
@@ -409,6 +470,9 @@
         </member>
         <member name="T:FightingAllstar.Core.Content.TargetQueryDefinition">
             <summary>Bounded selection over logical battle slots. Bindings contain frozen IDs, never live object references.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Content.YamazakiUltimate">
+            <summary>Authoring helper; the ultimate's saved status owns both bonuses.</summary>
         </member>
         <member name="T:FightingAllstar.Core.Economy.LocalEconomyService">
             <summary>Disposable offline economy simulation. It grants no online entitlement or trusted currency.</summary>
@@ -470,8 +534,18 @@
         <member name="T:FightingAllstar.Core.Studio.StudioPassiveEditing">
             <summary>Semantic import and ownership operations, independent of Unity and view controls.</summary>
         </member>
+        <member name="M:FightingAllstar.Core.Studio.StudioPassiveEditing.UpgradeFischlOzReaction(FightingAllstar.Core.Studio.StudioDocument)">
+            <summary>Repair the shipped Oz rule in old editor buffers as well as embedded authoring.</summary>
+        </member>
         <member name="M:FightingAllstar.Core.Studio.StudioPassiveEditing.UpgradeClarkRalfAttack(FightingAllstar.Core.Studio.StudioDocument)">
             <summary>Replace Clark's timed Attack Up workaround with a family-gated continuous modifier.</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Studio.StudioPassiveEditing.CanUpgradeLegacyLifecycleRule(FightingAllstar.Core.Studio.StudioRule)">
+            <summary>
+            Runtime version is an implementation compatibility marker, not an authoring choice.
+            Legacy event rules can opt into the current production lifecycle dispatcher when their
+            trigger and editable action graph are supported.
+            </summary>
         </member>
         <member name="M:FightingAllstar.Core.Studio.StudioPassiveEditing.UpgradeChizuruBlockReduction(FightingAllstar.Core.Studio.StudioDocument)">
             <summary>Upgrades the shipped Chizuru block-status workaround in the editable rule graph.</summary>

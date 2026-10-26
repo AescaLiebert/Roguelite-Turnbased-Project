@@ -1,0 +1,156 @@
+{
+  "generator": "GuobaV2_Stage04_ProceduralPreview",
+  "blender_version": "5.1.1",
+  "pose": "seated",
+  "preview_id": "GuobaV2_Blockout_Shader_Proof",
+  "engine": "BLENDER_EEVEE",
+  "shader_config_sha256": "1a654988fe96f80d03cacf5f058681756fb516d259bb07905940d5c114e4c429",
+  "shared_group": "GuobaV2_Preview_WhiteDiffuse_Toon_7573fc0e",
+  "materials": [
+    "arm.L",
+    "arm.R",
+    "chili",
+    "ear.L",
+    "ear.R",
+    "foot.L",
+    "foot.R",
+    "hand.L",
+    "hand.R",
+    "head",
+    "leg.L",
+    "leg.R",
+    "muzzle",
+    "nose",
+    "stem",
+    "tail",
+    "torso"
+  ],
+  "assignments": [
+    {
+      "object": "Head_Broad_Cheek_Cage.001",
+      "slot_regions": [
+        "head"
+      ],
+      "polygon_indices_preserved": true
+    },
+    {
+      "object": "Torso_Pear_Belly_Cage.001",
+      "slot_regions": [
+        "torso"
+      ],
+      "polygon_indices_preserved": true
+    },
+    {
+      "object": "Muzzle_Shallow_Lobed_Pad.001",
+      "slot_regions": [
+        "muzzle"
+      ],
+      "polygon_indices_preserved": true
+    },
+    {
+      "object": "Nose_Small_Rounded_Triangle.001",
+      "slot_regions": [
+        "nose"
+      ],
+      "polygon_indices_preserved": true
+    },
+    {
+      "object": "Ear_Shallow_Disc.L.001",
+      "slot_regions": [
+        "ear.L"
+      ],
+      "polygon_indices_preserved": true
+    },
+    {
+      "object": "Arm_Tapered_Volume.L.001",
+      "slot_regions": [
+        "arm.L"
+      ],
+      "polygon_indices_preserved": true
+    },
+    {
+      "object": "Hand_Palm_Blockout.L.001",
+      "slot_regions": [
+        "hand.L"
+      ],
+      "polygon_indices_preserved": true
+    },
+    {
+      "object": "Leg_Short_Stub.L.001",
+      "slot_regions": [
+        "leg.L"
+      ],
+      "polygon_indices_preserved": true
+    },
+    {
+      "object": "Foot_Flat_Sole_Rounded_Toe.L.001",
+      "slot_regions": [
+        "foot.L"
+      ],
+      "polygon_indices_preserved": true
+    },
+    {
+      "object": "Ear_Shallow_Disc.R.001",
+      "slot_regions": [
+        "ear.R"
+      ],
+      "polygon_indices_preserved": true
+    },
+    {
+      "object": "Arm_Tapered_Volume.R.001",
+      "slot_regions": [
+        "arm.R"
+      ],
+      "polygon_indices_preserved": true
+    },
+    {
+      "object": "Hand_Palm_Blockout.R.001",
+      "slot_regions": [
+        "hand.R"
+      ],
+      "polygon_indices_preserved": true
+    },
+    {
+      "object": "Leg_Short_Stub.R.001",
+      "slot_regions": [
+        "leg.R"
+      ],
+      "polygon_indices_preserved": true
+    },
+    {
+      "object": "Foot_Flat_Sole_Rounded_Toe.R.001",
+      "slot_regions": [
+        "foot.R"
+      ],
+      "polygon_indices_preserved": true
+    },
+    {
+      "object": "Tail_Low_Pelvis_Nub.001",
+      "slot_regions": [
+        "tail"
+      ],
+      "polygon_indices_preserved": true
+    },
+    {
+      "object": "Chili_Pepper_Blockout.001",
+      "slot_regions": [
+        "chili"
+      ],
+      "polygon_indices_preserved": true
+    },
+    {
+      "object": "Chili_Stem_Blockout.001",
+      "slot_regions": [
+        "stem"
+      ],
+      "polygon_indices_preserved": true
+    }
+  ],
+  "coordinates": "root-local: -Y front, +Z up; anatomy anchors remain attached under root normalization",
+  "palette_storage": "sRGB config decoded once to scene-linear node colours; scalar masks contain non-colour data",
+  "scope": "Procedural colour/lighting proof only. No final painted textures, UVs, Unity shader, outline, rig or animation.",
+  "approximation": "Authored interpretation of the supplied Guoba references; not verified original Genshin shader internals.",
+  "display_mode": "toon",
+  "image_textures_created": 0,
+  "outline_shells_created": 0
+}

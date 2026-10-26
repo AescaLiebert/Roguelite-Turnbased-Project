@@ -33,9 +33,10 @@ namespace FightingAllstar.Core.Content
             new StatusRecipeDefinition { Id = "status.debuff.freeze", NameKey = "Freeze", Polarity = StatusPolarity.Debuff,
                 Behavior = StatusBehavior.Disable | StatusBehavior.PreventsRecovery, DisableMask = CardCategoryMask.AllCards, DefaultDuration = 1,
                 Stacking = StatusStackingPolicy.RefreshDuration, Tags = new List<string> { "status.freeze", "status.disable" } },
-            new StatusRecipeDefinition { Id = "status.reaction.crystallize", NameKey = "Crystallize", Polarity = StatusPolarity.Buff,
+            new StatusRecipeDefinition { Id = "status.reaction.crystallize", NameKey = "Crystallize", Polarity = StatusPolarity.Neutral,
+                Color = StatusColor.Grey,
                 Behavior = StatusBehavior.Barrier, DefaultDuration = 2, Stacking = StatusStackingPolicy.RefreshDuration,
-                BarrierCoefficientBp = 3000, BarrierSourceStat = BarrierSourceStat.Attack,
+                BarrierCoefficientBp = 3000, BarrierSourceStat = BarrierSourceStat.ResolvedDamage,
                 BarrierMaxHealthCapBp = 10000, BarrierAmountPolicy = BarrierAmountPolicy.Accumulate,
                 BarrierDurationPolicy = BarrierDurationPolicy.Refresh }
         };

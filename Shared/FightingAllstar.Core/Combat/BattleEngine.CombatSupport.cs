@@ -58,14 +58,27 @@ namespace FightingAllstar.Core.Combat
             }
             if (support?.AttackCadence > 0)
             {
-                var counter = actor.PassiveCounters.Find(c => c.Key == "support.attack-cadence");
-                if (counter == null) { counter = new PassiveCounterState { Key = "support.attack-cadence" }; actor.PassiveCounters.Add(counter); }
-                counter.Value++;
-                if (counter.Value >= support.AttackCadence)
+                if (support.CadenceTrigger == CombatSupportCadenceTrigger.IncomingAttack)
                 {
-                    counter.Value = 0;
-                    resolution.Elemental.CadenceDamageBp = support.CadenceDamageBp;
-                    resolution.Elemental.CadenceDotBp = support.CadenceDotBp;
+                    var ready = actor.PassiveCounters.Find(c => c.Key == "support.attack-cadence-ready");
+                    if (ready?.Value > 0)
+                    {
+                        ready.Value = 0;
+                        resolution.Elemental.CadenceDamageBp = support.CadenceDamageBp;
+                        resolution.Elemental.CadenceDotBp = support.CadenceDotBp;
+                    }
+                }
+                else
+                {
+                    var counter = actor.PassiveCounters.Find(c => c.Key == "support.attack-cadence");
+                    if (counter == null) { counter = new PassiveCounterState { Key = "support.attack-cadence" }; actor.PassiveCounters.Add(counter); }
+                    counter.Value++;
+                    if (counter.Value >= support.AttackCadence)
+                    {
+                        counter.Value = 0;
+                        resolution.Elemental.CadenceDamageBp = support.CadenceDamageBp;
+                        resolution.Elemental.CadenceDotBp = support.CadenceDotBp;
+                    }
                 }
             }
             foreach (var provider in state.Team(actor.Side).Fighters)
@@ -81,6 +94,28 @@ namespace FightingAllstar.Core.Combat
             }
         }
 
+        private static void RecordSupportIncomingAttack(BattleState state, FighterState source, FighterState target, CardState card)
+        {
+            if (source == null || target == null || source.Side == target.Side || card == null ||
+                !IsAttack(CardRules.GetEffectCategory(card))) return;
+            var support = ActiveSupport(target);
+            if (support?.CadenceTrigger != CombatSupportCadenceTrigger.IncomingAttack || support.AttackCadence <= 0) return;
+
+            var counter = target.PassiveCounters.Find(c => c.Key == "support.received-attack-cadence");
+            if (counter == null) { counter = new PassiveCounterState { Key = "support.received-attack-cadence" }; target.PassiveCounters.Add(counter); }
+            counter.Value++;
+            if (counter.Value < support.AttackCadence) return;
+            counter.Value = 0;
+
+            var ready = target.PassiveCounters.Find(c => c.Key == "support.attack-cadence-ready");
+            if (ready == null) { ready = new PassiveCounterState { Key = "support.attack-cadence-ready" }; target.PassiveCounters.Add(ready); }
+            if (ready.Value > 0) return;
+            ready.Value = 1;
+            AddEvent(state, BattleEventKind.PassiveTriggered, target.Id, source.Id, card.Id, support.AttackCadence,
+                "Passive Trigger: next attack gains " + (support.CadenceDamageBp / 100m).ToString("0.##") + "% damage and " +
+                (support.CadenceDotBp / 100m).ToString("0.##") + "% DOT damage.");
+        }
+
         private static void ApplySupportHit(BattleState state, FighterState actor, FighterState target,
             EffectDefinition effect, ActionResolutionContext resolution, AttackEffectCalculation calculation)
         {
@@ -90,11 +125,27 @@ namespace FightingAllstar.Core.Combat
                 calculation.Attacker.CritChanceBp += support.BonusCritChanceBp;
                 calculation.Policy.OutgoingIncreaseBp += support.BonusDamageBp;
             }
-            calculation.Policy.OutgoingIncreaseBp += resolution?.Elemental.CadenceDamageBp ?? 0;
+            var cadenceDamageBp = resolution?.Elemental.CadenceDamageBp ?? 0;
+            if (effect.Family == DamageFamily.Normal || effect.Family == DamageFamily.True || effect.Family == DamageFamily.Destructive)
+                calculation.Policy.OutgoingIncreaseBp = (int)Math.Min(int.MaxValue,
+                    (long)calculation.Policy.OutgoingIncreaseBp + cadenceDamageBp);
+            else
+                calculation.Policy.FamilyDealtIncreaseBp = (int)Math.Min(int.MaxValue,
+                    (long)calculation.Policy.FamilyDealtIncreaseBp + cadenceDamageBp);
+            if (effect.Family == DamageFamily.DamageOverTime)
+                calculation.Policy.FamilyDealtIncreaseBp = (int)Math.Min(int.MaxValue,
+                    (long)calculation.Policy.FamilyDealtIncreaseBp + (resolution?.Elemental.CadenceDotBp ?? 0));
             if (resolution?.Elemental.ConsumedStackCounts.TryGetValue(target.Id, out var stacks) == true)
                 calculation.Policy.OutgoingIncreaseBp = (int)Math.Min(int.MaxValue,
                     (long)calculation.Policy.OutgoingIncreaseBp + (long)stacks * effect.DamagePerConsumedStackBp);
             if (effect.Explosion) calculation.Policy.ExplosionFactorBp = TeamExplosionFactor(state, actor);
+        }
+
+        private static void AddCadenceDamageBonus(DamagePolicy policy, int amountBp)
+        {
+            if (policy == null || amountBp <= 0) return;
+            policy.FamilyDealtIncreaseBp = (int)Math.Min(int.MaxValue,
+                (long)policy.FamilyDealtIncreaseBp + amountBp);
         }
 
         private static void FinishSupportAction(BattleState state, FighterState actor, CardState card,

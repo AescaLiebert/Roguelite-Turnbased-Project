@@ -8,6 +8,73 @@ namespace FightingAllstar.Core.Studio
     /// <summary>Semantic import and ownership operations, independent of Unity and view controls.</summary>
     public static class StudioPassiveEditing
     {
+        /// <summary>Repair the shipped Oz rule in old editor buffers as well as embedded authoring.</summary>
+        public static bool UpgradeFischlOzReaction(StudioDocument document)
+        {
+            const string characterId = "fighter.pre-release.fischl";
+            const string ruleId = characterId + ".passive.oz-electro-reaction";
+            if (document?.SourceCharacterId != characterId) return false;
+            var changed = false;
+            void Condition(EffectConditionDefinition condition)
+            {
+                if (condition == null) return;
+                if (condition.Tag == "summon.oz" && condition.Kind == EffectConditionKind.SourceHasStatusTag)
+                { condition.Kind = EffectConditionKind.TargetHasStatusTag; condition.Subject = ConditionSubject.Owner; changed = true; }
+                foreach (var child in condition.Children) Condition(child);
+            }
+            void Command(PassiveCommandDefinition command)
+            {
+                var damage = command?.Effect?.Damage;
+                if (command?.Kind != PassiveCommandKind.ExecuteEffect || command.Effect.Kind != CardEffectOperationKind.Damage ||
+                    damage?.Family != DamageFamily.Additional || damage.DamageElement != ElementId.Electro) return;
+                if (string.IsNullOrEmpty(damage.ActingEntityKey)) { damage.ActingEntityKey = "summon.oz"; changed = true; }
+                if (damage.Profile == null) { damage.Profile = new DamageProfileDefinition { Id = characterId + ".passive.electro-additional" }; changed = true; }
+                if (!damage.Profile.BypassDefense || !damage.Profile.BypassResistance || !damage.CannotCrit || !damage.CannotBlock) changed = true;
+                damage.Profile.BypassDefense = damage.Profile.BypassResistance = damage.CannotCrit = damage.CannotBlock = true;
+            }
+            void Action(PassiveActionDefinition action)
+            {
+                if (action == null) return;
+                foreach (var condition in action.Conditions) Condition(condition);
+                foreach (var command in action.Commands) Command(command);
+                foreach (var child in action.Children) Action(child);
+                foreach (var child in action.ElseChildren) Action(child);
+            }
+            void Reaction(PassiveReactionDefinition reaction)
+            {
+                foreach (var condition in reaction.Conditions) Condition(condition);
+                foreach (var command in reaction.Commands) Command(command);
+                foreach (var command in reaction.ElseCommands) Command(command);
+                foreach (var action in reaction.Actions) Action(action);
+            }
+            foreach (var reaction in document.EditingCharacter?.Passive?.Reactions ?? new List<PassiveReactionDefinition>())
+                if (reaction.Id == ruleId) Reaction(reaction);
+            var rule = document.Rules.FirstOrDefault(r => r.Id == ruleId);
+            if (rule == null) return changed;
+            if (rule.Settings != null) Reaction(rule.Settings);
+            var visited = new HashSet<string>();
+            void VisitCondition(string id)
+            {
+                if (string.IsNullOrEmpty(id) || !visited.Add("condition:" + id)) return;
+                var node = document.Conditions.FirstOrDefault(c => c.Id == id);
+                if (node == null) return;
+                if (node.Tag == "summon.oz" && node.Kind == EffectConditionKind.SourceHasStatusTag)
+                { node.Kind = EffectConditionKind.TargetHasStatusTag; node.Subject = ConditionSubject.Owner; changed = true; }
+                foreach (var child in node.Children) VisitCondition(child);
+            }
+            void VisitAction(string id)
+            {
+                if (string.IsNullOrEmpty(id) || !visited.Add("action:" + id)) return;
+                var node = document.Actions.FirstOrDefault(a => a.Id == id);
+                if (node == null) return;
+                Command(node.Command); VisitCondition(node.ConditionRootId);
+                foreach (var child in node.Children) VisitAction(child);
+                foreach (var child in node.ElseChildren) VisitAction(child);
+            }
+            VisitCondition(rule.ConditionRootId); VisitAction(rule.ActionRootId); VisitAction(rule.ElseActionRootId);
+            return changed;
+        }
+
         /// <summary>Replace Clark's timed Attack Up workaround with a family-gated continuous modifier.</summary>
         public static bool UpgradeClarkRalfAttack(StudioDocument document)
         {
@@ -72,7 +139,7 @@ namespace FightingAllstar.Core.Studio
                 case "compatibility.support.recovery": support.DamageHealLowestAllyBp = 0; break;
                 case "compatibility.support.explosion": support.ExplosionMultiplierBp = 10000; break;
                 case "compatibility.support.swirl": support.SwirlStrengthBp = 0; break;
-                case "compatibility.support.cadence": support.AttackCadence = 0; support.CadenceDamageBp = 0; support.CadenceDotBp = 0; break;
+                case "compatibility.support.cadence": support.AttackCadence = 0; support.CadenceTrigger = CombatSupportCadenceTrigger.OwnerAttack; support.CadenceDamageBp = 0; support.CadenceDotBp = 0; break;
                 default: throw new ArgumentException("Unknown compatibility mechanic: " + mechanicId, nameof(mechanicId));
             }
         }
@@ -94,6 +161,26 @@ namespace FightingAllstar.Core.Studio
                             Target = rule.Target, Magnitude = document.Parameters.FirstOrDefault(p => p.Id == rule.AmountParameterId)?.Value ?? 0 } } });
                 rule.ActionRootId = id; rule.RuntimeVersion = 1;
             }
+        }
+
+        /// <summary>
+        /// Runtime version is an implementation compatibility marker, not an authoring choice.
+        /// Legacy event rules can opt into the current production lifecycle dispatcher when their
+        /// trigger and editable action graph are supported.
+        /// </summary>
+        public static bool CanUpgradeLegacyLifecycleRule(StudioRule rule) => rule != null &&
+            rule.RuntimeVersion == 0 && !string.IsNullOrEmpty(rule.ActionRootId) && rule.Settings != null &&
+            (rule.Trigger == PassiveEventKind.BeforeAction || rule.Trigger == PassiveEventKind.AfterAction ||
+             rule.Trigger == PassiveEventKind.StatusApplied || rule.Trigger == PassiveEventKind.StatusRemoved ||
+             rule.Trigger == PassiveEventKind.Healed || rule.Trigger == PassiveEventKind.ReserveEntered);
+
+        public static bool UpgradeLegacyLifecycleRule(StudioDocument document, string ruleId)
+        {
+            var rule = document?.Rules.FirstOrDefault(candidate => candidate.Id == ruleId);
+            if (!CanUpgradeLegacyLifecycleRule(rule)) return false;
+            rule.RuntimeVersion = 1;
+            rule.Settings.ExecutionVersion = 1;
+            return true;
         }
 
         /// <summary>Upgrades the shipped Chizuru block-status workaround in the editable rule graph.</summary>

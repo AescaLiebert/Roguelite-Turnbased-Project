@@ -132,7 +132,8 @@ namespace FightingAllstar.Presentation.Combat
                 (selected.Shield>0?"    <color=#94AABD>SHIELD</color>  "+selected.Shield.ToString("N0"):""),20);Stretch(hp.rectTransform,16,12,16,8);
             Heading(content,"DETAILED STATS");
             var stats=((StatId[])Enum.GetValues(typeof(StatId))).Where(s=>s>=StatId.Pierce&&
-                s!=StatId.ReflectDamage&&s!=StatId.Evade&&s!=StatId.Perception&&s!=StatId.Control&&s!=StatId.Avoidance).ToArray();
+                s!=StatId.ReflectDamage&&s!=StatId.Evade&&s!=StatId.Perception&&s!=StatId.Control&&s!=StatId.Avoidance&&
+                (s!=StatId.ShieldEfficiency||effective.Get(s)!=0)).ToArray();
             for(int i=0;i<stats.Length;i+=2)
             {
                 var row=Box(content,"Stat row",Color.clear);Height(row,40);Horizontal(row,16);
@@ -207,17 +208,29 @@ namespace FightingAllstar.Presentation.Combat
                 string duration=status.Recipe?.DurationClock==StatusDurationClock.Permanent?"Permanent":status.RemainingDuration+" turn"+(status.RemainingDuration==1?"":"s");
                 var metadata=duration+(status.StackCount>1?"  ·  "+status.StackCount+" stacks":"");
                 var desc=Describe(status);
+                var title=StatusVisualData.GetDisplayName(status.RecipeId,polarity);
                 if(status.Recipe?.StructuralEntityMarker==true)
                 {
                     var entity=state.Entities.Find(e=>e.Id==status.EntityInstanceId);
+                    var entityVisual=FindEntityStatusVisual(entity);
+                    if(entityVisual!=null)
+                    {
+                        visual=entityVisual;
+                        title=entityVisual.DisplayName;
+                    }
                     metadata+="  ·  LOCKED "+(entity?.Definition.Category==BattleEntityCategory.GeoConstruct?"GEO CONSTRUCT":"SUMMON");
                     desc="Cannot be dispelled. Removed when the owner is defeated.";
-                    if(entity?.Definition.TurnEndAttack!=null)desc+=" Acts at the end of "+(entity.Definition.ActOnBothSidesTurnEnd?"either team's turn.":"the owner's turn.");
-                    if(entity!=null&&entity.MaximumCapacity>0)desc+=" Shared team capacity: "+entity.Capacity.ToString("N0")+" / "+entity.MaximumCapacity.ToString("N0")+". Excess damage reaches the protected ally.";
+                    if(entityVisual!=null&&!string.IsNullOrWhiteSpace(entityVisual.Description))
+                        desc=FormatEntityStatusDescription(entityVisual.Description,entity,selected);
+                    else
+                    {
+                        if(entity?.Definition.TurnEndAttack!=null)desc+=" Acts at the end of "+(entity.Definition.ActOnBothSidesTurnEnd?"either team's turn.":"the owner's turn.");
+                        if(entity!=null&&entity.MaximumCapacity>0)desc+=" Shared team capacity: "+entity.Capacity.ToString("N0")+" / "+entity.MaximumCapacity.ToString("N0")+". Excess damage reaches the protected ally.";
+                    }
                 }
                 if(string.IsNullOrWhiteSpace(desc))desc=visual?.Description;
                 if(string.IsNullOrWhiteSpace(desc))desc="Active combat effect.";
-                EffectRow(content,"Status "+status.RecipeId,StatusVisualData.GetDisplayName(status.RecipeId,polarity),metadata,desc,Find(status.SourceFighterId),status,polarity==StatusPolarity.Debuff);
+                EffectRow(content,"Status "+status.RecipeId,title,metadata,desc,Find(status.SourceFighterId),status,polarity==StatusPolarity.Debuff);
             }
             var elementalCount=selected.ElementStatuses.Instances.Count+selected.ElementStatuses.ReactionStatuses.Count;
             Heading(content,"ELEMENTAL STATUSES  ·  "+elementalCount);
@@ -286,6 +299,31 @@ namespace FightingAllstar.Presentation.Combat
             var name=Text(row,CardName(slot),25);Place(name.rectTransform,112,43,-150,34);
             var caption=Text(row,levels+"  ·  Tap to inspect",17,Muted);Place(caption.rectTransform,112,83,-150,25);
         }
+
+        private static StatusVisualData FindEntityStatusVisual(BattleEntityInstance entity)
+        {
+            var definition = entity?.Definition;
+            if (definition == null) return null;
+            var key = string.IsNullOrWhiteSpace(definition.PresentationKey) ? definition.Id : definition.PresentationKey;
+            var catalog = Resources.Load<BattleEntityPresentationCatalog>("BattleEntityPresentationCatalog");
+            return catalog?.Find(key)?.statusVisualData;
+        }
+
+        private static string FormatEntityStatusDescription(string template, BattleEntityInstance entity, FighterState shieldBearer)
+        {
+            if (string.IsNullOrEmpty(template)) return template;
+            var currentCapacity = Math.Max(0, entity?.Capacity ?? 0);
+            var maximumCapacity = Math.Max(0, entity?.MaximumCapacity ?? 0);
+            if (entity?.Definition?.CapacityIsShield == true && shieldBearer != null)
+            {
+                var efficiency = Math.Max(1, StatusSystem.GetShieldEfficiencyBp(shieldBearer));
+                currentCapacity = (int)Math.Min(int.MaxValue, (long)currentCapacity * efficiency / 10000);
+                maximumCapacity = (int)Math.Min(int.MaxValue, (long)maximumCapacity * efficiency / 10000);
+            }
+            return template.Replace("{cur_cap}", currentCapacity.ToString("N0"))
+                .Replace("{max_cap}", maximumCapacity.ToString("N0"));
+        }
+
         private void DismissCard()
         {
             if(popup==null)return; var outgoing=popup; popup=null;
@@ -386,6 +424,7 @@ namespace FightingAllstar.Presentation.Combat
                     " damage · " + Label(r.PeriodicDamage.Timing.ToString()) + ".");
             if (r.DebuffImmunity) parts.Add("Prevents debuffs.");
             if (r.AdditionalDamageImmunity) parts.Add("Prevents additional damage.");
+            if (r.DamageImmunity) parts.Add("Immune to all damage, including ultimates, additional damage and DOT.");
             if (r.HasTaunt) parts.Add("Forces enemy single-target cards to target this fighter.");
             if (r.EvadeAttacks) parts.Add("Evades attacks.");
             if (r.DisableMask != CardCategoryMask.None) parts.Add("Disables: " + Label(r.DisableMask.ToString()) + ".");

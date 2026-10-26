@@ -26,6 +26,8 @@ namespace FightingAllstar.Presentation.Combat
 
         [Tooltip("Actor model effect. Automatic reads stat modifiers, status tags/IDs and card-disable semantics.")]
         [SerializeField] private ActorVisualEffectKind actorVisualEffect = ActorVisualEffectKind.Automatic;
+        [Tooltip("Optional reusable barrier presentation. Tracks this status's own remaining capacity.")]
+        [SerializeField] private ShieldVisualProfile shieldVisualProfile;
 
         [Header("Classification")]
         [Tooltip("Polarity of the status: Buff, Neutral (healing/stance), or Debuff")]
@@ -41,6 +43,7 @@ namespace FightingAllstar.Presentation.Combat
         public string DisplayName => string.IsNullOrEmpty(displayName) ? id : displayName;
         public Sprite Icon => icon;
         public ActorVisualEffectKind ActorVisualEffect => actorVisualEffect;
+        public ShieldVisualProfile ShieldVisualProfile => shieldVisualProfile;
         public StatusPolarity Polarity => polarity;
         public string[] Keywords => keywords;
         public string Description => description;
@@ -129,6 +132,14 @@ namespace FightingAllstar.Presentation.Combat
             }
 
             var clean = recipeOrStatusId.Trim();
+            // Structural summon markers keep their combat polarity, while their authored
+            // presentation can use a neutral StatusVisualData (for example Oz or Guoba).
+            if (clean.EndsWith(".marker", StringComparison.OrdinalIgnoreCase))
+            {
+                var catalog = Resources.Load<BattleEntityPresentationCatalog>("BattleEntityPresentationCatalog");
+                var markerVisual = catalog?.FindForStatusMarker(clean)?.statusVisualData;
+                if (markerVisual != null) return markerVisual;
+            }
             if (Registry.TryGetValue(RegistryKey(clean, polarity), out var exact) && exact != null)
                 return exact;
 

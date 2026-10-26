@@ -86,6 +86,7 @@ namespace FightingAllstar.Presentation.Combat
 
         public static bool IsEffectRenderer(Renderer renderer)
         {
+            if (renderer.GetComponentInParent<ActorShieldVisual>() != null) return true;
             for (var t = renderer.transform; t != null; t = t.parent)
                 if (t.name.StartsWith("AVE ") || t.name.StartsWith("Shield ") || t.name == "Active Shield Aura") return true;
             return false;

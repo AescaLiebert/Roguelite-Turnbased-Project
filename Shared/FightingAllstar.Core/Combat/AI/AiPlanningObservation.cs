@@ -32,6 +32,7 @@ namespace FightingAllstar.Core.Combat.AI
                 }
             }
             copy.ActivePassiveAuras.AddRange(source.ActivePassiveAuras);
+            if (source.PassiveActivations != null) copy.PassiveActivations = source.PassiveActivations.Select(r => r.Clone()).ToList();
             if (source.Entities != null) copy.Entities = source.Entities.Where(e => e != null).Select(e => e.Clone()).ToList();
             return copy;
         }

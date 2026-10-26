@@ -31,6 +31,7 @@ namespace FightingAllstar.Presentation.Combat
         public Sprite Icon;
         public bool IsBuff;
         public StatusPolarity Polarity;
+        public string Description;
 
         public CombatStatusBadgeData(string name, Sprite icon, bool isBuff)
         {
@@ -38,10 +39,11 @@ namespace FightingAllstar.Presentation.Combat
             Icon = icon;
             IsBuff = isBuff;
             Polarity = isBuff ? StatusPolarity.Buff : StatusPolarity.Debuff;
+            Description = null;
         }
-        public CombatStatusBadgeData(string name, Sprite icon, StatusPolarity polarity)
+        public CombatStatusBadgeData(string name, Sprite icon, StatusPolarity polarity, string description = null)
         {
-            Name = name; Icon = icon; Polarity = polarity; IsBuff = polarity != StatusPolarity.Debuff;
+            Name = name; Icon = icon; Polarity = polarity; IsBuff = polarity != StatusPolarity.Debuff; Description = description;
         }
     }
 
@@ -116,8 +118,59 @@ namespace FightingAllstar.Presentation.Combat
             var text = (desc ?? string.Empty) + " " + CombatTextCatalog.CanonicalKeyword(damageKeyword);
             if (statuses != null) text += " " + string.Join(" ", statuses.Select(s => s.Name));
             var terms = CombatTextCatalog.FindTerms(text).ToArray();
-            return terms.Length == 0 ? string.Empty : "<color=" + CombatColors.KeywordCyan + ">" +
-                ColorElementNames(string.Join("\n", terms.Select(term => "\u203b" + term.Name + ": " + term.Explanation))) + "</color>";
+            var lines = terms.Select(term => "\u203b" + term.Name + ": " + term.Explanation)
+                .Concat(StatusKeywordLines(statuses));
+            return FormatKeywordLines(lines);
+        }
+
+        public static string BuildStatusKeywordExplanation(EffectDefinition effect)
+        {
+            if (effect == null) return string.Empty;
+            var operations = new List<EffectOperationDefinition>();
+            var steps = effect.Sequence ?? new List<CardEffectStep>();
+            operations.AddRange(steps.Where(step => step?.Effect != null &&
+                    (step.Timing == CardEffectTiming.BeforeAction || step.Timing == CardEffectTiming.Damaging))
+                .OrderBy(step => step.Timing).Select(step => step.Effect));
+            operations.Add(effect);
+            operations.AddRange(steps.Where(step => step?.Effect != null &&
+                    (step.Timing == CardEffectTiming.AfterDamage || step.Timing == CardEffectTiming.AfterAction))
+                .OrderBy(step => step.Timing).Select(step => step.Effect));
+
+            var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            var statuses = new List<CombatStatusBadgeData>();
+            foreach (var operation in operations)
+            {
+                if (operation?.Kind != EffectKind.ApplyStatus || operation.StatusRecipe == null ||
+                    operation.Conditions?.Any(condition => condition != null && (condition.Negate ||
+                        condition.Logic != ConditionLogic.Leaf || condition.Kind != EffectConditionKind.Always)) == true)
+                    continue;
+
+                var recipe = operation.StatusRecipe;
+                var visual = StatusVisualData.Get(recipe.Id, recipe.Polarity) ?? StatusVisualData.Get(recipe.NameKey, recipe.Polarity);
+                if (visual == null || string.IsNullOrWhiteSpace(visual.Description)) continue;
+                var key = string.IsNullOrWhiteSpace(visual.Id) ? visual.DisplayName : visual.Id;
+                if (seen.Add(key)) statuses.Add(new CombatStatusBadgeData(visual.DisplayName, visual.Icon, recipe.Polarity, visual.Description));
+            }
+            return FormatKeywordLines(StatusKeywordLines(statuses));
+        }
+
+        private static IEnumerable<string> StatusKeywordLines(IEnumerable<CombatStatusBadgeData> statuses) =>
+            statuses?.Where(status => !string.IsNullOrWhiteSpace(status.Description))
+                .GroupBy(status => status.Name, StringComparer.OrdinalIgnoreCase)
+                .Select(group => "\u203b" + group.First().Name + ": " + group.First().Description)
+            ?? Enumerable.Empty<string>();
+
+        private static string FormatKeywordLines(IEnumerable<string> lines)
+        {
+            var text = string.Join("\n", (lines ?? Enumerable.Empty<string>()).Where(line => !string.IsNullOrWhiteSpace(line)));
+            return text.Length == 0 ? string.Empty : "<color=" + CombatColors.KeywordCyan + ">" + ColorElementNames(text) + "</color>";
+        }
+
+        private static string AppendStatusKeywordDescriptions(string keywordNotes, IEnumerable<CombatStatusBadgeData> statuses)
+        {
+            var statusLines = FormatKeywordLines(StatusKeywordLines(statuses));
+            if (string.IsNullOrEmpty(statusLines)) return keywordNotes ?? string.Empty;
+            return string.IsNullOrWhiteSpace(keywordNotes) ? statusLines : keywordNotes.TrimEnd() + "\n" + statusLines;
         }
 
         private static string ColorElementNames(string text)
@@ -162,7 +215,7 @@ namespace FightingAllstar.Presentation.Combat
                 if (seenStatuses.Add(badgeKey))
                 {
                     var sprite = visual?.Icon ?? (statusSpriteResolver != null ? statusSpriteResolver(iconKey ?? name, polarity) : StatusVisualData.GetSprite(iconKey ?? name, polarity));
-                    statuses.Add(new CombatStatusBadgeData(cleanName, sprite, polarity));
+                    statuses.Add(new CombatStatusBadgeData(cleanName, sprite, polarity, visual?.Description));
                 }
             }
 
@@ -171,7 +224,9 @@ namespace FightingAllstar.Presentation.Combat
 
 
             var highlightedDesc = wording == null ? HighlightKeywords(rawDesc) : rawDesc;
-            var keywordsExplanation = wording?.AutomaticKeywords == false ? wording.KeywordNotes ?? "" : BuildKeywordsExplanation(rawDesc, damageKeyword, statuses);
+            var keywordsExplanation = wording?.AutomaticKeywords == false
+                ? AppendStatusKeywordDescriptions(wording.KeywordNotes, statuses)
+                : BuildKeywordsExplanation(rawDesc, damageKeyword, statuses);
 
             return (highlightedDesc, keywordsExplanation, statuses);
         }
@@ -301,10 +356,18 @@ namespace FightingAllstar.Presentation.Combat
 
         private static void AddEffectBadge(EffectOperationDefinition effect, Action<string, StatusPolarity, string> addBadge)
         {
-            if (effect == null || effect.Kind != EffectKind.ApplyStatus || effect.StatusRecipe == null) return;
+            if (effect == null) return;
             // Description badges represent direct skill applications. Conditional outputs stay in the action editor.
             if (effect.Conditions?.Any(c => c != null && (c.Negate || c.Logic != ConditionLogic.Leaf || c.Kind != EffectConditionKind.Always)) == true) return;
-            AddStatusRecipeBadges(effect.StatusRecipe, addBadge, effect.StatusPotencyBp != 0 ? (int?)effect.StatusPotencyBp : null);
+            if (effect.Kind == EffectKind.Summon)
+                AddStatusRecipeBadges(effect.Summon?.MarkerRecipe, addBadge);
+            else if (effect.Kind == EffectKind.ApplyStatus)
+                AddStatusRecipeBadges(effect.StatusRecipe, addBadge, effect.StatusPotencyBp != 0 ? (int?)effect.StatusPotencyBp : null);
+            else if (effect.Kind == EffectKind.TransferStats)
+            {
+                AddStatusRecipeBadges(effect.StatTransfer?.SourceStatus, addBadge);
+                AddStatusRecipeBadges(effect.StatTransfer?.TargetStatus, addBadge);
+            }
         }
 
         private static void AddPassiveCommandsBadges(List<PassiveCommandDefinition> commands, Action<string, StatusPolarity, string> addBadge, bool hideStatChanges = false)
@@ -314,6 +377,8 @@ namespace FightingAllstar.Presentation.Combat
             {
                 if (command?.Kind != PassiveCommandKind.ExecuteEffect) continue;
                 var operation = command.Effect;
+                if (operation?.Kind == CardEffectOperationKind.Summon)
+                    AddStatusRecipeBadges(operation.Summon?.MarkerRecipe, addBadge);
                 if (!hideStatChanges && operation?.Kind == CardEffectOperationKind.TransferStats)
                 {
                     AddStatusRecipeBadges(operation.StatTransfer?.SourceStatus, addBadge);
@@ -346,6 +411,13 @@ namespace FightingAllstar.Presentation.Combat
             var isBuff = polarity == StatusPolarity.Buff;
             var recipeId = recipe.Id ?? "";
             var lowerId = recipeId.ToLowerInvariant();
+            var authoredVisual = StatusVisualData.Get(recipeId, polarity) ?? StatusVisualData.Get(recipe.NameKey, polarity);
+
+            if (authoredVisual != null && !string.IsNullOrWhiteSpace(authoredVisual.Description))
+            {
+                addBadge(authoredVisual.DisplayName, polarity, recipeId);
+                return;
+            }
 
             // Display actual stat changes, even when authors reuse another preset's ID.
             // Select art from the stat and direction, never from an unrelated recipe name.
@@ -370,7 +442,7 @@ namespace FightingAllstar.Presentation.Combat
                 return;
             }
 
-            var visual = StatusVisualData.Get(recipeId, polarity);
+            var visual = authoredVisual;
             if (visual != null)
             {
                 addBadge(visual.DisplayName, polarity, recipeId);
@@ -422,6 +494,10 @@ namespace FightingAllstar.Presentation.Combat
             else if (lowerId.Contains("taunt") || recipe.Taunt)
             {
                 iconKey = "icon_buff_provocation"; displayName = "Taunt";
+            }
+            else if (recipe.DamageImmunity)
+            {
+                iconKey = "icon_buff_evade"; displayName = "Invincible";
             }
             else if (lowerId.Contains("evade") || recipe.EvadeAttacks)
             {

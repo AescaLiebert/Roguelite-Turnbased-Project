@@ -169,6 +169,7 @@ namespace FightingAllstar.Core.Combat.AI
         private static void AnalyzePlayerTeam(BattleTeamState playerTeam, BattleTeamState aiTeam, BattleSituation situation)
         {
             var living = playerTeam.LivingActive();
+            var activeTaunter = CardTargetingSystem.GetActiveTaunter(playerTeam);
             float totalHpRatio = 0f;
             ThreatProfile weakest = null;
             ThreatProfile mostDangerous = null;
@@ -225,6 +226,7 @@ namespace FightingAllstar.Core.Combat.AI
                     EstimatedDps = threatScore,
                     HasStance = hasStance,
                     HasTaunt = hasTaunt,
+                    IsActiveTaunt = fighter == activeTaunter,
                     DebuffCount = debuffCount,
                     EstimatedKillable = estimatedKillable,
                     EstimatedDamageToKill = estDamageToKill

@@ -10,7 +10,8 @@ namespace FightingAllstar.Core.Content
         {
             var errors = new List<string>();
             if (character == null) { errors.Add("Missing character."); return errors; }
-            void Conditions(IEnumerable<EffectConditionDefinition> list, string path, bool outcomes, int depth = 0, PassiveEventKind? trigger = null)
+            void Conditions(IEnumerable<EffectConditionDefinition> list, string path, bool outcomes, int depth = 0,
+                PassiveEventKind? trigger = null, bool selection = false)
             {
                 if (depth > 32) { errors.Add(path + ": condition depth exceeds 32."); return; }
                 foreach (var c in list ?? new List<EffectConditionDefinition>())
@@ -22,9 +23,19 @@ namespace FightingAllstar.Core.Content
                     if (c.Logic != ConditionLogic.Leaf && c.Children.Count == 0) errors.Add(path + ": condition group requires children.");
                     if (c.Logic == ConditionLogic.Leaf)
                     {
+                        if (c.Kind == EffectConditionKind.TargetHasElementalAura &&
+                            (!Enum.TryParse<ElementId>(c.StringValue, true, out var aura) || aura < ElementId.Pyro || aura > ElementId.Dendro))
+                            errors.Add(path + ": choose an applicable elemental aura.");
+                        if (selection && c.Subject != ConditionSubject.Owner && c.Subject != ConditionSubject.Actor &&
+                            (c.Kind.ToString().StartsWith("Target", StringComparison.Ordinal) ||
+                             c.Kind == EffectConditionKind.ActorHasAttributeAdvantage || c.Kind == EffectConditionKind.ActorHasAttributeDisadvantage))
+                            errors.Add(path + ": selection rules require owner/actor or roster conditions, before a target is chosen.");
                         if (!outcomes && (c.Kind == EffectConditionKind.WasCritical || c.Kind == EffectConditionKind.WasBlocked ||
                             c.Kind == EffectConditionKind.ActionHitAttributeAdvantage))
                             errors.Add(path + ": hit outcomes are unavailable before primary damage resolves.");
+                        if (c.Kind == EffectConditionKind.ActorAttackedTargetEarlierThisTurn &&
+                            trigger != PassiveEventKind.DamageResolved && trigger != PassiveEventKind.BeforeDamage && !outcomes)
+                            errors.Add(path + ": repeated-target history requires an attack action context.");
                         var resourcePredicate = c.Kind == EffectConditionKind.ResourceEnteredAtLeast || c.Kind == EffectConditionKind.ResourceExitedBelow;
                         var removalPredicate = c.Kind == EffectConditionKind.RemovedLayersAtLeast || c.Kind == EffectConditionKind.RemovedStatusFromEffectOwner;
                         if (c.Kind == EffectConditionKind.ActionHitAttributeAdvantage && trigger.HasValue)
@@ -33,13 +44,17 @@ namespace FightingAllstar.Core.Content
                             c.Kind == EffectConditionKind.BindingValueAtLeast)
                             errors.Add(path + ": this predicate requires its matching event/action-program context.");
                     }
-                    Conditions(c.Children, path, outcomes, depth + 1, trigger);
+                    Conditions(c.Children, path, outcomes, depth + 1, trigger, selection);
                 }
             }
             void Status(StatusRecipeDefinition recipe, string path, int depth)
             {
                 if (recipe == null) return;
                 if (depth > 16) { errors.Add(path + ": status reaction nesting exceeds 16."); return; }
+                foreach (var modifier in recipe.Modifiers ?? new List<StatModifierDefinition>())
+                    if (modifier != null && (modifier.MissingHealthStepBp < 0 || modifier.MissingHealthStepBp > 10000 ||
+                        modifier.MissingHealthStepBp > 0 && (modifier.ResolvedTarget != ModifierTarget.Stat || modifier.ResolvedStat == StatId.MaxHealth)))
+                        errors.Add(path + ": missing-HP scaling requires a stat other than MaxHP and a step of 1–10000 bp (or zero for constant).");
                 errors.AddRange(PassiveRuleValidator.Validate(new PassiveDefinition { Id = path, Reactions = recipe.Reactions }));
                 foreach (var child in recipe.StanceChildren) if (child != null) Status(child.ToRecipe(), path + "/" + child.Id, depth + 1);
                 foreach (var reaction in recipe.Reactions ?? new List<PassiveReactionDefinition>())
@@ -54,6 +69,16 @@ namespace FightingAllstar.Core.Content
             {
                 if (op == null) return;
                 Conditions(op.Conditions, path, outcomes);
+                if (op.Kind == EffectKind.ExecuteCommand)
+                {
+                    if (root || op.Command == null || !AttackCommandRules.IsSupported(op.Command.Kind) ||
+                        op.Command.Amount < 0 || op.Command.ValueSource != PassiveValueSource.Fixed &&
+                            op.Command.ValueSource != PassiveValueSource.OwnerMissingHealthPercent ||
+                        op.Command.ValueSource == PassiveValueSource.OwnerMissingHealthPercent &&
+                            op.Command.Kind != PassiveCommandKind.IncreaseCurrentCritChancePercent)
+                        errors.Add(path + ": a sequence calculation command must be a supported local-hit modifier with a valid amount/value source.");
+                }
+                else if (op.Command != null) errors.Add(path + ": a command payload requires the ExecuteCommand action.");
                 if (op.Spread != null)
                 {
                     if (op.Spread.IsConfigured && (!root || op.Kind != EffectKind.Damage || op.Target != EffectTargetScope.SelectedEnemy && op.Target != EffectTargetScope.AllEnemies))
@@ -67,7 +92,8 @@ namespace FightingAllstar.Core.Content
                     if (root || op.Kind != EffectKind.Damage) errors.Add(path + ": a packet recipe belongs to a sequence damage operation.");
                     if (d.CoefficientBp < 0 || d.FixedAmount < 0 || d.KeywordFactorBp < 0 ||
                         !Enum.IsDefined(typeof(DamageFamily), d.Family) || !Enum.IsDefined(typeof(DamageStatSource), d.StatSource) ||
-                        !Enum.IsDefined(typeof(StatScaling), d.Scaling) || !Enum.IsDefined(typeof(StatId), d.ScalingStat)) errors.Add(path + ": invalid damage packet.");
+                        !Enum.IsDefined(typeof(StatScaling), d.Scaling) || !Enum.IsDefined(typeof(StatId), d.ScalingStat) ||
+                        !Enum.IsDefined(typeof(ElementId), d.DamageElement)) errors.Add(path + ": invalid damage packet.");
                 }
                 Status(op.StatusRecipe, path, 0);
                 if (op.Kind == EffectKind.TransferStats)
@@ -79,9 +105,23 @@ namespace FightingAllstar.Core.Content
             {
                 if (effect == null) return;
                 Operation(effect, path, false, true);
+                foreach (var rule in effect.TargetingRules ?? new List<CardTargetingRuleDefinition>())
+                {
+                    if (rule == null || !Enum.IsDefined(typeof(CardTargetingRuleKind), rule.Kind))
+                        errors.Add(path + ": invalid conditional targeting rule.");
+                    else Conditions(rule.Conditions, path + "/targeting/" + rule.Id, false, selection: true);
+                }
                 foreach (var step in effect.Sequence ?? new List<CardEffectStep>())
-                    if (step?.Effect != null) Operation(step.Effect, path + "/" + step.Effect.Id,
-                        step.Timing == CardEffectTiming.AfterDamage || step.Timing == CardEffectTiming.AfterAction, false);
+                    if (step?.Effect != null)
+                    {
+                        if (!Enum.IsDefined(typeof(CardEffectTiming), step.Timing) ||
+                            (step.Timing == CardEffectTiming.BeforeDamage) != (step.Effect.Kind == EffectKind.ExecuteCommand))
+                            errors.Add(path + ": calculation commands run only BeforeDamage; other sequence effects use action timings.");
+                        if (step.Effect.Kind == EffectKind.ExecuteCommand && !string.IsNullOrEmpty(step.BatchId))
+                            errors.Add(path + ": a calculation command cannot use a random effect batch.");
+                        Operation(step.Effect, path + "/" + step.Effect.Id,
+                            step.Timing == CardEffectTiming.AfterDamage || step.Timing == CardEffectTiming.AfterAction, false);
+                    }
             }
             foreach (var skill in character.Skills ?? new List<SkillDefinition>())
             {

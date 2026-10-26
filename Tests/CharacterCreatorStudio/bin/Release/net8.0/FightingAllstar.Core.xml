@@ -113,6 +113,9 @@
             the team's personality profile weights.
             </summary>
         </member>
+        <member name="T:FightingAllstar.Core.Combat.AttackCommandSystem">
+            <summary>Changes only a local hit calculation. No statuses, persistent stats, extra packets or passive activations.</summary>
+        </member>
         <member name="T:FightingAllstar.Core.Combat.AttackEffectSystem">
             <summary>Builds a local damage-calculation view for source-backed attack keywords.</summary>
         </member>
@@ -164,8 +167,8 @@
         <member name="M:FightingAllstar.Core.Combat.CardRules.ApplySharedDamageSettings(FightingAllstar.Core.Content.EffectDefinition,FightingAllstar.Core.Content.EffectTargetScope,FightingAllstar.Core.Content.DamageAttackDefinition)">
             <summary>Applies card-root targeting and optional shared choreography to each top-level damage action.</summary>
         </member>
-        <member name="T:FightingAllstar.Core.Combat.PassiveFact">
-            <summary>Committed facts, not presentation/animation callbacks. Only supported facts are exposed.</summary>
+        <member name="M:FightingAllstar.Core.Combat.CardTargetingSystem.GetActiveTaunter(FightingAllstar.Core.Combat.BattleTeamState)">
+            <summary>The most recently applied living, active taunt wins until it is removed.</summary>
         </member>
         <member name="M:FightingAllstar.Core.Combat.CharacterPassiveRuntime.ApplyBeforeDamageReactions(FightingAllstar.Core.Combat.BattleState,FightingAllstar.Core.Combat.FighterState,FightingAllstar.Core.Combat.FighterState,FightingAllstar.Core.Content.DamageFamily,FightingAllstar.Core.Combat.CardState,FightingAllstar.Core.Combat.AttackEffectCalculation)">
             <summary>Applies Before Damage reaction commands to the local hit calculation.</summary>
@@ -190,6 +193,9 @@
         </member>
         <member name="M:FightingAllstar.Core.Combat.CharacterPassiveRuntime.BeginRootResolution(FightingAllstar.Core.Combat.BattleState,System.String)">
             <summary>All effects and nested facts inside the lease share one deterministic budget.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Combat.PassiveFact">
+            <summary>Committed facts, not presentation/animation callbacks. Only supported facts are exposed.</summary>
         </member>
         <member name="T:FightingAllstar.Core.Combat.CombatPolicySystem">
             <summary>One interception pipeline for card, generated, periodic and reflected contacts.</summary>
@@ -254,6 +260,9 @@
         <member name="T:FightingAllstar.Core.Combat.TurnLedger">
             <summary>Queries authoritative committed inputs. Moving/merging a card is not using it; a fizzled card is not a play.</summary>
         </member>
+        <member name="T:FightingAllstar.Core.Content.CardTargetingRuleDefinition">
+            <summary>Ability-owned selection policy, evaluated before choosing a target and again at execution.</summary>
+        </member>
         <member name="T:FightingAllstar.Core.Content.AbilityVariantDefinition">
             <summary>Alternate skill ranks selected from authoritative readiness at card resolution.</summary>
         </member>
@@ -296,6 +305,12 @@
         <member name="T:FightingAllstar.Core.Content.BattleEntityDefinition">
             <summary>Authoritative battle-local object content. Presentation never supplies combat behavior.</summary>
         </member>
+        <member name="T:FightingAllstar.Core.Content.CharacterMainPhase">
+            <summary>Release stage assigned to a fighter. Numeric values align with legacy category IDs.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Content.CharacterSubPhase">
+            <summary>Sub-stage within a fighter's main release phase.</summary>
+        </member>
         <member name="T:FightingAllstar.Core.Content.CharacterStatGrowth">
             <summary>Linear growth as a fraction of level-one stats, in basis points per level.</summary>
         </member>
@@ -316,6 +331,9 @@
         </member>
         <member name="T:FightingAllstar.Core.Content.EffectOperationDefinition">
             <summary>Non-recursive effect payload shared by root effects and sequence steps.</summary>
+        </member>
+        <member name="P:FightingAllstar.Core.Content.EffectOperationDefinition.Command">
+            <summary>Ability-owned calculation command. Valid only in a BeforeDamage sequence step.</summary>
         </member>
         <member name="P:FightingAllstar.Core.Content.EffectOperationDefinition.DamageRecipe">
             <summary>Optional packet payload for sequence damage; primary attacks keep their legacy fields.</summary>
@@ -466,6 +484,13 @@
         </member>
         <member name="M:FightingAllstar.Core.Studio.StudioPassiveEditing.UpgradeClarkRalfAttack(FightingAllstar.Core.Studio.StudioDocument)">
             <summary>Replace Clark's timed Attack Up workaround with a family-gated continuous modifier.</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Studio.StudioPassiveEditing.CanUpgradeLegacyLifecycleRule(FightingAllstar.Core.Studio.StudioRule)">
+            <summary>
+            Runtime version is an implementation compatibility marker, not an authoring choice.
+            Legacy event rules can opt into the current production lifecycle dispatcher when their
+            trigger and editable action graph are supported.
+            </summary>
         </member>
         <member name="M:FightingAllstar.Core.Studio.StudioPassiveEditing.UpgradeChizuruBlockReduction(FightingAllstar.Core.Studio.StudioDocument)">
             <summary>Upgrades the shipped Chizuru block-status workaround in the editable rule graph.</summary>

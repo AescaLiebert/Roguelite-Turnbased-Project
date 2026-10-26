@@ -1,0 +1,26 @@
+{
+  "resolution": 4096,
+  "padding_pixels": 16,
+  "covered_pixels": 10467056,
+  "utilization": 0.6238851547241211,
+  "raster_boundary_duplicate_samples": 89,
+  "texture_sha256": {
+    "BaseColor": "1ad28f179175596998c4f49545d8871595dba59c45964567797472580c444649",
+    "ShadowColor": "4de2b66572f93f6d7f32d6752f217e12433c347b698f9ec5a8595cf18c8cd68e",
+    "ControlMap": "095fdba72a8a3384847a05b271802f9184eace1c01e432a8b41179299b5de8ea"
+  },
+  "paint_method": "Script-authored shape strokes, flat palettes and soft washes rasterized to unique UVs in the neutral bind pose. No lighting, cast shadows, fur noise or mouth are painted into albedo.",
+  "face_policy": "Closed cream muzzle with no visible mouth, mouth line, opening or interior.",
+  "provisional_motifs": {
+    "enabled": true,
+    "basis": "Supplied fanart only; not confirmed by the supplied gameplay clip. Belly knot, back spiral, upper-arm stars and cuff curls are editable art-direction hypotheses.",
+    "back_emblem": true,
+    "belly_knot": true,
+    "shoulder_stars": true,
+    "cuff_curls": true
+  },
+  "last_repaint_regions": [
+    "hand.L",
+    "hand.R"
+  ]
+}

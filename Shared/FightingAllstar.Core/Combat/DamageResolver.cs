@@ -46,7 +46,7 @@ namespace FightingAllstar.Core.Combat
                 if (family != DamageFamily.Destructive)
                 {
                     var critChance = Clamp(attacker.CritChanceBp - defender.CritResistanceBp, 0, 10000);
-                    if (!policy.CannotCrit && critRollBp >= 0 && critRollBp < critChance)
+                    if (!policy.CannotCrit && (policy.GuaranteedCritical || critRollBp >= 0 && critRollBp < critChance))
                     {
                         critOrBlockBp = Math.Max(10000L, (long)attacker.CritDamageBp - defender.CritDefenseBp);
                         critical = true;
@@ -107,8 +107,9 @@ namespace FightingAllstar.Core.Combat
             else
             {
                 // Additional starts with its own authored percentage of the selected stat.
-                // DOT amounts are already snapshotted by their status recipe.
-                if (family == DamageFamily.Additional || family == DamageFamily.ElementalReaction)
+                // Periodic DOT packets carry a snapshotted amount and neutral coefficient;
+                // direct DOT recipes retain their coefficient until the shared final floor.
+                if (family == DamageFamily.Additional || family == DamageFamily.ElementalReaction || family == DamageFamily.DamageOverTime)
                     Multiply(ref numerator, ref denominator, Math.Max(0, packet.CoefficientBp), 10000);
                 Multiply(ref numerator, ref denominator,
                     Math.Max(0, 10000L + policy.FamilyDealtIncreaseBp - policy.FamilyDealtDecreaseBp), 10000);
@@ -157,7 +158,7 @@ namespace FightingAllstar.Core.Combat
             var damage = Math.Max(0, result.FormulaDamage - result.ConstructAbsorbed);
             var shield = Math.Max(0, currentShield);
             var health = Math.Max(0, currentHealth);
-            var efficiency = Math.Max(1, Math.Min(10000, policy.ShieldEfficiencyBp));
+            var efficiency = Math.Max(1, policy.ShieldEfficiencyBp);
             var absorbed = policy.BypassShield ? 0 : (int)Math.Min(damage, (long)shield * efficiency / 10000);
             var shieldLost = policy.BypassShield || damage == 0 ? 0 : absorbed >= (long)shield * efficiency / 10000
                 ? shield : (int)Math.Min(shield, ((long)absorbed * 10000 + efficiency - 1) / efficiency);

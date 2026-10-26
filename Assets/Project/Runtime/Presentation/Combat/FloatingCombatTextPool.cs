@@ -22,6 +22,8 @@ namespace FightingAllstar.Presentation.Combat
             public Label Label { get; }
             public string CurrentKind { get; set; }
             public AttributeAffinity CurrentAffinity { get; set; }
+            internal string StackKey;
+            internal System.Action StackLayoutChanged;
 
             public Item(VisualElement group, Label kicker, VisualElement contentRow, VisualElement arrow, Label label)
             {
@@ -30,6 +32,7 @@ namespace FightingAllstar.Presentation.Combat
                 ContentRow = contentRow;
                 Arrow = arrow;
                 Label = label;
+                Group.RegisterCallback<GeometryChangedEvent>(_ => StackLayoutChanged?.Invoke());
             }
 
             public void SetVisible(bool visible)
@@ -56,6 +59,15 @@ namespace FightingAllstar.Presentation.Combat
                 Group.style.opacity = 0f;
                 Group.style.scale = new Scale(Vector3.one);
                 Group.style.width = StyleKeyword.Null;
+                Group.style.position = StyleKeyword.Null;
+                Group.style.left = StyleKeyword.Null;
+                Group.style.top = StyleKeyword.Null;
+                Group.style.marginTop = StyleKeyword.Null;
+                Group.style.marginBottom = StyleKeyword.Null;
+                Group.style.flexShrink = StyleKeyword.Null;
+                Group.style.translate = StyleKeyword.Null;
+                StackKey = null;
+                StackLayoutChanged = null;
                 Kicker.text = string.Empty;
                 Kicker.style.display = DisplayStyle.None;
                 Label.text = string.Empty;
@@ -80,6 +92,17 @@ namespace FightingAllstar.Presentation.Combat
         private readonly Stack<Item> _inactive = new Stack<Item>();
         private readonly List<Item> _active = new List<Item>();
         private VisualElement _parentLayer;
+        private sealed class GeneralStack
+        {
+            public VisualElement Root;
+            public Vector2 Anchor;
+            public Vector2 LayerSize;
+            public float RiseClearance;
+            public float TopExtent;
+            public float BottomExtent;
+            public readonly List<Item> Items = new List<Item>();
+        }
+        private readonly Dictionary<string, GeneralStack> _generalStacks = new Dictionary<string, GeneralStack>();
 
         private static Sprite _advantageSprite;
         private static Sprite _disadvantageSprite;
@@ -99,10 +122,12 @@ namespace FightingAllstar.Presentation.Combat
 
         public void Initialize(VisualElement parentLayer, int initialCapacity = 24, FloatingCombatTextSettingsSO settings = null)
         {
+            _parentLayer?.UnregisterCallback<GeometryChangedEvent>(OnLayerGeometryChanged);
             _parentLayer = parentLayer;
             if (settings != null) Settings = settings;
             LoadSprites();
             if (_parentLayer == null) return;
+            _parentLayer.RegisterCallback<GeometryChangedEvent>(OnLayerGeometryChanged);
 
             // Ensure existing items belong to new parent
             foreach (var item in _inactive)
@@ -112,9 +137,11 @@ namespace FightingAllstar.Presentation.Combat
             }
             foreach (var item in _active)
             {
-                if (item.Group.parent != _parentLayer)
+                if (item.StackKey == null && item.Group.parent != _parentLayer)
                     _parentLayer.Add(item.Group);
             }
+            foreach (var stack in _generalStacks.Values)
+                if (stack.Root.parent != _parentLayer) _parentLayer.Add(stack.Root);
 
             while (TotalCount < initialCapacity)
             {
@@ -407,6 +434,7 @@ namespace FightingAllstar.Presentation.Combat
             if (item == null) return;
             if (_active.Remove(item))
             {
+                RemoveFromGeneralStack(item);
                 item.ResetStyle();
                 _inactive.Push(item);
             }
@@ -417,10 +445,100 @@ namespace FightingAllstar.Presentation.Combat
             for (var i = _active.Count - 1; i >= 0; i--)
             {
                 var item = _active[i];
+                RemoveFromGeneralStack(item);
                 item.ResetStyle();
                 _inactive.Push(item);
             }
             _active.Clear();
+        }
+
+        /// <summary>Compact Y offsets per target, oldest above newest, independent of animation.</summary>
+        public void PlaceInGeneralStack(Item item, string fighterId, Vector2 anchor, Vector2 layerSize)
+        {
+            if (item == null || string.IsNullOrEmpty(fighterId) || _parentLayer == null) return;
+            if (!_generalStacks.TryGetValue(fighterId, out var stack))
+            {
+                stack = new GeneralStack { Root = new VisualElement { pickingMode = PickingMode.Ignore } };
+                stack.Root.AddToClassList("combat-text-stack");
+                stack.Root.style.position = Position.Absolute;
+                stack.Root.style.width = 280f;
+                stack.Root.style.height = 0f;
+                _generalStacks.Add(fighterId, stack);
+                _parentLayer.Add(stack.Root);
+                // Freeze the impact anchor until the stack empties: camera shake/moving actors
+                // must not pull older captions around when a follow-up packet arrives.
+                stack.Anchor = anchor;
+                stack.LayerSize = layerSize;
+                stack.RiseClearance = (Settings?.InitialRisePixels ?? 22f) + (Settings?.DriftRisePixels ?? 26f);
+            }
+            item.StackKey = fighterId;
+            item.StackLayoutChanged = () => LayoutGeneralStack(stack);
+            item.Group.style.position = Position.Absolute;
+            item.Group.style.left = 0f;
+            item.Group.style.top = 0f;
+            item.Group.style.flexShrink = 0f;
+            stack.Root.Add(item.Group);
+            stack.Items.Add(item);
+            LayoutGeneralStack(stack);
+        }
+
+        private void LayoutGeneralStack(GeneralStack stack)
+        {
+            var offset = 0f;
+            stack.TopExtent = 0f;
+            for (var i = stack.Items.Count - 1; i >= 0; i--)
+            {
+                var item = stack.Items[i];
+                var fontSize = item.Label.style.fontSize.value.value;
+                var labelHeight = item.Label.layout.height;
+                if (float.IsNaN(labelHeight) || labelHeight <= 0f) labelHeight = fontSize;
+                var groupHeight = item.Group.layout.height;
+                var kickerHeight = float.IsNaN(groupHeight) ? 0f : Mathf.Max(0f, groupHeight - labelHeight);
+                // Align the number. Use a compact glyph step and only the kicker's actual
+                // extra height; do not reserve full line boxes or the brief scale pop.
+                item.Group.style.translate = new Translate(0f, -offset - kickerHeight);
+                stack.TopExtent = Mathf.Max(stack.TopExtent, offset + kickerHeight);
+                if (i == stack.Items.Count - 1) stack.BottomExtent = labelHeight;
+                if (i > 0)
+                {
+                    var nextFontSize = stack.Items[i - 1].Label.style.fontSize.value.value;
+                    offset += Mathf.Max(fontSize, nextFontSize) * (Settings?.GeneralStackLineHeight ?? .72f)
+                        + kickerHeight + (Settings?.GeneralStackSpacing ?? 0f);
+                }
+            }
+            PositionGeneralStack(stack);
+        }
+
+        private static void PositionGeneralStack(GeneralStack stack)
+        {
+            var size = stack.Root.parent?.layout.size ?? stack.LayerSize;
+            if (float.IsNaN(size.x) || float.IsNaN(size.y) || size.x <= 0 || size.y <= 0) size = stack.LayerSize;
+            var anchor = new Vector2(stack.Anchor.x * size.x / Mathf.Max(1f, stack.LayerSize.x),
+                stack.Anchor.y * size.y / Mathf.Max(1f, stack.LayerSize.y));
+            stack.Root.style.left = Mathf.Clamp(anchor.x - 140f, 4f, Mathf.Max(4f, size.x - 284f));
+            var maxTop = Mathf.Max(4f, size.y - stack.BottomExtent - 4f);
+            var minTop = Mathf.Min(maxTop, stack.TopExtent + stack.RiseClearance + 4f);
+            stack.Root.style.top = Mathf.Clamp(anchor.y, minTop, maxTop);
+        }
+
+        private void OnLayerGeometryChanged(GeometryChangedEvent evt)
+        {
+            foreach (var stack in _generalStacks.Values) PositionGeneralStack(stack);
+        }
+
+        private void RemoveFromGeneralStack(Item item)
+        {
+            if (item.StackKey == null) return;
+            var key = item.StackKey;
+            item.StackLayoutChanged = null;
+            if (_generalStacks.TryGetValue(key, out var stack)) stack.Items.Remove(item);
+            _parentLayer?.Add(item.Group);
+            if (stack != null && stack.Items.Count == 0)
+            {
+                stack.Root.RemoveFromHierarchy();
+                _generalStacks.Remove(key);
+            }
+            else if (stack != null) LayoutGeneralStack(stack);
         }
 
         public static float CalculateFontSize(string text, string kind, FloatingCombatTextSettingsSO settings = null)

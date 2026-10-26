@@ -10,6 +10,7 @@ namespace FightingAllstar.Core.Combat
     {
         public string CardId;
         public string OwnerId;
+        public bool IgnoresTaunt;
         public string TargetId;
         public EffectDefinition Effect;
     }
@@ -63,8 +64,8 @@ namespace FightingAllstar.Core.Combat
                     var action = actions[index];
                     if (action?.Effect?.Spread?.IsConfigured != true || action.Effect.Kind != EffectKind.Damage) continue;
                     var origins = enemies.Where(f => action.Effect.Target == EffectTargetScope.AllEnemies || f.FighterId == action.TargetId).ToList();
-                    if (action.Effect.Target == EffectTargetScope.SelectedEnemy && enemies.Any(f => f.HasTaunt) && !origins.Any(f => f.HasTaunt))
-                        origins = enemies.Where(f => f.HasTaunt).Take(1).ToList();
+                    if (!action.IgnoresTaunt && action.Effect.Target == EffectTargetScope.SelectedEnemy && enemies.Any(f => f.IsActiveTaunt))
+                        origins = enemies.Where(f => f.IsActiveTaunt).Take(1).ToList();
                     foreach (var origin in origins.Where(f => !f.EvadesAttacks))
                     {
                         var line = new SpreadForecastLine { ActionIndex = index, OriginId = origin.FighterId, Timing = action.Effect.Spread.Timing };
@@ -103,8 +104,8 @@ namespace FightingAllstar.Core.Combat
                 if (effect?.Kind != EffectKind.Damage || effect.Family != DamageFamily.Normal) continue;
                 var incoming = effect.DamageElement != ElementId.None ? effect.DamageElement : effect.ElementalApplication?.Element ?? ElementId.None;
                 var scope = publicTargets.Where(f => effect.Target == EffectTargetScope.AllEnemies || f.FighterId == action.TargetId).ToList();
-                if (effect.Target == EffectTargetScope.SelectedEnemy && publicTargets.Any(t => t.HasTaunt) && !scope.Any(t => t.HasTaunt))
-                    scope = publicTargets.Where(t => t.HasTaunt).Take(1).ToList();
+                if (!action.IgnoresTaunt && effect.Target == EffectTargetScope.SelectedEnemy && publicTargets.Any(t => t.IsActiveTaunt))
+                    scope = publicTargets.Where(t => t.IsActiveTaunt).Take(1).ToList();
                 Simulate(branch, scope, publicTargets, incoming, actionIndex, rules, result);
             }
             return result;

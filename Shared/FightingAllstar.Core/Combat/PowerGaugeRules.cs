@@ -4,6 +4,18 @@ namespace FightingAllstar.Core.Combat
 {
     public static class PowerGaugeRules
     {
+        /// <summary>Current whole gauge points across both living, on-field teams; reserves do not contribute.</summary>
+        public static int HighestActiveGauge(BattleState state)
+        {
+            if (state == null) return 0;
+            var highest = 0;
+            foreach (var team in new[] { state.Player, state.Opponent })
+                foreach (var fighter in team.Fighters)
+                    if (fighter != null && fighter.IsAlive && fighter.Health > 0 && !fighter.IsReserve)
+                        highest = Math.Max(highest, Math.Min(CardRules.UltimateGaugeCost, fighter.PowerGauge));
+            return highest;
+        }
+
         public static int GainRateBp(FighterState fighter)
         {
             long rate = 10000;

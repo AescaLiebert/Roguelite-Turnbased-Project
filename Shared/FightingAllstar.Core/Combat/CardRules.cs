@@ -282,7 +282,9 @@ namespace FightingAllstar.Core.Combat
             {
                 // Older snapshots used Category for the ultimate's effect behavior.
                 if (card.Category != CardCategory.Ultimate) return card.Category;
-                return card.EffectCategory;
+                // Ultimate is a card identity. Older authored roots also saved it as the
+                // effect category; their damage must still enter the attack pipeline.
+                return card.EffectCategory == CardCategory.Ultimate ? CardCategory.Attack : card.EffectCategory;
             }
             // Fall back to Category for cards/snapshots created before EffectCategory existed.
             if (card.EffectCategory == CardCategory.Attack && card.Category != CardCategory.Attack)

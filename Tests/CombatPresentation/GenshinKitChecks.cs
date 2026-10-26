@@ -136,14 +136,25 @@ internal static partial class BattlePlaybackChecks
             "Melody Loop did not retain two future target turns.");
 
         var lumine = GenshinFixture("lumine-anemo");
-        lumine.Player.Fighters[0].Stats.CritChanceBp = 0;
-        var first = PlayAuthored(lumine, 1);
-        var second = PlayAuthored(first, 1);
-        var third = PlayAuthored(second, 1);
-        var firstHit = first.Events.Skip(lumine.Events.Count).First(e => e.Kind == BattleEventKind.DamageApplied && e.DamageOrigin == ElementalDamageOrigin.Card);
-        var thirdHit = third.Events.Skip(second.Events.Count).First(e => e.Kind == BattleEventKind.DamageApplied && e.DamageOrigin == ElementalDamageOrigin.Card);
-        Check(thirdHit.Amount > firstHit.Amount && CharacterPassiveRuntime.Counter(third.Player.Fighters[0], "support.attack-cadence") == 0,
-            "Lumine's cadence did not boost/reset on the third attacking card.");
+        var lumineId = lumine.Player.Fighters[0].Id;
+        for (var receivedHit = 0; receivedHit < 3; receivedHit++)
+        {
+            lumine.ActingSide = TeamSide.Opponent;
+            lumine = PlayKind(lumine, CardCategory.Attack, EffectTargetScope.SelectedEnemy,
+                new EffectDefinition { CoefficientBp = 10000 }, lumineId);
+        }
+        var readyLumine = lumine.Player.Fighters[0];
+        Check(CharacterPassiveRuntime.Counter(readyLumine, "support.received-attack-cadence") == 0 &&
+            CharacterPassiveRuntime.Counter(readyLumine, "support.attack-cadence-ready") == 1,
+            "Lumine's cadence did not arm after three incoming enemy hits.");
+        var ordinaryLumine = lumine.Clone();
+        ordinaryLumine.Player.Fighters[0].PassiveCounters.RemoveAll(c => c.Key == "support.attack-cadence-ready");
+        var empowered = PlayAuthored(lumine, 1);
+        var ordinary = PlayAuthored(ordinaryLumine, 1);
+        var empoweredHit = empowered.Events.Skip(lumine.Events.Count).First(e => e.Kind == BattleEventKind.DamageApplied && e.DamageOrigin == ElementalDamageOrigin.Card);
+        var ordinaryHit = ordinary.Events.Skip(ordinaryLumine.Events.Count).First(e => e.Kind == BattleEventKind.DamageApplied && e.DamageOrigin == ElementalDamageOrigin.Card);
+        Check(empoweredHit.Amount > ordinaryHit.Amount && CharacterPassiveRuntime.Counter(empowered.Player.Fighters[0], "support.attack-cadence-ready") == 0,
+            "Lumine's next attack did not consume its 20% cadence bonus.");
         Check(GenshinStarterRoster.Create().Last().UltimateTiers.All(u => u.Effect.KeywordId == "attack.shatter"), "Lumine ultimate is not Shatter.");
         var reserve = ElementFixture(ElementalRuleSet.CreateDefault());
         reserve.Player.Fighters[3].Definition.Passive = GenshinStarterRoster.Create().Last().Passive.Clone();

@@ -1,0 +1,1744 @@
+{
+  "created_utc": "2026-10-23T21:35:20.801998+00:00",
+  "blender": "5.1.1",
+  "fbx": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\ArtSource\\Summons\\Guoba-v2\\Export\\GuobaV2.fbx",
+  "fbx_sha256": "a386d0f8b5470a4d0eefedd9b1f0de5eed628a040e23a6046bcfeb34fe2316be",
+  "source_blend": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\ArtSource\\Summons\\Guoba-v2\\guoba_animated.blend",
+  "source_blend_sha256": "955f27b451c4563825328e0bfcf8d17f072d29f187ac56dc31384a40e134017f",
+  "source_fps": 30.0,
+  "meshes": [
+    {
+      "object": "Guoba_Body_LOD0",
+      "expected": {
+        "name": "Guoba_Body_LOD0",
+        "vertices": 50978,
+        "triangles": 101952,
+        "bounds_min_m": [
+          -0.6095475554466248,
+          -0.622417688369751,
+          2.306478563696146e-09
+        ],
+        "bounds_max_m": [
+          0.6095475554466248,
+          0.5003972053527832,
+          0.9110239148139954
+        ],
+        "uv_layer": "GuobaUV",
+        "uv_finite": true,
+        "max_influences": 3,
+        "min_weight_sum": 0.999999962747097,
+        "max_weight_sum": 1.0000000409781933,
+        "bad_skin_vertex_count": 0,
+        "bad_skin_examples": [],
+        "armature_bound": true
+      },
+      "imported": {
+        "name": "Guoba_Body_LOD0",
+        "vertices": 50978,
+        "triangles": 101952,
+        "bounds_min_m": [
+          -0.6095475554466248,
+          -0.6224176287651062,
+          7.040684124604013e-08
+        ],
+        "bounds_max_m": [
+          0.6095475554466248,
+          0.500397264957428,
+          0.9110239148139954
+        ],
+        "uv_layer": "GuobaUV",
+        "uv_finite": true,
+        "max_influences": 3,
+        "min_weight_sum": 0.999999962747097,
+        "max_weight_sum": 1.0000000409781933,
+        "bad_skin_vertex_count": 0,
+        "bad_skin_examples": [],
+        "armature_bound": true
+      },
+      "present": true,
+      "triangle_count_matches": true,
+      "world_point_comparison": {
+        "expected_unmatched": 0,
+        "imported_unmatched": 0,
+        "maximum_matched_world_distance_m": 1.4161340914142784e-05,
+        "tolerance": 2e-05,
+        "pass": true
+      },
+      "world_uv_comparison": {
+        "expected_unmatched": 0,
+        "imported_unmatched": 0,
+        "maximum_matched_world_distance_m": 1.4161340914142784e-05,
+        "tolerance": 2e-05,
+        "pass": true
+      },
+      "unique_world_points_match": true,
+      "unique_world_uv_pairs_match": true,
+      "bounds_max_delta_m": 6.810036268234398e-08,
+      "pass": true
+    },
+    {
+      "object": "Guoba_Body_LOD1",
+      "expected": {
+        "name": "Guoba_Body_LOD1",
+        "vertices": 12746,
+        "triangles": 25488,
+        "bounds_min_m": [
+          -0.6095475554466248,
+          -0.622417688369751,
+          0.0010871540289372206
+        ],
+        "bounds_max_m": [
+          0.6095475554466248,
+          0.5003972053527832,
+          0.9110239148139954
+        ],
+        "uv_layer": "GuobaUV",
+        "uv_finite": true,
+        "max_influences": 3,
+        "min_weight_sum": 0.9999999701976776,
+        "max_weight_sum": 1.0000000298023224,
+        "bad_skin_vertex_count": 0,
+        "bad_skin_examples": [],
+        "armature_bound": true
+      },
+      "imported": {
+        "name": "Guoba_Body_LOD1",
+        "vertices": 12746,
+        "triangles": 25488,
+        "bounds_min_m": [
+          -0.6095475554466248,
+          -0.6224176287651062,
+          0.0010872212005779147
+        ],
+        "bounds_max_m": [
+          0.6095475554466248,
+          0.500397264957428,
+          0.9110239148139954
+        ],
+        "uv_layer": "GuobaUV",
+        "uv_finite": true,
+        "max_influences": 3,
+        "min_weight_sum": 0.9999999701976776,
+        "max_weight_sum": 1.0000000298023224,
+        "bad_skin_vertex_count": 0,
+        "bad_skin_examples": [],
+        "armature_bound": true
+      },
+      "present": true,
+      "triangle_count_matches": true,
+      "world_point_comparison": {
+        "expected_unmatched": 0,
+        "imported_unmatched": 0,
+        "maximum_matched_world_distance_m": 1.0013580322265625e-05,
+        "tolerance": 2e-05,
+        "pass": true
+      },
+      "world_uv_comparison": {
+        "expected_unmatched": 0,
+        "imported_unmatched": 0,
+        "maximum_matched_world_distance_m": 1.0013580322265625e-05,
+        "tolerance": 2e-05,
+        "pass": true
+      },
+      "unique_world_points_match": true,
+      "unique_world_uv_pairs_match": true,
+      "bounds_max_delta_m": 6.717164069414139e-08,
+      "pass": true
+    },
+    {
+      "object": "Guoba_Body_LOD2",
+      "expected": {
+        "name": "Guoba_Body_LOD2",
+        "vertices": 3142,
+        "triangles": 6280,
+        "bounds_min_m": [
+          -0.6122356653213501,
+          -0.6254041194915771,
+          -0.012272343039512634
+        ],
+        "bounds_max_m": [
+          0.6122356653213501,
+          0.50150465965271,
+          0.9111644625663757
+        ],
+        "uv_layer": "GuobaUV",
+        "uv_finite": true,
+        "max_influences": 2,
+        "min_weight_sum": 0.9999999701976776,
+        "max_weight_sum": 1.0000000298023224,
+        "bad_skin_vertex_count": 0,
+        "bad_skin_examples": [],
+        "armature_bound": true
+      },
+      "imported": {
+        "name": "Guoba_Body_LOD2",
+        "vertices": 3142,
+        "triangles": 6280,
+        "bounds_min_m": [
+          -0.6122356653213501,
+          -0.6254040598869324,
+          -0.012272273190319538
+        ],
+        "bounds_max_m": [
+          0.6122356653213501,
+          0.5015047192573547,
+          0.9111644625663757
+        ],
+        "uv_layer": "GuobaUV",
+        "uv_finite": true,
+        "max_influences": 2,
+        "min_weight_sum": 0.9999999701976776,
+        "max_weight_sum": 1.0000000298023224,
+        "bad_skin_vertex_count": 0,
+        "bad_skin_examples": [],
+        "armature_bound": true
+      },
+      "present": true,
+      "triangle_count_matches": true,
+      "world_point_comparison": {
+        "expected_unmatched": 0,
+        "imported_unmatched": 0,
+        "maximum_matched_world_distance_m": 1.0013580322265625e-05,
+        "tolerance": 2e-05,
+        "pass": true
+      },
+      "world_uv_comparison": {
+        "expected_unmatched": 0,
+        "imported_unmatched": 0,
+        "maximum_matched_world_distance_m": 1.0013580322265625e-05,
+        "tolerance": 2e-05,
+        "pass": true
+      },
+      "unique_world_points_match": true,
+      "unique_world_uv_pairs_match": true,
+      "bounds_max_delta_m": 6.984919309616089e-08,
+      "pass": true
+    },
+    {
+      "object": "Guoba_Eye_L_LOD0",
+      "expected": {
+        "name": "Guoba_Eye_L_LOD0",
+        "vertices": 3330,
+        "triangles": 6656,
+        "bounds_min_m": [
+          -0.2567829191684723,
+          -0.3071185052394867,
+          1.0041128396987915
+        ],
+        "bounds_max_m": [
+          -0.13954894244670868,
+          -0.27103161811828613,
+          1.1447938680648804
+        ],
+        "uv_layer": "GuobaUV",
+        "uv_finite": true,
+        "max_influences": 1,
+        "min_weight_sum": 1.0,
+        "max_weight_sum": 1.0,
+        "bad_skin_vertex_count": 0,
+        "bad_skin_examples": [],
+        "armature_bound": true
+      },
+      "imported": {
+        "name": "Guoba_Eye_L_LOD0",
+        "vertices": 3330,
+        "triangles": 6656,
+        "bounds_min_m": [
+          -0.2567829191684723,
+          -0.30711835622787476,
+          1.0041128396987915
+        ],
+        "bounds_max_m": [
+          -0.13954894244670868,
+          -0.2710314691066742,
+          1.1447938680648804
+        ],
+        "uv_layer": "GuobaUV",
+        "uv_finite": true,
+        "max_influences": 1,
+        "min_weight_sum": 1.0,
+        "max_weight_sum": 1.0,
+        "bad_skin_vertex_count": 0,
+        "bad_skin_examples": [],
+        "armature_bound": true
+      },
+      "present": true,
+      "triangle_count_matches": true,
+      "world_point_comparison": {
+        "expected_unmatched": 0,
+        "imported_unmatched": 0,
+        "maximum_matched_world_distance_m": 1.0013580322265625e-05,
+        "tolerance": 2e-05,
+        "pass": true
+      },
+      "world_uv_comparison": {
+        "expected_unmatched": 0,
+        "imported_unmatched": 0,
+        "maximum_matched_world_distance_m": 1.0013580322265625e-05,
+        "tolerance": 2e-05,
+        "pass": true
+      },
+      "unique_world_points_match": true,
+      "unique_world_uv_pairs_match": true,
+      "bounds_max_delta_m": 1.4901161193847656e-07,
+      "pass": true
+    },
+    {
+      "object": "Guoba_Eye_L_LOD1",
+      "expected": {
+        "name": "Guoba_Eye_L_LOD1",
+        "vertices": 834,
+        "triangles": 1664,
+        "bounds_min_m": [
+          -0.25644734501838684,
+          -0.3071151375770569,
+          1.0045157670974731
+        ],
+        "bounds_max_m": [
+          -0.13988453149795532,
+          -0.271247535943985,
+          1.1443911790847778
+        ],
+        "uv_layer": "GuobaUV",
+        "uv_finite": true,
+        "max_influences": 1,
+        "min_weight_sum": 1.0,
+        "max_weight_sum": 1.0,
+        "bad_skin_vertex_count": 0,
+        "bad_skin_examples": [],
+        "armature_bound": true
+      },
+      "imported": {
+        "name": "Guoba_Eye_L_LOD1",
+        "vertices": 834,
+        "triangles": 1664,
+        "bounds_min_m": [
+          -0.25644734501838684,
+          -0.30711498856544495,
+          1.0045157670974731
+        ],
+        "bounds_max_m": [
+          -0.13988453149795532,
+          -0.27124738693237305,
+          1.1443911790847778
+        ],
+        "uv_layer": "GuobaUV",
+        "uv_finite": true,
+        "max_influences": 1,
+        "min_weight_sum": 1.0,
+        "max_weight_sum": 1.0,
+        "bad_skin_vertex_count": 0,
+        "bad_skin_examples": [],
+        "armature_bound": true
+      },
+      "present": true,
+      "triangle_count_matches": true,
+      "world_point_comparison": {
+        "expected_unmatched": 0,
+        "imported_unmatched": 0,
+        "maximum_matched_world_distance_m": 1.0013580322265625e-05,
+        "tolerance": 2e-05,
+        "pass": true
+      },
+      "world_uv_comparison": {
+        "expected_unmatched": 0,
+        "imported_unmatched": 0,
+        "maximum_matched_world_distance_m": 1.0013580322265625e-05,
+        "tolerance": 2e-05,
+        "pass": true
+      },
+      "unique_world_points_match": true,
+      "unique_world_uv_pairs_match": true,
+      "bounds_max_delta_m": 1.4901161193847656e-07,
+      "pass": true
+    },
+    {
+      "object": "Guoba_Eye_L_LOD2",
+      "expected": {
+        "name": "Guoba_Eye_L_LOD2",
+        "vertices": 194,
+        "triangles": 384,
+        "bounds_min_m": [
+          -0.25761568546295166,
+          -0.30738112330436707,
+          1.0031135082244873
+        ],
+        "bounds_max_m": [
+          -0.13871614634990692,
+          -0.26871323585510254,
+          1.145793080329895
+        ],
+        "uv_layer": "GuobaUV",
+        "uv_finite": true,
+        "max_influences": 1,
+        "min_weight_sum": 1.0,
+        "max_weight_sum": 1.0,
+        "bad_skin_vertex_count": 0,
+        "bad_skin_examples": [],
+        "armature_bound": true
+      },
+      "imported": {
+        "name": "Guoba_Eye_L_LOD2",
+        "vertices": 194,
+        "triangles": 384,
+        "bounds_min_m": [
+          -0.25761568546295166,
+          -0.3073809742927551,
+          1.0031135082244873
+        ],
+        "bounds_max_m": [
+          -0.13871614634990692,
+          -0.2687130868434906,
+          1.145793080329895
+        ],
+        "uv_layer": "GuobaUV",
+        "uv_finite": true,
+        "max_influences": 1,
+        "min_weight_sum": 1.0,
+        "max_weight_sum": 1.0,
+        "bad_skin_vertex_count": 0,
+        "bad_skin_examples": [],
+        "armature_bound": true
+      },
+      "present": true,
+      "triangle_count_matches": true,
+      "world_point_comparison": {
+        "expected_unmatched": 0,
+        "imported_unmatched": 0,
+        "maximum_matched_world_distance_m": 9.98377799987793e-06,
+        "tolerance": 2e-05,
+        "pass": true
+      },
+      "world_uv_comparison": {
+        "expected_unmatched": 0,
+        "imported_unmatched": 0,
+        "maximum_matched_world_distance_m": 9.98377799987793e-06,
+        "tolerance": 2e-05,
+        "pass": true
+      },
+      "unique_world_points_match": true,
+      "unique_world_uv_pairs_match": true,
+      "bounds_max_delta_m": 1.4901161193847656e-07,
+      "pass": true
+    },
+    {
+      "object": "Guoba_Eye_R_LOD0",
+      "expected": {
+        "name": "Guoba_Eye_R_LOD0",
+        "vertices": 3330,
+        "triangles": 6656,
+        "bounds_min_m": [
+          0.13954894244670868,
+          -0.3071184754371643,
+          1.0041128396987915
+        ],
+        "bounds_max_m": [
+          0.2567829191684723,
+          -0.2710316479206085,
+          1.1447938680648804
+        ],
+        "uv_layer": "GuobaUV",
+        "uv_finite": true,
+        "max_influences": 1,
+        "min_weight_sum": 1.0,
+        "max_weight_sum": 1.0,
+        "bad_skin_vertex_count": 0,
+        "bad_skin_examples": [],
+        "armature_bound": true
+      },
+      "imported": {
+        "name": "Guoba_Eye_R_LOD0",
+        "vertices": 3330,
+        "triangles": 6656,
+        "bounds_min_m": [
+          0.13954894244670868,
+          -0.30711832642555237,
+          1.0041128396987915
+        ],
+        "bounds_max_m": [
+          0.2567829191684723,
+          -0.2710314989089966,
+          1.1447938680648804
+        ],
+        "uv_layer": "GuobaUV",
+        "uv_finite": true,
+        "max_influences": 1,
+        "min_weight_sum": 1.0,
+        "max_weight_sum": 1.0,
+        "bad_skin_vertex_count": 0,
+        "bad_skin_examples": [],
+        "armature_bound": true
+      },
+      "present": true,
+      "triangle_count_matches": true,
+      "world_point_comparison": {
+        "expected_unmatched": 0,
+        "imported_unmatched": 0,
+        "maximum_matched_world_distance_m": 1.0013580322265625e-05,
+        "tolerance": 2e-05,
+        "pass": true
+      },
+      "world_uv_comparison": {
+        "expected_unmatched": 0,
+        "imported_unmatched": 0,
+        "maximum_matched_world_distance_m": 1.0013580322265625e-05,
+        "tolerance": 2e-05,
+        "pass": true
+      },
+      "unique_world_points_match": true,
+      "unique_world_uv_pairs_match": true,
+      "bounds_max_delta_m": 1.4901161193847656e-07,
+      "pass": true
+    },
+    {
+      "object": "Guoba_Eye_R_LOD1",
+      "expected": {
+        "name": "Guoba_Eye_R_LOD1",
+        "vertices": 834,
+        "triangles": 1664,
+        "bounds_min_m": [
+          0.13988453149795532,
+          -0.3071151077747345,
+          1.0045157670974731
+        ],
+        "bounds_max_m": [
+          0.25644734501838684,
+          -0.271247535943985,
+          1.1443911790847778
+        ],
+        "uv_layer": "GuobaUV",
+        "uv_finite": true,
+        "max_influences": 1,
+        "min_weight_sum": 1.0,
+        "max_weight_sum": 1.0,
+        "bad_skin_vertex_count": 0,
+        "bad_skin_examples": [],
+        "armature_bound": true
+      },
+      "imported": {
+        "name": "Guoba_Eye_R_LOD1",
+        "vertices": 834,
+        "triangles": 1664,
+        "bounds_min_m": [
+          0.13988453149795532,
+          -0.30711495876312256,
+          1.0045157670974731
+        ],
+        "bounds_max_m": [
+          0.25644734501838684,
+          -0.27124738693237305,
+          1.1443911790847778
+        ],
+        "uv_layer": "GuobaUV",
+        "uv_finite": true,
+        "max_influences": 1,
+        "min_weight_sum": 1.0,
+        "max_weight_sum": 1.0,
+        "bad_skin_vertex_count": 0,
+        "bad_skin_examples": [],
+        "armature_bound": true
+      },
+      "present": true,
+      "triangle_count_matches": true,
+      "world_point_comparison": {
+        "expected_unmatched": 0,
+        "imported_unmatched": 0,
+        "maximum_matched_world_distance_m": 1.0013580322265625e-05,
+        "tolerance": 2e-05,
+        "pass": true
+      },
+      "world_uv_comparison": {
+        "expected_unmatched": 0,
+        "imported_unmatched": 0,
+        "maximum_matched_world_distance_m": 1.0013580322265625e-05,
+        "tolerance": 2e-05,
+        "pass": true
+      },
+      "unique_world_points_match": true,
+      "unique_world_uv_pairs_match": true,
+      "bounds_max_delta_m": 1.4901161193847656e-07,
+      "pass": true
+    },
+    {
+      "object": "Guoba_Eye_R_LOD2",
+      "expected": {
+        "name": "Guoba_Eye_R_LOD2",
+        "vertices": 194,
+        "triangles": 384,
+        "bounds_min_m": [
+          0.13871614634990692,
+          -0.30738112330436707,
+          1.0031135082244873
+        ],
+        "bounds_max_m": [
+          0.25761568546295166,
+          -0.26871323585510254,
+          1.145793080329895
+        ],
+        "uv_layer": "GuobaUV",
+        "uv_finite": true,
+        "max_influences": 1,
+        "min_weight_sum": 1.0,
+        "max_weight_sum": 1.0,
+        "bad_skin_vertex_count": 0,
+        "bad_skin_examples": [],
+        "armature_bound": true
+      },
+      "imported": {
+        "name": "Guoba_Eye_R_LOD2",
+        "vertices": 194,
+        "triangles": 384,
+        "bounds_min_m": [
+          0.13871614634990692,
+          -0.3073809742927551,
+          1.0031135082244873
+        ],
+        "bounds_max_m": [
+          0.25761568546295166,
+          -0.2687130868434906,
+          1.145793080329895
+        ],
+        "uv_layer": "GuobaUV",
+        "uv_finite": true,
+        "max_influences": 1,
+        "min_weight_sum": 1.0,
+        "max_weight_sum": 1.0,
+        "bad_skin_vertex_count": 0,
+        "bad_skin_examples": [],
+        "armature_bound": true
+      },
+      "present": true,
+      "triangle_count_matches": true,
+      "world_point_comparison": {
+        "expected_unmatched": 0,
+        "imported_unmatched": 0,
+        "maximum_matched_world_distance_m": 9.98377799987793e-06,
+        "tolerance": 2e-05,
+        "pass": true
+      },
+      "world_uv_comparison": {
+        "expected_unmatched": 0,
+        "imported_unmatched": 0,
+        "maximum_matched_world_distance_m": 9.98377799987793e-06,
+        "tolerance": 2e-05,
+        "pass": true
+      },
+      "unique_world_points_match": true,
+      "unique_world_uv_pairs_match": true,
+      "bounds_max_delta_m": 1.4901161193847656e-07,
+      "pass": true
+    },
+    {
+      "object": "Guoba_Head_LOD0",
+      "expected": {
+        "name": "Guoba_Head_LOD0",
+        "vertices": 35922,
+        "triangles": 71840,
+        "bounds_min_m": [
+          -0.4596251845359802,
+          -0.40446797013282776,
+          0.7123115658760071
+        ],
+        "bounds_max_m": [
+          0.4596251845359802,
+          0.3292648494243622,
+          1.5847891569137573
+        ],
+        "uv_layer": "GuobaUV",
+        "uv_finite": true,
+        "max_influences": 2,
+        "min_weight_sum": 0.9999999701976776,
+        "max_weight_sum": 1.0000000298023224,
+        "bad_skin_vertex_count": 0,
+        "bad_skin_examples": [],
+        "armature_bound": true
+      },
+      "imported": {
+        "name": "Guoba_Head_LOD0",
+        "vertices": 35922,
+        "triangles": 71840,
+        "bounds_min_m": [
+          -0.4596251845359802,
+          -0.4044678509235382,
+          0.7123115658760071
+        ],
+        "bounds_max_m": [
+          0.4596251845359802,
+          0.3292649984359741,
+          1.5847891569137573
+        ],
+        "uv_layer": "GuobaUV",
+        "uv_finite": true,
+        "max_influences": 2,
+        "min_weight_sum": 0.9999999701976776,
+        "max_weight_sum": 1.0000000298023224,
+        "bad_skin_vertex_count": 0,
+        "bad_skin_examples": [],
+        "armature_bound": true
+      },
+      "present": true,
+      "triangle_count_matches": true,
+      "world_point_comparison": {
+        "expected_unmatched": 0,
+        "imported_unmatched": 0,
+        "maximum_matched_world_distance_m": 1.4150808056001551e-05,
+        "tolerance": 2e-05,
+        "pass": true
+      },
+      "world_uv_comparison": {
+        "expected_unmatched": 0,
+        "imported_unmatched": 0,
+        "maximum_matched_world_distance_m": 1.4150808056001551e-05,
+        "tolerance": 2e-05,
+        "pass": true
+      },
+      "unique_world_points_match": true,
+      "unique_world_uv_pairs_match": true,
+      "bounds_max_delta_m": 1.4901161193847656e-07,
+      "pass": true
+    },
+    {
+      "object": "Guoba_Head_LOD1",
+      "expected": {
+        "name": "Guoba_Head_LOD1",
+        "vertices": 8982,
+        "triangles": 17960,
+        "bounds_min_m": [
+          -0.4596251845359802,
+          -0.40446797013282776,
+          0.7123115658760071
+        ],
+        "bounds_max_m": [
+          0.4596251845359802,
+          0.32923582196235657,
+          1.5844606161117554
+        ],
+        "uv_layer": "GuobaUV",
+        "uv_finite": true,
+        "max_influences": 2,
+        "min_weight_sum": 0.9999999701976776,
+        "max_weight_sum": 1.0000000149011612,
+        "bad_skin_vertex_count": 0,
+        "bad_skin_examples": [],
+        "armature_bound": true
+      },
+      "imported": {
+        "name": "Guoba_Head_LOD1",
+        "vertices": 8982,
+        "triangles": 17960,
+        "bounds_min_m": [
+          -0.4596251845359802,
+          -0.4044678509235382,
+          0.7123115658760071
+        ],
+        "bounds_max_m": [
+          0.4596251845359802,
+          0.3292359709739685,
+          1.5844606161117554
+        ],
+        "uv_layer": "GuobaUV",
+        "uv_finite": true,
+        "max_influences": 2,
+        "min_weight_sum": 0.9999999701976776,
+        "max_weight_sum": 1.0000000149011612,
+        "bad_skin_vertex_count": 0,
+        "bad_skin_examples": [],
+        "armature_bound": true
+      },
+      "present": true,
+      "triangle_count_matches": true,
+      "world_point_comparison": {
+        "expected_unmatched": 0,
+        "imported_unmatched": 0,
+        "maximum_matched_world_distance_m": 1.0013580322265625e-05,
+        "tolerance": 2e-05,
+        "pass": true
+      },
+      "world_uv_comparison": {
+        "expected_unmatched": 0,
+        "imported_unmatched": 0,
+        "maximum_matched_world_distance_m": 1.0013580322265625e-05,
+        "tolerance": 2e-05,
+        "pass": true
+      },
+      "unique_world_points_match": true,
+      "unique_world_uv_pairs_match": true,
+      "bounds_max_delta_m": 1.4901161193847656e-07,
+      "pass": true
+    },
+    {
+      "object": "Guoba_Head_LOD2",
+      "expected": {
+        "name": "Guoba_Head_LOD2",
+        "vertices": 2200,
+        "triangles": 4396,
+        "bounds_min_m": [
+          -0.4608546495437622,
+          -0.40446773171424866,
+          0.7122059464454651
+        ],
+        "bounds_max_m": [
+          0.4608546495437622,
+          0.3299523591995239,
+          1.5880749225616455
+        ],
+        "uv_layer": "GuobaUV",
+        "uv_finite": true,
+        "max_influences": 2,
+        "min_weight_sum": 0.9999999701976776,
+        "max_weight_sum": 1.0,
+        "bad_skin_vertex_count": 0,
+        "bad_skin_examples": [],
+        "armature_bound": true
+      },
+      "imported": {
+        "name": "Guoba_Head_LOD2",
+        "vertices": 2200,
+        "triangles": 4396,
+        "bounds_min_m": [
+          -0.4608546495437622,
+          -0.4044676125049591,
+          0.7122059464454651
+        ],
+        "bounds_max_m": [
+          0.4608546495437622,
+          0.32995250821113586,
+          1.5880749225616455
+        ],
+        "uv_layer": "GuobaUV",
+        "uv_finite": true,
+        "max_influences": 2,
+        "min_weight_sum": 0.9999999701976776,
+        "max_weight_sum": 1.0,
+        "bad_skin_vertex_count": 0,
+        "bad_skin_examples": [],
+        "armature_bound": true
+      },
+      "present": true,
+      "triangle_count_matches": true,
+      "world_point_comparison": {
+        "expected_unmatched": 0,
+        "imported_unmatched": 0,
+        "maximum_matched_world_distance_m": 1.0013580322265625e-05,
+        "tolerance": 2e-05,
+        "pass": true
+      },
+      "world_uv_comparison": {
+        "expected_unmatched": 0,
+        "imported_unmatched": 0,
+        "maximum_matched_world_distance_m": 1.0013580322265625e-05,
+        "tolerance": 2e-05,
+        "pass": true
+      },
+      "unique_world_points_match": true,
+      "unique_world_uv_pairs_match": true,
+      "bounds_max_delta_m": 1.4901161193847656e-07,
+      "pass": true
+    },
+    {
+      "object": "Guoba_Nose_LOD0",
+      "expected": {
+        "name": "Guoba_Nose_LOD0",
+        "vertices": 7938,
+        "triangles": 15872,
+        "bounds_min_m": [
+          -0.033166296780109406,
+          -0.42961031198501587,
+          0.9095665812492371
+        ],
+        "bounds_max_m": [
+          0.033166296780109406,
+          -0.3951784372329712,
+          0.9649192094802856
+        ],
+        "uv_layer": "GuobaUV",
+        "uv_finite": true,
+        "max_influences": 1,
+        "min_weight_sum": 1.0,
+        "max_weight_sum": 1.0,
+        "bad_skin_vertex_count": 0,
+        "bad_skin_examples": [],
+        "armature_bound": true
+      },
+      "imported": {
+        "name": "Guoba_Nose_LOD0",
+        "vertices": 7938,
+        "triangles": 15872,
+        "bounds_min_m": [
+          -0.033166296780109406,
+          -0.4296101927757263,
+          0.9095666408538818
+        ],
+        "bounds_max_m": [
+          0.033166296780109406,
+          -0.39517831802368164,
+          0.9649192690849304
+        ],
+        "uv_layer": "GuobaUV",
+        "uv_finite": true,
+        "max_influences": 1,
+        "min_weight_sum": 1.0,
+        "max_weight_sum": 1.0,
+        "bad_skin_vertex_count": 0,
+        "bad_skin_examples": [],
+        "armature_bound": true
+      },
+      "present": true,
+      "triangle_count_matches": true,
+      "world_point_comparison": {
+        "expected_unmatched": 0,
+        "imported_unmatched": 0,
+        "maximum_matched_world_distance_m": 1.4119256775302347e-05,
+        "tolerance": 2e-05,
+        "pass": true
+      },
+      "world_uv_comparison": {
+        "expected_unmatched": 0,
+        "imported_unmatched": 0,
+        "maximum_matched_world_distance_m": 1.4119256775302347e-05,
+        "tolerance": 2e-05,
+        "pass": true
+      },
+      "unique_world_points_match": true,
+      "unique_world_uv_pairs_match": true,
+      "bounds_max_delta_m": 1.1920928955078125e-07,
+      "pass": true
+    },
+    {
+      "object": "Guoba_Nose_LOD1",
+      "expected": {
+        "name": "Guoba_Nose_LOD1",
+        "vertices": 1986,
+        "triangles": 3968,
+        "bounds_min_m": [
+          -0.03313529118895531,
+          -0.42961031198501587,
+          0.9095665812492371
+        ],
+        "bounds_max_m": [
+          0.03313529118895531,
+          -0.3951784372329712,
+          0.9649192094802856
+        ],
+        "uv_layer": "GuobaUV",
+        "uv_finite": true,
+        "max_influences": 1,
+        "min_weight_sum": 1.0,
+        "max_weight_sum": 1.0,
+        "bad_skin_vertex_count": 0,
+        "bad_skin_examples": [],
+        "armature_bound": true
+      },
+      "imported": {
+        "name": "Guoba_Nose_LOD1",
+        "vertices": 1986,
+        "triangles": 3968,
+        "bounds_min_m": [
+          -0.03313529118895531,
+          -0.4296101927757263,
+          0.9095666408538818
+        ],
+        "bounds_max_m": [
+          0.03313529118895531,
+          -0.39517831802368164,
+          0.9649192690849304
+        ],
+        "uv_layer": "GuobaUV",
+        "uv_finite": true,
+        "max_influences": 1,
+        "min_weight_sum": 1.0,
+        "max_weight_sum": 1.0,
+        "bad_skin_vertex_count": 0,
+        "bad_skin_examples": [],
+        "armature_bound": true
+      },
+      "present": true,
+      "triangle_count_matches": true,
+      "world_point_comparison": {
+        "expected_unmatched": 0,
+        "imported_unmatched": 0,
+        "maximum_matched_world_distance_m": 1.0013580322265625e-05,
+        "tolerance": 2e-05,
+        "pass": true
+      },
+      "world_uv_comparison": {
+        "expected_unmatched": 0,
+        "imported_unmatched": 0,
+        "maximum_matched_world_distance_m": 1.0013580322265625e-05,
+        "tolerance": 2e-05,
+        "pass": true
+      },
+      "unique_world_points_match": true,
+      "unique_world_uv_pairs_match": true,
+      "bounds_max_delta_m": 1.1920928955078125e-07,
+      "pass": true
+    },
+    {
+      "object": "Guoba_Nose_LOD2",
+      "expected": {
+        "name": "Guoba_Nose_LOD2",
+        "vertices": 482,
+        "triangles": 960,
+        "bounds_min_m": [
+          -0.03366123512387276,
+          -0.42983296513557434,
+          0.9094998836517334
+        ],
+        "bounds_max_m": [
+          0.03366123512387276,
+          -0.39495575428009033,
+          0.964986264705658
+        ],
+        "uv_layer": "GuobaUV",
+        "uv_finite": true,
+        "max_influences": 1,
+        "min_weight_sum": 1.0,
+        "max_weight_sum": 1.0,
+        "bad_skin_vertex_count": 0,
+        "bad_skin_examples": [],
+        "armature_bound": true
+      },
+      "imported": {
+        "name": "Guoba_Nose_LOD2",
+        "vertices": 482,
+        "triangles": 960,
+        "bounds_min_m": [
+          -0.03366123512387276,
+          -0.4298328459262848,
+          0.9094999432563782
+        ],
+        "bounds_max_m": [
+          0.03366123512387276,
+          -0.3949556350708008,
+          0.9649863243103027
+        ],
+        "uv_layer": "GuobaUV",
+        "uv_finite": true,
+        "max_influences": 1,
+        "min_weight_sum": 1.0,
+        "max_weight_sum": 1.0,
+        "bad_skin_vertex_count": 0,
+        "bad_skin_examples": [],
+        "armature_bound": true
+      },
+      "present": true,
+      "triangle_count_matches": true,
+      "world_point_comparison": {
+        "expected_unmatched": 0,
+        "imported_unmatched": 0,
+        "maximum_matched_world_distance_m": 1.0013580322265625e-05,
+        "tolerance": 2e-05,
+        "pass": true
+      },
+      "world_uv_comparison": {
+        "expected_unmatched": 0,
+        "imported_unmatched": 0,
+        "maximum_matched_world_distance_m": 1.0013580322265625e-05,
+        "tolerance": 2e-05,
+        "pass": true
+      },
+      "unique_world_points_match": true,
+      "unique_world_uv_pairs_match": true,
+      "bounds_max_delta_m": 1.1920928955078125e-07,
+      "pass": true
+    },
+    {
+      "object": "Guoba_Pepper_LOD0",
+      "expected": {
+        "name": "Guoba_Pepper_LOD0",
+        "vertices": 5890,
+        "triangles": 11776,
+        "bounds_min_m": [
+          -0.5955367088317871,
+          -0.5454581379890442,
+          0.5255528688430786
+        ],
+        "bounds_max_m": [
+          0.5955367088317871,
+          -0.36046692728996277,
+          0.784467339515686
+        ],
+        "uv_layer": "GuobaUV",
+        "uv_finite": true,
+        "max_influences": 1,
+        "min_weight_sum": 1.0,
+        "max_weight_sum": 1.0,
+        "bad_skin_vertex_count": 0,
+        "bad_skin_examples": [],
+        "armature_bound": true
+      },
+      "imported": {
+        "name": "Guoba_Pepper_LOD0",
+        "vertices": 5890,
+        "triangles": 11776,
+        "bounds_min_m": [
+          -0.5955367088317871,
+          -0.5454580783843994,
+          0.5255529284477234
+        ],
+        "bounds_max_m": [
+          0.5955367088317871,
+          -0.3604668378829956,
+          0.7844673991203308
+        ],
+        "uv_layer": "GuobaUV",
+        "uv_finite": true,
+        "max_influences": 1,
+        "min_weight_sum": 1.0,
+        "max_weight_sum": 1.0,
+        "bad_skin_vertex_count": 0,
+        "bad_skin_examples": [],
+        "armature_bound": true
+      },
+      "present": true,
+      "triangle_count_matches": true,
+      "world_point_comparison": {
+        "expected_unmatched": 0,
+        "imported_unmatched": 0,
+        "maximum_matched_world_distance_m": 1.4161340914142784e-05,
+        "tolerance": 2e-05,
+        "pass": true
+      },
+      "world_uv_comparison": {
+        "expected_unmatched": 0,
+        "imported_unmatched": 0,
+        "maximum_matched_world_distance_m": 1.4161340914142784e-05,
+        "tolerance": 2e-05,
+        "pass": true
+      },
+      "unique_world_points_match": true,
+      "unique_world_uv_pairs_match": true,
+      "bounds_max_delta_m": 8.940696716308594e-08,
+      "pass": true
+    },
+    {
+      "object": "Guoba_Pepper_LOD1",
+      "expected": {
+        "name": "Guoba_Pepper_LOD1",
+        "vertices": 1474,
+        "triangles": 2944,
+        "bounds_min_m": [
+          -0.5955367088317871,
+          -0.5453729629516602,
+          0.5255528688430786
+        ],
+        "bounds_max_m": [
+          0.5955367088317871,
+          -0.36046692728996277,
+          0.784467339515686
+        ],
+        "uv_layer": "GuobaUV",
+        "uv_finite": true,
+        "max_influences": 1,
+        "min_weight_sum": 1.0,
+        "max_weight_sum": 1.0,
+        "bad_skin_vertex_count": 0,
+        "bad_skin_examples": [],
+        "armature_bound": true
+      },
+      "imported": {
+        "name": "Guoba_Pepper_LOD1",
+        "vertices": 1474,
+        "triangles": 2944,
+        "bounds_min_m": [
+          -0.5955367088317871,
+          -0.5453729033470154,
+          0.5255529284477234
+        ],
+        "bounds_max_m": [
+          0.5955367088317871,
+          -0.3604668378829956,
+          0.7844673991203308
+        ],
+        "uv_layer": "GuobaUV",
+        "uv_finite": true,
+        "max_influences": 1,
+        "min_weight_sum": 1.0,
+        "max_weight_sum": 1.0,
+        "bad_skin_vertex_count": 0,
+        "bad_skin_examples": [],
+        "armature_bound": true
+      },
+      "present": true,
+      "triangle_count_matches": true,
+      "world_point_comparison": {
+        "expected_unmatched": 0,
+        "imported_unmatched": 0,
+        "maximum_matched_world_distance_m": 1.0013580322265625e-05,
+        "tolerance": 2e-05,
+        "pass": true
+      },
+      "world_uv_comparison": {
+        "expected_unmatched": 0,
+        "imported_unmatched": 0,
+        "maximum_matched_world_distance_m": 1.0013580322265625e-05,
+        "tolerance": 2e-05,
+        "pass": true
+      },
+      "unique_world_points_match": true,
+      "unique_world_uv_pairs_match": true,
+      "bounds_max_delta_m": 8.940696716308594e-08,
+      "pass": true
+    },
+    {
+      "object": "Guoba_Pepper_LOD2",
+      "expected": {
+        "name": "Guoba_Pepper_LOD2",
+        "vertices": 354,
+        "triangles": 704,
+        "bounds_min_m": [
+          -0.5956867933273315,
+          -0.5480129718780518,
+          0.5223689079284668
+        ],
+        "bounds_max_m": [
+          0.5956867933273315,
+          -0.3573293685913086,
+          0.7897360324859619
+        ],
+        "uv_layer": "GuobaUV",
+        "uv_finite": true,
+        "max_influences": 1,
+        "min_weight_sum": 1.0,
+        "max_weight_sum": 1.0,
+        "bad_skin_vertex_count": 0,
+        "bad_skin_examples": [],
+        "armature_bound": true
+      },
+      "imported": {
+        "name": "Guoba_Pepper_LOD2",
+        "vertices": 354,
+        "triangles": 704,
+        "bounds_min_m": [
+          -0.5956867933273315,
+          -0.548012912273407,
+          0.5223689675331116
+        ],
+        "bounds_max_m": [
+          0.5956867933273315,
+          -0.35732927918434143,
+          0.7897360920906067
+        ],
+        "uv_layer": "GuobaUV",
+        "uv_finite": true,
+        "max_influences": 1,
+        "min_weight_sum": 1.0,
+        "max_weight_sum": 1.0,
+        "bad_skin_vertex_count": 0,
+        "bad_skin_examples": [],
+        "armature_bound": true
+      },
+      "present": true,
+      "triangle_count_matches": true,
+      "world_point_comparison": {
+        "expected_unmatched": 0,
+        "imported_unmatched": 0,
+        "maximum_matched_world_distance_m": 1.0013580322265625e-05,
+        "tolerance": 2e-05,
+        "pass": true
+      },
+      "world_uv_comparison": {
+        "expected_unmatched": 0,
+        "imported_unmatched": 0,
+        "maximum_matched_world_distance_m": 1.0013580322265625e-05,
+        "tolerance": 2e-05,
+        "pass": true
+      },
+      "unique_world_points_match": true,
+      "unique_world_uv_pairs_match": true,
+      "bounds_max_delta_m": 8.940696716308594e-08,
+      "pass": true
+    },
+    {
+      "object": "Guoba_Stem_LOD0",
+      "expected": {
+        "name": "Guoba_Stem_LOD0",
+        "vertices": 1154,
+        "triangles": 2304,
+        "bounds_min_m": [
+          -0.6649591326713562,
+          -0.46477553248405457,
+          0.7140111327171326
+        ],
+        "bounds_max_m": [
+          -0.5772061347961426,
+          -0.41351863741874695,
+          0.8617638349533081
+        ],
+        "uv_layer": "GuobaUV",
+        "uv_finite": true,
+        "max_influences": 1,
+        "min_weight_sum": 1.0,
+        "max_weight_sum": 1.0,
+        "bad_skin_vertex_count": 0,
+        "bad_skin_examples": [],
+        "armature_bound": true
+      },
+      "imported": {
+        "name": "Guoba_Stem_LOD0",
+        "vertices": 1154,
+        "triangles": 2304,
+        "bounds_min_m": [
+          -0.6649591326713562,
+          -0.4647754430770874,
+          0.7140111923217773
+        ],
+        "bounds_max_m": [
+          -0.5772061347961426,
+          -0.4135185480117798,
+          0.8617638945579529
+        ],
+        "uv_layer": "GuobaUV",
+        "uv_finite": true,
+        "max_influences": 1,
+        "min_weight_sum": 1.0,
+        "max_weight_sum": 1.0,
+        "bad_skin_vertex_count": 0,
+        "bad_skin_examples": [],
+        "armature_bound": true
+      },
+      "present": true,
+      "triangle_count_matches": true,
+      "world_point_comparison": {
+        "expected_unmatched": 0,
+        "imported_unmatched": 0,
+        "maximum_matched_world_distance_m": 1.0013580322265625e-05,
+        "tolerance": 2e-05,
+        "pass": true
+      },
+      "world_uv_comparison": {
+        "expected_unmatched": 0,
+        "imported_unmatched": 0,
+        "maximum_matched_world_distance_m": 1.0013580322265625e-05,
+        "tolerance": 2e-05,
+        "pass": true
+      },
+      "unique_world_points_match": true,
+      "unique_world_uv_pairs_match": true,
+      "bounds_max_delta_m": 8.940696716308594e-08,
+      "pass": true
+    },
+    {
+      "object": "Guoba_Stem_LOD1",
+      "expected": {
+        "name": "Guoba_Stem_LOD1",
+        "vertices": 290,
+        "triangles": 576,
+        "bounds_min_m": [
+          -0.6647785902023315,
+          -0.46452048420906067,
+          0.7140470147132874
+        ],
+        "bounds_max_m": [
+          -0.5772276520729065,
+          -0.41351863741874695,
+          0.8609962463378906
+        ],
+        "uv_layer": "GuobaUV",
+        "uv_finite": true,
+        "max_influences": 1,
+        "min_weight_sum": 1.0,
+        "max_weight_sum": 1.0,
+        "bad_skin_vertex_count": 0,
+        "bad_skin_examples": [],
+        "armature_bound": true
+      },
+      "imported": {
+        "name": "Guoba_Stem_LOD1",
+        "vertices": 290,
+        "triangles": 576,
+        "bounds_min_m": [
+          -0.6647785902023315,
+          -0.4645203948020935,
+          0.7140470743179321
+        ],
+        "bounds_max_m": [
+          -0.5772276520729065,
+          -0.4135185480117798,
+          0.8609963059425354
+        ],
+        "uv_layer": "GuobaUV",
+        "uv_finite": true,
+        "max_influences": 1,
+        "min_weight_sum": 1.0,
+        "max_weight_sum": 1.0,
+        "bad_skin_vertex_count": 0,
+        "bad_skin_examples": [],
+        "armature_bound": true
+      },
+      "present": true,
+      "triangle_count_matches": true,
+      "world_point_comparison": {
+        "expected_unmatched": 0,
+        "imported_unmatched": 0,
+        "maximum_matched_world_distance_m": 1.0013580322265625e-05,
+        "tolerance": 2e-05,
+        "pass": true
+      },
+      "world_uv_comparison": {
+        "expected_unmatched": 0,
+        "imported_unmatched": 0,
+        "maximum_matched_world_distance_m": 1.0013580322265625e-05,
+        "tolerance": 2e-05,
+        "pass": true
+      },
+      "unique_world_points_match": true,
+      "unique_world_uv_pairs_match": true,
+      "bounds_max_delta_m": 8.940696716308594e-08,
+      "pass": true
+    },
+    {
+      "object": "Guoba_Stem_LOD2",
+      "expected": {
+        "name": "Guoba_Stem_LOD2",
+        "vertices": 66,
+        "triangles": 128,
+        "bounds_min_m": [
+          -0.6670015454292297,
+          -0.46607649326324463,
+          0.7114794850349426
+        ],
+        "bounds_max_m": [
+          -0.5712906718254089,
+          -0.4121948778629303,
+          0.8622704148292542
+        ],
+        "uv_layer": "GuobaUV",
+        "uv_finite": true,
+        "max_influences": 1,
+        "min_weight_sum": 1.0,
+        "max_weight_sum": 1.0,
+        "bad_skin_vertex_count": 0,
+        "bad_skin_examples": [],
+        "armature_bound": true
+      },
+      "imported": {
+        "name": "Guoba_Stem_LOD2",
+        "vertices": 66,
+        "triangles": 128,
+        "bounds_min_m": [
+          -0.6670015454292297,
+          -0.46607640385627747,
+          0.7114795446395874
+        ],
+        "bounds_max_m": [
+          -0.5712906718254089,
+          -0.41219478845596313,
+          0.8622704744338989
+        ],
+        "uv_layer": "GuobaUV",
+        "uv_finite": true,
+        "max_influences": 1,
+        "min_weight_sum": 1.0,
+        "max_weight_sum": 1.0,
+        "bad_skin_vertex_count": 0,
+        "bad_skin_examples": [],
+        "armature_bound": true
+      },
+      "present": true,
+      "triangle_count_matches": true,
+      "world_point_comparison": {
+        "expected_unmatched": 0,
+        "imported_unmatched": 0,
+        "maximum_matched_world_distance_m": 1.0013580322265625e-05,
+        "tolerance": 2e-05,
+        "pass": true
+      },
+      "world_uv_comparison": {
+        "expected_unmatched": 0,
+        "imported_unmatched": 0,
+        "maximum_matched_world_distance_m": 1.0013580322265625e-05,
+        "tolerance": 2e-05,
+        "pass": true
+      },
+      "unique_world_points_match": true,
+      "unique_world_uv_pairs_match": true,
+      "bounds_max_delta_m": 8.940696716308594e-08,
+      "pass": true
+    }
+  ],
+  "clips": [
+    {
+      "action": "Guoba_Rig|Guoba_Attack",
+      "role": "attack",
+      "frame_start": 1.0,
+      "frame_end": 46.0,
+      "duration_seconds": 1.5,
+      "expected_duration_seconds": 1.5,
+      "pose_first_last_matrix_max_delta": 0.0,
+      "finite_first_last": true,
+      "duration_matches": true,
+      "loop_pass": null,
+      "pass": true
+    },
+    {
+      "action": "Guoba_Rig|Guoba_Despawn",
+      "role": "despawn",
+      "frame_start": 1.0,
+      "frame_end": 19.0,
+      "duration_seconds": 0.6,
+      "expected_duration_seconds": 0.6,
+      "pose_first_last_matrix_max_delta": 0.9769201874732971,
+      "finite_first_last": true,
+      "duration_matches": true,
+      "loop_pass": null,
+      "pass": true
+    },
+    {
+      "action": "Guoba_Rig|Guoba_Idle",
+      "role": "idle",
+      "frame_start": 1.0,
+      "frame_end": 61.0,
+      "duration_seconds": 2.0,
+      "expected_duration_seconds": 2.0,
+      "pose_first_last_matrix_max_delta": 0.0,
+      "finite_first_last": true,
+      "duration_matches": true,
+      "loop_pass": true,
+      "pass": true
+    },
+    {
+      "action": "Guoba_Rig|Guoba_Summon",
+      "role": "summon",
+      "frame_start": 1.0,
+      "frame_end": 31.0,
+      "duration_seconds": 1.0,
+      "expected_duration_seconds": 1.0,
+      "pose_first_last_matrix_max_delta": 0.4348337948322296,
+      "finite_first_last": true,
+      "duration_matches": true,
+      "loop_pass": null,
+      "pass": true
+    }
+  ],
+  "limitations": [
+    "FBX import does not recreate the custom EEVEE or Unity shader; texture/material correctness is checked separately.",
+    "World-space vertex/UV set comparison rounds to 0.00001m / UV units; duplicated smoothing vertices are allowed.",
+    "This roundtrip checks Blender FBX interoperability, not a claim of pixel-identical Unity rendering."
+  ],
+  "skeleton": {
+    "source_count": 23,
+    "imported_count": 23,
+    "extra_bones": [],
+    "bones": [
+      {
+        "bone": "Root",
+        "present": true,
+        "parent_expected": null,
+        "parent_actual": null,
+        "head_world_delta_m": 0.0,
+        "pass": true
+      },
+      {
+        "bone": "Pelvis",
+        "present": true,
+        "parent_expected": "Root",
+        "parent_actual": "Root",
+        "head_world_delta_m": 4.6566128730773926e-08,
+        "pass": true
+      },
+      {
+        "bone": "Spine",
+        "present": true,
+        "parent_expected": "Pelvis",
+        "parent_actual": "Pelvis",
+        "head_world_delta_m": 7.078051567077637e-08,
+        "pass": true
+      },
+      {
+        "bone": "Chest",
+        "present": true,
+        "parent_expected": "Spine",
+        "parent_actual": "Spine",
+        "head_world_delta_m": 1.0617077350616455e-07,
+        "pass": true
+      },
+      {
+        "bone": "Neck",
+        "present": true,
+        "parent_expected": "Chest",
+        "parent_actual": "Chest",
+        "head_world_delta_m": 1.1455267667770386e-07,
+        "pass": true
+      },
+      {
+        "bone": "Head",
+        "present": true,
+        "parent_expected": "Neck",
+        "parent_actual": "Neck",
+        "head_world_delta_m": 1.341104507446289e-07,
+        "pass": true
+      },
+      {
+        "bone": "Ear.L",
+        "present": true,
+        "parent_expected": "Head",
+        "parent_actual": "Head",
+        "head_world_delta_m": 2.277083694934845e-07,
+        "pass": true
+      },
+      {
+        "bone": "Ear.R",
+        "present": true,
+        "parent_expected": "Head",
+        "parent_actual": "Head",
+        "head_world_delta_m": 2.2724270820617676e-07,
+        "pass": true
+      },
+      {
+        "bone": "FireSocket",
+        "present": true,
+        "parent_expected": "Head",
+        "parent_actual": "Head",
+        "head_world_delta_m": 1.6049041769309353e-07,
+        "pass": true
+      },
+      {
+        "bone": "UpperArm.L",
+        "present": true,
+        "parent_expected": "Chest",
+        "parent_actual": "Chest",
+        "head_world_delta_m": 1.0424992069602013e-07,
+        "pass": true
+      },
+      {
+        "bone": "Forearm.L",
+        "present": true,
+        "parent_expected": "UpperArm.L",
+        "parent_actual": "UpperArm.L",
+        "head_world_delta_m": 1.1920928955078125e-07,
+        "pass": true
+      },
+      {
+        "bone": "Hand.L",
+        "present": true,
+        "parent_expected": "Forearm.L",
+        "parent_actual": "Forearm.L",
+        "head_world_delta_m": 3.2782554626464844e-07,
+        "pass": true
+      },
+      {
+        "bone": "UpperArm.R",
+        "present": true,
+        "parent_expected": "Chest",
+        "parent_actual": "Chest",
+        "head_world_delta_m": 1.0442454367876053e-07,
+        "pass": true
+      },
+      {
+        "bone": "Forearm.R",
+        "present": true,
+        "parent_expected": "UpperArm.R",
+        "parent_actual": "UpperArm.R",
+        "head_world_delta_m": 1.043081283569336e-07,
+        "pass": true
+      },
+      {
+        "bone": "Hand.R",
+        "present": true,
+        "parent_expected": "Forearm.R",
+        "parent_actual": "Forearm.R",
+        "head_world_delta_m": 1.228781230931777e-07,
+        "pass": true
+      },
+      {
+        "bone": "Pepper",
+        "present": true,
+        "parent_expected": "Chest",
+        "parent_actual": "Chest",
+        "head_world_delta_m": 1.3328003749250113e-07,
+        "pass": true
+      },
+      {
+        "bone": "Thigh.L",
+        "present": true,
+        "parent_expected": "Pelvis",
+        "parent_actual": "Pelvis",
+        "head_world_delta_m": 4.842877388000488e-08,
+        "pass": true
+      },
+      {
+        "bone": "Shin.L",
+        "present": true,
+        "parent_expected": "Thigh.L",
+        "parent_actual": "Thigh.L",
+        "head_world_delta_m": 1.2013700229374393e-07,
+        "pass": true
+      },
+      {
+        "bone": "Foot.L",
+        "present": true,
+        "parent_expected": "Shin.L",
+        "parent_actual": "Shin.L",
+        "head_world_delta_m": 1.3657139822709083e-07,
+        "pass": true
+      },
+      {
+        "bone": "Thigh.R",
+        "present": true,
+        "parent_expected": "Pelvis",
+        "parent_actual": "Pelvis",
+        "head_world_delta_m": 4.842877388000488e-08,
+        "pass": true
+      },
+      {
+        "bone": "Shin.R",
+        "present": true,
+        "parent_expected": "Thigh.R",
+        "parent_actual": "Thigh.R",
+        "head_world_delta_m": 4.2146848510894035e-08,
+        "pass": true
+      },
+      {
+        "bone": "Foot.R",
+        "present": true,
+        "parent_expected": "Shin.R",
+        "parent_actual": "Shin.R",
+        "head_world_delta_m": 5.3726900748371916e-08,
+        "pass": true
+      },
+      {
+        "bone": "Tail",
+        "present": true,
+        "parent_expected": "Pelvis",
+        "parent_actual": "Pelvis",
+        "head_world_delta_m": 6.664001874625056e-08,
+        "pass": true
+      }
+    ],
+    "pass": true
+  },
+  "lod_triangle_counts": {
+    "LOD0": 217056,
+    "LOD1": 54264,
+    "LOD2": 13236
+  },
+  "budget_all_lod0_under_cap": true,
+  "axis_and_meters": {
+    "lod0_bounds_min": [
+      -0.66496,
+      -0.62242,
+      0.0
+    ],
+    "lod0_bounds_max": [
+      0.60955,
+      0.5004,
+      1.58479
+    ],
+    "up_axis_after_roundtrip": "+Z",
+    "forward_after_roundtrip": "-Y",
+    "world_rest_geometry_preserved": true
+  },
+  "four_clips_preserved": {
+    "roles": [
+      "attack",
+      "despawn",
+      "idle",
+      "summon"
+    ],
+    "pass": true
+  },
+  "fbx_file_unchanged": true,
+  "source_blend_unchanged": true,
+  "pass": true
+}

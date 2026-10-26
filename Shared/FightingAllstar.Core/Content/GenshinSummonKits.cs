@@ -29,7 +29,7 @@ namespace FightingAllstar.Core.Content
                  note.StartsWith("Jade Screen is represented", StringComparison.Ordinal) ||
                  note.StartsWith("Guoba and Pyronado use", StringComparison.Ordinal) ||
                  note.StartsWith("Summon kit migration:", StringComparison.Ordinal)));
-            character.ReviewNotes.Add("Summon kit migration: source-backed entities and elemental riders replace the legacy marker/self-barrier approximations. Owner turn means owner-side turn end; maximum-level Ultimate values use C5. DOT-scaled clauses multiply the explicit DOT Dealt bonus, without adding a base 100%. Ningguang Skill 2 snapshots layers after BeforeAction, then consumes all Star Jade after the action, including layers gained by its Geo hit.");
+            character.ReviewNotes.Add("Summon kit migration: source-backed entities and elemental riders replace the legacy marker/self-barrier approximations. Entity duration advances at the owner's target-turn start; autonomous actions still resolve at turn end before any later expiry. Maximum-level Ultimate values use C5. Ningguang's Star Jade stack bonus is scaled by (1 + explicit DOT Dealt), preserving the per-layer bonus at 0% DOT. Skill 2 snapshots layers after BeforeAction, then consumes all Star Jade after the action, including layers gained by its Geo hit.");
             if (character.Id.EndsWith(".fischl", StringComparison.Ordinal))
                 character.ReviewNotes.Add("Summon kit migration: Fischl Skill 1's unqualified Max HP clause retains the prior source-owner Max HP interpretation, now as Additional damage; that extra damage has no specified element. Oz retains the approved plan's all-enemy periodic target; the source does not explicitly specify its target scope.");
         }
@@ -40,8 +40,7 @@ namespace FightingAllstar.Core.Content
             Placement = BattleEntityPlacement.OwnerFormationFollow,
             MarkerRecipe = Marker(OzId, "Oz", "summon.oz"),
             ActionTarget = EffectTargetScope.AllEnemies,
-            TurnEndAttack = Attack(ElementId.Electro, 25000),
-            ReactionFollowUp = Attack(ElementId.Electro, 8000)
+            TurnEndAttack = Attack(ElementId.Electro, 25000)
         };
 
         public static BattleEntityDefinition CreateGuoba()
@@ -52,15 +51,8 @@ namespace FightingAllstar.Core.Content
                 MarkerRecipe = Marker(GuobaId, "Guoba", "summon.guoba"),
                 TurnEndAttack = new TriggeredElementalAttackDefinition { Element = ElementId.Pyro,
                     AttackCoefficientBp = 30000, StatusRecipeId = "status.debuff.ignite", StatusDuration = 3, StatusStackCount = 2 },
-                ActionTarget = EffectTargetScope.AllEnemies,
-                AttackCoefficientPerDotDealtBp = 8000
+                ActionTarget = EffectTargetScope.AllEnemies
             };
-            entity.Auras.Add(Aura(GuobaId + ".owner-dot-and-protection", PassiveRelation.Self,
-                Stat(StatId.DamageOverTimeDealt, ModifierOperation.PercentagePoints, 2000),
-                new StatModifierDefinition { Target = ModifierTarget.AnyDamageReceived,
-                    Operation = ModifierOperation.PercentagePoints, Amount = -2000 }));
-            entity.OnHitStatuses.Add(ElementalStatus("fighter.pre-release.xiangling.status.guoba-pyro-resistance",
-                "Guoba: Pyro Resistance Down", ElementId.Pyro, 0, -2000, 2, StatusPolarity.Debuff));
             return entity;
         }
 
@@ -71,6 +63,9 @@ namespace FightingAllstar.Core.Content
             Placement = BattleEntityPlacement.TeamFrontFixed,
             MarkerRecipe = Marker(JadeScreenId, "Jade Screen", "geo-construct.jade-screen"),
             CapacityCoefficientBp = 2000, CapacitySourceStat = StatId.MaxHealth,
+            CapacityIsShield = true,
+            RewardRemovalCauses = new List<BattleEntityRemovalCause> {
+                BattleEntityRemovalCause.CapacityDepleted, BattleEntityRemovalCause.Expired },
             DepletedStatus = ElementalStatus("fighter.pre-release.ningguang.status.jade-screen-geo-damage",
                 "Jade Screen: Geo Damage", ElementId.Geo, 1200, 0, 2, StatusPolarity.Buff),
             DepletedTargets = new PassiveTargetFilter { Relation = PassiveRelation.Allies,
@@ -88,7 +83,7 @@ namespace FightingAllstar.Core.Content
 
         public static StatusRecipeDefinition CreateStarJade()
         {
-            var status = ElementalStatus(StarJadeRecipeId, "Star Jade", ElementId.Geo, 300, 0, 1, StatusPolarity.Buff);
+            var status = ElementalStatus(StarJadeRecipeId, "Star Jade", ElementId.Geo, 800, 0, 1, StatusPolarity.Buff);
             status.DurationClock = StatusDurationClock.Permanent;
             status.Stacking = StatusStackingPolicy.AddStacks;
             status.MaxStacks = 10;
@@ -106,6 +101,23 @@ namespace FightingAllstar.Core.Content
             mondstadt.Targets.IncludeReserve = true;
             mondstadt.Targets.TraitId = "trait.region.mondstadt";
             passive.Auras.Add(mondstadt);
+            passive.Reactions.Add(new PassiveReactionDefinition {
+                Id = character.Id + ".passive.oz-electro-reaction", ExecutionVersion = 1,
+                Trigger = PassiveEventKind.ElementalReactionTriggered,
+                Gate = new PassiveGate { Presence = PassivePresence.LivingActive },
+                ActorRelation = PassiveRelation.Allies, TargetRelation = PassiveRelation.Enemies,
+                RequiredReactionElement = ElementId.Electro, AllowReactionOrigin = true,
+                Conditions = new List<EffectConditionDefinition> { SummonPresent("summon.oz") },
+                Commands = new List<PassiveCommandDefinition> { Execute(new CardEffectOperationDefinition {
+                    Id = character.Id + ".passive.oz-electro-reaction.damage", Kind = CardEffectOperationKind.Damage,
+                    Target = EffectTargetScope.TriggerTarget,
+                    Damage = new DamageEffectRecipe { Family = DamageFamily.Additional, DamageElement = ElementId.Electro,
+                        ActingEntityKey = OzId,
+                        Scaling = StatScaling.Attack, CoefficientBp = 8000, CannotCrit = true, CannotBlock = true,
+                        Profile = new DamageProfileDefinition { Id = character.Id + ".passive.electro-additional",
+                            BypassDefense = true, BypassResistance = true } }
+                }) }
+            });
             foreach (var skill in character.Skills)
             foreach (var rank in skill.Ranks)
             {
@@ -141,11 +153,37 @@ namespace FightingAllstar.Core.Content
         private static void UpgradeXiangling(CharacterDefinition character)
         {
             var passive = NewPassive(character);
-            var pyro = ElementalStatus(character.Id + ".status.passive-pyro", "Pyro Damage",
-                ElementId.Pyro, 2000, 0, 1, StatusPolarity.Buff);
-            pyro.Color = StatusColor.Grey;
-            pyro.DurationClock = StatusDurationClock.Permanent;
-            passive.Reactions.Add(OpeningStatus(character, pyro));
+            var pyro = Aura(character.Id + ".passive.pyro-damage", PassiveRelation.Self,
+                new StatModifierDefinition { Target = ModifierTarget.ElementalDamageDealt, Element = ElementId.Pyro,
+                    Operation = ModifierOperation.PercentagePoints, Amount = 2000 });
+            pyro.Gate.Presence = PassivePresence.LivingRoster;
+            pyro.Targets.IncludeReserve = true;
+            passive.Auras.Add(pyro);
+            var guobaBuff = Aura(character.Id + ".passive.guoba-dot-and-protection", PassiveRelation.Self,
+                Stat(StatId.DamageOverTimeDealt, ModifierOperation.PercentagePoints, 2000),
+                new StatModifierDefinition { Target = ModifierTarget.AnyDamageReceived,
+                    Operation = ModifierOperation.PercentagePoints, Amount = -2000 });
+            guobaBuff.Conditions.Add(SummonPresent("summon.guoba"));
+            passive.Auras.Add(guobaBuff);
+            var guobaScaling = Aura(character.Id + ".passive.guoba-dot-scaling", PassiveRelation.Self,
+                new StatModifierDefinition { Target = ModifierTarget.EntityDamageDealt, EntityDefinitionId = GuobaId,
+                    Operation = ModifierOperation.PercentagePoints, Amount = 8000 });
+            guobaScaling.Scaling = PassiveScaling.OwnerStat;
+            guobaScaling.SourceStat = StatId.DamageOverTimeDealt;
+            guobaScaling.Conditions.Add(SummonPresent("summon.guoba"));
+            passive.Auras.Add(guobaScaling);
+            var pyroDown = ElementalStatus(character.Id + ".status.guoba-pyro-resistance",
+                "Guoba: Pyro Resistance Down", ElementId.Pyro, 0, -2000, 2, StatusPolarity.Debuff);
+            var pyroDownOperation = StatusOperation(character.Id + ".passive.guoba-pyro-resistance.apply", pyroDown);
+            pyroDownOperation.Target = EffectTargetScope.TriggerTarget;
+            passive.Reactions.Add(new PassiveReactionDefinition {
+                Id = character.Id + ".passive.guoba-pyro-resistance", ExecutionVersion = 1,
+                Trigger = PassiveEventKind.EntityHit, RequiredEntityDefinitionId = GuobaId,
+                Gate = new PassiveGate { Presence = PassivePresence.LivingActive },
+                ActorRelation = PassiveRelation.Self, TargetRelation = PassiveRelation.Enemies,
+                AllowReactionOrigin = true,
+                Commands = new List<PassiveCommandDefinition> { Execute(pyroDownOperation) }
+            });
             foreach (var skill in character.Skills)
             foreach (var rank in skill.Ranks)
             {
@@ -196,9 +234,10 @@ namespace FightingAllstar.Core.Content
             {
                 Id = character.Id + ".passive.star-jade", ExecutionVersion = 1, Trigger = PassiveEventKind.DamageResolved,
                 Gate = new PassiveGate { Presence = PassivePresence.LivingActive },
-                ActorRelation = PassiveRelation.Self, TargetRelation = PassiveRelation.Enemies,
+                ActorRelation = PassiveRelation.Allies, TargetRelation = PassiveRelation.Enemies,
                 RequiredDamageElement = ElementId.Geo, AllowReactionOrigin = true,
-                LimitScope = PassiveLimitScope.Event,
+                DamageTiming = PassiveDamageTiming.AfterAction,
+                LimitScope = PassiveLimitScope.RootActionTarget, MaximumActivations = 1,
                 Commands = new List<PassiveCommandDefinition> { Execute(StatusOperation(character.Id + ".passive.star-jade.gain", CreateStarJade())) }
             });
             foreach (var skill in character.Skills)
@@ -209,7 +248,7 @@ namespace FightingAllstar.Core.Content
                 if (skill.Slot == 2)
                 {
                     rank.Effect.SourceStackRecipeId = StarJadeRecipeId;
-                    rank.Effect.SourceStackDamageBp = 3000;
+                    rank.Effect.SourceStackDamageBp = 4000;
                     rank.Effect.SourceStackDotScaleBp = 10000;
                     rank.Effect.ConsumeSourceStacks = true;
                 }
@@ -219,10 +258,11 @@ namespace FightingAllstar.Core.Content
             {
                 tier.Effect = Damage(character.Id + ".ultimate.c" + tier.Tier, ElementId.Geo, 50000);
                 tier.Effect.SourceStackRecipeId = StarJadeRecipeId;
-                tier.Effect.SourceStackDamageBp = 5000;
+                tier.Effect.SourceStackDamageBp = 4000;
                 tier.Effect.SourceStackDotScaleBp = 10000;
+                tier.Effect.ConsumeSourceStacks = true;
                 var gain = Status(tier.Effect.Id + ".star-jade", CreateStarJade(), EffectTargetScope.Self);
-                gain.StatusStackCount = tier.Tier == 5 ? 10 : 1;
+                gain.StatusStackCount = 10;
                 AddStep(tier.Effect, gain, CardEffectTiming.BeforeAction);
             }
             character.HasUltimateCardSettings = true;
@@ -237,15 +277,12 @@ namespace FightingAllstar.Core.Content
             return passive;
         }
 
-        private static PassiveReactionDefinition OpeningStatus(CharacterDefinition character, StatusRecipeDefinition recipe) =>
-            new PassiveReactionDefinition { Id = recipe.Id + ".opening", ExecutionVersion = 1,
-                Trigger = PassiveEventKind.BattleStarted, ActorRelation = PassiveRelation.Any,
-                TargetRelation = PassiveRelation.Any, Gate = new PassiveGate { Presence = PassivePresence.LivingRoster },
-                Commands = new List<PassiveCommandDefinition> { Execute(StatusOperation(recipe.Id + ".apply", recipe)) } };
+        private static EffectConditionDefinition SummonPresent(string tag) => new EffectConditionDefinition {
+            Kind = EffectConditionKind.TargetHasStatusTag, Subject = ConditionSubject.Owner, Tag = tag, Threshold = 1 };
 
         private static CardEffectOperationDefinition StatusOperation(string id, StatusRecipeDefinition recipe) =>
             new CardEffectOperationDefinition { Id = id, Kind = CardEffectOperationKind.ApplyStatus,
-                Target = EffectTargetScope.Self, Status = new StatusApplicationRecipe { StatusRecipeId = recipe.Id,
+                Target = EffectTargetScope.StatusOwner, Status = new StatusApplicationRecipe { StatusRecipeId = recipe.Id,
                     InlineRecipe = recipe, DurationOverride = recipe.DefaultDuration } };
 
         private static PassiveCommandDefinition Execute(CardEffectOperationDefinition operation) =>

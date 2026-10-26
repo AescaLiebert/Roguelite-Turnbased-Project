@@ -11,8 +11,9 @@ namespace FightingAllstar.Presentation.Combat
     public sealed class TargetReticle : MonoBehaviour
     {
         [Header("Targeting & Dimensions")]
-        [SerializeField] private float heightOffset = 1.15f;
+        [SerializeField] private float heightOffset;
         [SerializeField] private float reticlePixelSize = 95f;
+        [SerializeField, Min(1f)] private float tauntSizeMultiplier = 1.75f;
         [SerializeField] private int sortingOrder = 50;
 
         [Header("Colors")]
@@ -20,18 +21,72 @@ namespace FightingAllstar.Presentation.Combat
         [SerializeField] private Color attackPulseColor = new Color(1f, 0.45f, 0.45f, 1f);
 
         private Transform _targetTransform;
+        private Renderer[] _targetRenderers = System.Array.Empty<Renderer>();
         private Canvas _canvas;
         private CanvasScaler _scaler;
         private RectTransform _imageRect;
         private Image _reticleImage;
         private Coroutine _animationRoutine;
         private float _popScale = 1f;
+        private static Sprite _sharedNormalSprite;
+        private static Sprite _sharedTauntSprite;
 
         public Transform CurrentTarget => _targetTransform;
+        public Vector3 TargetWorldPosition
+        {
+            get
+            {
+                if (_targetTransform == null) return Vector3.zero;
+                var bounds = new Bounds();
+                var hasBounds = false;
+                foreach (var renderer in _targetRenderers)
+                {
+                    if (renderer == null || !renderer.enabled || !renderer.gameObject.activeInHierarchy ||
+                        !(renderer is MeshRenderer || renderer is SkinnedMeshRenderer)) continue;
+                    if (hasBounds) bounds.Encapsulate(renderer.bounds);
+                    else { bounds = renderer.bounds; hasBounds = true; }
+                }
+                return (hasBounds ? bounds.center : _targetTransform.position) + Vector3.up * heightOffset;
+            }
+        }
+
+        public void SetTauntAppearance(bool activeTaunt)
+        {
+            SetupOverlayCanvas();
+            _imageRect.sizeDelta = Vector2.one * reticlePixelSize * (activeTaunt ? tauntSizeMultiplier : 1f);
+            if (activeTaunt && _sharedTauntSprite == null && _sharedNormalSprite != null)
+            {
+                // Recolor the existing blue/cyan artwork, preserving its white highlights and alpha.
+                // A red Image tint alone would multiply the blue glow to black.
+                var source = _sharedNormalSprite.texture;
+                var pixels = source.GetPixels32();
+                for (var i = 0; i < pixels.Length; i++)
+                {
+                    var pixel = pixels[i];
+                    var bright = System.Math.Max(pixel.r, System.Math.Max(pixel.g, pixel.b));
+                    var highlight = System.Math.Min(pixel.r, System.Math.Min(pixel.g, pixel.b));
+                    pixels[i] = new Color32(bright, highlight, highlight, pixel.a);
+                }
+                var texture = new Texture2D(source.width, source.height, TextureFormat.RGBA32, false);
+                texture.SetPixels32(pixels);
+                texture.Apply();
+                _sharedTauntSprite = Sprite.Create(texture, _sharedNormalSprite.rect, new Vector2(.5f, .5f), _sharedNormalSprite.pixelsPerUnit);
+                _sharedTauntSprite.name = "ActiveTauntReticle";
+            }
+            _reticleImage.sprite = activeTaunt ? _sharedTauntSprite : _sharedNormalSprite;
+        }
 
         private void Awake()
         {
             SetupOverlayCanvas();
+        }
+
+        private void OnDisable()
+        {
+            if (_animationRoutine != null) StopCoroutine(_animationRoutine);
+            _animationRoutine = null;
+            _popScale = 1f;
+            if (_reticleImage != null) _reticleImage.color = normalColor;
         }
 
         private void LateUpdate()
@@ -41,8 +96,7 @@ namespace FightingAllstar.Presentation.Combat
             var cam = Camera.main;
             if (cam == null) return;
 
-            var worldPos = _targetTransform.position + new Vector3(0f, heightOffset, 0f);
-            var screenPos = cam.WorldToScreenPoint(worldPos);
+            var screenPos = cam.WorldToScreenPoint(TargetWorldPosition);
 
             // Hide if behind camera
             if (screenPos.z <= 0f)
@@ -67,6 +121,8 @@ namespace FightingAllstar.Presentation.Combat
 
             var changedTarget = _targetTransform != target;
             _targetTransform = target;
+            if (changedTarget)
+                _targetRenderers = target != null ? target.GetComponentsInChildren<Renderer>(true) : System.Array.Empty<Renderer>();
 
             if (_targetTransform != null)
             {
@@ -161,7 +217,7 @@ namespace FightingAllstar.Presentation.Combat
             _reticleImage.raycastTarget = false;
             _reticleImage.color = normalColor;
 
-            var sprite = LoadReticleSprite();
+            var sprite = _sharedNormalSprite != null ? _sharedNormalSprite : (_sharedNormalSprite = LoadReticleSprite());
             if (sprite != null)
             {
                 _reticleImage.sprite = sprite;

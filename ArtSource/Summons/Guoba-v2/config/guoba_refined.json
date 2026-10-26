@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "stage": "03-early-shading-proof-and-04-broad-form-topology",
+  "asset": "Guoba-v2",
+  "subdivision_levels": 2,
+  "topology": {"body_segments": 48, "head_segments": 64, "closed_muzzle": true, "muzzle_projection_scale": 1.0},
+  "budget_triangles": 1500000,
+  "render": {"resolution": 960, "samples": 128, "shadow_ray_count": 4},
+  "sculpt_master": {"enabled": true, "levels": 3, "viewport_levels": 1},
+  "review": {"rotate_light_degrees": [-65, 0, 65], "topology_wire_pixels": 0.9},
+  "parameter_policy": "Starting settings. Judge silhouette, closed muzzle and joint loops at the intended camera. Adjust cage form before increasing subdivision. Lower sculpt-master levels if the full evaluated version exceeds the user triangle cap.",
+  "scope": {"early_toon_preview": true, "procedural_color_guides": true, "broad_form_refinement": true, "connected_joint_topology": true, "closed_muzzle_without_visible_mouth": true, "hidden_fire_emission_socket": true, "sculpt_master": true, "final_uvs": false, "painted_textures": false, "final_shader": false, "rig": false, "animation": false, "unity_import": false}
+}

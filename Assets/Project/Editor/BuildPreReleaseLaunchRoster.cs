@@ -276,6 +276,13 @@ namespace FightingAllstar.EditorTools
                 ReviewNotes = BuildReviewNotes(source)
             };
             GenshinSummonKits.Upgrade(definition);
+            GenshinGeoKits.Upgrade(definition);
+            GenshinRazorKit.Upgrade(definition);
+            YamazakiUltimate.Upgrade(definition);
+            PaulPhoenixKit.Upgrade(definition);
+            JinPassive.Upgrade(definition);
+            KazuyaPassive.Upgrade(definition);
+            HeihachiPassive.Upgrade(definition);
             SkillEffectOwnershipMigration.Apply(definition);
             return definition;
         }
@@ -736,6 +743,16 @@ namespace FightingAllstar.EditorTools
                 case "vice96":
                 {
                     var effect = KeywordAttack(source, "ultimate", 550, "attack.sever");
+                    effect.TargetingRules.Add(new CardTargetingRuleDefinition { Id = source.DefinitionId + ".ultimate-ignore-taunt",
+                        Conditions = new List<EffectConditionDefinition> { new EffectConditionDefinition {
+                            Kind = EffectConditionKind.RosterCountAtLeast, Threshold = 1,
+                            RosterFilter = new PassiveTargetFilter { Relation = PassiveRelation.Allies, IncludeOwner = false,
+                                IncludeReserve = true, FamilyId = "family.mature" } } } });
+                    effect.Sequence.Add(new CardEffectStep { Timing = CardEffectTiming.BeforeDamage,
+                        Effect = new EffectStepDefinition { Id = source.DefinitionId + ".ultimate-poison-bonus", Kind = EffectKind.ExecuteCommand,
+                            Conditions = new List<EffectConditionDefinition> { new EffectConditionDefinition {
+                                Kind = EffectConditionKind.TargetHasStatusTag, Tag = CombatTags.Poison } },
+                            Command = new PassiveCommandDefinition { Kind = PassiveCommandKind.IncreaseCurrentDamageDealtPercent, Amount = 3000 } } });
                     return effect;
                 }
                 case "kasumi96": return AttackWithGaugeDrain(source, "ultimate", 350, -5);
@@ -883,20 +900,28 @@ namespace FightingAllstar.EditorTools
                 }
                 case "saisyu95":
                 {
-                    var threshold = new EffectConditionDefinition { Kind = EffectConditionKind.SourceHealthAtMost,
+                    var threshold = new EffectConditionDefinition { Kind = EffectConditionKind.TargetHealthAtMost,
                         Threshold = 5000, Subject = ConditionSubject.Owner };
+                    var ignite = StandardEffectDatabase.CreateStatusRecipes()
+                        .First(recipe => recipe.Id == "status.debuff.ignite").Clone();
+                    var igniteOperation = ToPassiveStatusOperation(ApplyStatus(source, "passive-burning", "Ignite",
+                        EffectTargetScope.AllEnemies, ignite, 3, 2));
+                    igniteOperation.TargetQuery = new TargetQueryDefinition { BaseScope = EffectTargetScope.AllEnemies,
+                        Anchor = TargetQueryAnchor.Owner,
+                        Filter = new PassiveTargetFilter { Relation = PassiveRelation.Enemies, IncludeReserve = false } };
                     passive.Reactions.Add(new PassiveReactionDefinition
                     {
                         Id = source.DefinitionId + ".low-health-burn",
-                        Trigger = PassiveEventKind.TeamTurnStarted,
-                        OwnTeamTurnOnly = true,
-                        ActorRelation = PassiveRelation.Self,
+                        ExecutionVersion = 1,
+                        Trigger = PassiveEventKind.AfterAction,
+                        ActorRelation = PassiveRelation.Any,
                         TargetRelation = PassiveRelation.Any,
+                        LimitScope = PassiveLimitScope.Battle,
+                        MaximumActivations = 1,
                         Conditions = new List<EffectConditionDefinition> { threshold.Clone() },
                         Commands = new List<PassiveCommandDefinition>
                         {
-                            Execute(ToPassiveStatusOperation(ApplyStatus(source, "passive-burning", "Burning", EffectTargetScope.AllEnemies,
-                                BurningRecipe(), 3, 2)))
+                            Execute(igniteOperation)
                         }
                     });
                     passive.Reactions.Add(new PassiveReactionDefinition
@@ -1066,9 +1091,14 @@ namespace FightingAllstar.EditorTools
                     });
                     break;
                 case "king97":
-                    passive.Auras.Add(Aura(source, "team-pierce", PassivePresence.LivingRoster, PassiveRelation.Allies,
-                        StatModifier(StatId.Pierce, ModifierOperation.PercentagePoints, 5000)));
+                {
+                    var teamPierce = Aura(source, "team-pierce", PassivePresence.LivingRoster, PassiveRelation.Allies,
+                        StatModifier(StatId.Pierce, ModifierOperation.PercentagePoints, 5000),
+                        scaling: PassiveScaling.OwnerStat);
+                    teamPierce.SourceStat = StatId.Pierce;
+                    passive.Auras.Add(teamPierce);
                     break;
+                }
                 case "clark98":
                 {
                     var pairedTeam = RosterTraitAtLeast("trait.ikari-team", 2);
@@ -1163,16 +1193,6 @@ namespace FightingAllstar.EditorTools
                         Commands = new List<PassiveCommandDefinition> { new PassiveCommandDefinition
                         { Kind = PassiveCommandKind.IncreaseCurrentDamageDealtPercent, Amount = 3000 } }
                     });
-                    passive.Reactions.Add(new PassiveReactionDefinition
-                    {
-                        Id = source.DefinitionId + ".ultimate-poison-bonus", Trigger = PassiveEventKind.BeforeDamage,
-                        ActorRelation = PassiveRelation.Self, TargetRelation = PassiveRelation.Enemies, CardOriginOnly = true,
-                        FilterCategory = true, Category = CardCategory.Ultimate,
-                        Conditions = new List<EffectConditionDefinition> { new EffectConditionDefinition
-                            { Kind = EffectConditionKind.TargetHasRecipe, RecipeId = "status.debuff.poison" } },
-                        Commands = new List<PassiveCommandDefinition> { new PassiveCommandDefinition
-                            { Kind = PassiveCommandKind.IncreaseCurrentDamageDealtPercent, Amount = 3000 } }
-                    });
                     break;
                 }
                 case "kasumi96":
@@ -1229,7 +1249,7 @@ namespace FightingAllstar.EditorTools
                     passive.Reactions.Add(new PassiveReactionDefinition
                     {
                         Id = source.DefinitionId + ".turn-start-growth", Trigger = PassiveEventKind.TeamTurnStarted,
-                        OwnTeamTurnOnly = true, ActorRelation = PassiveRelation.Self, TargetRelation = PassiveRelation.Any,
+                        OwnTeamTurnOnly = true, ActorRelation = PassiveRelation.Any, TargetRelation = PassiveRelation.Any,
                         Commands = new List<PassiveCommandDefinition>
                         {
                             Execute(ToPassiveStatusOperation(ApplyStatus(source, "passive-turn-stats", "Attack and Defense Up", EffectTargetScope.Self,
@@ -2121,7 +2141,7 @@ namespace FightingAllstar.EditorTools
             if (source.Tier.IndexOf("R-SR", StringComparison.OrdinalIgnoreCase) >= 0)
                 notes.Add("Source tier R-SR is represented as SR because the runtime CharacterObject supports one rarity per fighter.");
             if (source.Slug == "king97")
-                notes.Add("The source describes team Pierce as half the owner's Pierce on entry. The current passive aura model stores the 50% as a flat Pierce percentage-point bonus for the team.");
+                notes.Add("The passive grants allies Pierce equal to half the owner's Pierce while the owner is in the battle.");
             if (source.Slug == "mary97")
                 notes.Add("The source describes Resistance scaling with lost HP. The current passive aura model stores a flat 20% Resistance bonus; health-scaled progression is not represented by this runtime passive format. The ultimate stance uses its listed 35% Defense value; the 80% max-level value is preserved in the source description.");
             if (source.Slug == "billy97")
@@ -2130,8 +2150,6 @@ namespace FightingAllstar.EditorTools
                 notes.Add("The source applies 45% damage reduction when a block succeeds. The current reaction grants a one-turn reduction status after a blocked hit, so it affects subsequent damage.");
             if (source.Slug == "clark98" || source.Slug == "ralf98")
                 notes.Add("The source names the Clark/Ralf pair. The current roster condition checks for two Ikari Team trait members rather than the exact named partner.");
-            if (source.Slug == "vice96")
-                notes.Add("The source says Ultimate ignores Taunt. The current target-selection rules do not expose an ability-level Taunt bypass; damage and poisoned-target bonus are implemented, with the Taunt clause retained in the source description.");
             if (source.Slug == "kasumi96")
                 notes.Add("The source specifies an enemy gaining five gauge. The current event model exposes gauge-change events without a gain threshold binding, so the attack reduction triggers on enemy gauge changes.");
             if (source.Slug == "jin")

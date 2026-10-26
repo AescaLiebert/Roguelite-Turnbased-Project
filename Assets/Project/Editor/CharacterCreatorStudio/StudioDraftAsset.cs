@@ -81,6 +81,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 if (library == null) throw new InvalidOperationException("Description library is missing; source was preserved.");
                 var upgraded = StudioPassiveEditing.UpgradeChizuruBlockReduction(document);
                 if (StudioPassiveEditing.UpgradeClarkRalfAttack(document)) upgraded = true;
+                if (StudioPassiveEditing.UpgradeFischlOzReaction(document)) upgraded = true;
                 if (upgraded)
                     asset.DocumentJson = SnapshotJson.Serialize(document);
                 return true;

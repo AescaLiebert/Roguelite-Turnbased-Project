@@ -310,7 +310,8 @@ namespace FightingAllstar.Presentation.Combat
                         view.root.transform.SetPositionAndRotation(placement.position, placement.rotation);
                 }
                 RefreshVisual(view);
-                view.effectTime -= delta;view.bolt.enabled = view.effectTime > 0 && view.entity.Definition.Id == "summon.oz";
+                view.effectTime -= delta;
+                view.bolt.enabled = view.effectTime > 0 && view.profile?.definitionId == "summon.oz";
             }
         }
 

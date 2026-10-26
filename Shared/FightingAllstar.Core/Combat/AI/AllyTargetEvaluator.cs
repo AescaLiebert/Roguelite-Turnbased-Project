@@ -265,7 +265,7 @@ namespace FightingAllstar.Core.Combat.AI
         {
             if (recipe != null)
             {
-                if (recipe.PeriodicHealing != null || recipe.EvadeAttacks || recipe.SurviveLethalCharges > 0)
+                if (recipe.PeriodicHealing != null || recipe.EvadeAttacks || recipe.DamageImmunity || recipe.SurviveLethalCharges > 0)
                     return true;
 
                 if (recipe.Modifiers != null && recipe.Modifiers.Any(m =>

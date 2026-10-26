@@ -4,14 +4,18 @@ using System.Text.RegularExpressions;
 using FightingAllstar.Core.Content;
 using FightingAllstar.Core.Studio;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 
 // Deliberately targets these three five-asset packages only. No Unity roster rebuild,
-// object references, artwork fields, GUIDs, source text or authoring graphs are rewritten.
-var root = Path.GetFullPath(args.FirstOrDefault(argument => argument != "--check") ?? Directory.GetCurrentDirectory());
+// object references, artwork fields, GUIDs or source text are rewritten. The focused
+// Fischl repair also patches its embedded Studio rule to survive save/reopen.
+var root = Path.GetFullPath(args.FirstOrDefault(argument => !argument.StartsWith("--")) ?? Directory.GetCurrentDirectory());
 var check = args.Contains("--check");
+var passivesOnly = args.Contains("--passives-only");
+var repairFischl = args.Contains("--repair-fischl-reaction");
 var folder = Path.Combine(root, "Assets/Project/Data/Character/Pre-Release_Phase/PR_Genshin-Impact");
 var pending = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-foreach (var slug in new[] { "fischl", "xiangling", "ningguang" })
+foreach (var slug in repairFischl ? new[] { "fischl" } : passivesOnly ? new[] { "fischl", "xiangling" } : new[] { "fischl", "xiangling", "ningguang" })
 {
     var metadataPath = Path.Combine(folder, slug + ".asset");
     var metadataText = File.ReadAllText(metadataPath);
@@ -32,6 +36,80 @@ foreach (var slug in new[] { "fischl", "xiangling", "ningguang" })
     var passivePath = Path.Combine(folder, slug + "_Passive.asset");
     var passiveText = File.ReadAllText(passivePath);
     character.Passive = Read<PassiveDefinition>(passiveText, "studioDefinitionJson");
+    if (repairFischl)
+    {
+        const string ruleId = "fighter.pre-release.fischl.passive.oz-electro-reaction";
+        var passive = Read<JObject>(passiveText, "studioDefinitionJson");
+        var originalPassive = passive.DeepClone();
+        var reaction = passive["Reactions"]!.OfType<JObject>().Single(r => (string?)r["Id"] == ruleId);
+        RepairOzConditionAndDamage(reaction);
+        var authoring = Read<JObject>(metadataText, "studioAuthoringJson");
+        var originalAuthoring = authoring.DeepClone();
+        var rule = authoring["Rules"]!.OfType<JObject>().Single(r => (string?)r["Id"] == ruleId);
+        RepairOzConditionAndDamage(rule);
+        var conditions = authoring["Conditions"]!.OfType<JObject>().ToDictionary(c => (string)c["Id"]!);
+        var actions = authoring["Actions"]!.OfType<JObject>().ToDictionary(a => (string)a["Id"]!);
+        var visited = new HashSet<string>();
+        void RepairCondition(string? id)
+        {
+            if (id == null || !visited.Add("condition:" + id) || !conditions.TryGetValue(id, out var condition)) return;
+            RepairOzConditionAndDamage(condition);
+            foreach (var child in condition["Children"] ?? new JArray()) RepairCondition((string?)child);
+        }
+        void RepairAction(string? id)
+        {
+            if (id == null || !visited.Add("action:" + id) || !actions.TryGetValue(id, out var action)) return;
+            RepairOzConditionAndDamage(action);
+            RepairCondition((string?)action["ConditionRootId"]);
+            foreach (var child in (action["Children"] ?? new JArray()).Concat(action["ElseChildren"] ?? new JArray())) RepairAction((string?)child);
+        }
+        RepairCondition((string?)rule["ConditionRootId"]);
+        RepairAction((string?)rule["ActionRootId"]);
+        character.Passive = SnapshotJson.Deserialize<PassiveDefinition>(passive.ToString());
+        var repairedDocument = SnapshotJson.Deserialize<StudioDocument>(authoring.ToString());
+        repairedDocument.LegacyCharacter = character.Clone();
+        repairedDocument.AuthoredCharacter = StudioPassiveEditing.RemoveGenerated(character, repairedDocument);
+        var library = Read<DescriptionLibrary>(metadataText, "studioLibraryJson");
+        StudioPassiveEditing.Normalize(repairedDocument); StudioPassiveEditing.ImportReactions(repairedDocument, library);
+        var repairedCompilation = StudioCompiler.Compile(repairedDocument, library);
+        if (!repairedCompilation.Success) throw new InvalidDataException(string.Join("; ", repairedCompilation.Diagnostics));
+        // Unity rewrites quoted/wrapped YAML on save. Compare the JSON semantics so a
+        // successful native save is not reported as a regression due to formatting.
+        pending.Add(passivePath, JToken.DeepEquals(originalPassive, passive) ? passiveText : Replace(passiveText, "studioDefinitionJson", passive));
+        pending.Add(metadataPath, JToken.DeepEquals(originalAuthoring, authoring) ? metadataText : Replace(metadataText, "studioAuthoringJson", authoring));
+        continue;
+    }
+    if (passivesOnly)
+    {
+        // Keep current authoring, values and availability. Replace only the passive mechanics
+        // previously embedded in Guoba/Oz, plus Xiangling's opening-status approximation.
+        var template = character.Clone();
+        GenshinSummonKits.Upgrade(template);
+        foreach (var aura in template.Passive.Auras.Where(a => !a.Id.EndsWith(".mondstadt-attack")))
+        {
+            character.Passive.Auras.RemoveAll(a => a.Id == aura.Id);
+            character.Passive.Auras.Add(aura);
+        }
+        character.Passive.Reactions.RemoveAll(r => r.Id == "fighter.pre-release.xiangling.status.passive-pyro.opening");
+        foreach (var reaction in template.Passive.Reactions)
+        {
+            character.Passive.Reactions.RemoveAll(r => r.Id == reaction.Id);
+            character.Passive.Reactions.Add(reaction);
+        }
+        foreach (var skill in character.Skills)
+        {
+            var file = packageFiles[skill.Slot];
+            var cleaned = CleanSummonPassivePayload(Read<JObject>(file.text, "studioDefinitionJson"));
+            if (cleaned) pending.Add(file.path, Replace(file.text, "studioDefinitionJson", ReadCleaned<SkillDefinition>(file.text)));
+        }
+        var ultimate = Read<JArray>(ultimateText, "studioDefinitionJson");
+        if (CleanSummonPassivePayload(ultimate))
+            pending.Add(ultimatePath, Replace(ultimateText, "studioDefinitionJson", SnapshotJson.Deserialize<List<UltimateTierDefinition>>(ultimate.ToString())));
+        pending.Add(passivePath, Replace(passiveText, "studioDefinitionJson", character.Passive));
+        if (PassiveRuleValidator.Validate(character.Passive).Count != 0)
+            throw new InvalidDataException("Invalid migrated passive: " + slug);
+        continue;
+    }
     GenshinSummonKits.Upgrade(character);
     foreach (var skill in character.Skills)
     {
@@ -62,6 +140,51 @@ foreach (var item in changed)
 }
 Console.WriteLine($"{(check ? "Check" : "Migration")} complete: {changed.Count} of {pending.Count} targeted files differ.");
 Environment.ExitCode = check && changed.Count != 0 ? 1 : 0;
+
+static void RepairOzConditionAndDamage(JObject root)
+{
+    foreach (var node in new[] { root }.Concat(root.Descendants().OfType<JObject>()))
+    {
+        if ((string?)node["Tag"] == "summon.oz")
+        {
+            node["Kind"] = (int)EffectConditionKind.TargetHasStatusTag;
+            node["Subject"] = (int)ConditionSubject.Owner;
+        }
+        if (node["Damage"] is not JObject damage || (int?)damage["Family"] != (int)DamageFamily.Additional ||
+            (int?)damage["DamageElement"] != (int)ElementId.Electro) continue;
+        var profile = damage["Profile"] as JObject ?? JObject.FromObject(new DamageProfileDefinition { Id = "fighter.pre-release.fischl.passive.electro-additional" });
+        profile["BypassDefense"] = true; profile["BypassResistance"] = true;
+        damage["Profile"] = profile;
+        damage["ActingEntityKey"] = GenshinSummonKits.OzId;
+        damage["CannotCrit"] = true; damage["CannotBlock"] = true;
+    }
+}
+
+static T ReadCleaned<T>(string text)
+{
+    var graph = Read<JObject>(text, "studioDefinitionJson");
+    CleanSummonPassivePayload(graph);
+    return SnapshotJson.Deserialize<T>(graph.ToString())!;
+}
+
+static bool CleanSummonPassivePayload(JToken graph)
+{
+    var changed = false;
+    foreach (var entity in ((JContainer)graph).Descendants().OfType<JObject>())
+    {
+        if ((string?)entity["Id"] == GenshinSummonKits.GuobaId || (string?)entity["PresentationKey"] == GenshinSummonKits.GuobaId)
+        {
+            foreach (var field in new[] { "Auras", "OnHitStatuses" })
+                if (entity[field] is JArray list && list.Count > 0) { entity[field] = new JArray(); changed = true; }
+            if ((int?)entity["AttackCoefficientPerDotDealtBp"] != 0)
+            { entity["AttackCoefficientPerDotDealtBp"] = 0; changed = true; }
+        }
+        if (((string?)entity["Id"] == GenshinSummonKits.OzId || (string?)entity["PresentationKey"] == GenshinSummonKits.OzId) &&
+            entity["ReactionFollowUp"] != null && entity["ReactionFollowUp"]!.Type != JTokenType.Null)
+        { entity["ReactionFollowUp"] = JValue.CreateNull(); changed = true; }
+    }
+    return changed;
+}
 
 static T Read<T>(string text, string field)
 {

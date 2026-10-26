@@ -13,18 +13,112 @@ internal static partial class Program
     private static string Json<T>(T value) => SnapshotJson.Serialize(value);
     private static T Copy<T>(T value) => SnapshotJson.Deserialize<T>(Json(value));
 
-    public static void Main()
+    public static void Main(string[] args)
     {
         try
         {
+            if (args.Contains("--heihachi-only"))
+            {
+                HeihachiPassiveChecks();
+                Console.WriteLine("PASS: " + assertions + " Heihachi passive assertions.");
+                return;
+            }
+            if (args.Contains("--armorking-only"))
+            {
+                ArmorKingPassiveChecks();
+                Console.WriteLine("PASS: " + assertions + " Armor King passive assertions.");
+                return;
+            }
+            if (args.Contains("--kazuya-only"))
+            {
+                KazuyaPassiveChecks();
+                Console.WriteLine("PASS: " + assertions + " Kazuya passive assertions.");
+                return;
+            }
+            if (args.Contains("--jin-only"))
+            {
+                JinPassiveChecks();
+                Console.WriteLine("PASS: " + assertions + " Jin passive assertions.");
+                return;
+            }
+            if (args.Contains("--paul-only"))
+            {
+                PaulPhoenixChecks();
+                Console.WriteLine("PASS: " + assertions + " Paul Phoenix passive assertions.");
+                return;
+            }
+            if (args.Contains("--yamazaki-only"))
+            {
+                YamazakiUltimateChecks();
+                Console.WriteLine("PASS: " + assertions + " Yamazaki ultimate assertions.");
+                return;
+            }
+            if (args.Contains("--razor-only"))
+            {
+                RazorKitChecks();
+                Console.WriteLine("PASS: " + assertions + " Razor kit assertions.");
+                return;
+            }
+            if (args.Contains("--summon-passives-only"))
+            {
+                SummonPassiveOwnershipChecks();
+                Console.WriteLine("PASS: " + assertions + " summon passive assertions.");
+                return;
+            }
+            if (args.Contains("--crystallize-only"))
+            {
+                CrystallizeChecks();
+                Console.WriteLine("PASS: " + assertions + " Crystallize assertions.");
+                return;
+            }
+            if (args.Contains("--geo-only"))
+            {
+                GeoKitChecks();
+                Console.WriteLine("PASS: " + assertions + " Geo kit assertions.");
+                return;
+            }
+            if (args.Contains("--star-jade-hit-only"))
+            {
+                StarJadeHitEligibilityChecks();
+                Console.WriteLine("PASS: " + assertions + " Star Jade hit-eligibility assertions.");
+                return;
+            }
+            if (args.Contains("--ningguang-skill2-only"))
+            {
+                NingguangSkill2FormulaAudit();
+                Console.WriteLine("PASS: " + assertions + " Ningguang Skill 2 formula assertions.");
+                return;
+            }
+            if (args.Contains("--shield-efficiency-only"))
+            {
+                JadeScreenEfficiencyCheck();
+                Console.WriteLine("PASS: " + assertions + " Jade Screen shield-efficiency assertions.");
+                return;
+            }
+            if (args.Contains("--stack-consumed-only"))
+            {
+                StackConsumptionFeedback();
+                Console.WriteLine("PASS: " + assertions + " stack-consumption feedback assertions.");
+                return;
+            }
+            if (args.Contains("--parent-cleanup-only"))
+            {
+                ParentStanceCleanupFeedback();
+                Console.WriteLine("PASS: " + assertions + " parent-cleanup feedback assertions.");
+                return;
+            }
+            SummonPassiveOwnershipChecks();
             LifecycleAndCopies();
             ReplayAndProjection();
             SharedAbsorption();
             AutonomousActions();
             KitChecks();
-            IntegrationChecks();
+            StackConsumptionFeedback();
+            ParentStanceCleanupFeedback();
+            IntegrationChecks(!args.Contains("--runtime-only"));
             AuditChecks();
             TeamFrontChecks();
+            if (!args.Contains("--runtime-only")) GeoKitChecks();
             Console.WriteLine("PASS: " + assertions + " summon assertions: structural lifetime, clone/JSON/AI isolation, replay/public projection, autonomous actions, shared absorption, overflow, bypass, and Guoba/Oz/Jade Screen kits.");
         }
         catch (Exception error)
@@ -273,11 +367,12 @@ internal static partial class Program
             "Owner turn end executes one entity action envelope.");
         Check(first.Opponent.Fighters.All(f => f.Health < f.Stats.MaxHealth), "Entity AoE attacks all living opposing fighters.");
         Check(first.Entities.Count == 1 && first.Player.Fighters[0].Statuses.Instances.Single(s =>
-            s.EntityInstanceId == entity.Id).RemainingDuration == 1, "Entity action happens before owner-duration expiry.");
+            s.EntityInstanceId == entity.Id).RemainingDuration == 2, "A summon created during its owner's turn keeps its full duration until the next owner-turn start.");
         var afterEnemy = Pass(first);
-        Check(afterEnemy.Events.Count(e => e.Kind == BattleEventKind.EntityActionStarted) == 1,
-            "Owner-only summon does not attack at opposing turn end.");
-        var expired = Pass(afterEnemy);
+        Check(afterEnemy.Events.Count(e => e.Kind == BattleEventKind.EntityActionStarted) == 1 &&
+            afterEnemy.Player.Fighters[0].Statuses.Instances.Single(s => s.EntityInstanceId == entity.Id).RemainingDuration == 1,
+            "The opposing turn does not activate the summon; its duration advances at the owner's next turn start.");
+        var expired = Pass(Pass(afterEnemy));
         Check(expired.Entities.Count == 0 && expired.Events.Count(e => e.Kind == BattleEventKind.EntityActionStarted) == 2,
             "A two-turn summon gets its final attack before being removed.");
         Check(expired.Events.Last(e => e.Kind == BattleEventKind.EntityRemoved).EntityRemovalCause == BattleEntityRemovalCause.Expired,
@@ -291,6 +386,6 @@ internal static partial class Program
         BattleEntitySystem.CreateOrReplace(both, both.Player.Fighters[0], definition);
         both = Pass(Pass(both));
         Check(both.Events.Count(e => e.Kind == BattleEventKind.EntityActionStarted) == 2,
-            "Explicit both-sides capability acts on each side without duplicating owner-duration clocks.");
+            "Explicit both-sides capability acts on each side while only the owner's turn-start clock advances duration.");
     }
 }

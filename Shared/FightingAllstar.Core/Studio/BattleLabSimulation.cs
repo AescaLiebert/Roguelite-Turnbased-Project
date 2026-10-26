@@ -20,6 +20,7 @@ namespace FightingAllstar.Core.Studio
     public sealed class BattleLabConfiguration
     {
         public BattleLabMode Mode;
+        public BattleModeMask PassiveMode = BattleModeMask.PvE;
         public BattleLabFirstTurn FirstTurn;
         public ulong Seed = 12345;
         public List<BattleLabFighter> Actors = new List<BattleLabFighter>();
@@ -34,6 +35,7 @@ namespace FightingAllstar.Core.Studio
             if (settings == null) throw new ArgumentNullException(nameof(settings));
             var config = settings.Clone();
             if (!Enum.IsDefined(typeof(BattleLabMode), config.Mode) || !Enum.IsDefined(typeof(BattleLabFirstTurn), config.FirstTurn)) throw new ArgumentException("Unsupported lab mode/first turn.");
+            if (config.PassiveMode != BattleModeMask.PvE && config.PassiveMode != BattleModeMask.PvP) throw new ArgumentException("Battle Lab passive mode must be PvE or PvP.");
             Validate(config.Actors); Validate(config.Targets);
             var training = config.Mode == BattleLabMode.TrainingBattle;
             if (training && (config.Actors.Count != 1 || config.Targets.Count != 1)) throw new ArgumentException("Training Battle is a single actor versus one target.");
@@ -45,7 +47,8 @@ namespace FightingAllstar.Core.Studio
             var battle = BattleEngine.Create(encounter.BattleId, encounter.PlayerTeam.Select(f => f.Definition).ToList(), config.Actors.Select(f => f.Tier).ToList(),
                 encounter.EnemyTeam.Select(f => f.Definition).ToList(), config.Targets.Select(f => f.Tier).ToList(), config.Seed, side,
                 playerHealth: encounter.PlayerTeam.Select(f => f.CurrentHealth).ToList(), opponentHealth: encounter.EnemyTeam.Select(f => f.CurrentHealth).ToList(),
-                cardDrawSeed: config.Seed, training: training, playerLevels: config.Actors.Select(f => f.Level).ToList(), opponentLevels: config.Targets.Select(f => f.Level).ToList(), capturePassiveTrace: true);
+                cardDrawSeed: config.Seed, training: training, mode: config.PassiveMode,
+                playerLevels: config.Actors.Select(f => f.Level).ToList(), opponentLevels: config.Targets.Select(f => f.Level).ToList(), capturePassiveTrace: true);
             ApplySetup(battle, battle.Player, config.Actors); ApplySetup(battle, battle.Opponent, config.Targets);
             CharacterPassiveRuntime.Refresh(battle);
             return battle;

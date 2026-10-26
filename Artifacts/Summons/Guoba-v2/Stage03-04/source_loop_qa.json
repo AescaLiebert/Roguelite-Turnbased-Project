@@ -1,0 +1,4693 @@
+{
+  "results": [
+    {
+      "pose": "neutral",
+      "object": "Torso_Connected_Deformation_Cage",
+      "loop_count": 165,
+      "cycles": [
+        {
+          "name": "Shoulder_Socket.R",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Shoulder_Socket.L",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Hip_Socket.R",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Hip_Socket.L",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Tail_Socket",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Arm.L_Socket_Collar",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.L_Routing_00",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Shoulder_Support.L",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.L_Routing_01",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.L_Routing_02",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Shoulder_Transition.L",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.L_Routing_03",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.L_Routing_04",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.L_Routing_05",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Upper_Arm.L",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.L_Routing_06",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.L_Routing_07",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.L_Routing_08",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Elbow_Upper_Support.L",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.L_Routing_09",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Elbow.L",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.L_Routing_10",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Elbow_Lower_Support.L",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.L_Routing_11",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.L_Routing_12",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.L_Routing_13",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Forearm.L",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.L_Routing_14",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.L_Routing_15",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.L_Routing_16",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Wrist_Upper_Support.L",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.L_Routing_17",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.L_Routing_18",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Wrist.L",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Hand.L_Routing_00",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Palm_Heel.L",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Hand.L_Routing_01",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Palm.L",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Hand.L_Routing_02",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Palm_Round_Tip.L",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Hand.L_Routing_03",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Palm_Tip_Support.L",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Hand.L_Routing_04",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Palm_End.L",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Leg.L_Socket_Collar",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.L_Routing_00",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Hip_Upper_Support.L",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.L_Routing_01",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.L_Routing_02",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Hip_Transition.L",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.L_Routing_03",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.L_Routing_04",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.L_Routing_05",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Thigh.L",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.L_Routing_06",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.L_Routing_07",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.L_Routing_08",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Knee_Upper_Support.L",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.L_Routing_09",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Knee.L",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.L_Routing_10",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Knee_Lower_Support.L",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.L_Routing_11",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.L_Routing_12",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.L_Routing_13",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Shin.L",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.L_Routing_14",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.L_Routing_15",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.L_Routing_16",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ankle_Upper_Support.L",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.L_Routing_17",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.L_Routing_18",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ankle.L",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Foot_Ankle_Support.L",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Foot_Upper.L",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Foot_Fullness.L",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Foot_Sole_Round.L",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Foot_Sole_Edge.L",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Foot_Sole_Inner.L",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Foot_Sole_Center.L",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Arm.R_Socket_Collar",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.R_Routing_00",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Shoulder_Support.R",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.R_Routing_01",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.R_Routing_02",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Shoulder_Transition.R",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.R_Routing_03",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.R_Routing_04",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.R_Routing_05",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Upper_Arm.R",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.R_Routing_06",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.R_Routing_07",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.R_Routing_08",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Elbow_Upper_Support.R",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.R_Routing_09",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Elbow.R",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.R_Routing_10",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Elbow_Lower_Support.R",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.R_Routing_11",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.R_Routing_12",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.R_Routing_13",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Forearm.R",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.R_Routing_14",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.R_Routing_15",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.R_Routing_16",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Wrist_Upper_Support.R",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.R_Routing_17",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.R_Routing_18",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Wrist.R",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Hand.R_Routing_00",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Palm_Heel.R",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Hand.R_Routing_01",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Palm.R",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Hand.R_Routing_02",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Palm_Round_Tip.R",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Hand.R_Routing_03",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Palm_Tip_Support.R",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Hand.R_Routing_04",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Palm_End.R",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Leg.R_Socket_Collar",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.R_Routing_00",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Hip_Upper_Support.R",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.R_Routing_01",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.R_Routing_02",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Hip_Transition.R",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.R_Routing_03",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.R_Routing_04",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.R_Routing_05",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Thigh.R",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.R_Routing_06",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.R_Routing_07",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.R_Routing_08",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Knee_Upper_Support.R",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.R_Routing_09",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Knee.R",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.R_Routing_10",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Knee_Lower_Support.R",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.R_Routing_11",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.R_Routing_12",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.R_Routing_13",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Shin.R",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.R_Routing_14",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.R_Routing_15",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.R_Routing_16",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ankle_Upper_Support.R",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.R_Routing_17",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.R_Routing_18",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ankle.R",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Foot_Ankle_Support.R",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Foot_Upper.R",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Foot_Fullness.R",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Foot_Sole_Round.R",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Foot_Sole_Edge.R",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Foot_Sole_Inner.R",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Foot_Sole_Center.R",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Tail_Routing_00",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Tail_Base_Support",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Tail_Routing_01",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Tail_Fullness",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Tail_Routing_02",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Tail_Round",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Tail_Routing_03",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Tail_Tip_Support",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Tail_Routing_04",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Tail_End",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        }
+      ],
+      "support_strips": [
+        {
+          "first": "Arm.L_Socket_Collar",
+          "second": "Shoulder_Socket.L",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.L_Routing_00",
+          "second": "Arm.L_Socket_Collar",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.L_Routing_00",
+          "second": "Arm.L_Routing_01",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.L_Routing_01",
+          "second": "Arm.L_Routing_02",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.L_Routing_02",
+          "second": "Arm.L_Routing_03",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.L_Routing_03",
+          "second": "Arm.L_Routing_04",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.L_Routing_04",
+          "second": "Arm.L_Routing_05",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.L_Routing_05",
+          "second": "Arm.L_Routing_06",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.L_Routing_06",
+          "second": "Arm.L_Routing_07",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.L_Routing_07",
+          "second": "Arm.L_Routing_08",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.L_Routing_08",
+          "second": "Arm.L_Routing_09",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.L_Routing_09",
+          "second": "Arm.L_Routing_10",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.L_Routing_10",
+          "second": "Arm.L_Routing_11",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.L_Routing_11",
+          "second": "Arm.L_Routing_12",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.L_Routing_12",
+          "second": "Arm.L_Routing_13",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.L_Routing_13",
+          "second": "Arm.L_Routing_14",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.L_Routing_14",
+          "second": "Arm.L_Routing_15",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.L_Routing_15",
+          "second": "Arm.L_Routing_16",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.L_Routing_16",
+          "second": "Arm.L_Routing_17",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.L_Routing_17",
+          "second": "Arm.L_Routing_18",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.L_Routing_18",
+          "second": "Hand.L_Routing_00",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Hand.L_Routing_00",
+          "second": "Hand.L_Routing_01",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Hand.L_Routing_01",
+          "second": "Hand.L_Routing_02",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Hand.L_Routing_02",
+          "second": "Hand.L_Routing_03",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Hand.L_Routing_03",
+          "second": "Hand.L_Routing_04",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Hip_Socket.L",
+          "second": "Leg.L_Socket_Collar",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.L_Routing_00",
+          "second": "Leg.L_Socket_Collar",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.L_Routing_00",
+          "second": "Leg.L_Routing_01",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.L_Routing_01",
+          "second": "Leg.L_Routing_02",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.L_Routing_02",
+          "second": "Leg.L_Routing_03",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.L_Routing_03",
+          "second": "Leg.L_Routing_04",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.L_Routing_04",
+          "second": "Leg.L_Routing_05",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.L_Routing_05",
+          "second": "Leg.L_Routing_06",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.L_Routing_06",
+          "second": "Leg.L_Routing_07",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.L_Routing_07",
+          "second": "Leg.L_Routing_08",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.L_Routing_08",
+          "second": "Leg.L_Routing_09",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.L_Routing_09",
+          "second": "Leg.L_Routing_10",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.L_Routing_10",
+          "second": "Leg.L_Routing_11",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.L_Routing_11",
+          "second": "Leg.L_Routing_12",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.L_Routing_12",
+          "second": "Leg.L_Routing_13",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.L_Routing_13",
+          "second": "Leg.L_Routing_14",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.L_Routing_14",
+          "second": "Leg.L_Routing_15",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.L_Routing_15",
+          "second": "Leg.L_Routing_16",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.L_Routing_16",
+          "second": "Leg.L_Routing_17",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.L_Routing_17",
+          "second": "Leg.L_Routing_18",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Foot_Ankle_Support.L",
+          "second": "Leg.L_Routing_18",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Foot_Ankle_Support.L",
+          "second": "Foot_Upper.L",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Foot_Fullness.L",
+          "second": "Foot_Upper.L",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Foot_Fullness.L",
+          "second": "Foot_Sole_Round.L",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Foot_Sole_Edge.L",
+          "second": "Foot_Sole_Round.L",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Foot_Sole_Edge.L",
+          "second": "Foot_Sole_Inner.L",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Foot_Sole_Center.L",
+          "second": "Foot_Sole_Inner.L",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Arm.R_Socket_Collar",
+          "second": "Shoulder_Socket.R",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.R_Routing_00",
+          "second": "Arm.R_Socket_Collar",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.R_Routing_00",
+          "second": "Arm.R_Routing_01",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.R_Routing_01",
+          "second": "Arm.R_Routing_02",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.R_Routing_02",
+          "second": "Arm.R_Routing_03",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.R_Routing_03",
+          "second": "Arm.R_Routing_04",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.R_Routing_04",
+          "second": "Arm.R_Routing_05",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.R_Routing_05",
+          "second": "Arm.R_Routing_06",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.R_Routing_06",
+          "second": "Arm.R_Routing_07",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.R_Routing_07",
+          "second": "Arm.R_Routing_08",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.R_Routing_08",
+          "second": "Arm.R_Routing_09",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.R_Routing_09",
+          "second": "Arm.R_Routing_10",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.R_Routing_10",
+          "second": "Arm.R_Routing_11",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.R_Routing_11",
+          "second": "Arm.R_Routing_12",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.R_Routing_12",
+          "second": "Arm.R_Routing_13",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.R_Routing_13",
+          "second": "Arm.R_Routing_14",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.R_Routing_14",
+          "second": "Arm.R_Routing_15",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.R_Routing_15",
+          "second": "Arm.R_Routing_16",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.R_Routing_16",
+          "second": "Arm.R_Routing_17",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.R_Routing_17",
+          "second": "Arm.R_Routing_18",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.R_Routing_18",
+          "second": "Hand.R_Routing_00",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Hand.R_Routing_00",
+          "second": "Hand.R_Routing_01",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Hand.R_Routing_01",
+          "second": "Hand.R_Routing_02",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Hand.R_Routing_02",
+          "second": "Hand.R_Routing_03",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Hand.R_Routing_03",
+          "second": "Hand.R_Routing_04",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Hip_Socket.R",
+          "second": "Leg.R_Socket_Collar",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.R_Routing_00",
+          "second": "Leg.R_Socket_Collar",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.R_Routing_00",
+          "second": "Leg.R_Routing_01",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.R_Routing_01",
+          "second": "Leg.R_Routing_02",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.R_Routing_02",
+          "second": "Leg.R_Routing_03",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.R_Routing_03",
+          "second": "Leg.R_Routing_04",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.R_Routing_04",
+          "second": "Leg.R_Routing_05",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.R_Routing_05",
+          "second": "Leg.R_Routing_06",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.R_Routing_06",
+          "second": "Leg.R_Routing_07",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.R_Routing_07",
+          "second": "Leg.R_Routing_08",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.R_Routing_08",
+          "second": "Leg.R_Routing_09",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.R_Routing_09",
+          "second": "Leg.R_Routing_10",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.R_Routing_10",
+          "second": "Leg.R_Routing_11",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.R_Routing_11",
+          "second": "Leg.R_Routing_12",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.R_Routing_12",
+          "second": "Leg.R_Routing_13",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.R_Routing_13",
+          "second": "Leg.R_Routing_14",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.R_Routing_14",
+          "second": "Leg.R_Routing_15",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.R_Routing_15",
+          "second": "Leg.R_Routing_16",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.R_Routing_16",
+          "second": "Leg.R_Routing_17",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.R_Routing_17",
+          "second": "Leg.R_Routing_18",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Foot_Ankle_Support.R",
+          "second": "Leg.R_Routing_18",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Foot_Ankle_Support.R",
+          "second": "Foot_Upper.R",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Foot_Fullness.R",
+          "second": "Foot_Upper.R",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Foot_Fullness.R",
+          "second": "Foot_Sole_Round.R",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Foot_Sole_Edge.R",
+          "second": "Foot_Sole_Round.R",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Foot_Sole_Edge.R",
+          "second": "Foot_Sole_Inner.R",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Foot_Sole_Center.R",
+          "second": "Foot_Sole_Inner.R",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Tail_Routing_00",
+          "second": "Tail_Socket",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Tail_Routing_00",
+          "second": "Tail_Routing_01",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Tail_Routing_01",
+          "second": "Tail_Routing_02",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Tail_Routing_02",
+          "second": "Tail_Routing_03",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Tail_Routing_03",
+          "second": "Tail_Routing_04",
+          "bridge_quads": 16,
+          "pass": true
+        }
+      ],
+      "joint_ring_paths": [
+        {
+          "first": "Shoulder_Socket.L",
+          "second": "Shoulder_Support.L",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Shoulder_Support.L",
+          "second": "Shoulder_Transition.L",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Shoulder_Transition.L",
+          "second": "Upper_Arm.L",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Upper_Arm.L",
+          "second": "Elbow_Upper_Support.L",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Elbow_Upper_Support.L",
+          "second": "Elbow.L",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Elbow.L",
+          "second": "Elbow_Lower_Support.L",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Elbow_Lower_Support.L",
+          "second": "Forearm.L",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Forearm.L",
+          "second": "Wrist_Upper_Support.L",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Wrist_Upper_Support.L",
+          "second": "Wrist.L",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Wrist.L",
+          "second": "Palm_Heel.L",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Palm_Heel.L",
+          "second": "Palm.L",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Hip_Socket.L",
+          "second": "Hip_Upper_Support.L",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Hip_Upper_Support.L",
+          "second": "Hip_Transition.L",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Hip_Transition.L",
+          "second": "Thigh.L",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Thigh.L",
+          "second": "Knee_Upper_Support.L",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Knee_Upper_Support.L",
+          "second": "Knee.L",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Knee.L",
+          "second": "Knee_Lower_Support.L",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Knee_Lower_Support.L",
+          "second": "Shin.L",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Shin.L",
+          "second": "Ankle_Upper_Support.L",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Ankle_Upper_Support.L",
+          "second": "Ankle.L",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Ankle.L",
+          "second": "Foot_Ankle_Support.L",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Foot_Ankle_Support.L",
+          "second": "Foot_Upper.L",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Shoulder_Socket.R",
+          "second": "Shoulder_Support.R",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Shoulder_Support.R",
+          "second": "Shoulder_Transition.R",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Shoulder_Transition.R",
+          "second": "Upper_Arm.R",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Upper_Arm.R",
+          "second": "Elbow_Upper_Support.R",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Elbow_Upper_Support.R",
+          "second": "Elbow.R",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Elbow.R",
+          "second": "Elbow_Lower_Support.R",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Elbow_Lower_Support.R",
+          "second": "Forearm.R",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Forearm.R",
+          "second": "Wrist_Upper_Support.R",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Wrist_Upper_Support.R",
+          "second": "Wrist.R",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Wrist.R",
+          "second": "Palm_Heel.R",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Palm_Heel.R",
+          "second": "Palm.R",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Hip_Socket.R",
+          "second": "Hip_Upper_Support.R",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Hip_Upper_Support.R",
+          "second": "Hip_Transition.R",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Hip_Transition.R",
+          "second": "Thigh.R",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Thigh.R",
+          "second": "Knee_Upper_Support.R",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Knee_Upper_Support.R",
+          "second": "Knee.R",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Knee.R",
+          "second": "Knee_Lower_Support.R",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Knee_Lower_Support.R",
+          "second": "Shin.R",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Shin.R",
+          "second": "Ankle_Upper_Support.R",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Ankle_Upper_Support.R",
+          "second": "Ankle.R",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Ankle.R",
+          "second": "Foot_Ankle_Support.R",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Foot_Ankle_Support.R",
+          "second": "Foot_Upper.R",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Tail_Socket",
+          "second": "Tail_Base_Support",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Tail_Base_Support",
+          "second": "Tail_Fullness",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        }
+      ],
+      "closed_muzzle_policy": null,
+      "pass": true
+    },
+    {
+      "pose": "neutral",
+      "object": "Head_Connected_Facial_Cage",
+      "loop_count": 35,
+      "cycles": [
+        {
+          "name": "Muzzle_Socket",
+          "vertices": 28,
+          "cycle_edges_present": 28,
+          "pass": true
+        },
+        {
+          "name": "Ear_Socket.R",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ear_Socket.L",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ear.L_Socket_Collar",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ear.L_Routing_00",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ear_Base_Support.L",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ear.L_Routing_01",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ear_Lower_Round.L",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ear.L_Routing_02",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ear_Fullness.L",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ear.L_Routing_03",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ear_Upper_Round.L",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ear.L_Routing_04",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ear_Tip_Support.L",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ear.L_Routing_05",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ear_End.L",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ear.R_Socket_Collar",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ear.R_Routing_00",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ear_Base_Support.R",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ear.R_Routing_01",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ear_Lower_Round.R",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ear.R_Routing_02",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ear_Fullness.R",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ear.R_Routing_03",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ear_Upper_Round.R",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ear.R_Routing_04",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ear_Tip_Support.R",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ear.R_Routing_05",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ear_End.R",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Muzzle_Outer",
+          "vertices": 28,
+          "cycle_edges_present": 28,
+          "pass": true
+        },
+        {
+          "name": "Muzzle_Edge_Support",
+          "vertices": 28,
+          "cycle_edges_present": 28,
+          "pass": true
+        },
+        {
+          "name": "Muzzle_Pad",
+          "vertices": 28,
+          "cycle_edges_present": 28,
+          "pass": true
+        },
+        {
+          "name": "Muzzle_Pad_Inner",
+          "vertices": 28,
+          "cycle_edges_present": 28,
+          "pass": true
+        },
+        {
+          "name": "Muzzle_Front",
+          "vertices": 28,
+          "cycle_edges_present": 28,
+          "pass": true
+        },
+        {
+          "name": "Muzzle_Center_Support",
+          "vertices": 28,
+          "cycle_edges_present": 28,
+          "pass": true
+        }
+      ],
+      "support_strips": [
+        {
+          "first": "Ear.L_Socket_Collar",
+          "second": "Ear_Socket.L",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Ear.L_Routing_00",
+          "second": "Ear.L_Socket_Collar",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Ear.L_Routing_00",
+          "second": "Ear.L_Routing_01",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Ear.L_Routing_01",
+          "second": "Ear.L_Routing_02",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Ear.L_Routing_02",
+          "second": "Ear.L_Routing_03",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Ear.L_Routing_03",
+          "second": "Ear.L_Routing_04",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Ear.L_Routing_04",
+          "second": "Ear.L_Routing_05",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Ear.R_Socket_Collar",
+          "second": "Ear_Socket.R",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Ear.R_Routing_00",
+          "second": "Ear.R_Socket_Collar",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Ear.R_Routing_00",
+          "second": "Ear.R_Routing_01",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Ear.R_Routing_01",
+          "second": "Ear.R_Routing_02",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Ear.R_Routing_02",
+          "second": "Ear.R_Routing_03",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Ear.R_Routing_03",
+          "second": "Ear.R_Routing_04",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Ear.R_Routing_04",
+          "second": "Ear.R_Routing_05",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Muzzle_Outer",
+          "second": "Muzzle_Socket",
+          "bridge_quads": 28,
+          "pass": true
+        },
+        {
+          "first": "Muzzle_Edge_Support",
+          "second": "Muzzle_Outer",
+          "bridge_quads": 28,
+          "pass": true
+        },
+        {
+          "first": "Muzzle_Edge_Support",
+          "second": "Muzzle_Pad",
+          "bridge_quads": 28,
+          "pass": true
+        },
+        {
+          "first": "Muzzle_Pad",
+          "second": "Muzzle_Pad_Inner",
+          "bridge_quads": 28,
+          "pass": true
+        },
+        {
+          "first": "Muzzle_Front",
+          "second": "Muzzle_Pad_Inner",
+          "bridge_quads": 28,
+          "pass": true
+        },
+        {
+          "first": "Muzzle_Center_Support",
+          "second": "Muzzle_Front",
+          "bridge_quads": 28,
+          "pass": true
+        }
+      ],
+      "joint_ring_paths": [
+        {
+          "first": "Muzzle_Socket",
+          "second": "Muzzle_Outer",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Muzzle_Outer",
+          "second": "Muzzle_Edge_Support",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Muzzle_Edge_Support",
+          "second": "Muzzle_Pad",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Ear_Socket.L",
+          "second": "Ear_Base_Support.L",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Ear_Base_Support.L",
+          "second": "Ear_Lower_Round.L",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Ear_Lower_Round.L",
+          "second": "Ear_Fullness.L",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Ear_Socket.R",
+          "second": "Ear_Base_Support.R",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Ear_Base_Support.R",
+          "second": "Ear_Lower_Round.R",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Ear_Lower_Round.R",
+          "second": "Ear_Fullness.R",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        }
+      ],
+      "closed_muzzle_policy": {
+        "user_direction": "Closed cream muzzle and nose; no visible mouth opening or interior",
+        "assigned_regions": [
+          "ear.L",
+          "ear.R",
+          "head",
+          "muzzle"
+        ],
+        "forbidden_assigned_regions": [],
+        "forbidden_lip_cavity_loops": [],
+        "assigned_dark_mouth_materials": [],
+        "cavity_depth_metadata": 0.0,
+        "hidden_emitter_socket_allowed": true,
+        "pass": true
+      },
+      "pass": true
+    },
+    {
+      "pose": "seated",
+      "object": "Torso_Connected_Deformation_Cage.001",
+      "loop_count": 165,
+      "cycles": [
+        {
+          "name": "Shoulder_Socket.R",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Shoulder_Socket.L",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Hip_Socket.R",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Hip_Socket.L",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Tail_Socket",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Arm.L_Socket_Collar",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.L_Routing_00",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Shoulder_Support.L",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.L_Routing_01",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.L_Routing_02",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Shoulder_Transition.L",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.L_Routing_03",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.L_Routing_04",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.L_Routing_05",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Upper_Arm.L",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.L_Routing_06",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.L_Routing_07",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.L_Routing_08",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Elbow_Upper_Support.L",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.L_Routing_09",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Elbow.L",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.L_Routing_10",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Elbow_Lower_Support.L",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.L_Routing_11",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.L_Routing_12",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.L_Routing_13",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Forearm.L",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.L_Routing_14",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.L_Routing_15",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.L_Routing_16",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Wrist_Upper_Support.L",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.L_Routing_17",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.L_Routing_18",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Wrist.L",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Hand.L_Routing_00",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Palm_Heel.L",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Hand.L_Routing_01",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Palm.L",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Hand.L_Routing_02",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Palm_Round_Tip.L",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Hand.L_Routing_03",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Palm_Tip_Support.L",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Hand.L_Routing_04",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Palm_End.L",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Leg.L_Socket_Collar",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.L_Routing_00",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Hip_Upper_Support.L",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.L_Routing_01",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.L_Routing_02",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Hip_Transition.L",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.L_Routing_03",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.L_Routing_04",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.L_Routing_05",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Thigh.L",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.L_Routing_06",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.L_Routing_07",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.L_Routing_08",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Knee_Upper_Support.L",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.L_Routing_09",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Knee.L",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.L_Routing_10",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Knee_Lower_Support.L",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.L_Routing_11",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.L_Routing_12",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.L_Routing_13",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Shin.L",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.L_Routing_14",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.L_Routing_15",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.L_Routing_16",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ankle_Upper_Support.L",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.L_Routing_17",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.L_Routing_18",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ankle.L",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Foot_Ankle_Support.L",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Foot_Upper.L",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Foot_Fullness.L",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Foot_Sole_Round.L",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Foot_Sole_Edge.L",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Foot_Sole_Inner.L",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Foot_Sole_Center.L",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Arm.R_Socket_Collar",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.R_Routing_00",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Shoulder_Support.R",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.R_Routing_01",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.R_Routing_02",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Shoulder_Transition.R",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.R_Routing_03",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.R_Routing_04",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.R_Routing_05",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Upper_Arm.R",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.R_Routing_06",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.R_Routing_07",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.R_Routing_08",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Elbow_Upper_Support.R",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.R_Routing_09",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Elbow.R",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.R_Routing_10",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Elbow_Lower_Support.R",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.R_Routing_11",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.R_Routing_12",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.R_Routing_13",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Forearm.R",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.R_Routing_14",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.R_Routing_15",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.R_Routing_16",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Wrist_Upper_Support.R",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.R_Routing_17",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Arm.R_Routing_18",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Wrist.R",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Hand.R_Routing_00",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Palm_Heel.R",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Hand.R_Routing_01",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Palm.R",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Hand.R_Routing_02",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Palm_Round_Tip.R",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Hand.R_Routing_03",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Palm_Tip_Support.R",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Hand.R_Routing_04",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Palm_End.R",
+          "vertices": 20,
+          "cycle_edges_present": 20,
+          "pass": true
+        },
+        {
+          "name": "Leg.R_Socket_Collar",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.R_Routing_00",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Hip_Upper_Support.R",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.R_Routing_01",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.R_Routing_02",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Hip_Transition.R",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.R_Routing_03",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.R_Routing_04",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.R_Routing_05",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Thigh.R",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.R_Routing_06",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.R_Routing_07",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.R_Routing_08",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Knee_Upper_Support.R",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.R_Routing_09",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Knee.R",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.R_Routing_10",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Knee_Lower_Support.R",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.R_Routing_11",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.R_Routing_12",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.R_Routing_13",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Shin.R",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.R_Routing_14",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.R_Routing_15",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.R_Routing_16",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ankle_Upper_Support.R",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.R_Routing_17",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Leg.R_Routing_18",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ankle.R",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Foot_Ankle_Support.R",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Foot_Upper.R",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Foot_Fullness.R",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Foot_Sole_Round.R",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Foot_Sole_Edge.R",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Foot_Sole_Inner.R",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Foot_Sole_Center.R",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Tail_Routing_00",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Tail_Base_Support",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Tail_Routing_01",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Tail_Fullness",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Tail_Routing_02",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Tail_Round",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Tail_Routing_03",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Tail_Tip_Support",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Tail_Routing_04",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Tail_End",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        }
+      ],
+      "support_strips": [
+        {
+          "first": "Arm.L_Socket_Collar",
+          "second": "Shoulder_Socket.L",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.L_Routing_00",
+          "second": "Arm.L_Socket_Collar",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.L_Routing_00",
+          "second": "Arm.L_Routing_01",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.L_Routing_01",
+          "second": "Arm.L_Routing_02",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.L_Routing_02",
+          "second": "Arm.L_Routing_03",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.L_Routing_03",
+          "second": "Arm.L_Routing_04",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.L_Routing_04",
+          "second": "Arm.L_Routing_05",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.L_Routing_05",
+          "second": "Arm.L_Routing_06",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.L_Routing_06",
+          "second": "Arm.L_Routing_07",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.L_Routing_07",
+          "second": "Arm.L_Routing_08",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.L_Routing_08",
+          "second": "Arm.L_Routing_09",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.L_Routing_09",
+          "second": "Arm.L_Routing_10",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.L_Routing_10",
+          "second": "Arm.L_Routing_11",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.L_Routing_11",
+          "second": "Arm.L_Routing_12",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.L_Routing_12",
+          "second": "Arm.L_Routing_13",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.L_Routing_13",
+          "second": "Arm.L_Routing_14",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.L_Routing_14",
+          "second": "Arm.L_Routing_15",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.L_Routing_15",
+          "second": "Arm.L_Routing_16",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.L_Routing_16",
+          "second": "Arm.L_Routing_17",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.L_Routing_17",
+          "second": "Arm.L_Routing_18",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.L_Routing_18",
+          "second": "Hand.L_Routing_00",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Hand.L_Routing_00",
+          "second": "Hand.L_Routing_01",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Hand.L_Routing_01",
+          "second": "Hand.L_Routing_02",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Hand.L_Routing_02",
+          "second": "Hand.L_Routing_03",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Hand.L_Routing_03",
+          "second": "Hand.L_Routing_04",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Hip_Socket.L",
+          "second": "Leg.L_Socket_Collar",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.L_Routing_00",
+          "second": "Leg.L_Socket_Collar",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.L_Routing_00",
+          "second": "Leg.L_Routing_01",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.L_Routing_01",
+          "second": "Leg.L_Routing_02",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.L_Routing_02",
+          "second": "Leg.L_Routing_03",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.L_Routing_03",
+          "second": "Leg.L_Routing_04",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.L_Routing_04",
+          "second": "Leg.L_Routing_05",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.L_Routing_05",
+          "second": "Leg.L_Routing_06",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.L_Routing_06",
+          "second": "Leg.L_Routing_07",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.L_Routing_07",
+          "second": "Leg.L_Routing_08",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.L_Routing_08",
+          "second": "Leg.L_Routing_09",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.L_Routing_09",
+          "second": "Leg.L_Routing_10",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.L_Routing_10",
+          "second": "Leg.L_Routing_11",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.L_Routing_11",
+          "second": "Leg.L_Routing_12",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.L_Routing_12",
+          "second": "Leg.L_Routing_13",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.L_Routing_13",
+          "second": "Leg.L_Routing_14",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.L_Routing_14",
+          "second": "Leg.L_Routing_15",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.L_Routing_15",
+          "second": "Leg.L_Routing_16",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.L_Routing_16",
+          "second": "Leg.L_Routing_17",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.L_Routing_17",
+          "second": "Leg.L_Routing_18",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Foot_Ankle_Support.L",
+          "second": "Leg.L_Routing_18",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Foot_Ankle_Support.L",
+          "second": "Foot_Upper.L",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Foot_Fullness.L",
+          "second": "Foot_Upper.L",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Foot_Fullness.L",
+          "second": "Foot_Sole_Round.L",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Foot_Sole_Edge.L",
+          "second": "Foot_Sole_Round.L",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Foot_Sole_Edge.L",
+          "second": "Foot_Sole_Inner.L",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Foot_Sole_Center.L",
+          "second": "Foot_Sole_Inner.L",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Arm.R_Socket_Collar",
+          "second": "Shoulder_Socket.R",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.R_Routing_00",
+          "second": "Arm.R_Socket_Collar",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.R_Routing_00",
+          "second": "Arm.R_Routing_01",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.R_Routing_01",
+          "second": "Arm.R_Routing_02",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.R_Routing_02",
+          "second": "Arm.R_Routing_03",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.R_Routing_03",
+          "second": "Arm.R_Routing_04",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.R_Routing_04",
+          "second": "Arm.R_Routing_05",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.R_Routing_05",
+          "second": "Arm.R_Routing_06",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.R_Routing_06",
+          "second": "Arm.R_Routing_07",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.R_Routing_07",
+          "second": "Arm.R_Routing_08",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.R_Routing_08",
+          "second": "Arm.R_Routing_09",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.R_Routing_09",
+          "second": "Arm.R_Routing_10",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.R_Routing_10",
+          "second": "Arm.R_Routing_11",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.R_Routing_11",
+          "second": "Arm.R_Routing_12",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.R_Routing_12",
+          "second": "Arm.R_Routing_13",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.R_Routing_13",
+          "second": "Arm.R_Routing_14",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.R_Routing_14",
+          "second": "Arm.R_Routing_15",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.R_Routing_15",
+          "second": "Arm.R_Routing_16",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.R_Routing_16",
+          "second": "Arm.R_Routing_17",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.R_Routing_17",
+          "second": "Arm.R_Routing_18",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Arm.R_Routing_18",
+          "second": "Hand.R_Routing_00",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Hand.R_Routing_00",
+          "second": "Hand.R_Routing_01",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Hand.R_Routing_01",
+          "second": "Hand.R_Routing_02",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Hand.R_Routing_02",
+          "second": "Hand.R_Routing_03",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Hand.R_Routing_03",
+          "second": "Hand.R_Routing_04",
+          "bridge_quads": 20,
+          "pass": true
+        },
+        {
+          "first": "Hip_Socket.R",
+          "second": "Leg.R_Socket_Collar",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.R_Routing_00",
+          "second": "Leg.R_Socket_Collar",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.R_Routing_00",
+          "second": "Leg.R_Routing_01",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.R_Routing_01",
+          "second": "Leg.R_Routing_02",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.R_Routing_02",
+          "second": "Leg.R_Routing_03",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.R_Routing_03",
+          "second": "Leg.R_Routing_04",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.R_Routing_04",
+          "second": "Leg.R_Routing_05",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.R_Routing_05",
+          "second": "Leg.R_Routing_06",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.R_Routing_06",
+          "second": "Leg.R_Routing_07",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.R_Routing_07",
+          "second": "Leg.R_Routing_08",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.R_Routing_08",
+          "second": "Leg.R_Routing_09",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.R_Routing_09",
+          "second": "Leg.R_Routing_10",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.R_Routing_10",
+          "second": "Leg.R_Routing_11",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.R_Routing_11",
+          "second": "Leg.R_Routing_12",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.R_Routing_12",
+          "second": "Leg.R_Routing_13",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.R_Routing_13",
+          "second": "Leg.R_Routing_14",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.R_Routing_14",
+          "second": "Leg.R_Routing_15",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.R_Routing_15",
+          "second": "Leg.R_Routing_16",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.R_Routing_16",
+          "second": "Leg.R_Routing_17",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Leg.R_Routing_17",
+          "second": "Leg.R_Routing_18",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Foot_Ankle_Support.R",
+          "second": "Leg.R_Routing_18",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Foot_Ankle_Support.R",
+          "second": "Foot_Upper.R",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Foot_Fullness.R",
+          "second": "Foot_Upper.R",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Foot_Fullness.R",
+          "second": "Foot_Sole_Round.R",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Foot_Sole_Edge.R",
+          "second": "Foot_Sole_Round.R",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Foot_Sole_Edge.R",
+          "second": "Foot_Sole_Inner.R",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Foot_Sole_Center.R",
+          "second": "Foot_Sole_Inner.R",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Tail_Routing_00",
+          "second": "Tail_Socket",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Tail_Routing_00",
+          "second": "Tail_Routing_01",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Tail_Routing_01",
+          "second": "Tail_Routing_02",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Tail_Routing_02",
+          "second": "Tail_Routing_03",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Tail_Routing_03",
+          "second": "Tail_Routing_04",
+          "bridge_quads": 16,
+          "pass": true
+        }
+      ],
+      "joint_ring_paths": [
+        {
+          "first": "Shoulder_Socket.L",
+          "second": "Shoulder_Support.L",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Shoulder_Support.L",
+          "second": "Shoulder_Transition.L",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Shoulder_Transition.L",
+          "second": "Upper_Arm.L",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Upper_Arm.L",
+          "second": "Elbow_Upper_Support.L",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Elbow_Upper_Support.L",
+          "second": "Elbow.L",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Elbow.L",
+          "second": "Elbow_Lower_Support.L",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Elbow_Lower_Support.L",
+          "second": "Forearm.L",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Forearm.L",
+          "second": "Wrist_Upper_Support.L",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Wrist_Upper_Support.L",
+          "second": "Wrist.L",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Wrist.L",
+          "second": "Palm_Heel.L",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Palm_Heel.L",
+          "second": "Palm.L",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Hip_Socket.L",
+          "second": "Hip_Upper_Support.L",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Hip_Upper_Support.L",
+          "second": "Hip_Transition.L",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Hip_Transition.L",
+          "second": "Thigh.L",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Thigh.L",
+          "second": "Knee_Upper_Support.L",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Knee_Upper_Support.L",
+          "second": "Knee.L",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Knee.L",
+          "second": "Knee_Lower_Support.L",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Knee_Lower_Support.L",
+          "second": "Shin.L",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Shin.L",
+          "second": "Ankle_Upper_Support.L",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Ankle_Upper_Support.L",
+          "second": "Ankle.L",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Ankle.L",
+          "second": "Foot_Ankle_Support.L",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Foot_Ankle_Support.L",
+          "second": "Foot_Upper.L",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Shoulder_Socket.R",
+          "second": "Shoulder_Support.R",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Shoulder_Support.R",
+          "second": "Shoulder_Transition.R",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Shoulder_Transition.R",
+          "second": "Upper_Arm.R",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Upper_Arm.R",
+          "second": "Elbow_Upper_Support.R",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Elbow_Upper_Support.R",
+          "second": "Elbow.R",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Elbow.R",
+          "second": "Elbow_Lower_Support.R",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Elbow_Lower_Support.R",
+          "second": "Forearm.R",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Forearm.R",
+          "second": "Wrist_Upper_Support.R",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Wrist_Upper_Support.R",
+          "second": "Wrist.R",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Wrist.R",
+          "second": "Palm_Heel.R",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Palm_Heel.R",
+          "second": "Palm.R",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Hip_Socket.R",
+          "second": "Hip_Upper_Support.R",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Hip_Upper_Support.R",
+          "second": "Hip_Transition.R",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Hip_Transition.R",
+          "second": "Thigh.R",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Thigh.R",
+          "second": "Knee_Upper_Support.R",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Knee_Upper_Support.R",
+          "second": "Knee.R",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Knee.R",
+          "second": "Knee_Lower_Support.R",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Knee_Lower_Support.R",
+          "second": "Shin.R",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Shin.R",
+          "second": "Ankle_Upper_Support.R",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Ankle_Upper_Support.R",
+          "second": "Ankle.R",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Ankle.R",
+          "second": "Foot_Ankle_Support.R",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Foot_Ankle_Support.R",
+          "second": "Foot_Upper.R",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Tail_Socket",
+          "second": "Tail_Base_Support",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Tail_Base_Support",
+          "second": "Tail_Fullness",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        }
+      ],
+      "closed_muzzle_policy": null,
+      "pass": true
+    },
+    {
+      "pose": "seated",
+      "object": "Head_Connected_Facial_Cage.001",
+      "loop_count": 35,
+      "cycles": [
+        {
+          "name": "Muzzle_Socket",
+          "vertices": 28,
+          "cycle_edges_present": 28,
+          "pass": true
+        },
+        {
+          "name": "Ear_Socket.R",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ear_Socket.L",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ear.L_Socket_Collar",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ear.L_Routing_00",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ear_Base_Support.L",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ear.L_Routing_01",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ear_Lower_Round.L",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ear.L_Routing_02",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ear_Fullness.L",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ear.L_Routing_03",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ear_Upper_Round.L",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ear.L_Routing_04",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ear_Tip_Support.L",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ear.L_Routing_05",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ear_End.L",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ear.R_Socket_Collar",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ear.R_Routing_00",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ear_Base_Support.R",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ear.R_Routing_01",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ear_Lower_Round.R",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ear.R_Routing_02",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ear_Fullness.R",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ear.R_Routing_03",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ear_Upper_Round.R",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ear.R_Routing_04",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ear_Tip_Support.R",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ear.R_Routing_05",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Ear_End.R",
+          "vertices": 16,
+          "cycle_edges_present": 16,
+          "pass": true
+        },
+        {
+          "name": "Muzzle_Outer",
+          "vertices": 28,
+          "cycle_edges_present": 28,
+          "pass": true
+        },
+        {
+          "name": "Muzzle_Edge_Support",
+          "vertices": 28,
+          "cycle_edges_present": 28,
+          "pass": true
+        },
+        {
+          "name": "Muzzle_Pad",
+          "vertices": 28,
+          "cycle_edges_present": 28,
+          "pass": true
+        },
+        {
+          "name": "Muzzle_Pad_Inner",
+          "vertices": 28,
+          "cycle_edges_present": 28,
+          "pass": true
+        },
+        {
+          "name": "Muzzle_Front",
+          "vertices": 28,
+          "cycle_edges_present": 28,
+          "pass": true
+        },
+        {
+          "name": "Muzzle_Center_Support",
+          "vertices": 28,
+          "cycle_edges_present": 28,
+          "pass": true
+        }
+      ],
+      "support_strips": [
+        {
+          "first": "Ear.L_Socket_Collar",
+          "second": "Ear_Socket.L",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Ear.L_Routing_00",
+          "second": "Ear.L_Socket_Collar",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Ear.L_Routing_00",
+          "second": "Ear.L_Routing_01",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Ear.L_Routing_01",
+          "second": "Ear.L_Routing_02",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Ear.L_Routing_02",
+          "second": "Ear.L_Routing_03",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Ear.L_Routing_03",
+          "second": "Ear.L_Routing_04",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Ear.L_Routing_04",
+          "second": "Ear.L_Routing_05",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Ear.R_Socket_Collar",
+          "second": "Ear_Socket.R",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Ear.R_Routing_00",
+          "second": "Ear.R_Socket_Collar",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Ear.R_Routing_00",
+          "second": "Ear.R_Routing_01",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Ear.R_Routing_01",
+          "second": "Ear.R_Routing_02",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Ear.R_Routing_02",
+          "second": "Ear.R_Routing_03",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Ear.R_Routing_03",
+          "second": "Ear.R_Routing_04",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Ear.R_Routing_04",
+          "second": "Ear.R_Routing_05",
+          "bridge_quads": 16,
+          "pass": true
+        },
+        {
+          "first": "Muzzle_Outer",
+          "second": "Muzzle_Socket",
+          "bridge_quads": 28,
+          "pass": true
+        },
+        {
+          "first": "Muzzle_Edge_Support",
+          "second": "Muzzle_Outer",
+          "bridge_quads": 28,
+          "pass": true
+        },
+        {
+          "first": "Muzzle_Edge_Support",
+          "second": "Muzzle_Pad",
+          "bridge_quads": 28,
+          "pass": true
+        },
+        {
+          "first": "Muzzle_Pad",
+          "second": "Muzzle_Pad_Inner",
+          "bridge_quads": 28,
+          "pass": true
+        },
+        {
+          "first": "Muzzle_Front",
+          "second": "Muzzle_Pad_Inner",
+          "bridge_quads": 28,
+          "pass": true
+        },
+        {
+          "first": "Muzzle_Center_Support",
+          "second": "Muzzle_Front",
+          "bridge_quads": 28,
+          "pass": true
+        }
+      ],
+      "joint_ring_paths": [
+        {
+          "first": "Muzzle_Socket",
+          "second": "Muzzle_Outer",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Muzzle_Outer",
+          "second": "Muzzle_Edge_Support",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Muzzle_Edge_Support",
+          "second": "Muzzle_Pad",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Ear_Socket.L",
+          "second": "Ear_Base_Support.L",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Ear_Base_Support.L",
+          "second": "Ear_Lower_Round.L",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Ear_Lower_Round.L",
+          "second": "Ear_Fullness.L",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Ear_Socket.R",
+          "second": "Ear_Base_Support.R",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Ear_Base_Support.R",
+          "second": "Ear_Lower_Round.R",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        },
+        {
+          "first": "Ear_Lower_Round.R",
+          "second": "Ear_Fullness.R",
+          "connected_by_complete_quad_strips": true,
+          "pass": true
+        }
+      ],
+      "closed_muzzle_policy": {
+        "user_direction": "Closed cream muzzle and nose; no visible mouth opening or interior",
+        "assigned_regions": [
+          "ear.L",
+          "ear.R",
+          "head",
+          "muzzle"
+        ],
+        "forbidden_assigned_regions": [],
+        "forbidden_lip_cavity_loops": [],
+        "assigned_dark_mouth_materials": [],
+        "cavity_depth_metadata": 0.0,
+        "hidden_emitter_socket_allowed": true,
+        "pass": true
+      },
+      "pass": true
+    }
+  ],
+  "pose_graph_match": true
+}

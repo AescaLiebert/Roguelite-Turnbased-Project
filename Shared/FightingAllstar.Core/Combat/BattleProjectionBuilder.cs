@@ -50,6 +50,7 @@ namespace FightingAllstar.Core.Combat
         {
             var view = new BattleTeamView { ElementalReactionsEnabled = team?.ElementalReactionsEnabled ?? false };
             if (team == null) return view;
+            var activeTaunter = CardTargetingSystem.GetActiveTaunter(team);
             if (team.Fighters != null)
                 foreach (var fighter in team.Fighters)
                 {
@@ -68,8 +69,9 @@ namespace FightingAllstar.Core.Combat
                         Shield = fighter.Shield,
                         PowerGauge = fighter.PowerGauge,
                         PowerGaugeRemainderBp = fighter.PowerGaugeRemainderBp,
-                        EvadesAttacks = fighter.Statuses.Instances.Exists(s => s.Recipe?.EvadeAttacks == true),
+                        EvadesAttacks = CombatPolicySystem.IsDamageImmune(fighter) || fighter.Statuses.Instances.Exists(s => s.Recipe?.EvadeAttacks == true),
                         HasTaunt = fighter.Statuses.Instances.Exists(s => s.Recipe?.HasTaunt == true),
+                        IsActiveTaunt = fighter == activeTaunter,
                         DebuffImmune = fighter.Statuses.Instances.Exists(s => s.Recipe?.DebuffImmunity == true),
                         FreezeImmune = StatusSystem.IsFreezeRecoveryActive(fighter) || StatusSystem.IsFrozen(fighter) || fighter.Statuses.Instances.Exists(s =>
                             s.Recipe?.DebuffImmunity == true || s.Recipe?.ImmuneStatusTags?.Contains("status.freeze") == true)
@@ -175,6 +177,7 @@ namespace FightingAllstar.Core.Combat
                 WasCritical = battleEvent.WasCritical,
                 WasBlocked = battleEvent.WasBlocked,
                 WasEndured = battleEvent.WasEndured,
+                WasDamageImmune = battleEvent.WasDamageImmune,
                 Message = battleEvent.Message
             };
         }

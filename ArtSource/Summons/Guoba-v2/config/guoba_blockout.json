@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "stage": "01-reference-and-02-clay-blockout",
+  "asset": "Guoba-v2",
+  "blender_version": "5.1.1",
+  "budget_triangles": 1500000,
+  "nominal_standing_height_m": 1.8,
+  "scale_status": "Starting value for presentation, not a measured canonical height. Confirm against the project gameplay camera before export.",
+  "radial_segments": 32,
+  "subdivision_levels": 2,
+  "render": {"resolution": 896, "samples": 48, "transparent": true},
+  "clay": {"color_srgb": [0.72, 0.68, 0.61], "roughness": 0.9},
+  "head": {
+    "width": 1.14,
+    "depth": 0.86,
+    "height": 0.98,
+    "cheek_fullness": 1.0,
+    "front_flattening": 0.88,
+    "muzzle_width": 0.44,
+    "muzzle_height": 0.23,
+    "muzzle_projection": 0.12,
+    "muzzle_depth": 0.11,
+    "ear_diameter": 0.34,
+    "ear_thickness": 0.15,
+    "ear_spread": 0.40,
+    "eye_spacing": 0.50
+  },
+  "body": {"width": 1.10, "depth": 0.81, "height": 1.10, "belly_fullness": 1.0},
+  "limbs": {"arm_length": 0.66, "arm_width": 0.30, "hand_width": 0.30, "foot_width": 0.44, "foot_length": 0.58, "foot_height": 0.30, "leg_length": 0.35},
+  "tail": {"width": 0.27, "depth": 0.27, "height": 0.26},
+  "chili": {"length": 1.50, "girth": 0.28, "curve": 0.16, "hand_attachment_x": 0.32},
+  "poses": {
+    "neutral": {"body_center": [0.0, 0.025, 0.91], "head_center": [0.0, -0.015, 1.70], "belly_compression": 1.0, "feet_spread": 0.31, "foot_pitch_degrees": 0, "arm_reach_forward": 0.0},
+    "seated": {"body_center": [0.0, 0.025, 0.58], "head_center": [0.0, -0.015, 1.34], "belly_compression": 0.94, "feet_spread": 0.43, "foot_pitch_degrees": -62, "arm_reach_forward": 0.28}
+  },
+  "parameter_policy": "All dimensions and pose coordinates are starting values, not extracted game data. Compare clay silhouettes and landmarks against same-pose references; adjust width/depth/height independently rather than adding subdivisions to fix a proportion error.",
+  "scope": {"textures": false, "toon_shader": false, "sculpt_detail": false, "production_topology": false, "rig": false, "animation": false, "unity_import": false}
+}

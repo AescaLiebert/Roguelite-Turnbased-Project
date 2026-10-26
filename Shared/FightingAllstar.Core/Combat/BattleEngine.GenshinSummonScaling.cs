@@ -16,11 +16,18 @@ namespace FightingAllstar.Core.Combat
             // First hit occurs after BeforeAction grants. Further targets/hits use the same receipt,
             // so Geo hits that grant new layers cannot increase this action's coefficient midway.
             var stacks = StatusSystem.Count(actor, recipeId: effect.SourceStackRecipeId);
-            var bonus = new BigInteger(Math.Max(0, stacks)) * effect.SourceStackDamageBp;
-            if (effect.SourceStackDotScaleBp > 0)
-                bonus = bonus * Math.Max(0, StatusSystem.GetExplicitFamilyDamageDealtBp(actor, DamageFamily.DamageOverTime)) *
-                    effect.SourceStackDotScaleBp / 100_000_000;
-            var coefficient = (int)BigInteger.Max(0, BigInteger.Min(int.MaxValue, effect.CoefficientBp + bonus));
+            // The layers form a multiplier on the authored card coefficient. DOT Dealt scales
+            // that layer multiplier from a 1.0 baseline, so 0% DOT keeps the full per-layer value.
+            const int basis = 10000;
+            var dotScaleBp = Math.Max(0, effect.SourceStackDotScaleBp);
+            var dotDealtBp = dotScaleBp > 0
+                ? Math.Max(0, StatusSystem.GetExplicitFamilyDamageDealtBp(actor, DamageFamily.DamageOverTime))
+                : 0;
+            var multiplierDenominator = new BigInteger(basis) * basis * basis;
+            var dotMultiplierNumerator = (BigInteger)basis * basis + (BigInteger)dotDealtBp * dotScaleBp;
+            var stackBonusNumerator = new BigInteger(Math.Max(0, stacks)) * effect.SourceStackDamageBp * dotMultiplierNumerator;
+            var coefficient = (int)BigInteger.Max(0, BigInteger.Min(int.MaxValue,
+                (BigInteger)effect.CoefficientBp * (multiplierDenominator + stackBonusNumerator) / multiplierDenominator));
             if (resolution != null) resolution.Elemental.ConsumedStackCounts[cacheKey] = coefficient;
             return coefficient;
         }
@@ -35,7 +42,7 @@ namespace FightingAllstar.Core.Combat
             var count = 0;
             foreach (var snapshot in removed) count += snapshot.RemovedLayers;
             AddEvent(state, BattleEventKind.StatusRemoved, actor.Id, actor.Id, cardId, count,
-                "Source status layers consumed: " + effect.SourceStackRecipeId);
+                "Stack Consumed");
             state.Events[state.Events.Count - 1].StatusesAfter = actor.Statuses.Instances.ConvertAll(status => status.Clone());
             CharacterPassiveRuntime.NotifyStatusRemoved(state, actor, actor, removed, cardId, true);
             CharacterPassiveRuntime.Refresh(state);

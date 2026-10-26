@@ -32,6 +32,7 @@ namespace FightingAllstar.Core.Combat
             var source = display.Player.FindFighter(item.SourceId) ?? display.Opponent.FindFighter(item.SourceId);
             var target = display.Player.FindFighter(item.TargetId) ?? display.Opponent.FindFighter(item.TargetId);
             var team = source == null ? null : display.Team(source.Side);
+            var oldMaximum = target == null ? 0 : System.Math.Max(1, StatusSystem.GetEffectiveStats(target).MaxHealth);
             ApplyEntityFact(display, item);
             ApplyQueueProgress(display.Execution, item);
             if (target != null && item.ElementStatusesAfter != null)
@@ -102,6 +103,8 @@ namespace FightingAllstar.Core.Combat
                     { survivor.Rank = item.Amount; if (item.Card != null) { survivor.Category = item.Card.Category; survivor.EffectCategory = item.Card.EffectCategory; survivor.TargetScope = item.Card.TargetScope; } }
                     break;
                 case BattleEventKind.DamageApplied:
+                    if (item.Amount > 0 && item.DamageOrigin == ElementalDamageOrigin.Card)
+                        TurnLedger.RecordAttackContact(display, source, item.TargetId, item.RootActionId ?? item.CardId);
                     if (target != null)
                     {
                         target.Health = item.HealthAfter;
@@ -197,6 +200,10 @@ namespace FightingAllstar.Core.Combat
                     }
                     break;
             }
+            if (target != null && (item.Kind == BattleEventKind.StatusApplied ||
+                item.Kind == BattleEventKind.StatusRemoved || item.Kind == BattleEventKind.StatusesChanged ||
+                item.Kind == BattleEventKind.DamageApplied && item.StatusesAfter != null))
+                StatusSystem.RescaleCurrentHealthForMaxHealthChange(target, oldMaximum);
         }
 
         private static void ApplyEntityFact(BattleState display, BattleEvent item)

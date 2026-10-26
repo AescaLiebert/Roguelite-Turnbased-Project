@@ -42,6 +42,8 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             foreach (var element in ownership) assetActions.Add(element);
             var editor = new VisualElement(); editor.AddToClassList("studio-ability-editor"); _host.Add(editor);
 
+            if (ultimate) BuildUltimateLevelDuplication(editor, character, tier);
+
             if (!ultimate && skill == null) { Body(editor, "Missing skill slot.", "studio-error"); return; }
             if ((ultimate && tier == null) || (!ultimate && rank == null))
             {
@@ -239,7 +241,8 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
         }
 
         private string AbilityEffectSummary(EffectOperationDefinition effect)
-            => effect?.DamageRecipe != null ? Humanize(effect.DamageRecipe.Family.ToString()) + " damage · " + CardDescriptionText.TargetName(effect.Target) :
+            => effect?.Kind == EffectKind.ExecuteCommand ? "Current hit · " + Humanize(effect.Command?.Kind.ToString()) :
+                effect?.DamageRecipe != null ? Humanize(effect.DamageRecipe.Family.ToString()) + " damage · " + CardDescriptionText.TargetName(effect.Target) :
                 effect?.Kind == EffectKind.Damage ? "Damage · " + CardDescriptionText.TargetName(_kitAbilityRootTarget) : EffectSummary(effect);
 
         private void BuildAbilityDamageSettings(VisualElement parent, DamageAttackDefinition attack, EffectTargetScope target, string scope,
@@ -270,11 +273,22 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
 
         private void DrawAbilityFlow(VisualElement parent, EffectDefinition root, string path)
         {
+            KitFold(parent, "Conditional targeting", path + ".targeting", p => {
+                foreach (var rule in root.TargetingRules.ToArray())
+                {
+                    var box = Node(p, "Ignore Taunt");
+                    Body(box, "Owner/roster conditions are checked before choosing a target and again when this card resolves. Other cards keep their own targeting rules.", "studio-subtle");
+                    DrawAbilityConditions(box, rule.Conditions, path + ".targeting." + rule.Id);
+                    Button(box, "Remove targeting rule", () => Edit("Remove targeting rule", () => root.TargetingRules.Remove(rule), true));
+                }
+                Button(p, "+ Ignore Taunt rule", () => Edit("Add targeting rule", () => root.TargetingRules.Add(
+                    new CardTargetingRuleDefinition { Id = "targeting." + Guid.NewGuid().ToString("N") }), true));
+            });
             var tools = Row(parent);
             Button(tools, "Collapse all actions", () => rootVisualElement.Query<Foldout>(className: "studio-ability-action-fold").ForEach(f => f.value = false));
             Button(tools, "Expand all actions", () => rootVisualElement.Query<Foldout>(className: "studio-ability-action-fold").ForEach(f => f.value = true));
             var flow = new VisualElement { name = "studio-kit-action-flow" }; flow.AddToClassList("studio-ability-flow"); parent.Add(flow);
-            var preTimings = new[] { CardEffectTiming.BeforeAction, CardEffectTiming.Damaging };
+            var preTimings = new[] { CardEffectTiming.BeforeAction, CardEffectTiming.Damaging, CardEffectTiming.BeforeDamage };
             foreach (var timing in preTimings)
                 if (root.Sequence != null) foreach (var step in root.Sequence.Where(s => s != null && s.Timing == timing)) DrawAbilityFlowStep(flow, root, step, path);
             var primary = AbilityFlowNode(flow, "MAIN ACTION", "studio-ability-flow-main", path + ".main", root); primary.name = "studio-kit-primary";
@@ -282,16 +296,23 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             foreach (var timing in new[] { CardEffectTiming.AfterDamage, CardEffectTiming.AfterAction })
                 if (root.Sequence != null) foreach (var step in root.Sequence.Where(s => s != null && s.Timing == timing)) DrawAbilityFlowStep(flow, root, step, path);
             var add = Node(parent, "ADD ACTION"); add.AddToClassList("studio-ability-add-action");
-            var kind = new EnumField("Action", EffectKind.ApplyStatus); add.Add(kind);
-            var newTiming = new EnumField("Run", CardEffectTiming.AfterAction); add.Add(newTiming);
+            var kind = new PopupField<string>("Action", Enum.GetValues(typeof(EffectKind)).Cast<EffectKind>()
+                .Where(k => k != EffectKind.ExecuteCommand).Select(k => k.ToString()).ToList(), EffectKind.ApplyStatus.ToString()); add.Add(kind);
+            var newTiming = new PopupField<string>("Run", Enum.GetValues(typeof(CardEffectTiming)).Cast<CardEffectTiming>()
+                .Where(t => t != CardEffectTiming.BeforeDamage).Select(t => t.ToString()).ToList(), CardEffectTiming.AfterAction.ToString()); add.Add(newTiming);
             Button(add, "+ Add action", () => Edit("Add action", () => {
                 if (root.Sequence == null) root.Sequence = new List<CardEffectStep>();
-                var operation = CreateVariantOperation((EffectKind)kind.value);
+                var operation = CreateVariantOperation((EffectKind)Enum.Parse(typeof(EffectKind), kind.value));
                 if (operation.Kind == EffectKind.Damage) operation.DamageRecipe = new DamageEffectRecipe { Family = DamageFamily.Additional, CannotCrit = true, CannotBlock = true };
-                root.Sequence.Add(new CardEffectStep { Timing = (CardEffectTiming)newTiming.value, Effect = operation });
+                root.Sequence.Add(new CardEffectStep { Timing = (CardEffectTiming)Enum.Parse(typeof(CardEffectTiming), newTiming.value), Effect = operation });
             }, true)).name = "studio-kit-add-step";
+            Button(add, "+ Conditional hit command", () => Edit("Add ability hit command", () => root.Sequence.Add(new CardEffectStep {
+                Timing = CardEffectTiming.BeforeDamage, Effect = new EffectStepDefinition {
+                    Id = "command." + Guid.NewGuid().ToString("N"), Kind = EffectKind.ExecuteCommand,
+                    Command = new PassiveCommandDefinition { Kind = PassiveCommandKind.IncreaseCurrentDamageDealtPercent, Amount = 0 } }
+            }), true)).name = "studio-kit-add-hit-command";
             KitFold(parent, "Advanced card rules", path + ".advanced", p => KitMembers(p, root, path, 0,
-                "Sequence", "Attack", "Kind", "Target", "Scaling", "ScalingStat", "CoefficientBp", "Magnitude", "Family", "DamageElement", "KeywordId", "StatusRecipe", "StatTransfer", "StatusStackCount", "StatusApplyChanceBp", "StatusDurationOverride", "HealValue", "HealCoefficientBp", "HealScalingStat", "PowerGaugeAmount", "Conditions"));
+                "Sequence", "TargetingRules", "Command", "Attack", "Kind", "Target", "Scaling", "ScalingStat", "CoefficientBp", "Magnitude", "Family", "DamageElement", "KeywordId", "StatusRecipe", "StatTransfer", "StatusStackCount", "StatusApplyChanceBp", "StatusDurationOverride", "HealValue", "HealCoefficientBp", "HealScalingStat", "PowerGaugeAmount", "Conditions"));
         }
 
         private VisualElement AbilityFlowNode(VisualElement parent, string title, string tone, string key, EffectOperationDefinition effect)
@@ -309,7 +330,11 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             var index = root.Sequence.IndexOf(step);
             var node = AbilityFlowNode(parent, Humanize(step.Timing.ToString()).ToUpperInvariant(), "studio-ability-flow-followup", path + ".step" + (step.Effect?.Id ?? index.ToString()), step.Effect);
             node.name = "studio-kit-step-" + index;
-            EnumControl(node, "Run", step.Timing, v => step.Timing = (CardEffectTiming)v, true);
+            if (step.Effect?.Kind == EffectKind.ExecuteCommand)
+                Body(node, "Before each damage calculation · owned by this ability", "studio-subtle");
+            else ChoiceControl(node, "Run", Enum.GetValues(typeof(CardEffectTiming)).Cast<CardEffectTiming>()
+                .Where(t => t != CardEffectTiming.BeforeDamage).Select(t => t.ToString()).ToList(), step.Timing.ToString(),
+                v => step.Timing = (CardEffectTiming)Enum.Parse(typeof(CardEffectTiming), v), true);
             DrawAbilityOperation(node, step.Effect, path + ".step" + index, false);
             var controls = Row(node);
             var previous = Button(controls, "↑ Earlier", () => MoveAbilityStep(root, step, -1));
@@ -331,9 +356,16 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
         private void DrawAbilityOperation(VisualElement parent, EffectOperationDefinition effect, string path, bool primary)
         {
             if (effect == null) { Body(parent, "Missing action.", "studio-error"); return; }
+            if (effect.Kind == EffectKind.ExecuteCommand)
+            {
+                DrawAbilityConditions(parent, effect.Conditions, path + ".conditions");
+                DrawCommand(parent, new StudioActionNode { Id = path, Command = effect.Command }, true, true, PassiveEventKind.BeforeDamage);
+                return;
+            }
             KitLiveLabel(parent, () => AbilityEffectSummary(effect), "studio-ability-action-summary");
-            EnumControl(parent, "Action", effect.Kind, v => {
-                effect.Kind = (EffectKind)v;
+            ChoiceControl(parent, "Action", Enum.GetValues(typeof(EffectKind)).Cast<EffectKind>()
+                .Where(k => k != EffectKind.ExecuteCommand).Select(k => k.ToString()).ToList(), effect.Kind.ToString(), v => {
+                effect.Kind = (EffectKind)Enum.Parse(typeof(EffectKind), v);
                 if (effect.Kind != EffectKind.Damage) effect.DamageRecipe = null;
                 if (effect.Kind == EffectKind.ApplyStatus && effect.StatusRecipe == null) effect.StatusRecipe = NewVariantStatus();
                 if (effect.Kind == EffectKind.TransferStats && effect.StatTransfer == null) effect.StatTransfer = new StatTransferRecipeDefinition();
@@ -343,7 +375,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 if (effect.DamageRecipe == null)
                 {
                     Button(parent, "Configure follow-up packet", () => Edit("Configure follow-up packet", () => effect.DamageRecipe = new DamageEffectRecipe {
-                        Family = effect.Family, Scaling = effect.Scaling, ScalingStat = effect.ScalingStat,
+                        Family = effect.Family, Scaling = effect.Scaling, ScalingStat = effect.ScalingStat, DamageElement = effect.DamageElement,
                         CoefficientBp = effect.CoefficientBp, FixedAmount = effect.Magnitude, Profile = effect.DamageProfile?.Clone() }, true));
                     DrawAbilityConditions(parent, effect.Conditions, path + ".conditions");
                     return;
@@ -407,6 +439,8 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                     EnumControl(parent, "Recover from", effect.HealValue.Source, v => effect.HealValue.Source = (EffectValueSource)v, true);
                     BasisPointPercentControl(parent, "Recovery (%)", effect.HealValue.CoefficientBp, v => effect.HealValue.CoefficientBp = v);
                     IntControl(parent, "Fixed recovery", effect.HealValue.FixedAmount, v => effect.HealValue.FixedAmount = v);
+                    EnumControl(parent, "Add source stat", effect.HealValue.AdditiveSourceStat, v => effect.HealValue.AdditiveSourceStat = (StatId)v);
+                    BasisPointPercentControl(parent, "Added source stat (%)", effect.HealValue.AdditiveSourceStatCoefficientBp, v => effect.HealValue.AdditiveSourceStatCoefficientBp = v);
                 }
                 else
                 {
@@ -429,10 +463,18 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
         }
 
         private void DrawAbilityAdvancedDamage(VisualElement parent, EffectOperationDefinition effect, string path)
-            => KitFold(parent, "Advanced damage rules", path + ".advanced", p => DrawStatusFields(p, effect, path,
+        {
+            KitFold(parent, "Owner stacks · damage & consumption", path + ".source-stacks", p => {
+                TextControl(p, "Source status recipe", effect.SourceStackRecipeId, v => effect.SourceStackRecipeId = v);
+                BasisPointPercentControl(p, "Added damage per stack (%)", effect.SourceStackDamageBp, v => effect.SourceStackDamageBp = v);
+                BasisPointPercentControl(p, "DOT Dealt scaling (%) · 0 = disabled", effect.SourceStackDotScaleBp, v => effect.SourceStackDotScaleBp = v);
+                ToggleControl(p, "Consume all source stacks after action", effect.ConsumeSourceStacks, v => effect.ConsumeSourceStacks = v);
+                Body(p, "Damage coefficient = base + (snapshot stacks × per-stack coefficient × explicit DOT Dealt × DOT scaling). Only the stack bonus uses DOT scaling. Stacks are snapshotted after Before Action; consumption includes stacks gained during the action.", "studio-subtle");
+            });
+            KitFold(parent, "Advanced damage rules", path + ".advanced", p => DrawStatusFields(p, effect, path,
                 "Explosion", "KeywordFactorBp", "ConsumeTargetRecipeId", "DamagePerConsumedStackBp",
-                "SourceStackRecipeId", "SourceStackDamageBp", "SourceStackDotScaleBp", "ConsumeSourceStacks",
                 "OnKillSelfHealMaxHealthBp", "ElementalApplication"));
+        }
 
         private void DrawAbilityStatusBasics(VisualElement parent, StatusRecipeDefinition status, string path)
         {
@@ -456,10 +498,12 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
         {
             var behavior = status.Behavior;
             var stance = (behavior & StatusBehavior.Stance) != 0;
+            KitFold(parent, "Damage infusion", path + ".infusion", p =>
+                EnumControl(p, "Infuse owned damage with", status.DamageInfusionElement, v => status.DamageInfusionElement = (ElementId)v));
             if ((behavior & StatusBehavior.Stat) != 0 || stance)
                 KitFold(parent, "Stat & damage modifiers", path + ".modifiers", p => {
                     DrawStatusModifiers(p, status.Modifiers, path);
-                    DrawStatusFields(p, status, path, "ElementalModifiers", "PhysicalDamageReceivedBp");
+                    DrawStatusFields(p, status, path, "ElementalModifiers", "PhysicalDamageReceivedBp", "PhysicalDamageDealtBp");
                 });
             if ((behavior & StatusBehavior.DamageOverTime) != 0)
                 KitFold(parent, "Damage over time", path + ".dot", p => DrawStatusFields(p, status, path, "PeriodicDamage"));
@@ -474,7 +518,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 KitFold(parent, "Disable cards", path + ".disable", p => DrawStatusFields(p, status, path, "DisableMask"));
             if (!stance)
                 KitFold(parent, "Protection & immunity", path + ".immunity", p => DrawStatusFields(p, status, path,
-                    "DebuffImmunity", "AdditionalDamageImmunity"));
+                    "DebuffImmunity", "AdditionalDamageImmunity", "DamageImmunity", "CardDisableImmunityMask"));
             if (stance)
                 DrawStanceSettings(parent, status, path, status.HasTaunt, v => {
                     status.Taunt = false;
@@ -511,6 +555,17 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                     (modifier.ResolvedTarget == ModifierTarget.Stat && modifier.ResolvedStat >= StatId.Pierce);
                 if (percentage) BasisPointPercentControl(box, "Amount (%)", modifier.Amount, v => modifier.Amount = v);
                 else IntControl(box, "Amount", modifier.Amount, v => modifier.Amount = v);
+                if (modifier.ResolvedTarget == ModifierTarget.Stat && modifier.ResolvedStat != StatId.MaxHealth)
+                    BasisPointPercentControl(box, "Missing HP per unit (0 = constant)", modifier.MissingHealthStepBp,
+                        v => modifier.MissingHealthStepBp = v);
+                if (modifier.ResolvedTarget == ModifierTarget.Stat && modifier.ResolvedOperation == ModifierOperation.Flat)
+                {
+                    EnumControl(box, "Added source stat", modifier.AdditiveSourceStat, v => modifier.AdditiveSourceStat = (StatId)v, true);
+                    BasisPointPercentControl(box, "Added source stat (%)", modifier.AdditiveSourceStatCoefficientBp,
+                        v => modifier.AdditiveSourceStatCoefficientBp = v);
+                    if (modifier.AdditiveSourceStatCoefficientBp != 0)
+                        Body(box, "Adds this percentage of the caster's stat captured when the status is applied.", "studio-subtle");
+                }
                 DrawReductionStageHelp(box, modifier.ResolvedTarget);
                 KitFold(box, "Advanced modifier", path + ".modifier" + modifiers.IndexOf(modifier), p => KitMembers(p, modifier, path, 0));
                 Button(box, "Remove modifier", () => Edit("Remove status modifier", () => modifiers.Remove(modifier), true));

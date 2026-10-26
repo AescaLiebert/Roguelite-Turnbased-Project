@@ -14,6 +14,16 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
         private void DrawEventFilters(VisualElement parent, StudioRule rule)
         {
             var s = rule.Settings;
+            if (rule.Trigger == PassiveEventKind.EntityHit)
+                TextControl(parent, "Required entity definition ID", s.RequiredEntityDefinitionId, v => s.RequiredEntityDefinitionId = v);
+            if (rule.Trigger == PassiveEventKind.ElementalReactionTriggered)
+                EnumControl(parent, "Required reaction element · None = any", s.RequiredReactionElement, v => s.RequiredReactionElement = (ElementId)v);
+            if (rule.Trigger == PassiveEventKind.DamageResolved)
+            {
+                EnumControl(parent, "Required damage element · None = any", s.RequiredDamageElement, v => s.RequiredDamageElement = (ElementId)v);
+                ToggleControl(parent, "Filter damage origin", s.FilterDamageOrigin, v => s.FilterDamageOrigin = v, true);
+                if (s.FilterDamageOrigin) EnumControl(parent, "Damage origin", s.DamageOrigin, v => s.DamageOrigin = (ElementalDamageOrigin)v);
+            }
             ToggleControl(parent, "Own team turn only", s.OwnTeamTurnOnly, v => s.OwnTeamTurnOnly = v);
             ToggleControl(parent, "Card origin only", s.CardOriginOnly, v => s.CardOriginOnly = v);
             if (rule.RuntimeVersion == 1) ToggleControl(parent, "Allow reaction-origin facts", s.AllowReactionOrigin, v => s.AllowReactionOrigin = v);
@@ -23,7 +33,10 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 if (rule.Trigger != PassiveEventKind.BeforeDamage)
                 {
                 if (rule.Trigger == PassiveEventKind.DamageResolved)
+                {
                     EnumControl(parent, "Damage timing", s.DamageTiming, v => s.DamageTiming = (PassiveDamageTiming)v);
+                    Body(parent, "After Action resolves completed damage totals. Set maximum activations to 1 per Root Action Target to count each enemy hit once, regardless of hit count or damage packets. On Contact reacts between hits. Final Hit uses the completed target's damage total.", "studio-subtle");
+                }
                 ToggleControl(parent, "Critical required", s.RequireCritical, v => s.RequireCritical = v);
                 ToggleControl(parent, "Blocked required", s.RequireBlocked, v => s.RequireBlocked = v);
                 }
@@ -88,18 +101,23 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 var actionOutcome = node.Kind == EffectConditionKind.ActionHitAttributeAdvantage;
                 if (actionOutcome) Body(parent, "True after this action lands damage against an attribute-advantage target. Remains available to self-targeted after-action effects.", "studio-subtle");
                 else EnumControl(parent, "Subject", node.Subject, v => { node.Subject = (ConditionSubject)v; apply?.Invoke(); });
-                if (node.Kind != EffectConditionKind.Always && !actionOutcome)
+                if (node.Kind != EffectConditionKind.Always && node.Kind != EffectConditionKind.TargetHasShield &&
+                    node.Kind != EffectConditionKind.TargetHasElementalAura &&
+                    node.Kind != EffectConditionKind.ActorAttackedTargetEarlierThisTurn && !actionOutcome)
                 {
                     IntControl(parent, IsHealthCondition(node.Kind) ? "Threshold (basis points)" : "Threshold (count)", node.Threshold, v => { node.Threshold = v; apply?.Invoke(); });
                     if (apply == null) ParameterBinding(parent, "Threshold source", node.ThresholdParameterId, IsHealthCondition(node.Kind) ? StudioParameterUnit.BasisPoints : StudioParameterUnit.Integer, v => node.ThresholdParameterId = v);
                 }
                 if (node.Kind == EffectConditionKind.SourceHasStatusTag || node.Kind == EffectConditionKind.TargetHasStatusTag) TextControl(parent, "Status tag", node.Tag, v => { node.Tag = v; apply?.Invoke(); });
+                if (node.Kind == EffectConditionKind.TargetHasElementalAura)
+                    ChoiceControl(parent, "Elemental aura", new List<string> { "Pyro", "Hydro", "Electro", "Cryo", "Dendro" },
+                        string.IsNullOrEmpty(node.StringValue) ? "Electro" : node.StringValue, v => { node.StringValue = v; apply?.Invoke(); });
                 if (node.Kind == EffectConditionKind.TargetHasRecipe || node.Kind == EffectConditionKind.TargetHasRecipeFromEffectOwner || node.Kind == EffectConditionKind.RemovedLayersAtLeast)
                     StatusPicker(parent, "Status", node.RecipeId, v => { node.RecipeId = v; apply?.Invoke(); });
                 if (node.Kind == EffectConditionKind.CounterAtLeast || node.Kind == EffectConditionKind.ResourceEnteredAtLeast || node.Kind == EffectConditionKind.ResourceExitedBelow)
                     ResourcePicker(parent, "Resource", node.StringValue, v => { node.StringValue = v; apply?.Invoke(); });
                 if (apply == null && node.Kind == EffectConditionKind.BindingValueAtLeast) BindingPicker(parent, "Value binding", node.Id, node.StringValue, false, v => { node.StringValue = v; apply?.Invoke(); });
-                if (node.Kind == EffectConditionKind.TargetAttributeIs || node.Kind == EffectConditionKind.TargetTraitIs || node.Kind == EffectConditionKind.TargetSeriesIs)
+                if (node.Kind == EffectConditionKind.TargetAttributeIs || node.Kind == EffectConditionKind.TargetTraitIs || node.Kind == EffectConditionKind.TargetSeriesIs || node.Kind == EffectConditionKind.TargetFamilyIs)
                     TextControl(parent, "Content identity", node.StringValue, v => { node.StringValue = v; apply?.Invoke(); });
                 if (node.Kind == EffectConditionKind.RosterCountAtLeast)
                 { DrawFilter(parent, node.RosterFilter, apply); ToggleControl(parent, "Use initial roster snapshot", node.InitialRoster, v => { node.InitialRoster = v; apply?.Invoke(); }); }

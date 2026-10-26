@@ -24,7 +24,7 @@ namespace FightingAllstar.Presentation.Combat
         public static readonly Term[] Terms =
         {
             new Term("Charge", "Ignores the target's Defense."),
-            new Term("Shatter", "As an attack keyword, ignores the target's Resistance. As a reaction, attacking a Frozen target breaks the ice and deals one non-elemental hit at 3x level-based reaction damage, with DOT Damage Dealt bonuses."),
+            new Term("Shatter", "As an attack keyword, ignores the target's Resistance. As a reaction, attacking a Frozen target breaks the ice and deals one non-elemental hit at 3x level × 100 reaction damage, with DOT Damage Dealt bonuses."),
             new Term("Rupture", "Deals 2 times damage to targets with Buffs."),
             new Term("Detonate", "Increases damage dealt by 20% per Power Gauge orb on the target."),
             new Term("Blaze", "Increases damage dealt by 25% per Ignite stack on the target."),
@@ -66,10 +66,10 @@ namespace FightingAllstar.Presentation.Combat
             new Term("Glacial Waltz", "Once per incoming attacking card, retaliates with Cryo damage equal to 15% of HP lost and heals 30% of retaliation HP damage. Only Kaeya receives its 30% damage reduction."),
             new Term("Melody Loop", "Attack +7%. Heals 6% of Barbara's snapshotted Max HP at the start of each protected ally's turn."),
             new Term("Swirl", "Preserves source setup and spreads one fresh elemental contact to occupied adjacent enemy slots. That contact can react."),
-            new Term("Crystallize", "Grants a two-turn barrier equal to 30% of actual Geo HP and shield damage, capped at 100% of the Geo actor's Max HP."),
-            new Term("Superconduct", "Deals 1.5x level-based Cryo reaction damage with DOT Damage Dealt bonuses to the target and adjacent enemies. Increases non-elemental damage taken by 40% for 2 target turns; cannot refresh."),
-            new Term("Electro-Charged", "Deals 1.5x level-based Electro reaction damage with DOT Damage Dealt bonuses at target turn end for 2 turns. Preserves auras and spreads to adjacent Hydro enemies. Cannot refresh.", "Charged"),
-            new Term("Overload", "Deals 2x level-based Pyro reaction damage with DOT Damage Dealt bonuses to the target and adjacent enemies. Their shields absorb this damage at 80% efficiency.", "Overloaded"),
+            new Term("Crystallize", "After the action, grants a two-turn Geo shield equal to 30% of the source's total final resolved enemy damage from that action. Accumulates up to 100% of the source's Max HP."),
+            new Term("Superconduct", "Deals 1.5x level × 100 Cryo reaction damage with DOT Damage Dealt bonuses to the target and adjacent enemies. Increases non-elemental damage taken by 40% for 2 target turns; cannot refresh."),
+            new Term("Electro-Charged", "Deals 1.5x level × 100 Electro reaction damage with DOT Damage Dealt bonuses at target turn end for 2 turns. Preserves auras and spreads to adjacent Hydro enemies. Cannot refresh.", "Charged"),
+            new Term("Overload", "Deals 2x level × 100 Pyro reaction damage with DOT Damage Dealt bonuses to the target and adjacent enemies. Their shields absorb this damage at 80% efficiency.", "Overloaded"),
             new Term("Melt", "Pyro on Cryo doubles the action damage against that target; Cryo on Pyro multiplies it by 1.5. Consumes the auras.", "Reverse Melt"),
             new Term("Vaporize", "Hydro on Pyro doubles the action damage against that target; Pyro on Hydro multiplies it by 1.5. Consumes the auras.", "Reverse Vaporize"),
             new Term("Burning", "Deals Pyro reaction damage equal to 3x the trigger actor's snapshotted Attack at target turn end for two turns; up to three independent stacks."),

@@ -16,9 +16,9 @@ MonoBehaviour:
   runtimeReady: 1
   familyId: family.kim
   seriesId: series.kof
+  role: 
   mainPhase: 2
   subPhase: 1
-  role: 
   traitIds:
   - trait.series-kof
   - trait.korea-justice
@@ -95,10 +95,10 @@ MonoBehaviour:
   fighterCard1: {fileID: 0}
   fighterCard2: {fileID: 0}
   fighterUltimate: {fileID: 0}
-  fighter3DPrefab: {fileID: 0}
+  fighter3DPrefab: {fileID: 413966902510188558, guid: e90363883aa40f44caa193cce3ffdb5b, type: 3}
   fighter3DMesh: {fileID: 0}
-  fighter3DMaterial: {fileID: 0}
-  fighterModelYawOffset: 180
+  fighter3DMaterial: {fileID: 2100000, guid: b09a7422973cc7a41bc8645e1d546656, type: 2}
+  fighterModelYawOffset: 0
   Skill1: {fileID: 11400000, guid: 04d2b3f8b37fe834b90b4716b73f3a60, type: 2}
   Skill2: {fileID: 11400000, guid: 6c8c1822e3e11aa4fa96b4cc46ac7ac3, type: 2}
   Ultimate: {fileID: 11400000, guid: d22a1db180fc7e949af40ef2f64eae4c, type: 2}

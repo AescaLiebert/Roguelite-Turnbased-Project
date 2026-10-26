@@ -67,6 +67,12 @@ namespace FightingAllstar.Presentation.Combat
         [Tooltip("Initial scale pop factor on spawn for critical hits.")]
         [SerializeField, Range(1f, 1.8f)] private float popScaleCritical = 1.30f;
 
+        [Header("General FCT Stack")]
+        [Tooltip("Starting Y step as a fraction of text size. Kickers add only their measured height; brief pop animations may overlap. Genshin FCT is unaffected.")]
+        [SerializeField, Range(.4f, 1.2f)] private float generalStackLineHeight = .72f;
+        [Tooltip("Additional panel pixels between General FCT results.")]
+        [SerializeField, Range(0f, 30f)] private float generalStackSpacing = 0f;
+
         public Font FontAsset => fontAsset;
         public FontStyle FontStyle => fontStyle;
         public float DamageFontSize => damageFontSize;
@@ -99,6 +105,8 @@ namespace FightingAllstar.Presentation.Combat
         public float DriftRisePixels => driftRisePixels;
         public float PopScaleNormal => popScaleNormal;
         public float PopScaleCritical => popScaleCritical;
+        public float GeneralStackSpacing => generalStackSpacing;
+        public float GeneralStackLineHeight => generalStackLineHeight;
 
         public float GetFontSize(string kind) => kind switch
         {

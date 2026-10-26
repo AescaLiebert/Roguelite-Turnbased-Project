@@ -1,0 +1,3496 @@
+{
+  "created_utc": "2026-10-23T11:01:07.309961+00:00",
+  "blend": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\ArtSource\\Summons\\Guoba-v2\\guoba_textured.blend",
+  "blend_sha256_before": "0abd3b410a62624f849a6b237176a771b226f56f35c4f1e5b2e4eeb582802b57",
+  "blender": "5.1.1",
+  "uv_overlap_predicate_tests": [
+    {
+      "case": "disjoint_overlapping_AABB",
+      "area": 0.0,
+      "pass": true
+    },
+    {
+      "case": "shared_edge_only",
+      "area": 0.0,
+      "pass": true
+    },
+    {
+      "case": "shared_point_only",
+      "area": 0.0,
+      "pass": true
+    },
+    {
+      "case": "contained",
+      "area": 0.005000000000000006,
+      "pass": true
+    },
+    {
+      "case": "crossing",
+      "area": 0.27,
+      "pass": true
+    },
+    {
+      "case": "same_reversed",
+      "area": 0.5,
+      "pass": true
+    }
+  ],
+  "scenes": [
+    {
+      "scene": "GuobaV2_Neutral_Textured",
+      "objects": [
+        {
+          "object": "Torso_Connected_Deformation_Cage",
+          "region": "torso",
+          "polygons": 3232,
+          "uv_layers": [
+            "GuobaUV"
+          ],
+          "has_uv": true,
+          "finite_uv": true,
+          "in_0_1": true,
+          "islands": 12,
+          "materials": [
+            {
+              "material": "GuobaV2_neutral_GuobaV2_Neutral_Textured_Final_UV_Atlas",
+              "maps": {
+                "BaseColor": "GuobaV2_BaseColor",
+                "ShadowColor": "GuobaV2_ShadowColor",
+                "ControlMap": "GuobaV2_ControlMap"
+              },
+              "all_three_maps": true
+            }
+          ],
+          "zero_area_uv_triangles": 0,
+          "texture_seam_samples": {
+            "status": "diagnostic_requires_visual_review",
+            "maps": {
+              "BaseColor": {
+                "sample_count": 936,
+                "p95_max_channel_delta_linear": 0.6392158269882202,
+                "max_channel_delta_linear": 0.764706015586853,
+                "largest_examples": [
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      1582,
+                      1583
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 0.764706015586853
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      1583,
+                      1584
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 0.764706015586853
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      1584,
+                      1585
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 0.764706015586853
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      2520,
+                      2521
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 0.764706015586853
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      2522,
+                      2523
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 0.764706015586853
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      1582,
+                      1583
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 0.7647059559822083
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      1582,
+                      1583
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 0.7647059559822083
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      1583,
+                      1584
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 0.7647059559822083
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      1583,
+                      1584
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 0.7647059559822083
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      1584,
+                      1585
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 0.7647059559822083
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      2518,
+                      2519
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 0.7647059559822083
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      2519,
+                      2520
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 0.7647059559822083
+                  }
+                ]
+              },
+              "ShadowColor": {
+                "sample_count": 936,
+                "p95_max_channel_delta_linear": 0.4823530316352844,
+                "max_channel_delta_linear": 0.6000000834465027,
+                "largest_examples": [
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      1581,
+                      1582
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 0.6000000834465027
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      1582,
+                      1583
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 0.6000000834465027
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      1583,
+                      1584
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 0.6000000834465027
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      2519,
+                      2520
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 0.6000000834465027
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      2520,
+                      2521
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 0.6000000834465027
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      2522,
+                      2523
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 0.6000000834465027
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      1578,
+                      1579
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 0.6000000238418579
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      1581,
+                      1582
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 0.6000000238418579
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      1581,
+                      1582
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 0.6000000238418579
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      1582,
+                      1583
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 0.6000000238418579
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      1582,
+                      1583
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 0.6000000238418579
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      1583,
+                      1584
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 0.6000000238418579
+                  }
+                ]
+              }
+            },
+            "method": "Bilinear linear-space RGBA image sampling at matching 3D edge positions (t=.25,.5,.75), UV discontinuities only; material borders excluded."
+          },
+          "pass": true
+        },
+        {
+          "object": "Head_Connected_Facial_Cage",
+          "region": "head",
+          "polygons": 2292,
+          "uv_layers": [
+            "GuobaUV"
+          ],
+          "has_uv": true,
+          "finite_uv": true,
+          "in_0_1": true,
+          "islands": 4,
+          "materials": [
+            {
+              "material": "GuobaV2_neutral_GuobaV2_Neutral_Textured_Final_UV_Atlas",
+              "maps": {
+                "BaseColor": "GuobaV2_BaseColor",
+                "ShadowColor": "GuobaV2_ShadowColor",
+                "ControlMap": "GuobaV2_ControlMap"
+              },
+              "all_three_maps": true
+            }
+          ],
+          "zero_area_uv_triangles": 0,
+          "texture_seam_samples": {
+            "status": "diagnostic_requires_visual_review",
+            "maps": {
+              "BaseColor": {
+                "sample_count": 270,
+                "p95_max_channel_delta_linear": 0.7647058963775635,
+                "max_channel_delta_linear": 0.764706015586853,
+                "largest_examples": [
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      2044,
+                      2045
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 0.764706015586853
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      2046,
+                      2047
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 0.764706015586853
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      2052,
+                      2053
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 0.764706015586853
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      2043,
+                      2044
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 0.7647059559822083
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      2046,
+                      2047
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 0.7647059559822083
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      2051,
+                      2052
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 0.7647059559822083
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      2051,
+                      2052
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 0.7647059559822083
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      2052,
+                      2053
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 0.7647059559822083
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      2053,
+                      2054
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 0.7647059559822083
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      2054,
+                      2055
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 0.7647059559822083
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      2043,
+                      2044
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 0.7647058963775635
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      2044,
+                      2045
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 0.7647058963775635
+                  }
+                ]
+              },
+              "ShadowColor": {
+                "sample_count": 270,
+                "p95_max_channel_delta_linear": 0.6000000238418579,
+                "max_channel_delta_linear": 0.6000000834465027,
+                "largest_examples": [
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      2045,
+                      2046
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 0.6000000834465027
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      2054,
+                      2055
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 0.6000000834465027
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      2043,
+                      2044
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 0.6000000238418579
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      2043,
+                      2044
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 0.6000000238418579
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      2044,
+                      2045
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 0.6000000238418579
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      2044,
+                      2045
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 0.6000000238418579
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      2044,
+                      2045
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 0.6000000238418579
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      2045,
+                      2046
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 0.6000000238418579
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      2045,
+                      2046
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 0.6000000238418579
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      2046,
+                      2047
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 0.6000000238418579
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      2046,
+                      2047
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 0.6000000238418579
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      2046,
+                      2047
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 0.6000000238418579
+                  }
+                ]
+              }
+            },
+            "method": "Bilinear linear-space RGBA image sampling at matching 3D edge positions (t=.25,.5,.75), UV discontinuities only; material borders excluded."
+          },
+          "pass": true
+        },
+        {
+          "object": "Eye_Cream_Surface.L",
+          "region": "eye",
+          "polygons": 224,
+          "uv_layers": [
+            "GuobaUV"
+          ],
+          "has_uv": true,
+          "finite_uv": true,
+          "in_0_1": true,
+          "islands": 2,
+          "materials": [
+            {
+              "material": "GuobaV2_neutral_GuobaV2_Neutral_Textured_Final_UV_Atlas",
+              "maps": {
+                "BaseColor": "GuobaV2_BaseColor",
+                "ShadowColor": "GuobaV2_ShadowColor",
+                "ControlMap": "GuobaV2_ControlMap"
+              },
+              "all_three_maps": true
+            }
+          ],
+          "zero_area_uv_triangles": 0,
+          "texture_seam_samples": {
+            "status": "diagnostic_requires_visual_review",
+            "maps": {
+              "BaseColor": {
+                "sample_count": 84,
+                "p95_max_channel_delta_linear": 1.1920928955078125e-07,
+                "max_channel_delta_linear": 1.7881393432617188e-07,
+                "largest_examples": [
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      169,
+                      170
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 1.7881393432617188e-07
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      8,
+                      40
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      8,
+                      40
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      24,
+                      56
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      40,
+                      72
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      56,
+                      88
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      56,
+                      88
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      88,
+                      120
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      104,
+                      136
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      152,
+                      160
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      8,
+                      169
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      170,
+                      171
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  }
+                ]
+              },
+              "ShadowColor": {
+                "sample_count": 84,
+                "p95_max_channel_delta_linear": 1.1920928955078125e-07,
+                "max_channel_delta_linear": 1.1920928955078125e-07,
+                "largest_examples": [
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      136,
+                      160
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      152,
+                      160
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      175,
+                      176
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      177,
+                      178
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      181,
+                      182
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      181,
+                      182
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      8,
+                      40
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      24,
+                      56
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      24,
+                      56
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      40,
+                      72
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      40,
+                      72
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      56,
+                      88
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  }
+                ]
+              }
+            },
+            "method": "Bilinear linear-space RGBA image sampling at matching 3D edge positions (t=.25,.5,.75), UV discontinuities only; material borders excluded."
+          },
+          "pass": true
+        },
+        {
+          "object": "Eye_Cream_Surface.R",
+          "region": "eye",
+          "polygons": 224,
+          "uv_layers": [
+            "GuobaUV"
+          ],
+          "has_uv": true,
+          "finite_uv": true,
+          "in_0_1": true,
+          "islands": 2,
+          "materials": [
+            {
+              "material": "GuobaV2_neutral_GuobaV2_Neutral_Textured_Final_UV_Atlas",
+              "maps": {
+                "BaseColor": "GuobaV2_BaseColor",
+                "ShadowColor": "GuobaV2_ShadowColor",
+                "ControlMap": "GuobaV2_ControlMap"
+              },
+              "all_three_maps": true
+            }
+          ],
+          "zero_area_uv_triangles": 0,
+          "texture_seam_samples": {
+            "status": "diagnostic_requires_visual_review",
+            "maps": {
+              "BaseColor": {
+                "sample_count": 84,
+                "p95_max_channel_delta_linear": 1.1920928955078125e-07,
+                "max_channel_delta_linear": 1.1920928955078125e-07,
+                "largest_examples": [
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      8,
+                      40
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      40,
+                      72
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      88,
+                      120
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      120,
+                      152
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      152,
+                      160
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      161,
+                      162
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      161,
+                      162
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      163,
+                      164
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      164,
+                      165
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      166,
+                      167
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      166,
+                      167
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      167,
+                      168
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  }
+                ]
+              },
+              "ShadowColor": {
+                "sample_count": 84,
+                "p95_max_channel_delta_linear": 5.960464477539063e-08,
+                "max_channel_delta_linear": 1.1920928955078125e-07,
+                "largest_examples": [
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      56,
+                      88
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      152,
+                      160
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      8,
+                      40
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      8,
+                      40
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      24,
+                      56
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      24,
+                      56
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      56,
+                      88
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      56,
+                      88
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      72,
+                      104
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      72,
+                      104
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      88,
+                      120
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      104,
+                      136
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  }
+                ]
+              }
+            },
+            "method": "Bilinear linear-space RGBA image sampling at matching 3D edge positions (t=.25,.5,.75), UV discontinuities only; material borders excluded."
+          },
+          "pass": true
+        },
+        {
+          "object": "Nose_Small_Rounded_Triangle",
+          "region": "nose",
+          "polygons": 512,
+          "uv_layers": [
+            "GuobaUV"
+          ],
+          "has_uv": true,
+          "finite_uv": true,
+          "in_0_1": true,
+          "islands": 2,
+          "materials": [
+            {
+              "material": "GuobaV2_neutral_GuobaV2_Neutral_Textured_Final_UV_Atlas",
+              "maps": {
+                "BaseColor": "GuobaV2_BaseColor",
+                "ShadowColor": "GuobaV2_ShadowColor",
+                "ControlMap": "GuobaV2_ControlMap"
+              },
+              "all_three_maps": true
+            }
+          ],
+          "zero_area_uv_triangles": 0,
+          "texture_seam_samples": {
+            "status": "diagnostic_requires_visual_review",
+            "maps": {
+              "BaseColor": {
+                "sample_count": 96,
+                "p95_max_channel_delta_linear": 5.960464477539063e-08,
+                "max_channel_delta_linear": 5.960464477539063e-08,
+                "largest_examples": [
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      8,
+                      40
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      24,
+                      56
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      24,
+                      56
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      40,
+                      72
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      56,
+                      88
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      56,
+                      88
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      72,
+                      104
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      88,
+                      120
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      104,
+                      136
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      120,
+                      152
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      136,
+                      168
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      136,
+                      168
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  }
+                ]
+              },
+              "ShadowColor": {
+                "sample_count": 96,
+                "p95_max_channel_delta_linear": 1.1920928955078125e-07,
+                "max_channel_delta_linear": 1.1920928955078125e-07,
+                "largest_examples": [
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      24,
+                      56
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      88,
+                      120
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      216,
+                      248
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      264,
+                      296
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      280,
+                      312
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      472,
+                      481
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      472,
+                      481
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      8,
+                      40
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      8,
+                      40
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      40,
+                      72
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      40,
+                      72
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      56,
+                      88
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  }
+                ]
+              }
+            },
+            "method": "Bilinear linear-space RGBA image sampling at matching 3D edge positions (t=.25,.5,.75), UV discontinuities only; material borders excluded."
+          },
+          "pass": true
+        }
+      ],
+      "atlas_overlap": {
+        "GuobaV2_BaseColor": {
+          "triangle_count": 12404,
+          "candidate_pairs": 421952,
+          "overlap_pair_count": 0,
+          "summed_pair_overlap_uv_area": 0.0,
+          "examples": [],
+          "pass": true
+        }
+      },
+      "max_render_sculpt_triangles": 181088,
+      "under_1_5_million": true,
+      "pass": true
+    },
+    {
+      "scene": "GuobaV2_Seated_Textured",
+      "objects": [
+        {
+          "object": "Torso_Connected_Deformation_Cage.001",
+          "region": "torso",
+          "polygons": 3232,
+          "uv_layers": [
+            "GuobaUV"
+          ],
+          "has_uv": true,
+          "finite_uv": true,
+          "in_0_1": true,
+          "islands": 12,
+          "materials": [
+            {
+              "material": "GuobaV2_seated_GuobaV2_Seated_Textured_Final_UV_Atlas",
+              "maps": {
+                "BaseColor": "GuobaV2_BaseColor",
+                "ShadowColor": "GuobaV2_ShadowColor",
+                "ControlMap": "GuobaV2_ControlMap"
+              },
+              "all_three_maps": true
+            }
+          ],
+          "zero_area_uv_triangles": 0,
+          "texture_seam_samples": {
+            "status": "diagnostic_requires_visual_review",
+            "maps": {
+              "BaseColor": {
+                "sample_count": 936,
+                "p95_max_channel_delta_linear": 0.6392158269882202,
+                "max_channel_delta_linear": 0.764706015586853,
+                "largest_examples": [
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      1582,
+                      1583
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 0.764706015586853
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      1583,
+                      1584
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 0.764706015586853
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      1584,
+                      1585
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 0.764706015586853
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      2520,
+                      2521
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 0.764706015586853
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      2522,
+                      2523
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 0.764706015586853
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      1582,
+                      1583
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 0.7647059559822083
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      1582,
+                      1583
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 0.7647059559822083
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      1583,
+                      1584
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 0.7647059559822083
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      1583,
+                      1584
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 0.7647059559822083
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      1584,
+                      1585
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 0.7647059559822083
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      2518,
+                      2519
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 0.7647059559822083
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      2519,
+                      2520
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 0.7647059559822083
+                  }
+                ]
+              },
+              "ShadowColor": {
+                "sample_count": 936,
+                "p95_max_channel_delta_linear": 0.4823530316352844,
+                "max_channel_delta_linear": 0.6000000834465027,
+                "largest_examples": [
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      1581,
+                      1582
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 0.6000000834465027
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      1582,
+                      1583
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 0.6000000834465027
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      1583,
+                      1584
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 0.6000000834465027
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      2519,
+                      2520
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 0.6000000834465027
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      2520,
+                      2521
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 0.6000000834465027
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      2522,
+                      2523
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 0.6000000834465027
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      1578,
+                      1579
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 0.6000000238418579
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      1581,
+                      1582
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 0.6000000238418579
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      1581,
+                      1582
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 0.6000000238418579
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      1582,
+                      1583
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 0.6000000238418579
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      1582,
+                      1583
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 0.6000000238418579
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      1583,
+                      1584
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 0.6000000238418579
+                  }
+                ]
+              }
+            },
+            "method": "Bilinear linear-space RGBA image sampling at matching 3D edge positions (t=.25,.5,.75), UV discontinuities only; material borders excluded."
+          },
+          "pass": true
+        },
+        {
+          "object": "Head_Connected_Facial_Cage.001",
+          "region": "head",
+          "polygons": 2292,
+          "uv_layers": [
+            "GuobaUV"
+          ],
+          "has_uv": true,
+          "finite_uv": true,
+          "in_0_1": true,
+          "islands": 4,
+          "materials": [
+            {
+              "material": "GuobaV2_seated_GuobaV2_Seated_Textured_Final_UV_Atlas",
+              "maps": {
+                "BaseColor": "GuobaV2_BaseColor",
+                "ShadowColor": "GuobaV2_ShadowColor",
+                "ControlMap": "GuobaV2_ControlMap"
+              },
+              "all_three_maps": true
+            }
+          ],
+          "zero_area_uv_triangles": 0,
+          "texture_seam_samples": {
+            "status": "diagnostic_requires_visual_review",
+            "maps": {
+              "BaseColor": {
+                "sample_count": 270,
+                "p95_max_channel_delta_linear": 0.7647058963775635,
+                "max_channel_delta_linear": 0.764706015586853,
+                "largest_examples": [
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      2044,
+                      2045
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 0.764706015586853
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      2046,
+                      2047
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 0.764706015586853
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      2052,
+                      2053
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 0.764706015586853
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      2043,
+                      2044
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 0.7647059559822083
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      2046,
+                      2047
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 0.7647059559822083
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      2051,
+                      2052
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 0.7647059559822083
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      2051,
+                      2052
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 0.7647059559822083
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      2052,
+                      2053
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 0.7647059559822083
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      2053,
+                      2054
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 0.7647059559822083
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      2054,
+                      2055
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 0.7647059559822083
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      2043,
+                      2044
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 0.7647058963775635
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      2044,
+                      2045
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 0.7647058963775635
+                  }
+                ]
+              },
+              "ShadowColor": {
+                "sample_count": 270,
+                "p95_max_channel_delta_linear": 0.6000000238418579,
+                "max_channel_delta_linear": 0.6000000834465027,
+                "largest_examples": [
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      2045,
+                      2046
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 0.6000000834465027
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      2054,
+                      2055
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 0.6000000834465027
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      2043,
+                      2044
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 0.6000000238418579
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      2043,
+                      2044
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 0.6000000238418579
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      2044,
+                      2045
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 0.6000000238418579
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      2044,
+                      2045
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 0.6000000238418579
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      2044,
+                      2045
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 0.6000000238418579
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      2045,
+                      2046
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 0.6000000238418579
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      2045,
+                      2046
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 0.6000000238418579
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      2046,
+                      2047
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 0.6000000238418579
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      2046,
+                      2047
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 0.6000000238418579
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      2046,
+                      2047
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 0.6000000238418579
+                  }
+                ]
+              }
+            },
+            "method": "Bilinear linear-space RGBA image sampling at matching 3D edge positions (t=.25,.5,.75), UV discontinuities only; material borders excluded."
+          },
+          "pass": true
+        },
+        {
+          "object": "Eye_Cream_Surface.L.001",
+          "region": "eye",
+          "polygons": 224,
+          "uv_layers": [
+            "GuobaUV"
+          ],
+          "has_uv": true,
+          "finite_uv": true,
+          "in_0_1": true,
+          "islands": 2,
+          "materials": [
+            {
+              "material": "GuobaV2_seated_GuobaV2_Seated_Textured_Final_UV_Atlas",
+              "maps": {
+                "BaseColor": "GuobaV2_BaseColor",
+                "ShadowColor": "GuobaV2_ShadowColor",
+                "ControlMap": "GuobaV2_ControlMap"
+              },
+              "all_three_maps": true
+            }
+          ],
+          "zero_area_uv_triangles": 0,
+          "texture_seam_samples": {
+            "status": "diagnostic_requires_visual_review",
+            "maps": {
+              "BaseColor": {
+                "sample_count": 84,
+                "p95_max_channel_delta_linear": 1.1920928955078125e-07,
+                "max_channel_delta_linear": 1.7881393432617188e-07,
+                "largest_examples": [
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      169,
+                      170
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 1.7881393432617188e-07
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      8,
+                      40
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      8,
+                      40
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      24,
+                      56
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      40,
+                      72
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      56,
+                      88
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      56,
+                      88
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      88,
+                      120
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      104,
+                      136
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      152,
+                      160
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      8,
+                      169
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      170,
+                      171
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  }
+                ]
+              },
+              "ShadowColor": {
+                "sample_count": 84,
+                "p95_max_channel_delta_linear": 1.1920928955078125e-07,
+                "max_channel_delta_linear": 1.1920928955078125e-07,
+                "largest_examples": [
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      136,
+                      160
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      152,
+                      160
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      175,
+                      176
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      177,
+                      178
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      181,
+                      182
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      181,
+                      182
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      8,
+                      40
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      24,
+                      56
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      24,
+                      56
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      40,
+                      72
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      40,
+                      72
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      56,
+                      88
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  }
+                ]
+              }
+            },
+            "method": "Bilinear linear-space RGBA image sampling at matching 3D edge positions (t=.25,.5,.75), UV discontinuities only; material borders excluded."
+          },
+          "pass": true
+        },
+        {
+          "object": "Eye_Cream_Surface.R.001",
+          "region": "eye",
+          "polygons": 224,
+          "uv_layers": [
+            "GuobaUV"
+          ],
+          "has_uv": true,
+          "finite_uv": true,
+          "in_0_1": true,
+          "islands": 2,
+          "materials": [
+            {
+              "material": "GuobaV2_seated_GuobaV2_Seated_Textured_Final_UV_Atlas",
+              "maps": {
+                "BaseColor": "GuobaV2_BaseColor",
+                "ShadowColor": "GuobaV2_ShadowColor",
+                "ControlMap": "GuobaV2_ControlMap"
+              },
+              "all_three_maps": true
+            }
+          ],
+          "zero_area_uv_triangles": 0,
+          "texture_seam_samples": {
+            "status": "diagnostic_requires_visual_review",
+            "maps": {
+              "BaseColor": {
+                "sample_count": 84,
+                "p95_max_channel_delta_linear": 1.1920928955078125e-07,
+                "max_channel_delta_linear": 1.1920928955078125e-07,
+                "largest_examples": [
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      8,
+                      40
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      40,
+                      72
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      88,
+                      120
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      120,
+                      152
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      152,
+                      160
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      161,
+                      162
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      161,
+                      162
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      163,
+                      164
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      164,
+                      165
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      166,
+                      167
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      166,
+                      167
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      167,
+                      168
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  }
+                ]
+              },
+              "ShadowColor": {
+                "sample_count": 84,
+                "p95_max_channel_delta_linear": 5.960464477539063e-08,
+                "max_channel_delta_linear": 1.1920928955078125e-07,
+                "largest_examples": [
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      56,
+                      88
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      152,
+                      160
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      8,
+                      40
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      8,
+                      40
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      24,
+                      56
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      24,
+                      56
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      56,
+                      88
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      56,
+                      88
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      72,
+                      104
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      72,
+                      104
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      88,
+                      120
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      104,
+                      136
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  }
+                ]
+              }
+            },
+            "method": "Bilinear linear-space RGBA image sampling at matching 3D edge positions (t=.25,.5,.75), UV discontinuities only; material borders excluded."
+          },
+          "pass": true
+        },
+        {
+          "object": "Nose_Small_Rounded_Triangle.001",
+          "region": "nose",
+          "polygons": 512,
+          "uv_layers": [
+            "GuobaUV"
+          ],
+          "has_uv": true,
+          "finite_uv": true,
+          "in_0_1": true,
+          "islands": 2,
+          "materials": [
+            {
+              "material": "GuobaV2_seated_GuobaV2_Seated_Textured_Final_UV_Atlas",
+              "maps": {
+                "BaseColor": "GuobaV2_BaseColor",
+                "ShadowColor": "GuobaV2_ShadowColor",
+                "ControlMap": "GuobaV2_ControlMap"
+              },
+              "all_three_maps": true
+            }
+          ],
+          "zero_area_uv_triangles": 0,
+          "texture_seam_samples": {
+            "status": "diagnostic_requires_visual_review",
+            "maps": {
+              "BaseColor": {
+                "sample_count": 96,
+                "p95_max_channel_delta_linear": 5.960464477539063e-08,
+                "max_channel_delta_linear": 5.960464477539063e-08,
+                "largest_examples": [
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      8,
+                      40
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      24,
+                      56
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      24,
+                      56
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      40,
+                      72
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      56,
+                      88
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      56,
+                      88
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      72,
+                      104
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      88,
+                      120
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      104,
+                      136
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      120,
+                      152
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      136,
+                      168
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      136,
+                      168
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  }
+                ]
+              },
+              "ShadowColor": {
+                "sample_count": 96,
+                "p95_max_channel_delta_linear": 1.1920928955078125e-07,
+                "max_channel_delta_linear": 1.1920928955078125e-07,
+                "largest_examples": [
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      24,
+                      56
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      88,
+                      120
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      216,
+                      248
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      264,
+                      296
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      280,
+                      312
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      472,
+                      481
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      472,
+                      481
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      8,
+                      40
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      8,
+                      40
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      40,
+                      72
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      40,
+                      72
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      56,
+                      88
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  }
+                ]
+              }
+            },
+            "method": "Bilinear linear-space RGBA image sampling at matching 3D edge positions (t=.25,.5,.75), UV discontinuities only; material borders excluded."
+          },
+          "pass": true
+        },
+        {
+          "object": "Chili_Pepper_Refined.001",
+          "region": "chili",
+          "polygons": 384,
+          "uv_layers": [
+            "GuobaUV"
+          ],
+          "has_uv": true,
+          "finite_uv": true,
+          "in_0_1": true,
+          "islands": 1,
+          "materials": [
+            {
+              "material": "GuobaV2_seated_GuobaV2_Seated_Textured_Final_UV_Atlas",
+              "maps": {
+                "BaseColor": "GuobaV2_BaseColor",
+                "ShadowColor": "GuobaV2_ShadowColor",
+                "ControlMap": "GuobaV2_ControlMap"
+              },
+              "all_three_maps": true
+            }
+          ],
+          "zero_area_uv_triangles": 0,
+          "texture_seam_samples": {
+            "status": "diagnostic_requires_visual_review",
+            "maps": {
+              "BaseColor": {
+                "sample_count": 36,
+                "p95_max_channel_delta_linear": 0.0018255412578582764,
+                "max_channel_delta_linear": 0.0026290416717529297,
+                "largest_examples": [
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      160,
+                      192
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 0.0026290416717529297
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      128,
+                      160
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 0.0021355152130126953
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      128,
+                      160
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 0.0017222166061401367
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      128,
+                      160
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      224,
+                      256
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      320,
+                      353
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      0,
+                      32
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      0,
+                      32
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      0,
+                      32
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      32,
+                      64
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      32,
+                      64
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      64,
+                      96
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  }
+                ]
+              },
+              "ShadowColor": {
+                "sample_count": 36,
+                "p95_max_channel_delta_linear": 6.669759750366211e-05,
+                "max_channel_delta_linear": 0.0005972087383270264,
+                "largest_examples": [
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      128,
+                      160
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 0.0005972087383270264
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      128,
+                      160
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 0.00026661157608032227
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      0,
+                      32
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      0,
+                      32
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      0,
+                      32
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      32,
+                      64
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      96,
+                      128
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      96,
+                      128
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      128,
+                      160
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      160,
+                      192
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      160,
+                      192
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      192,
+                      224
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  }
+                ]
+              }
+            },
+            "method": "Bilinear linear-space RGBA image sampling at matching 3D edge positions (t=.25,.5,.75), UV discontinuities only; material borders excluded."
+          },
+          "pass": true
+        },
+        {
+          "object": "Chili_Stem_Refined.001",
+          "region": "stem",
+          "polygons": 80,
+          "uv_layers": [
+            "GuobaUV"
+          ],
+          "has_uv": true,
+          "finite_uv": true,
+          "in_0_1": true,
+          "islands": 1,
+          "materials": [
+            {
+              "material": "GuobaV2_seated_GuobaV2_Seated_Textured_Final_UV_Atlas",
+              "maps": {
+                "BaseColor": "GuobaV2_BaseColor",
+                "ShadowColor": "GuobaV2_ShadowColor",
+                "ControlMap": "GuobaV2_ControlMap"
+              },
+              "all_three_maps": true
+            }
+          ],
+          "zero_area_uv_triangles": 0,
+          "texture_seam_samples": {
+            "status": "diagnostic_requires_visual_review",
+            "maps": {
+              "BaseColor": {
+                "sample_count": 33,
+                "p95_max_channel_delta_linear": 5.960464477539063e-08,
+                "max_channel_delta_linear": 1.1920928955078125e-07,
+                "largest_examples": [
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      11,
+                      27
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 1.1920928955078125e-07
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      8,
+                      9
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      9,
+                      10
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      9,
+                      10
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      9,
+                      10
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      10,
+                      11
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      10,
+                      11
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      11,
+                      27
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      27,
+                      43
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      43,
+                      59
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      59,
+                      60
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  },
+                  {
+                    "map": "BaseColor",
+                    "edge": [
+                      60,
+                      61
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 5.960464477539063e-08
+                  }
+                ]
+              },
+              "ShadowColor": {
+                "sample_count": 33,
+                "p95_max_channel_delta_linear": 2.9802322387695312e-08,
+                "max_channel_delta_linear": 2.9802322387695312e-08,
+                "largest_examples": [
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      8,
+                      9
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 2.9802322387695312e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      9,
+                      10
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 2.9802322387695312e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      10,
+                      11
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 2.9802322387695312e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      27,
+                      43
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 2.9802322387695312e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      27,
+                      43
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 2.9802322387695312e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      27,
+                      43
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 2.9802322387695312e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      43,
+                      59
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 2.9802322387695312e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      59,
+                      60
+                    ],
+                    "t": 0.25,
+                    "max_channel_delta_linear": 2.9802322387695312e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      59,
+                      60
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 2.9802322387695312e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      60,
+                      61
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 2.9802322387695312e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      61,
+                      62
+                    ],
+                    "t": 0.75,
+                    "max_channel_delta_linear": 2.9802322387695312e-08
+                  },
+                  {
+                    "map": "ShadowColor",
+                    "edge": [
+                      62,
+                      63
+                    ],
+                    "t": 0.5,
+                    "max_channel_delta_linear": 2.9802322387695312e-08
+                  }
+                ]
+              }
+            },
+            "method": "Bilinear linear-space RGBA image sampling at matching 3D edge positions (t=.25,.5,.75), UV discontinuities only; material borders excluded."
+          },
+          "pass": true
+        }
+      ],
+      "atlas_overlap": {
+        "GuobaV2_BaseColor": {
+          "triangle_count": 13236,
+          "candidate_pairs": 453942,
+          "overlap_pair_count": 0,
+          "summed_pair_overlap_uv_area": 0.0,
+          "examples": [],
+          "pass": true
+        }
+      },
+      "max_render_sculpt_triangles": 193440,
+      "under_1_5_million": true,
+      "pass": true
+    }
+  ],
+  "images": [
+    {
+      "image": "GuobaV2_BaseColor",
+      "size": [
+        4096,
+        4096
+      ],
+      "channels": 4,
+      "color_space": "sRGB",
+      "packed": true,
+      "external_path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\ArtSource\\Summons\\Guoba-v2\\Textures\\Guoba_BaseColor.png",
+      "external_exists": true,
+      "external_sha256": "1ad28f179175596998c4f49545d8871595dba59c45964567797472580c444649",
+      "is_control_map": false,
+      "pass": true
+    },
+    {
+      "image": "GuobaV2_ControlMap",
+      "size": [
+        4096,
+        4096
+      ],
+      "channels": 4,
+      "color_space": "Non-Color",
+      "packed": true,
+      "external_path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\ArtSource\\Summons\\Guoba-v2\\Textures\\Guoba_ControlMap.png",
+      "external_exists": true,
+      "external_sha256": "095fdba72a8a3384847a05b271802f9184eace1c01e432a8b41179299b5de8ea",
+      "is_control_map": true,
+      "pass": true
+    },
+    {
+      "image": "GuobaV2_ShadowColor",
+      "size": [
+        4096,
+        4096
+      ],
+      "channels": 4,
+      "color_space": "sRGB",
+      "packed": true,
+      "external_path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\ArtSource\\Summons\\Guoba-v2\\Textures\\Guoba_ShadowColor.png",
+      "external_exists": true,
+      "external_sha256": "4de2b66572f93f6d7f32d6752f217e12433c347b698f9ec5a8595cf18c8cd68e",
+      "is_control_map": false,
+      "pass": true
+    }
+  ],
+  "limitations": [
+    "UV overlap examines editable control cages. Evaluated subdivision UV edge behavior also requires checker renders.",
+    "No-visible-mouth metadata is a policy check, not visual proof; review front and three-quarter face renders.",
+    "Seam samples are reported for visual review; a painted region boundary exactly on a seam can intentionally differ.",
+    "Does not claim Blender/Unity pixel equivalence; Unity shader validation is a separate check."
+  ],
+  "neutral_seated_uv_transfer": {
+    "compared": [
+      {
+        "object": "Eye_Cream_Surface.L",
+        "graph_compatible": true,
+        "uv_identical": true
+      },
+      {
+        "object": "Eye_Cream_Surface.R",
+        "graph_compatible": true,
+        "uv_identical": true
+      },
+      {
+        "object": "Head_Connected_Facial_Cage",
+        "graph_compatible": true,
+        "uv_identical": true
+      },
+      {
+        "object": "Nose_Small_Rounded_Triangle",
+        "graph_compatible": true,
+        "uv_identical": true
+      },
+      {
+        "object": "Torso_Connected_Deformation_Cage",
+        "graph_compatible": true,
+        "uv_identical": true
+      }
+    ],
+    "pass": true
+  },
+  "closed_muzzle_policy": {
+    "metadata": [
+      {
+        "block": "GuobaV2_Neutral_Textured",
+        "key": "face_policy",
+        "value": "Closed cream muzzle with no visible mouth, mouth line, opening or interior."
+      },
+      {
+        "block": "GuobaV2_Seated_Textured",
+        "key": "face_policy",
+        "value": "Closed cream muzzle with no visible mouth, mouth line, opening or interior."
+      },
+      {
+        "block": "Chili_Pepper_Refined",
+        "key": "uv_policy",
+        "value": "Unique atlas, anatomical region and hidden-back cuts; no mirrored overlap"
+      },
+      {
+        "block": "Chili_Pepper_Refined",
+        "key": "guoba_paint_face_regions",
+        "value": "[\"chili\"]"
+      },
+      {
+        "block": "Chili_Pepper_Refined",
+        "key": "face_policy",
+        "value": "Closed cream muzzle with no visible mouth, mouth line, opening or interior."
+      },
+      {
+        "block": "Chili_Pepper_Refined.001",
+        "key": "guoba_paint_face_regions",
+        "value": "[\"chili\"]"
+      },
+      {
+        "block": "Chili_Pepper_Refined.001",
+        "key": "face_policy",
+        "value": "Closed cream muzzle with no visible mouth, mouth line, opening or interior."
+      },
+      {
+        "block": "Chili_Stem_Refined",
+        "key": "uv_policy",
+        "value": "Unique atlas, anatomical region and hidden-back cuts; no mirrored overlap"
+      },
+      {
+        "block": "Chili_Stem_Refined",
+        "key": "guoba_paint_face_regions",
+        "value": "[\"stem\"]"
+      },
+      {
+        "block": "Chili_Stem_Refined",
+        "key": "face_policy",
+        "value": "Closed cream muzzle with no visible mouth, mouth line, opening or interior."
+      },
+      {
+        "block": "Chili_Stem_Refined.001",
+        "key": "guoba_paint_face_regions",
+        "value": "[\"stem\"]"
+      },
+      {
+        "block": "Chili_Stem_Refined.001",
+        "key": "face_policy",
+        "value": "Closed cream muzzle with no visible mouth, mouth line, opening or interior."
+      },
+      {
+        "block": "Eye_Cream_Surface.L",
+        "key": "uv_policy",
+        "value": "Unique atlas, anatomical region and hidden-back cuts; no mirrored overlap"
+      },
+      {
+        "block": "Eye_Cream_Surface.L",
+        "key": "guoba_paint_face_regions",
+        "value": "[\"eye\"]"
+      },
+      {
+        "block": "Eye_Cream_Surface.L",
+        "key": "face_policy",
+        "value": "Closed cream muzzle with no visible mouth, mouth line, opening or interior."
+      },
+      {
+        "block": "Eye_Cream_Surface.L.001",
+        "key": "guoba_paint_face_regions",
+        "value": "[\"eye\"]"
+      },
+      {
+        "block": "Eye_Cream_Surface.L.001",
+        "key": "face_policy",
+        "value": "Closed cream muzzle with no visible mouth, mouth line, opening or interior."
+      },
+      {
+        "block": "Eye_Cream_Surface.R",
+        "key": "uv_policy",
+        "value": "Unique atlas, anatomical region and hidden-back cuts; no mirrored overlap"
+      },
+      {
+        "block": "Eye_Cream_Surface.R",
+        "key": "guoba_paint_face_regions",
+        "value": "[\"eye\"]"
+      },
+      {
+        "block": "Eye_Cream_Surface.R",
+        "key": "face_policy",
+        "value": "Closed cream muzzle with no visible mouth, mouth line, opening or interior."
+      },
+      {
+        "block": "Eye_Cream_Surface.R.001",
+        "key": "guoba_paint_face_regions",
+        "value": "[\"eye\"]"
+      },
+      {
+        "block": "Eye_Cream_Surface.R.001",
+        "key": "face_policy",
+        "value": "Closed cream muzzle with no visible mouth, mouth line, opening or interior."
+      },
+      {
+        "block": "Head_Connected_Facial_Cage",
+        "key": "uv_policy",
+        "value": "Unique atlas, anatomical region and hidden-back cuts; no mirrored overlap"
+      },
+      {
+        "block": "Head_Connected_Facial_Cage",
+        "key": "guoba_paint_face_regions",
+        "value": "[\"head\", \"ear.L\", \"ear.R\", \"muzzle\"]"
+      },
+      {
+        "block": "Head_Connected_Facial_Cage",
+        "key": "face_policy",
+        "value": "Closed cream muzzle with no visible mouth, mouth line, opening or interior."
+      },
+      {
+        "block": "Head_Connected_Facial_Cage.001",
+        "key": "guoba_paint_face_regions",
+        "value": "[\"head\", \"ear.L\", \"ear.R\", \"muzzle\"]"
+      },
+      {
+        "block": "Head_Connected_Facial_Cage.001",
+        "key": "face_policy",
+        "value": "Closed cream muzzle with no visible mouth, mouth line, opening or interior."
+      },
+      {
+        "block": "Nose_Small_Rounded_Triangle",
+        "key": "uv_policy",
+        "value": "Unique atlas, anatomical region and hidden-back cuts; no mirrored overlap"
+      },
+      {
+        "block": "Nose_Small_Rounded_Triangle",
+        "key": "guoba_paint_face_regions",
+        "value": "[\"nose\"]"
+      },
+      {
+        "block": "Nose_Small_Rounded_Triangle",
+        "key": "face_policy",
+        "value": "Closed cream muzzle with no visible mouth, mouth line, opening or interior."
+      },
+      {
+        "block": "Nose_Small_Rounded_Triangle.001",
+        "key": "guoba_paint_face_regions",
+        "value": "[\"nose\"]"
+      },
+      {
+        "block": "Nose_Small_Rounded_Triangle.001",
+        "key": "face_policy",
+        "value": "Closed cream muzzle with no visible mouth, mouth line, opening or interior."
+      },
+      {
+        "block": "Torso_Connected_Deformation_Cage",
+        "key": "uv_policy",
+        "value": "Unique atlas, anatomical region and hidden-back cuts; no mirrored overlap"
+      },
+      {
+        "block": "Torso_Connected_Deformation_Cage",
+        "key": "guoba_paint_face_regions",
+        "value": "[\"torso\", \"arm.L\", \"hand.L\", \"leg.L\", \"foot.L\", \"arm.R\", \"hand.R\", \"leg.R\", \"foot.R\", \"tail\"]"
+      },
+      {
+        "block": "Torso_Connected_Deformation_Cage",
+        "key": "face_policy",
+        "value": "Closed cream muzzle with no visible mouth, mouth line, opening or interior."
+      },
+      {
+        "block": "Torso_Connected_Deformation_Cage.001",
+        "key": "guoba_paint_face_regions",
+        "value": "[\"torso\", \"arm.L\", \"hand.L\", \"leg.L\", \"foot.L\", \"arm.R\", \"hand.R\", \"leg.R\", \"foot.R\", \"tail\"]"
+      },
+      {
+        "block": "Torso_Connected_Deformation_Cage.001",
+        "key": "face_policy",
+        "value": "Closed cream muzzle with no visible mouth, mouth line, opening or interior."
+      },
+      {
+        "block": "GuobaV2_neutral_GuobaV2_Neutral_Textured_Final_UV_Atlas",
+        "key": "face_policy",
+        "value": "Closed cream muzzle and small coral nose. No visible mouth, mouth line, cavity or dark mouth marking."
+      },
+      {
+        "block": "GuobaV2_seated_GuobaV2_Seated_Textured_Final_UV_Atlas",
+        "key": "face_policy",
+        "value": "Closed cream muzzle and small coral nose. No visible mouth, mouth line, cavity or dark mouth marking."
+      }
+    ],
+    "no_visible_mouth_metadata_present": true,
+    "forbidden_visible_object_or_material_names": [],
+    "pass": true
+  },
+  "blend_sha256_after": "0abd3b410a62624f849a6b237176a771b226f56f35c4f1e5b2e4eeb582802b57",
+  "blend_file_unchanged": true,
+  "pass": true
+}

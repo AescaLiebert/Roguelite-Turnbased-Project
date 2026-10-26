@@ -1,0 +1,356 @@
+// Execute once with Unity MCP execute_code while the Xiangling Battle Lab is ready.
+// Uses actual Core card/session events and the live skinned scene; no BakeMesh.
+var controller = FightingAllstar.EditorTools.CharacterCreatorStudio.StudioBattleLabBridge.Controller;
+if (controller == null || !controller.LabCanAct)
+    throw new System.InvalidOperationException("Wait for the Xiangling Training Battle Lab to reach planning.");
+var initial = controller.LabSnapshot;
+var initialEventId = initial.Events.Count > 0 ? initial.Events.Last().Id : 0;
+var owner = initial.Player.Fighters.FirstOrDefault(f => f.Definition.Id == "fighter.pre-release.xiangling");
+if (owner == null) throw new System.InvalidOperationException("The Battle Lab actor must be Xiangling.");
+var skill = owner.Definition.Skills.Single(s => s.Slot == 2);
+var card = initial.Player.Hand.Single(c => c.OwnerFighterId == owner.Id && c.Kind == FightingAllstar.Core.Combat.CardKind.Skill && c.SkillId == skill.Id && c.Rank == 1);
+var target = initial.Opponent.LivingActive().First();
+var presenter = controller.GetComponent<FightingAllstar.Presentation.Combat.BattleEntityPresenter>();
+if (presenter == null) throw new System.InvalidOperationException("Actual battle entity presenter is missing.");
+var profile = UnityEditor.AssetDatabase.LoadAssetAtPath<FightingAllstar.Presentation.Combat.BattleEntityPresentationProfile>("Assets/Project/Art/Summons/Guoba/Animation/GuobaPresentation.asset");
+if (profile == null || profile.prefab == null) throw new System.InvalidOperationException("Guoba combat profile is missing.");
+var projectRoot = System.IO.Path.GetFullPath(System.IO.Path.Combine(UnityEngine.Application.dataPath, ".."));
+var output = System.IO.Path.GetFullPath(System.IO.Path.Combine(projectRoot, "Artifacts/Summons/Guoba-v2/Gameplay"));
+if (!output.StartsWith(projectRoot + System.IO.Path.DirectorySeparatorChar, System.StringComparison.OrdinalIgnoreCase))
+    throw new System.InvalidOperationException("Evidence path escaped the project.");
+System.IO.Directory.CreateDirectory(output);
+var oldSpeed = presenter.PlaybackSpeed;
+presenter.PlaybackSpeed = .25f;
+var startTime = UnityEditor.EditorApplication.timeSinceStartup;
+var stateSince = startTime;
+var previousState = "";
+var entityId = "";
+var appearanceCaptured = false;
+var idleCaptured = false;
+var attackCaptured = false;
+var despawnCaptured = false;
+var passQueued = false;
+var finished = false;
+var idleGroundClearance = float.NaN;
+var captures = new System.Collections.Generic.List<object>();
+var observations = new System.Collections.Generic.List<object>();
+UnityEditor.EditorApplication.CallbackFunction update = null;
+
+System.Action<string, UnityEngine.GameObject, string, double> capture = (label, entityRoot, state, stateSeconds) =>
+{
+    var mainCamera = UnityEngine.Camera.main;
+    if (mainCamera == null) throw new System.InvalidOperationException("Actual Training main camera is missing.");
+    var model = entityRoot.transform.Find("Model");
+    if (model == null) throw new System.InvalidOperationException("Live Guoba Model hierarchy is missing.");
+    var transforms = model.GetComponentsInChildren<UnityEngine.Transform>(true);
+    var rootBone = transforms.FirstOrDefault(t => t.name == "Root");
+    var emit = transforms.FirstOrDefault(t => t.name == "Emit");
+    var systems = entityRoot.GetComponentsInChildren<UnityEngine.ParticleSystem>(true);
+    var particles = systems.Select(p => new {
+        name = p.name,
+        active = p.gameObject.activeInHierarchy,
+        playing = p.isPlaying,
+        particles = p.particleCount,
+        position = new[] { p.transform.position.x, p.transform.position.y, p.transform.position.z },
+        forward = new[] { p.transform.forward.x, p.transform.forward.y, p.transform.forward.z },
+        simulationSpace = p.main.simulationSpace.ToString(),
+        startLifetime = p.main.startLifetime.constantMax,
+        startSpeed = p.main.startSpeed.constantMax
+    }).ToArray();
+    var pose = transforms.Where(t => t.name == "Root" || t.name == "Head" || t.name == "Pepper" || t.name == "FireSocket" || t.name == "Emit")
+        .Select(t => new {
+            name = t.name,
+            position = new[] { t.position.x, t.position.y, t.position.z },
+            localPosition = new[] { t.localPosition.x, t.localPosition.y, t.localPosition.z },
+            localRotation = new[] { t.localRotation.x, t.localRotation.y, t.localRotation.z, t.localRotation.w },
+            localScale = new[] { t.localScale.x, t.localScale.y, t.localScale.z }
+        }).ToArray();
+    var renderers = model.GetComponentsInChildren<UnityEngine.Renderer>(true);
+    float? idleMeshMinY = null;
+    UnityEngine.RaycastHit groundHit;
+    var hasGround = UnityEngine.Physics.Raycast(entityRoot.transform.position + UnityEngine.Vector3.up * .1f,
+        UnityEngine.Vector3.down, out groundHit, 1, UnityEngine.Physics.DefaultRaycastLayers, UnityEngine.QueryTriggerInteraction.Ignore);
+    if (label == "03_idle")
+        foreach (var skin in model.GetComponentsInChildren<UnityEngine.SkinnedMeshRenderer>(true).Where(r => r.name.EndsWith("_LOD0")))
+        {
+            // CPU skin measurement only; the images still render the live skin.
+            var measured = new UnityEngine.Mesh();
+            try
+            {
+                skin.BakeMesh(measured);
+                foreach (var point in measured.vertices)
+                {
+                    var y = skin.transform.TransformPoint(point).y;
+                    idleMeshMinY = idleMeshMinY.HasValue ? Mathf.Min(idleMeshMinY.Value, y) : y;
+                }
+            }
+            finally { UnityEngine.Object.DestroyImmediate(measured); }
+        }
+    var rendererData = renderers.Select(r => {
+        var properties = new UnityEngine.MaterialPropertyBlock();
+        r.GetPropertyBlock(properties);
+        return new {
+            name = r.name,
+            enabled = r.enabled,
+            active = r.gameObject.activeInHierarchy,
+            visibleToAnyCamera = r.isVisible,
+            visibility = properties.GetFloat("_Visibility"),
+            shaders = r.sharedMaterials.Select(m => m != null && m.shader != null ? m.shader.name : "missing").ToArray()
+        };
+    }).ToArray();
+    if (label == "03_idle" && hasGround && idleMeshMinY.HasValue)
+        idleGroundClearance = idleMeshMinY.Value - groundHit.point.y;
+    var imageFiles = new System.Collections.Generic.List<string>();
+    for (var viewIndex = 0; viewIndex < (label == "03_idle" ? 3 : 2); viewIndex++)
+    {
+        UnityEngine.GameObject cameraObject = null;
+        UnityEngine.RenderTexture texture = null;
+        UnityEngine.Texture2D pixels = null;
+        var priorActive = UnityEngine.RenderTexture.active;
+        var camera = mainCamera;
+        var priorTarget = mainCamera.targetTexture;
+        try
+        {
+            var width = viewIndex == 1 ? 960 : 1280;
+            var height = viewIndex == 0 ? 720 : viewIndex == 1 ? 960 : 900;
+            if (viewIndex > 0)
+            {
+                cameraObject = new UnityEngine.GameObject("Temporary Guoba gameplay evidence camera");
+                cameraObject.hideFlags = UnityEngine.HideFlags.HideAndDontSave;
+                UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(cameraObject, entityRoot.scene);
+                camera = cameraObject.AddComponent<UnityEngine.Camera>();
+                camera.CopyFrom(mainCamera);
+                camera.enabled = false;
+                camera.targetTexture = null;
+                var sourceAdditional = mainCamera.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>();
+                if (sourceAdditional != null)
+                {
+                    var additional = cameraObject.AddComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>();
+                    additional.renderPostProcessing = sourceAdditional.renderPostProcessing;
+                    additional.renderShadows = sourceAdditional.renderShadows;
+                    additional.antialiasing = sourceAdditional.antialiasing;
+                    additional.volumeLayerMask = sourceAdditional.volumeLayerMask;
+                    additional.volumeTrigger = sourceAdditional.volumeTrigger;
+                }
+                var center = model.TransformPoint(profile.presentationBounds.center);
+                if (rootBone != null) center += rootBone.position - model.position;
+                camera.transform.position = center + entityRoot.transform.forward * 3.0f + entityRoot.transform.right * 1.2f + UnityEngine.Vector3.up * .60f;
+                camera.transform.LookAt(center);
+                camera.orthographic = true;
+                camera.orthographicSize = 1.25f;
+                if (viewIndex == 2)
+                {
+                    var actor = UnityEngine.Object.FindObjectsByType<UnityEngine.Transform>(UnityEngine.FindObjectsSortMode.None)
+                        .First(t => t.name == "CoreFighter_" + owner.Id);
+                    center = (actor.position + entityRoot.transform.position) * .5f + UnityEngine.Vector3.up * .3f;
+                    camera.transform.position = center + entityRoot.transform.forward * 5 + entityRoot.transform.right * 3 + UnityEngine.Vector3.up * 2.5f;
+                    camera.transform.LookAt(center);
+                    camera.orthographicSize = 2.6f;
+                }
+                camera.nearClipPlane = .03f;
+                camera.farClipPlane = Mathf.Max(30, mainCamera.farClipPlane);
+            }
+            texture = UnityEngine.RenderTexture.GetTemporary(width, height, 24, UnityEngine.RenderTextureFormat.ARGB32);
+            camera.targetTexture = texture;
+            if (UnityEngine.Rendering.GraphicsSettings.currentRenderPipeline == null) camera.Render();
+            else UnityEngine.Rendering.RenderPipeline.SubmitRenderRequest(camera,
+                new UnityEngine.Rendering.RenderPipeline.StandardRequest { destination = texture });
+            UnityEngine.RenderTexture.active = texture;
+            pixels = new UnityEngine.Texture2D(width, height, UnityEngine.TextureFormat.RGBA32, false, false);
+            pixels.ReadPixels(new UnityEngine.Rect(0, 0, width, height), 0, 0);
+            pixels.Apply();
+            var path = System.IO.Path.Combine(output, label + (viewIndex == 0 ? "_arena.png" : viewIndex == 1 ? "_closeup.png" : "_placement.png"));
+            System.IO.File.WriteAllBytes(path, pixels.EncodeToPNG());
+            imageFiles.Add(path);
+        }
+        finally
+        {
+            mainCamera.targetTexture = priorTarget;
+            UnityEngine.RenderTexture.active = priorActive;
+            if (pixels != null) UnityEngine.Object.DestroyImmediate(pixels);
+            if (texture != null) UnityEngine.RenderTexture.ReleaseTemporary(texture);
+            if (cameraObject != null) UnityEngine.Object.DestroyImmediate(cameraObject);
+        }
+    }
+    var authority = controller.LabSnapshot;
+    var display = controller.LabDisplaySnapshot;
+    captures.Add(new {
+        label,
+        state,
+        secondsSinceCaptureStart = UnityEditor.EditorApplication.timeSinceStartup - startTime,
+        approximateStatePresentationSeconds = stateSeconds,
+        rendererMethod = "Live scene URP RenderPipeline.StandardRequest; actual SkinnedMeshRenderer pose. CPU BakeMesh used only to measure idle ground clearance, never as rendered replacement.",
+        groundContact = new { surface = hasGround ? groundHit.collider.name : null, surfaceY = hasGround ? (float?)groundHit.point.y : null,
+            idleMeshMinY, idleClearance = hasGround && idleMeshMinY.HasValue ? idleMeshMinY.Value - groundHit.point.y : (float?)null },
+        entityId,
+        authorityEntityCount = authority != null ? authority.Entities.Count : -1,
+        displayEntityCount = display != null ? display.Entities.Count : -1,
+        rootPosition = new[] { entityRoot.transform.position.x, entityRoot.transform.position.y, entityRoot.transform.position.z },
+        modelLocalScale = new[] { model.localScale.x, model.localScale.y, model.localScale.z },
+        modelLocalEuler = new[] { model.localEulerAngles.x, model.localEulerAngles.y, model.localEulerAngles.z },
+        animatorEnabled = model.GetComponentsInChildren<UnityEngine.Animator>(true).Select(a => a.enabled).ToArray(),
+        emitPosition = emit != null ? new[] { emit.position.x, emit.position.y, emit.position.z } : null,
+        particles,
+        pose,
+        renderers = rendererData,
+        files = imageFiles.ToArray()
+    });
+};
+
+System.Action<bool, string> finish = (passed, error) =>
+{
+    if (finished) return;
+    finished = true;
+    try
+    {
+        var authority = controller != null ? controller.LabSnapshot : null;
+        var display = controller != null ? controller.LabDisplaySnapshot : null;
+        var facts = controller != null ? controller.LabPresentedFacts : null;
+        var result = new {
+            status = passed ? "PASS" : "FAIL",
+            error,
+            utc = System.DateTime.UtcNow.ToString("o"),
+            durationSeconds = UnityEditor.EditorApplication.timeSinceStartup - startTime,
+            scope = "Real Xiangling rank-one Skill 2, Core turn-end Guoba attacks, and natural expiry presented by actual Training scene. Live skin renders with no injected presentation events. CPU BakeMesh only measures idle ground clearance. Camera captures contain scene geometry, not UI Toolkit overlays.",
+            editorRemainsPlaying = UnityEditor.EditorApplication.isPlaying,
+            slowedEntityPlaybackSpeed = .25f,
+            entityId,
+            passTurnQueuedExactlyOnce = passQueued,
+            capturedAppearance = appearanceCaptured,
+            capturedIdle = idleCaptured,
+            capturedAttackWithLiveParticles = attackCaptured,
+            capturedDespawn = despawnCaptured,
+            idleGroundClearance,
+            authoritativeEntityCount = authority != null ? authority.Entities.Count : -1,
+            displayedEntityCount = display != null ? display.Entities.Count : -1,
+            finalPresenterLiveCount = presenter != null ? presenter.LiveCount : -1,
+            finalPresenterResolving = presenter != null && presenter.IsResolving,
+            profile = new {
+                path = UnityEditor.AssetDatabase.GetAssetPath(profile),
+                prefab = UnityEditor.AssetDatabase.GetAssetPath(profile.prefab),
+                profile.modelScale,
+                profile.modelYaw,
+                profile.emitTime,
+                clips = new[] { profile.spawn, profile.idle, profile.attack, profile.despawn }.Select(c => new {
+                    name = c != null ? c.name : "missing",
+                    path = UnityEditor.AssetDatabase.GetAssetPath(c),
+                    duration = c != null ? c.length : 0,
+                    loop = c != null && c.isLooping
+                }).ToArray()
+            },
+            observations,
+            captures,
+            fullLabPresentedFacts = facts
+        };
+        System.IO.File.WriteAllText(System.IO.Path.Combine(output, "gameplay_validation.json"),
+            Newtonsoft.Json.JsonConvert.SerializeObject(result, Newtonsoft.Json.Formatting.Indented));
+        UnityEngine.Debug.Log("Guoba actual gameplay capture " + (passed ? "PASS" : "FAIL") + ": " + output + (error == null ? "" : " / " + error));
+    }
+    finally
+    {
+        UnityEditor.EditorApplication.update -= update;
+        if (presenter != null) presenter.PlaybackSpeed = oldSpeed;
+    }
+};
+
+update = () =>
+{
+    if (finished) return;
+    try
+    {
+        var now = UnityEditor.EditorApplication.timeSinceStartup;
+        if (!UnityEditor.EditorApplication.isPlaying || controller == null || presenter == null)
+            throw new System.InvalidOperationException("The gameplay capture session ended before completion.");
+        if (now - startTime > 120)
+            throw new System.TimeoutException("Timed out waiting for real summon/attack/idle/despawn playback.");
+        if (string.IsNullOrEmpty(entityId))
+        {
+            // Card commit first animates the UI, then submits the real session plan.
+            var summoned = controller.LabSnapshot.Entities.FirstOrDefault(e =>
+                e.Definition.Id == "summon.guoba" && e.OwnerFighterId == owner.Id);
+            if (summoned != null) entityId = summoned.Id;
+            else
+            {
+                // A one-turn authored summon can expire within the same submitted
+                // plan while its creation/attack/removal is still being presented.
+                var created = controller.LabSnapshot.Events.FirstOrDefault(f =>
+                    f.Id > initialEventId &&
+                    f.Kind == FightingAllstar.Core.Combat.BattleEventKind.EntityCreated &&
+                    f.Entity != null && f.Entity.Definition.Id == "summon.guoba");
+                if (created == null) return;
+                entityId = created.EntityId;
+            }
+        }
+        var state = presenter.StateOf(entityId);
+        var stateName = state.ToString();
+        if (stateName != previousState)
+        {
+            previousState = stateName;
+            stateSince = now;
+            var authority = controller.LabSnapshot;
+            var display = controller.LabDisplaySnapshot;
+            observations.Add(new {
+                state = stateName,
+                wallSeconds = now - startTime,
+                authorityEntityCount = authority != null ? authority.Entities.Count : -1,
+                displayEntityCount = display != null ? display.Entities.Count : -1,
+                labCanAct = controller.LabCanAct
+            });
+        }
+        var stateSeconds = (now - stateSince) * presenter.PlaybackSpeed;
+        var rootTransform = presenter.GetComponentsInChildren<UnityEngine.Transform>(true)
+            .FirstOrDefault(t => t.parent == presenter.transform && t.name.EndsWith(" · " + entityId, System.StringComparison.Ordinal));
+        if (rootTransform != null)
+        {
+            var entityRoot = rootTransform.gameObject;
+            if (!appearanceCaptured && state == FightingAllstar.Presentation.Combat.BattleEntityVisualState.Appearing && stateSeconds >= .10)
+            {
+                capture("01_summon", entityRoot, stateName, stateSeconds);
+                appearanceCaptured = true;
+            }
+            var liveFire = entityRoot.GetComponentsInChildren<UnityEngine.ParticleSystem>(true)
+                .FirstOrDefault(p => p.gameObject.activeInHierarchy && p.name == "Entity visual effects" && p.particleCount > 0);
+            if (!attackCaptured && state == FightingAllstar.Presentation.Combat.BattleEntityVisualState.Acting && stateSeconds >= .48 && liveFire != null)
+            {
+                capture("02_attack", entityRoot, stateName, stateSeconds);
+                attackCaptured = true;
+            }
+            if (!idleCaptured && appearanceCaptured && state == FightingAllstar.Presentation.Combat.BattleEntityVisualState.Idle && !passQueued)
+            {
+                capture("03_idle", entityRoot, stateName, stateSeconds);
+                idleCaptured = true;
+            }
+            if (!despawnCaptured && state == FightingAllstar.Presentation.Combat.BattleEntityVisualState.Despawning && stateSeconds >= .10)
+            {
+                capture("04_despawn", entityRoot, stateName, stateSeconds);
+                despawnCaptured = true;
+            }
+        }
+        if (appearanceCaptured && attackCaptured && idleCaptured && !passQueued && controller.LabCanAct && state != FightingAllstar.Presentation.Combat.BattleEntityVisualState.Removed)
+        {
+            passQueued = true;
+            string error;
+            if (!controller.LabPassTurn(out error)) throw new System.InvalidOperationException("Actual pass turn rejected: " + error);
+        }
+        if (appearanceCaptured && controller.LabCanAct && presenter.StateOf(entityId) == FightingAllstar.Presentation.Combat.BattleEntityVisualState.Removed)
+        {
+            var facts = controller.LabPresentedFacts;
+            var created = facts.Count(f => f.Kind == FightingAllstar.Core.Combat.BattleEventKind.EntityCreated && f.EntityId == entityId);
+            var attacks = facts.Count(f => f.Kind == FightingAllstar.Core.Combat.BattleEventKind.EntityActionStarted && f.EntityId == entityId);
+            var endings = facts.Count(f => f.Kind == FightingAllstar.Core.Combat.BattleEventKind.EntityActionEnded && f.EntityId == entityId);
+            var removed = facts.Count(f => f.Kind == FightingAllstar.Core.Combat.BattleEventKind.EntityRemoved && f.EntityId == entityId && f.EntityRemovalCause == FightingAllstar.Core.Content.BattleEntityRemovalCause.Expired);
+            var passed = appearanceCaptured && attackCaptured && idleCaptured && despawnCaptured && Mathf.Abs(idleGroundClearance) < .002f && created == 1 && attacks >= 1 && endings == attacks && removed == 1 && presenter.LiveCount == 0 && !presenter.IsResolving;
+            finish(passed, passed ? null : "Expected four captures, one real creation, complete authored attacks, and one natural expiry with no live/resolving Guoba view.");
+        }
+    }
+    catch (System.Exception error) { finish(false, error.ToString()); }
+};
+
+UnityEditor.EditorApplication.update += update;
+try
+{
+    string error;
+    if (!controller.LabPlayCard(card.Id, target.Id, out error)) throw new System.InvalidOperationException("Actual Xiangling Skill 2 rejected: " + error);
+}
+catch (System.Exception error) { finish(false, error.ToString()); throw; }
+return "Actual Xiangling Skill 2 committed. Capture callback registered for summon, live-fire attack, idle, and natural despawn; timeout 120 seconds. Evidence: " + output;

@@ -62,7 +62,7 @@ namespace FightingAllstar.Core.Combat
             marker.BreakRule = StatusBreakRule.OnSourceDefeated;
             marker.Identity = StatusIdentityScope.RecipeAndSource;
             marker.Stacking = StatusStackingPolicy.ReplaceAlways;
-            marker.DurationClock = StatusDurationClock.TargetTurnEnd;
+            marker.DurationClock = StatusDurationClock.TargetTurnStart;
             marker.DefaultDuration = definition.Duration;
             marker.Modifiers = new List<StatModifierDefinition>();
             marker.StanceChildren = new List<StanceChildDefinition>();
@@ -78,9 +78,14 @@ namespace FightingAllstar.Core.Combat
             var sequence = ++state.EntitySequence;
             var id = state.MatchId + ":entity:" + sequence;
             var markerId = id + ":marker";
+            // Keep an entity's full lifetime when its target-side start clock is already in
+            // progress, and when a turn-end passive is created after that turn's entity jobs
+            // were collected. Battle-start entities therefore begin counting on the next owner
+            // start, while ordinary created entities still use the TargetTurnStart clock.
             var applied = StatusSystem.Apply(owner, owner.Id, owner.Side, marker, markerId, rootActionId,
                 sequence, duration: definition.Duration,
-                skipNextDurationClock: state.Phase == BattlePhase.TurnEnd && owner.Side == state.ActingSide);
+                skipNextDurationClock: state.Phase == BattlePhase.Setup || owner.Side == state.ActingSide &&
+                    (state.Phase == BattlePhase.TurnStart || state.Phase == BattlePhase.TurnEnd));
             if (!applied.Accepted) throw new InvalidOperationException("Structural entity marker was rejected: " + applied.Reason);
             applied.Instance.EntityInstanceId = id;
             var capacity = (int)Math.Min(int.MaxValue, Math.Max(0L,
@@ -115,7 +120,7 @@ namespace FightingAllstar.Core.Combat
             }
             var evt = Emit(state, BattleEventKind.EntityRemoved, entity, rootActionId);
             evt.EntityRemovalCause = cause;
-            if (cause == BattleEntityRemovalCause.CapacityDepleted && owner?.IsAlive == true && owner.Health > 0 &&
+            if (entity.Definition.RewardRemovalCauses?.Contains(cause) == true && owner?.IsAlive == true && owner.Health > 0 &&
                 entity.Definition.DepletedStatus != null)
                 BattleEngine.ApplyEntityDepletionReward(state, entity, rootActionId);
             CharacterPassiveRuntime.Refresh(state);
@@ -174,7 +179,7 @@ namespace FightingAllstar.Core.Combat
                     marker.SourceFighterId != owner.Id || marker.TargetFighterId != owner.Id || marker.Recipe?.StructuralEntityMarker != true ||
                     marker.Recipe.Behavior != StatusBehavior.None || marker.Recipe.PeriodicDamage != null || marker.Recipe.PeriodicHealing != null ||
                     marker.Recipe.Color != StatusColor.Grey || marker.Recipe.Polarity != StatusPolarity.Buff || marker.RemainingDuration <= 0 ||
-                    marker.Recipe.DurationClock != StatusDurationClock.TargetTurnEnd || marker.Recipe.BreakRule != StatusBreakRule.OnSourceDefeated ||
+                    marker.Recipe.DurationClock != StatusDurationClock.TargetTurnStart || marker.Recipe.BreakRule != StatusBreakRule.OnSourceDefeated ||
                     marker.Recipe.Stacking != StatusStackingPolicy.ReplaceAlways || marker.Recipe.Identity != StatusIdentityScope.RecipeAndSource ||
                     marker.SourceSide != entity.Side || marker.RecipeId != entity.Definition.Id + ".marker" ||
                     marker.Recipe.Id != marker.RecipeId || marker.RemainingDuration > entity.Definition.Duration ||
@@ -212,8 +217,7 @@ namespace FightingAllstar.Core.Combat
                     if (removed == 0) continue;
                     var maximum = Math.Max(1, StatusSystem.GetEffectiveStats(fighter).MaxHealth);
                     if (fighter.IsAlive && fighter.Health > 0)
-                        fighter.Health = oldMaximum == maximum ? Math.Min(maximum, fighter.Health)
-                            : (int)Math.Min(maximum, (long)fighter.Health * maximum / oldMaximum);
+                        StatusSystem.RescaleCurrentHealthForMaxHealthChange(fighter, oldMaximum);
                     var evt = new BattleEvent { Id = state.Events.Count + 1, Kind = BattleEventKind.PassiveStatsChanged,
                         SourceId = fighter.Id, TargetId = fighter.Id, HealthAfter = fighter.Health, EffectiveMaxHealth = maximum,
                         Message = "Unavailable entity aura suppressed." };

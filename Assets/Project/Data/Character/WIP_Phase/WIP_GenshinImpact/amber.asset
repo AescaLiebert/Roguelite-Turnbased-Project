@@ -17,6 +17,8 @@ MonoBehaviour:
   familyId: family.amber
   seriesId: series.genshin-impact
   role: 
+  mainPhase: 1
+  subPhase: 5
   traitIds:
   - trait.genshin-impact
   - trait.region.mondstadt
@@ -27,10 +29,32 @@ MonoBehaviour:
 
     [Gnosis Reaction: When all formatting team(including
     SUB) consists of ''Genshin Impact'', Elemental Damage applies Elemental Status
-    and can trigger Elemental Reactions]'
+    and can trigger Elemental Reactions].'
   passiveSourceType: 2
   passiveRestriction: 1
   passiveDefinition: {fileID: 11400000, guid: 70494fcb63a64054ab81661c904ce212, type: 2}
+  studioSchema: 1
+  studioMetadataJson: '{"CategoryId":1411,"MainPhase":1,"SubPhase":5,"SchemaVersion":1,"RuntimeReady":true,"Id":"fighter.amber","SourceId":"fighter.amber","SourceRecord":0,"DisplayName":"[Genshin
+    Impact] Amber","FamilyId":"family.amber","Role":"","SeriesId":"series.genshin-impact","AttributeId":"attribute.red","RarityId":"rarity.r","TraitIds":["trait.genshin-impact","trait.region.mondstadt","trait.women"],"BaseStats":{"Attack":350,"Defense":150,"MaxHealth":3900,"CombatClass":2700,"HasDerivedCombatClass":false,"CombatClassReferenceValue":0,"CombatClassFlatBonus":0,"CombatClassReferenceScore":0,"CombatClassGrowthScore":0,"PierceBp":3500,"ResistanceBp":1000,"RegenerationBp":500,"CritChanceBp":2000,"CritDamageBp":15000,"CritResistanceBp":500,"CritDefenseBp":1500,"RecoveryBp":11000,"BlockChanceBp":0,"BlockPowerBp":0,"LifeStealBp":1000,"EvadeBp":0,"PerceptionBp":10000,"ControlBp":10000,"AvoidanceBp":10000,"ReflectDamageBp":0,"DamageOverTimeDealtBp":0,"DamageDealtBp":0,"AdditionalDamageDealtBp":0,"ElementalModifiers":[]},"StatGrowth":{"AttackBp":2135,"DefenseBp":2135,"HealthBp":2135,"CombatClassBp":0},"ArtifactLoadout":[],"Skills":[],"PassiveId":"fighter.amber.passive.source","PassiveSource":{"SourceType":"Off-Field","Description":"Increase
+    allies Explosive(Explosion, Overload, Spread) Damage by 2 times\n\n[Gnosis Reaction:
+    When all formatting team(including SUB) consists of ''Genshin Impact'', Elemental
+    Damage applies Elemental Status and can trigger Elemental Reactions].","Restriction":"All","Provenance":"CharacterObject","Wording":{"Text":"Increase
+    allies Explosive(<color=#38bdf8><b>Explosion</b></color>, <color=#38bdf8><b>Overload</b></color>,
+    Spread) Damage by 2 times\n\n[Gnosis Reaction: When all formatting team<color=#60A5FA><b>(including
+    SUB)</b></color> consists of <color=#60A5FA><b>Genshin Impact</b></color>, Elemental
+    Damage applies Elemental Status and can trigger Elemental Reactions]","AutoHighlight":false,"AutomaticKeywords":true,"KeywordNotes":"","Highlights":[]}},"Passive":null,"HolyRelicSource":null,"ReviewNotes":[],"SourceTraits":[],"SourceStats":[],"UltimateTiers":[],"HasUltimateCardSettings":true,"UltimateCategory":0,"UltimateTargetScope":3,"UltimateDamageAnimation":{"HitCount":10,"Range":1,"Reaction":0,"ReactionTiming":0,"ResolvedHitCount":10},"StatsProvenance":0}'
+  studioBundleHash: studio-bundle-v1:42c7d1ef857f6084e79805aeda6c22cda2af545cc525895b5eac27db5cd953e3
+  studioAuthoringJson: '{"SchemaVersion":5,"Id":"studio.native.85f06005e947d1746bad48604c7c254e","Name":"[Genshin
+    Impact] Amber","SourceCharacterId":"fighter.amber","LegacyCharacter":null,"AuthoredCharacter":null,"OwnsOpeningGauge":false,"ReplacedNativeReactionIds":[],"NativeReactionOrder":[],"CompatibilityReasons":{},"Parameters":[],"Rules":[],"Conditions":[],"Actions":[],"Modules":[],"Resources":[],"Statuses":[],"Policies":[],"AbilityVariants":[],"AbilityOverrides":[],"Description":{"SchemaVersion":1,"Id":"description.default","OwnerId":"studio.native.85f06005e947d1746bad48604c7c254e","DefaultLocale":"en","Locales":[{"Locale":"en","ReviewState":"Draft","ReviewedTextHash":"","ReviewedGameplayHash":"","Blocks":[{"Id":"paragraph.main","Kind":0,"StyleId":"","Source":"Increase
+    allies Explosive(Explosion, Overload, Spread) Damage by 2 times\n\n[Gnosis Reaction:
+    When all formatting team(including SUB) consists of ''Genshin Impact'', Elemental
+    Damage applies Elemental Status and can trigger Elemental Reactions].","MechanicIds":[],"HasFallback":true,"Branches":[],"DetachedSnippetOrigins":[]}]}],"Bindings":[]},"Presentation":{"Id":"presentation.default","ActorAssetGuid":null,"ActionClipGuid":null,"ReactionClipGuid":null,"DurationMilliseconds":1000}}'
+  studioLibraryJson: "{\"SchemaVersion\":1,\"Terms\":[{\"Id\":\"keyword.power-gauge\",\"Revision\":1,\"Category\":\"Resource\",\"GameplayDefinitionId\":\"\",\"StyleId\":\"style.keyword\",\"Names\":[{\"Locale\":\"en\",\"Text\":\"Power
+    Gauge\"},{\"Locale\":\"th\",\"Text\":\"\u0E40\u0E01\u0E08\u0E1E\u0E25\u0E31\u0E07\"}],\"Definitions\":[{\"Locale\":\"en\",\"Text\":\"Resource
+    used to activate an ultimate.\"},{\"Locale\":\"th\",\"Text\":\"\u0E17\u0E23\u0E31\u0E1E\u0E22\u0E32\u0E01\u0E23\u0E17\u0E35\u0E48\u0E43\u0E0A\u0E49\u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E2D\u0E2D\u0E01\u0E17\u0E48\u0E32\u0E44\u0E21\u0E49\u0E15\u0E32\u0E22\"}],\"Aliases\":[],\"Deprecated\":false,\"Tooltip\":null}],\"Styles\":[{\"Id\":\"style.keyword\",\"Revision\":1,\"Name\":\"Keyword\",\"Color\":\"#70D6FF\",\"Bold\":true,\"Italic\":false},{\"Id\":\"style.value\",\"Revision\":1,\"Name\":\"Bound
+    value\",\"Color\":\"#FFD580\",\"Bold\":true,\"Italic\":false}],\"Snippets\":[{\"Id\":\"snippet.opening-gauge\",\"Name\":\"\",\"Category\":\"Wording\",\"UsageNotes\":\"\",\"Revision\":1,\"Inputs\":[{\"Id\":\"amount\",\"Kind\":0},{\"Id\":\"resource\",\"Kind\":1}],\"Templates\":[{\"Locale\":\"en\",\"Text\":\"At
+    battle start, active allies gain {{value:$amount|integer}} {{term:$resource}}.\"},{\"Locale\":\"th\",\"Text\":\"\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E40\u0E23\u0E34\u0E48\u0E21\u0E15\u0E48\u0E2D\u0E2A\u0E39\u0E49
+    \u0E40\u0E1E\u0E34\u0E48\u0E21{{term:$resource}} {{value:$amount|integer}} \u0E08\u0E38\u0E14\u0E43\u0E2B\u0E49\u0E1E\u0E31\u0E19\u0E18\u0E21\u0E34\u0E15\u0E23\u0E17\u0E35\u0E48\u0E2D\u0E22\u0E39\u0E48\u0E43\u0E19\u0E2A\u0E19\u0E32\u0E21\u0E41\u0E25\u0E30\u0E22\u0E31\u0E07\u0E21\u0E35\u0E0A\u0E35\u0E27\u0E34\u0E15\"}]}]}"
   id: 1411
   fighterName: '[Genshin Impact] Amber'
   fighterPic: {fileID: 21300000, guid: 9c1a32dc1a907754ba5a7f2ceeee23f0, type: 3}

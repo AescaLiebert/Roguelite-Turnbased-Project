@@ -52,7 +52,15 @@ namespace FightingAllstar.Core.Combat
         {
             policy.Element = element;
             if (policy.BypassResistance) policy.ElementResistanceFactorBp = 10000;
-            if (element == ElementId.None) return;
+            if (element == ElementId.None)
+            {
+                long physical = 0;
+                if (source?.Statuses?.Instances != null) foreach (var status in source.Statuses.Instances)
+                    if (status?.Recipe != null) physical += (long)status.Recipe.PhysicalDamageDealtBp *
+                        (status.Recipe.Stacking == StatusStackingPolicy.AddStacks ? Math.Max(1, status.StackCount) : 1);
+                policy.ElementFactorBp = (int)Math.Max(0L, Math.Min(int.MaxValue, 10000L + physical));
+                return;
+            }
             var outgoing = Modifier(source, element, false);
             var resistance = Math.Max(-10000L, Math.Min(10000L, Modifier(target, element, true)));
             policy.ElementFactorBp = (int)Math.Max(0L, Math.Min(int.MaxValue, 10000L + outgoing));
@@ -76,7 +84,7 @@ namespace FightingAllstar.Core.Combat
 
         public static int LevelDamage(FighterState source, ElementalRuleSet rules) =>
             (int)Math.Min(int.MaxValue, (long)CharacterProgression.NormalizeLevel(source?.Level ?? 1) *
-                Math.Max(1, rules?.ReactionDamagePerLevel ?? 500));
+                Math.Max(1, rules?.ReactionDamagePerLevel ?? ElementalRuleSet.DefaultReactionDamagePerLevel));
 
         public static void ApplyOwnReactionBonus(DamagePolicy policy, FighterState source, int extraDotBp = 0)
         {
@@ -87,11 +95,18 @@ namespace FightingAllstar.Core.Combat
         private static long Modifier(FighterState fighter, ElementId element, bool resistance)
         {
             var total = Sum(fighter?.Stats?.ElementalModifiers, element, resistance);
+            var modifierTarget = resistance ? ModifierTarget.ElementalResistance : ModifierTarget.ElementalDamageDealt;
+            if (fighter?.PassiveContributions != null) foreach (var contribution in fighter.PassiveContributions)
+                if (contribution?.Modifier?.ResolvedTarget == modifierTarget && contribution.Modifier.ResolvedElement == element)
+                    total += contribution.Modifier.Amount;
             if (fighter?.Statuses?.Instances != null) foreach (var status in fighter.Statuses.Instances)
             {
                 if (status?.Recipe == null) continue;
                 var stacks = status.Recipe.Stacking == StatusStackingPolicy.AddStacks ? Math.Max(1, status.StackCount) : 1;
                 total += Sum(status.Recipe.ElementalModifiers, element, resistance) * stacks;
+                foreach (var modifier in status.Recipe.Modifiers ?? new List<StatModifierDefinition>())
+                    if (modifier?.ResolvedTarget == modifierTarget && modifier.ResolvedElement == element)
+                        total += new BigInteger(StatusSystem.ResolveModifierAmount(modifier, status)) * stacks;
             }
             return (long)BigInteger.Max(-int.MaxValue, BigInteger.Min(int.MaxValue, total));
         }

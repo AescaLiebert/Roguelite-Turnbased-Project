@@ -16,9 +16,9 @@ MonoBehaviour:
   runtimeReady: 1
   familyId: family.goro
   seriesId: series.kof
+  role: 
   mainPhase: 2
   subPhase: 1
-  role: 
   traitIds:
   - trait.hero-team
   - trait.japan
@@ -95,8 +95,8 @@ MonoBehaviour:
   fighterCard2: {fileID: 0}
   fighterUltimate: {fileID: 0}
   fighter3DPrefab: {fileID: 413966902510188558, guid: e90363883aa40f44caa193cce3ffdb5b, type: 3}
-  fighter3DMesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
-  fighter3DMaterial: {fileID: 2100000, guid: 56847f4e7a1225f478214194111b1883, type: 2}
+  fighter3DMesh: {fileID: 0}
+  fighter3DMaterial: {fileID: 2100000, guid: c1a2a3db35376c949b883d2f7808adb0, type: 2}
   fighterModelYawOffset: 0
   Skill1: {fileID: 11400000, guid: 08d4c9f962a07c64d959393d442dc1d8, type: 2}
   Skill2: {fileID: 11400000, guid: 4d8ed679b22210f47b76fe0ebed852c6, type: 2}

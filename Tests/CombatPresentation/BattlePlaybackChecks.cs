@@ -17,9 +17,13 @@ internal static partial class BattlePlaybackChecks
 
     public static void Main(string[] args)
     {
+        if (args.Contains("--stat-transfer")) { StatTransferChecks(); Console.WriteLine("PASS: " + _assertions + " stat transfer assertions."); return; }
+        if (args.Contains("--taunt-priority")) { TauntPriorityChecks(); return; }
+        if (args.Contains("--passive-architecture")) { PassiveArchitectureChecks(); return; }
         if (args.Contains("--spread")) { SpreadAndFinalImpactChecks(); AdditionalDamageChecks(); HitReactionChecks(); return; }
         if (args.Contains("--ralf-ultimate")) { Ralf98UltimateChecks(); return; }
         if (args.Contains("--kensou98-passive")) { Kensou98PassiveChecks(); return; }
+        if (args.Contains("--kyo95-passive")) { Kyo95PassiveChecks(); return; }
         if (args.Contains("--family-passive")) { ClarkFamilyPassiveChecks(); return; }
         if (args.Contains("--kasumi-gauge")) { KasumiGaugePassiveChecks(); return; }
         if (args.Contains("--damage-stages")) { DamageReductionStageChecks(); return; }
@@ -84,6 +88,8 @@ internal static partial class BattlePlaybackChecks
             Console.WriteLine("PASS: " + _assertions + " ignite independent assertions.");
             return;
         }
+        TauntPriorityChecks();
+        PassiveArchitectureChecks();
         SpreadAndFinalImpactChecks();
         HitReactionChecks();
         CurrentDamageReductionChecks();

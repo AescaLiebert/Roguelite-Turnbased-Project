@@ -205,7 +205,7 @@ namespace FightingAllstar.Core.Studio
                 (n.RosterFilter == null || !Enum.IsDefined(typeof(PassiveRelation), n.RosterFilter.Relation)))
                 Error(result, "condition.roster", n.Id, "Roster filter is required.");
             if ((n.Kind == EffectConditionKind.CounterAtLeast || n.Kind == EffectConditionKind.TargetAttributeIs ||
-                 n.Kind == EffectConditionKind.TargetTraitIs || n.Kind == EffectConditionKind.TargetSeriesIs ||
+                 n.Kind == EffectConditionKind.TargetTraitIs || n.Kind == EffectConditionKind.TargetSeriesIs || n.Kind == EffectConditionKind.TargetFamilyIs ||
                  n.Kind == EffectConditionKind.BindingValueAtLeast) && string.IsNullOrWhiteSpace(n.StringValue))
                 Error(result, "condition.value", n.Id, "This condition needs its resource key or roster identity.");
             if ((n.Kind == EffectConditionKind.TargetHasRecipe || n.Kind == EffectConditionKind.TargetHasRecipeFromEffectOwner) &&
@@ -213,6 +213,9 @@ namespace FightingAllstar.Core.Studio
                 Error(result, "condition.recipe", n.Id, "This condition needs a status recipe ID.");
             if ((n.Kind == EffectConditionKind.SourceHasStatusTag || n.Kind == EffectConditionKind.TargetHasStatusTag) && string.IsNullOrWhiteSpace(n.Tag))
                 Error(result, "condition.tag", n.Id, "This condition needs a status tag.");
+            if (n.Kind == EffectConditionKind.TargetHasElementalAura &&
+                (!Enum.TryParse<ElementId>(n.StringValue, true, out var aura) || aura < ElementId.Pyro || aura > ElementId.Dendro))
+                Error(result, "condition.element", n.Id, "Choose an applicable elemental aura (Pyro, Hydro, Electro, Cryo or Dendro).");
             if (n.Kind == EffectConditionKind.OwnerLevelAtLeast && value < 1 ||
                 n.Kind == EffectConditionKind.OwnerTierAtLeast && (value < 0 || value > 5) ||
                 n.Kind == EffectConditionKind.CardRankAtLeast && (value < 1 || value > 3))

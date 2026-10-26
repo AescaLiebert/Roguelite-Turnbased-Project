@@ -14,10 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PassiveDefinitionSO
   statusVisuals: []
   definition:
+    Policies: []
     Support:
       Presence: 1
       ExplosionMultiplierBp: 10000
-      SwirlStrengthBp: 4000
+      SwirlStrengthBp: 0
       SwirlPresence: 2
       OpeningTeamGauge: 0
       DamageHealLowestAllyBp: 0
@@ -28,10 +29,13 @@ MonoBehaviour:
       AttackerGaugeGainBp: 0
       AfterAttackStatusRecipeId: 
       RequiresElementalTeam: 0
-      AttackCadence: 3
-      CadenceDamageBp: 2000
-      CadenceDotBp: 2000
+      AttackCadence: 0
+      CadenceTrigger: 0
+      CadenceDamageBp: 0
+      CadenceDotBp: 0
     Id: fighter.lumine-anemo.passive.source
     Auras: []
     Reactions: []
     Triggers: []
+  studioSchema: 1
+  studioDefinitionJson: '{"Policies":[],"Support":{"Presence":1,"ExplosionMultiplierBp":10000,"SwirlStrengthBp":4000,"SwirlPresence":2,"OpeningTeamGauge":0,"DamageHealLowestAllyBp":0,"BonusAgainstRecipeId":"","BonusCritChanceBp":0,"BonusDamageBp":0,"AttackerGaugeAgainstRecipeId":"","AttackerGaugeGainBp":0,"AfterAttackStatusRecipeId":"","RequiresElementalTeam":false,"AttackCadence":3,"CadenceTrigger":1,"CadenceDamageBp":2000,"CadenceDotBp":2000,"IsConfigured":true},"Id":"fighter.lumine-anemo.passive.source","Auras":[],"Reactions":[],"Triggers":[]}'

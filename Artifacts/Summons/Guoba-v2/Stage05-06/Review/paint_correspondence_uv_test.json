@@ -1,0 +1,119 @@
+{
+  "before_cage": {
+    "vertices": 3142,
+    "faces": 3232,
+    "component_count": 1,
+    "component_sizes": [
+      3142
+    ],
+    "non_manifold_edges": 0,
+    "non_contiguous_edges": 0,
+    "zero_area_faces": 0,
+    "signed_local_volume": 0.7265295849884253,
+    "finite_vertices": true,
+    "quad_ratio": 0.943069306930693,
+    "pass": true
+  },
+  "correction": {
+    "generator": "GuobaV2_Canonical_Foot_Paint_Correspondence",
+    "method": "Canonical neutral azimuth per foot-loop index; seated elliptical rows retained; six-ring eased distal-leg rotation",
+    "feet": {
+      "L": {
+        "old_circular_offset_degrees": -63.74359891668159,
+        "new_max_abs_angular_residual_degrees": 1.1390724596002531e-05,
+        "ring_vertices": 16,
+        "foot_rows": 7,
+        "leg_transition_rows": 6
+      },
+      "R": {
+        "old_circular_offset_degrees": 63.74359857258856,
+        "new_max_abs_angular_residual_degrees": 1.1390724596002531e-05,
+        "ring_vertices": 16,
+        "foot_rows": 7,
+        "leg_transition_rows": 6
+      }
+    },
+    "moved_vertices": 416,
+    "neutral_vertices_unchanged": true,
+    "faces_edges_indices_unchanged": true,
+    "uv_bytes_unchanged": true,
+    "hands": "Geometry unchanged: use canonical distal cream cap paint; circumferential roll cannot map side paint to a longitudinal cap.",
+    "pass": true
+  },
+  "checks": [
+    {
+      "vertices": 3142,
+      "faces": 3232,
+      "component_count": 1,
+      "component_sizes": [
+        3142
+      ],
+      "non_manifold_edges": 0,
+      "non_contiguous_edges": 0,
+      "zero_area_faces": 0,
+      "signed_local_volume": 0.7260839289609736,
+      "finite_vertices": true,
+      "quad_ratio": 0.943069306930693,
+      "pass": true,
+      "subdivision_level": 0,
+      "self_intersections": {
+        "nonadjacent_bvh_candidates": 28,
+        "nonadjacent_intersecting_triangle_pairs": 0,
+        "region_pair_counts": {},
+        "examples": [],
+        "method": "Per-object zero-epsilon BVH plus matching-plane 2D sweep candidates; finite edge/triangle crossings with interior segment t in (1e-6,1-1e-6), plus projected coplanar area overlap; shared-vertex adjacency excluded",
+        "pass": true
+      }
+    },
+    {
+      "vertices": 50978,
+      "faces": 50976,
+      "component_count": 1,
+      "component_sizes": [
+        50978
+      ],
+      "non_manifold_edges": 0,
+      "non_contiguous_edges": 0,
+      "zero_area_faces": 0,
+      "signed_local_volume": 0.7112334084757649,
+      "finite_vertices": true,
+      "quad_ratio": 1.0,
+      "pass": true,
+      "subdivision_level": 2,
+      "self_intersections": {
+        "nonadjacent_bvh_candidates": 117,
+        "nonadjacent_intersecting_triangle_pairs": 0,
+        "region_pair_counts": {},
+        "examples": [],
+        "method": "Per-object zero-epsilon BVH plus matching-plane 2D sweep candidates; finite edge/triangle crossings with interior segment t in (1e-6,1-1e-6), plus projected coplanar area overlap; shared-vertex adjacency excluded",
+        "pass": true
+      }
+    },
+    {
+      "vertices": 203906,
+      "faces": 203904,
+      "component_count": 1,
+      "component_sizes": [
+        203906
+      ],
+      "non_manifold_edges": 0,
+      "non_contiguous_edges": 0,
+      "zero_area_faces": 0,
+      "signed_local_volume": 0.7118473369402356,
+      "finite_vertices": true,
+      "quad_ratio": 1.0,
+      "pass": true,
+      "subdivision_level": 3,
+      "self_intersections": {
+        "nonadjacent_bvh_candidates": 210,
+        "nonadjacent_intersecting_triangle_pairs": 0,
+        "region_pair_counts": {},
+        "examples": [],
+        "method": "Per-object zero-epsilon BVH plus matching-plane 2D sweep candidates; finite edge/triangle crossings with interior segment t in (1e-6,1-1e-6), plus projected coplanar area overlap; shared-vertex adjacency excluded",
+        "pass": true
+      }
+    }
+  ],
+  "signed_volume_relative_change": -0.0006134038264371533,
+  "pass": true
+}

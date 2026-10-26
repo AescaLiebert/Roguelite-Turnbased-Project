@@ -120,6 +120,7 @@ namespace FightingAllstar.Core.Content
         {
             if (effect == null) { errors.Add(source + ": missing effect payload."); return; }
             ValidateSourceLayers(source, effect, errors);
+            errors.AddRange(EffectRecipeValidator.ValidateValue(effect.HealValue));
             if (effect.Summon != null && effect.Kind != EffectKind.Summon)
                 errors.Add(source + ": an entity payload requires the Summon operation kind.");
             if (!Enum.IsDefined(typeof(EffectKind), effect.Kind) || !Enum.IsDefined(typeof(EffectTargetScope), effect.Target) ||

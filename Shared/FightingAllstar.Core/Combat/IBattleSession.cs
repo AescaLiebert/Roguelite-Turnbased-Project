@@ -127,8 +127,8 @@ namespace FightingAllstar.Core.Combat
                         allies.Sort((a, b) => ((long)a.Health * b.Stats.MaxHealth).CompareTo((long)b.Health * a.Stats.MaxHealth));
                         target = allies[0];
                     }
-                    else if (card.TargetScope == FightingAllstar.Core.Content.EffectTargetScope.SelectedEnemy)
-                        target = targets.Find(f => f.Statuses.Instances.Exists(s => s.Recipe?.HasTaunt == true)) ?? target;
+                    else if (card.TargetScope == FightingAllstar.Core.Content.EffectTargetScope.SelectedEnemy && !draft.IgnoresTaunt(card, target))
+                        target = CardTargetingSystem.GetActiveTaunter(state.OtherTeam(state.ActingSide)) ?? target;
                     if (!draft.QueuePlay(card.Id, target.Id, out _)) continue;
                     queued = true;
                     break;

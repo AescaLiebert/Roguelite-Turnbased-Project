@@ -28,6 +28,9 @@ public sealed class PassiveAuraDefinitionPropertyDrawer : PropertyDrawer
         if (scaling == PassiveScaling.FieldStatusStacks) fields.Add("ScalingRelation");
         if (scaling == PassiveScaling.OwnerStat) fields.Add("SourceStat");
         if (scaling != PassiveScaling.Constant) fields.Add("MaximumUnits");
+        if (scaling == PassiveScaling.OwnerRemainingHealth || scaling == PassiveScaling.OwnerMissingHealth)
+        { fields.Add("HealthStepBp"); fields.Add("WholeHealthSteps"); }
+        fields.Add("Conditions");
         fields.Add("Modifiers");
         return PassiveDrawerFields.Height(property, label, fields.ToArray());
     }
@@ -42,6 +45,9 @@ public sealed class PassiveAuraDefinitionPropertyDrawer : PropertyDrawer
         if (scaling == PassiveScaling.FieldStatusStacks) fields.Add("ScalingRelation");
         if (scaling == PassiveScaling.OwnerStat) fields.Add("SourceStat");
         if (scaling != PassiveScaling.Constant) fields.Add("MaximumUnits");
+        if (scaling == PassiveScaling.OwnerRemainingHealth || scaling == PassiveScaling.OwnerMissingHealth)
+        { fields.Add("HealthStepBp"); fields.Add("WholeHealthSteps"); }
+        fields.Add("Conditions");
         fields.Add("Modifiers");
         PassiveDrawerFields.Draw(position, property, label, fields.ToArray());
     }
@@ -58,6 +64,8 @@ public sealed class StatModifierDefinitionPropertyDrawer : PropertyDrawer
     {
         if (!property.isExpanded) return EditorGUIUtility.singleLineHeight;
         var lines = 5; // Target, Stat, Bundle, Family, Operation.
+        var target = PassiveDrawerFields.EnumValue<ModifierTarget>(property, "Target");
+        if (target == ModifierTarget.ElementalDamageDealt || target == ModifierTarget.ElementalResistance || target == ModifierTarget.EntityDamageDealt) lines++;
         foreach (var name in ScalarFields)
         {
             if (name == "PotencyCoefficientBp" && !PassiveDrawerFields.BoolValue(property, "ScaleByStatusPotency")) continue;
@@ -82,6 +90,15 @@ public sealed class StatModifierDefinitionPropertyDrawer : PropertyDrawer
             DrawEnum<StatBundleKind>(position, ref y, property, "Bundle", "SerializedBundle", "Stat Bundle");
             DrawEnum<DamageFamily>(position, ref y, property, "Family", "SerializedFamily", "Damage Family");
             DrawEnum<ModifierOperation>(position, ref y, property, "Operation", "SerializedOperation", "Operation");
+            var target = PassiveDrawerFields.EnumValue<ModifierTarget>(property, "Target");
+            if (target == ModifierTarget.ElementalDamageDealt || target == ModifierTarget.ElementalResistance)
+                DrawEnum<ElementId>(position, ref y, property, "Element", "SerializedElement", "Element");
+            if (target == ModifierTarget.EntityDamageDealt)
+            {
+                y += Spacing;
+                EditorGUI.PropertyField(new Rect(position.x, y, position.width, EditorGUIUtility.singleLineHeight), property.FindPropertyRelative("EntityDefinitionId"));
+                y += EditorGUIUtility.singleLineHeight;
+            }
 
             foreach (var name in ScalarFields)
             {
@@ -147,7 +164,13 @@ public sealed class PassiveReactionDefinitionPropertyDrawer : PropertyDrawer
     {
         var trigger = PassiveDrawerFields.EnumValue<PassiveEventKind>(property, "Trigger");
         var fields = new List<string> { "Id", "Gate", "Trigger" };
-        if (trigger == PassiveEventKind.DamageResolved) fields.Add("DamageTiming");
+        if (trigger == PassiveEventKind.EntityHit) fields.Add("RequiredEntityDefinitionId");
+        if (trigger == PassiveEventKind.ElementalReactionTriggered) fields.Add("RequiredReactionElement");
+        if (trigger == PassiveEventKind.DamageResolved)
+        {
+            fields.Add("DamageTiming"); fields.Add("FilterDamageOrigin");
+            if (PassiveDrawerFields.BoolValue(property, "FilterDamageOrigin")) fields.Add("DamageOrigin");
+        }
         if (trigger == PassiveEventKind.TeamTurnStarted || trigger == PassiveEventKind.TeamTurnEnded)
             fields.Add("OwnTeamTurnOnly");
         fields.Add("ActorRelation");
@@ -322,7 +345,7 @@ public sealed class DamageEffectRecipePropertyDrawer : PropertyDrawer
     {
         var family = PassiveDrawerFields.EnumValue<DamageFamily>(property, "Family");
         var scaling = PassiveDrawerFields.EnumValue<StatScaling>(property, "Scaling");
-        var fields = new List<string> { "Family", "Scaling" };
+        var fields = new List<string> { "ActingEntityKey", "Family", "Scaling" };
         if (scaling == StatScaling.Fixed) fields.Add("FixedAmount");
         else fields.Add("StatSource");
         if (scaling == StatScaling.SpecificStat) fields.Add("ScalingStat");
@@ -594,6 +617,7 @@ public sealed class EffectConditionDefinitionPropertyDrawer : PropertyDrawer
             case EffectConditionKind.TargetAttributeIs:
             case EffectConditionKind.TargetTraitIs:
             case EffectConditionKind.TargetSeriesIs:
+            case EffectConditionKind.TargetFamilyIs:
             case EffectConditionKind.CounterAtLeast:
                 fields.Add("StringValue");
                 if (kind == EffectConditionKind.CounterAtLeast) fields.Add("Threshold");
@@ -667,6 +691,9 @@ internal static class PassiveDrawerFields
 
     public static T EnumValue<T>(SerializedProperty property, string name) where T : struct
     {
+        var mirror = property?.FindPropertyRelative("Serialized" + name);
+        if (mirror != null && mirror.propertyType == SerializedPropertyType.Integer && mirror.intValue >= 0)
+            return (T)System.Enum.ToObject(typeof(T), mirror.intValue);
         var child = property?.FindPropertyRelative(name);
         if (child == null || child.propertyType != SerializedPropertyType.Enum)
             return default;

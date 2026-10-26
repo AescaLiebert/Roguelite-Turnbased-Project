@@ -1,4 +1,4 @@
-param([switch]$SpreadOnly, [switch]$TrainingOnly, [switch]$DungeonPolicyOnly, [switch]$NeutralStatusOnly, [switch]$DungeonRewardsOnly, [switch]$DungeonArchitectureOnly, [switch]$DungeonEnemiesOnly, [switch]$ElementalOnly, [switch]$ElementalAiOnly, [switch]$CurrentDamageOnly, [switch]$DamageStagesOnly, [switch]$FamilyPassiveOnly, [switch]$RalfUltimateOnly, [switch]$KasumiGaugeOnly, [switch]$Kensou98PassiveOnly)
+param([switch]$SpreadOnly, [switch]$TrainingOnly, [switch]$DungeonPolicyOnly, [switch]$NeutralStatusOnly, [switch]$DungeonRewardsOnly, [switch]$DungeonArchitectureOnly, [switch]$DungeonEnemiesOnly, [switch]$ElementalOnly, [switch]$ElementalAiOnly, [switch]$CurrentDamageOnly, [switch]$DamageStagesOnly, [switch]$FamilyPassiveOnly, [switch]$RalfUltimateOnly, [switch]$KasumiGaugeOnly, [switch]$Kensou98PassiveOnly, [switch]$PassiveArchitectureOnly)
 $ErrorActionPreference = 'Stop'
 $battleRepo = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 $battleScratch = Join-Path $battleRepo 'Temp/BattlePlaybackChecks'
@@ -11,7 +11,9 @@ $battleChecks = Join-Path $PSScriptRoot '*.cs'
   <ItemGroup><ProjectReference Include="$battleCore"/><Compile Include="$battleChecks"/></ItemGroup>
 </Project>
 "@ | Set-Content (Join-Path $battleScratch 'Checks.csproj')
-if ($SpreadOnly) {
+if ($PassiveArchitectureOnly) {
+    dotnet run --project (Join-Path $battleScratch 'Checks.csproj') --configuration Release -- --passive-architecture
+} elseif ($SpreadOnly) {
     dotnet run --project (Join-Path $battleScratch 'Checks.csproj') --configuration Release --nologo -- --spread
 } elseif ($Kensou98PassiveOnly) {
     dotnet run --project (Join-Path $battleScratch 'Checks.csproj') --configuration Release --nologo -- --kensou98-passive

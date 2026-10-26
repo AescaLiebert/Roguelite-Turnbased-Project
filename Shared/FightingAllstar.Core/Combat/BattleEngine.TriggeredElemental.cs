@@ -22,6 +22,7 @@ namespace FightingAllstar.Core.Combat
                 var card = new CardState { Id = "expiry:" + status.InstanceId, OwnerFighterId = source.Id };
                 ResolveTriggeredElementalAttack(state, source, target, status.Recipe.NaturalExpiryAttack, card,
                     status.Snapshot.SourceAttack, 0, 0, rng, pending);
+                ResolveCompletedActionOutputs(state, card.Id);
             }
             ApplyPendingDefeats(state, pending, "natural-expiry", null, null);
         }
@@ -49,6 +50,7 @@ namespace FightingAllstar.Core.Combat
                         OwnerFighterId = victim.Id };
                     ResolveTriggeredElementalAttack(state, victim, attacker, status.Recipe.Retaliation, card,
                         StatusSystem.GetEffectiveStats(victim).Attack, (int)Math.Min(int.MaxValue, damageTaken), parent, rng, pending);
+                    ResolveCompletedActionOutputs(state, card.Id);
                 }
             }
             ApplyPendingDefeats(state, pending, hostileCard.Id, null, null);
@@ -59,14 +61,17 @@ namespace FightingAllstar.Core.Combat
             long parent, DeterministicRandom rng, List<FighterState> pendingDefeats,
             List<Action> deferredContacts = null, List<Action> deferredFreezes = null)
         {
+            attack = attack.Clone();
+            attack.Element = StatusSystem.ResolveDamageElement(source, attack.Element);
             var activeImpact = CurrentImpact(state, card.Id);
             var ownsImpact = activeImpact == null;
             var impact = activeImpact ?? new ActionResolutionContext { EventStart = state.Events.Count,
                 ImpactEventStart = state.Events.Count, HitIndex = 1 };
             using var triggeredImpact = ownsImpact ? OpenImpact(state, impact, source, card, TriggeredImpactEffect(attack)) : null;
-            if (target.Statuses.Instances.Exists(s => s.Recipe?.EvadeAttacks == true))
+            if (CombatPolicySystem.IsDamageImmune(target) || target.Statuses.Instances.Exists(s => s.Recipe?.EvadeAttacks == true))
             {
-                AddEvent(state, BattleEventKind.AttackEvaded, source.Id, target.Id, card.Id, 0, "Evade");
+                AddEvent(state, BattleEventKind.AttackEvaded, source.Id, target.Id, card.Id, 0,
+                    CombatPolicySystem.IsDamageImmune(target) ? "Invincible" : "Evade");
                 return;
             }
             var damageStatusesBefore = target.Statuses.Instances.ConvertAll(s => s.Clone());
@@ -110,6 +115,7 @@ namespace FightingAllstar.Core.Combat
             CharacterPassiveRuntime.RecordStatusRemovals(state, source, target, damageStatusesBefore,
                 StatusRemovalReason.Broken, card.Id);
             CombatPolicySystem.NotifyDamageCommitted(state, source, target, damage, policyReceipt, card.Id);
+            CharacterPassiveRuntime.NotifyDamageResolved(state, source, target, damage.CalculatedDamage, card.Id, family: family);
             contact.ParentEventId = evt.Id;
             if (deferredContacts == null) ResolveContactEffects();
             else deferredContacts.Add(ResolveContactEffects);

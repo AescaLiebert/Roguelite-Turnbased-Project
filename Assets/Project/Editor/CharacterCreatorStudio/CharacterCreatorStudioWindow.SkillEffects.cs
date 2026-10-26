@@ -72,6 +72,9 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 DrawStatusIdentity(box, child.Id, child.NameKey, "STATUS");
                 TextControl(box, "Status ID", child.Id, v => child.Id = v);
                 TextControl(box, "Name", child.NameKey, v => child.NameKey = v);
+                EnumControl(box, "Recipients", child.Target, v => child.Target = (EffectTargetScope)v);
+                KitFold(box, "Child shield", childPath + ".barrier", p => DrawStatusFields(p, child, childPath,
+                    "BarrierSourceStat", "BarrierCoefficientBp", "BarrierMaxHealthCapBp"));
                 Body(box, "This child is applied with its root stance and ends when the root ends. Set the lifetime on the root stance.", "studio-subtle");
                 DrawStanceSettings(box, child, childPath, child.Taunt, v => child.Taunt = v);
                 KitFold(box, "Stat & damage modifiers", childPath + ".modifiers", p => DrawStatusModifiers(p, child.Modifiers, childPath));
@@ -99,7 +102,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
         private void DrawStanceSettings(VisualElement parent, object stance, string path, bool taunt, Action<bool> setTaunt)
         {
             KitFold(parent, "Stance settings", path + ".stance", p => {
-                DrawStatusFields(p, stance, path, "DebuffImmunity", "AdditionalDamageImmunity", "EvadeAttacks");
+                DrawStatusFields(p, stance, path, "DebuffImmunity", "AdditionalDamageImmunity", "DamageImmunity", "EvadeAttacks");
                 ToggleControl(p, "Taunt", taunt, setTaunt, true);
                 DrawStatusFields(p, stance, path, "RecoverDamageTakenBp");
                 DrawStatusCounter(p, stance, path);

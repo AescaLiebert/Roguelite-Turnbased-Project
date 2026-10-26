@@ -60,6 +60,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 var settings = PassiveEditorGrid(box);
                 var when = Node(settings, "WHEN · AVAILABILITY"); DrawGate(when, auraSelection.Gate);
                 BuildPassiveRosterRequirement(when, auraSelection);
+                DrawAbilityConditions(when, auraSelection.Conditions, "passive.aura." + auraSelection.Id + ".conditions");
                 var who = Node(settings, "WHO · RECIPIENTS"); DrawFilter(who, auraSelection.Targets);
                 Section(box, "DO · MODIFIERS");
                 var modifiers = PassiveEditorGrid(box);
@@ -115,6 +116,12 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                     EnumControl(fields, "Count stacks on", aura.ScalingRelation, v => aura.ScalingRelation = (PassiveRelation)v);
                 if (aura.Scaling == PassiveScaling.OwnerStat)
                     EnumControl(fields, "Source stat", aura.SourceStat, v => aura.SourceStat = (StatId)v);
+                if (aura.Scaling == PassiveScaling.OwnerRemainingHealth || aura.Scaling == PassiveScaling.OwnerMissingHealth)
+                {
+                    IntControl(fields, "HP per unit (100 bp = 1%)", aura.HealthStepBp, v => aura.HealthStepBp = v);
+                    ToggleControl(fields, "Count only complete HP units", aura.WholeHealthSteps, v => aura.WholeHealthSteps = v);
+                    Body(fields, "Each modifier applies per HP unit. Fractional units scale continuously unless complete units are selected.", "studio-subtle");
+                }
                 if (aura.Scaling != PassiveScaling.Constant) IntControl(fields, "Maximum units", aura.MaximumUnits, v => aura.MaximumUnits = v);
                 ApplyEditorFont();
             }; render();

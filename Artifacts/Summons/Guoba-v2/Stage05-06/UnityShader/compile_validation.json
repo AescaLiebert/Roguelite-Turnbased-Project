@@ -1,0 +1,64 @@
+{
+    "status": "PASS",
+    "unityVersion": "6000.3.4f1",
+    "graphicsDevice": "AMD Radeon(TM) Graphics",
+    "graphicsAPI": "Direct3D11",
+    "colorSpace": "Linear",
+    "validationScope": "Isolated local project shader import and synchronous pass/keyword compilation. No character asset, gameplay scene, frame-time, export, skinning, build-target or visual parity claim.",
+    "shaders": [
+        {
+            "name": "GuobaV2/AuthoredPaletteToon",
+            "sourcePath": "Assets/GuobaShader/GuobaToon.shader",
+            "supported": true,
+            "passCount": 4,
+            "compiledPassVariants": [
+                "ForwardToon:default",
+                "ShadowCaster:default",
+                "DepthOnly:default",
+                "DepthNormals:default",
+                "ForwardToon:_MAIN_LIGHT_SHADOWS",
+                "ShadowCaster:_MAIN_LIGHT_SHADOWS",
+                "DepthOnly:_MAIN_LIGHT_SHADOWS",
+                "DepthNormals:_MAIN_LIGHT_SHADOWS",
+                "ForwardToon:_MAIN_LIGHT_SHADOWS_CASCADE,_SHADOWS_SOFT_HIGH",
+                "ShadowCaster:_MAIN_LIGHT_SHADOWS_CASCADE,_SHADOWS_SOFT_HIGH",
+                "DepthOnly:_MAIN_LIGHT_SHADOWS_CASCADE,_SHADOWS_SOFT_HIGH",
+                "DepthNormals:_MAIN_LIGHT_SHADOWS_CASCADE,_SHADOWS_SOFT_HIGH",
+                "ForwardToon:_MAIN_LIGHT_SHADOWS_SCREEN,_SCREEN_SPACE_OCCLUSION",
+                "ShadowCaster:_MAIN_LIGHT_SHADOWS_SCREEN,_SCREEN_SPACE_OCCLUSION",
+                "DepthOnly:_MAIN_LIGHT_SHADOWS_SCREEN,_SCREEN_SPACE_OCCLUSION",
+                "DepthNormals:_MAIN_LIGHT_SHADOWS_SCREEN,_SCREEN_SPACE_OCCLUSION",
+                "ForwardToon:_CLUSTER_LIGHT_LOOP,_MAIN_LIGHT_SHADOWS_CASCADE,_SHADOWS_SOFT_LOW,_LIGHT_COOKIES",
+                "ShadowCaster:_CLUSTER_LIGHT_LOOP,_MAIN_LIGHT_SHADOWS_CASCADE,_SHADOWS_SOFT_LOW,_LIGHT_COOKIES",
+                "DepthOnly:_CLUSTER_LIGHT_LOOP,_MAIN_LIGHT_SHADOWS_CASCADE,_SHADOWS_SOFT_LOW,_LIGHT_COOKIES",
+                "DepthNormals:_CLUSTER_LIGHT_LOOP,_MAIN_LIGHT_SHADOWS_CASCADE,_SHADOWS_SOFT_LOW,_LIGHT_COOKIES",
+                "ForwardToon:_GBUFFER_NORMALS_OCT",
+                "ShadowCaster:_GBUFFER_NORMALS_OCT",
+                "DepthOnly:_GBUFFER_NORMALS_OCT",
+                "DepthNormals:_GBUFFER_NORMALS_OCT",
+                "ForwardToon:_CASTING_PUNCTUAL_LIGHT_SHADOW",
+                "ShadowCaster:_CASTING_PUNCTUAL_LIGHT_SHADOW",
+                "DepthOnly:_CASTING_PUNCTUAL_LIGHT_SHADOW",
+                "DepthNormals:_CASTING_PUNCTUAL_LIGHT_SHADOW",
+                "ForwardToon:FOG_LINEAR",
+                "ShadowCaster:FOG_LINEAR",
+                "DepthOnly:FOG_LINEAR",
+                "DepthNormals:FOG_LINEAR"
+            ],
+            "messages": [],
+            "hasError": false
+        },
+        {
+            "name": "GuobaV2/OptionalInvertedHullOutline",
+            "sourcePath": "Assets/GuobaShader/GuobaOutline.shader",
+            "supported": true,
+            "passCount": 1,
+            "compiledPassVariants": [
+                "OptionalOutline:default"
+            ],
+            "messages": [],
+            "hasError": false
+        }
+    ],
+    "exception": ""
+}

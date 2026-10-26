@@ -16,9 +16,9 @@ MonoBehaviour:
   runtimeReady: 1
   familyId: family.mary97
   seriesId: series.kof
+  role: 
   mainPhase: 2
   subPhase: 3
-  role: 
   traitIds:
   - trait.fatal-fury
   - trait.women
@@ -26,13 +26,15 @@ MonoBehaviour:
   - trait.secret-agent
   - trait.women-fighter-team
   passiveSourceDescription: "\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E2D\u0E31\u0E15\u0E23\u0E32\u0E17\u0E19\u0E17\u0E32\u0E19\u0E15\u0E32\u0E21\u0E2A\u0E31\u0E14\u0E2A\u0E48\u0E27\u0E19\u0E1E\u0E25\u0E31\u0E07\u0E0A\u0E35\u0E27\u0E34\u0E15\u0E17\u0E35\u0E48\u0E25\u0E14\u0E25\u0E07"
-  passiveSourceType: 0
-  passiveRestriction: 0
+  passiveSourceType: 1
+  passiveRestriction: 1
   passiveDefinition: {fileID: 11400000, guid: 30930a62937dd2c4a9f0701a28b78f01, type: 2}
   studioSchema: 1
   studioMetadataJson: "{\"CategoryId\":2217,\"MainPhase\":2,\"SubPhase\":3,\"SchemaVersion\":1,\"RuntimeReady\":true,\"Id\":\"fighter.pre-release.mary97\",\"SourceId\":\"pre-release-character.csv#row-17\",\"SourceRecord\":17,\"DisplayName\":\"Blue
-    Mary97\",\"FamilyId\":\"family.mary97\",\"Role\":\"\",\"SeriesId\":\"series.kof\",\"AttributeId\":\"attribute.blue\",\"RarityId\":\"rarity.ssr\",\"TraitIds\":[\"trait.fatal-fury\",\"trait.women\",\"trait.series-kof\",\"trait.secret-agent\",\"trait.women-fighter-team\"],\"BaseStats\":{\"Attack\":500,\"Defense\":380,\"MaxHealth\":6300,\"CombatClass\":3700,\"HasDerivedCombatClass\":false,\"CombatClassReferenceValue\":0,\"CombatClassFlatBonus\":0,\"CombatClassReferenceScore\":0,\"CombatClassGrowthScore\":0,\"PierceBp\":0,\"ResistanceBp\":4000,\"RegenerationBp\":2000,\"CritChanceBp\":3000,\"CritDamageBp\":14000,\"CritResistanceBp\":4000,\"CritDefenseBp\":5000,\"RecoveryBp\":15000,\"BlockChanceBp\":2500,\"BlockPowerBp\":2000,\"LifeStealBp\":300,\"EvadeBp\":0,\"PerceptionBp\":10000,\"ControlBp\":10000,\"AvoidanceBp\":10000,\"ReflectDamageBp\":0,\"DamageOverTimeDealtBp\":0,\"DamageDealtBp\":0,\"AdditionalDamageDealtBp\":0,\"ElementalModifiers\":[]},\"StatGrowth\":{\"AttackBp\":100,\"DefenseBp\":100,\"HealthBp\":100,\"CombatClassBp\":0},\"ArtifactLoadout\":[],\"Skills\":[],\"PassiveId\":\"fighter.pre-release.mary97.passive\",\"PassiveSource\":{\"SourceType\":\"\",\"Description\":\"\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E2D\u0E31\u0E15\u0E23\u0E32\u0E17\u0E19\u0E17\u0E32\u0E19\u0E15\u0E32\u0E21\u0E2A\u0E31\u0E14\u0E2A\u0E48\u0E27\u0E19\u0E1E\u0E25\u0E31\u0E07\u0E0A\u0E35\u0E27\u0E34\u0E15\u0E17\u0E35\u0E48\u0E25\u0E14\u0E25\u0E07\",\"Restriction\":\"\",\"Provenance\":\"ArtDirection/Character
-    Database/Pre-Release-Character.csv\",\"Wording\":null},\"Passive\":null,\"HolyRelicSource\":null,\"ReviewNotes\":[\"Source:
+    Mary97\",\"FamilyId\":\"family.mary97\",\"Role\":\"\",\"SeriesId\":\"series.kof\",\"AttributeId\":\"attribute.blue\",\"RarityId\":\"rarity.ssr\",\"TraitIds\":[\"trait.fatal-fury\",\"trait.women\",\"trait.series-kof\",\"trait.secret-agent\",\"trait.women-fighter-team\"],\"BaseStats\":{\"Attack\":500,\"Defense\":380,\"MaxHealth\":6300,\"CombatClass\":3700,\"HasDerivedCombatClass\":false,\"CombatClassReferenceValue\":0,\"CombatClassFlatBonus\":0,\"CombatClassReferenceScore\":0,\"CombatClassGrowthScore\":0,\"PierceBp\":0,\"ResistanceBp\":4000,\"RegenerationBp\":2000,\"CritChanceBp\":3000,\"CritDamageBp\":14000,\"CritResistanceBp\":4000,\"CritDefenseBp\":5000,\"RecoveryBp\":15000,\"BlockChanceBp\":2500,\"BlockPowerBp\":2000,\"LifeStealBp\":300,\"EvadeBp\":0,\"PerceptionBp\":10000,\"ControlBp\":10000,\"AvoidanceBp\":10000,\"ReflectDamageBp\":0,\"DamageOverTimeDealtBp\":0,\"DamageDealtBp\":0,\"AdditionalDamageDealtBp\":0,\"ElementalModifiers\":[]},\"StatGrowth\":{\"AttackBp\":100,\"DefenseBp\":100,\"HealthBp\":100,\"CombatClassBp\":0},\"ArtifactLoadout\":[],\"Skills\":[],\"PassiveId\":\"fighter.pre-release.mary97.passive\",\"PassiveSource\":{\"SourceType\":\"On-Field\",\"Description\":\"\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E2D\u0E31\u0E15\u0E23\u0E32\u0E17\u0E19\u0E17\u0E32\u0E19\u0E15\u0E32\u0E21\u0E2A\u0E31\u0E14\u0E2A\u0E48\u0E27\u0E19\u0E1E\u0E25\u0E31\u0E07\u0E0A\u0E35\u0E27\u0E34\u0E15\u0E17\u0E35\u0E48\u0E25\u0E14\u0E25\u0E07\",\"Restriction\":\"ALL\",\"Provenance\":\"ArtDirection/Character
+    Database/Pre-Release-Character.csv\",\"Wording\":{\"Text\":\"Increase own Resistance
+    <color=#FBBF24><b>1%</b></color> based on every <color=#FBBF24><b>1%</b></color>
+    diminished HP \",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},\"Passive\":null,\"HolyRelicSource\":null,\"ReviewNotes\":[\"Source:
     ArtDirection/Character Database/Pre-Release-Character.csv, CSV row 17; release
     label: Pre-Middle.\",\"The source provides one value per Skill and Ultimate.
     That value is preserved across ranks 1-3 and Ultimate tiers C0-C5 until progression
@@ -75,8 +77,8 @@ MonoBehaviour:
     supplied\",\"SourceValue\":100.0,\"Unit\":\"percent\",\"Provenance\":\"Project
     neutral default; absent from CSV\",\"Value\":10000.0},{\"StatId\":\"Avoidance\",\"SourceField\":\"Not
     supplied\",\"SourceValue\":100.0,\"Unit\":\"percent\",\"Provenance\":\"Project
-    neutral default; absent from CSV\",\"Value\":10000.0}],\"UltimateTiers\":[],\"StatsProvenance\":0}"
-  studioBundleHash: studio-bundle-v1:d18a93ec2dc2465706b5ed4fcd2d8368292e55cf8302aa136b9a160e73efa328
+    neutral default; absent from CSV\",\"Value\":10000.0}],\"UltimateTiers\":[],\"HasUltimateCardSettings\":true,\"UltimateCategory\":6,\"UltimateTargetScope\":1,\"UltimateDamageAnimation\":{\"HitCount\":10,\"Range\":0,\"Reaction\":4,\"ReactionTiming\":0,\"ResolvedHitCount\":10},\"StatsProvenance\":0}"
+  studioBundleHash: studio-bundle-v1:3bd09905a760ebb185b40cf43fd0f54645fbca9ffabaf84b5934668f9dc6340f
   studioAuthoringJson: "{\"SchemaVersion\":5,\"Id\":\"studio.pre-release.mary97\",\"Name\":\"Blue
     Mary97\",\"SourceCharacterId\":\"fighter.pre-release.mary97\",\"LegacyCharacter\":null,\"AuthoredCharacter\":null,\"OwnsOpeningGauge\":false,\"ReplacedNativeReactionIds\":[],\"NativeReactionOrder\":[],\"CompatibilityReasons\":{},\"Parameters\":[],\"Rules\":[],\"Conditions\":[],\"Actions\":[],\"Modules\":[],\"Resources\":[],\"Statuses\":[],\"Policies\":[],\"AbilityVariants\":[],\"AbilityOverrides\":[],\"Description\":{\"SchemaVersion\":1,\"Id\":\"description.default\",\"OwnerId\":\"studio.pre-release.mary97\",\"DefaultLocale\":\"en\",\"Locales\":[{\"Locale\":\"en\",\"ReviewState\":\"Draft\",\"ReviewedTextHash\":\"\",\"ReviewedGameplayHash\":\"\",\"Blocks\":[{\"Id\":\"paragraph.main\",\"Kind\":0,\"StyleId\":\"\",\"Source\":\"\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E2D\u0E31\u0E15\u0E23\u0E32\u0E17\u0E19\u0E17\u0E32\u0E19\u0E15\u0E32\u0E21\u0E2A\u0E31\u0E14\u0E2A\u0E48\u0E27\u0E19\u0E1E\u0E25\u0E31\u0E07\u0E0A\u0E35\u0E27\u0E34\u0E15\u0E17\u0E35\u0E48\u0E25\u0E14\u0E25\u0E07\",\"MechanicIds\":[],\"HasFallback\":true,\"Branches\":[],\"DetachedSnippetOrigins\":[]}]}],\"Bindings\":[]},\"Presentation\":{\"Id\":\"presentation.default\",\"ActorAssetGuid\":null,\"ActionClipGuid\":null,\"ReactionClipGuid\":null,\"DurationMilliseconds\":1000}}"
   studioLibraryJson: "{\"SchemaVersion\":1,\"Terms\":[{\"Id\":\"keyword.power-gauge\",\"Revision\":1,\"Category\":\"Resource\",\"GameplayDefinitionId\":\"\",\"StyleId\":\"style.keyword\",\"Names\":[{\"Locale\":\"en\",\"Text\":\"Power
@@ -94,10 +96,10 @@ MonoBehaviour:
   fighterCard1: {fileID: 0}
   fighterCard2: {fileID: 0}
   fighterUltimate: {fileID: 0}
-  fighter3DPrefab: {fileID: 0}
+  fighter3DPrefab: {fileID: 413966902510188558, guid: e90363883aa40f44caa193cce3ffdb5b, type: 3}
   fighter3DMesh: {fileID: 0}
-  fighter3DMaterial: {fileID: 0}
-  fighterModelYawOffset: 180
+  fighter3DMaterial: {fileID: 2100000, guid: 3dfa6d305906c154ba4eddc78cb94c98, type: 2}
+  fighterModelYawOffset: 0
   Skill1: {fileID: 11400000, guid: 9e1a5924d0be6b5468bef9145dbf2564, type: 2}
   Skill2: {fileID: 11400000, guid: b88986b8bb7f3644181508926b7ce855, type: 2}
   Ultimate: {fileID: 11400000, guid: 5c31721fe26b8044eb77e02878816a8a, type: 2}

@@ -16,9 +16,9 @@ MonoBehaviour:
   runtimeReady: 1
   familyId: family.heidern95
   seriesId: series.kof
+  role: 
   mainPhase: 2
   subPhase: 3
-  role: 
   traitIds:
   - trait.ikari-team
   - trait.series-kof
@@ -90,10 +90,10 @@ MonoBehaviour:
   fighterCard1: {fileID: 0}
   fighterCard2: {fileID: 0}
   fighterUltimate: {fileID: 0}
-  fighter3DPrefab: {fileID: 0}
+  fighter3DPrefab: {fileID: 413966902510188558, guid: e90363883aa40f44caa193cce3ffdb5b, type: 3}
   fighter3DMesh: {fileID: 0}
-  fighter3DMaterial: {fileID: 0}
-  fighterModelYawOffset: 180
+  fighter3DMaterial: {fileID: 2100000, guid: 3de6a409dc1bad9499b7adb6a742c981, type: 2}
+  fighterModelYawOffset: 0
   Skill1: {fileID: 11400000, guid: 24ed9b405d1e0d64795a7addc1b40fc4, type: 2}
   Skill2: {fileID: 11400000, guid: f3229bbda4b51894a93ad445859184ba, type: 2}
   Ultimate: {fileID: 11400000, guid: ee8b6fa50a45a4444912f6561461b700, type: 2}

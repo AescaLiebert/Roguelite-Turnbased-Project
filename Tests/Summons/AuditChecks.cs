@@ -64,11 +64,11 @@ internal static partial class Program
             "Creation during turn end must preserve the full advertised lifetime.");
         state = Pass(Pass(state));
         Check(state.Events.Count(e => e.Kind == BattleEventKind.EntityActionStarted) == 1 &&
-            state.Player.Fighters[0].Statuses.Instances.Single(s => s.Recipe.StructuralEntityMarker).RemainingDuration == 1,
-            "The next owner turn activates the entity once before decrementing its lifetime.");
-        state = Pass(Pass(state));
+            owner.Statuses.Instances.Single(s => s.Recipe.StructuralEntityMarker).RemainingDuration == 2,
+            "The first eligible owner end activates the entity without consuming the start-based duration clock.");
+        state = Pass(Pass(Pass(state)));
         Check(state.Entities.Count == 0 && state.Events.Count(e => e.Kind == BattleEventKind.EntityActionStarted) == 2,
-            "A delayed summon still receives its final activation before expiry.");
+            "The delayed summon is removed at the owner-turn start after its final activation.");
     }
 
     private static void OpposingEntityReplay()
@@ -173,7 +173,7 @@ internal static partial class Program
         Check(!BattleEngine.TryResolvePlan(state, new TurnPlan { RequestId = "invalid-entity", ExpectedRevision = state.Revision },
             out var rejectedState, out var error) && rejectedState == null && error.Contains("Invalid entity snapshot") && Json(state) == original,
             "The authoritative plan boundary rejects malformed entity state atomically, even without JSON loading.");
-        marker.Recipe.DurationClock = StatusDurationClock.TargetTurnEnd;
+        marker.Recipe.DurationClock = StatusDurationClock.TargetTurnStart;
         marker.Recipe.BreakRule = StatusBreakRule.None;
         RejectSnapshot(state, "Persisted structural markers cannot disable owner-death cleanup.");
         marker.Recipe.BreakRule = StatusBreakRule.OnSourceDefeated;

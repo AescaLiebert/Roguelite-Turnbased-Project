@@ -19,7 +19,7 @@ Date: 2026-10-21. Planning draft; gameplay is not implemented by this document. 
 
 Summoning converts a card or passive into persistent battlefield value. The player invests now, keeps the owner alive, and anticipates a later attack or protection. Guoba should feel grounded and energetic; Oz should feel alert and electrical; Jade Screen should visibly stand between the team and incoming damage.
 
-The actor receives a grey status showing the entity's portrait, name, and remaining owner-turn duration. Inspection states its next trigger and removal rule. The entity appears at the cast's presentation marker, loops its own idle animation, performs its own action, and disappears when its lifetime ends. It does not take an active fighter slot or add cards/actions.
+The actor receives a grey status showing the entity's portrait, name, and remaining owner-turn duration. Duration advances at the owner's target-turn start, and inspection states its next trigger and removal rule. The entity appears at the cast's presentation marker, loops its own idle animation, performs its own action, and disappears when its lifetime ends. It does not take an active fighter slot or add cards/actions.
 
 ## Requirements and proposed defaults
 
@@ -28,7 +28,7 @@ The actor receives a grey status showing the entity's portrait, name, and remain
 | Generic command/effect is `Summon`; Geo Construct is a category of the same entity system | User request |
 | Owner receives a grey, non-dispellable status; owner death removes entity | User request |
 | Entity owns a model, idle loop, and action animation; placement follows authored animation | User request |
-| Guoba acts at the end of the owner's turn and respects duration | User request |
+| Guoba acts at the end of the owner's turn; its lifetime advances at the owner's target-turn start | User request |
 | Jade Screen spawns at battle start, absorbs incoming damage, and breaks at exhausted capacity | User request |
 | Overflow reaches the protected ally | User confirmed in chat |
 | Geo category does not automatically grant absorption | User request |
@@ -50,10 +50,10 @@ The actor receives a grey status showing the entity's portrait, name, and remain
 
 - One live instance per owner and summon definition in this slice. Recasting replaces that instance atomically, resetting its lifetime and capacity. It never creates an extra attacker or a replacement-triggered explosion.
 - Multiple different entity definitions may coexist. Opposing or different owners have independent instances and pools. Future stacking must be explicit content, not accidental duplicate markers.
-- Lifetime is measured in eligible owner-side turn ends. The same status clock drives the HUD and entity; animation length and real time never consume turns.
-- A card-created Guoba/Oz is eligible at the end of its creation turn. It acts, then its lifetime decreases. An entity created during turn-end processing waits for the next eligible boundary, preventing recursive same-boundary activations.
-- Finite lifetime includes the final activation: a lifetime of N eligible boundaries produces at most N actions, followed by removal. Opponent turn ends do not consume these definitions' lifetime.
-- Opening Jade Screen is active before the first actionable turn. Its lifetime decreases on Ningguang's side's turn ends, including that side's first turn; the UI must expose this convention.
+- Lifetime is measured on the owner's `TargetTurnStart` clock. The same status clock drives the HUD and entity; animation length and real time never consume turns. An entity whose marker reaches zero is removed during that same turn-start resolution.
+- A card-created Guoba/Oz is eligible at the end of its creation turn. It acts there; duration advances at the next owner-side turn start. An entity created during turn-end processing waits for the next eligible boundary and skips that upcoming start decrement, preserving its first activation.
+- A summon created during the owner's turn stays available for its scheduled end-of-turn action before a later start-clock expiry. Opponent turn starts and ends do not consume an owner-clock lifetime.
+- Opening Jade Screen is active before the first actionable turn. Its lifetime decreases at the first Ningguang-side turn start after battle-start creation; the UI must expose this convention.
 - Only authoritative resolution creates an entity. An interrupted/fizzled card before its Summon operation produces neither model nor status. Missing art produces a visible fallback; it cannot cancel combat state.
 - Costs are the source skill/card's existing costs. The entity consumes no further action slots, cards, or PG. Autonomous actions award no card-play/move/merge PG.
 - Grey structural statuses resist generic and explicitly targeted dispel, cleanse, transfer, and reaction fuel consumption. Lifecycle removal remains allowed. They display with buffs but are excluded from ordinary buff-count/scaling/stealing rules unless content explicitly queries summons.

@@ -23,6 +23,9 @@ namespace FightingAllstar.Core.Combat
             _view = new TeamPlanDraft(_baseSnapshot.Team(_baseSnapshot.ActingSide).Clone());
         }
 
+        public bool IgnoresTaunt(CardState card, FighterState target = null) =>
+            CardTargetingSystem.IgnoresTaunt(_baseSnapshot, _view.Team.FindFighter(card?.OwnerFighterId), card, target);
+
         public bool QueuePlay(string cardId, string targetId, out string reason)
         {
             _lastEvents.Clear();
@@ -50,13 +53,14 @@ namespace FightingAllstar.Core.Combat
             if (target == null) { reason = card.TargetScope == EffectTargetScope.SelectedAlly
                 ? "Choose a living active ally." : "Choose a living active opponent."; return false; }
             _actions.Add(new PlannedAction { CardId = cardId, TargetFighterId = target.Id });
-            _forecastActions.Add(new ElementalForecastAction { CardId = cardId, OwnerId = owner.Id, TargetId = target.Id, Effect = effect?.Clone() });
+            _forecastActions.Add(new ElementalForecastAction { CardId = cardId, OwnerId = owner.Id, TargetId = target.Id, IgnoresTaunt = IgnoresTaunt(card, target), Effect = effect?.Clone() });
+            var previewTarget = ResolvePreviewTarget(card, owner, target);
             _view.Team.Hand.Remove(card);
-            PreviewCardGauge(owner, card, effect, target, disabled);
+            PreviewCardGauge(owner, card, effect, previewTarget, disabled);
             _lastEvents.Add(new BattleEvent { Kind = BattleEventKind.CardPlayed, SourceId = owner.Id,
-                TargetId = target.Id, CardId = card.Id, Card = card.Clone(), PowerGaugeAfter = owner.PowerGauge,
+                TargetId = previewTarget.Id, CardId = card.Id, Card = card.Clone(), PowerGaugeAfter = owner.PowerGauge,
                 PowerGaugeRemainderAfter = owner.PowerGaugeRemainderBp,
-                TargetIds = ResolveDraftTargets(card, owner, target).ConvertAll(item => item.Id) });
+                TargetIds = ResolveDraftTargets(card, owner, previewTarget).ConvertAll(item => item.Id) });
             CardRules.MergeAdjacent(_view.Team, null, _lastEvents);
             return true;
         }
@@ -87,11 +91,16 @@ namespace FightingAllstar.Core.Combat
                 case EffectTargetScope.AllEnemies: return enemy.LivingActive().Count > 0 ? enemy.LivingActive()[0] : null;
                 default:
                     var target = enemy.FindFighter(requestedTargetId);
-                    var taunters = enemy.LivingActive().FindAll(f => f.Statuses.Instances.Exists(s => s.Recipe?.HasTaunt == true));
-                    if (taunters.Count > 0 && !taunters.Contains(target)) return null;
+                    // Preserve player intent. The authority rechecks taunt before each action,
+                    // so removing/cancelling it restores this chosen target later in the queue.
                     return target != null && target.IsAlive && !target.IsReserve ? target : null;
             }
         }
+
+        private FighterState ResolvePreviewTarget(CardState card, FighterState owner, FighterState chosenTarget) =>
+            card.TargetScope == EffectTargetScope.SelectedEnemy && !IgnoresTaunt(card, chosenTarget)
+                ? CardTargetingSystem.GetActiveTaunter(_baseSnapshot.OtherTeam(owner.Side)) ?? chosenTarget
+                : chosenTarget;
 
         private List<FighterState> ResolveDraftTargets(CardState card, FighterState owner, FighterState anchor)
         {
@@ -143,8 +152,9 @@ namespace FightingAllstar.Core.Combat
                         ? CardRules.TryGetSkill(owner.Definition, card.SkillId, card.Rank, out effect)
                         : CardRules.TryGetUltimate(owner.Definition, card.UltimateTier, out effect);
                     _forecastActions.Add(new ElementalForecastAction { CardId = card.Id, OwnerId = owner.Id,
-                        TargetId = action.TargetFighterId, Effect = effect?.Clone() });
+                        TargetId = action.TargetFighterId, IgnoresTaunt = IgnoresTaunt(card), Effect = effect?.Clone() });
                     var target = ResolveDraftTarget(card, owner, action.TargetFighterId);
+                    target = ResolvePreviewTarget(card, owner, target);
                     var disabled = hasEffect && StatusSystem.IsCardUseBlocked(owner,
                         CardRules.GetEffectCategory(card), card.Rank,
                         card.Kind == CardKind.Ultimate, effect.Sequence != null && effect.Sequence.Count > 0);
@@ -209,7 +219,7 @@ namespace FightingAllstar.Core.Combat
                 if (card.Kind == CardKind.Skill) CardRules.TryGetSkill(owner.Definition, card.SkillId, card.Rank, out effect);
                 else CardRules.TryGetUltimate(owner.Definition, card.UltimateTier, out effect);
                 actions.Add(new ElementalForecastAction { CardId = card.Id, OwnerId = owner.Id,
-                    TargetId = candidateTargetId, Effect = effect?.Clone() });
+                    TargetId = candidateTargetId, IgnoresTaunt = IgnoresTaunt(card), Effect = effect?.Clone() });
             }
             return ElementalForecast.Build(BattleProjectionBuilder.Build(_baseSnapshot, _baseSnapshot.ActingSide,
                 "local-forecast", long.MaxValue), _baseSnapshot.ElementalRules, actions);

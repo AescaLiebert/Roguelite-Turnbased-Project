@@ -10,7 +10,7 @@ using Newtonsoft.Json;
 
 internal static partial class Program
 {
-    private static void IntegrationChecks()
+    private static void IntegrationChecks(bool includePersistedKits = true)
     {
         var state = Start(); var owner = state.Player.Fighters[0];
         var screen = BattleEntitySystem.CreateOrReplace(state, owner, Definition("cap-screen", true));
@@ -110,7 +110,7 @@ internal static partial class Program
         Check(StatusSystem.GetEffectiveStats(removedGuoba.Player.Fighters[0]).Attack == 112 &&
             StatusSystem.GetEffectiveStats(removedGuoba.Player.Fighters[0]).DamageOverTimeDealtBp == 0,
             "Removing Guoba removes entity-owned buffs but preserves the separate skill Attack buff.");
-        PersistedKits();
+        if (includePersistedKits) PersistedKits();
     }
 
     private static void PersistedKits()
@@ -131,13 +131,14 @@ internal static partial class Program
             if (slug == "ningguang")
             {
                 var started = Start(character);
-                Check(started.Entities.Single().Definition.Id == GenshinSummonKits.JadeScreenId,
+                Check(started.Entities.Single().Definition.Id == "geo.jade-screen" &&
+                    started.Entities.Single().Definition.Category == BattleEntityCategory.GeoConstruct,
                     "Persisted Ningguang package actually spawns opening Jade Screen.");
             }
             else
             {
                 var result = Play(Start(character), 2);
-                Check(result.Entities.Single().Definition.Id == (slug == "fischl" ? GenshinSummonKits.OzId : GenshinSummonKits.GuobaId),
+                Check(result.Entities.Single().Definition.PresentationKey == (slug == "fischl" ? GenshinSummonKits.OzId : GenshinSummonKits.GuobaId),
                     "Persisted " + slug + " skill resolves its entity rather than a legacy marker.");
             }
         }
@@ -145,8 +146,35 @@ internal static partial class Program
 
     private static T ReadAsset<T>(string path, string field)
     {
-        var match = Regex.Match(File.ReadAllText(path), "(?m)^  " + Regex.Escape(field) + ": (.*)$");
+        var match = Regex.Match(File.ReadAllText(path), @"(?m)^  " + Regex.Escape(field) + @": (?<value>[^\r\n]*(?:\r?\n    [^\r\n]*)*)");
         if (!match.Success) throw new InvalidDataException("Missing migrated scalar " + field + " in " + path);
-        return SnapshotJson.Deserialize<T>(JsonConvert.DeserializeObject<string>(match.Groups[1].Value.Trim()));
+        var scalar = Regex.Replace(match.Groups["value"].Value, @"\\\r?\n[ ]+", "");
+        scalar = Regex.Replace(scalar, @"\r?\n[ ]+", " ").Trim();
+        var json = scalar.StartsWith("'") ? scalar.Substring(1, scalar.Length - 2).Replace("''", "'") : DecodeAssetScalar(scalar);
+        return SnapshotJson.Deserialize<T>(json);
     }
+
+    private static string DecodeAssetScalar(string scalar)
+{
+    if (!scalar.EndsWith('"')) throw new InvalidDataException("Unterminated Unity YAML quoted scalar.");
+    var result = new System.Text.StringBuilder();
+    for (var index = 1; index < scalar.Length - 1; index++)
+    {
+        var character = scalar[index];
+        if (character != '\\') { result.Append(character); continue; }
+        var escape = scalar[++index];
+        if (escape is 'x' or 'u' or 'U')
+        {
+            var digits = escape == 'x' ? 2 : escape == 'u' ? 4 : 8;
+            var codepoint = int.Parse(scalar.Substring(index + 1, digits), System.Globalization.NumberStyles.HexNumber, System.Globalization.CultureInfo.InvariantCulture);
+            result.Append(char.ConvertFromUtf32(codepoint)); index += digits;
+        }
+        else result.Append(escape switch { '0' => '\0', 'a' => '\a', 'b' => '\b', 't' => '\t',
+            'n' => '\n', 'v' => '\v', 'f' => '\f', 'r' => '\r', 'e' => '\x1B',
+            'N' => '\u0085', '_' => '\u00A0', 'L' => '\u2028', 'P' => '\u2029',
+            ' ' => ' ', '\\' => '\\', '"' => '"', '/' => '/', _ => throw new InvalidDataException("Unsupported YAML escape: " + escape) });
+    }
+    return result.ToString();
+}
+
 }

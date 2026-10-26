@@ -1,0 +1,30 @@
+{
+  "generator": "GuobaV2_Canonical_Foot_Paint_Correspondence",
+  "method": "Canonical neutral azimuth per foot-loop index; seated elliptical rows retained; six-ring eased distal-leg rotation",
+  "feet": {
+    "L": {
+      "old_circular_offset_degrees": -63.74359891668159,
+      "new_max_abs_angular_residual_degrees": 1.1390724596002531e-05,
+      "ring_vertices": 16,
+      "foot_rows": 7,
+      "leg_transition_rows": 6
+    },
+    "R": {
+      "old_circular_offset_degrees": 63.74359857258856,
+      "new_max_abs_angular_residual_degrees": 1.1390724596002531e-05,
+      "ring_vertices": 16,
+      "foot_rows": 7,
+      "leg_transition_rows": 6
+    }
+  },
+  "moved_vertices": 416,
+  "neutral_vertices_unchanged": true,
+  "faces_edges_indices_unchanged": true,
+  "uv_bytes_unchanged": true,
+  "hands": "Geometry unchanged: use canonical distal cream cap paint; circumferential roll cannot map side paint to a longitudinal cap.",
+  "pass": true,
+  "ground_correction_m": {
+    "neutral": -0.0,
+    "seated": -0.005103565752506256
+  }
+}

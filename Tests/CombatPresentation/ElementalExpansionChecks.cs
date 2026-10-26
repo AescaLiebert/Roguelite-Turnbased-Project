@@ -24,7 +24,7 @@ internal static partial class BattlePlaybackChecks
             var effect = ElementAttack(ElementId.Electro);
             var next = PlayKind(state, CardCategory.Attack, EffectTargetScope.SelectedEnemy, effect);
             var damage = next.Events.Skip(state.Events.Count).Where(e => e.DamageOrigin == ElementalDamageOrigin.Reaction && e.Kind == BattleEventKind.DamageApplied).ToList();
-            Check(damage.Count == 2 && damage.All(e => e.Amount == level * 500 * 20000L * 15000L / 100000000 && e.DamageElement == ElementId.Pyro), "Overload is not level/DOT based at 2x or spreads beyond adjacent slots.");
+            Check(damage.Count == 2 && damage.All(e => e.Amount == level * 100 * 20000L * 15000L / 100000000 && e.DamageElement == ElementId.Pyro), "Overload is not level/DOT based at 2x or spreads beyond adjacent slots.");
         }
         var shield = ElementFixture(); shield.Player.Fighters[0].Level = 10;
         shield.Opponent.Fighters[0].Shield = 20000;
@@ -32,7 +32,7 @@ internal static partial class BattlePlaybackChecks
         var zeroElectro = ElementAttack(ElementId.Electro);
         var shieldNext = PlayKind(shield, CardCategory.Attack, EffectTargetScope.SelectedEnemy, zeroElectro);
         var overload = shieldNext.Events.Skip(shield.Events.Count).Single(e => e.DamageOrigin == ElementalDamageOrigin.Reaction && e.TargetId == shield.Opponent.Fighters[0].Id);
-        Check(overload.Amount == 10000 && overload.ShieldLost == 12500 && overload.HealthLost == 0, "Overload did not use 2x damage and 80% shield efficiency.");
+        Check(overload.Amount == 2000 && overload.ShieldLost == 2500 && overload.HealthLost == 0, "Overload did not use 2x damage and 80% shield efficiency.");
         var charged = ElementFixture(); charged.Player.Fighters[0].Level = 10; charged.Player.Fighters[0].Stats.Attack = 12345; DotBonus(charged.Player.Fighters[0], 5000);
         foreach (var target in charged.Opponent.LivingActive())
         {
@@ -57,7 +57,7 @@ internal static partial class BattlePlaybackChecks
         foreach (var target in chargedNext.Opponent.LivingActive())
         {
             var status = target.ElementStatuses.ReactionStatuses.Single(s => s.Reaction == ElementalReactionId.ElectroCharged);
-            Check(status.RemainingDuration == 2 && status.FixedDamageSnapshot == 5000, "Charged spread did not use a two-turn level snapshot.");
+            Check(status.RemainingDuration == 2 && status.FixedDamageSnapshot == 1000, "Charged spread did not use a two-turn level snapshot.");
             Check(!target.Statuses.Instances.Any(s => s.RecipeId == "status.reaction.charged"), "Charged entered the ordinary status container.");
             Check(target.ElementStatuses.Has(ElementId.Hydro), "Charged consumed Hydro.");
             StatusSystem.Remove(target, StatusPolarity.Debuff, true);
@@ -71,7 +71,7 @@ internal static partial class BattlePlaybackChecks
         instance.RemainingDuration = 1;
         Check(!chargedNext.Opponent.Fighters[0].ElementStatuses.ApplyReaction(ElementalReactionId.ElectroCharged,
             "stronger", "stronger", 9999, 9000), "Charged refreshed/replaced while active.");
-        Check(instance.RemainingDuration == 1 && instance.FixedDamageSnapshot == 5000, "Existing Charged changed strength/duration.");
+        Check(instance.RemainingDuration == 1 && instance.FixedDamageSnapshot == 1000, "Existing Charged changed strength/duration.");
         var chargedRepeatStart = chargedNext.Clone();
         chargedRepeatStart.ActingSide = TeamSide.Player;
         var chargedDurations = chargedRepeatStart.Opponent.Fighters.SelectMany(f => f.ElementStatuses.ReactionStatuses)
@@ -87,7 +87,7 @@ internal static partial class BattlePlaybackChecks
             "Repeated Electro-Charged should not emit status captions or refresh active conditions.");
         Check(BattleEngine.TryResolvePlan(chargedNext, new PlanDraft(chargedNext).BuildPlan("charged-tick"), out var ticked, out var error), error);
         var ticks = ticked.Events.Skip(chargedNext.Events.Count).Where(e => e.Kind == BattleEventKind.DamageApplied && e.StatusRecipeId == "status.reaction.charged").ToList();
-        Check(ticks.Count == 3 && ticks.All(e => e.Amount == 11250 && e.DamageElement == ElementId.Electro), "Charged ticks did not use 1.5x damage, DOT bonus/level or recursed.");
+        Check(ticks.Count == 3 && ticks.All(e => e.Amount == 2250 && e.DamageElement == ElementId.Electro), "Charged ticks did not use 1.5x damage, DOT bonus/level or recursed.");
         Check(!ticked.Opponent.Fighters[0].ElementStatuses.Has(ElementId.Hydro) && ticked.Opponent.Fighters[0].ElementStatuses.Instances.Single().RemainingDuration == 2, "Charged altered aura expiry clocks.");
         var lateSpread = ElementFixture(); lateSpread.Player.Fighters[0].Level = 10;
         lateSpread.Opponent.Fighters[0].ElementStatuses.Apply(ElementId.Hydro, "setup", "late-hydro0");
@@ -108,7 +108,7 @@ internal static partial class BattlePlaybackChecks
         Check(firstSuperconduct.ElementalReactionStatusApplied && !firstSuperconduct.ElementalReactionStatusAlreadyActive,
             "First Superconduct did not mark its newly applied condition for a caption.");
         var superDamage = superNext.Events.Skip(superconduct.Events.Count).Where(e => e.Kind == BattleEventKind.DamageApplied && e.DamageOrigin == ElementalDamageOrigin.Reaction).ToList();
-        Check(superDamage.Count == 2 && superDamage.All(e => e.Amount == 11250 && e.DamageElement == ElementId.Cryo), "Superconduct 1.5x level/DOT spread is wrong.");
+        Check(superDamage.Count == 2 && superDamage.All(e => e.Amount == 2250 && e.DamageElement == ElementId.Cryo), "Superconduct 1.5x level/DOT spread is wrong.");
         foreach (var recipient in superNext.Opponent.LivingActive().Take(2))
         {
             var status = recipient.ElementStatuses.ReactionStatuses.Single(s => s.Reaction == ElementalReactionId.Superconduct);
@@ -149,8 +149,18 @@ internal static partial class BattlePlaybackChecks
         Check(crystalNext.Player.Fighters[0].Shield == 30 && crystalNext.Opponent.Fighters[0].ElementStatuses.Has(ElementId.Hydro), "Crystallize changed shield basis or consumed aura.");
         var oldBalance = ElementFixture();oldBalance.ElementalRules.ContentVersion="elemental-auras-v2";oldBalance.ElementalRules.ReactionDamagePerLevel=10;
         Check(BattleEngine.TryResolvePlan(oldBalance,new PlanDraft(oldBalance).BuildPlan("balance-upgrade"),out var newBalance,out error),error);
-        Check(newBalance.ElementalRules.ReactionDamagePerLevel==500 && oldBalance.ElementalRules.ReactionDamagePerLevel==10,
+        Check(newBalance.ElementalRules.ReactionDamagePerLevel==100 && oldBalance.ElementalRules.ReactionDamagePerLevel==10,
             "Saved default reaction formula did not upgrade on a detached copy.");
+        var v9Balance = ElementFixture(); v9Balance.ElementalRules.ContentVersion = ElementalRuleSet.PreviousContentVersion;
+        v9Balance.ElementalRules.ReactionDamagePerLevel = 150; v9Balance.ElementalRules.ReactionDamageCap = 4321;
+        v9Balance.Opponent.Fighters[0].ElementStatuses.ApplyReaction(ElementalReactionId.ElectroCharged,
+            v9Balance.Player.Fighters[0].Id, "v9-charged", 0, 1500);
+        Check(BattleEngine.TryResolvePlan(v9Balance, new PlanDraft(v9Balance).BuildPlan("v9-balance-upgrade"), out var migratedV9, out error), error);
+        Check(migratedV9.ElementalRules.ReactionDamagePerLevel == 100 && migratedV9.ElementalRules.ReactionDamageCap == 4321 &&
+            migratedV9.ElementalRules.ContentVersion == ElementalRuleSet.CurrentContentVersion &&
+            migratedV9.Opponent.Fighters[0].ElementStatuses.ReactionStatuses.Single(s => s.Reaction == ElementalReactionId.ElectroCharged).FixedDamageSnapshot == 1000 &&
+            v9Balance.Opponent.Fighters[0].ElementStatuses.ReactionStatuses.Single(s => s.Reaction == ElementalReactionId.ElectroCharged).FixedDamageSnapshot == 1500,
+            "v9 reaction scale migration changed damage caps, retained the old snapshot strength or mutated its input.");
         var oldSnapshot = ElementFixture(); oldSnapshot.ElementalSchemaVersion = 1; oldSnapshot.ElementalRules.SchemaVersion = 1;
         StatusSystem.Apply(oldSnapshot.Opponent.Fighters[0], oldSnapshot.Player.Fighters[0].Id, TeamSide.Player,
             StandardEffectDatabase.CreateStatusRecipes().Find(r => r.Id == "status.debuff.ignite"), "legacy-ignite", "fixture", 1);
@@ -174,7 +184,7 @@ internal static partial class BattlePlaybackChecks
             Definition = Fighter("level-target", 1000), Stats = new StatBlock { MaxHealth = 1000 }, CurrentHealth = 1000, Level = 31 });
         var leveled = FightingAllstar.Core.Run.RunBattleBridge.CreateLocalBattle(encounter, 90);
         Check(leveled.Player.Fighters[0].Level == 77 && leveled.Opponent.Fighters[0].Level == 31 &&
-            ElementalReactionRules.LevelDamage(leveled.Player.Fighters[0], leveled.ElementalRules) == 38500,
+            ElementalReactionRules.LevelDamage(leveled.Player.Fighters[0], leveled.ElementalRules) == 7700,
             "Encounter levels were dropped before reaction calculation.");
         ElementalForecastChecks();
         FreezeBehaviorChecks();

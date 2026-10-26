@@ -83,6 +83,10 @@ namespace FightingAllstar.Core.Combat
                 _ => value.FixedAmount
             };
             var resolved = Math.Max(0L, basis) * Math.Max(0, value.CoefficientBp) / 10000;
+            var valueOwner = context?.EffectOwner ?? context?.Actor;
+            if (value.AdditiveSourceStatCoefficientBp > 0 && valueOwner != null)
+                resolved += (long)Math.Max(0, StatusSystem.GetEffectiveStats(valueOwner).Get(value.AdditiveSourceStat)) *
+                    value.AdditiveSourceStatCoefficientBp / 10000;
             return (int)Math.Min(Math.Max(0, value.MaximumAmount), Math.Min(int.MaxValue, resolved));
         }
 
@@ -191,6 +195,12 @@ namespace FightingAllstar.Core.Combat
             switch (condition.Kind)
             {
                 case EffectConditionKind.Always: return true;
+                case EffectConditionKind.TargetHasShield: return StatusSystem.HasShield(context.Battle, subject);
+                case EffectConditionKind.ActorAttackedTargetEarlierThisTurn:
+                    return TurnLedger.AttackedTargetEarlierThisTurn(context.Battle, source, EventTarget(context), context.RootActionId);
+                case EffectConditionKind.TargetHasElementalAura:
+                    return Enum.TryParse<ElementId>(condition.StringValue, true, out var aura) &&
+                        aura != ElementId.None && subject?.ElementStatuses?.Has(aura) == true;
                 case EffectConditionKind.SourceHasStatusTag:
                     return StatusSystem.Count(source, requiredTag: condition.Tag) >= Math.Max(1, condition.Threshold);
                 case EffectConditionKind.TargetHasStatusTag:
@@ -273,6 +283,9 @@ namespace FightingAllstar.Core.Combat
                 case EffectConditionKind.TargetSeriesIs:
                     return MatchesContentId(subject?.Definition?.SeriesId,
                         FirstValue(condition.StringValue, condition.Tag), "series.");
+                case EffectConditionKind.TargetFamilyIs:
+                    return MatchesContentId(subject?.Definition?.FamilyId,
+                        FirstValue(condition.StringValue, condition.Tag), "family.");
                 case EffectConditionKind.RosterCountAtLeast:
                     observed = RosterCount(context, condition);
                     return observed.Value >= Math.Max(1, condition.Threshold);
@@ -416,7 +429,7 @@ namespace FightingAllstar.Core.Combat
             return false;
         }
 
-        private static List<FighterState> ResolveTargets(EffectTargetScope scope, CardEffectContext context)
+        internal static List<FighterState> ResolveTargets(EffectTargetScope scope, CardEffectContext context)
         {
             var result = new List<FighterState>();
             var actorTeam = context.Battle.Team(context.Actor.Side);

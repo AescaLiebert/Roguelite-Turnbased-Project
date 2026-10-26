@@ -18,6 +18,10 @@ The harness covers entity lifetime and ownership, structural grey-status protect
 
 `AuditChecks.cs` adds generated-status origin, opening aura reconstruction, ordinary-card validation, persisted structural invariants, per-contact healing receipts, allied summon defeat credit, and AoE root-before-reaction ordering regressions.
 
-The follow-up audit also checks zero-formula contacts versus fully construct-absorbed contacts, turn-end creation with the full lifetime and final activation, and both teams' entity/marker replay through expiry. The focused suite currently passes 291 assertions.
+The follow-up audit also checks zero-formula contacts versus fully construct-absorbed contacts, turn-end creation that skips the next owner-start clock to preserve its first eligible action, and both teams' entity/marker replay through start-clock expiry. The focused suite currently passes 291 assertions.
 
 Models, animation, VFX, camera behavior, and visual game feel are outside these backend checks. Implementation and validation evidence: `Artifacts/Summons/Backend/Implementation.md`.
+
+## Geo kit follow-up
+
+Run the focused saved Noelle/Ningguang suite with `dotnet <output>/SummonChecks.dll --geo-only` (196 assertions). It covers after-action Star Jade counting once per enemy despite repeated hits or extra damage packets, embedded Studio graph reopening, editable shielded healing and its published coefficients, stance-entry Geo AoE at 100/200/300% DEF, all original kit fixes, Crystallize efficiency, native compilation, migration repeatability and replay. `--runtime-only` runs the independent reusable summon backend without requiring the other saved character packages (349 assertions). Default execution still includes its persisted-package checks. Studio field locations and the separate live Unity control checks are recorded in `Artifacts/GeoKits/Implementation.md`.

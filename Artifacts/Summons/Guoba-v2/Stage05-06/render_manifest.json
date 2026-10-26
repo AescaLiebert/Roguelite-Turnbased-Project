@@ -1,0 +1,146 @@
+{
+  "provenance": {
+    "files": {
+      "guoba_refined.blend": "352b0edaabb33e5185270bd33de8bc5a9505a13b0fab1eb3237e36a8792a16a4",
+      "config\\guoba_texture_paint.json": "bd6cd621bae19fdb35f8ab417c8da9738daf1ddad21adc995441247393899d96",
+      "config\\guoba_final_shader.json": "7ff28013170d6d0c6ac321070b02d21a166691fb161999e5a42702f7dc73eff4",
+      "config\\guoba_preview_shader.json": "f44ee248420bea18c5a8093df730e4949915bd9e4f8f1de00c27dfbfbdcd1ccf",
+      "scripts\\guoba_uv_layout.py": "022c8f7c83fcde62771dc947d4fc77e91ab912aadc048a4072d8a7e2a356af2b",
+      "scripts\\paint_guoba_atlas.py": "be38e2428f883efc5e0ed77a3753e57bd90c5b0238871b04da7c12347acac379",
+      "scripts\\build_textured.py": "36ced5c0691f89da34418145e54685f1049261974e381ba988bd8f7711a141b2",
+      "scripts\\guoba_final_shader.py": "cdbc6632304f077adca70620b919dd331684c04b8471585d4556350999f06df3",
+      "scripts\\guoba_paint_correspondence.py": "0f56e4ec43728507e089e4d9e7bc02b7335af7a713b305950fec6e117b35875c",
+      "scripts\\make_texture_diagnostics.py": "f6ae25b0ad79bda06d6d93d5465bdc9cb91989bd14a6533ce0db067536648c4a"
+    },
+    "generation_sha256": "a5c3c1f40b4841b1637aed17149e718c7e093f25633a8fef1eba03eda65bd36d",
+    "source_refined_sha256": "352b0edaabb33e5185270bd33de8bc5a9505a13b0fab1eb3237e36a8792a16a4"
+  },
+  "renders": {
+    "neutral_front_textured.png": {
+      "generation_sha256": "a5c3c1f40b4841b1637aed17149e718c7e093f25633a8fef1eba03eda65bd36d",
+      "pose": "neutral",
+      "kind": "final_uv_toon",
+      "view": "front"
+    },
+    "neutral_side_textured.png": {
+      "generation_sha256": "a5c3c1f40b4841b1637aed17149e718c7e093f25633a8fef1eba03eda65bd36d",
+      "pose": "neutral",
+      "kind": "final_uv_toon",
+      "view": "side"
+    },
+    "neutral_back_textured.png": {
+      "generation_sha256": "a5c3c1f40b4841b1637aed17149e718c7e093f25633a8fef1eba03eda65bd36d",
+      "pose": "neutral",
+      "kind": "final_uv_toon",
+      "view": "back"
+    },
+    "neutral_three_quarter_textured.png": {
+      "generation_sha256": "a5c3c1f40b4841b1637aed17149e718c7e093f25633a8fef1eba03eda65bd36d",
+      "pose": "neutral",
+      "kind": "final_uv_toon",
+      "view": "three_quarter"
+    },
+    "neutral_face_textured.png": {
+      "generation_sha256": "a5c3c1f40b4841b1637aed17149e718c7e093f25633a8fef1eba03eda65bd36d",
+      "pose": "neutral",
+      "kind": "final_uv_toon",
+      "view": "face"
+    },
+    "neutral_base.png": {
+      "generation_sha256": "a5c3c1f40b4841b1637aed17149e718c7e093f25633a8fef1eba03eda65bd36d",
+      "pose": "neutral",
+      "kind": "uv_base",
+      "view": "three_quarter"
+    },
+    "neutral_shadow.png": {
+      "generation_sha256": "a5c3c1f40b4841b1637aed17149e718c7e093f25633a8fef1eba03eda65bd36d",
+      "pose": "neutral",
+      "kind": "uv_shadow",
+      "view": "three_quarter"
+    },
+    "neutral_control.png": {
+      "generation_sha256": "a5c3c1f40b4841b1637aed17149e718c7e093f25633a8fef1eba03eda65bd36d",
+      "pose": "neutral",
+      "kind": "uv_control",
+      "view": "three_quarter"
+    },
+    "neutral_uv_checker.png": {
+      "generation_sha256": "a5c3c1f40b4841b1637aed17149e718c7e093f25633a8fef1eba03eda65bd36d",
+      "pose": "neutral",
+      "kind": "uv_checker",
+      "view": "three_quarter"
+    },
+    "seated_front_textured.png": {
+      "generation_sha256": "a5c3c1f40b4841b1637aed17149e718c7e093f25633a8fef1eba03eda65bd36d",
+      "pose": "seated",
+      "kind": "final_uv_toon",
+      "view": "front"
+    },
+    "seated_side_textured.png": {
+      "generation_sha256": "a5c3c1f40b4841b1637aed17149e718c7e093f25633a8fef1eba03eda65bd36d",
+      "pose": "seated",
+      "kind": "final_uv_toon",
+      "view": "side"
+    },
+    "seated_back_textured.png": {
+      "generation_sha256": "a5c3c1f40b4841b1637aed17149e718c7e093f25633a8fef1eba03eda65bd36d",
+      "pose": "seated",
+      "kind": "final_uv_toon",
+      "view": "back"
+    },
+    "seated_three_quarter_textured.png": {
+      "generation_sha256": "a5c3c1f40b4841b1637aed17149e718c7e093f25633a8fef1eba03eda65bd36d",
+      "pose": "seated",
+      "kind": "final_uv_toon",
+      "view": "three_quarter"
+    },
+    "seated_face_textured.png": {
+      "generation_sha256": "a5c3c1f40b4841b1637aed17149e718c7e093f25633a8fef1eba03eda65bd36d",
+      "pose": "seated",
+      "kind": "final_uv_toon",
+      "view": "face"
+    },
+    "seated_base.png": {
+      "generation_sha256": "a5c3c1f40b4841b1637aed17149e718c7e093f25633a8fef1eba03eda65bd36d",
+      "pose": "seated",
+      "kind": "uv_base",
+      "view": "three_quarter"
+    },
+    "seated_shadow.png": {
+      "generation_sha256": "a5c3c1f40b4841b1637aed17149e718c7e093f25633a8fef1eba03eda65bd36d",
+      "pose": "seated",
+      "kind": "uv_shadow",
+      "view": "three_quarter"
+    },
+    "seated_control.png": {
+      "generation_sha256": "a5c3c1f40b4841b1637aed17149e718c7e093f25633a8fef1eba03eda65bd36d",
+      "pose": "seated",
+      "kind": "uv_control",
+      "view": "three_quarter"
+    },
+    "seated_uv_checker.png": {
+      "generation_sha256": "a5c3c1f40b4841b1637aed17149e718c7e093f25633a8fef1eba03eda65bd36d",
+      "pose": "seated",
+      "kind": "uv_checker",
+      "view": "three_quarter"
+    },
+    "seated_light_-65.png": {
+      "generation_sha256": "a5c3c1f40b4841b1637aed17149e718c7e093f25633a8fef1eba03eda65bd36d",
+      "pose": "seated",
+      "kind": "light_rotation",
+      "view": "three_quarter"
+    },
+    "seated_light_+0.png": {
+      "generation_sha256": "a5c3c1f40b4841b1637aed17149e718c7e093f25633a8fef1eba03eda65bd36d",
+      "pose": "seated",
+      "kind": "light_rotation",
+      "view": "three_quarter"
+    },
+    "seated_light_+65.png": {
+      "generation_sha256": "a5c3c1f40b4841b1637aed17149e718c7e093f25633a8fef1eba03eda65bd36d",
+      "pose": "seated",
+      "kind": "light_rotation",
+      "view": "three_quarter"
+    }
+  }
+}

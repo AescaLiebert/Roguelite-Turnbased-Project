@@ -14,12 +14,14 @@ namespace FightingAllstar.Presentation.Combat
             public float usableWidth;
         }
         private readonly Dictionary<TeamSide,TeamFrontFrame> _entityTeamFronts = new Dictionary<TeamSide,TeamFrontFrame>();
+        private readonly Dictionary<TeamSide,float[]> _entityGroundHeights = new Dictionary<TeamSide,float[]>();
 
         // Starting placement envelope: .9m half-slot + .4m edge clearance. Authored anchors
         // can override these values. Capture once, including vacant slots and excluding reserves.
         private void CaptureEntityTeamFrames(BattleState state)
         {
             _entityTeamFronts.Clear();
+            _entityGroundHeights.Clear();
             if(state==null)return;
             var rows=new Dictionary<TeamSide,Vector3[]>();
             var centers=new Dictionary<TeamSide,Vector3>();
@@ -54,6 +56,7 @@ namespace FightingAllstar.Presentation.Combat
                 var center=first>=0?points[first]+step*(1-first):new Vector3(0,0,side==TeamSide.Player?-5:5);
                 for(var i=0;i<3;i++)if(!assigned[i])points[i]=center+step*(i-1);
                 rows[side]=points;centers[side]=(points[0]+points[1]+points[2])/3f;
+                _entityGroundHeights[side]=new[]{points[0].y,points[1].y,points[2].y};
             }
             foreach(var side in new[]{TeamSide.Player,TeamSide.Opponent})
             {
@@ -97,11 +100,38 @@ namespace FightingAllstar.Presentation.Combat
             if(owner!=null&&mode==BattleEntityPlacement.TeamFrontFixed)
                 return TryTeamFrontPlacement(owner.Side,out placement,out _);
             if (owner == null || !_poses.TryGetValue(owner.Id, out var home)) return false;
-            var direction = Vector3.ProjectOnPlane(_arenaCenter-home.position,Vector3.up).normalized;
+            // Owner summons share the team's forward axis. Outer formation slots
+            // must not turn diagonally toward the arena center.
+            var direction = _entityTeamFronts.TryGetValue(owner.Side,out var teamFrame)
+                ? teamFrame.pose.rotation*Vector3.forward
+                : Vector3.ProjectOnPlane(_arenaCenter-home.position,Vector3.up).normalized;
             if (direction.sqrMagnitude < .01f) direction = owner.Side == TeamSide.Player ? Vector3.forward : Vector3.back;
             var rotation = Quaternion.LookRotation(direction,Vector3.up);
             var anchor = home.position;
+            // Fighter roots may be raised to compensate for mesh pivots. A ground
+            // summon uses the authored formation floor, plus its own sole offset.
+            if(profile!=null&&profile.groundToFormation&&_entityGroundHeights.TryGetValue(owner.Side,out var groundHeights)&&
+                owner.FormationSlot>=0&&owner.FormationSlot<groundHeights.Length)
+                anchor.y=groundHeights[owner.FormationSlot]-profile.presentationBounds.min.y*profile.modelScale;
             placement = new Pose(anchor+rotation*(profile != null ? profile.placementOffset : new Vector3(1,0,1)),rotation);
+            if(profile!=null&&profile.groundToFormation)
+            {
+                var floor=placement.position.y+profile.presentationBounds.min.y*profile.modelScale;
+                var distance=float.MaxValue;
+                foreach(var hit in Physics.RaycastAll(placement.position+Vector3.up*2,Vector3.down,10,
+                    Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore))
+                {
+                    if(hit.collider.gameObject.scene!=gameObject.scene||hit.normal.y<.5f||hit.distance>=distance)continue;
+                    var actor=false;
+                    foreach(var view in _views.Values)
+                        if(view!=null&&hit.collider.transform.IsChildOf(view.transform)){actor=true;break;}
+                    if(actor)continue;
+                    floor=hit.point.y;distance=hit.distance;
+                }
+                var grounded=placement.position;
+                grounded.y=floor-profile.presentationBounds.min.y*profile.modelScale;
+                placement.position=grounded;
+            }
             return true;
         }
     }

@@ -50,20 +50,31 @@ namespace FightingAllstar.Core.Content
         public int AttackCoefficientBp;
         public ElementId OutputElement;
         public bool PreserveFuel;
-        public ElementalReactionDefinition Clone() => (ElementalReactionDefinition)MemberwiseClone();
+        /// <summary>One barrier output after the action, scaled from its source's final resolved enemy damage.</summary>
+        public StatusRecipeDefinition AfterActionBarrier;
+        public ElementalReactionDefinition Clone()
+        {
+            var copy = (ElementalReactionDefinition)MemberwiseClone();
+            copy.AfterActionBarrier = AfterActionBarrier?.Clone();
+            return copy;
+        }
     }
 
     [Serializable]
     public sealed class ElementalRuleSet
     {
         public const string GenshinTrait = "trait.genshin-impact";
+        public const int DefaultReactionDamagePerLevel = 100;
+        public const int PreviousReactionDamagePerLevel = 150;
+        public const int LegacyReactionDamagePerLevel = 500;
+        public const string PreviousContentVersion = "elemental-auras-v9-reaction-scale";
         public const int ShatterCoefficientBp = 30000;
         public const int CurrentSchemaVersion = 2;
         public int SchemaVersion = CurrentSchemaVersion;
-        public const string CurrentContentVersion = "elemental-auras-v7-final-impact";
+        public const string CurrentContentVersion = "elemental-auras-v10-reaction-scale-100";
         public string ContentVersion = CurrentContentVersion;
-        // Reaction base damage is character level * 500 before reaction multipliers.
-        public int ReactionDamagePerLevel = 500;
+        // Starting reaction base damage is character level * 100 before reaction multipliers.
+        public int ReactionDamagePerLevel = DefaultReactionDamagePerLevel;
         public int ReactionDamageCap = int.MaxValue;
         public List<ElementalReactionDefinition> Reactions = new List<ElementalReactionDefinition>();
 
@@ -74,7 +85,7 @@ namespace FightingAllstar.Core.Content
             return copy;
         }
 
-        public bool NeedsDefaultUpgrade() => ContentVersion == "elemental-auras-v6" || ContentVersion == "elemental-auras-v5" ||
+        public bool NeedsDefaultUpgrade() => ContentVersion == PreviousContentVersion || ContentVersion == "elemental-auras-v8-action-shields" || ContentVersion == "elemental-auras-v7-final-impact" || ContentVersion == "elemental-auras-v6" || ContentVersion == "elemental-auras-v5" ||
             ContentVersion == "elemental-auras-v4" ||
             ContentVersion == "elemental-auras-v3" ||
             ContentVersion == "elemental-auras-v2";
@@ -83,8 +94,11 @@ namespace FightingAllstar.Core.Content
         public void UpgradeLegacyDefaults()
         {
             if (!NeedsDefaultUpgrade()) return;
-            if (ContentVersion == "elemental-auras-v6") { ContentVersion = CurrentContentVersion; return; }
-            ReactionDamagePerLevel = 500;
+            ReactionDamagePerLevel = DefaultReactionDamagePerLevel;
+            if (ContentVersion == PreviousContentVersion)
+            { ContentVersion = CurrentContentVersion; return; }
+            if (ContentVersion == "elemental-auras-v8-action-shields" || ContentVersion == "elemental-auras-v7-final-impact" || ContentVersion == "elemental-auras-v6")
+            { UpgradeActionBarriers(); ContentVersion = CurrentContentVersion; return; }
             if (Reactions != null)
             {
                 foreach (var reaction in Reactions)
@@ -101,7 +115,15 @@ namespace FightingAllstar.Core.Content
                 else
                     shatter.AttackCoefficientBp = ShatterCoefficientBp;
             }
+            UpgradeActionBarriers();
             ContentVersion = CurrentContentVersion;
+        }
+
+        private void UpgradeActionBarriers()
+        {
+            foreach (var reaction in Reactions ?? new List<ElementalReactionDefinition>())
+                if (reaction?.Id == ElementalReactionId.Crystallize && reaction.AfterActionBarrier == null)
+                    reaction.AfterActionBarrier = GenshinStatusRecipes.CreateOutputs().Find(r => r.Id == "status.reaction.crystallize");
         }
 
         public static ElementalRuleSet CreateSliceAC() => new ElementalRuleSet {
@@ -131,7 +153,8 @@ namespace FightingAllstar.Core.Content
                     ExistingElement = aura, IncomingElement = ElementId.Anemo, Priority = 100,
                     AttackCoefficientBp = 10000, OutputElement = aura, PreserveFuel = true });
                 rules.Reactions.Add(new ElementalReactionDefinition { Id = ElementalReactionId.Crystallize,
-                    ExistingElement = aura, IncomingElement = ElementId.Geo, Priority = 110, PreserveFuel = true });
+                    ExistingElement = aura, IncomingElement = ElementId.Geo, Priority = 110, PreserveFuel = true,
+                    AfterActionBarrier = GenshinStatusRecipes.CreateOutputs().Find(r => r.Id == "status.reaction.crystallize") });
             }
             Pair(rules, ElementalReactionId.Superconduct, ElementId.Cryo, ElementId.Electro, 60, ElementId.Cryo, 15000);
             Pair(rules, ElementalReactionId.ElectroCharged, ElementId.Hydro, ElementId.Electro, 70, ElementId.Electro);
@@ -166,10 +189,17 @@ namespace FightingAllstar.Core.Content
             var pairs = new HashSet<string>(StringComparer.Ordinal);
             foreach (var reaction in rules.Reactions)
             {
+                if (reaction?.AfterActionBarrier != null)
+                {
+                    errors.AddRange(EffectRecipeValidator.Validate(new[] { reaction.AfterActionBarrier }, null));
+                    if ((reaction.AfterActionBarrier.Behavior & StatusBehavior.Barrier) == 0)
+                        errors.Add("After-action reaction output requires a barrier recipe.");
+                }
                 if (reaction == null) { errors.Add("Null elemental reaction."); continue; }
                 var expected = ElementalRuleSet.CreateDefault().Reactions.Find(r => r.Id == reaction.Id &&
                     r.ExistingElement == reaction.ExistingElement && r.IncomingElement == reaction.IncomingElement);
                 if (expected == null || !pairs.Add(reaction.ExistingElement + ":" + reaction.IncomingElement) ||
+                    expected.AfterActionBarrier != null && reaction.AfterActionBarrier == null ||
                     reaction.Priority < 0 || reaction.AmplificationBp < 10000 || reaction.AttackCoefficientBp < 0 ||
                     reaction.OutputElement != expected.OutputElement ||
                     reaction.PreserveFuel != expected.PreserveFuel ||
@@ -203,8 +233,15 @@ namespace FightingAllstar.Core.Content
                 if (child?.Effect == null) continue;
                 ValidateRecipe(child.Effect.StatusRecipe, errors);
                 ValidateModifiers(child.Effect.StatusRecipe?.ElementalModifiers, errors);
-                if (child.Effect.DamageElement != ElementId.None || child.Effect.ElementalApplication != null)
-                    errors.Add("Elemental application belongs on the root contact, not a deferred sequence step.");
+                var packetElement = child.Effect.DamageElement != ElementId.None ? child.Effect.DamageElement :
+                    child.Effect.DamageRecipe?.DamageElement ?? ElementId.None;
+                var packetFamily = child.Effect.DamageRecipe?.Family ?? child.Effect.Family;
+                if (!Enum.IsDefined(typeof(ElementId), packetElement)) errors.Add("Invalid sequence damage element.");
+                if (child.Effect.ElementalApplication != null)
+                    errors.Add("Legacy elemental application metadata belongs on the root contact; use a sequence damage element.");
+                if (packetElement != ElementId.None && (rules == null || child.Effect.Kind != EffectKind.Damage ||
+                    packetFamily != DamageFamily.Normal || child.Effect.Target != EffectTargetScope.SelectedEnemy && child.Effect.Target != EffectTargetScope.AllEnemies))
+                    errors.Add("Elemental sequence contacts require enemy-targeted Normal damage and versioned rules.");
             }
             var app = effect.ElementalApplication;
             if ((app != null || effect.DamageElement != ElementId.None) &&

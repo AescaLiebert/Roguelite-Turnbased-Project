@@ -36,6 +36,7 @@ namespace FightingAllstar.Core.Combat
         public int FreezeRecoveryUntilOwnerTurn;
         public StatusContainer Statuses = new StatusContainer();
         public List<PassiveCounterState> PassiveCounters = new List<PassiveCounterState>();
+        public List<TurnAttackContact> TurnAttackContacts = new List<TurnAttackContact>();
         public List<AbilityVariantState> AbilityVariants = new List<AbilityVariantState>();
         public List<PassiveStatContribution> PassiveContributions = new List<PassiveStatContribution>();
 
@@ -49,6 +50,7 @@ namespace FightingAllstar.Core.Combat
             FreezeRecoveryUntilOwnerTurn = FreezeRecoveryUntilOwnerTurn,
             Statuses = Statuses?.Clone() ?? new StatusContainer() };
             foreach (var counter in PassiveCounters) copy.PassiveCounters.Add(counter.Clone());
+            if (TurnAttackContacts != null) foreach (var contact in TurnAttackContacts) copy.TurnAttackContacts.Add(contact.Clone());
             foreach (var variant in AbilityVariants) copy.AbilityVariants.Add(variant.Clone());
             foreach (var contribution in PassiveContributions) copy.PassiveContributions.Add(contribution.Clone());
             return copy;
@@ -138,6 +140,9 @@ namespace FightingAllstar.Core.Combat
         public List<string> ActivePassiveAuras = new List<string>();
         public List<PendingPassiveEffect> PendingPassiveEffects = new List<PendingPassiveEffect>();
         public List<PassiveFact> PendingPassiveDamageFacts = new List<PassiveFact>();
+        public List<PassiveFact> PendingAfterActionDamageFacts = new List<PassiveFact>();
+        public List<PendingReactionBarrier> PendingReactionBarriers = new List<PendingReactionBarrier>();
+        public List<string> ReactionBarrierReceipts = new List<string>();
         public List<string> PassiveDamageReactionReceipts = new List<string>();
 
         public BattleState Clone()
@@ -156,6 +161,9 @@ namespace FightingAllstar.Core.Combat
             foreach (var pending in PendingPassiveEffects)
                 copy.PendingPassiveEffects.Add(pending?.Clone());
             foreach (var fact in PendingPassiveDamageFacts) copy.PendingPassiveDamageFacts.Add(fact.Clone());
+            foreach (var fact in PendingAfterActionDamageFacts) copy.PendingAfterActionDamageFacts.Add(fact.Clone());
+            foreach (var barrier in PendingReactionBarriers) copy.PendingReactionBarriers.Add(barrier.Clone());
+            copy.ReactionBarrierReceipts.AddRange(ReactionBarrierReceipts);
             copy.PassiveDamageReactionReceipts.AddRange(PassiveDamageReactionReceipts);
             if (PassiveTrace != null) foreach (var trace in PassiveTrace) copy.PassiveTrace.Add(trace.Clone());
             copy.PassiveActivations = PassiveActivations?.ConvertAll(r => r.Clone()) ?? new List<PassiveActivationReceipt>();
@@ -208,6 +216,7 @@ namespace FightingAllstar.Core.Combat
     [Serializable]
     public sealed class BattleEvent
     {
+        public bool WasDamageImmune;
         // Stable contact identity; final-impact packets share the last HitStarted event ID.
         public long ImpactBatchId;
         public string ImpactOriginId;

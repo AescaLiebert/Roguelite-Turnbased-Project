@@ -1,0 +1,375 @@
+{
+  "schema_version": 1,
+  "stage": "01_reference_preparation",
+  "scope": "Reference package and initial blockout estimates only; no original game mesh/shader/timing claims.",
+  "sources": [
+    {
+      "id": "seated_color",
+      "external_source_path": "C:\\Users\\Apricha\\AppData\\Local\\Temp\\codex-clipboard-bae8eb37-4bcb-4f35-9709-49553858c05e.png",
+      "preserved_path": "ArtSource/Summons/Guoba-v2/references/originals/01_seated_color.png",
+      "bytes": 246254,
+      "sha256": "b2426b7841622086e00871073119859ac26a4492f37fecc5d6f192783790d9a0",
+      "width": 556,
+      "height": 600,
+      "mode": "RGB"
+    },
+    {
+      "id": "fanart_turnaround",
+      "external_source_path": "C:\\Users\\Apricha\\AppData\\Local\\Temp\\codex-clipboard-36ffccb6-dc81-4816-b75d-3855ee722f1c.png",
+      "preserved_path": "ArtSource/Summons/Guoba-v2/references/originals/02_fanart_turnaround.png",
+      "bytes": 827500,
+      "sha256": "90614eaa94a894e2d7cf08f59f2c761059a1ac001951fb21c2bfd89ff15be02f",
+      "width": 1920,
+      "height": 1212,
+      "mode": "RGB"
+    },
+    {
+      "id": "gameplay_clip",
+      "external_source_path": "E:\\Drive_E_Download\\ScreenRecording_10-23-2569 02-07-28_1 (1).mov",
+      "preserved_path": "ArtSource/Summons/Guoba-v2/references/originals/03_gameplay_clip.mov",
+      "bytes": 2256161,
+      "sha256": "2b2d37cba17ca927a3cf63a447cfdf3b7922bc54ea84a8e6354248ccbb70eebc"
+    }
+  ],
+  "source_priority": [
+    "gameplay_clip: pose/movement",
+    "seated_color: readable identity/features",
+    "fanart_turnaround: provisional hidden shape"
+  ],
+  "clip_metadata": {
+    "width": 692,
+    "height": 480,
+    "reported_average_fps": 58.78594249201278,
+    "reported_frame_count": 552,
+    "nominal_duration_seconds": 9.39,
+    "timing_note": "OpenCV timestamp seeking. Reported average rate is metadata; does not establish original game animation frame rate."
+  },
+  "sample_observations": [
+    {
+      "t": 0.4,
+      "id": "00_context",
+      "label": "Scene context",
+      "note": "Before summon; camera and scale context.",
+      "crop": null,
+      "requested_timestamp_seconds": 0.4,
+      "decoder_reported_timestamp_seconds": 0.4066666666666667,
+      "decoder_next_frame_index": 25,
+      "path": "Artifacts/Summons/Guoba-v2/Stage01-02/References/frames/00_context_00.40s.png",
+      "sha256": "64bdd6224530718c01f222824b3a3b47f95fb2f83a0fb264072b5b7dff0bc7cc"
+    },
+    {
+      "t": 1.65,
+      "id": "01_summon",
+      "label": "Summon / airborne",
+      "note": "Tilted body; feet raised; white swirl overlaps silhouette.",
+      "crop": [
+        70,
+        130,
+        290,
+        430
+      ],
+      "requested_timestamp_seconds": 1.65,
+      "decoder_reported_timestamp_seconds": 1.6783333333333335,
+      "decoder_next_frame_index": 98,
+      "path": "Artifacts/Summons/Guoba-v2/Stage01-02/References/frames/01_summon_01.65s.png",
+      "sha256": "a75870d9603af0ce2bf137b5e52f8a1fe4c98fd184c5c6dcaebfdb4c9b16d58d",
+      "detail_path": "Artifacts/Summons/Guoba-v2/Stage01-02/References/frames/01_summon_01.65s_detail.png"
+    },
+    {
+      "t": 2.05,
+      "id": "02_settle",
+      "label": "Landing / settle",
+      "note": "Ground contact and belly compression partly obscured.",
+      "crop": [
+        65,
+        260,
+        260,
+        480
+      ],
+      "requested_timestamp_seconds": 2.05,
+      "decoder_reported_timestamp_seconds": 2.085,
+      "decoder_next_frame_index": 122,
+      "path": "Artifacts/Summons/Guoba-v2/Stage01-02/References/frames/02_settle_02.05s.png",
+      "sha256": "3480b754b3806813028d2156da079fa2ddae550b5e172729342a640e67bcc857",
+      "detail_path": "Artifacts/Summons/Guoba-v2/Stage01-02/References/frames/02_settle_02.05s_detail.png"
+    },
+    {
+      "t": 2.65,
+      "id": "03_anticipation",
+      "label": "Attack anticipation",
+      "note": "Seated readiness; attention marker; lower feet cropped.",
+      "crop": [
+        100,
+        280,
+        275,
+        480
+      ],
+      "requested_timestamp_seconds": 2.65,
+      "decoder_reported_timestamp_seconds": 2.6433333333333335,
+      "decoder_next_frame_index": 157,
+      "path": "Artifacts/Summons/Guoba-v2/Stage01-02/References/frames/03_anticipation_02.65s.png",
+      "sha256": "0ec401f6d8d40822e61df391c1c038007925cb402e02af64862d305cf50f045f",
+      "detail_path": "Artifacts/Summons/Guoba-v2/Stage01-02/References/frames/03_anticipation_02.65s_detail.png"
+    },
+    {
+      "t": 3.25,
+      "id": "04_breath",
+      "label": "Fire breath",
+      "note": "Torso leans into breath; fire obscures mouth boundary.",
+      "crop": [
+        125,
+        235,
+        310,
+        470
+      ],
+      "requested_timestamp_seconds": 3.25,
+      "decoder_reported_timestamp_seconds": 3.236666666666667,
+      "decoder_next_frame_index": 192,
+      "path": "Artifacts/Summons/Guoba-v2/Stage01-02/References/frames/04_breath_03.25s.png",
+      "sha256": "34f7199743012e2b40617bff26b50616b4f7210f74e50a1f24fc099d09d9b7e5",
+      "detail_path": "Artifacts/Summons/Guoba-v2/Stage01-02/References/frames/04_breath_03.25s_detail.png"
+    },
+    {
+      "t": 3.85,
+      "id": "05_recovery",
+      "label": "Recovery / seated rest",
+      "note": "Feet forward, belly rounded; chili across chest.",
+      "crop": [
+        145,
+        285,
+        315,
+        475
+      ],
+      "requested_timestamp_seconds": 3.85,
+      "decoder_reported_timestamp_seconds": 3.83,
+      "decoder_next_frame_index": 227,
+      "path": "Artifacts/Summons/Guoba-v2/Stage01-02/References/frames/05_recovery_03.85s.png",
+      "sha256": "d45177a940104d0e3f14de42aacf3df928f6e77f218150d4fe40cc9df8e710bb",
+      "detail_path": "Artifacts/Summons/Guoba-v2/Stage01-02/References/frames/05_recovery_03.85s_detail.png"
+    },
+    {
+      "t": 8.5,
+      "id": "06_late_rest",
+      "label": "Late seated rest",
+      "note": "Useful silhouette; limited pixel detail and perspective.",
+      "crop": [
+        175,
+        275,
+        330,
+        465
+      ],
+      "requested_timestamp_seconds": 8.5,
+      "decoder_reported_timestamp_seconds": 8.508333333333335,
+      "decoder_next_frame_index": 501,
+      "path": "Artifacts/Summons/Guoba-v2/Stage01-02/References/frames/06_late_rest_08.50s.png",
+      "sha256": "65a9f77bfdf9c60dcf2ab14c307a15bc189002f2e00d1f9d8e853f2b6d0d4874",
+      "detail_path": "Artifacts/Summons/Guoba-v2/Stage01-02/References/frames/06_late_rest_08.50s_detail.png"
+    },
+    {
+      "t": 9.1,
+      "id": "07_despawn",
+      "label": "Disappearance",
+      "note": "White swirl; character silhouette becomes unavailable.",
+      "crop": [
+        175,
+        240,
+        395,
+        470
+      ],
+      "requested_timestamp_seconds": 9.1,
+      "decoder_reported_timestamp_seconds": 9.101666666666667,
+      "decoder_next_frame_index": 536,
+      "path": "Artifacts/Summons/Guoba-v2/Stage01-02/References/frames/07_despawn_09.10s.png",
+      "sha256": "75a04bfcf828412105ecadde9fcdf1eee762236284e4e7248aac6a9c79bf65e2",
+      "detail_path": "Artifacts/Summons/Guoba-v2/Stage01-02/References/frames/07_despawn_09.10s_detail.png"
+    }
+  ],
+  "normalized_ratios": [
+    {
+      "parameter": "head_width / torso_width",
+      "start": 1.06,
+      "range": [
+        1.0,
+        1.12
+      ],
+      "definition": "Widest head excluding ears / torso excluding arms; neutral shape.",
+      "confidence": "medium",
+      "adjust": "Match seated cheek-to-belly silhouette; do not use perspective width as orthographic truth."
+    },
+    {
+      "parameter": "head_height / torso_height",
+      "start": 0.9,
+      "range": [
+        0.82,
+        0.98
+      ],
+      "definition": "Head chin-to-crown excluding ears / shoulder-to-hip torso.",
+      "confidence": "low-medium",
+      "adjust": "Compare standing clay only to provisional fanart; prioritize seated camera match."
+    },
+    {
+      "parameter": "head_depth / head_width",
+      "start": 0.78,
+      "range": [
+        0.7,
+        0.86
+      ],
+      "definition": "Head front-to-back depth excluding muzzle / head width.",
+      "confidence": "low",
+      "adjust": "Keep rounded three-quarter cheek volume; side fanart is not authoritative."
+    },
+    {
+      "parameter": "ear_diameter / head_width",
+      "start": 0.29,
+      "range": [
+        0.27,
+        0.32
+      ],
+      "definition": "Visible rounded outer ear diameter / head width.",
+      "confidence": "medium",
+      "adjust": "Compare circular silhouette and ear gaps in front and three-quarter views."
+    },
+    {
+      "parameter": "muzzle_width / head_width",
+      "start": 0.39,
+      "range": [
+        0.36,
+        0.42
+      ],
+      "definition": "Cream muzzle projected width / head width.",
+      "confidence": "medium",
+      "adjust": "Muzzle must read as a short broad protrusion; avoid long snout."
+    },
+    {
+      "parameter": "muzzle_projection / head_width",
+      "start": 0.11,
+      "range": [
+        0.08,
+        0.15
+      ],
+      "definition": "Muzzle protrusion beyond head front surface / head width.",
+      "confidence": "low",
+      "adjust": "Use three-quarter seated ref to avoid a flat decal or long projecting snout."
+    },
+    {
+      "parameter": "foot_length / head_width",
+      "start": 0.46,
+      "range": [
+        0.4,
+        0.52
+      ],
+      "definition": "Heel-to-toe foot length / head width; not screen height of foreshortened sole.",
+      "confidence": "low-medium",
+      "adjust": "Seated soles should read clearly, with feet spread forward and no belly intersection."
+    },
+    {
+      "parameter": "chili_length / head_width",
+      "start": 1.3,
+      "range": [
+        1.2,
+        1.42
+      ],
+      "definition": "Curved prop total end-to-end span / head width.",
+      "confidence": "medium",
+      "adjust": "Match seated chest-crossing span and pointed red tip; check hand contact."
+    }
+  ],
+  "triangle_ceiling": 1500000,
+  "outputs": [
+    {
+      "path": "Artifacts/Summons/Guoba-v2/Stage01-02/References/01_identity_and_source_priority.png",
+      "bytes": 1157390,
+      "sha256": "ba582ddc446d819526618be9b3a1ec47496fed14842535ec0adc90d7ccb97866"
+    },
+    {
+      "path": "Artifacts/Summons/Guoba-v2/Stage01-02/References/02_recording_timeline.png",
+      "bytes": 2277384,
+      "sha256": "8ef5d3236d89aa2b7b752283f39c707e260fdf5d1bcadd7c77988d754b1020ae"
+    },
+    {
+      "path": "Artifacts/Summons/Guoba-v2/Stage01-02/References/03_pose_and_silhouette_details.png",
+      "bytes": 981985,
+      "sha256": "eb8bc30b1bd718208788c6e03e1f79e43437d0670db471106bf7735d5809f82c"
+    },
+    {
+      "path": "Artifacts/Summons/Guoba-v2/Stage01-02/References/frames/00_context_00.40s.png",
+      "bytes": 306052,
+      "sha256": "64bdd6224530718c01f222824b3a3b47f95fb2f83a0fb264072b5b7dff0bc7cc"
+    },
+    {
+      "path": "Artifacts/Summons/Guoba-v2/Stage01-02/References/frames/01_summon_01.65s.png",
+      "bytes": 314443,
+      "sha256": "a75870d9603af0ce2bf137b5e52f8a1fe4c98fd184c5c6dcaebfdb4c9b16d58d"
+    },
+    {
+      "path": "Artifacts/Summons/Guoba-v2/Stage01-02/References/frames/01_summon_01.65s_detail.png",
+      "bytes": 65534,
+      "sha256": "2294b6bf3be55e937d05688459ebfcf3eb61f654c1aaf4b68d52432ee0ff96df"
+    },
+    {
+      "path": "Artifacts/Summons/Guoba-v2/Stage01-02/References/frames/02_settle_02.05s.png",
+      "bytes": 265543,
+      "sha256": "3480b754b3806813028d2156da079fa2ddae550b5e172729342a640e67bcc857"
+    },
+    {
+      "path": "Artifacts/Summons/Guoba-v2/Stage01-02/References/frames/02_settle_02.05s_detail.png",
+      "bytes": 40853,
+      "sha256": "d07a947596ec4d59499cd97dd98912470cec8ba4e626ad96406685a3a14a8613"
+    },
+    {
+      "path": "Artifacts/Summons/Guoba-v2/Stage01-02/References/frames/03_anticipation_02.65s.png",
+      "bytes": 264049,
+      "sha256": "0ec401f6d8d40822e61df391c1c038007925cb402e02af64862d305cf50f045f"
+    },
+    {
+      "path": "Artifacts/Summons/Guoba-v2/Stage01-02/References/frames/03_anticipation_02.65s_detail.png",
+      "bytes": 37510,
+      "sha256": "8776b7d4818c4c4ce7532d9f385b62f4c966a225526ccda24ac782e4387b4871"
+    },
+    {
+      "path": "Artifacts/Summons/Guoba-v2/Stage01-02/References/frames/04_breath_03.25s.png",
+      "bytes": 291015,
+      "sha256": "34f7199743012e2b40617bff26b50616b4f7210f74e50a1f24fc099d09d9b7e5"
+    },
+    {
+      "path": "Artifacts/Summons/Guoba-v2/Stage01-02/References/frames/04_breath_03.25s_detail.png",
+      "bytes": 42050,
+      "sha256": "5026df2e8e1690dd6f0f26320ef593a155f4bb4b1833e84b60d901b5e07e7ef6"
+    },
+    {
+      "path": "Artifacts/Summons/Guoba-v2/Stage01-02/References/frames/05_recovery_03.85s.png",
+      "bytes": 305294,
+      "sha256": "d45177a940104d0e3f14de42aacf3df928f6e77f218150d4fe40cc9df8e710bb"
+    },
+    {
+      "path": "Artifacts/Summons/Guoba-v2/Stage01-02/References/frames/05_recovery_03.85s_detail.png",
+      "bytes": 35483,
+      "sha256": "f2834fcdbcc8ebfc82e05137a402e8967bf5ccdf5810f8f4b0ac76aaa552b60b"
+    },
+    {
+      "path": "Artifacts/Summons/Guoba-v2/Stage01-02/References/frames/06_late_rest_08.50s.png",
+      "bytes": 268730,
+      "sha256": "65a9f77bfdf9c60dcf2ab14c307a15bc189002f2e00d1f9d8e853f2b6d0d4874"
+    },
+    {
+      "path": "Artifacts/Summons/Guoba-v2/Stage01-02/References/frames/06_late_rest_08.50s_detail.png",
+      "bytes": 33177,
+      "sha256": "637316059ac33c242e01d4d5eb3768663aa0fb593cea55e977ee9945988c9c96"
+    },
+    {
+      "path": "Artifacts/Summons/Guoba-v2/Stage01-02/References/frames/07_despawn_09.10s.png",
+      "bytes": 277548,
+      "sha256": "75a04bfcf828412105ecadde9fcdf1eee762236284e4e7248aac6a9c79bf65e2"
+    },
+    {
+      "path": "Artifacts/Summons/Guoba-v2/Stage01-02/References/frames/07_despawn_09.10s_detail.png",
+      "bytes": 53928,
+      "sha256": "54b259937d557e682b2d2b7b58883be97f7f3cfd9f1292613f8763da4ca2c731"
+    },
+    {
+      "path": "Artifacts/Summons/Guoba-v2/Stage01-02/References/reference_bible.md",
+      "bytes": 10506,
+      "sha256": "1e20a40e91365ae7ce699862444ce70226c6efa45f964d6bd7ca1bc99b0e0bd5"
+    }
+  ]
+}

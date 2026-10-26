@@ -1,0 +1,114 @@
+[
+  {
+    "pose": "neutral",
+    "name": "Torso_Connected_Deformation_Cage",
+    "level": 3,
+    "quality": {
+      "vertices": 203906,
+      "faces": 203904,
+      "component_count": 1,
+      "component_sizes": [
+        203906
+      ],
+      "non_manifold_edges": 0,
+      "non_contiguous_edges": 0,
+      "zero_area_faces": 0,
+      "signed_local_volume": 0.7311174876923903,
+      "finite_vertices": true,
+      "quad_ratio": 1.0,
+      "pass": true
+    },
+    "intersections": {
+      "nonadjacent_bvh_candidates": 3746,
+      "nonadjacent_intersecting_triangle_pairs": 0,
+      "region_pair_counts": {},
+      "examples": [],
+      "method": "Per-object zero-epsilon BVH plus matching-plane 2D sweep candidates; finite edge/triangle crossings with interior segment t in (1e-6,1-1e-6), plus projected coplanar area overlap; shared-vertex adjacency excluded",
+      "pass": true
+    }
+  },
+  {
+    "pose": "neutral",
+    "name": "Head_Connected_Facial_Cage",
+    "level": 3,
+    "quality": {
+      "vertices": 143682,
+      "faces": 143680,
+      "component_count": 1,
+      "component_sizes": [
+        143682
+      ],
+      "non_manifold_edges": 0,
+      "non_contiguous_edges": 0,
+      "zero_area_faces": 0,
+      "signed_local_volume": 0.5551598771066922,
+      "finite_vertices": true,
+      "quad_ratio": 1.0,
+      "pass": true
+    },
+    "intersections": {
+      "nonadjacent_bvh_candidates": 0,
+      "nonadjacent_intersecting_triangle_pairs": 0,
+      "region_pair_counts": {},
+      "examples": [],
+      "method": "Per-object zero-epsilon BVH plus matching-plane 2D sweep candidates; finite edge/triangle crossings with interior segment t in (1e-6,1-1e-6), plus projected coplanar area overlap; shared-vertex adjacency excluded",
+      "pass": true
+    }
+  },
+  {
+    "pose": "seated",
+    "name": "Torso_Connected_Deformation_Cage.001",
+    "level": 3,
+    "quality": {
+      "vertices": 203906,
+      "faces": 203904,
+      "component_count": 1,
+      "component_sizes": [
+        203906
+      ],
+      "non_manifold_edges": 0,
+      "non_contiguous_edges": 0,
+      "zero_area_faces": 0,
+      "signed_local_volume": 0.7125349729750811,
+      "finite_vertices": true,
+      "quad_ratio": 1.0,
+      "pass": true
+    },
+    "intersections": {
+      "nonadjacent_bvh_candidates": 274,
+      "nonadjacent_intersecting_triangle_pairs": 0,
+      "region_pair_counts": {},
+      "examples": [],
+      "method": "Per-object zero-epsilon BVH plus matching-plane 2D sweep candidates; finite edge/triangle crossings with interior segment t in (1e-6,1-1e-6), plus projected coplanar area overlap; shared-vertex adjacency excluded",
+      "pass": true
+    }
+  },
+  {
+    "pose": "seated",
+    "name": "Head_Connected_Facial_Cage.001",
+    "level": 3,
+    "quality": {
+      "vertices": 143682,
+      "faces": 143680,
+      "component_count": 1,
+      "component_sizes": [
+        143682
+      ],
+      "non_manifold_edges": 0,
+      "non_contiguous_edges": 0,
+      "zero_area_faces": 0,
+      "signed_local_volume": 0.5551598155794767,
+      "finite_vertices": true,
+      "quad_ratio": 1.0,
+      "pass": true
+    },
+    "intersections": {
+      "nonadjacent_bvh_candidates": 0,
+      "nonadjacent_intersecting_triangle_pairs": 0,
+      "region_pair_counts": {},
+      "examples": [],
+      "method": "Per-object zero-epsilon BVH plus matching-plane 2D sweep candidates; finite edge/triangle crossings with interior segment t in (1e-6,1-1e-6), plus projected coplanar area overlap; shared-vertex adjacency excluded",
+      "pass": true
+    }
+  }
+]

@@ -37,6 +37,7 @@ The later placement clarification is explicit: Jade Screen occupies a fixed posi
 ## Constraints carried forward
 
 - Backend damage, capacity, lifetime, owner linkage and overflow remain authoritative. Existing balance values remain unchanged; the approved replacement rule changes which team-front entity can coexist.
+- Entity duration advances on the owner's `TargetTurnStart` clock. If a marker expires there, remove the entity during that same turn-start resolution so it cannot supply an aura or intercept damage afterward.
 - Preserve the playback fixes: independent action clocks; finite entry/removal waits; nonblocking absorption; cancellation and Skip safety.
 - No overhead entity text. A capacity-only filled image/bar is permitted for protective entities.
 - Current Unity/URP/Gamma setup remains the integration target.

@@ -19,6 +19,7 @@ namespace FightingAllstar.Core.Combat
         {
             if (policy == null || profile == null) return;
             policy.AuthoredProfile = profile.Clone();
+            policy.GuaranteedCritical |= profile.GuaranteedCritical;
             // Explicit True semantics replace only the legacy family's implicit bypass defaults.
             // Authored bypasses then combine monotonically; a defender cannot re-enable a bypassed stage.
             if (profile.ExplicitTrueDamage && policy.Family == DamageFamily.True)
@@ -42,6 +43,7 @@ namespace FightingAllstar.Core.Combat
         {
             var receipt = new CombatPolicyReceipt { BypassFatalSave = damagePolicy?.BypassFatalSave == true };
             if (state == null || target == null || damage == null || damage.CalculatedDamage <= 0) return receipt;
+            if (PreventImmuneDamage(state, source, target, damage, damagePolicy, rootActionId)) return receipt;
             if (damage.FormulaDamage == 0)
             {
                 damage.FormulaDamage = damage.CalculatedDamage;
@@ -58,11 +60,13 @@ namespace FightingAllstar.Core.Combat
             // Outcomes are known; reduce only this contact before construct/shield allocation and caps.
             var originalDamage = damage.FormulaDamage;
             CharacterPassiveRuntime.EmitInterceptFact(state, contact);
+            if (PreventImmuneDamage(state, source, target, damage, damagePolicy, rootActionId)) return receipt;
             if (damage.FormulaDamage != originalDamage)
                 DamageResolver.Allocate(damage, damagePolicy ?? new DamagePolicy(), target.Health, target.Shield);
             if (damage.ConstructAbsorbed == 0 && damagePolicy?.BypassConstruct != true)
             {
-                damage.ConstructAbsorbed = BattleEntitySystem.Absorb(state, source, target, damage.FormulaDamage, rootActionId);
+                damage.ConstructAbsorbed = BattleEntitySystem.Absorb(state, source, target, damage.FormulaDamage, rootActionId,
+                    damagePolicy?.ShieldEfficiencyBp);
                 if (damage.ConstructAbsorbed > 0)
                     DamageResolver.Allocate(damage, damagePolicy ?? new DamagePolicy(), target.Health, target.Shield);
             }
@@ -93,6 +97,20 @@ namespace FightingAllstar.Core.Combat
             return receipt;
         }
 
+        public static bool IsDamageImmune(FighterState target) =>
+            target?.Statuses?.Instances?.Exists(s => s.Recipe?.DamageImmunity == true) == true;
+
+        private static bool PreventImmuneDamage(BattleState state, FighterState source, FighterState target,
+            DamageResult damage, DamagePolicy policy, string rootActionId)
+        {
+            if (!IsDamageImmune(target)) return false;
+            damage.FormulaDamage = damage.CalculatedDamage = damage.ConstructAbsorbed = 0;
+            damage.WasCritical = damage.WasBlocked = damage.WasEndured = damage.WasCapped = false;
+            DamageResolver.Allocate(damage, policy ?? new DamagePolicy(), target.Health, target.Shield);
+            Emit(state, BattleEventKind.AttackEvaded, source, target, rootActionId, 0, "Invincible");
+            return true;
+        }
+
         public static bool NotifyDamageCommitted(BattleState state, FighterState source, FighterState target,
             DamageResult damage, CombatPolicyReceipt receipt, string rootActionId = null)
         {
@@ -100,6 +118,7 @@ namespace FightingAllstar.Core.Combat
             if (damage.CalculatedDamage > 0)
             {
                 var previous = target.Statuses.Instances.ConvertAll(s => s.Clone());
+                var oldMaximum = Math.Max(1, StatusSystem.GetEffectiveStats(target).MaxHealth);
                 foreach (var status in previous)
                     if (status.Recipe?.BreakRule == StatusBreakRule.OnDamageTaken)
                         target.Statuses.RemoveInstance(status.InstanceId);
@@ -109,6 +128,7 @@ namespace FightingAllstar.Core.Combat
                 target.Shield = (int)Math.Max(0L, target.Shield - Math.Max(0L, oldShield - newShield));
                 if (previous.Count != target.Statuses.Instances.Count)
                 {
+                    StatusSystem.RescaleCurrentHealthForMaxHealthChange(target, oldMaximum);
                     var removal = Emit(state, BattleEventKind.StatusRemoved, source, target, rootActionId,
                         previous.Count - target.Statuses.Instances.Count, "Status broken by damage.");
                     removal.StatusesAfter = target.Statuses.Instances.ConvertAll(s => s.Clone());
@@ -161,9 +181,11 @@ namespace FightingAllstar.Core.Combat
                 var statusesBefore = target.Statuses.Instances.ConvertAll(s => s.Clone());
                 if (policy.CleanseDebuffs)
                 {
+                    var oldMaximum = Math.Max(1, StatusSystem.GetEffectiveStats(target).MaxHealth);
                     var removed = target.Statuses.Remove(StatusPolarity.Debuff, true);
                     if (removed > 0)
                     {
+                        StatusSystem.RescaleCurrentHealthForMaxHealthChange(target, oldMaximum);
                         long shieldBefore = 0, shieldAfter = 0;
                         foreach (var status in statusesBefore) shieldBefore += Math.Max(0, status.ShieldRemaining);
                         foreach (var status in target.Statuses.Instances) shieldAfter += Math.Max(0, status.ShieldRemaining);

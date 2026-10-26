@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "fps": 30,
+  "config_sha256": "4dfd6743c1c6e836fecb0729247fad0c5652231f97edcac9fc8a4aab1cb3c60c",
+  "source": "Authored reference-guided presentation motion, not extracted game data",
+  "root_vertical_channel": "Root.location.y (bone local Y = world +Z)",
+  "visible_mouth": false,
+  "clips": [
+    {
+      "name": "Guoba_Idle",
+      "role": "idle",
+      "start_frame": 1,
+      "end_frame": 61,
+      "duration": 2.0,
+      "loop": true,
+      "samples": 61,
+      "fcurves": 207,
+      "root_height_range_m": [
+        0.0,
+        0.0
+      ],
+      "root_uniform_scale_range": [
+        1.0,
+        1.0
+      ],
+      "loop_endpoint_delta": 0.0,
+      "events": [],
+      "intent": "Small breathing sway and ear/tail response while the feet and chili grip remain stable.",
+      "review_frames": [
+        1,
+        16,
+        31,
+        46,
+        61
+      ]
+    },
+    {
+      "name": "Guoba_Summon",
+      "role": "summon",
+      "start_frame": 1,
+      "end_frame": 31,
+      "duration": 1.0,
+      "loop": false,
+      "samples": 31,
+      "fcurves": 207,
+      "root_height_range_m": [
+        0.0,
+        0.5499984482888997
+      ],
+      "root_uniform_scale_range": [
+        0.84,
+        1.0049995822316267
+      ],
+      "loop_endpoint_delta": null,
+      "events": [
+        {
+          "name": "Land",
+          "time": 0.6,
+          "marker_frame": 19,
+          "marker_time": 0.6,
+          "note": "Use exact seconds for Unity events; Blender pose markers are rounded to integer frames"
+        },
+        {
+          "name": "Ready",
+          "time": 1.0,
+          "marker_frame": 31,
+          "marker_time": 1.0,
+          "note": "Use exact seconds for Unity events; Blender pose markers are rounded to integer frames"
+        }
+      ],
+      "intent": "A short airborne arc with feet raised by the whole-body tilt, soft uniform compression at ground contact, then an exact idle join.",
+      "review_frames": [
+        1,
+        6,
+        15,
+        19,
+        24,
+        31
+      ]
+    },
+    {
+      "name": "Guoba_Attack",
+      "role": "attack",
+      "start_frame": 1,
+      "end_frame": 46,
+      "duration": 1.5,
+      "loop": false,
+      "samples": 46,
+      "fcurves": 207,
+      "root_height_range_m": [
+        0.0,
+        0.0
+      ],
+      "root_uniform_scale_range": [
+        1.0,
+        1.0
+      ],
+      "loop_endpoint_delta": null,
+      "events": [
+        {
+          "name": "FireStart",
+          "time": 0.48,
+          "marker_frame": 15,
+          "marker_time": 0.4666666666666667,
+          "note": "Use exact seconds for Unity events; Blender pose markers are rounded to integer frames"
+        },
+        {
+          "name": "FireEnd",
+          "time": 0.95,
+          "marker_frame": 29,
+          "marker_time": 0.9333333333333333,
+          "note": "Use exact seconds for Unity events; Blender pose markers are rounded to integer frames"
+        }
+      ],
+      "intent": "Readable backward preparation, forward breath with a closed muzzle and hidden emission socket, restrained recoil, exact idle recovery. Fire events are presentation hooks, not damage logic.",
+      "review_frames": [
+        1,
+        8,
+        15,
+        23,
+        29,
+        37,
+        46
+      ]
+    },
+    {
+      "name": "Guoba_Despawn",
+      "role": "despawn",
+      "start_frame": 1,
+      "end_frame": 19,
+      "duration": 0.6,
+      "loop": false,
+      "samples": 19,
+      "fcurves": 207,
+      "root_height_range_m": [
+        0.0,
+        0.32
+      ],
+      "root_uniform_scale_range": [
+        0.08,
+        1.0
+      ],
+      "loop_endpoint_delta": null,
+      "events": [
+        {
+          "name": "Hide",
+          "time": 0.6,
+          "marker_frame": 19,
+          "marker_time": 0.6,
+          "note": "Use exact seconds for Unity events; Blender pose markers are rounded to integer frames"
+        }
+      ],
+      "intent": "Subtle lift and uniform shrink inside the planned disappearance effect. Never scale a bind matrix to zero.",
+      "review_frames": [
+        1,
+        5,
+        11,
+        19
+      ]
+    }
+  ],
+  "test_plan": [
+    {
+      "test": "Idle seam",
+      "pass": "Frame 1 and 61 poses match within 1e-6; playback has no visible jump",
+      "adjust_if_failed": "Match endpoints and periodic tangent before increasing amplitude"
+    },
+    {
+      "test": "Land contact",
+      "pass": "Feet remain on or above the review floor after landing; no root tilt at contact",
+      "adjust_if_failed": "Correct root height to actual evaluated bounds; reduce compression if it changes contact readability"
+    },
+    {
+      "test": "Attack readability",
+      "pass": "At 160-pixel character height, backward anticipation is visible before FireStart; forward aim persists until FireEnd",
+      "adjust_if_failed": "Lengthen anticipation by 2 frames or raise Chest lean by 1 degree, then recheck contact"
+    },
+    {
+      "test": "Grip and silhouette",
+      "pass": "Hands remain at the pepper and no arm, foot or belly folds invert across all sampled frames",
+      "adjust_if_failed": "Correct skin weights first; reduce local spine/head angles before adding more motion"
+    },
+    {
+      "test": "Export event timing",
+      "pass": "Unity import preserves exact FireStart 0.48 s and FireEnd 0.95 s metadata; no damage or VFX receiver is required by this asset",
+      "adjust_if_failed": "Read events from seconds in this configuration, not rounded Blender marker frames"
+    }
+  ],
+  "hand_pepper_motion": "No separate channels deviate from identity; attachment follows Chest",
+  "dummy_rig_test": {
+    "status": "PASS",
+    "frame_samples": 157,
+    "loop_slope_error": 0.0,
+    "idempotent_rebuild": true,
+    "geometry_and_object_transform_unchanged": true,
+    "layered_action_curves_checked": true,
+    "source_script_sha256": "d1be82a35bb878c78744b372f9cbf8f8a44143d6586b284e1fb78a4cc778ed0c",
+    "config_file_sha256": "cbbc93d249e9733919658848e9338e07ba88346a053e2d650673aa43de5eddcd",
+    "limits": "Dummy rig verifies action construction/API only; final skin deformation is checked by the full asset QA."
+  }
+}

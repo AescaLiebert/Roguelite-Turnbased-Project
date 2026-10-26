@@ -16,7 +16,7 @@ Source contract: `fighting-allstar-combat-source-contract.md`, especially sectio
 - King: +8 percentage points Pierce at **own team's TurnEnd**, maximum +40.
 - Basic = ATK/DEF/MaxHP; AttackRelated = ATK/Pierce/CritChance/CritDamage; HPRelated = MaxHP/Recovery/Regeneration/Lifesteal.
 - Flat stats use percent of base; rate stats use percentage points unless explicitly authored otherwise.
-- MaxHP decreases clamp current HP, never kill through a stat change alone.
+- Any MaxHP change rescales current HP to preserve the current HP percentage. A MaxHP change alone never defeats a living unit; the adjusted value stays at least 1 HP.
 
 ## 2. Rule model
 
@@ -74,7 +74,7 @@ When drain leaves a fighter below 5 PG, immediately remove that fighter's pendin
 - Recipe identity and source identity are separate. RefreshStronger preserves the stronger payload's source and refreshes duration to the greater remaining duration. Equal-strength refresh uses a documented stable tie rule. A weaker owner's application cannot steal attribution.
 - AddStacks declares cap and duration model. Independent stacks declare independent durations/snapshots. Grey color, polarity, dispellability and behavior are independent fields.
 - Auras from separate owners compose using explicit stat operations. Removing one owner removes only that owner's contribution. Aura loss does not cleanse timed statuses already granted by that owner.
-- Start-of-battle MaxHP bonuses initialize full-health units at their effective maximum. Supplied carried HP remains absolute. Later MaxHP increases do not heal; decreases clamp to at least 1 for a living unit.
+- Start-of-battle MaxHP bonuses initialize full-health units at their effective maximum. Supplied carried HP enters battle as an absolute value; if an opening effect changes MaxHP, it is then rescaled to preserve its HP percentage. Later MaxHP increases and decreases use the same proportional rescale, with at least 1 HP retained for a living unit.
 - Dynamic owner-stat auras (Mai) read a defined dependency layer: base + statuses + non-owner-stat auras. Do not recursively include stat-derived auras. Future cross-aura dependencies require an acyclic dependency graph, not iterative order-dependent evaluation.
 - Team/series counts declare initial roster vs current living roster vs living active formation, plus include-self. Store initial roster facts when the text says game initialization.
 

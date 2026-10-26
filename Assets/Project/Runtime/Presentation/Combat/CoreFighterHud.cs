@@ -16,6 +16,10 @@ namespace FightingAllstar.Presentation.Combat
         [SerializeField] private Slider powerGaugeSlider;
         [SerializeField] private WorldBillboardFollower followScript;
 
+        [Header("Team Health Colors")]
+        [SerializeField] private Color opponentHealthColor = new Color32(193, 73, 232, 255);
+        private Color? _authoredHealthColor;
+
         [Header("Level Handle & Attribute Visuals")]
         [SerializeField] private Image levelHandleFill;
         [SerializeField] private Image levelHandleBorder;
@@ -108,6 +112,15 @@ namespace FightingAllstar.Presentation.Combat
             if (powerGaugeSlider != null) powerGaugeSlider.gameObject.SetActive(visible);
         }
 
+        public void SetTeamSide(TeamSide side)
+        {
+            if (healthSlider == null || healthSlider.fillRect == null) return;
+            var fill = healthSlider.fillRect.GetComponent<Image>();
+            if (fill == null) return;
+            if (!_authoredHealthColor.HasValue) _authoredHealthColor = fill.color;
+            fill.color = side == TeamSide.Opponent ? opponentHealthColor : _authoredHealthColor.Value;
+        }
+
         private void Update()
         {
             UpdateDraftFlicker();
@@ -141,10 +154,10 @@ namespace FightingAllstar.Presentation.Combat
             _departingStatusViews.Clear();
         }
 
-        public void InitializeCore(Transform target, string fighterName, int currentHealth, int maxHealth,
-            int shield, int powerGauge) => InitializeCore(target, fighterName, currentHealth, maxHealth, shield, powerGauge, null, 1);
+        public void InitializeCore(Transform target, string fighterName, int currentHealth, int currentMaxHealth,
+            int shield, int powerGauge) => InitializeCore(target, fighterName, currentHealth, currentMaxHealth, shield, powerGauge, null, 1);
 
-        public void InitializeCore(Transform target, string fighterName, int currentHealth, int maxHealth,
+        public void InitializeCore(Transform target, string fighterName, int currentHealth, int currentMaxHealth,
             int shield, int powerGauge, string attributeId, int level = 1)
         {
             if (followScript == null) followScript = GetComponent<WorldBillboardFollower>();
@@ -152,8 +165,8 @@ namespace FightingAllstar.Presentation.Combat
             followScript.SetTarget(target);
             BindAuthoredUnitUi();
             EnsureSegments();
-            SetCoreHealth(currentHealth, maxHealth);
-            SetShield(shield, maxHealth);
+            SetCoreHealth(currentHealth, currentMaxHealth);
+            SetShield(shield, currentMaxHealth);
             SetPowerGauge(powerGauge);
             if (!string.IsNullOrEmpty(attributeId)) SetAttribute(attributeId);
             if (level > 0) SetLevel(level);
@@ -210,11 +223,12 @@ namespace FightingAllstar.Presentation.Combat
             if (_levelTextFallback != null) _levelTextFallback.text = textVal;
         }
 
-        public void SetCoreHealth(int currentHealth, int maxHealth)
+        public void SetCoreHealth(int currentHealth, int currentMaxHealth)
         {
             if (healthSlider == null) return;
-            healthSlider.maxValue = Mathf.Max(1, maxHealth);
-            healthSlider.value = Mathf.Clamp(currentHealth, 0, healthSlider.maxValue);
+            healthSlider.minValue = 0;
+            healthSlider.maxValue = Mathf.Max(1, currentMaxHealth);
+            healthSlider.SetValueWithoutNotify(Mathf.Clamp(currentHealth, 0, healthSlider.maxValue));
         }
 
         public void SetArtifactState(FighterState fighter)
@@ -563,10 +577,10 @@ namespace FightingAllstar.Presentation.Combat
             }
         }
 
-        public void SetShield(int shield, int maxHealth)
+        public void SetShield(int shield, int currentMaxHealth)
         {
             if (_shieldRoot != null) _shieldRoot.SetActive(shield > 0);
-            var safeMaximum = Mathf.Max(1, maxHealth);
+            var safeMaximum = Mathf.Max(1, currentMaxHealth);
             if (_shieldSlider != null)
             {
                 _shieldSlider.minValue = 0;
@@ -713,6 +727,25 @@ namespace FightingAllstar.Presentation.Combat
                 new List<StatusViewEntry>(), new List<StatusViewEntry>(),
                 new List<StatusViewEntry>(), new List<StatusViewEntry>()
             };
+            var parentDurationViews = new Dictionary<string, StatusViewEntry>(StringComparer.Ordinal);
+            foreach (var status in statuses)
+            {
+                if (status == null || !string.IsNullOrEmpty(status.ParentInstanceId) || string.IsNullOrEmpty(status.InstanceId)) continue;
+                var isPermanent = status.Recipe?.DurationClock == StatusDurationClock.Permanent;
+                var existingParent = FindStatusView(views, status.InstanceId);
+                var maxDuration = isPermanent ? int.MaxValue :
+                    existingParent != null && !existingParent.IsPermanent
+                        ? Mathf.Max(existingParent.MaxDuration, status.RemainingDuration) :
+                    status.RemainingDuration > 0 ? status.RemainingDuration :
+                    status.Recipe?.DefaultDuration > 0 ? status.Recipe.DefaultDuration : 2;
+                parentDurationViews[status.InstanceId] = new StatusViewEntry
+                {
+                    InstanceId = status.InstanceId,
+                    RemainingDuration = isPermanent ? int.MaxValue : Mathf.Max(0, status.RemainingDuration),
+                    MaxDuration = maxDuration,
+                    IsPermanent = isPermanent
+                };
+            }
 
             for (var i = 0; i < statuses.Count; i++)
             {
@@ -748,6 +781,13 @@ namespace FightingAllstar.Presentation.Combat
                 {
                     maxDur = status.Recipe?.DefaultDuration > 0 ? status.Recipe.DefaultDuration : 2;
                 }
+                if (!string.IsNullOrEmpty(status.ParentInstanceId) &&
+                    parentDurationViews.TryGetValue(status.ParentInstanceId, out var parentDuration))
+                {
+                    isPermanent = parentDuration.IsPermanent;
+                    remDur = parentDuration.RemainingDuration;
+                    maxDur = parentDuration.MaxDuration;
+                }
 
                 var isIndependent = status.Recipe != null && status.Recipe.Stacking == StatusStackingPolicy.IndependentStacks;
                 var instanceStacks = isIndependent ? 1 : Mathf.Max(1, status.StackCount);
@@ -774,7 +814,10 @@ namespace FightingAllstar.Presentation.Combat
                         if (views.TryGetValue(stackKey, out var entry) && entry != null && entry.Root != null)
                         {
                             entry.RemainingDuration = remDur;
-                            if (remDur > entry.MaxDuration && !isPermanent) entry.MaxDuration = remDur;
+                            if (entry.IsPermanent && !isPermanent)
+                                entry.MaxDuration = maxDur;
+                            else if (remDur > entry.MaxDuration && !isPermanent)
+                                entry.MaxDuration = remDur;
                             entry.IsPermanent = isPermanent;
                             UpdateDurationFill(entry, remDur, entry.MaxDuration);
                             orderedViews[category].Add(entry);
@@ -785,6 +828,12 @@ namespace FightingAllstar.Presentation.Combat
                                 bundleIcons.Count == 0 ? (CombatStatusBadgeData?)null : bundleIcons[visualIndex]);
                             if (newEntry != null)
                             {
+                                // Child recipes are permanent by design; their displayed duration
+                                // is inherited from the temporary root stance.
+                                newEntry.RemainingDuration = remDur;
+                                newEntry.MaxDuration = maxDur;
+                                newEntry.IsPermanent = isPermanent;
+                                UpdateDurationFill(newEntry, remDur, maxDur);
                                 if (elemental)
                                 {
                                     newEntry.Root.name = "ElementStatus_" + status.Recipe.NameKey;
@@ -845,6 +894,13 @@ namespace FightingAllstar.Presentation.Combat
                     LayoutRebuilder.ForceRebuildLayoutImmediate(panelRect);
                 }
             }
+        }
+
+        private static StatusViewEntry FindStatusView(Dictionary<string, StatusViewEntry> views, string instanceId)
+        {
+            foreach (var entry in views.Values)
+                if (entry != null && entry.InstanceId == instanceId) return entry;
+            return null;
         }
 
         public RectTransform CreateInspectorStatusIcon(StatusInstance status, Transform parent)
@@ -1201,7 +1257,10 @@ namespace FightingAllstar.Presentation.Combat
             if (!string.IsNullOrEmpty(recipeId) && recipeId.EndsWith(".marker", StringComparison.Ordinal))
             {
                 var catalog = Resources.Load<BattleEntityPresentationCatalog>("BattleEntityPresentationCatalog");
-                var entityPortrait = catalog?.Find(recipeId.Substring(0,recipeId.Length-7))?.portrait;
+                var profile = catalog?.FindForStatusMarker(recipeId);
+                var statusIcon = profile?.statusVisualData?.Icon;
+                if (statusIcon != null) return statusIcon;
+                var entityPortrait = profile?.portrait;
                 if (entityPortrait != null) return entityPortrait;
             }
             var key = recipeId ?? "";

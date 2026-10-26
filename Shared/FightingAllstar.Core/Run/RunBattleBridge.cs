@@ -15,7 +15,8 @@ namespace FightingAllstar.Core.Run
 
         // Explicit entropy is retained for repeatable tests and training fixtures only.
         public static BattleState CreateLocalBattle(EncounterProjection encounter, ulong seed, TeamSide firstSide = TeamSide.Player,
-            bool training = false, ulong? cardDrawSeed = null, ElementalRuleSet elementalRules = null)
+            bool training = false, ulong? cardDrawSeed = null, ElementalRuleSet elementalRules = null,
+            BattleModeMask mode = BattleModeMask.PvE)
         {
             if (encounter == null || string.IsNullOrWhiteSpace(encounter.BattleId)) throw new ArgumentException("Encounter projection is missing.");
             if (encounter.PlayerTeam == null || encounter.PlayerTeam.Count < 1 || encounter.PlayerTeam.Count > 4)
@@ -40,7 +41,7 @@ namespace FightingAllstar.Core.Run
 
             var battle = BattleEngine.Create(encounter.BattleId, playerDefinitions, playerTiers,
                 enemyDefinitions, enemyTiers, seed, firstSide, encounter.ChosenBoons,
-                CurrentHealth(encounter.PlayerTeam), CurrentHealth(encounter.EnemyTeam), cardDrawSeed: cardDrawSeed, training: training,
+                CurrentHealth(encounter.PlayerTeam), CurrentHealth(encounter.EnemyTeam), mode: mode, cardDrawSeed: cardDrawSeed, training: training,
                 elementalRules: elementalRules);
             MapFighterIds(battle, battle.Player, encounter.PlayerTeam);
             MapFighterIds(battle, battle.Opponent, encounter.EnemyTeam);
@@ -99,6 +100,10 @@ namespace FightingAllstar.Core.Run
                 if (replacements.TryGetValue(card.OwnerFighterId, out var ownerId)) card.OwnerFighterId = ownerId;
             RemapSources(battle.Player, replacements);
             RemapSources(battle.Opponent, replacements);
+            // Battle-start passives can create entities before encounter-facing fighter IDs are applied.
+            foreach (var entity in battle.Entities)
+                if (replacements.TryGetValue(entity.OwnerFighterId ?? string.Empty, out var entityOwnerId))
+                    entity.OwnerFighterId = entityOwnerId;
             for (var i = 0; i < battle.ActivePassiveAuras.Count; i++)
             {
                 var aura = battle.ActivePassiveAuras[i];
@@ -115,6 +120,11 @@ namespace FightingAllstar.Core.Run
             {
                 if (replacements.TryGetValue(item.SourceId ?? string.Empty, out var sourceId)) item.SourceId = sourceId;
                 if (replacements.TryGetValue(item.TargetId ?? string.Empty, out var targetId)) item.TargetId = targetId;
+                if (replacements.TryGetValue(item.EntityOwnerFighterId ?? string.Empty, out var entityOwnerId))
+                    item.EntityOwnerFighterId = entityOwnerId;
+                if (item.Entity != null && replacements.TryGetValue(item.Entity.OwnerFighterId ?? string.Empty, out entityOwnerId))
+                    item.Entity.OwnerFighterId = entityOwnerId;
+                RemapStatuses(item.StatusesAfter, replacements);
                 if (item.Card != null && replacements.TryGetValue(item.Card.OwnerFighterId, out var cardOwnerId))
                     item.Card.OwnerFighterId = cardOwnerId;
                 foreach (var contribution in item.PassiveContributions)
@@ -142,10 +152,22 @@ namespace FightingAllstar.Core.Run
                     if (replacements.TryGetValue(contribution.OwnerId, out var owner)) contribution.OwnerId = owner;
                 foreach (var status in fighter.Statuses.Instances)
                 {
-                    if (replacements.TryGetValue(status.SourceFighterId ?? string.Empty, out var source)) status.SourceFighterId = source;
-                    if (replacements.TryGetValue(status.TargetFighterId ?? string.Empty, out var target)) status.TargetFighterId = target;
+                    RemapStatus(status, replacements);
                 }
             }
+        }
+
+        private static void RemapStatuses(List<StatusInstance> statuses, Dictionary<string, string> replacements)
+        {
+            if (statuses == null) return;
+            foreach (var status in statuses) RemapStatus(status, replacements);
+        }
+
+        private static void RemapStatus(StatusInstance status, Dictionary<string, string> replacements)
+        {
+            if (status == null) return;
+            if (replacements.TryGetValue(status.SourceFighterId ?? string.Empty, out var source)) status.SourceFighterId = source;
+            if (replacements.TryGetValue(status.TargetFighterId ?? string.Empty, out var target)) status.TargetFighterId = target;
         }
     }
 }

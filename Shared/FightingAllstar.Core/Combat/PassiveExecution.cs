@@ -472,7 +472,7 @@ namespace FightingAllstar.Core.Combat
                         if (snapshots.Count > 0)
                         {
                             var item = Emit(state, BattleEventKind.StatusRemoved, owner.Id, targetState.Id,
-                                context.RootActionId, consumed, "Status layers consumed: " + node.StatusRecipeId);
+                                context.RootActionId, consumed, "Stack Consumed");
                             item.StatusesAfter = targetState.Statuses.Instances.ConvertAll(s => s.Clone());
                             NotifyStatusRemoved(state, owner, targetState, snapshots, context.RootActionId);
                         }
@@ -544,6 +544,7 @@ namespace FightingAllstar.Core.Combat
                 case PassiveValueSource.RemovedStatusLayers: basis = context.RemovedStatus?.RemovedLayers ?? 0; break;
                 case PassiveValueSource.EventDamage: basis = context.EventFact?.DamageAmount ?? 0; break;
                 case PassiveValueSource.EventHealing: basis = context.HealingAmount; break;
+                case PassiveValueSource.HighestActiveGauge: basis = PowerGaugeRules.HighestActiveGauge(context.Battle); break;
                 case PassiveValueSource.Binding:
                     if (string.IsNullOrEmpty(command.ValueBinding) || !context.Values.TryGetValue(command.ValueBinding, out var value))
                         throw new PassiveExecutionException("Missing typed value binding: " + command.ValueBinding);
@@ -576,6 +577,9 @@ namespace FightingAllstar.Core.Combat
                 case PassiveEffectBindingField.HealCoefficientBp:
                     if (effect.Value == null) effect.Value = new EffectValueDefinition();
                     effect.Value.CoefficientBp = amount; break;
+                case PassiveEffectBindingField.StatusStackCount:
+                    if (effect.Status == null) throw new PassiveExecutionException("Status stack binding requires a status application.");
+                    effect.Status.StackCount = amount; break;
                 default: throw new PassiveExecutionException("Unknown computed effect field.");
             }
             return effect;

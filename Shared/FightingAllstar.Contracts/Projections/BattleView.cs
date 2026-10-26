@@ -69,6 +69,7 @@ namespace FightingAllstar.Contracts.Projections
         public int PowerGaugeRemainderBp;
         public bool EvadesAttacks;
         public bool HasTaunt;
+        public bool IsActiveTaunt;
         public bool DebuffImmune;
         public bool FreezeImmune;
         public int Level = 1;
@@ -185,6 +186,7 @@ namespace FightingAllstar.Contracts.Projections
         public bool WasCritical;
         public bool WasBlocked;
         public bool WasEndured;
+        public bool WasDamageImmune;
         public string Message;
     }
 }

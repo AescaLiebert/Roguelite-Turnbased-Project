@@ -246,22 +246,37 @@ namespace FightingAllstar.Presentation.Navigation
             private void BuildConstellation()
             {
                 for (var tier = 0; tier <= 5; tier++) { _panel.Q("hub-constellation-" + tier)?.EnableInClassList("unlocked", tier <= Tier); Text("hub-node-state-" + tier, tier == Tier ? "CURRENT" : tier < Tier ? "UNLOCKED" : "LOCKED"); }
-                Text("hub-current-constellation", "CURRENT · C" + Tier + "/5"); Text("hub-current-ultimate", UltimateDescription(Tier)); PreviewTier(_previewTier);
+                Text("hub-current-constellation", "CURRENT · C" + Tier + "/5");
+                var current = UltimateDetails(Tier);
+                Text("hub-current-ultimate", current.description);
+                KeywordText("hub-current-ultimate-keywords", current.keywords);
+                PreviewTier(_previewTier);
             }
             private void PreviewTier(int tier)
             {
                 _previewTier = Mathf.Clamp(tier, 0, 5);
                 for (var i = 0; i <= 5; i++) _panel.Q("hub-constellation-" + i)?.EnableInClassList("selected", i == _previewTier);
-                Text("hub-preview-constellation", "PREVIEW · C" + _previewTier + "/5"); Text("hub-preview-ultimate", UltimateDescription(_previewTier));
+                Text("hub-preview-constellation", "PREVIEW · C" + _previewTier + "/5");
+                var preview = UltimateDetails(_previewTier);
+                Text("hub-preview-ultimate", preview.description);
+                KeywordText("hub-preview-ultimate-keywords", preview.keywords);
             }
-            private string UltimateDescription(int tier)
+            private (string description, string keywords) UltimateDetails(int tier)
             {
-                var level = _character.Ultimate?.levels?.ElementAtOrDefault(tier);
-                return level == null ? "Details have not been authored for this fighter yet." :
-                    Combat.CardDescriptionText.Format(level.description, level.runtimeEffect, level.Wording, level.level);
+                var level = _character.Ultimate?.GetLevelData(tier);
+                if (level == null) return ("Details have not been authored for this fighter yet.", string.Empty);
+                return (Combat.CardDescriptionText.Format(level.description, level.runtimeEffect, level.Wording, level.level),
+                    Combat.CombatDetailFormatter.BuildStatusKeywordExplanation(level.runtimeEffect));
             }
             private void Click(string name, Action action) { var button = _panel.Q<Button>(name); if (button != null) button.clicked += action; }
             private void Text(string name, string value) { var label = _panel.Q<Label>(name); if (label != null) label.text = value ?? string.Empty; }
+            private void KeywordText(string name, string value)
+            {
+                var label = _panel.Q<Label>(name);
+                if (label == null) return;
+                label.text = value ?? string.Empty;
+                label.style.display = string.IsNullOrWhiteSpace(value) ? DisplayStyle.None : DisplayStyle.Flex;
+            }
             private void Subscribe() { if (_subscribed) return; PlayerInventoryService.InventoryChanged += Changed; _subscribed = true; }
             private void Unsubscribe() { _ccFeedback.Hide(); AccountHeaderView.ClearBackOverride(_root, this); if (!_subscribed) return; PlayerInventoryService.InventoryChanged -= Changed; _subscribed = false; }
             private void Changed() { if (!_open) return; if (Owned == null) { Close(); return; } Refresh(); }

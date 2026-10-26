@@ -57,6 +57,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             if (node.Kind == StudioActionKind.ConsumeStatusLayers) return "Consume " + Amount(node.AmountParameterId, node.Amount) + " layers of " + DisplayChoice(node.StatusRecipeId) +
                 (node.StatusOwnerOnly ? " · applied by owner" : "") + " → “" + node.ResultBinding + "”";
             var c = node.Command;
+            if (c?.Kind == PassiveCommandKind.GuaranteeCurrentCritical) return "Guarantee critical · current qualifying hit";
             if (c?.Kind == PassiveCommandKind.SetAbilityVariant) return (c.VariantUnlocked ? "Unlock " : "Relock ") + c.VariantId;
             if (c?.Kind == PassiveCommandKind.IncreaseCurrentCritChancePercent || c?.Kind == PassiveCommandKind.IncreaseCurrentDamageDealtPercent ||
                 c?.Kind == PassiveCommandKind.IncreaseCurrentAttackPercent || c?.Kind == PassiveCommandKind.IgnoreCurrentTargetCritDefensePercent)
@@ -71,7 +72,11 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 op.Kind == CardEffectOperationKind.ApplyStatus ? Amount(node.AmountParameterId, op.Status?.StackCount ?? 1) + " layers of " + DisplayChoice(op.Status?.InlineRecipe?.Id ?? op.Status?.StatusRecipeId) :
                 op.Kind == CardEffectOperationKind.Cleanse || op.Kind == CardEffectOperationKind.RemoveStatus ? (op.RemoveAll ? "all matching " : "one matching ") + Humanize(op.RemovePolarity.ToString()) : Amount(node.AmountParameterId, op.Magnitude);
             if (c.ValueSource == PassiveValueSource.Binding) detail += " · using “" + c.ValueBinding + "”";
-            return Humanize(op.Kind.ToString()) + " " + detail + " → " + TargetName(op.Target);
+            var recipients = op.TargetQuery == null ? TargetName(op.Target) :
+                TargetName(op.TargetQuery.BaseScope) + " (relative to " +
+                (op.TargetQuery.Anchor == TargetQueryAnchor.Owner ? "owner" :
+                    op.TargetQuery.Anchor == TargetQueryAnchor.EventTarget ? "event target" : "event actor") + ")";
+            return Humanize(op.Kind.ToString()) + " " + detail + " → " + recipients;
         }
         private static string ActionNodeTitle(StudioActionNode node)
         {
@@ -242,7 +247,17 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 EnumControl(frequency, "Activation scope", rule.Settings.LimitScope, v => rule.Settings.LimitScope = (PassiveLimitScope)v);
                 IntControl(frequency, "Maximum activations per scope", rule.Settings.MaximumActivations, v => rule.Settings.MaximumActivations = v);
                 IntControl(frequency, "Cooldown (owner turns)", rule.Settings.CooldownOwnerTurns, v => rule.Settings.CooldownOwnerTurns = v);
-                if (rule.RuntimeVersion == 0) { frequency.SetEnabled(false); Body(_inspector, "Native version-zero receipts are preserved. Advanced frequency/ordering requires a verified runtime migration.", "studio-warning"); }
+                if (rule.RuntimeVersion == 0)
+                {
+                    frequency.SetEnabled(false);
+                    if (StudioPassiveEditing.CanUpgradeLegacyLifecycleRule(rule))
+                    {
+                        Body(_inspector, "This saved rule uses legacy event handling and cannot receive current lifecycle events until upgraded.", "studio-warning");
+                        Button(_inspector, "Upgrade legacy event rule", () => Edit("Upgrade legacy event rule",
+                            () => StudioPassiveEditing.UpgradeLegacyLifecycleRule(_document, rule.Id), true)).name = "studio-upgrade-event-rule";
+                    }
+                    else Body(_inspector, "This saved rule preserves legacy execution semantics. Current event handling is unavailable for this rule.", "studio-warning");
+                }
                 Section(_inspector, "SOURCE LIFETIME");
                 EnumControl(_inspector, "Owner presence", rule.Gate.Presence, v => rule.Gate.Presence = (PassivePresence)v);
                 var advanced = new Foldout { text = "Ownership, availability & ordering", value = false }; _inspector.Add(advanced);
@@ -447,6 +462,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
         {
             var rule = _document.Rules.Find(r => ContainsAction(r.ActionRootId, actionId, new HashSet<string>()));
             var result = new List<PassiveValueSource> { PassiveValueSource.Fixed, PassiveValueSource.Binding };
+            if (rule?.Trigger != PassiveEventKind.BeforeDamage) result.Add(PassiveValueSource.HighestActiveGauge);
             var command = _document.Actions.Find(action => action.Id == actionId)?.Command;
             if (rule?.Trigger == PassiveEventKind.BeforeDamage &&
                 command?.Kind == PassiveCommandKind.IncreaseCurrentCritChancePercent)

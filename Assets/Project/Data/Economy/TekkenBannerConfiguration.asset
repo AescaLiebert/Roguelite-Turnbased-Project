@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: TekkenBannerConfiguration
   m_EditorClassIdentifier: Assembly-CSharp::SummonBannerConfigurationSO
   bannerName: Tekken
-  seriesId: series.kof
+  seriesId: series.tekken
   bannerArtwork: {fileID: 2800000, guid: 4335909ff5281034981ea148099b7428, type: 3}
   thumbnail: {fileID: 0}
   description: 
@@ -22,7 +22,12 @@ MonoBehaviour:
   - rarity: 2
     rateBasisPoints: 400
     characters:
-    - {fileID: 11400000, guid: b3c306eeb53b1194fb34d38502791cde, type: 2}
+    - {fileID: 11400000, guid: 8aa8d07a3c9a48b499bd3389badfd7fd, type: 2}
+    - {fileID: 11400000, guid: b87b28f016108b34d96e407b2908476d, type: 2}
+    - {fileID: 11400000, guid: 4fad9891b1220d44586ded95854a23e9, type: 2}
+    - {fileID: 11400000, guid: 5b71e9c087bb01a49b06a0307653d01a, type: 2}
+    - {fileID: 11400000, guid: 2a504aae2a5e6f64e8f5995750ff6a75, type: 2}
+    - {fileID: 11400000, guid: a56800b9ef64efa4d9bef914cb5746bb, type: 2}
   - rarity: 1
     rateBasisPoints: 3600
     characters:

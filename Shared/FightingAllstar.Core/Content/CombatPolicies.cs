@@ -36,6 +36,7 @@ namespace FightingAllstar.Core.Content
     {
         public string Id;
         public bool ExplicitTrueDamage;
+        public bool GuaranteedCritical;
         public int TrueDamageBonusBp = 2000;
         public bool BypassDefense;
         public bool BypassResistance;

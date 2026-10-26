@@ -88,6 +88,9 @@ internal static partial class BattlePlaybackChecks
             }
             var buff = source.Statuses.Instances.Single(s => s.RecipeId == transfer.SourceStatus.Id);
             var debuff = target.Statuses.Instances.Single(s => s.RecipeId == transfer.TargetStatus.Id);
+            Check(buff.TransferLinks.Single().InstanceId == debuff.InstanceId &&
+                debuff.TransferLinks.Single().InstanceId == buff.InstanceId,
+                "Transfer statuses must link to each other by instance.");
             Check(buff.RemainingDuration == 2 && debuff.RemainingDuration == 3,
                 "Source and target must use their independent authored durations.");
             Check(buff.Recipe.Modifiers.Count == 3 && debuff.Recipe.Modifiers.Count == 3,
@@ -114,6 +117,45 @@ internal static partial class BattlePlaybackChecks
                     e.StatusOutcome == StatusApplyOutcome.Refreshed) == 2 &&
                 StatusSystem.GetEffectiveStats(source).Attack == 200 && StatusSystem.GetEffectiveStats(target).Attack == 100,
                 "RefreshDuration must refresh the existing statuses without multiplying stolen stats.");
+            foreach (var removeSource in new[] { true, false })
+            foreach (var expire in new[] { true, false })
+            {
+                var linkedState = state.Clone();
+                var linkedSource = linkedState.Player.Fighters[0];
+                var linkedTarget = linkedState.Opponent.Fighters[0];
+                var removedOwner = removeSource ? linkedSource : linkedTarget;
+                if (expire)
+                {
+                    var clock = removeSource ? StatusDurationClock.TargetTurnStart : StatusDurationClock.TargetTurnEnd;
+                    for (var tick = 0; tick < 3; tick++) removedOwner.Statuses.Advance(clock);
+                }
+                else StatusSystem.Remove(removedOwner, removeSource ? StatusPolarity.Buff : StatusPolarity.Debuff, true);
+                var playback = linkedState.Clone();
+                var eventStart = linkedState.Events.Count;
+                CharacterPassiveRuntime.Refresh(linkedState);
+                Check(linkedSource.Statuses.Instances.Count == 0 && linkedTarget.Statuses.Instances.Count == 0,
+                    "Removing or expiring either transfer side must remove its counterpart.");
+                Check(StatusSystem.GetEffectiveStats(linkedSource).Attack == 100 &&
+                    StatusSystem.GetEffectiveStats(linkedTarget).Attack == 200,
+                    "Linked removal must restore both fighters' stats.");
+                foreach (var evt in linkedState.Events.Skip(eventStart)) BattlePlaybackState.Apply(playback, evt);
+                Check(playback.Player.Fighters[0].Statuses.Instances.Count == 0 &&
+                    playback.Opponent.Fighters[0].Statuses.Instances.Count == 0,
+                    "Linked removal must replay the counterpart's authoritative status snapshot.");
+                Check(source.Statuses.Instances.Count == 1 && target.Statuses.Instances.Count == 1,
+                    "Linked removals in cloned battles must not affect the original battle.");
+            }
+            foreach (var defeatSource in new[] { true, false })
+            {
+                var defeatedState = state.Clone();
+                var defeated = defeatSource ? defeatedState.Player.Fighters[0] : defeatedState.Opponent.Fighters[0];
+                defeated.Health = 0;
+                defeated.IsAlive = false;
+                CharacterPassiveRuntime.Refresh(defeatedState);
+                Check(defeatedState.Player.Fighters[0].Statuses.Instances.Count == 0 &&
+                    defeatedState.Opponent.Fighters[0].Statuses.Instances.Count == 0,
+                    "Defeating either transfer partner must clear the linked statuses.");
+            }
             var expiryCopy = target.Clone();
             expiryCopy.Statuses.Advance(StatusDurationClock.TargetTurnEnd);
             expiryCopy.Statuses.Advance(StatusDurationClock.TargetTurnEnd);

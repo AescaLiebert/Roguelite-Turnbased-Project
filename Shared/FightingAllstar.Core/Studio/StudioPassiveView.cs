@@ -49,6 +49,9 @@ namespace FightingAllstar.Core.Studio
             var target = modifier.ResolvedTarget;
             var label = target == ModifierTarget.Stat ? Words(modifier.ResolvedStat) :
                 target == ModifierTarget.StatBundle ? Words(modifier.ResolvedBundle) + " bundle" :
+                target == ModifierTarget.ElementalDamageDealt ? Words(modifier.ResolvedElement) + " damage dealt" :
+                target == ModifierTarget.ElementalResistance ? Words(modifier.ResolvedElement) + " resistance" :
+                target == ModifierTarget.EntityDamageDealt ? modifier.EntityDefinitionId + " damage dealt" :
                 target == ModifierTarget.FamilyDamageDealt ? Words(modifier.ResolvedFamily) + " damage dealt" :
                 target == ModifierTarget.FamilyDamageReceived ? Words(modifier.ResolvedFamily) + " damage received" : ModifierTargetDisplay.Name(target);
             var flat = target == ModifierTarget.Stat && modifier.ResolvedOperation == ModifierOperation.Flat;
@@ -69,9 +72,13 @@ namespace FightingAllstar.Core.Studio
             return new StudioRuleView { When = when, Who = "Event actor: " + Words(s.ActorRelation) + " · event target: " + Words(s.TargetRelation) +
                 (s.FilterCategory ? " · " + Words(s.Category) : "") + (s.FilterCategory && s.MinimumRank > 0 ? " · rank ≥ " + s.MinimumRank : "") +
                 (s.FilterDamageFamily ? " · " + Words(s.DamageFamily) + " damage" : "") + (s.OwnTeamTurnOnly ? " · own team turn" : "") +
+                (s.FilterDamageOrigin ? " · origin: " + Words(s.DamageOrigin) : "") +
+                (s.RequiredReactionElement != ElementId.None ? " · reaction involving " + s.RequiredReactionElement : "") +
+                (!string.IsNullOrEmpty(s.RequiredEntityDefinitionId) ? " · entity: " + s.RequiredEntityDefinitionId : "") +
                 (s.CardOriginOnly ? " · card origin" : "") + (s.ExcludeUltimate ? " · excludes ultimate" : ""),
                 Availability = Availability(rule.Gate), Execution = (rule.Enabled ? "Enabled" : "Disabled") + " · " + Words(s.Phase) + " · priority " + s.Priority + " · " +
-                (rule.RuntimeVersion == 0 ? "Native receipts preserved; advanced frequency controls unavailable" :
+                (StudioPassiveEditing.CanUpgradeLegacyLifecycleRule(rule) ? "Legacy lifecycle rule · upgrade available" :
+                rule.RuntimeVersion == 0 ? "Native receipts preserved; advanced frequency controls unavailable" :
                 (s.LimitScope == PassiveLimitScope.None ? "No activation limit" : s.MaximumActivations + " per " + Words(s.LimitScope)) + " · cooldown " + s.CooldownOwnerTurns + " owner turns") };
         }
         private static string RosterRequirementSummary(PassiveAuraDefinition aura)
@@ -91,12 +98,16 @@ namespace FightingAllstar.Core.Studio
             {
                 var view = Rule(rule);
                 output.Add(new StudioPassiveMechanicView { Id = rule.Id, Name = rule.Name, Enabled = rule.Enabled, Kind = rule.Trigger == PassiveEventKind.BeforeDamage || rule.Trigger == PassiveEventKind.BeforeDamageCommit ? "Calculation rule" : "Event rule", Availability = view.Availability,
-                    Summary = view.When + " · " + view.Who, State = (rule.Enabled ? "" : "Disabled · ") + (rule.RuntimeVersion == 0 ? "Editable · native receipt semantics" : "Supported") });
+                    Summary = view.When + " · " + view.Who, State = (rule.Enabled ? "" : "Disabled · ") +
+                        (StudioPassiveEditing.CanUpgradeLegacyLifecycleRule(rule) ? "Needs lifecycle upgrade" : rule.RuntimeVersion == 0 ? "Editable · native receipt semantics" : "Supported") });
             }
             if (passive == null) return output;
             foreach (var aura in passive.Auras)
                 output.Add(new StudioPassiveMechanicView { Id = aura.Id, Name = aura.Modifiers.Count == 0 ? "Continuous modifiers" : Modifier(aura.Modifiers[0]), Kind = "Continuous rule", Availability = Availability(aura.Gate),
-                    Summary = "While available" + RosterRequirementSummary(aura) + " → " + Words(aura.Targets.Relation) + " " + aura.Targets.AttributeId + " · " + string.Join(", ", aura.Modifiers.Select(Modifier)), State = "Supported" });
+                    Summary = "While available" + RosterRequirementSummary(aura) +
+                        (aura.Conditions?.Count > 0 ? " · conditional" : "") +
+                        (aura.Scaling == PassiveScaling.Constant ? "" : " · " + Words(aura.Scaling)) +
+                        " → " + Words(aura.Targets.Relation) + " " + aura.Targets.AttributeId + " · " + string.Join(", ", aura.Modifiers.Select(Modifier)), State = "Supported" });
             foreach (var reaction in passive.Reactions.Where(r => !document.ReplacedNativeReactionIds.Contains(r.Id)))
                 output.Add(new StudioPassiveMechanicView { Id = reaction.Id, Name = reaction.Id, Kind = "Compatibility event", Availability = Availability(reaction.Gate),
                     Summary = Words(reaction.Trigger), State = "Read-only · " + (document.CompatibilityReasons.TryGetValue(reaction.Id, out var reason) ? reason : "unsupported import timing or program") });
@@ -124,7 +135,9 @@ namespace FightingAllstar.Core.Studio
             if (support.DamageHealLowestAllyBp != 0) Add("recovery", "Damage-based ally recovery", "After attack → heal the lowest-HP active ally other than self by " + Percent(support.DamageHealLowestAllyBp) + " of committed damage.");
             if (support.ExplosionMultiplierBp > 10000) Add("explosion", "Team Explosion multiplier", "Team Explosion factor → " + Percent(support.ExplosionMultiplierBp) + "; strongest provider wins.");
             if (support.SwirlStrengthBp != 0) Add("swirl", "Team Swirl strength", "Team Swirl factor gains " + Percent(support.SwirlStrengthBp) + ".", support.SwirlPresence);
-            if (support.AttackCadence != 0) Add("cadence", "Attack cadence", "Every " + support.AttackCadence + " attacks → " + Percent(support.CadenceDamageBp) + " damage and " + Percent(support.CadenceDotBp) + " DOT bonus.");
+            if (support.AttackCadence != 0) Add("cadence", "Attack cadence", support.CadenceTrigger == CombatSupportCadenceTrigger.IncomingAttack
+                ? "After every " + support.AttackCadence + " incoming attacks → the next attack gains " + Percent(support.CadenceDamageBp) + " damage dealt and " + Percent(support.CadenceDotBp) + " DOT damage dealt."
+                : "Every " + support.AttackCadence + " of the owner's attacks → " + Percent(support.CadenceDamageBp) + " damage and " + Percent(support.CadenceDotBp) + " DOT bonus.");
         }
     }
 }

@@ -15,6 +15,9 @@ public static class BuildBattleEntityArt
 
     public static string Build(string entity)
     {
+        // The reviewed Guoba delivery supersedes the legacy generated FBX and atlas.
+        if (entity == "Guoba" && AssetDatabase.LoadAssetAtPath<GameObject>(Root + "GuobaV2/Prefabs/GuobaV2.prefab") != null)
+            return BuildGuobaV2Gameplay.Build();
         var slug=entity.ToLowerInvariant();var path=Root+entity+"/";
         var modelPath=path+"Models/"+slug+".fbx";
         if (!File.Exists(modelPath)) throw new FileNotFoundException(modelPath);

@@ -52,7 +52,7 @@ namespace FightingAllstar.Core.Content
     public enum StatusSnapshotScaling { Fixed, TriggeringHealthDamage, SourceAttack, TargetMaxHealth }
     public enum StatusHealScaling { Fixed, SourceAttack, TargetMaxHealth, TurnStartRecovery, TargetMissingHealth, SourceMaxHealth }
     public enum StatusBreakRule { None, OnDamageTaken, OnCardUsed, OnSourceDefeated }
-    public enum BarrierSourceStat { Attack, Defense, MaxHealth }
+    public enum BarrierSourceStat { Attack, Defense, MaxHealth, ResolvedDamage }
     public enum BarrierDurationPolicy { Refresh, Replace }
     public enum BarrierAmountPolicy { Replace, Accumulate }
 
@@ -110,7 +110,8 @@ namespace FightingAllstar.Core.Content
         ResourceEnteredAtLeast, ResourceExitedBelow, RemovedLayersAtLeast, BindingValueAtLeast,
         OwnerCardsPlayedThisTurnAtLeast, OwnerCardsPlayedPreviousTurnAtLeast, OwnerLevelAtLeast,
         OwnerTierAtLeast, CardRankAtLeast, RemovedStatusFromEffectOwner,
-        ActionHitAttributeAdvantage
+        ActionHitAttributeAdvantage,
+        TargetFamilyIs, TargetHasShield, TargetHasElementalAura, ActorAttackedTargetEarlierThisTurn
     }
     public enum ConditionLogic { Leaf, All, Any, Not }
     public enum ConditionSubject { OperationTarget, Owner, Actor, EventTarget }
@@ -173,6 +174,10 @@ namespace FightingAllstar.Core.Content
     [Serializable]
     public sealed class StanceChildDefinition
     {
+        public EffectTargetScope Target = EffectTargetScope.Self;
+        public int BarrierCoefficientBp;
+        public int BarrierMaxHealthCapBp;
+        public BarrierSourceStat BarrierSourceStat;
         [field: NonSerialized]
         public List<PassiveReactionDefinition> Reactions { get; set; } = new List<PassiveReactionDefinition>();
         public string Id;
@@ -199,7 +204,10 @@ namespace FightingAllstar.Core.Content
         }
         public StatusRecipeDefinition ToRecipe() => new StatusRecipeDefinition {
             Id = Id, NameKey = NameKey, Polarity = StatusPolarity.Neutral,
-            Behavior = StatusBehavior.Stance | (Taunt ? StatusBehavior.Taunt : StatusBehavior.None),
+            Behavior = StatusBehavior.Stance | (Taunt ? StatusBehavior.Taunt : StatusBehavior.None) |
+                (BarrierCoefficientBp > 0 ? StatusBehavior.Barrier : StatusBehavior.None),
+            BarrierCoefficientBp = BarrierCoefficientBp, BarrierSourceStat = BarrierSourceStat,
+            BarrierMaxHealthCapBp = BarrierMaxHealthCapBp,
             DurationClock = StatusDurationClock.Permanent, DebuffImmunity = DebuffImmunity,
             AdditionalDamageImmunity = AdditionalDamageImmunity, EvadeAttacks = EvadeAttacks,
             RecoverDamageTakenBp = RecoverDamageTakenBp,
@@ -277,10 +285,14 @@ namespace FightingAllstar.Core.Content
     [Serializable]
     public sealed class StatusRecipeDefinition
     {
+        public ElementId DamageInfusionElement;
         public bool StructuralEntityMarker;
         public int PowerGaugeGainBp;
         public int EndTurnPowerGaugeLoss;
         public int PhysicalDamageReceivedBp;
+        public int PhysicalDamageDealtBp;
+        // Rejects newly applied card-use restrictions; existing restrictions remain active.
+        public CardCategoryMask CardDisableImmunityMask;
         public int SourceOnlyDamageReductionBp;
         public bool SkipApplyingTurnEnd;
         public TriggeredElementalAttackDefinition NaturalExpiryAttack;
@@ -312,6 +324,8 @@ namespace FightingAllstar.Core.Content
         public PeriodicHealingDefinition PeriodicHealing;
         public bool DebuffImmunity;
         public bool AdditionalDamageImmunity;
+        // Prevents all incoming damage, including ultimates, DOT and bypass profiles.
+        public bool DamageImmunity;
         // Retained to load older authored assets; new recipes should set StatusBehavior.Taunt.
         public bool Taunt;
         public bool HasTaunt => (Behavior & StatusBehavior.Taunt) != 0 || Taunt;
@@ -413,8 +427,11 @@ namespace FightingAllstar.Core.Content
         public EffectValueSource Source;
         public int FixedAmount;
         public int CoefficientBp = 10000;
+        // Optional additive term evaluated from the effect owner's current stat, before one recovery event.
+        public StatId AdditiveSourceStat = StatId.Defense;
+        public int AdditiveSourceStatCoefficientBp;
         public int MaximumAmount = int.MaxValue;
-        public bool IsConfigured => Source != EffectValueSource.Fixed || FixedAmount != 0;
+        public bool IsConfigured => Source != EffectValueSource.Fixed || FixedAmount != 0 || AdditiveSourceStatCoefficientBp != 0;
         public EffectValueDefinition Clone() => (EffectValueDefinition)MemberwiseClone();
     }
 
@@ -423,6 +440,9 @@ namespace FightingAllstar.Core.Content
     [Serializable]
     public sealed class DamageEffectRecipe
     {
+        // Optional owned entity that performs this passive packet. Rules/scaling stay on the passive.
+        public string ActingEntityKey;
+        public ElementId DamageElement;
         /// <summary>Explicit delayed follow-up; excluded from the triggering action's Final Spread.</summary>
         public bool AfterActionFollowUp;
         public DamageProfileDefinition Profile;
@@ -509,6 +529,7 @@ namespace FightingAllstar.Core.Content
         public StatTransferRecipeDefinition StatTransfer;
         public StatusPolarity RemovePolarity;
         public string RemoveRecipeId;
+        public string RemoveTag;
         public bool RemoveAll = true;
         public int Magnitude;
         public int StatusDurationOverride;
@@ -596,7 +617,23 @@ namespace FightingAllstar.Core.Content
                     if (status == null || string.IsNullOrWhiteSpace(status.Id)) { errors.Add("Status recipe has no stable id."); continue; }
                     if (!statusIds.Add(status.Id)) errors.Add("Duplicate status recipe id: " + status.Id);
                     if (status.StructuralEntityMarker) errors.Add(status.Id + ": structural markers are created only by Summon operations.");
+                    if (!Enum.IsDefined(typeof(ElementId), status.DamageInfusionElement)) errors.Add(status.Id + ": invalid damage infusion element.");
+                    if (status.BarrierCoefficientBp < 0 || status.BarrierMaxHealthCapBp < 0 ||
+                        !Enum.IsDefined(typeof(BarrierSourceStat), status.BarrierSourceStat)) errors.Add(status.Id + ": invalid barrier formula.");
+                    foreach (var child in status.StanceChildren ?? new List<StanceChildDefinition>())
+                        if (child == null || !Enum.IsDefined(typeof(EffectTargetScope), child.Target) || child.BarrierCoefficientBp < 0 ||
+                            child.BarrierMaxHealthCapBp < 0 || !Enum.IsDefined(typeof(BarrierSourceStat), child.BarrierSourceStat))
+                            errors.Add(status.Id + ": invalid stance child target or shield formula.");
                     ElementalContentValidator.ValidateModifiers(status.ElementalModifiers, errors);
+                    foreach (var modifier in status.Modifiers ?? new List<StatModifierDefinition>())
+                    {
+                        if (modifier == null || modifier.AdditiveSourceStatCoefficientBp < 0 ||
+                            !Enum.IsDefined(typeof(StatId), modifier.AdditiveSourceStat))
+                            errors.Add(status.Id + ": invalid source-stat modifier formula.");
+                        if (modifier != null && (modifier.MissingHealthStepBp < 0 || modifier.MissingHealthStepBp > 10000 ||
+                            modifier.MissingHealthStepBp > 0 && (modifier.ResolvedTarget != ModifierTarget.Stat || modifier.ResolvedStat == StatId.MaxHealth)))
+                            errors.Add(status.Id + ": invalid missing-HP stat modifier formula.");
+                    }
                     if (status.DurationClock != StatusDurationClock.Permanent && status.DefaultDuration <= 0)
                         errors.Add(status.Id + " requires a positive default duration.");
                     if (status.MaxStacks <= 0) errors.Add(status.Id + " requires a positive max stack count.");
@@ -637,6 +674,7 @@ namespace FightingAllstar.Core.Content
                         if (operation == null || string.IsNullOrWhiteSpace(operation.Id)) { errors.Add(card.Id + " has an operation without an id."); continue; }
                         if (!operationIds.Add(operation.Id)) errors.Add(card.Id + " has duplicate operation id: " + operation.Id);
                         if (!orders.Add(operation.Order)) errors.Add(card.Id + " has duplicate operation order: " + operation.Order);
+                        errors.AddRange(ValidateValue(operation.Value));
                         if (operation.Kind == CardEffectOperationKind.Damage && operation.Damage == null)
                             errors.Add(card.Id + "/" + operation.Id + " is Damage but has no damage recipe.");
                         if (operation.Kind == CardEffectOperationKind.Summon)
@@ -660,6 +698,15 @@ namespace FightingAllstar.Core.Content
                             errors.Add(card.Id + "/" + operation.Id + " references an unknown status recipe.");
                     }
                 }
+            return errors;
+        }
+
+        public static List<string> ValidateValue(EffectValueDefinition value)
+        {
+            var errors = new List<string>();
+            if (value != null && (value.FixedAmount < 0 || value.CoefficientBp < 0 || value.MaximumAmount < 0 ||
+                value.AdditiveSourceStatCoefficientBp < 0 || !Enum.IsDefined(typeof(EffectValueSource), value.Source) ||
+                !Enum.IsDefined(typeof(StatId), value.AdditiveSourceStat))) errors.Add("Invalid effect value formula.");
             return errors;
         }
     }

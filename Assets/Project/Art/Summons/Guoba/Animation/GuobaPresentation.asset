@@ -13,22 +13,26 @@ MonoBehaviour:
   m_Name: GuobaPresentation
   m_EditorClassIdentifier: Assembly-CSharp::FightingAllstar.Presentation.Combat.BattleEntityPresentationProfile
   definitionId: summon.guoba
-  prefab: {fileID: 1485916763670110197, guid: 9cdcc241b276b134fa68f9374ca2b690, type: 3}
+  statusVisualData: {fileID: 11400000, guid: 973da4042072af04f80663cb54df3c66, type: 2}
+  prefab: {fileID: 6567655223855811612, guid: 12de5ab5f5a699549ab6b425e5d5e7bd, type: 3}
   portrait: {fileID: 21300000, guid: 752fcadf02ffd73438c346c1ba17ae35, type: 3}
   teamFront: 0
   followFormation: 0
-  placementOffset: {x: 1, y: 0, z: 0.65}
-  modelScale: 0.72
+  groundToFormation: 1
+  placement: 0
+  usableTeamWidth: 0
+  placementOffset: {x: 1, y: 0, z: 2.4}
+  modelScale: 1.2
   modelYaw: 180
   presentationBounds:
-    m_Center: {x: 0.022053838, y: 0.99540216, z: -0.06679559}
-    m_Extent: {x: 0.6614744, y: 0.99539703, z: 0.5563426}
-  spawn: {fileID: -4293841215451705315, guid: 2e271657fbe12db4bbb7e6e39c655abb, type: 3}
-  idle: {fileID: -429512112410174799, guid: 2e271657fbe12db4bbb7e6e39c655abb, type: 3}
-  attack: {fileID: -3510217540682870009, guid: 2e271657fbe12db4bbb7e6e39c655abb, type: 3}
+    m_Center: {x: -0.027705848, y: 0.79239434, z: -0.0610103}
+    m_Extent: {x: 0.6372533, y: 0.7923944, z: 0.5614073}
+  spawn: {fileID: 7400000, guid: b48bfcf033401bd43b9586a55591ffb7, type: 2}
+  idle: {fileID: 7400000, guid: 2edfd801443bddd4382d4479270b9ce5, type: 2}
+  attack: {fileID: 7400000, guid: 7bda392d867a12241b965444e635736a, type: 2}
   absorbHit: {fileID: 0}
   capacityBreak: {fileID: 0}
-  despawn: {fileID: 5359323258221492143, guid: 2e271657fbe12db4bbb7e6e39c655abb, type: 3}
+  despawn: {fileID: 7400000, guid: 05234f0609dd22f4a96b215b1239473a, type: 2}
   revealTime: 0.28
   emitTime: 0.48
   effectColor: {r: 1, g: 0.27, b: 0.035, a: 1}

@@ -1,13 +1,13 @@
 # Summon / Geo Construct backend implementation
 
-Verified on 2026-10-21. User approved the plans and requested the backend plus source-described Fischl, Xiangling, and Ningguang integration. Models, animation, VFX, camera treatment, and new entity visual presentation remain the next phase.
+Initial backend verified on 2026-10-21. On 2026-10-24 the owner duration clock was corrected to `TargetTurnStart`, with entity cleanup during the same turn-start resolution. The user approved the plans and requested the backend plus source-described Fischl, Xiangling, and Ningguang integration. Models, animation, VFX, camera treatment, and new entity visual presentation remain separate work.
 
 Post-implementation self-audits: eight gaps fixed and focused coverage expanded to 291 assertions. See [Audit.md](Audit.md) for the reproductions, changes, and verification. Counts below describe the initial implementation pass unless noted there.
 
 ## Implemented behavior
 
 - Generic typed Summon effect from cards/passives; separate `Summon` and `GeoConstruct` categories. Entities do not become roster fighters or grant cards/action budget.
-- Reciprocal owner marker/entity identity, grey structural status protection, one lifetime clock, deterministic recast replacement, owner defeat/expiry/battle-end cleanup, and saved-state link validation.
+- Reciprocal owner marker/entity identity, grey structural status protection, a single owner `TargetTurnStart` lifetime clock, deterministic recast replacement, owner defeat/expiry/battle-end cleanup, and saved-state link validation.
 - Owner-team-end actions before lifetime expiry; live owner/target checks; explicit both-side activation for Pyronado; bounded Oz follow-ups on Electro-involving allied reactions.
 - Optional shared team absorption before personal shields and HP caps/survival. Overflow reaches the original ally. Card, passive, triggered, DOT, reflection, and elemental output paths share the same allocation seam. Personal-shield bypass and construct bypass remain separate.
 - Immutable pre-allocation formula damage and construct receipts, public entity/status views, clone/JSON persistence, opening and subsequent replay facts, and detached AI state.
@@ -23,7 +23,7 @@ Post-implementation self-audits: eight gaps fixed and focused coverage expanded 
 
 Original source: `ArtDirection/Character Database/Pre-Release-Character.csv`. The migration changes only the five native asset package files per character, plus the roster generator hook. Source descriptions, artwork references, GUIDs, unrelated characters, and saved authoring graphs are preserved. The active `studioDefinitionJson` payloads replace the old neutral marker/self-barrier approximations.
 
-Retained interpretations are explicit in metadata: owner turn means owner-side turn end, including the casting turn; Oz uses the approved AoE target; Fischl's unqualified additional Max HP clause retains owner Max HP and no specified element; maximum Ultimate values map to C5; DOT-scaled clauses multiply the explicit DOT bonus. Ningguang Skill 2 removes all Star Jade after queued action/passive effects, including the layer gained by its own Geo hit. Pyronado's two-owner-end lifetime includes the creation turn, giving three side-end actions when created during the owner's action phase and uninterrupted; C5 extends the owner-end lifetime.
+Retained interpretations are explicit in metadata: entity duration advances at the owner's target-turn start, while configured autonomous actions still resolve at turn end; Oz uses the approved AoE target; Fischl's unqualified additional Max HP clause retains owner Max HP and no specified element; maximum Ultimate values map to C5; DOT-scaled clauses multiply the explicit DOT bonus. Ningguang Skill 2 removes all Star Jade after queued action/passive effects, including the layer gained by its own Geo hit. An entity created during its owner's turn-start dispatch or turn-end passive preserves the current boundary's duration so it retains its full eligible lifetime.
 
 ## Verification
 

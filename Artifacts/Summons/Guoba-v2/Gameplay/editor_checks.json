@@ -1,0 +1,31 @@
+{
+  "guoba": "PASS: 368 assertions; deployed Guoba V2 catalog and clips, both-team spawn/attack bone sampling, fixed placement and facing, one animated head emitter, no duplicate preview fire, attack/idle reset, event-free clips, Skip/rebuild and finite expiry/owner removal. Simulated frames: summons=61,61; attacks=91,91.",
+  "playback": "PASS: interleaved completion clocks, windup/recovery gates, nonblocking absorption, capacity fill, Skip/rebuild, owner removal, and no text. Frames: windup=29, recovery=33, absorption=0",
+  "placement": {
+    "status": "PASS",
+    "ownersChecked": 12,
+    "usableWidth": 13.44,
+    "playerPosition": "(1.79, 0.00, -3.65)",
+    "opponentPosition": "(1.79, 0.00, 3.65)",
+    "invariants": [
+      "owner-independent",
+      "all-three-slots",
+      "owner-offset-ignored",
+      "no-turning",
+      "fixed-after-death-and-promotion",
+      "opposing-teams",
+      "rotated-authored-anchor",
+      "sparse-slot-inference",
+      "initial-reserves-excluded",
+      "native-cross-owner-cross-category-replacement",
+      "replacement-cancels-action-wait",
+      "owner-summons-and-enemy-screen-preserved",
+      "capacity-only-no-text"
+    ]
+  },
+  "scale": 1.2,
+  "forwardOffset": 2.4,
+  "groundToFormation": true,
+  "unity": "6000.3.4f1",
+  "utc": "2026-10-23T23:13:21.3916784Z"
+}

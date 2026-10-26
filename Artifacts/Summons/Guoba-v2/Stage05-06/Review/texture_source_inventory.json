@@ -1,0 +1,528 @@
+[
+  {
+    "name": "Torso_Connected_Deformation_Cage",
+    "role": "torso",
+    "verts": 3142,
+    "faces": 3232,
+    "materials": [
+      "torso",
+      "arm.L",
+      "hand.L",
+      "leg.L",
+      "foot.L",
+      "arm.R",
+      "hand.R",
+      "leg.R",
+      "foot.R",
+      "tail"
+    ],
+    "properties": {
+      "generator": "GuobaV2_Stage04",
+      "guoba_region": "torso",
+      "guoba_material_regions": "[\"torso\", \"arm.L\", \"hand.L\", \"leg.L\", \"foot.L\", \"arm.R\", \"hand.R\", \"leg.R\", \"foot.R\", \"tail\"]",
+      "topology_method": "Explicit quad lofts and edge-loop socket bridges; no remesh or decimation",
+      "deformation_status": "Editable deformation cage; weights and animation-stage stress validation remain pending",
+      "pose_topology": "Identical vertex/face ordering in neutral and seated construction layouts",
+      "connected_regions": "Torso, 2 shoulders, 2 arms, 2 hands, 2 hips, 2 legs, 2 feet, tail"
+    },
+    "loops": [
+      "Shoulder_Socket.R",
+      "Shoulder_Socket.L",
+      "Hip_Socket.R",
+      "Hip_Socket.L",
+      "Tail_Socket",
+      "Arm.L_Socket_Collar",
+      "Arm.L_Routing_00",
+      "Shoulder_Support.L",
+      "Arm.L_Routing_01",
+      "Arm.L_Routing_02",
+      "Shoulder_Transition.L",
+      "Arm.L_Routing_03",
+      "Arm.L_Routing_04",
+      "Arm.L_Routing_05",
+      "Upper_Arm.L",
+      "Arm.L_Routing_06",
+      "Arm.L_Routing_07",
+      "Arm.L_Routing_08",
+      "Elbow_Upper_Support.L",
+      "Arm.L_Routing_09",
+      "Elbow.L",
+      "Arm.L_Routing_10",
+      "Elbow_Lower_Support.L",
+      "Arm.L_Routing_11",
+      "Arm.L_Routing_12",
+      "Arm.L_Routing_13",
+      "Forearm.L",
+      "Arm.L_Routing_14",
+      "Arm.L_Routing_15",
+      "Arm.L_Routing_16",
+      "Wrist_Upper_Support.L",
+      "Arm.L_Routing_17",
+      "Arm.L_Routing_18",
+      "Wrist.L",
+      "Hand.L_Routing_00",
+      "Palm_Heel.L",
+      "Hand.L_Routing_01",
+      "Palm.L",
+      "Hand.L_Routing_02",
+      "Palm_Round_Tip.L",
+      "Hand.L_Routing_03",
+      "Palm_Tip_Support.L",
+      "Hand.L_Routing_04",
+      "Palm_End.L",
+      "Leg.L_Socket_Collar",
+      "Leg.L_Routing_00",
+      "Hip_Upper_Support.L",
+      "Leg.L_Routing_01",
+      "Leg.L_Routing_02",
+      "Hip_Transition.L",
+      "Leg.L_Routing_03",
+      "Leg.L_Routing_04",
+      "Leg.L_Routing_05",
+      "Thigh.L",
+      "Leg.L_Routing_06",
+      "Leg.L_Routing_07",
+      "Leg.L_Routing_08",
+      "Knee_Upper_Support.L",
+      "Leg.L_Routing_09",
+      "Knee.L",
+      "Leg.L_Routing_10",
+      "Knee_Lower_Support.L",
+      "Leg.L_Routing_11",
+      "Leg.L_Routing_12",
+      "Leg.L_Routing_13",
+      "Shin.L",
+      "Leg.L_Routing_14",
+      "Leg.L_Routing_15",
+      "Leg.L_Routing_16",
+      "Ankle_Upper_Support.L",
+      "Leg.L_Routing_17",
+      "Leg.L_Routing_18",
+      "Ankle.L",
+      "Foot_Ankle_Support.L",
+      "Foot_Upper.L",
+      "Foot_Fullness.L",
+      "Foot_Sole_Round.L",
+      "Foot_Sole_Edge.L",
+      "Foot_Sole_Inner.L",
+      "Foot_Sole_Center.L",
+      "Arm.R_Socket_Collar",
+      "Arm.R_Routing_00",
+      "Shoulder_Support.R",
+      "Arm.R_Routing_01",
+      "Arm.R_Routing_02",
+      "Shoulder_Transition.R",
+      "Arm.R_Routing_03",
+      "Arm.R_Routing_04",
+      "Arm.R_Routing_05",
+      "Upper_Arm.R",
+      "Arm.R_Routing_06",
+      "Arm.R_Routing_07",
+      "Arm.R_Routing_08",
+      "Elbow_Upper_Support.R",
+      "Arm.R_Routing_09",
+      "Elbow.R",
+      "Arm.R_Routing_10",
+      "Elbow_Lower_Support.R",
+      "Arm.R_Routing_11",
+      "Arm.R_Routing_12",
+      "Arm.R_Routing_13",
+      "Forearm.R",
+      "Arm.R_Routing_14",
+      "Arm.R_Routing_15",
+      "Arm.R_Routing_16",
+      "Wrist_Upper_Support.R",
+      "Arm.R_Routing_17",
+      "Arm.R_Routing_18",
+      "Wrist.R",
+      "Hand.R_Routing_00",
+      "Palm_Heel.R",
+      "Hand.R_Routing_01",
+      "Palm.R",
+      "Hand.R_Routing_02",
+      "Palm_Round_Tip.R",
+      "Hand.R_Routing_03",
+      "Palm_Tip_Support.R",
+      "Hand.R_Routing_04",
+      "Palm_End.R",
+      "Leg.R_Socket_Collar",
+      "Leg.R_Routing_00",
+      "Hip_Upper_Support.R",
+      "Leg.R_Routing_01",
+      "Leg.R_Routing_02",
+      "Hip_Transition.R",
+      "Leg.R_Routing_03",
+      "Leg.R_Routing_04",
+      "Leg.R_Routing_05",
+      "Thigh.R",
+      "Leg.R_Routing_06",
+      "Leg.R_Routing_07",
+      "Leg.R_Routing_08",
+      "Knee_Upper_Support.R",
+      "Leg.R_Routing_09",
+      "Knee.R",
+      "Leg.R_Routing_10",
+      "Knee_Lower_Support.R",
+      "Leg.R_Routing_11",
+      "Leg.R_Routing_12",
+      "Leg.R_Routing_13",
+      "Shin.R",
+      "Leg.R_Routing_14",
+      "Leg.R_Routing_15",
+      "Leg.R_Routing_16",
+      "Ankle_Upper_Support.R",
+      "Leg.R_Routing_17",
+      "Leg.R_Routing_18",
+      "Ankle.R",
+      "Foot_Ankle_Support.R",
+      "Foot_Upper.R",
+      "Foot_Fullness.R",
+      "Foot_Sole_Round.R",
+      "Foot_Sole_Edge.R",
+      "Foot_Sole_Inner.R",
+      "Foot_Sole_Center.R",
+      "Tail_Routing_00",
+      "Tail_Base_Support",
+      "Tail_Routing_01",
+      "Tail_Fullness",
+      "Tail_Routing_02",
+      "Tail_Round",
+      "Tail_Routing_03",
+      "Tail_Tip_Support",
+      "Tail_Routing_04",
+      "Tail_End"
+    ],
+    "matrix": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  {
+    "name": "Head_Connected_Facial_Cage",
+    "role": "head",
+    "verts": 2200,
+    "faces": 2292,
+    "materials": [
+      "head",
+      "ear.L",
+      "ear.R",
+      "muzzle"
+    ],
+    "properties": {
+      "generator": "GuobaV2_Stage04",
+      "guoba_region": "head",
+      "guoba_material_regions": "[\"head\", \"ear.L\", \"ear.R\", \"muzzle\"]",
+      "topology_method": "Explicit quad lofts and edge-loop socket bridges; no remesh or decimation",
+      "deformation_status": "Editable deformation cage; weights and animation-stage stress validation remain pending",
+      "pose_topology": "Identical vertex/face ordering in neutral and seated construction layouts",
+      "closed_muzzle": "True",
+      "muzzle_topology": "Closed shallow cream muzzle pad; no mouth opening, rim or internal cavity (user correction)",
+      "connected_regions": "Head, two socketed ears and closed shallow muzzle"
+    },
+    "loops": [
+      "Muzzle_Socket",
+      "Ear_Socket.R",
+      "Ear_Socket.L",
+      "Ear.L_Socket_Collar",
+      "Ear.L_Routing_00",
+      "Ear_Base_Support.L",
+      "Ear.L_Routing_01",
+      "Ear_Lower_Round.L",
+      "Ear.L_Routing_02",
+      "Ear_Fullness.L",
+      "Ear.L_Routing_03",
+      "Ear_Upper_Round.L",
+      "Ear.L_Routing_04",
+      "Ear_Tip_Support.L",
+      "Ear.L_Routing_05",
+      "Ear_End.L",
+      "Ear.R_Socket_Collar",
+      "Ear.R_Routing_00",
+      "Ear_Base_Support.R",
+      "Ear.R_Routing_01",
+      "Ear_Lower_Round.R",
+      "Ear.R_Routing_02",
+      "Ear_Fullness.R",
+      "Ear.R_Routing_03",
+      "Ear_Upper_Round.R",
+      "Ear.R_Routing_04",
+      "Ear_Tip_Support.R",
+      "Ear.R_Routing_05",
+      "Ear_End.R",
+      "Muzzle_Outer",
+      "Muzzle_Edge_Support",
+      "Muzzle_Pad",
+      "Muzzle_Pad_Inner",
+      "Muzzle_Front",
+      "Muzzle_Center_Support"
+    ],
+    "matrix": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  {
+    "name": "Eye_Cream_Surface.L",
+    "role": "eye",
+    "verts": 194,
+    "faces": 224,
+    "materials": [
+      "eye"
+    ],
+    "properties": {
+      "generator": "GuobaV2_Stage04",
+      "guoba_region": "eye",
+      "guoba_material_regions": "[\"eye\"]",
+      "topology_method": "Explicit quad lofts and edge-loop socket bridges; no remesh or decimation",
+      "deformation_status": "Editable deformation cage; weights and animation-stage stress validation remain pending",
+      "pose_topology": "Identical vertex/face ordering in neutral and seated construction layouts"
+    },
+    "loops": [],
+    "matrix": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  {
+    "name": "Eye_Cream_Surface.R",
+    "role": "eye",
+    "verts": 194,
+    "faces": 224,
+    "materials": [
+      "eye"
+    ],
+    "properties": {
+      "generator": "GuobaV2_Stage04",
+      "guoba_region": "eye",
+      "guoba_material_regions": "[\"eye\"]",
+      "topology_method": "Explicit quad lofts and edge-loop socket bridges; no remesh or decimation",
+      "deformation_status": "Editable deformation cage; weights and animation-stage stress validation remain pending",
+      "pose_topology": "Identical vertex/face ordering in neutral and seated construction layouts"
+    },
+    "loops": [],
+    "matrix": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  {
+    "name": "Nose_Small_Rounded_Triangle",
+    "role": "nose",
+    "verts": 482,
+    "faces": 512,
+    "materials": [
+      "nose"
+    ],
+    "properties": {
+      "generator": "GuobaV2_Stage04",
+      "guoba_region": "nose",
+      "guoba_material_regions": "[\"nose\"]",
+      "topology_method": "Explicit quad lofts and edge-loop socket bridges; no remesh or decimation",
+      "deformation_status": "Editable deformation cage; weights and animation-stage stress validation remain pending",
+      "pose_topology": "Identical vertex/face ordering in neutral and seated construction layouts"
+    },
+    "loops": [],
+    "matrix": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  {
+    "name": "Chili_Pepper_Refined",
+    "role": "chili",
+    "verts": 354,
+    "faces": 384,
+    "materials": [
+      "chili"
+    ],
+    "properties": {
+      "generator": "GuobaV2_Stage04",
+      "guoba_region": "chili",
+      "guoba_material_regions": "[\"chili\"]",
+      "topology_method": "Explicit quad lofts and edge-loop socket bridges; no remesh or decimation",
+      "deformation_status": "Editable deformation cage; weights and animation-stage stress validation remain pending",
+      "pose_topology": "Identical vertex/face ordering in neutral and seated construction layouts"
+    },
+    "loops": [],
+    "matrix": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  {
+    "name": "Chili_Stem_Refined",
+    "role": "stem",
+    "verts": 66,
+    "faces": 80,
+    "materials": [
+      "stem"
+    ],
+    "properties": {
+      "generator": "GuobaV2_Stage04",
+      "guoba_region": "stem",
+      "guoba_material_regions": "[\"stem\"]",
+      "topology_method": "Explicit quad lofts and edge-loop socket bridges; no remesh or decimation",
+      "deformation_status": "Editable deformation cage; weights and animation-stage stress validation remain pending",
+      "pose_topology": "Identical vertex/face ordering in neutral and seated construction layouts"
+    },
+    "loops": [],
+    "matrix": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  }
+]

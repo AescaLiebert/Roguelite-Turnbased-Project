@@ -118,7 +118,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             var trigger = triggerOverride ?? _document.Rules.Find(r => r.Id == _selectedRule)?.Trigger;
             var incoming = trigger == PassiveEventKind.BeforeDamageCommit;
             var calculation = calculationOverride ?? (trigger == PassiveEventKind.BeforeDamage);
-            bool Local(PassiveCommandKind k) => k == PassiveCommandKind.IncreaseCurrentAttackPercent || k == PassiveCommandKind.IncreaseCurrentCritChancePercent ||
+            bool Local(PassiveCommandKind k) => k == PassiveCommandKind.GuaranteeCurrentCritical || k == PassiveCommandKind.IncreaseCurrentAttackPercent || k == PassiveCommandKind.IncreaseCurrentCritChancePercent ||
                 k == PassiveCommandKind.IncreaseCurrentDamageDealtPercent || k == PassiveCommandKind.IgnoreCurrentTargetCritDefensePercent ||
                 k == PassiveCommandKind.IncreaseCurrentDamageDealtByBaseStatPercent;
             var kinds = Enum.GetValues(typeof(PassiveCommandKind)).Cast<PassiveCommandKind>()
@@ -128,6 +128,8 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             ChoiceControl(parent, "Command", kinds.Select(k => k.ToString()).ToList(), command.Kind.ToString(), v =>
             {
                 command.Kind = (PassiveCommandKind)Enum.Parse(typeof(PassiveCommandKind), v);
+                if (command.Kind == PassiveCommandKind.GuaranteeCurrentCritical)
+                { command.Amount = 1; command.ValueSource = PassiveValueSource.Fixed; }
                 if (command.Kind == PassiveCommandKind.ExecuteEffect && command.Effect == null)
                     command.Effect = NewOperation(incoming ? CardEffectOperationKind.ReduceCurrentDamage : CardEffectOperationKind.ChangePowerGauge);
             }, true);
@@ -138,6 +140,11 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                     .Concat(_document.EditingCharacter.Skills.Where(s => s.Id == command.SkillId).SelectMany(s => s.Variants.Select(v => v.Id))).Distinct().ToList(),
                     command.VariantId, v => command.VariantId = v);
                 ToggleControl(parent, "Unlocked", command.VariantUnlocked, v => command.VariantUnlocked = v);
+                return;
+            }
+            if (command.Kind == PassiveCommandKind.GuaranteeCurrentCritical)
+            {
+                Body(parent, "Every qualifying hit critically strikes, regardless of Crit Resistance. Explicit Cannot Crit still applies.", "studio-subtle");
                 return;
             }
             if (command.Kind == PassiveCommandKind.ExecuteEffect) DrawOperation(parent, node, native, incoming);
@@ -167,6 +174,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 var fields = new List<PassiveEffectBindingField> { PassiveEffectBindingField.None, PassiveEffectBindingField.Magnitude };
                 if (command.Effect?.Kind == CardEffectOperationKind.Damage) fields.AddRange(new[] { PassiveEffectBindingField.DamageCoefficientBp, PassiveEffectBindingField.DamageFixedAmount });
                 if (command.Effect?.Kind == CardEffectOperationKind.Heal) fields.AddRange(new[] { PassiveEffectBindingField.HealCoefficientBp, PassiveEffectBindingField.HealFixedAmount });
+                if (command.Effect?.Kind == CardEffectOperationKind.ApplyStatus) fields.Add(PassiveEffectBindingField.StatusStackCount);
                 ChoiceControl(expression, "Computed field", fields.Select(f => f.ToString()).ToList(), command.EffectBinding.ToString(), v => command.EffectBinding = (PassiveEffectBindingField)Enum.Parse(typeof(PassiveEffectBindingField), v));
                 IntControl(expression, "Multiplier", command.Amount, v => command.Amount = v);
                 ParameterBinding(expression, "Multiplier source", node.MultiplierParameterId, StudioParameterUnit.Integer, v => node.MultiplierParameterId = v);
@@ -176,7 +184,8 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
         }
 
         private static CardEffectOperationDefinition NewOperation(CardEffectOperationKind kind) => new CardEffectOperationDefinition {
-            Kind = kind, Target = EffectTargetScope.TriggerTarget, Magnitude = kind == CardEffectOperationKind.ReduceCurrentDamage ? 0 : 1,
+            Kind = kind, Target = kind == CardEffectOperationKind.Summon ? EffectTargetScope.Self : EffectTargetScope.TriggerTarget, Magnitude = kind == CardEffectOperationKind.ReduceCurrentDamage ? 0 : 1,
+            Summon = kind == CardEffectOperationKind.Summon ? new BattleEntityDefinition { Id = "entity." + Guid.NewGuid().ToString("N") } : null,
             Damage = kind == CardEffectOperationKind.Damage ? new DamageEffectRecipe { CoefficientBp = 10000 } : null,
             Value = kind == CardEffectOperationKind.Heal ? new EffectValueDefinition { Source = EffectValueSource.TargetMaxHealth, CoefficientBp = 2000 } : null,
             Status = kind == CardEffectOperationKind.ApplyStatus ? new StatusApplicationRecipe { StatusRecipeId = StandardEffectDatabase.CreateStatusRecipes().FirstOrDefault()?.Id } : null };
@@ -205,16 +214,38 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             }
             else if (op.Kind == CardEffectOperationKind.Heal)
             {
-                EnumControl(parent, "Healing basis", op.Value.Source, v => op.Value.Source = (EffectValueSource)v);
-                IntControl(parent, "Heal coefficient (bp)", op.Value.CoefficientBp, v => op.Value.CoefficientBp = v);
-                IntControl(parent, "Fixed healing", op.Value.FixedAmount, v => op.Value.FixedAmount = v);
+                var damageBased = node.Command.ValueSource == PassiveValueSource.EventDamage && node.Command.EffectBinding == PassiveEffectBindingField.HealFixedAmount;
+                if (damageBased)
+                {
+                    BasisPointPercentControl(parent, "Damage dealt healed (%)", node.Command.ScalingCoefficientBp,
+                        v => node.Command.ScalingCoefficientBp = v);
+                    Body(parent, "Recovery combines the configured damage-dealt share and the added source-stat term in one heal.", "studio-subtle");
+                }
+                else
+                {
+                    EnumControl(parent, "Healing basis", op.Value.Source, v => op.Value.Source = (EffectValueSource)v);
+                    IntControl(parent, "Heal coefficient (bp)", op.Value.CoefficientBp, v => op.Value.CoefficientBp = v);
+                    IntControl(parent, "Fixed healing", op.Value.FixedAmount, v => op.Value.FixedAmount = v);
+                }
                 IntControl(parent, "Maximum healing", op.Value.MaximumAmount, v => op.Value.MaximumAmount = v);
+                EnumControl(parent, "Add source stat", op.Value.AdditiveSourceStat, v => op.Value.AdditiveSourceStat = (StatId)v);
+                BasisPointPercentControl(parent, "Added source stat (%)", op.Value.AdditiveSourceStatCoefficientBp, v => op.Value.AdditiveSourceStatCoefficientBp = v);
             }
             else if (op.Kind == CardEffectOperationKind.ApplyStatus) DrawStatusApplication(parent, op.Status);
+            else if (op.Kind == CardEffectOperationKind.Summon)
+            {
+                op.Target = EffectTargetScope.Self;
+                op.TargetQuery = null;
+                if (op.Summon == null) Button(parent, "Configure entity", () => Edit("Configure entity", () =>
+                    op.Summon = new BattleEntityDefinition { Id = "entity." + Guid.NewGuid().ToString("N") }, true));
+                else DrawBattleEntityDefinition(parent, op.Summon, "operation." + op.Id + ".entity");
+            }
             else if (op.Kind == CardEffectOperationKind.Cleanse || op.Kind == CardEffectOperationKind.RemoveStatus)
             {
                 EnumControl(parent, "Remove polarity", op.RemovePolarity, v => op.RemovePolarity = (StatusPolarity)v);
                 TextControl(parent, "Only recipe (empty = any)", op.RemoveRecipeId, v => op.RemoveRecipeId = v);
+                if (op.Kind == CardEffectOperationKind.RemoveStatus)
+                    TextControl(parent, "Only tag (empty = any)", op.RemoveTag, v => op.RemoveTag = v);
                 ToggleControl(parent, "Remove all matches", op.RemoveAll, v => op.RemoveAll = v);
             }
             else IntControl(parent, op.Kind == CardEffectOperationKind.ChangePowerGauge ? "Gauge change (-5…5)" : "Rank change (-2…2)", op.Magnitude, v => op.Magnitude = v);
@@ -226,6 +257,8 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
 
         private void DrawDamagePacket(VisualElement parent, DamageEffectRecipe damage, string id)
         {
+                TextControl(parent, "Acting summon (definition or presentation key)", damage.ActingEntityKey, v => damage.ActingEntityKey = v);
+                EnumControl(parent, "Damage element", damage.DamageElement, v => damage.DamageElement = (ElementId)v);
                 EnumControl(parent, "Damage family", damage.Family, v => damage.Family = (DamageFamily)v);
                 EnumControl(parent, "Scaling stat", damage.Scaling, v => damage.Scaling = (StatScaling)v);
                 EnumControl(parent, "Stat source", damage.StatSource, v => damage.StatSource = (DamageStatSource)v);
@@ -242,43 +275,53 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
         private void DrawStatusApplication(VisualElement parent, StatusApplicationRecipe app, bool definitionOnly = false)
         {
             if (!definitionOnly) ToggleControl(parent, "Author inline status", app.InlineRecipe != null, v =>
-            { app.InlineRecipe = v ? new StatusRecipeDefinition { Id = "status." + Guid.NewGuid().ToString("N"), Stacking = StatusStackingPolicy.AddStacks, MaxStacks = 6 } : null; }, true);
+            {
+                if (v)
+                    app.InlineRecipe = ResolveStatusApplicationRecipe(app.StatusRecipeId)?.Clone() ??
+                        new StatusRecipeDefinition { Id = "status." + Guid.NewGuid().ToString("N"), Stacking = StatusStackingPolicy.AddStacks, MaxStacks = 6 };
+                else app.InlineRecipe = null;
+            }, true);
             if (app.InlineRecipe == null)
+            {
                 StatusPicker(parent, "Shared / standard status", app.StatusRecipeId, v => app.StatusRecipeId = v);
+                var sharedRecipe = ResolveStatusApplicationRecipe(app.StatusRecipeId);
+                if (sharedRecipe?.PeriodicDamage != null && (sharedRecipe.Behavior & StatusBehavior.DamageOverTime) != 0)
+                    Body(parent, DescribeStatusDamage(sharedRecipe), "studio-subtle");
+            }
             else
             {
                 var s = app.InlineRecipe;
-                StatusPicker(parent, "Inline status recipe", s.Id, v => s.Id = v);
-                EnumControl(parent, "Polarity", s.Polarity, v => s.Polarity = (StatusPolarity)v);
-                EnumControl(parent, "Color", s.Color, v => s.Color = (StatusColor)v);
-                EnumControl(parent, "Stacking", s.Stacking, v => s.Stacking = (StatusStackingPolicy)v);
-                EnumControl(parent, "Identity scope", s.Identity, v => s.Identity = (StatusIdentityScope)v);
-                EnumControl(parent, "Duration clock", s.DurationClock, v => s.DurationClock = (StatusDurationClock)v);
-                IntControl(parent, "Default duration", s.DefaultDuration, v => s.DefaultDuration = v);
-                IntControl(parent, "Maximum layers", s.MaxStacks, v => s.MaxStacks = v);
-                EnumControl(parent, "Break / source lifetime", s.BreakRule, v => s.BreakRule = (StatusBreakRule)v);
-                TextControl(parent, "Tags (comma separated)", string.Join(", ", s.Tags), v => s.Tags = v.Split(',').Select(t => t.Trim()).Where(t => t.Length > 0).Distinct().ToList());
-                ToggleControl(parent, "Prevents recovery", (s.Behavior & StatusBehavior.PreventsRecovery) != 0, v => s.Behavior = v ? s.Behavior | StatusBehavior.PreventsRecovery : s.Behavior & ~StatusBehavior.PreventsRecovery);
-                ToggleControl(parent, "Debuff immunity", s.DebuffImmunity, v => s.DebuffImmunity = v);
-                ToggleControl(parent, "Additional damage immunity", s.AdditionalDamageImmunity, v => s.AdditionalDamageImmunity = v);
-                foreach (var m in s.Modifiers.ToArray())
-                {
-                    var row = Node(parent, "Stat / damage modifier");
-                    EnumControl(row, "Target", m.ResolvedTarget, v => { m.Target = (ModifierTarget)v; m.SerializedTarget = -1; });
-                    EnumControl(row, "Stat", m.ResolvedStat, v => { m.Stat = (StatId)v; m.SerializedStat = -1; });
-                    EnumControl(row, "Bundle", m.ResolvedBundle, v => { m.Bundle = (StatBundleKind)v; m.SerializedBundle = -1; });
-                    EnumControl(row, "Operation", m.ResolvedOperation, v => { m.Operation = (ModifierOperation)v; m.SerializedOperation = -1; });
-                    EnumControl(row, "Damage family", m.ResolvedFamily, v => { m.Family = (DamageFamily)v; m.SerializedFamily = -1; });
-                    IntControl(row, "Amount", m.Amount, v => m.Amount = v);
-                    Button(row, "Remove modifier", () => Edit("Remove modifier", () => s.Modifiers.Remove(m), true));
-                }
-                Button(parent, "+ Status modifier", () => Edit("Add modifier", () => s.Modifiers.Add(new StatModifierDefinition { Stat = StatId.Attack, Operation = ModifierOperation.PercentOfBase, Amount = 1000 }), true));
+                var path = "status." + s.Id;
+                DrawAbilityStatusBasics(parent, s, path);
+                DrawAbilityStatusDefinition(parent, s, path);
+                DrawGrantedReactions(parent, s, path);
+                if ((s.Behavior & StatusBehavior.Stance) != 0 || s.StanceChildren.Count > 0)
+                    DrawStanceChildren(parent, s, path);
             }
             Body(parent, "The matching StatusVisualData asset is resolved by this ID; the asset supplies presentation while the recipe supplies gameplay behavior.", "studio-subtle");
             if (definitionOnly) return;
             IntControl(parent, "Layers", app.StackCount, v => app.StackCount = v);
             IntControl(parent, "Chance (basis points)", app.ProcChanceBp, v => app.ProcChanceBp = v);
             IntControl(parent, "Duration override (0 = recipe)", app.DurationOverride, v => app.DurationOverride = v);
+        }
+
+        private StatusRecipeDefinition ResolveStatusApplicationRecipe(string recipeId)
+        {
+            var authored = _document?.Statuses?.FirstOrDefault(status => status?.Id == recipeId)?.Definition;
+            return authored ?? StandardEffectDatabase.CreateStatusRecipes().FirstOrDefault(status => status?.Id == recipeId);
+        }
+
+        private static string DescribeStatusDamage(StatusRecipeDefinition recipe)
+        {
+            var damage = recipe.PeriodicDamage;
+            var basis = damage.Scaling switch
+            {
+                StatusSnapshotScaling.SourceAttack => (damage.CoefficientBp / 100.0).ToString("0.##") + "% of source Attack",
+                StatusSnapshotScaling.TargetMaxHealth => (damage.CoefficientBp / 100.0).ToString("0.##") + "% of target Max Health",
+                StatusSnapshotScaling.TriggeringHealthDamage => (damage.CoefficientBp / 100.0).ToString("0.##") + "% of triggering damage",
+                _ => damage.FixedAmount.ToString("N0") + " fixed base × " + (damage.CoefficientBp / 100.0).ToString("0.##") + "%"
+            };
+            return "This shared status also deals " + basis + " as " + damage.Family + " damage at " + damage.Timing + " per stack.";
         }
 
         private static TargetQueryDefinition NewQuery(EffectTargetScope scope) => new TargetQueryDefinition {
@@ -288,7 +331,10 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             var fold = new Foldout { text = "Target selector", value = true }; parent.Add(fold);
             EnumControl(fold, "Candidate scope", q.BaseScope, v => q.BaseScope = (EffectTargetScope)v);
             EnumControl(fold, "Scope anchor", q.Anchor, v => q.Anchor = (TargetQueryAnchor)v);
-            DrawFilter(fold, q.Filter);
+            Body(fold, "Owner is the fighter providing this effect. Actor is the fighter who caused the event. Ally/enemy scopes are relative to this anchor.", "studio-subtle");
+            ToggleControl(fold, "Filter candidates", q.Filter != null, v => q.Filter = v
+                ? new PassiveTargetFilter { Relation = PassiveRelation.Any, IncludeReserve = false } : null, true);
+            if (q.Filter != null) DrawFilter(fold, q.Filter);
             ToggleControl(fold, "Exclude actor", q.ExcludeActor, v => q.ExcludeActor = v);
             ToggleControl(fold, "Exclude owner", q.ExcludeOwner, v => q.ExcludeOwner = v);
             ToggleControl(fold, "Exclude event target", q.ExcludeEventTarget, v => q.ExcludeEventTarget = v);

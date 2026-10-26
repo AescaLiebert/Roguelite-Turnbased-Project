@@ -11,8 +11,12 @@ namespace FightingAllstar.Presentation.Combat
         public string definitionId;
         public GameObject prefab;
         public Sprite portrait;
+        [Tooltip("Optional StatusVisualData used by the locked status marker for this entity.")]
+        public StatusVisualData statusVisualData;
         public bool teamFront;
         public bool followFormation;
+        [Tooltip("Use the formation floor instead of the owner's mesh-pivot height.")]
+        public bool groundToFormation;
         public BattleEntityPlacement placement;
         public BattleEntityPlacement Placement => teamFront ? BattleEntityPlacement.TeamFrontFixed :
             followFormation ? BattleEntityPlacement.OwnerFormationFollow : placement;

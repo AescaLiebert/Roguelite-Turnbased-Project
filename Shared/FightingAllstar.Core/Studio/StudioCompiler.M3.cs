@@ -126,7 +126,7 @@ namespace FightingAllstar.Core.Studio
             kind == PassiveCommandKind.SetCounter || kind == PassiveCommandKind.ChangePowerGauge || kind == PassiveCommandKind.SetAbilityVariant ||
             kind == PassiveCommandKind.IncreaseCurrentAttackPercent || kind == PassiveCommandKind.IncreaseCurrentDamageDealtPercent ||
             kind == PassiveCommandKind.IgnoreCurrentTargetCritDefensePercent || kind == PassiveCommandKind.IncreaseCurrentDamageDealtByBaseStatPercent ||
-            kind == PassiveCommandKind.IncreaseCurrentCritChancePercent;
+            kind == PassiveCommandKind.IncreaseCurrentCritChancePercent || kind == PassiveCommandKind.GuaranteeCurrentCritical;
 
         private static void Bound(string id, StudioParameterUnit unit, Dictionary<string, StudioParameter> parameters, string source, StudioCompileResult result)
         {
@@ -143,7 +143,7 @@ namespace FightingAllstar.Core.Studio
             if (query == null) return;
             if (!Enum.IsDefined(typeof(EffectTargetScope), query.BaseScope) || !Enum.IsDefined(typeof(TargetQuerySort), query.Sort) ||
                 !Enum.IsDefined(typeof(TargetQueryAnchor), query.Anchor) ||
-                query.Filter == null || !Enum.IsDefined(typeof(PassiveRelation), query.Filter.Relation) ||
+                query.Filter != null && !Enum.IsDefined(typeof(PassiveRelation), query.Filter.Relation) ||
                 query.Limit < 1 || query.Limit > 32 || query.SampleCount < 0 || query.SampleCount > query.Limit)
                 Error(result, "query.invalid", id, "A selector needs a supported scope/filter/sort, limit 1–32, and sample count within that limit.");
             if (query.Sort == TargetQuerySort.LowestRecipeLayers && string.IsNullOrWhiteSpace(query.RecipeId))

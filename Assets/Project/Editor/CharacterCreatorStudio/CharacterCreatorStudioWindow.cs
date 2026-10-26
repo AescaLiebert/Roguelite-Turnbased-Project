@@ -247,6 +247,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
         private void Compile()
         {
             if (_document == null) return;
+            StudioPassiveEditing.UpgradeFischlOzReaction(_document);
             _compiled = StudioCompiler.Compile(_document, _library);
         }
 

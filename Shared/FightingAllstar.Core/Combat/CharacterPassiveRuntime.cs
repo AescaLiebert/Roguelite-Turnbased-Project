@@ -40,6 +40,10 @@ namespace FightingAllstar.Core.Combat
         public int DamageAmount;
         public DamageFamily DamageFamily;
         public ElementId DamageElement;
+        public ElementalDamageOrigin DamageOrigin;
+        public ElementId ReactionExistingElement;
+        public string EntityDefinitionId;
+        public long ParentEventId;
         public CardCategory CardCategory;
         public int CardRank;
         public bool WasCritical;
@@ -47,6 +51,7 @@ namespace FightingAllstar.Core.Combat
         public int HitIndex = 1;
         public int HitCount = 1;
         public bool ReactionOrigin;
+        public bool ContactTimingDispatched;
         // New production lifecycle hooks are opt-in; dormant shipped version-zero declarations stay dormant.
         public bool VersionedLifecycleOnly;
         public string ResourceKey;
@@ -162,49 +167,9 @@ namespace FightingAllstar.Core.Combat
                     foreach (var command in rule.Commands)
                     {
                         if (rule.ExecutionVersion == 1) state.PassiveSession.Command();
-                        if (command == null || command.Amount <= 0) continue;
-                        var amount = command.Amount;
-                        if (command.ValueSource == PassiveValueSource.OwnerMissingHealthPercent)
-                        {
-                            if (command.Kind != PassiveCommandKind.IncreaseCurrentCritChancePercent ||
-                                rule.ActorRelation != PassiveRelation.Self) continue;
-                            var maximumHealth = Math.Max(1, StatusSystem.GetEffectiveStats(owner).MaxHealth);
-                            var currentHealth = Math.Max(0, Math.Min(maximumHealth, owner.Health));
-                            amount = (int)((long)command.Amount * (maximumHealth - currentHealth) / maximumHealth);
-                        }
-                        else if (command.ValueSource != PassiveValueSource.Fixed) continue;
-                        if (amount <= 0) continue;
-                        switch (command.Kind)
-                        {
-                            case PassiveCommandKind.IncreaseCurrentAttackPercent:
-                                calculation.Attacker.Attack = (int)Math.Min(int.MaxValue,
-                                    (long)calculation.Attacker.Attack * (10000L + amount) / 10000L);
-                                applied = true;
-                                break;
-                            case PassiveCommandKind.IncreaseCurrentCritChancePercent:
-                                calculation.Attacker.CritChanceBp = (int)Math.Min(int.MaxValue, (long)calculation.Attacker.CritChanceBp + amount);
-                                applied = true;
-                                break;
-                            case PassiveCommandKind.IncreaseCurrentDamageDealtPercent:
-                                calculation.Policy.OutgoingIncreaseBp = (int)Math.Min(int.MaxValue,
-                                    (long)calculation.Policy.OutgoingIncreaseBp + amount);
-                                applied = true;
-                                break;
-                            case PassiveCommandKind.IncreaseCurrentDamageDealtByBaseStatPercent:
-                                var baseStats = actor.Definition?.BaseStats;
-                                var scalingCoefficientBp = Math.Max(0, command.ScalingCoefficientBp);
-                                var scalingValue = Math.Max(0, baseStats?.Get(command.ScalingStat) ?? 0);
-                                calculation.Policy.NonCriticalOutgoingIncreaseBp = (int)Math.Min(int.MaxValue,
-                                    (long)calculation.Policy.NonCriticalOutgoingIncreaseBp +
-                                    (long)scalingValue * scalingCoefficientBp / 10000L);
-                                applied = true;
-                                break;
-                            case PassiveCommandKind.IgnoreCurrentTargetCritDefensePercent:
-                                calculation.Defender.CritDefenseBp = (int)Math.Max(0L,
-                                    (long)calculation.Defender.CritDefenseBp * (10000L - Math.Min(10000, amount)) / 10000L);
-                                applied = true;
-                                break;
-                        }
+                        if (command?.ValueSource == PassiveValueSource.OwnerMissingHealthPercent &&
+                            rule.ActorRelation != PassiveRelation.Self) continue;
+                        applied |= AttackCommandSystem.Apply(command, owner, actor, calculation);
                     }
                     if (applied)
                         calculation.TriggeredPassiveReactionIds.Add(binding.SourceId + ":" + rule.Id);
@@ -214,31 +179,46 @@ namespace FightingAllstar.Core.Combat
             }
         }
 
-        /// <summary>Rebuild derived contributions after authoritative mutations. Never adds/removes real statuses.</summary>
+        /// <summary>Reconcile stance links, then rebuild derived contributions after authoritative mutations.</summary>
         public static void Refresh(BattleState state, ISet<string> initializeFullHealth = null,
             IReadOnlyDictionary<string, int> previousMaxHealthOverrides = null)
         {
             if (state == null) return;
+            BattleEngine.ReconcileStanceLinks(state);
             var fighters = Fighters(state);
+            // Capture each current maximum and HP ratio before rebuilding derived stats. This
+            // prevents HP-modifying auras from feeding their own denominator on refresh.
+            var healthRatios = new Dictionary<string, int>(StringComparer.Ordinal);
+            var previousMaximums = new Dictionary<string, int>(StringComparer.Ordinal);
+            foreach (var fighter in fighters)
+            {
+                // Status changes rescale HP as they are applied or removed, so the live maximum
+                // is the denominator that matches the fighter's current HP at this boundary.
+                var max = Math.Max(1, StatusSystem.GetEffectiveStats(fighter).MaxHealth);
+                previousMaximums[fighter.Id] = max;
+                healthRatios[fighter.Id] = initializeFullHealth?.Contains(fighter.Id) == true ? 10000 :
+                    (int)Math.Min(10000L, (long)Math.Max(0, fighter.Health) * 10000 / max);
+            }
+            var auraEligibility = CaptureAuraEligibility(state, fighters);
             var previous = new Dictionary<string, List<PassiveStatContribution>>(StringComparer.Ordinal);
-            var previousMaxHealth = new Dictionary<string, int>(StringComparer.Ordinal);
             foreach (var fighter in fighters)
             {
                 previous.Add(fighter.Id, fighter.PassiveContributions);
-                var maximum = previousMaxHealthOverrides != null &&
-                    previousMaxHealthOverrides.TryGetValue(fighter.Id, out var previousMaximum)
-                    ? previousMaximum
-                    : StatusSystem.GetEffectiveStats(fighter).MaxHealth;
-                previousMaxHealth.Add(fighter.Id, Math.Max(1, maximum));
                 fighter.PassiveContributions = new List<PassiveStatContribution>();
             }
             // Fixed, field-count and counter auras form the lower dependency layer.
-            foreach (var owner in fighters) AddAuras(state, fighters, owner, false, null);
-            AddEntityAuras(state, fighters, false, null);
+            foreach (var owner in fighters) AddAuras(state, fighters, owner, false, null, healthRatios, auraEligibility);
+            AddEntityAuras(state, fighters, false, null, healthRatios, auraEligibility);
             var lowerLayer = new Dictionary<string, StatBlock>(StringComparer.Ordinal);
-            foreach (var fighter in fighters) lowerLayer.Add(fighter.Id, StatusSystem.GetEffectiveStats(fighter));
-            foreach (var owner in fighters) AddAuras(state, fighters, owner, true, lowerLayer[owner.Id]);
-            AddEntityAuras(state, fighters, true, lowerLayer);
+            foreach (var fighter in fighters)
+            {
+                var stats = StatusSystem.GetEffectiveStats(fighter);
+                // Include explicit family modifiers in the DOT stat used by dependent auras.
+                stats.DamageOverTimeDealtBp = StatusSystem.GetExplicitFamilyDamageDealtBp(fighter, DamageFamily.DamageOverTime);
+                lowerLayer.Add(fighter.Id, stats);
+            }
+            foreach (var owner in fighters) AddAuras(state, fighters, owner, true, lowerLayer[owner.Id], healthRatios, auraEligibility);
+            AddEntityAuras(state, fighters, true, lowerLayer, healthRatios, auraEligibility);
 
             var currentAuras = new HashSet<string>(StringComparer.Ordinal);
             var auraOwners = new Dictionary<string, string>(StringComparer.Ordinal);
@@ -284,10 +264,7 @@ namespace FightingAllstar.Core.Combat
                     }
                     else
                     {
-                        var oldMaximum = previousMaxHealth[fighter.Id];
-                        fighter.Health = oldMaximum == maximum
-                            ? Math.Min(maximum, fighter.Health)
-                            : (int)Math.Min(maximum, (long)fighter.Health * maximum / oldMaximum);
+                        StatusSystem.RescaleCurrentHealthForMaxHealthChange(fighter, previousMaximums[fighter.Id]);
                     }
                 }
                 if (oldHealth == fighter.Health && Same(previous[fighter.Id], fighter.PassiveContributions)) continue;
@@ -300,15 +277,15 @@ namespace FightingAllstar.Core.Combat
         }
 
         private static void AddAuras(BattleState state, List<FighterState> fighters, FighterState owner,
-            bool statLayer, StatBlock lowerStats)
+            bool statLayer, StatBlock lowerStats, Dictionary<string, int> healthRatios, HashSet<string> auraEligibility)
         {
             var definitions = owner.Definition?.Passive?.Auras;
             if (definitions == null) return;
-            AddAuraDefinitions(state, fighters, owner, definitions, owner.Definition.Passive.Id, statLayer, lowerStats);
+            AddAuraDefinitions(state, fighters, owner, definitions, owner.Definition.Passive.Id, statLayer, lowerStats, healthRatios, auraEligibility);
         }
 
         private static void AddEntityAuras(BattleState state, List<FighterState> fighters, bool statLayer,
-            Dictionary<string, StatBlock> lowerLayer)
+            Dictionary<string, StatBlock> lowerLayer, Dictionary<string, int> healthRatios, HashSet<string> auraEligibility)
         {
             if (state.Entities == null) return;
             foreach (var entity in state.Entities)
@@ -316,23 +293,26 @@ namespace FightingAllstar.Core.Combat
                 if (!BattleEntitySystem.IsAvailable(state, entity)) continue;
                 var owner = BattleEntitySystem.FindOwner(state, entity);
                 AddAuraDefinitions(state, fighters, owner, entity.Definition.Auras, entity.Id, statLayer,
-                    statLayer ? lowerLayer[owner.Id] : null);
+                    statLayer ? lowerLayer[owner.Id] : null, healthRatios, auraEligibility);
             }
         }
 
         private static void AddAuraDefinitions(BattleState state, List<FighterState> fighters, FighterState owner,
-            List<PassiveAuraDefinition> definitions, string prefix, bool statLayer, StatBlock lowerStats)
+            List<PassiveAuraDefinition> definitions, string prefix, bool statLayer, StatBlock lowerStats,
+            Dictionary<string, int> healthRatios, HashSet<string> auraEligibility)
         {
             if (definitions == null) return;
             var rules = new List<PassiveAuraDefinition>(definitions);
             rules.Sort((a, b) => StringComparer.Ordinal.Compare(a.Id, b.Id));
             foreach (var rule in rules)
             {
-                if (!IsAvailable(state, owner, rule.Gate) || (rule.Scaling == PassiveScaling.OwnerStat) != statLayer) continue;
+                var healthScaling = rule.Scaling == PassiveScaling.OwnerRemainingHealth || rule.Scaling == PassiveScaling.OwnerMissingHealth;
+                if (!IsAvailable(state, owner, rule.Gate) || (rule.Scaling == PassiveScaling.OwnerStat || healthScaling) != statLayer) continue;
                 if (rule.RequireRoster && (rule.RosterRequirement == null || !CardEffectSystem.ConditionsPass(
                     new List<EffectConditionDefinition> { rule.RosterRequirement },
                     new CardEffectContext { Battle = state, Actor = owner, EffectOwner = owner, SelectedTarget = owner }, owner))) continue;
                 long units = 1;
+                long divisor = 1;
                 if (rule.Scaling == PassiveScaling.OwnerCounter) units = Counter(owner, rule.ScalingKey);
                 else if (rule.Scaling == PassiveScaling.FieldStatusStacks)
                 {
@@ -341,19 +321,26 @@ namespace FightingAllstar.Core.Combat
                         if (subject.IsAlive && subject.Health > 0 && !subject.IsReserve && Related(owner, subject, rule.ScalingRelation))
                             units += StatusSystem.Count(subject, requiredTag: rule.ScalingKey);
                 }
-                else if (statLayer) units = lowerStats.Get(rule.SourceStat);
+                else if (healthScaling)
+                {
+                    units = rule.Scaling == PassiveScaling.OwnerMissingHealth ? 10000 - healthRatios[owner.Id] : healthRatios[owner.Id];
+                    divisor = Math.Max(1, rule.HealthStepBp);
+                    if (rule.WholeHealthSteps) { units /= divisor; divisor = 1; }
+                }
+                else if (statLayer) { units = lowerStats.Get(rule.SourceStat); divisor = 10000; }
                 // Constant auras have exactly one contribution. MaximumUnits is a hidden,
                 // irrelevant field for this scaling mode and may be zero in serialized assets.
                 if (rule.Scaling != PassiveScaling.Constant)
-                    units = Math.Min(rule.MaximumUnits, Math.Max(0, units));
+                    units = Math.Min(healthScaling ? (long)rule.MaximumUnits * divisor : rule.MaximumUnits, Math.Max(0, units));
                 foreach (var target in fighters)
                 {
                     if (!Matches(owner, target, rule.Targets)) continue;
+                    if (!auraEligibility.Contains(AuraEligibilityKey(owner, prefix, rule, target))) continue;
                     foreach (var definition in rule.Modifiers)
                     {
                         var modifier = definition.Clone();
                         var amount = new BigInteger(modifier.Amount) * units;
-                        if (statLayer) amount /= 10000;
+                        amount /= divisor;
                         modifier.Amount = (int)BigInteger.Max(int.MinValue, BigInteger.Min(int.MaxValue, amount));
                         if (modifier.Amount != 0) target.PassiveContributions.Add(new PassiveStatContribution {
                             OwnerId = owner.Id, RuleId = prefix + ":" + rule.Id, Modifier = modifier });
@@ -379,6 +366,13 @@ namespace FightingAllstar.Core.Combat
             Dispatch(state, new PassiveFact { Kind = kind, TurnSide = state.ActingSide });
         }
 
+        internal static void NotifyEntityHit(BattleState state, FighterState owner, FighterState target,
+            string entityDefinitionId, string rootActionId) => Dispatch(state, new PassiveFact {
+                Kind = PassiveEventKind.EntityHit, ActorId = owner.Id, TargetId = target.Id,
+                EntityDefinitionId = entityDefinitionId, RootActionId = rootActionId, TurnSide = state.ActingSide });
+
+        internal static void NotifyElementalReaction(BattleState state, PassiveFact fact) => Dispatch(state, fact);
+
         internal static void NotifyFighterDefeated(BattleState state, FighterState defeated,
             FighterState source = null, string rootActionId = null, bool cardOrigin = false,
             bool isUltimate = false, CardCategory category = CardCategory.Attack, int cardRank = 0)
@@ -391,12 +385,14 @@ namespace FightingAllstar.Core.Combat
             {
                 if (target?.Statuses?.Instances == null) continue;
                 var previous = target.Statuses.Instances.ConvertAll(status => status?.Clone());
+                var oldMaximum = Math.Max(1, StatusSystem.GetEffectiveStats(target).MaxHealth);
                 long shieldBefore = 0;
                 foreach (var status in previous) shieldBefore += Math.Max(0, status?.ShieldRemaining ?? 0);
                 foreach (var status in previous)
                     if (status?.Recipe?.BreakRule == StatusBreakRule.OnSourceDefeated &&
                         status.SourceFighterId == defeated.Id) target.Statuses.RemoveInstance(status.InstanceId);
                 if (previous.Count == target.Statuses.Instances.Count) continue;
+                StatusSystem.RescaleCurrentHealthForMaxHealthChange(target, oldMaximum);
                 long shieldAfter = 0;
                 foreach (var status in target.Statuses.Instances) shieldAfter += Math.Max(0, status?.ShieldRemaining ?? 0);
                 target.Shield = (int)Math.Max(0L, (long)target.Shield - Math.Max(0L, shieldBefore - shieldAfter));
@@ -420,27 +416,53 @@ namespace FightingAllstar.Core.Combat
             bool wasCritical = false, bool wasBlocked = false, int hitIndex = 1, int hitCount = 1,
             bool deferUntilActionResolved = false)
         {
+            // Positive damage is a successful hit even when partially blocked; zero-damage Patience/endure is not.
+            // Evades never reach this notification because BattleEngine exits before resolving damage.
             if (state == null || target == null || damageAmount <= 0) return;
             var damageElement = ElementId.None;
+            var damageOrigin = ElementalDamageOrigin.Unspecified;
             for (var eventIndex = state.Events.Count - 1; eventIndex >= 0; eventIndex--)
             {
                 var contact = state.Events[eventIndex];
                 if (contact.Kind != BattleEventKind.DamageApplied || contact.SourceId != source?.Id ||
                     contact.TargetId != target.Id || contact.RootActionId != rootActionId && contact.CardId != rootActionId) continue;
                 damageElement = contact.DamageElement;
+                damageOrigin = contact.DamageOrigin;
                 break;
             }
+            if (cardOrigin && damageOrigin == ElementalDamageOrigin.Card)
+                TurnLedger.RecordAttackContact(state, source, target.Id, rootActionId);
             var fact = new PassiveFact { Kind = PassiveEventKind.DamageResolved, TurnSide = state.ActingSide,
                 ActorId = source?.Id, TargetId = target.Id, RootActionId = rootActionId, DamageAmount = damageAmount,
-                CardOrigin = cardOrigin, IsUltimate = isUltimate, DamageFamily = family, DamageElement = damageElement, CardCategory = category,
+                CardOrigin = cardOrigin, IsUltimate = isUltimate, DamageFamily = family, DamageElement = damageElement, DamageOrigin = damageOrigin, CardCategory = category,
                 CardRank = cardRank, WasCritical = wasCritical, WasBlocked = wasBlocked,
                 HitIndex = hitIndex, HitCount = Math.Max(1, hitCount),
                 ReactionOrigin = state.PassiveSession?.ReactionDepth > 0 };
+            if (!string.IsNullOrEmpty(rootActionId) && ScheduledBindings(state, fact).Exists(s =>
+                s.Binding.Rule.Trigger == PassiveEventKind.DamageResolved && ImpactDamageTiming(s.Binding.Rule) == PassiveDamageTiming.AfterAction))
+            {
+                var queued = state.PendingAfterActionDamageFacts.Find(f => f.RootActionId == rootActionId &&
+                    f.ActorId == fact.ActorId && f.TargetId == fact.TargetId && f.DamageFamily == family &&
+                    f.ReactionOrigin == fact.ReactionOrigin && f.CardOrigin == fact.CardOrigin &&
+                    f.DamageElement == damageElement && f.DamageOrigin == damageOrigin);
+                if (queued == null) state.PendingAfterActionDamageFacts.Add(fact.Clone());
+                else
+                {
+                    queued.DamageAmount = (int)Math.Min(int.MaxValue, (long)queued.DamageAmount + damageAmount);
+                    queued.WasCritical |= wasCritical; queued.WasBlocked |= wasBlocked;
+                    queued.HitCount = Math.Max(queued.HitCount, fact.HitCount);
+                    queued.HitIndex = Math.Max(queued.HitIndex, hitIndex);
+                }
+            }
             if (deferUntilActionResolved && !string.IsNullOrEmpty(rootActionId))
             {
+                // Opt-in contact rules can react between hits (for example a health-threshold barrier).
+                // Existing action/final-hit programs retain their established deferred ordering.
+                Dispatch(state, fact, PassiveDamageTiming.OnContact);
+                fact.ContactTimingDispatched = true;
                 var previous = state.PendingPassiveDamageFacts.Find(f => f.RootActionId == rootActionId &&
                     f.ActorId == fact.ActorId && f.TargetId == fact.TargetId && f.DamageFamily == family &&
-                    f.ReactionOrigin == fact.ReactionOrigin && f.CardOrigin == fact.CardOrigin && f.DamageElement == damageElement);
+                    f.ReactionOrigin == fact.ReactionOrigin && f.CardOrigin == fact.CardOrigin && f.DamageElement == damageElement && f.DamageOrigin == damageOrigin);
                 if (previous == null) state.PendingPassiveDamageFacts.Add(fact);
                 else
                 {
@@ -462,6 +484,25 @@ namespace FightingAllstar.Core.Combat
             {
                 fact.HitIndex = fact.HitCount;
                 Dispatch(state, fact);
+            }
+        }
+
+        /// <summary>Resolve completed-action damage totals. RootActionTarget limits count each qualifying enemy once.</summary>
+        public static void ResolveAfterActionDamageReactions(BattleState state, string rootActionId)
+        {
+            if (state == null || string.IsNullOrEmpty(rootActionId)) return;
+            using (BeginRootResolution(state, rootActionId))
+            {
+                while (state.PendingAfterActionDamageFacts.Exists(f => f.RootActionId == rootActionId))
+                {
+                    var facts = state.PendingAfterActionDamageFacts.FindAll(f => f.RootActionId == rootActionId);
+                    state.PendingAfterActionDamageFacts.RemoveAll(f => f.RootActionId == rootActionId);
+                    foreach (var fact in facts)
+                    {
+                        fact.HitIndex = fact.HitCount;
+                        Dispatch(state, fact, PassiveDamageTiming.AfterAction);
+                    }
+                }
             }
         }
 
@@ -593,6 +634,9 @@ namespace FightingAllstar.Core.Combat
                         if (rule == null || rule.Trigger != fact.Kind) continue;
                         var eventStart = state.Events.Count;
                         if (
+                            fact.Kind == PassiveEventKind.DamageResolved && !string.IsNullOrEmpty(fact.RootActionId) &&
+                                ImpactDamageTiming(rule) == PassiveDamageTiming.AfterAction && timingFilter != PassiveDamageTiming.AfterAction ||
+                            fact.ContactTimingDispatched && ImpactDamageTiming(rule) == PassiveDamageTiming.OnContact ||
                             timingFilter.HasValue && ImpactDamageTiming(rule) != timingFilter.Value ||
                             state.ActiveImpactContext != null && !timingFilter.HasValue && fact.Kind == PassiveEventKind.DamageResolved && fact.CardOrigin &&
                                 ImpactDamageTiming(rule) == PassiveDamageTiming.FinalHit ||
@@ -605,7 +649,11 @@ namespace FightingAllstar.Core.Combat
                             rule.ExcludeUltimate && fact.IsUltimate || rule.RequireGaugeLoss && GaugeDeltaInBp(fact) >= 0 ||
                             rule.RequireCritical && !fact.WasCritical || rule.RequireBlocked && !fact.WasBlocked ||
                             rule.RequiredDamageElement != ElementId.None && rule.RequiredDamageElement != fact.DamageElement ||
+                            rule.RequiredReactionElement != ElementId.None && rule.RequiredReactionElement != fact.DamageElement &&
+                                rule.RequiredReactionElement != fact.ReactionExistingElement ||
+                            !string.IsNullOrEmpty(rule.RequiredEntityDefinitionId) && rule.RequiredEntityDefinitionId != fact.EntityDefinitionId ||
                             rule.FilterDamageFamily && rule.DamageFamily != fact.DamageFamily ||
+                            rule.FilterDamageOrigin && rule.DamageOrigin != fact.DamageOrigin ||
                             rule.FilterCategory && (!MatchesCategory(rule.Category, fact.CardCategory, fact.IsUltimate) ||
                                 fact.CardRank < rule.MinimumRank) ||
                             !Related(owner, factActor, rule.ActorRelation) ||
@@ -655,7 +703,7 @@ namespace FightingAllstar.Core.Combat
                             if (command == null || command.Kind == PassiveCommandKind.IncreaseCurrentAttackPercent ||
                                 command.Kind == PassiveCommandKind.IncreaseCurrentDamageDealtPercent ||
                                 command.Kind == PassiveCommandKind.IgnoreCurrentTargetCritDefensePercent ||
-                                command.Kind == PassiveCommandKind.IncreaseCurrentDamageDealtByBaseStatPercent || command.Kind == PassiveCommandKind.IncreaseCurrentCritChancePercent) continue;
+                                command.Kind == PassiveCommandKind.IncreaseCurrentDamageDealtByBaseStatPercent || command.Kind == PassiveCommandKind.IncreaseCurrentCritChancePercent || command.Kind == PassiveCommandKind.GuaranteeCurrentCritical) continue;
                             // On-attack additional damage is one unsplit packet on the final hit,
                             // regardless of a legacy reaction's per-hit timing setting.
                             if (fact.Kind == PassiveEventKind.DamageResolved && fact.CardOrigin &&

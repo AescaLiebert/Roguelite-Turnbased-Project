@@ -1,0 +1,610 @@
+{
+  "blend_sha256": "955f27b451c4563825328e0bfcf8d17f072d29f187ac56dc31384a40e134017f",
+  "fps": 15,
+  "resolution": [
+    480,
+    480
+  ],
+  "clips": [
+    {
+      "role": "idle",
+      "name": "Guoba_Idle",
+      "duration": 2.0,
+      "loop": true,
+      "frames": [
+        {
+          "index": 0,
+          "source_frame": 1,
+          "seconds": 0.0,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\idle\\000.png",
+          "sha256": "293c7c9fedecb9771b22d75df1c3ef1a26ffc6ea6700964f933e187df3dbb1a3"
+        },
+        {
+          "index": 1,
+          "source_frame": 3,
+          "seconds": 0.06666666666666667,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\idle\\001.png",
+          "sha256": "b52707d9e61d2799f5cb2832e41a6b000dc621f5563252d1108582ea78a588ba"
+        },
+        {
+          "index": 2,
+          "source_frame": 5,
+          "seconds": 0.13333333333333333,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\idle\\002.png",
+          "sha256": "8775c4c35e052f1c1ea32b74053a6b6333f8ba31f6c5e7714c595e8670b12f37"
+        },
+        {
+          "index": 3,
+          "source_frame": 7,
+          "seconds": 0.2,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\idle\\003.png",
+          "sha256": "c21ed64debe3668c00406a492356f8c6de1fba4f87862118065089666df44fcf"
+        },
+        {
+          "index": 4,
+          "source_frame": 9,
+          "seconds": 0.26666666666666666,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\idle\\004.png",
+          "sha256": "4fbf4625a74548488bb563c71263df6519d1d7265f6ac12aa0f3340b2c392774"
+        },
+        {
+          "index": 5,
+          "source_frame": 11,
+          "seconds": 0.3333333333333333,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\idle\\005.png",
+          "sha256": "cfe63df3be474623da6ed62c295d9135c6bd64452f40c58841ccb8371c6cd0bb"
+        },
+        {
+          "index": 6,
+          "source_frame": 13,
+          "seconds": 0.4,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\idle\\006.png",
+          "sha256": "054773ea309dbc206c39e0772e3c0eb3dd4d4d59ab08e116bfe6c9356aca1a2c"
+        },
+        {
+          "index": 7,
+          "source_frame": 15,
+          "seconds": 0.4666666666666667,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\idle\\007.png",
+          "sha256": "3fc02ce5f8e93e1d6593128d50a1d06ed9ecd067d443c70dcb8007ff03a52e55"
+        },
+        {
+          "index": 8,
+          "source_frame": 17,
+          "seconds": 0.5333333333333333,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\idle\\008.png",
+          "sha256": "641fdb33b8ae0f6999f47fe25047388ea9e91d6293fd19341ad28e3bd088907a"
+        },
+        {
+          "index": 9,
+          "source_frame": 19,
+          "seconds": 0.6,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\idle\\009.png",
+          "sha256": "e97ab2b1a3f06e1d00e33d92f1f58ece09d074c16ba8b7564ad5276f105f68de"
+        },
+        {
+          "index": 10,
+          "source_frame": 21,
+          "seconds": 0.6666666666666666,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\idle\\010.png",
+          "sha256": "a2b3ceab72ea8f62268514877cce848fc3a9787c5ea6e557479c967439595ce8"
+        },
+        {
+          "index": 11,
+          "source_frame": 23,
+          "seconds": 0.7333333333333333,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\idle\\011.png",
+          "sha256": "e4aceb28e3e7343352ecbe9ec9c95b1044a17fa509390fa31b833e2fec8b426c"
+        },
+        {
+          "index": 12,
+          "source_frame": 25,
+          "seconds": 0.8,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\idle\\012.png",
+          "sha256": "c8706af5b9f2a396ebc42e82349e5c303d38bb09c066681c97540908f2ab1805"
+        },
+        {
+          "index": 13,
+          "source_frame": 27,
+          "seconds": 0.8666666666666667,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\idle\\013.png",
+          "sha256": "8ad56eec7734e2de1135ae2fa52f00dcbc5d7c7b41148e1bf529209e4d22f88b"
+        },
+        {
+          "index": 14,
+          "source_frame": 29,
+          "seconds": 0.9333333333333333,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\idle\\014.png",
+          "sha256": "656776d3267f0afacc1493804f4cedb226aa2cbcf6430e01a5b44edabe389db7"
+        },
+        {
+          "index": 15,
+          "source_frame": 31,
+          "seconds": 1.0,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\idle\\015.png",
+          "sha256": "dde12919c9c6170d71870dc392a4c1915b8cbcb770b11e7426b7c155e4da0cc3"
+        },
+        {
+          "index": 16,
+          "source_frame": 33,
+          "seconds": 1.0666666666666667,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\idle\\016.png",
+          "sha256": "dd39e3bc2f5137f5900f99ee0b34722b39f41f27fb00abaa7cf4c2171d5d919f"
+        },
+        {
+          "index": 17,
+          "source_frame": 35,
+          "seconds": 1.1333333333333333,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\idle\\017.png",
+          "sha256": "ae5e3263ebfbd987d8b41d707b72dd77e79bb9523c25295b5118250f00b39bb8"
+        },
+        {
+          "index": 18,
+          "source_frame": 37,
+          "seconds": 1.2,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\idle\\018.png",
+          "sha256": "bb7d9c90838e5586ba74adc09bf34c3de77e9c17910a931e2202720020800eee"
+        },
+        {
+          "index": 19,
+          "source_frame": 39,
+          "seconds": 1.2666666666666666,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\idle\\019.png",
+          "sha256": "23b6538fcbd37cb598ca78b5b601dba1c56d75322b81b3c0421e6c9d03665161"
+        },
+        {
+          "index": 20,
+          "source_frame": 41,
+          "seconds": 1.3333333333333333,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\idle\\020.png",
+          "sha256": "dd699638e31cbe890a0021a6142436041cf3d9c48ff01371ad7655c1ba1f32c5"
+        },
+        {
+          "index": 21,
+          "source_frame": 43,
+          "seconds": 1.4,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\idle\\021.png",
+          "sha256": "e8d1b6dd8fab102bb79b1cab8f79b0cdb23ece01effe062fee4e011068da03b7"
+        },
+        {
+          "index": 22,
+          "source_frame": 45,
+          "seconds": 1.4666666666666666,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\idle\\022.png",
+          "sha256": "6003d4127e6e1044cc226b10712988780025b76811192609fba6cd1739e50fcb"
+        },
+        {
+          "index": 23,
+          "source_frame": 47,
+          "seconds": 1.5333333333333334,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\idle\\023.png",
+          "sha256": "b758b9ba32b60d26bec7db96c0f2a20865a7e85894cab460f2dc0c9a9c2b80d6"
+        },
+        {
+          "index": 24,
+          "source_frame": 49,
+          "seconds": 1.6,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\idle\\024.png",
+          "sha256": "b7453ef68b8c986c38115d0d671e0e83cfe02eec6387feac239573a7ca802702"
+        },
+        {
+          "index": 25,
+          "source_frame": 51,
+          "seconds": 1.6666666666666667,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\idle\\025.png",
+          "sha256": "6cbd5129516707ae9e7970d2f6a4447eda60a4010039d3c13ee0598dc07ed649"
+        },
+        {
+          "index": 26,
+          "source_frame": 53,
+          "seconds": 1.7333333333333334,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\idle\\026.png",
+          "sha256": "da1ea60ca2879439047b236b72c27333d96bd414f719488cfaad187f40eb6247"
+        },
+        {
+          "index": 27,
+          "source_frame": 55,
+          "seconds": 1.8,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\idle\\027.png",
+          "sha256": "052cd06f6e8b5ccdf822ef465dfc4d223e49124df1abb7167774cfcccc1beacd"
+        },
+        {
+          "index": 28,
+          "source_frame": 57,
+          "seconds": 1.8666666666666667,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\idle\\028.png",
+          "sha256": "9cfdbd52c858d1c38e981f7634128dc4594274ee5aecc5b49374994fd5c74416"
+        },
+        {
+          "index": 29,
+          "source_frame": 59,
+          "seconds": 1.9333333333333333,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\idle\\029.png",
+          "sha256": "c358847dc6a87c605c1cc636caa5c34a56ae8b476732165216d1a5b345d38b6b"
+        },
+        {
+          "index": 30,
+          "source_frame": 61,
+          "seconds": 2.0,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\idle\\030.png",
+          "sha256": "f3f477576b8ed1fe487714cc534e93d8a20cdd222221eb043a993d32386a2126"
+        }
+      ]
+    },
+    {
+      "role": "summon",
+      "name": "Guoba_Summon",
+      "duration": 1.0,
+      "loop": false,
+      "frames": [
+        {
+          "index": 0,
+          "source_frame": 1,
+          "seconds": 0.0,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\summon\\000.png",
+          "sha256": "ef1c2480d28beb0e7ddedc7a4dee2f74a081d7efead011ba6af2e912a28ec001"
+        },
+        {
+          "index": 1,
+          "source_frame": 3,
+          "seconds": 0.06666666666666667,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\summon\\001.png",
+          "sha256": "99d6a7fafe25b708250aabc0861d14d3ad3f7a689931bdbe3bbc7a816d54b123"
+        },
+        {
+          "index": 2,
+          "source_frame": 5,
+          "seconds": 0.13333333333333333,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\summon\\002.png",
+          "sha256": "a53fc6176b7e052cae92f1f0e417c30168792b3d50a00ba8638f94e8ba28b59c"
+        },
+        {
+          "index": 3,
+          "source_frame": 7,
+          "seconds": 0.2,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\summon\\003.png",
+          "sha256": "08d88d46181d1dbee4391c42d425c8efd67b89966f735f52c09149ab0824b345"
+        },
+        {
+          "index": 4,
+          "source_frame": 9,
+          "seconds": 0.26666666666666666,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\summon\\004.png",
+          "sha256": "d1661743cfc230169a6e1e10d0b40d4505f36e2b56efe986029546d7185fd222"
+        },
+        {
+          "index": 5,
+          "source_frame": 11,
+          "seconds": 0.3333333333333333,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\summon\\005.png",
+          "sha256": "fdffaa5cbfb55ddf58dc37627d309c2704c51ab78031f4aa5e756de3ad2be7ea"
+        },
+        {
+          "index": 6,
+          "source_frame": 13,
+          "seconds": 0.4,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\summon\\006.png",
+          "sha256": "8edf3ef2b9beff632f4b8ff8a5facdb9d4d42dd1b8af98bade1ac254b530e607"
+        },
+        {
+          "index": 7,
+          "source_frame": 15,
+          "seconds": 0.4666666666666667,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\summon\\007.png",
+          "sha256": "e883349ea8198fde50ff316c4781974162e753ba20c1f91dde20cc0a57f8ef23"
+        },
+        {
+          "index": 8,
+          "source_frame": 17,
+          "seconds": 0.5333333333333333,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\summon\\008.png",
+          "sha256": "3315d66174d4d08354f6129d7d01365e1cd3572e75cbef31c2d2ee24c7eab539"
+        },
+        {
+          "index": 9,
+          "source_frame": 19,
+          "seconds": 0.6,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\summon\\009.png",
+          "sha256": "dcab937425dd983e6c1f9ef05b7a48c55aeb27f812bf09d6c4d9d8d80745cf1d"
+        },
+        {
+          "index": 10,
+          "source_frame": 21,
+          "seconds": 0.6666666666666666,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\summon\\010.png",
+          "sha256": "4deaa7608493f3c5b174fa11c680efd25df0f8ce54c1254057a8e0d6658b5ed7"
+        },
+        {
+          "index": 11,
+          "source_frame": 23,
+          "seconds": 0.7333333333333333,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\summon\\011.png",
+          "sha256": "b2b8dc8d04e064bf0094c81255b0530581775de38419eba04ff278ca5f40179d"
+        },
+        {
+          "index": 12,
+          "source_frame": 25,
+          "seconds": 0.8,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\summon\\012.png",
+          "sha256": "1bbd3d1e10d17599f771230c3cdbf0406e2c7ed73cefff2ddd0ab43f50e45e5a"
+        },
+        {
+          "index": 13,
+          "source_frame": 27,
+          "seconds": 0.8666666666666667,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\summon\\013.png",
+          "sha256": "5abd015adbb916f1d72bd8c0852966b54ffd58c422cccc104d9ca62cf9763688"
+        },
+        {
+          "index": 14,
+          "source_frame": 29,
+          "seconds": 0.9333333333333333,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\summon\\014.png",
+          "sha256": "50d067720bffc8aa5200f94be751d6489aa178174fa244e73164c0ab54a7f29e"
+        },
+        {
+          "index": 15,
+          "source_frame": 31,
+          "seconds": 1.0,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\summon\\015.png",
+          "sha256": "aa971bdf852cf8b6f67bfbdbeefc75697336dc7c38ee2fc163fb85d8a78a9955"
+        }
+      ]
+    },
+    {
+      "role": "attack",
+      "name": "Guoba_Attack",
+      "duration": 1.5,
+      "loop": false,
+      "frames": [
+        {
+          "index": 0,
+          "source_frame": 1,
+          "seconds": 0.0,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\attack\\000.png",
+          "sha256": "3e16b7883054b161754752e7d0b5f4c206491043875e8eeca268c282d2b49327"
+        },
+        {
+          "index": 1,
+          "source_frame": 3,
+          "seconds": 0.06666666666666667,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\attack\\001.png",
+          "sha256": "7ce21910cb53bbaa27cb230b6a794d7ddd037caf3859edb670602ab60dcdde2c"
+        },
+        {
+          "index": 2,
+          "source_frame": 5,
+          "seconds": 0.13333333333333333,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\attack\\002.png",
+          "sha256": "2f58788039c31f9c5aaaebc68ee73fa0723e85aeda826e2e9d601563aa1f4714"
+        },
+        {
+          "index": 3,
+          "source_frame": 7,
+          "seconds": 0.2,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\attack\\003.png",
+          "sha256": "383c4343d4c766905d13a071868cfef8e60e20780f07b6c97366f150c0388da3"
+        },
+        {
+          "index": 4,
+          "source_frame": 9,
+          "seconds": 0.26666666666666666,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\attack\\004.png",
+          "sha256": "2b6e0681f84fe81a01374648b11f110e31b3dbbb95a5ee65966835441344c927"
+        },
+        {
+          "index": 5,
+          "source_frame": 11,
+          "seconds": 0.3333333333333333,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\attack\\005.png",
+          "sha256": "d725f10b739cd78748c2665719714d3232412ab08f43dab22b4d0c53d393b2ff"
+        },
+        {
+          "index": 6,
+          "source_frame": 13,
+          "seconds": 0.4,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\attack\\006.png",
+          "sha256": "28ae5349c07892c168307c29b0913a603b94c37c8a78d266e16dfc2b5f252878"
+        },
+        {
+          "index": 7,
+          "source_frame": 15,
+          "seconds": 0.4666666666666667,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\attack\\007.png",
+          "sha256": "dca599f1ac4f503bfddbc97d4d38700434eb3a899ee0b5904cf9f6020f841d6b"
+        },
+        {
+          "index": 8,
+          "source_frame": 17,
+          "seconds": 0.5333333333333333,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\attack\\008.png",
+          "sha256": "a5632884e71859e77d9948ebced0b6972e9456fc225cb76fc4fcdaad1476b45f"
+        },
+        {
+          "index": 9,
+          "source_frame": 19,
+          "seconds": 0.6,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\attack\\009.png",
+          "sha256": "4d9c5239a4041cbb73c9cf19087ae234a32f6e34ae46f9c135face0eb27705b4"
+        },
+        {
+          "index": 10,
+          "source_frame": 21,
+          "seconds": 0.6666666666666666,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\attack\\010.png",
+          "sha256": "05265083c405df23d24632de6ab4e5db3c4a034dd142ebba9e123ab8cc4de707"
+        },
+        {
+          "index": 11,
+          "source_frame": 23,
+          "seconds": 0.7333333333333333,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\attack\\011.png",
+          "sha256": "b4a92859a0bffc6c246a67196af5dfa9ba32ddc1e6699ce4f99da95322d0b17a"
+        },
+        {
+          "index": 12,
+          "source_frame": 25,
+          "seconds": 0.8,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\attack\\012.png",
+          "sha256": "752a9d6869c08cc767cb1c1dcad0095136e7d6f57326b06d22f592f7c348175a"
+        },
+        {
+          "index": 13,
+          "source_frame": 27,
+          "seconds": 0.8666666666666667,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\attack\\013.png",
+          "sha256": "aab9333bf8b5b0a4f11181d6076e0c25d9ea45f00f5facf04ab95536c3c31b7d"
+        },
+        {
+          "index": 14,
+          "source_frame": 29,
+          "seconds": 0.9333333333333333,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\attack\\014.png",
+          "sha256": "3ae28d458ddb105fa004c33d77d4d60844e5229d7cd5809bbf78db0a40a9ecb6"
+        },
+        {
+          "index": 15,
+          "source_frame": 31,
+          "seconds": 1.0,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\attack\\015.png",
+          "sha256": "89599a8cc06fdfea328a7a2d0def9333ca192d43e7e79d8abc525281fc9854ef"
+        },
+        {
+          "index": 16,
+          "source_frame": 33,
+          "seconds": 1.0666666666666667,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\attack\\016.png",
+          "sha256": "4218ac2027b3190d6e9491222a8b93071e33fdecce69d3636190781b29841d73"
+        },
+        {
+          "index": 17,
+          "source_frame": 35,
+          "seconds": 1.1333333333333333,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\attack\\017.png",
+          "sha256": "6abb1894e59b84a35ad497d0a2739c93d1b67d20a351d8e267f877213cfe47f4"
+        },
+        {
+          "index": 18,
+          "source_frame": 37,
+          "seconds": 1.2,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\attack\\018.png",
+          "sha256": "29d7b14ae6da8559096e42e49b2f9cf378628b8edfc5b9a08a9e3dcb6c987ff8"
+        },
+        {
+          "index": 19,
+          "source_frame": 39,
+          "seconds": 1.2666666666666666,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\attack\\019.png",
+          "sha256": "a6ac2ca15481326c7903260df06e48711527b8cfa7ad398acf23cf87d0d17bbd"
+        },
+        {
+          "index": 20,
+          "source_frame": 41,
+          "seconds": 1.3333333333333333,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\attack\\020.png",
+          "sha256": "f998044df834aea3c19ece75be98ae5c83ea1aa6c5c8845a8a99c594053665d9"
+        },
+        {
+          "index": 21,
+          "source_frame": 43,
+          "seconds": 1.4,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\attack\\021.png",
+          "sha256": "bd95182dc5719e7052f7bcafcefacebe9a1b7b91a6c3e2ea7123739c99114458"
+        },
+        {
+          "index": 22,
+          "source_frame": 45,
+          "seconds": 1.4666666666666666,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\attack\\022.png",
+          "sha256": "d50b95dfed3a219c3a8d4d2fb43ecfb5a1be66b6fd96a2f31e93406b972936d8"
+        },
+        {
+          "index": 23,
+          "source_frame": 46,
+          "seconds": 1.5,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\attack\\023.png",
+          "sha256": "313320a35caaadfee4c8d42d93da8057e475455f23ab2f5935db8b3198bab2ea"
+        }
+      ]
+    },
+    {
+      "role": "despawn",
+      "name": "Guoba_Despawn",
+      "duration": 0.6,
+      "loop": false,
+      "frames": [
+        {
+          "index": 0,
+          "source_frame": 1,
+          "seconds": 0.0,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\despawn\\000.png",
+          "sha256": "fea0a49d4f5547b2b7ac68a465ac0d150efc342292d059bff9c6b97b847d3ace"
+        },
+        {
+          "index": 1,
+          "source_frame": 3,
+          "seconds": 0.06666666666666667,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\despawn\\001.png",
+          "sha256": "aa51ce6ba132281557bd7eaa00cfb7d144b240804c4e542d4fbbb10f221e1be4"
+        },
+        {
+          "index": 2,
+          "source_frame": 5,
+          "seconds": 0.13333333333333333,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\despawn\\002.png",
+          "sha256": "97402bef5f529447c0524826ca02bb93b682ecb83196ba687acbc4a4c823e347"
+        },
+        {
+          "index": 3,
+          "source_frame": 7,
+          "seconds": 0.2,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\despawn\\003.png",
+          "sha256": "6629d09132e8c0905a927db9479f783664965ffa5f420629162ebe67629275e7"
+        },
+        {
+          "index": 4,
+          "source_frame": 9,
+          "seconds": 0.26666666666666666,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\despawn\\004.png",
+          "sha256": "a8c29b44cf84fcbf01627d339c963fb174e72d1a1503312e7ba813944ed5c54b"
+        },
+        {
+          "index": 5,
+          "source_frame": 11,
+          "seconds": 0.3333333333333333,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\despawn\\005.png",
+          "sha256": "11872950e723a74b559cff75831563357c9cb1234cd5bd0032fac1c8434acdda"
+        },
+        {
+          "index": 6,
+          "source_frame": 13,
+          "seconds": 0.4,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\despawn\\006.png",
+          "sha256": "9175b11b6d80f0a11cd9e8db80bdd19e14b9b8cc217999959aa6365296669fc1"
+        },
+        {
+          "index": 7,
+          "source_frame": 15,
+          "seconds": 0.4666666666666667,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\despawn\\007.png",
+          "sha256": "7deb47f072de908d39b80413e0af92694b75f9b3bdaf622b0d267f4a278924a2"
+        },
+        {
+          "index": 8,
+          "source_frame": 17,
+          "seconds": 0.5333333333333333,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\despawn\\008.png",
+          "sha256": "d92c98c68f822b5a354a263ad5ab5f295f1c6837a65efdba4ba50534a95c9455"
+        },
+        {
+          "index": 9,
+          "source_frame": 19,
+          "seconds": 0.6,
+          "path": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\Artifacts\\Summons\\Guoba-v2\\Stage07-08\\AnimationFrames\\despawn\\009.png",
+          "sha256": "4ad3284bbd6a7a5de197b15af3153532a5c72e6aea0b68f8b04290b9adf9fbc3"
+        }
+      ]
+    }
+  ],
+  "blend_unchanged": true
+}

@@ -98,7 +98,8 @@ namespace FightingAllstar.Core.Combat
             {
                 var target = winner.target;
                 var policy = StatusSystem.BuildDamagePolicy(context.Source, target, DamageFamily.Spread);
-                policy.Element = context.Effect.DamageElement;
+                AddCadenceDamageBonus(policy, context.Elemental?.CadenceDamageBp ?? 0);
+                policy.Element = StatusSystem.ResolveDamageElement(context.Source, context.Effect.DamageElement);
                 policy.CannotCrit = policy.CannotBlock = true;
                 var damage = DamageResolver.Resolve(new DamagePacket { BaseAmount = winner.amount, Policy = policy },
                     StatusSystem.GetEffectiveStats(context.Source), StatusSystem.GetEffectiveStats(target), target.Health, target.Shield, -1, -1);
@@ -112,7 +113,7 @@ namespace FightingAllstar.Core.Combat
                     damage.CalculatedDamage, definition.Timing == SpreadTiming.Final ? "Final Spread" : "Normal Spread");
                 var fact = state.Events[state.Events.Count - 1];
                 fact.DamageOrigin = ElementalDamageOrigin.Spread;
-                fact.DamageElement = context.Effect.DamageElement;
+                fact.DamageElement = policy.Element;
                 fact.DamageFamily = DamageFamily.Spread;
                 fact.RootActionId = context.Card.Id;
                 fact.ImpactBatchId = context.ImpactBatchId;

@@ -96,10 +96,10 @@ MonoBehaviour:
   fighterCard1: {fileID: 0}
   fighterCard2: {fileID: 0}
   fighterUltimate: {fileID: 0}
-  fighter3DPrefab: {fileID: 0}
+  fighter3DPrefab: {fileID: 413966902510188558, guid: e90363883aa40f44caa193cce3ffdb5b, type: 3}
   fighter3DMesh: {fileID: 0}
-  fighter3DMaterial: {fileID: 0}
-  fighterModelYawOffset: 180
+  fighter3DMaterial: {fileID: 2100000, guid: 4e2d154c5bff7184d929bab6d59e76c0, type: 2}
+  fighterModelYawOffset: 0
   Skill1: {fileID: 11400000, guid: db8822f840b331240b252e21d7e0d9a0, type: 2}
   Skill2: {fileID: 11400000, guid: 41896e97034e22e48bc58037bd3d1e3d, type: 2}
   Ultimate: {fileID: 11400000, guid: 2efc5247aff118941a02a7c797d1731a, type: 2}

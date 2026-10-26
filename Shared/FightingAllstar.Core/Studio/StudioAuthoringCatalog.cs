@@ -29,6 +29,15 @@ namespace FightingAllstar.Core.Studio
                 if (command == null) return "Missing command";
                 if (command.Kind == PassiveCommandKind.ExecuteEffect)
                 {
+                    if (command.Effect?.Kind == CardEffectOperationKind.Heal && command.ValueSource == PassiveValueSource.EventDamage &&
+                        command.EffectBinding == PassiveEffectBindingField.HealFixedAmount && string.IsNullOrEmpty(node.MultiplierParameterId))
+                    {
+                        var value = command.Effect.Value;
+                        return "Heal → " + command.Effect.Target + " · " +
+                            ((decimal)command.Amount * command.ScalingCoefficientBp / 100m).ToString("0.##", System.Globalization.CultureInfo.InvariantCulture) + "% damage dealt" +
+                            (value?.AdditiveSourceStatCoefficientBp > 0 ? " + " + (value.AdditiveSourceStatCoefficientBp / 100m)
+                                .ToString("0.##", System.Globalization.CultureInfo.InvariantCulture) + "% source " + value.AdditiveSourceStat : "");
+                    }
                     if (command.Effect?.Kind == CardEffectOperationKind.ReduceCurrentDamage)
                         return "Reduce current damage · " + (command.Effect.Magnitude / 100m).ToString("0.##", System.Globalization.CultureInfo.InvariantCulture) + "% · qualifying hit only";
                     return command.Effect?.Kind + " → " + command.Effect?.Target + " · " +

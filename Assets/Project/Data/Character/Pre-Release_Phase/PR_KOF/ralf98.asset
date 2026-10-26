@@ -16,9 +16,9 @@ MonoBehaviour:
   runtimeReady: 1
   familyId: family.ralf
   seriesId: series.kof
+  role: 
   mainPhase: 2
   subPhase: 2
-  role: 
   traitIds:
   - trait.ikari-team
   - trait.series-kof
@@ -102,8 +102,8 @@ MonoBehaviour:
   fighterCard2: {fileID: 0}
   fighterUltimate: {fileID: 0}
   fighter3DPrefab: {fileID: 413966902510188558, guid: e90363883aa40f44caa193cce3ffdb5b, type: 3}
-  fighter3DMesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
-  fighter3DMaterial: {fileID: 2100000, guid: 66960b47fa630864ebccb9944d106728, type: 2}
+  fighter3DMesh: {fileID: 0}
+  fighter3DMaterial: {fileID: 2100000, guid: ec6e6c0c24be630429f459fa1730bacf, type: 2}
   fighterModelYawOffset: 0
   Skill1: {fileID: 11400000, guid: db8679e0126cd154c81aefed734b116d, type: 2}
   Skill2: {fileID: 11400000, guid: 8f5750afd526d2a4585d381dd9232dd4, type: 2}

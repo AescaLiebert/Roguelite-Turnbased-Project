@@ -1,0 +1,4519 @@
+[
+  {
+    "pose": "neutral",
+    "name": "Torso_Connected_Deformation_Cage",
+    "level": 1,
+    "quality": {
+      "vertices": 11986,
+      "faces": 11984,
+      "component_count": 1,
+      "component_sizes": [
+        11986
+      ],
+      "non_manifold_edges": 0,
+      "non_contiguous_edges": 0,
+      "zero_area_faces": 0,
+      "signed_local_volume": 0.7448379466506896,
+      "finite_vertices": true,
+      "quad_ratio": 1.0,
+      "pass": true
+    },
+    "intersections": {
+      "nonadjacent_bvh_candidates": 102,
+      "nonadjacent_intersecting_triangle_pairs": 0,
+      "region_pair_counts": {},
+      "examples": [],
+      "method": "Per-object zero-epsilon BVH plus matching-plane 2D sweep candidates; finite edge/triangle crossings with interior segment t in (1e-6,1-1e-6), plus projected coplanar area overlap; shared-vertex adjacency excluded",
+      "pass": true
+    }
+  },
+  {
+    "pose": "neutral",
+    "name": "Head_Connected_Facial_Cage",
+    "level": 1,
+    "quality": {
+      "vertices": 8982,
+      "faces": 8980,
+      "component_count": 1,
+      "component_sizes": [
+        8982
+      ],
+      "non_manifold_edges": 0,
+      "non_contiguous_edges": 0,
+      "zero_area_faces": 0,
+      "signed_local_volume": 0.554510698628537,
+      "finite_vertices": true,
+      "quad_ratio": 1.0,
+      "pass": true
+    },
+    "intersections": {
+      "nonadjacent_bvh_candidates": 0,
+      "nonadjacent_intersecting_triangle_pairs": 0,
+      "region_pair_counts": {},
+      "examples": [],
+      "method": "Per-object zero-epsilon BVH plus matching-plane 2D sweep candidates; finite edge/triangle crossings with interior segment t in (1e-6,1-1e-6), plus projected coplanar area overlap; shared-vertex adjacency excluded",
+      "pass": true
+    }
+  },
+  {
+    "pose": "seated",
+    "name": "Torso_Connected_Deformation_Cage.001",
+    "level": 1,
+    "quality": {
+      "vertices": 11986,
+      "faces": 11984,
+      "component_count": 1,
+      "component_sizes": [
+        11986
+      ],
+      "non_manifold_edges": 0,
+      "non_contiguous_edges": 0,
+      "zero_area_faces": 0,
+      "signed_local_volume": 0.7270038735213479,
+      "finite_vertices": true,
+      "quad_ratio": 1.0,
+      "pass": true
+    },
+    "intersections": {
+      "nonadjacent_bvh_candidates": 192,
+      "nonadjacent_intersecting_triangle_pairs": 163,
+      "region_pair_counts": {
+        "leg.L / leg.L": 81,
+        "leg.R / leg.R": 82
+      },
+      "examples": [
+        {
+          "triangles": [
+            13023,
+            13652
+          ],
+          "polygons": [
+            6511,
+            6826
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.6071187853813171,
+              -0.12160453200340271,
+              0.39693471789360046
+            ],
+            [
+              -0.6111297607421875,
+              -0.12382611632347107,
+              0.3872632384300232
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13012,
+            13652
+          ],
+          "polygons": [
+            6506,
+            6826
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.595658004283905,
+              -0.1234607920050621,
+              0.38730689883232117
+            ],
+            [
+              -0.6111297607421875,
+              -0.12382611632347107,
+              0.3872632384300232
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13013,
+            13776
+          ],
+          "polygons": [
+            6506,
+            6888
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.6020516157150269,
+              -0.12500151991844177,
+              0.37885782122612
+            ],
+            [
+              -0.5978275537490845,
+              -0.12000104039907455,
+              0.3697824478149414
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13013,
+            13777
+          ],
+          "polygons": [
+            6506,
+            6888
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.6020516157150269,
+              -0.12500151991844177,
+              0.37885782122612
+            ],
+            [
+              -0.5938219428062439,
+              -0.11848153918981552,
+              0.3629647493362427
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13013,
+            13782
+          ],
+          "polygons": [
+            6506,
+            6891
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.6020516157150269,
+              -0.12500151991844177,
+              0.37885782122612
+            ],
+            [
+              -0.5957603454589844,
+              -0.1245771273970604,
+              0.3687761723995209
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13013,
+            13653
+          ],
+          "polygons": [
+            6506,
+            6826
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.6020516157150269,
+              -0.12500151991844177,
+              0.37885782122612
+            ],
+            [
+              -0.6064876914024353,
+              -0.12272058427333832,
+              0.3819100856781006
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13013,
+            13779
+          ],
+          "polygons": [
+            6506,
+            6889
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.6020516157150269,
+              -0.12500151991844177,
+              0.37885782122612
+            ],
+            [
+              -0.6047582030296326,
+              -0.12696757912635803,
+              0.38114094734191895
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13013,
+            13778
+          ],
+          "polygons": [
+            6506,
+            6889
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.6020516157150269,
+              -0.12500151991844177,
+              0.37885782122612
+            ],
+            [
+              -0.6095669269561768,
+              -0.12795262038707733,
+              0.3865916132926941
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13013,
+            13652
+          ],
+          "polygons": [
+            6506,
+            6826
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.6020516157150269,
+              -0.12500151991844177,
+              0.37885782122612
+            ],
+            [
+              -0.6111297607421875,
+              -0.12382611632347107,
+              0.3872632384300232
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13015,
+            13898
+          ],
+          "polygons": [
+            6507,
+            6949
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.5972506403923035,
+              -0.12643249332904816,
+              0.35821637511253357
+            ],
+            [
+              -0.5845144987106323,
+              -0.12073159217834473,
+              0.34685468673706055
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13015,
+            13905
+          ],
+          "polygons": [
+            6507,
+            6952
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.5972506403923035,
+              -0.12643249332904816,
+              0.35821637511253357
+            ],
+            [
+              -0.5886979699134827,
+              -0.1291782557964325,
+              0.3602951467037201
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13015,
+            13904
+          ],
+          "polygons": [
+            6507,
+            6952
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.5972506403923035,
+              -0.12643249332904816,
+              0.35821637511253357
+            ],
+            [
+              -0.5930795073509216,
+              -0.13033978641033173,
+              0.36737295985221863
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13014,
+            13782
+          ],
+          "polygons": [
+            6507,
+            6891
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.5909247994422913,
+              -0.12504832446575165,
+              0.36688587069511414
+            ],
+            [
+              -0.5957603454589844,
+              -0.1245771273970604,
+              0.3687761723995209
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13014,
+            13783
+          ],
+          "polygons": [
+            6507,
+            6891
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.5909247994422913,
+              -0.12504832446575165,
+              0.36688587069511414
+            ],
+            [
+              -0.5915748476982117,
+              -0.12325075268745422,
+              0.36182424426078796
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13014,
+            13904
+          ],
+          "polygons": [
+            6507,
+            6952
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.5909247994422913,
+              -0.12504832446575165,
+              0.36688587069511414
+            ],
+            [
+              -0.5930795073509216,
+              -0.13033978641033173,
+              0.36737295985221863
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13005,
+            13901
+          ],
+          "polygons": [
+            6502,
+            6950
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.5932859182357788,
+              -0.1250748485326767,
+              0.33631154894828796
+            ],
+            [
+              -0.5781559944152832,
+              -0.12617111206054688,
+              0.3368404805660248
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13004,
+            13899
+          ],
+          "polygons": [
+            6502,
+            6949
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.5865769386291504,
+              -0.12446742504835129,
+              0.3449777364730835
+            ],
+            [
+              -0.581633448600769,
+              -0.11963047087192535,
+              0.338800847530365
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13004,
+            13898
+          ],
+          "polygons": [
+            6502,
+            6949
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.5865769386291504,
+              -0.12446742504835129,
+              0.3449777364730835
+            ],
+            [
+              -0.5845144987106323,
+              -0.12073159217834473,
+              0.34685468673706055
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13004,
+            13901
+          ],
+          "polygons": [
+            6502,
+            6950
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.5865769386291504,
+              -0.12446742504835129,
+              0.3449777364730835
+            ],
+            [
+              -0.5781559944152832,
+              -0.12617111206054688,
+              0.3368404805660248
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13004,
+            13900
+          ],
+          "polygons": [
+            6502,
+            6950
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.5865769386291504,
+              -0.12446742504835129,
+              0.3449777364730835
+            ],
+            [
+              -0.5812399387359619,
+              -0.1270560473203659,
+              0.3450443744659424
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13006,
+            13903
+          ],
+          "polygons": [
+            6503,
+            6951
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.5827612280845642,
+              -0.1213003545999527,
+              0.3229396343231201
+            ],
+            [
+              -0.5755970478057861,
+              -0.11776348203420639,
+              0.3143775463104248
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13006,
+            13902
+          ],
+          "polygons": [
+            6503,
+            6951
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.5827612280845642,
+              -0.1213003545999527,
+              0.3229396343231201
+            ],
+            [
+              -0.5771783590316772,
+              -0.11811146140098572,
+              0.32257190346717834
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13006,
+            13901
+          ],
+          "polygons": [
+            6503,
+            6950
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.5827612280845642,
+              -0.1213003545999527,
+              0.3229396343231201
+            ],
+            [
+              -0.5781559944152832,
+              -0.12617111206054688,
+              0.3368404805660248
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13007,
+            13903
+          ],
+          "polygons": [
+            6503,
+            6951
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.5901678800582886,
+              -0.12094422429800034,
+              0.3149240016937256
+            ],
+            [
+              -0.5755970478057861,
+              -0.11776348203420639,
+              0.3143775463104248
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13144,
+            13650
+          ],
+          "polygons": [
+            6572,
+            6825
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.6209971308708191,
+              -0.12032752484083176,
+              0.3983972668647766
+            ],
+            [
+              -0.6122831106185913,
+              -0.12105758488178253,
+              0.38748878240585327
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13144,
+            13657
+          ],
+          "polygons": [
+            6572,
+            6828
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.6209971308708191,
+              -0.12032752484083176,
+              0.3983972668647766
+            ],
+            [
+              -0.6203928589820862,
+              -0.1253107339143753,
+              0.39634037017822266
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13144,
+            13535
+          ],
+          "polygons": [
+            6572,
+            6767
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.6209971308708191,
+              -0.12032752484083176,
+              0.3983972668647766
+            ],
+            [
+              -0.6213072538375854,
+              -0.12266915291547775,
+              0.39642399549484253
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13144,
+            13656
+          ],
+          "polygons": [
+            6572,
+            6828
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.6209971308708191,
+              -0.12032752484083176,
+              0.3983972668647766
+            ],
+            [
+              -0.6249842643737793,
+              -0.12563163042068481,
+              0.4000992774963379
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13144,
+            13528
+          ],
+          "polygons": [
+            6572,
+            6764
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.6209971308708191,
+              -0.12032752484083176,
+              0.3983972668647766
+            ],
+            [
+              -0.6264543533325195,
+              -0.1215769499540329,
+              0.3997797966003418
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13144,
+            13534
+          ],
+          "polygons": [
+            6572,
+            6767
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.6209971308708191,
+              -0.12032752484083176,
+              0.3983972668647766
+            ],
+            [
+              -0.6257679462432861,
+              -0.12300370633602142,
+              0.4001365303993225
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13144,
+            13529
+          ],
+          "polygons": [
+            6572,
+            6764
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.6209971308708191,
+              -0.12032752484083176,
+              0.3983972668647766
+            ],
+            [
+              -0.6220979690551758,
+              -0.12132228910923004,
+              0.39608368277549744
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13144,
+            13407
+          ],
+          "polygons": [
+            6572,
+            6703
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.6209971308708191,
+              -0.12032752484083176,
+              0.3983972668647766
+            ],
+            [
+              -0.6230090856552124,
+              -0.12109783291816711,
+              0.39537376165390015
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13144,
+            13651
+          ],
+          "polygons": [
+            6572,
+            6825
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.6209971308708191,
+              -0.12032752484083176,
+              0.3983972668647766
+            ],
+            [
+              -0.6077665090560913,
+              -0.11984223127365112,
+              0.3822295665740967
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13144,
+            13652
+          ],
+          "polygons": [
+            6572,
+            6826
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.6209971308708191,
+              -0.12032752484083176,
+              0.3983972668647766
+            ],
+            [
+              -0.6111297607421875,
+              -0.12382611632347107,
+              0.3872632384300232
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13145,
+            13407
+          ],
+          "polygons": [
+            6572,
+            6703
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.6226828098297119,
+              -0.12232528626918793,
+              0.3925414979457855
+            ],
+            [
+              -0.6230090856552124,
+              -0.12109783291816711,
+              0.39537376165390015
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13145,
+            13406
+          ],
+          "polygons": [
+            6572,
+            6703
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.6226828098297119,
+              -0.12232528626918793,
+              0.3925414979457855
+            ],
+            [
+              -0.6272562742233276,
+              -0.12115710228681564,
+              0.3990909457206726
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13145,
+            13400
+          ],
+          "polygons": [
+            6572,
+            6700
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.6226828098297119,
+              -0.12232528626918793,
+              0.3925414979457855
+            ],
+            [
+              -0.6282354593276978,
+              -0.12134474515914917,
+              0.3981984555721283
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13145,
+            13401
+          ],
+          "polygons": [
+            6572,
+            6700
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.6226828098297119,
+              -0.12232528626918793,
+              0.3925414979457855
+            ],
+            [
+              -0.6241827011108398,
+              -0.12165580689907074,
+              0.39440256357192993
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13145,
+            13279
+          ],
+          "polygons": [
+            6572,
+            6639
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.6226828098297119,
+              -0.12232528626918793,
+              0.3925414979457855
+            ],
+            [
+              -0.6255688071250916,
+              -0.12247123569250107,
+              0.3933398127555847
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13145,
+            13268
+          ],
+          "polygons": [
+            6572,
+            6634
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.6226828098297119,
+              -0.12232528626918793,
+              0.3925414979457855
+            ],
+            [
+              -0.6196186542510986,
+              -0.12434905022382736,
+              0.38296979665756226
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13145,
+            13267
+          ],
+          "polygons": [
+            6572,
+            6633
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.6226828098297119,
+              -0.12232528626918793,
+              0.3925414979457855
+            ],
+            [
+              -0.6181004047393799,
+              -0.12606248259544373,
+              0.37639760971069336
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13145,
+            13266
+          ],
+          "polygons": [
+            6572,
+            6633
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.6226828098297119,
+              -0.12232528626918793,
+              0.3925414979457855
+            ],
+            [
+              -0.6216468811035156,
+              -0.12558430433273315,
+              0.3818560838699341
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13138,
+            13266
+          ],
+          "polygons": [
+            6569,
+            6633
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.6151980757713318,
+              -0.12514302134513855,
+              0.382629930973053
+            ],
+            [
+              -0.6216468811035156,
+              -0.12558430433273315,
+              0.3818560838699341
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13139,
+            13266
+          ],
+          "polygons": [
+            6569,
+            6633
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.6164877414703369,
+              -0.1267392337322235,
+              0.37582895159721375
+            ],
+            [
+              -0.6216468811035156,
+              -0.12558430433273315,
+              0.3818560838699341
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            12990,
+            13756
+          ],
+          "polygons": [
+            6495,
+            6878
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.579444169998169,
+              -0.08167804777622223,
+              0.26645344495773315
+            ],
+            [
+              -0.5935477018356323,
+              -0.09252187609672546,
+              0.2717316746711731
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            12990,
+            13755
+          ],
+          "polygons": [
+            6495,
+            6877
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.579444169998169,
+              -0.08167804777622223,
+              0.26645344495773315
+            ],
+            [
+              -0.5976478457450867,
+              -0.08881711959838867,
+              0.2683872580528259
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            12989,
+            13756
+          ],
+          "polygons": [
+            6494,
+            6878
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.5886398553848267,
+              -0.09386661648750305,
+              0.2709789276123047
+            ],
+            [
+              -0.5935477018356323,
+              -0.09252187609672546,
+              0.2717316746711731
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            12989,
+            13882
+          ],
+          "polygons": [
+            6494,
+            6941
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.5886398553848267,
+              -0.09386661648750305,
+              0.2709789276123047
+            ],
+            [
+              -0.5909212827682495,
+              -0.09778173267841339,
+              0.26953065395355225
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            12989,
+            13757
+          ],
+          "polygons": [
+            6494,
+            6878
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.5886398553848267,
+              -0.09386661648750305,
+              0.2709789276123047
+            ],
+            [
+              -0.5954151153564453,
+              -0.09345237910747528,
+              0.26634451746940613
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            12988,
+            13889
+          ],
+          "polygons": [
+            6494,
+            6944
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.5765335559844971,
+              -0.0968342050909996,
+              0.27377408742904663
+            ],
+            [
+              -0.5853341817855835,
+              -0.10145378112792969,
+              0.2789366543292999
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            12988,
+            13882
+          ],
+          "polygons": [
+            6494,
+            6941
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.5765335559844971,
+              -0.0968342050909996,
+              0.27377408742904663
+            ],
+            [
+              -0.5909212827682495,
+              -0.09778173267841339,
+              0.26953065395355225
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            12991,
+            13629
+          ],
+          "polygons": [
+            6495,
+            6814
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.5926080942153931,
+              -0.0786953717470169,
+              0.26415619254112244
+            ],
+            [
+              -0.599331259727478,
+              -0.0854349359869957,
+              0.2700284421443939
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            12991,
+            13754
+          ],
+          "polygons": [
+            6495,
+            6877
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.5926080942153931,
+              -0.0786953717470169,
+              0.26415619254112244
+            ],
+            [
+              -0.5955764055252075,
+              -0.08843329548835754,
+              0.27355411648750305
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            12991,
+            13755
+          ],
+          "polygons": [
+            6495,
+            6877
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.5926080942153931,
+              -0.0786953717470169,
+              0.26415619254112244
+            ],
+            [
+              -0.5976478457450867,
+              -0.08881711959838867,
+              0.2683872580528259
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            12991,
+            13630
+          ],
+          "polygons": [
+            6495,
+            6815
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.5926080942153931,
+              -0.0786953717470169,
+              0.26415619254112244
+            ],
+            [
+              -0.6063723564147949,
+              -0.08270475268363953,
+              0.2618599534034729
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            12997,
+            13893
+          ],
+          "polygons": [
+            6498,
+            6946
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.5877367854118347,
+              -0.11459805816411972,
+              0.29603105783462524
+            ],
+            [
+              -0.5771273970603943,
+              -0.11168704926967621,
+              0.293947696685791
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            12996,
+            13903
+          ],
+          "polygons": [
+            6498,
+            6951
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.5791964530944824,
+              -0.11591490358114243,
+              0.30252477526664734
+            ],
+            [
+              -0.5755970478057861,
+              -0.11776348203420639,
+              0.3143775463104248
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            12996,
+            13893
+          ],
+          "polygons": [
+            6498,
+            6946
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.5791964530944824,
+              -0.11591490358114243,
+              0.30252477526664734
+            ],
+            [
+              -0.5771273970603943,
+              -0.11168704926967621,
+              0.293947696685791
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            12996,
+            13892
+          ],
+          "polygons": [
+            6498,
+            6946
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.5791964530944824,
+              -0.11591490358114243,
+              0.30252477526664734
+            ],
+            [
+              -0.5774041414260864,
+              -0.1112120971083641,
+              0.30120837688446045
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            12999,
+            13889
+          ],
+          "polygons": [
+            6499,
+            6944
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.5868844985961914,
+              -0.10578261315822601,
+              0.28119635581970215
+            ],
+            [
+              -0.5853341817855835,
+              -0.10145378112792969,
+              0.2789366543292999
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            12999,
+            13894
+          ],
+          "polygons": [
+            6499,
+            6947
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.5868844985961914,
+              -0.10578261315822601,
+              0.28119635581970215
+            ],
+            [
+              -0.5811958312988281,
+              -0.10667990148067474,
+              0.2827996015548706
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            12998,
+            13893
+          ],
+          "polygons": [
+            6499,
+            6946
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.5765675902366638,
+              -0.10810714960098267,
+              0.285682737827301
+            ],
+            [
+              -0.5771273970603943,
+              -0.11168704926967621,
+              0.293947696685791
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            12998,
+            13894
+          ],
+          "polygons": [
+            6499,
+            6947
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.5765675902366638,
+              -0.10810714960098267,
+              0.285682737827301
+            ],
+            [
+              -0.5811958312988281,
+              -0.10667990148067474,
+              0.2827996015548706
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13106,
+            13503
+          ],
+          "polygons": [
+            6553,
+            6751
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.6131917834281921,
+              -0.07264719903469086,
+              0.2588039040565491
+            ],
+            [
+              -0.6120249032974243,
+              -0.0787387490272522,
+              0.2598709464073181
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13106,
+            13502
+          ],
+          "polygons": [
+            6553,
+            6751
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.6131917834281921,
+              -0.07264719903469086,
+              0.2588039040565491
+            ],
+            [
+              -0.6084998846054077,
+              -0.0800793394446373,
+              0.26400458812713623
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13106,
+            13496
+          ],
+          "polygons": [
+            6553,
+            6748
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.6131917834281921,
+              -0.07264719903469086,
+              0.2588039040565491
+            ],
+            [
+              -0.6095892190933228,
+              -0.08081752061843872,
+              0.264424592256546
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13106,
+            13374
+          ],
+          "polygons": [
+            6553,
+            6687
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.6131917834281921,
+              -0.07264719903469086,
+              0.2588039040565491
+            ],
+            [
+              -0.6110551357269287,
+              -0.08264171332120895,
+              0.2644953727722168
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13106,
+            13375
+          ],
+          "polygons": [
+            6553,
+            6687
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.6131917834281921,
+              -0.07264719903469086,
+              0.2588039040565491
+            ],
+            [
+              -0.6141074895858765,
+              -0.07968614995479584,
+              0.26096785068511963
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13106,
+            13497
+          ],
+          "polygons": [
+            6553,
+            6748
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.6131917834281921,
+              -0.07264719903469086,
+              0.2588039040565491
+            ],
+            [
+              -0.6129537224769592,
+              -0.07864025235176086,
+              0.26060205698013306
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13106,
+            13369
+          ],
+          "polygons": [
+            6553,
+            6684
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.6131917834281921,
+              -0.07264719903469086,
+              0.2588039040565491
+            ],
+            [
+              -0.6156434416770935,
+              -0.08150766789913177,
+              0.26108360290527344
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13112,
+            13624
+          ],
+          "polygons": [
+            6556,
+            6812
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.6075072884559631,
+              -0.08775357902050018,
+              0.26546186208724976
+            ],
+            [
+              -0.6075193285942078,
+              -0.08067825436592102,
+              0.26315855979919434
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13112,
+            13625
+          ],
+          "polygons": [
+            6556,
+            6812
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.6075072884559631,
+              -0.08775357902050018,
+              0.26546186208724976
+            ],
+            [
+              -0.6110562086105347,
+              -0.08017726987600327,
+              0.2587149739265442
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13112,
+            13630
+          ],
+          "polygons": [
+            6556,
+            6815
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.6075072884559631,
+              -0.08775357902050018,
+              0.26546186208724976
+            ],
+            [
+              -0.6063723564147949,
+              -0.08270475268363953,
+              0.2618599534034729
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13113,
+            13503
+          ],
+          "polygons": [
+            6556,
+            6751
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.6142077445983887,
+              -0.08436723053455353,
+              0.26267269253730774
+            ],
+            [
+              -0.6120249032974243,
+              -0.0787387490272522,
+              0.2598709464073181
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13113,
+            13624
+          ],
+          "polygons": [
+            6556,
+            6812
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.6142077445983887,
+              -0.08436723053455353,
+              0.26267269253730774
+            ],
+            [
+              -0.6075193285942078,
+              -0.08067825436592102,
+              0.26315855979919434
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13113,
+            13369
+          ],
+          "polygons": [
+            6556,
+            6684
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.6142077445983887,
+              -0.08436723053455353,
+              0.26267269253730774
+            ],
+            [
+              -0.6156434416770935,
+              -0.08150766789913177,
+              0.26108360290527344
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13113,
+            13368
+          ],
+          "polygons": [
+            6556,
+            6684
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.6142077445983887,
+              -0.08436723053455353,
+              0.26267269253730774
+            ],
+            [
+              -0.6129821538925171,
+              -0.0850607380270958,
+              0.2643718123435974
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13113,
+            13247
+          ],
+          "polygons": [
+            6556,
+            6623
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.6142077445983887,
+              -0.08436723053455353,
+              0.26267269253730774
+            ],
+            [
+              -0.617501974105835,
+              -0.08353057503700256,
+              0.26113277673721313
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13113,
+            13246
+          ],
+          "polygons": [
+            6556,
+            6623
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.6142077445983887,
+              -0.08436723053455353,
+              0.26267269253730774
+            ],
+            [
+              -0.6152550578117371,
+              -0.08745388686656952,
+              0.26425284147262573
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13113,
+            13241
+          ],
+          "polygons": [
+            6556,
+            6620
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.6142077445983887,
+              -0.08436723053455353,
+              0.26267269253730774
+            ],
+            [
+              -0.6193898916244507,
+              -0.0852021723985672,
+              0.2612966299057007
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            13113,
+            13240
+          ],
+          "polygons": [
+            6556,
+            6620
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.L",
+            "leg.L"
+          ],
+          "local_centroids": [
+            [
+              -0.6142077445983887,
+              -0.08436723053455353,
+              0.26267269253730774
+            ],
+            [
+              -0.6174291372299194,
+              -0.08928591012954712,
+              0.26431745290756226
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19909,
+            20558
+          ],
+          "polygons": [
+            9954,
+            10279
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.608550488948822,
+              -0.1205994114279747,
+              0.4029141664505005
+            ],
+            [
+              0.6069478988647461,
+              -0.12136899679899216,
+              0.3821064233779907
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19908,
+            20558
+          ],
+          "polygons": [
+            9954,
+            10279
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.5985766053199768,
+              -0.12197558581829071,
+              0.40013283491134644
+            ],
+            [
+              0.6069478988647461,
+              -0.12136899679899216,
+              0.3821064233779907
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            20035,
+            20164
+          ],
+          "polygons": [
+            10017,
+            10082
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.6244726181030273,
+              -0.12058968842029572,
+              0.39753949642181396
+            ],
+            [
+              0.6257871985435486,
+              -0.12241072952747345,
+              0.39306777715682983
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            20035,
+            20163
+          ],
+          "polygons": [
+            10017,
+            10081
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.6244726181030273,
+              -0.12058968842029572,
+              0.39753949642181396
+            ],
+            [
+              0.6295678019523621,
+              -0.12139295786619186,
+              0.3967638611793518
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            20035,
+            20162
+          ],
+          "polygons": [
+            10017,
+            10081
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.6244726181030273,
+              -0.12058968842029572,
+              0.39753949642181396
+            ],
+            [
+              0.6269456744194031,
+              -0.12285309284925461,
+              0.3921242952346802
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            20035,
+            20418
+          ],
+          "polygons": [
+            10017,
+            10209
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.6244726181030273,
+              -0.12058968842029572,
+              0.39753949642181396
+            ],
+            [
+              0.622269868850708,
+              -0.12080477923154831,
+              0.3959643840789795
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            20035,
+            20165
+          ],
+          "polygons": [
+            10017,
+            10082
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.6244726181030273,
+              -0.12058968842029572,
+              0.39753949642181396
+            ],
+            [
+              0.6286863684654236,
+              -0.12122585624456406,
+              0.3976547420024872
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            20035,
+            20293
+          ],
+          "polygons": [
+            10017,
+            10146
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.6244726181030273,
+              -0.12058968842029572,
+              0.39753949642181396
+            ],
+            [
+              0.626829206943512,
+              -0.12084516137838364,
+              0.3994411826133728
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            20035,
+            20291
+          ],
+          "polygons": [
+            10017,
+            10145
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.6244726181030273,
+              -0.12058968842029572,
+              0.39753949642181396
+            ],
+            [
+              0.6276918649673462,
+              -0.12088443338871002,
+              0.3986000418663025
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            20035,
+            20292
+          ],
+          "polygons": [
+            10017,
+            10146
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.6244726181030273,
+              -0.12058968842029572,
+              0.39753949642181396
+            ],
+            [
+              0.6232120394706726,
+              -0.12088354676961899,
+              0.3951544165611267
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            20035,
+            20290
+          ],
+          "polygons": [
+            10017,
+            10145
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.6244726181030273,
+              -0.12058968842029572,
+              0.39753949642181396
+            ],
+            [
+              0.6244153380393982,
+              -0.12159742414951324,
+              0.3941309452056885
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            20035,
+            20419
+          ],
+          "polygons": [
+            10017,
+            10209
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.6244726181030273,
+              -0.12058968842029572,
+              0.39753949642181396
+            ],
+            [
+              0.626142144203186,
+              -0.1215958222746849,
+              0.40002021193504333
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            20035,
+            20420
+          ],
+          "polygons": [
+            10017,
+            10210
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.6244726181030273,
+              -0.12058968842029572,
+              0.39753949642181396
+            ],
+            [
+              0.6215095520019531,
+              -0.12177877128124237,
+              0.3964270353317261
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            20034,
+            20164
+          ],
+          "polygons": [
+            10017,
+            10082
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.6187782883644104,
+              -0.12222613394260406,
+              0.3938603401184082
+            ],
+            [
+              0.6257871985435486,
+              -0.12241072952747345,
+              0.39306777715682983
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            20034,
+            20163
+          ],
+          "polygons": [
+            10017,
+            10081
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.6187782883644104,
+              -0.12222613394260406,
+              0.3938603401184082
+            ],
+            [
+              0.6295678019523621,
+              -0.12139295786619186,
+              0.3967638611793518
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            20034,
+            20162
+          ],
+          "polygons": [
+            10017,
+            10081
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.6187782883644104,
+              -0.12222613394260406,
+              0.3938603401184082
+            ],
+            [
+              0.6269456744194031,
+              -0.12285309284925461,
+              0.3921242952346802
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            20034,
+            20421
+          ],
+          "polygons": [
+            10017,
+            10210
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.6187782883644104,
+              -0.12222613394260406,
+              0.3938603401184082
+            ],
+            [
+              0.625491738319397,
+              -0.12344130873680115,
+              0.4002394378185272
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            20034,
+            20420
+          ],
+          "polygons": [
+            10017,
+            10210
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.6187782883644104,
+              -0.12222613394260406,
+              0.3938603401184082
+            ],
+            [
+              0.6215095520019531,
+              -0.12177877128124237,
+              0.3964270353317261
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            20034,
+            20546
+          ],
+          "polygons": [
+            10017,
+            10273
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.6187782883644104,
+              -0.12222613394260406,
+              0.3938603401184082
+            ],
+            [
+              0.620698094367981,
+              -0.12401079386472702,
+              0.3964775502681732
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            20034,
+            20169
+          ],
+          "polygons": [
+            10017,
+            10084
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.6187782883644104,
+              -0.12222613394260406,
+              0.3938603401184082
+            ],
+            [
+              0.6207239627838135,
+              -0.12497731298208237,
+              0.3822556436061859
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            20034,
+            20553
+          ],
+          "polygons": [
+            10017,
+            10276
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.6187782883644104,
+              -0.12222613394260406,
+              0.3938603401184082
+            ],
+            [
+              0.6119229793548584,
+              -0.12157051265239716,
+              0.3875088691711426
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            20034,
+            20558
+          ],
+          "polygons": [
+            10017,
+            10279
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.6187782883644104,
+              -0.12222613394260406,
+              0.3938603401184082
+            ],
+            [
+              0.6069478988647461,
+              -0.12136899679899216,
+              0.3821064233779907
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            20041,
+            20169
+          ],
+          "polygons": [
+            10020,
+            10084
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.6182781457901001,
+              -0.12555794417858124,
+              0.3820613622665405
+            ],
+            [
+              0.6207239627838135,
+              -0.12497731298208237,
+              0.3822556436061859
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19919,
+            20559
+          ],
+          "polygons": [
+            9959,
+            10279
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.6035385131835938,
+              -0.1245214194059372,
+              0.3857042193412781
+            ],
+            [
+              0.61067134141922,
+              -0.12483996152877808,
+              0.3871198892593384
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19919,
+            20558
+          ],
+          "polygons": [
+            9959,
+            10279
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.6035385131835938,
+              -0.1245214194059372,
+              0.3857042193412781
+            ],
+            [
+              0.6069478988647461,
+              -0.12136899679899216,
+              0.3821064233779907
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19919,
+            20680
+          ],
+          "polygons": [
+            9959,
+            10340
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.6035385131835938,
+              -0.1245214194059372,
+              0.3857042193412781
+            ],
+            [
+              0.6054023504257202,
+              -0.12520650029182434,
+              0.38147294521331787
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19918,
+            20680
+          ],
+          "polygons": [
+            9959,
+            10340
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.5938675999641418,
+              -0.12464207410812378,
+              0.3810744285583496
+            ],
+            [
+              0.6054023504257202,
+              -0.12520650029182434,
+              0.38147294521331787
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19918,
+            20681
+          ],
+          "polygons": [
+            9959,
+            10340
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.5938675999641418,
+              -0.12464207410812378,
+              0.3810744285583496
+            ],
+            [
+              0.6089400053024292,
+              -0.12942469120025635,
+              0.3862977623939514
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19918,
+            20686
+          ],
+          "polygons": [
+            9959,
+            10343
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.5938675999641418,
+              -0.12464207410812378,
+              0.3810744285583496
+            ],
+            [
+              0.6033035516738892,
+              -0.13031485676765442,
+              0.38041871786117554
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19918,
+            20685
+          ],
+          "polygons": [
+            9959,
+            10342
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.5938675999641418,
+              -0.12464207410812378,
+              0.3810744285583496
+            ],
+            [
+              0.5949534773826599,
+              -0.12624233961105347,
+              0.368348091840744
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19938,
+            20324
+          ],
+          "polygons": [
+            9969,
+            10162
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.6094562411308289,
+              -0.08359882235527039,
+              0.26278620958328247
+            ],
+            [
+              0.6123698949813843,
+              -0.07883766293525696,
+              0.26004335284233093
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19938,
+            20195
+          ],
+          "polygons": [
+            9969,
+            10097
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.6094562411308289,
+              -0.08359882235527039,
+              0.26278620958328247
+            ],
+            [
+              0.6124747395515442,
+              -0.08452307432889938,
+              0.2642958164215088
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19938,
+            20194
+          ],
+          "polygons": [
+            9969,
+            10097
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.6094562411308289,
+              -0.08359882235527039,
+              0.26278620958328247
+            ],
+            [
+              0.6164438724517822,
+              -0.0825117975473404,
+              0.26096245646476746
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19938,
+            20069
+          ],
+          "polygons": [
+            9969,
+            10034
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.6094562411308289,
+              -0.08359882235527039,
+              0.26278620958328247
+            ],
+            [
+              0.6147043704986572,
+              -0.08697275817394257,
+              0.2641584873199463
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19938,
+            20325
+          ],
+          "polygons": [
+            9969,
+            10162
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.6094562411308289,
+              -0.08359882235527039,
+              0.26278620958328247
+            ],
+            [
+              0.6082230806350708,
+              -0.08037567138671875,
+              0.2636624574661255
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19938,
+            20450
+          ],
+          "polygons": [
+            9969,
+            10225
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.6094562411308289,
+              -0.08359882235527039,
+              0.26278620958328247
+            ],
+            [
+              0.6114150285720825,
+              -0.07977578043937683,
+              0.25904643535614014
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19938,
+            20452
+          ],
+          "polygons": [
+            9969,
+            10226
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.6094562411308289,
+              -0.08359882235527039,
+              0.26278620958328247
+            ],
+            [
+              0.6102672815322876,
+              -0.08208709955215454,
+              0.2576149106025696
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19938,
+            20451
+          ],
+          "polygons": [
+            9969,
+            10225
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.6094562411308289,
+              -0.08359882235527039,
+              0.26278620958328247
+            ],
+            [
+              0.6071862578392029,
+              -0.0814189463853836,
+              0.2626762092113495
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19938,
+            20453
+          ],
+          "polygons": [
+            9969,
+            10226
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.6094562411308289,
+              -0.08359882235527039,
+              0.26278620958328247
+            ],
+            [
+              0.6059163808822632,
+              -0.08387388288974762,
+              0.26124224066734314
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19813,
+            20453
+          ],
+          "polygons": [
+            9906,
+            10226
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.5911957621574402,
+              -0.08504866063594818,
+              0.26561832427978516
+            ],
+            [
+              0.6059163808822632,
+              -0.08387388288974762,
+              0.26124224066734314
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19813,
+            20576
+          ],
+          "polygons": [
+            9906,
+            10288
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.5911957621574402,
+              -0.08504866063594818,
+              0.26561832427978516
+            ],
+            [
+              0.598257303237915,
+              -0.087646484375,
+              0.26891791820526123
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19813,
+            20577
+          ],
+          "polygons": [
+            9906,
+            10288
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.5911957621574402,
+              -0.08504866063594818,
+              0.26561832427978516
+            ],
+            [
+              0.5949575304985046,
+              -0.08976052701473236,
+              0.272928386926651
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19813,
+            20582
+          ],
+          "polygons": [
+            9906,
+            10291
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.5911957621574402,
+              -0.08504866063594818,
+              0.26561832427978516
+            ],
+            [
+              0.5962156653404236,
+              -0.09186163544654846,
+              0.26701056957244873
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19813,
+            20578
+          ],
+          "polygons": [
+            9906,
+            10289
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.5911957621574402,
+              -0.08504866063594818,
+              0.26561832427978516
+            ],
+            [
+              0.6087231636047363,
+              -0.08570319414138794,
+              0.2557700276374817
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19813,
+            20579
+          ],
+          "polygons": [
+            9906,
+            10289
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.5911957621574402,
+              -0.08504866063594818,
+              0.26561832427978516
+            ],
+            [
+              0.6042094826698303,
+              -0.08764807879924774,
+              0.25938934087753296
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19940,
+            20067
+          ],
+          "polygons": [
+            9970,
+            10033
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.6198927164077759,
+              -0.08609335124492645,
+              0.2618485391139984
+            ],
+            [
+              0.6170137524604797,
+              -0.08900334686040878,
+              0.2641558051109314
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19939,
+            20068
+          ],
+          "polygons": [
+            9969,
+            10034
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.6126037836074829,
+              -0.0892864316701889,
+              0.2649269998073578
+            ],
+            [
+              0.6184238791465759,
+              -0.08443847298622131,
+              0.2610406279563904
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19939,
+            20067
+          ],
+          "polygons": [
+            9969,
+            10033
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.6126037836074829,
+              -0.0892864316701889,
+              0.2649269998073578
+            ],
+            [
+              0.6170137524604797,
+              -0.08900334686040878,
+              0.2641558051109314
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19939,
+            20069
+          ],
+          "polygons": [
+            9969,
+            10034
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.6126037836074829,
+              -0.0892864316701889,
+              0.2649269998073578
+            ],
+            [
+              0.6147043704986572,
+              -0.08697275817394257,
+              0.2641584873199463
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19814,
+            20582
+          ],
+          "polygons": [
+            9907,
+            10291
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.5774855017662048,
+              -0.09293544292449951,
+              0.27066776156425476
+            ],
+            [
+              0.5962156653404236,
+              -0.09186163544654846,
+              0.26701056957244873
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19814,
+            20583
+          ],
+          "polygons": [
+            9907,
+            10291
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.5774855017662048,
+              -0.09293544292449951,
+              0.27066776156425476
+            ],
+            [
+              0.5927342772483826,
+              -0.09423917531967163,
+              0.27098071575164795
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19815,
+            20583
+          ],
+          "polygons": [
+            9907,
+            10291
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.5880935192108154,
+              -0.09877073764801025,
+              0.27373117208480835
+            ],
+            [
+              0.5927342772483826,
+              -0.09423917531967163,
+              0.27098071575164795
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19815,
+            20704
+          ],
+          "polygons": [
+            9907,
+            10352
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.5880935192108154,
+              -0.09877073764801025,
+              0.27373117208480835
+            ],
+            [
+              0.5935767889022827,
+              -0.09722289443016052,
+              0.2647332549095154
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19815,
+            20705
+          ],
+          "polygons": [
+            9907,
+            10352
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.5880935192108154,
+              -0.09877073764801025,
+              0.27373117208480835
+            ],
+            [
+              0.5898962616920471,
+              -0.09983494877815247,
+              0.26867032051086426
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19815,
+            20826
+          ],
+          "polygons": [
+            9907,
+            10413
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.5880935192108154,
+              -0.09877073764801025,
+              0.27373117208480835
+            ],
+            [
+              0.5863388776779175,
+              -0.09956591576337814,
+              0.27964919805526733
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19815,
+            20827
+          ],
+          "polygons": [
+            9907,
+            10413
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.5880935192108154,
+              -0.09877073764801025,
+              0.27373117208480835
+            ],
+            [
+              0.5834197998046875,
+              -0.10257773101329803,
+              0.2843341529369354
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19917,
+            20685
+          ],
+          "polygons": [
+            9958,
+            10342
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.5987065434455872,
+              -0.12650634348392487,
+              0.3655585050582886
+            ],
+            [
+              0.5949534773826599,
+              -0.12624233961105347,
+              0.368348091840744
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19916,
+            20685
+          ],
+          "polygons": [
+            9958,
+            10342
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.5893701314926147,
+              -0.12537185847759247,
+              0.3598190248012543
+            ],
+            [
+              0.5949534773826599,
+              -0.12624233961105347,
+              0.368348091840744
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19916,
+            20810
+          ],
+          "polygons": [
+            9958,
+            10405
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.5893701314926147,
+              -0.12537185847759247,
+              0.3598190248012543
+            ],
+            [
+              0.5897443294525146,
+              -0.1269560158252716,
+              0.3608418405056
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19916,
+            20817
+          ],
+          "polygons": [
+            9958,
+            10408
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.5893701314926147,
+              -0.12537185847759247,
+              0.3598190248012543
+            ],
+            [
+              0.5835054516792297,
+              -0.1226532980799675,
+              0.34626442193984985
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19927,
+            20817
+          ],
+          "polygons": [
+            9963,
+            10408
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.5946230888366699,
+              -0.12590543925762177,
+              0.34381064772605896
+            ],
+            [
+              0.5835054516792297,
+              -0.1226532980799675,
+              0.34626442193984985
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19926,
+            20817
+          ],
+          "polygons": [
+            9963,
+            10408
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.5855041742324829,
+              -0.12361683696508408,
+              0.33763885498046875
+            ],
+            [
+              0.5835054516792297,
+              -0.1226532980799675,
+              0.34626442193984985
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19926,
+            20822
+          ],
+          "polygons": [
+            9963,
+            10411
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.5855041742324829,
+              -0.12361683696508408,
+              0.33763885498046875
+            ],
+            [
+              0.5793976783752441,
+              -0.12380842864513397,
+              0.3375062346458435
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19925,
+            20822
+          ],
+          "polygons": [
+            9962,
+            10411
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.5915734767913818,
+              -0.12243013083934784,
+              0.322124183177948
+            ],
+            [
+              0.5793976783752441,
+              -0.12380842864513397,
+              0.3375062346458435
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19924,
+            20822
+          ],
+          "polygons": [
+            9962,
+            10411
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.5821216106414795,
+              -0.11950623244047165,
+              0.3160911500453949
+            ],
+            [
+              0.5793976783752441,
+              -0.12380842864513397,
+              0.3375062346458435
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19924,
+            20820
+          ],
+          "polygons": [
+            9962,
+            10410
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.5821216106414795,
+              -0.11950623244047165,
+              0.3160911500453949
+            ],
+            [
+              0.5768236517906189,
+              -0.11550723016262054,
+              0.3150818943977356
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19924,
+            20821
+          ],
+          "polygons": [
+            9962,
+            10410
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.5821216106414795,
+              -0.11950623244047165,
+              0.3160911500453949
+            ],
+            [
+              0.5759590864181519,
+              -0.12031926959753036,
+              0.321812242269516
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19935,
+            20820
+          ],
+          "polygons": [
+            9967,
+            10410
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.5892564058303833,
+              -0.11670348048210144,
+              0.3023972511291504
+            ],
+            [
+              0.5768236517906189,
+              -0.11550723016262054,
+              0.3150818943977356
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19934,
+            20820
+          ],
+          "polygons": [
+            9967,
+            10410
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.5789245367050171,
+              -0.11346828192472458,
+              0.29684650897979736
+            ],
+            [
+              0.5768236517906189,
+              -0.11550723016262054,
+              0.3150818943977356
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19934,
+            20830
+          ],
+          "polygons": [
+            9967,
+            10415
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.5789245367050171,
+              -0.11346828192472458,
+              0.29684650897979736
+            ],
+            [
+              0.5783466696739197,
+              -0.10947924107313156,
+              0.2947072982788086
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19934,
+            20831
+          ],
+          "polygons": [
+            9967,
+            10415
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.5789245367050171,
+              -0.11346828192472458,
+              0.29684650897979736
+            ],
+            [
+              0.576184868812561,
+              -0.11342638731002808,
+              0.3003864288330078
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19933,
+            20830
+          ],
+          "polygons": [
+            9966,
+            10415
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.5877218842506409,
+              -0.1090383231639862,
+              0.28599390387535095
+            ],
+            [
+              0.5783466696739197,
+              -0.10947924107313156,
+              0.2947072982788086
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19933,
+            20829
+          ],
+          "polygons": [
+            9966,
+            10414
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.5877218842506409,
+              -0.1090383231639862,
+              0.28599390387535095
+            ],
+            [
+              0.5799708366394043,
+              -0.10894240438938141,
+              0.2819119095802307
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19932,
+            20827
+          ],
+          "polygons": [
+            9966,
+            10413
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.5768246650695801,
+              -0.1049940437078476,
+              0.2813238501548767
+            ],
+            [
+              0.5834197998046875,
+              -0.10257773101329803,
+              0.2843341529369354
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19932,
+            20828
+          ],
+          "polygons": [
+            9966,
+            10414
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.5768246650695801,
+              -0.1049940437078476,
+              0.2813238501548767
+            ],
+            [
+              0.5830966830253601,
+              -0.10566811263561249,
+              0.27726495265960693
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19932,
+            20829
+          ],
+          "polygons": [
+            9966,
+            10414
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.5768246650695801,
+              -0.1049940437078476,
+              0.2813238501548767
+            ],
+            [
+              0.5799708366394043,
+              -0.10894240438938141,
+              0.2819119095802307
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19945,
+            20322
+          ],
+          "polygons": [
+            9972,
+            10161
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.6188989877700806,
+              -0.07496797293424606,
+              0.25786179304122925
+            ],
+            [
+              0.6133910417556763,
+              -0.07918058335781097,
+              0.26063305139541626
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19945,
+            20324
+          ],
+          "polygons": [
+            9972,
+            10162
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.6188989877700806,
+              -0.07496797293424606,
+              0.25786179304122925
+            ],
+            [
+              0.6123698949813843,
+              -0.07883766293525696,
+              0.26004335284233093
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19945,
+            20323
+          ],
+          "polygons": [
+            9972,
+            10161
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.6188989877700806,
+              -0.07496797293424606,
+              0.25786179304122925
+            ],
+            [
+              0.6092821955680847,
+              -0.08071857690811157,
+              0.26420798897743225
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19945,
+            20196
+          ],
+          "polygons": [
+            9972,
+            10098
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.6188989877700806,
+              -0.07496797293424606,
+              0.25786179304122925
+            ],
+            [
+              0.6147266626358032,
+              -0.08056338131427765,
+              0.2608894407749176
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19945,
+            20195
+          ],
+          "polygons": [
+            9972,
+            10097
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.6188989877700806,
+              -0.07496797293424606,
+              0.25786179304122925
+            ],
+            [
+              0.6124747395515442,
+              -0.08452307432889938,
+              0.2642958164215088
+            ]
+          ]
+        },
+        {
+          "triangles": [
+            19945,
+            20197
+          ],
+          "polygons": [
+            9972,
+            10098
+          ],
+          "intersection_kind": "segment_crossing",
+          "material_regions": [
+            "leg.R",
+            "leg.R"
+          ],
+          "local_centroids": [
+            [
+              0.6188989877700806,
+              -0.07496797293424606,
+              0.25786179304122925
+            ],
+            [
+              0.6106457114219666,
+              -0.08223508298397064,
+              0.2643771767616272
+            ]
+          ]
+        }
+      ],
+      "method": "Per-object zero-epsilon BVH plus matching-plane 2D sweep candidates; finite edge/triangle crossings with interior segment t in (1e-6,1-1e-6), plus projected coplanar area overlap; shared-vertex adjacency excluded",
+      "pass": false
+    }
+  },
+  {
+    "pose": "seated",
+    "name": "Head_Connected_Facial_Cage.001",
+    "level": 1,
+    "quality": {
+      "vertices": 8982,
+      "faces": 8980,
+      "component_count": 1,
+      "component_sizes": [
+        8982
+      ],
+      "non_manifold_edges": 0,
+      "non_contiguous_edges": 0,
+      "zero_area_faces": 0,
+      "signed_local_volume": 0.5545106108194994,
+      "finite_vertices": true,
+      "quad_ratio": 1.0,
+      "pass": true
+    },
+    "intersections": {
+      "nonadjacent_bvh_candidates": 0,
+      "nonadjacent_intersecting_triangle_pairs": 0,
+      "region_pair_counts": {},
+      "examples": [],
+      "method": "Per-object zero-epsilon BVH plus matching-plane 2D sweep candidates; finite edge/triangle crossings with interior segment t in (1e-6,1-1e-6), plus projected coplanar area overlap; shared-vertex adjacency excluded",
+      "pass": true
+    }
+  }
+]

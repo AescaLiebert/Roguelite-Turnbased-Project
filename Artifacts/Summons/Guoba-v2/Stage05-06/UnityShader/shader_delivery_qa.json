@@ -1,0 +1,92 @@
+{
+  "status": "PASS",
+  "checks": {
+    "compile_status_pass": true,
+    "all_shaders_supported_without_messages": true,
+    "pass_counts": true,
+    "linear_color_space": true,
+    "source_matches_compiled_private_copy": true,
+    "gpu_render_completed": true,
+    "srgb_base_roundtrip_within_one_8bit_step": true,
+    "front_light_reaches_authored_lit_palette": true,
+    "moving_light_changes_each_swatch": true
+  },
+  "expected_srgb_8bit": [
+    [
+      246,
+      188,
+      93
+    ],
+    [
+      254,
+      249,
+      231
+    ],
+    [
+      83,
+      61,
+      36
+    ],
+    [
+      245,
+      72,
+      69
+    ]
+  ],
+  "base_samples_srgb_8bit": [
+    [
+      246,
+      188,
+      93
+    ],
+    [
+      254,
+      249,
+      231
+    ],
+    [
+      83,
+      61,
+      36
+    ],
+    [
+      245,
+      72,
+      69
+    ]
+  ],
+  "front_lit_samples_srgb_8bit": [
+    [
+      246,
+      188,
+      93
+    ],
+    [
+      254,
+      249,
+      231
+    ],
+    [
+      83,
+      61,
+      36
+    ],
+    [
+      245,
+      72,
+      69
+    ]
+  ],
+  "shader_source_sha256": {
+    "GuobaOutline.shader": "4eb4016c85fdf7eee82ba556b382ad352001866182f3c597bc92575781258e1b",
+    "GuobaToon.shader": "4187800b6b936ed64826045264f9b822584ba6ff25ca7b54ebcf8fafab920bae",
+    "GuobaToonInput.hlsl": "7e5521e608730b73c645374b8e585d08ce26adfbcd9e3ed3bc568bb337d48cda"
+  },
+  "images_sha256": {
+    "urp_swatches_left.png": "1ebf200309d0e4481a0f55566aec684920c4f435ffb6f5760c2d3852b6141cfc",
+    "urp_swatches_front.png": "0ee8f178497545cf4246a65e93973d5a869aa1b59f91d5e727a151e165507ce4",
+    "urp_swatches_right.png": "b2a3be28f1d735fb4f70ef03cad0cfbb564ae36cb4dd08ca29db8a5110b54fa6",
+    "urp_swatches_unlit_base.png": "aed68b92e53f9ad6535e798b69ee1e2998b4581cde98af4dce0aa3f4227fce70"
+  },
+  "scope": "Desktop D3D11 compilation, real-URP GPU readback and source provenance. No exported character, gameplay integration, timing, animation or cross-engine visual parity claim."
+}

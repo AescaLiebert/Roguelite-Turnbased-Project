@@ -1,0 +1,83 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "case": "overlapping_AABBs_disjoint_triangles",
+      "pass": true,
+      "detail": {
+        "nonadjacent_triangle_pairs": 0,
+        "coplanar_pairs": 0,
+        "examples": [],
+        "pass": true,
+        "method": "Triangle BVH for crossing faces plus explicit planar grouping/2D polygon overlap for coplanar faces; shared vertices and separate objects excluded."
+      }
+    },
+    {
+      "case": "coplanar_contained_triangle_detected",
+      "pass": true,
+      "detail": {
+        "nonadjacent_triangle_pairs": 1,
+        "coplanar_pairs": 1,
+        "examples": [
+          [
+            0,
+            1
+          ]
+        ],
+        "pass": false,
+        "method": "Triangle BVH for crossing faces plus explicit planar grouping/2D polygon overlap for coplanar faces; shared vertices and separate objects excluded."
+      }
+    },
+    {
+      "case": "crossing_triangle_detected",
+      "pass": true,
+      "detail": {
+        "nonadjacent_triangle_pairs": 1,
+        "coplanar_pairs": 0,
+        "examples": [
+          [
+            0,
+            1
+          ]
+        ],
+        "pass": false,
+        "method": "Triangle BVH for crossing faces plus explicit planar grouping/2D polygon overlap for coplanar faces; shared vertices and separate objects excluded."
+      }
+    },
+    {
+      "case": "tiny_export_float_error_allowed",
+      "pass": true,
+      "detail": {
+        "expected_unmatched": 0,
+        "imported_unmatched": 0,
+        "maximum_matched_world_distance_m": 9.999999974752427e-07,
+        "tolerance": 2e-05,
+        "pass": true
+      }
+    },
+    {
+      "case": "corrupted_UV_detected",
+      "pass": true,
+      "detail": {
+        "expected_unmatched": 1,
+        "imported_unmatched": 1,
+        "maximum_matched_world_distance_m": 9.999999974752427e-07,
+        "tolerance": 2e-05,
+        "pass": false
+      }
+    },
+    {
+      "case": "Blender_5_1_layered_action_API",
+      "pass": true,
+      "detail": {
+        "curve_count": 3,
+        "slot_count": 1
+      }
+    },
+    {
+      "case": "despawn_role_not_confused_with_spawn",
+      "pass": true,
+      "detail": null
+    }
+  ]
+}

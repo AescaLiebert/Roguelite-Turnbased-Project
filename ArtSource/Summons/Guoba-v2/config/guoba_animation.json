@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "asset": "Guoba-v2",
+  "fps": 30,
+  "start_frame": 1,
+  "units": {"time": "seconds", "location": "meters", "rotation": "degrees in bone-local XYZ", "scale": "uniform multiplier"},
+  "parameter_policy": "Art-direction starting values, not extracted Genshin animation data. The supplied recording establishes airborne summon, ground settle, seated readiness, forward breath and recovery. Its camera, effects and recording rate do not establish exact original timing.",
+  "reference": {"recording": "references/originals/03_gameplay_clip.mov", "observed_seconds": {"airborne": 1.65, "landing": 2.05, "anticipation": 2.65, "breath": 3.25, "rest": 3.85, "disappearance": 9.1}},
+  "bind_contract": {"pose": "approved seated pose with chili held", "up": "+Z", "forward": "-Y", "main_bone_local_y": "+Z", "visible_mouth": false, "root_motion": "Root bone carries only vertical presentation travel and tilt; object transform and horizontal placement stay fixed", "scale": "Root uniform only; minimum 0.08", "prop_contact": "Pepper and both arms inherit Chest. No independent hand or pepper animation."},
+  "required_bones": ["Root", "Pelvis", "Spine", "Chest", "Neck", "Head", "UpperArm.L", "Forearm.L", "Hand.L", "UpperArm.R", "Forearm.R", "Hand.R", "Thigh.L", "Shin.L", "Foot.L", "Thigh.R", "Shin.R", "Foot.R", "Tail", "Ear.L", "Ear.R", "Pepper", "FireSocket"],
+  "clips": [
+    {
+      "name": "Guoba_Idle", "role": "idle", "duration": 2.0, "loop": true,
+      "intent": "Small breathing sway and ear/tail response while the feet and chili grip remain stable.",
+      "harmonics": [
+        {"bone": "Spine", "rotation_amplitude": [0.4, 0.0, 0.0], "cycles": 1},
+        {"bone": "Chest", "rotation_amplitude": [0.55, 0.0, 0.0], "cycles": 1},
+        {"bone": "Head", "rotation_amplitude": [-0.6, 0.0, 0.0], "cycles": 1},
+        {"bone": "Ear.L", "rotation_amplitude": [0.0, 0.0, 1.0], "cycles": 1},
+        {"bone": "Ear.R", "rotation_amplitude": [0.0, 0.0, -1.0], "cycles": 1},
+        {"bone": "Tail", "rotation_amplitude": [0.0, 1.8, 0.0], "cycles": 1}
+      ],
+      "events": [], "review_times": [0.0, 0.5, 1.0, 1.5, 2.0]
+    },
+    {
+      "name": "Guoba_Summon", "role": "summon", "duration": 1.0, "loop": false,
+      "intent": "A short airborne arc with feet raised by the whole-body tilt, soft uniform compression at ground contact, then an exact idle join.",
+      "keyposes": [
+        {"time": 0.0, "root_height": 0.42, "root_scale": 0.84, "rotations": {"Root": [-11.0, 0.0, 0.0], "Head": [-3.0, 0.0, 0.0], "Ear.L": [0.0, 0.0, -3.0], "Ear.R": [0.0, 0.0, 3.0]}},
+        {"time": 0.167, "root_height": 0.55, "root_scale": 1.0, "rotations": {"Root": [-7.0, 0.0, 0.0], "Head": [-1.5, 0.0, 0.0], "Ear.L": [0.0, 0.0, -2.0], "Ear.R": [0.0, 0.0, 2.0]}},
+        {"time": 0.467, "root_height": 0.12, "root_scale": 1.0, "rotations": {"Root": [-2.0, 0.0, 0.0], "Head": [1.5, 0.0, 0.0]}},
+        {"time": 0.6, "root_height": 0.0, "root_scale": 0.97, "rotations": {"Chest": [1.8, 0.0, 0.0], "Head": [2.5, 0.0, 0.0], "Ear.L": [0.0, 0.0, 2.5], "Ear.R": [0.0, 0.0, -2.5]}},
+        {"time": 0.767, "root_height": 0.0, "root_scale": 1.005, "rotations": {"Chest": [-0.8, 0.0, 0.0], "Head": [-1.0, 0.0, 0.0], "Ear.L": [0.0, 0.0, -1.3], "Ear.R": [0.0, 0.0, 1.3]}},
+        {"time": 1.0, "root_height": 0.0, "root_scale": 1.0, "rotations": {}}
+      ],
+      "events": [{"name": "Land", "time": 0.6}, {"name": "Ready", "time": 1.0}],
+      "review_times": [0.0, 0.167, 0.467, 0.6, 0.767, 1.0]
+    },
+    {
+      "name": "Guoba_Attack", "role": "attack", "duration": 1.5, "loop": false,
+      "intent": "Readable backward preparation, forward breath with a closed muzzle and hidden emission socket, restrained recoil, exact idle recovery. Fire events are presentation hooks, not damage logic.",
+      "keyposes": [
+        {"time": 0.0, "rotations": {}},
+        {"time": 0.233, "rotations": {"Spine": [-1.0, 0.0, 0.0], "Chest": [-2.0, 0.0, 0.0], "Head": [-4.0, 0.0, 0.0], "Ear.L": [0.0, 0.0, -1.6], "Ear.R": [0.0, 0.0, 1.6]}},
+        {"time": 0.48, "rotations": {"Spine": [1.8, 0.0, 0.0], "Chest": [4.0, 0.0, 0.0], "Head": [5.0, 0.0, 0.0], "Ear.L": [0.0, 0.0, 2.0], "Ear.R": [0.0, 0.0, -2.0]}},
+        {"time": 0.733, "rotations": {"Spine": [1.5, 0.0, 0.0], "Chest": [3.4, 0.0, 0.0], "Head": [4.4, 0.0, 0.0], "Ear.L": [0.0, 0.0, 1.1], "Ear.R": [0.0, 0.0, -1.1]}},
+        {"time": 0.95, "rotations": {"Spine": [1.8, 0.0, 0.0], "Chest": [3.9, 0.0, 0.0], "Head": [4.7, 0.0, 0.0], "Ear.L": [0.0, 0.0, 1.8], "Ear.R": [0.0, 0.0, -1.8]}},
+        {"time": 1.2, "rotations": {"Chest": [-0.8, 0.0, 0.0], "Head": [-1.2, 0.0, 0.0], "Ear.L": [0.0, 0.0, -0.8], "Ear.R": [0.0, 0.0, 0.8]}},
+        {"time": 1.5, "rotations": {}}
+      ],
+      "events": [{"name": "FireStart", "time": 0.48}, {"name": "FireEnd", "time": 0.95}],
+      "review_times": [0.0, 0.233, 0.48, 0.733, 0.95, 1.2, 1.5]
+    },
+    {
+      "name": "Guoba_Despawn", "role": "despawn", "duration": 0.6, "loop": false,
+      "intent": "Subtle lift and uniform shrink inside the planned disappearance effect. Never scale a bind matrix to zero.",
+      "keyposes": [
+        {"time": 0.0, "root_height": 0.0, "root_scale": 1.0, "rotations": {}},
+        {"time": 0.133, "root_height": 0.025, "root_scale": 1.0, "rotations": {"Head": [-2.0, 0.0, 0.0]}},
+        {"time": 0.333, "root_height": 0.15, "root_scale": 0.7, "rotations": {"Root": [-4.0, 0.0, 0.0], "Head": [-2.0, 0.0, 0.0], "Ear.L": [0.0, 0.0, -2.0], "Ear.R": [0.0, 0.0, 2.0]}},
+        {"time": 0.6, "root_height": 0.32, "root_scale": 0.08, "rotations": {"Root": [-6.0, 0.0, 0.0], "Head": [-2.0, 0.0, 0.0]}}
+      ],
+      "events": [{"name": "Hide", "time": 0.6}],
+      "review_times": [0.0, 0.133, 0.333, 0.6]
+    }
+  ],
+  "test_plan": [
+    {"test": "Idle seam", "pass": "Frame 1 and 61 poses match within 1e-6; playback has no visible jump", "adjust_if_failed": "Match endpoints and periodic tangent before increasing amplitude"},
+    {"test": "Land contact", "pass": "Feet remain on or above the review floor after landing; no root tilt at contact", "adjust_if_failed": "Correct root height to actual evaluated bounds; reduce compression if it changes contact readability"},
+    {"test": "Attack readability", "pass": "At 160-pixel character height, backward anticipation is visible before FireStart; forward aim persists until FireEnd", "adjust_if_failed": "Lengthen anticipation by 2 frames or raise Chest lean by 1 degree, then recheck contact"},
+    {"test": "Grip and silhouette", "pass": "Hands remain at the pepper and no arm, foot or belly folds invert across all sampled frames", "adjust_if_failed": "Correct skin weights first; reduce local spine/head angles before adding more motion"},
+    {"test": "Export event timing", "pass": "Unity import preserves exact FireStart 0.48 s and FireEnd 0.95 s metadata; no damage or VFX receiver is required by this asset", "adjust_if_failed": "Read events from seconds in this configuration, not rounded Blender marker frames"}
+  ],
+  "integration_scope": {"gameplay_state_machine": false, "damage_logic": false, "audio": false, "vfx": false, "presentation_animation_only": true, "in_place_x_y": true}
+}

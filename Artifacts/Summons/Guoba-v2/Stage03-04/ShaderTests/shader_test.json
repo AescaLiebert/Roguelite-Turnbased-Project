@@ -1,0 +1,88 @@
+{
+  "generator": "GuobaV2_Stage04_ProceduralPreview",
+  "blender_version": "5.1.1",
+  "pose": "neutral",
+  "engine": "BLENDER_EEVEE",
+  "shader_config_sha256": "84b0ef871b2b5b2fd8b6d9c20b0935ebe2eea627aa8936eb70712b97a3693d18",
+  "shared_group": "GuobaV2_Preview_WhiteDiffuse_Toon_7573fc0e",
+  "materials": [
+    "chili",
+    "gold",
+    "head",
+    "muzzle",
+    "tail",
+    "torso"
+  ],
+  "assignments": [
+    {
+      "object": "Head_Test",
+      "slot_regions": [
+        "head"
+      ],
+      "polygon_indices_preserved": true
+    },
+    {
+      "object": "Torso_Test",
+      "slot_regions": [
+        "torso"
+      ],
+      "polygon_indices_preserved": true
+    },
+    {
+      "object": "Gold_Test",
+      "slot_regions": [
+        "gold"
+      ],
+      "polygon_indices_preserved": true
+    },
+    {
+      "object": "Cream_Test",
+      "slot_regions": [
+        "muzzle"
+      ],
+      "polygon_indices_preserved": true
+    },
+    {
+      "object": "Cocoa_Test",
+      "slot_regions": [
+        "tail"
+      ],
+      "polygon_indices_preserved": true
+    },
+    {
+      "object": "Chili_Test",
+      "slot_regions": [
+        "chili"
+      ],
+      "polygon_indices_preserved": true
+    }
+  ],
+  "coordinates": "root-local: -Y front, +Z up; anatomy anchors remain attached under root normalization",
+  "palette_storage": "sRGB config decoded once to scene-linear node colours; scalar masks contain non-colour data",
+  "scope": "Procedural colour/lighting proof only. No final painted textures, UVs, Unity shader, outline, rig or animation.",
+  "approximation": "Authored interpretation of the supplied Guoba references; not verified original Genshin shader internals.",
+  "display_mode": "toon",
+  "image_textures_created": 0,
+  "outline_shells_created": 0,
+  "group_inputs": [
+    "Lit Color",
+    "Shadow Color",
+    "Show Base",
+    "Clay Override",
+    "Clay Color",
+    "Clay Shadow Color"
+  ],
+  "node_counts": {
+    "head": 133,
+    "torso": 24,
+    "gold": 3,
+    "muzzle": 3,
+    "tail": 3,
+    "chili": 16
+  },
+  "renders": [
+    "shader_spheres_toon.png",
+    "shader_spheres_base.png",
+    "shader_spheres_clay.png"
+  ]
+}

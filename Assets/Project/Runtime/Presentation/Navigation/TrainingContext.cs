@@ -12,11 +12,14 @@ namespace FightingAllstar.Presentation.Navigation
         private static CharacterDefinition _player, _dummy;
         private static int _tier;
         private static int _playerLevel = 1;
+        public static BattleModeMask PassiveMode { get; private set; } = BattleModeMask.PvE;
         public static bool IsReady => _player != null && _dummy != null;
 
-        public static void Prepare(CharacterObject character, int tier)
+        public static void Prepare(CharacterObject character, int tier, BattleModeMask passiveMode = BattleModeMask.PvE)
         {
             Clear();
+            if (passiveMode != BattleModeMask.PvE && passiveMode != BattleModeMask.PvP)
+                throw new ArgumentOutOfRangeException(nameof(passiveMode), "Training passive mode must be PvE or PvP.");
             if (character == null || !character.RuntimeReady) throw new InvalidOperationException("This fighter is not ready for battle.");
             var dummy = CharacterObjectRegistrySO.LoadAll().FirstOrDefault(c => c != null && c.DefinitionId == "fighter.kyo98" && c.RuntimeReady);
             if (dummy == null) throw new InvalidOperationException("Training needs a runtime-ready Kyo98 in the character registry.");
@@ -41,6 +44,7 @@ namespace FightingAllstar.Presentation.Navigation
             _player.BaseStats = ArtifactRules.ApplyStats(levelStats, _player.ArtifactLoadout);
             _dummy = dummyDefinition;
             _tier = Math.Max(0, Math.Min(playerDefinition.UltimateTiers.Max(t => t.Tier), tier));
+            PassiveMode = passiveMode;
         }
 
         public static bool TryCreateEncounter(out EncounterProjection encounter, out ulong seed)
@@ -62,6 +66,6 @@ namespace FightingAllstar.Presentation.Navigation
                 FormationSlot = 0, IsReserve = false };
         }
 
-        public static void Clear() { _player = null; _dummy = null; _tier = 0; _playerLevel = 1; }
+        public static void Clear() { _player = null; _dummy = null; _tier = 0; _playerLevel = 1; PassiveMode = BattleModeMask.PvE; }
     }
 }

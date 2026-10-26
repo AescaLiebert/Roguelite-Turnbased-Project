@@ -21,8 +21,8 @@ namespace FightingAllstar.Core.Combat.AI
                 if (first.CardId == second.CardId || !TryEffect(first, out var setup) || !TryEffect(second, out var trigger) ||
                     !CanPrepare(setup, state.ElementalRules) ||
                     trigger.DamageElement == ElementId.None && trigger.ElementalApplication?.IsConfigured != true) continue;
-                foreach (var firstTarget in Targets(first, situation))
-                foreach (var secondTarget in Targets(second, situation))
+                foreach (var firstTarget in Targets(first, situation, state))
+                foreach (var secondTarget in Targets(second, situation, state))
                 {
                     if (++checks > MaximumPairChecks) return Best(ranked, maximum);
                     var draft = new PlanDraft(state);
@@ -49,14 +49,14 @@ namespace FightingAllstar.Core.Combat.AI
         private static bool CanPrepare(EffectDefinition effect, ElementalRuleSet rules) =>
             effect.Kind == EffectKind.Damage && (effect.ElementalApplication?.IsConfigured == true || effect.DamageElement != ElementId.None);
 
-        private static IEnumerable<string> Targets(CardOption card, BattleSituation situation)
+        private static IEnumerable<string> Targets(CardOption card, BattleSituation situation, BattleState state)
         {
             if (card.TargetScope == EffectTargetScope.Self) return new[] { card.Owner.Id };
             if (card.TargetScope == EffectTargetScope.AllAllies) return situation.OwnFighters.Take(1).Select(f => f.FighterId);
             if (card.TargetScope == EffectTargetScope.SelectedAlly) return situation.OwnFighters.Select(f => f.FighterId);
             if (card.TargetScope == EffectTargetScope.AllEnemies) return situation.PlayerFighters.Take(1).Select(f => f.FighterId);
-            var taunts = situation.PlayerFighters.Where(f => f.HasTaunt).ToList();
-            return (taunts.Count > 0 ? taunts : situation.PlayerFighters).Select(f => f.FighterId);
+            var taunts = situation.PlayerFighters.Where(f => f.IsActiveTaunt).ToList();
+            return (!CardTargetingSystem.IgnoresTaunt(state, card.Owner, card.Card) && taunts.Count > 0 ? taunts : situation.PlayerFighters).Select(f => f.FighterId);
         }
     }
 }

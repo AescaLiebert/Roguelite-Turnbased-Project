@@ -1,0 +1,634 @@
+{
+  "created_utc": "2026-10-23T07:16:22.772193+00:00",
+  "blend": "E:\\Program Files\\Unity\\RogueliteTurnbasedProject\\ArtSource\\Summons\\Guoba-v2\\guoba_blockout.blend",
+  "blend_sha256_before": "ee667abc84052467c5eb02df492bddc5ac0f4a9d39dd3d44968e53fcad2ca249",
+  "config_sha256": "a8351c49fc231d8a1dda7c48f690bd33e88a1154f3e4e1677f34fcf6839fd566",
+  "config_match": true,
+  "builder_report_hash_match": true,
+  "blender": "5.1.1",
+  "scene_count": 2,
+  "armatures": 0,
+  "actions": 0,
+  "material_image_nodes": 0,
+  "images": [
+    {
+      "name": "01_seated_color.png",
+      "packed": true,
+      "reference_only": true,
+      "filepath": "//references\\originals\\01_seated_color.png"
+    },
+    {
+      "name": "02_fanart_turnaround.png",
+      "packed": true,
+      "reference_only": true,
+      "filepath": "//references\\originals\\02_fanart_turnaround.png"
+    }
+  ],
+  "scenes": [
+    {
+      "scene": "GuobaV2_Neutral_Clay",
+      "pose": "neutral",
+      "actual_world_bounds_m": {
+        "min": [
+          -0.6589835286140442,
+          -0.40984347462654114,
+          0.0
+        ],
+        "max": [
+          0.6589835286140442,
+          0.4369896352291107,
+          1.7999999523162842
+        ]
+      },
+      "actual_height_m": 1.7999999523162842,
+      "ground_pass": true,
+      "visible_triangles": 117408,
+      "triangle_budget_pass": true,
+      "meshes": [
+        {
+          "name": "Head_Broad_Cheek_Cage",
+          "triangles": 10752,
+          "non_manifold_edges": 0,
+          "boundary_edges": 0,
+          "non_contiguous_edges": 0,
+          "zero_area_faces": 0,
+          "signed_local_volume": 0.5087106940473479,
+          "finite_vertices": true,
+          "pass": true
+        },
+        {
+          "name": "Torso_Pear_Belly_Cage",
+          "triangles": 10752,
+          "non_manifold_edges": 0,
+          "boundary_edges": 0,
+          "non_contiguous_edges": 0,
+          "zero_area_faces": 0,
+          "signed_local_volume": 0.526173418239615,
+          "finite_vertices": true,
+          "pass": true
+        },
+        {
+          "name": "Muzzle_Shallow_Lobed_Pad",
+          "triangles": 8832,
+          "non_manifold_edges": 0,
+          "boundary_edges": 0,
+          "non_contiguous_edges": 0,
+          "zero_area_faces": 0,
+          "signed_local_volume": 0.01227932823246723,
+          "finite_vertices": true,
+          "pass": true
+        },
+        {
+          "name": "Nose_Small_Rounded_Triangle",
+          "triangles": 2208,
+          "non_manifold_edges": 0,
+          "boundary_edges": 0,
+          "non_contiguous_edges": 0,
+          "zero_area_faces": 0,
+          "signed_local_volume": 0.00011813445966935024,
+          "finite_vertices": true,
+          "pass": true
+        },
+        {
+          "name": "Ear_Shallow_Disc.L",
+          "triangles": 8832,
+          "non_manifold_edges": 0,
+          "boundary_edges": 0,
+          "non_contiguous_edges": 0,
+          "zero_area_faces": 0,
+          "signed_local_volume": 0.010993976088868037,
+          "finite_vertices": true,
+          "pass": true
+        },
+        {
+          "name": "Arm_Tapered_Volume.L",
+          "triangles": 5760,
+          "non_manifold_edges": 0,
+          "boundary_edges": 0,
+          "non_contiguous_edges": 0,
+          "zero_area_faces": 0,
+          "signed_local_volume": 0.03560216695938453,
+          "finite_vertices": true,
+          "pass": true
+        },
+        {
+          "name": "Hand_Palm_Blockout.L",
+          "triangles": 8832,
+          "non_manifold_edges": 0,
+          "boundary_edges": 0,
+          "non_contiguous_edges": 0,
+          "zero_area_faces": 0,
+          "signed_local_volume": 0.011749183764568596,
+          "finite_vertices": true,
+          "pass": true
+        },
+        {
+          "name": "Leg_Short_Stub.L",
+          "triangles": 5760,
+          "non_manifold_edges": 0,
+          "boundary_edges": 0,
+          "non_contiguous_edges": 0,
+          "zero_area_faces": 0,
+          "signed_local_volume": 0.022395469851728265,
+          "finite_vertices": true,
+          "pass": true
+        },
+        {
+          "name": "Foot_Flat_Sole_Rounded_Toe.L",
+          "triangles": 8832,
+          "non_manifold_edges": 0,
+          "boundary_edges": 0,
+          "non_contiguous_edges": 0,
+          "zero_area_faces": 0,
+          "signed_local_volume": 0.04498088089954336,
+          "finite_vertices": true,
+          "pass": true
+        },
+        {
+          "name": "Ear_Shallow_Disc.R",
+          "triangles": 8832,
+          "non_manifold_edges": 0,
+          "boundary_edges": 0,
+          "non_contiguous_edges": 0,
+          "zero_area_faces": 0,
+          "signed_local_volume": 0.010993976088868037,
+          "finite_vertices": true,
+          "pass": true
+        },
+        {
+          "name": "Arm_Tapered_Volume.R",
+          "triangles": 5760,
+          "non_manifold_edges": 0,
+          "boundary_edges": 0,
+          "non_contiguous_edges": 0,
+          "zero_area_faces": 0,
+          "signed_local_volume": 0.03560216695938453,
+          "finite_vertices": true,
+          "pass": true
+        },
+        {
+          "name": "Hand_Palm_Blockout.R",
+          "triangles": 8832,
+          "non_manifold_edges": 0,
+          "boundary_edges": 0,
+          "non_contiguous_edges": 0,
+          "zero_area_faces": 0,
+          "signed_local_volume": 0.011749183764568596,
+          "finite_vertices": true,
+          "pass": true
+        },
+        {
+          "name": "Leg_Short_Stub.R",
+          "triangles": 5760,
+          "non_manifold_edges": 0,
+          "boundary_edges": 0,
+          "non_contiguous_edges": 0,
+          "zero_area_faces": 0,
+          "signed_local_volume": 0.022395469851728265,
+          "finite_vertices": true,
+          "pass": true
+        },
+        {
+          "name": "Foot_Flat_Sole_Rounded_Toe.R",
+          "triangles": 8832,
+          "non_manifold_edges": 0,
+          "boundary_edges": 0,
+          "non_contiguous_edges": 0,
+          "zero_area_faces": 0,
+          "signed_local_volume": 0.04498088089954336,
+          "finite_vertices": true,
+          "pass": true
+        },
+        {
+          "name": "Tail_Low_Pelvis_Nub",
+          "triangles": 8832,
+          "non_manifold_edges": 0,
+          "boundary_edges": 0,
+          "non_contiguous_edges": 0,
+          "zero_area_faces": 0,
+          "signed_local_volume": 0.010820455065035695,
+          "finite_vertices": true,
+          "pass": true
+        },
+        {
+          "name": "Chili_Pepper_Blockout",
+          "triangles": 524,
+          "non_manifold_edges": 0,
+          "boundary_edges": 0,
+          "non_contiguous_edges": 0,
+          "zero_area_faces": 0,
+          "signed_local_volume": 0.04158242546561696,
+          "finite_vertices": true,
+          "pass": true
+        },
+        {
+          "name": "Chili_Stem_Blockout",
+          "triangles": 336,
+          "non_manifold_edges": 0,
+          "boundary_edges": 0,
+          "non_contiguous_edges": 0,
+          "zero_area_faces": 0,
+          "signed_local_volume": 0.0004924932836828603,
+          "finite_vertices": true,
+          "pass": true
+        }
+      ],
+      "guides": [
+        {
+          "name": "GUIDE_Eye_Placement.L",
+          "points": 64,
+          "projection_misses": 0,
+          "buried_points": 0,
+          "front_gap_range_m": [
+            0.006427258253097534,
+            0.006887376308441162
+          ],
+          "pass": true
+        },
+        {
+          "name": "GUIDE_Mask_Boundary.L",
+          "points": 64,
+          "projection_misses": 0,
+          "buried_points": 0,
+          "front_gap_range_m": [
+            0.006375670433044434,
+            0.007508575916290283
+          ],
+          "pass": true
+        },
+        {
+          "name": "GUIDE_Eye_Placement.R",
+          "points": 64,
+          "projection_misses": 0,
+          "buried_points": 0,
+          "front_gap_range_m": [
+            0.006427556276321411,
+            0.006887495517730713
+          ],
+          "pass": true
+        },
+        {
+          "name": "GUIDE_Mask_Boundary.R",
+          "points": 64,
+          "projection_misses": 0,
+          "buried_points": 0,
+          "front_gap_range_m": [
+            0.006375789642333984,
+            0.0075102150440216064
+          ],
+          "pass": true
+        },
+        {
+          "name": "GUIDE_Forehead_Marking",
+          "points": 64,
+          "projection_misses": 0,
+          "buried_points": 0,
+          "front_gap_range_m": [
+            0.006470620632171631,
+            0.007846295833587646
+          ],
+          "pass": true
+        }
+      ],
+      "height_pass": true,
+      "pass": true
+    },
+    {
+      "scene": "GuobaV2_Seated_Clay",
+      "pose": "seated",
+      "actual_world_bounds_m": {
+        "min": [
+          -0.5150461196899414,
+          -0.5184807181358337,
+          0.0
+        ],
+        "max": [
+          0.5150461196899414,
+          0.4369896352291107,
+          1.542210340499878
+        ]
+      },
+      "actual_height_m": 1.542210340499878,
+      "ground_pass": true,
+      "visible_triangles": 126912,
+      "triangle_budget_pass": true,
+      "meshes": [
+        {
+          "name": "Head_Broad_Cheek_Cage.001",
+          "triangles": 10752,
+          "non_manifold_edges": 0,
+          "boundary_edges": 0,
+          "non_contiguous_edges": 0,
+          "zero_area_faces": 0,
+          "signed_local_volume": 0.5087106940473479,
+          "finite_vertices": true,
+          "pass": true
+        },
+        {
+          "name": "Torso_Pear_Belly_Cage.001",
+          "triangles": 10752,
+          "non_manifold_edges": 0,
+          "boundary_edges": 0,
+          "non_contiguous_edges": 0,
+          "zero_area_faces": 0,
+          "signed_local_volume": 0.4946049906037887,
+          "finite_vertices": true,
+          "pass": true
+        },
+        {
+          "name": "Muzzle_Shallow_Lobed_Pad.001",
+          "triangles": 8832,
+          "non_manifold_edges": 0,
+          "boundary_edges": 0,
+          "non_contiguous_edges": 0,
+          "zero_area_faces": 0,
+          "signed_local_volume": 0.01227932823246723,
+          "finite_vertices": true,
+          "pass": true
+        },
+        {
+          "name": "Nose_Small_Rounded_Triangle.001",
+          "triangles": 2208,
+          "non_manifold_edges": 0,
+          "boundary_edges": 0,
+          "non_contiguous_edges": 0,
+          "zero_area_faces": 0,
+          "signed_local_volume": 0.00011813445966935024,
+          "finite_vertices": true,
+          "pass": true
+        },
+        {
+          "name": "Ear_Shallow_Disc.L.001",
+          "triangles": 8832,
+          "non_manifold_edges": 0,
+          "boundary_edges": 0,
+          "non_contiguous_edges": 0,
+          "zero_area_faces": 0,
+          "signed_local_volume": 0.010993976088868037,
+          "finite_vertices": true,
+          "pass": true
+        },
+        {
+          "name": "Arm_Tapered_Volume.L.001",
+          "triangles": 5760,
+          "non_manifold_edges": 0,
+          "boundary_edges": 0,
+          "non_contiguous_edges": 0,
+          "zero_area_faces": 0,
+          "signed_local_volume": 0.027052136664972772,
+          "finite_vertices": true,
+          "pass": true
+        },
+        {
+          "name": "Hand_Palm_Blockout.L.001",
+          "triangles": 8832,
+          "non_manifold_edges": 0,
+          "boundary_edges": 0,
+          "non_contiguous_edges": 0,
+          "zero_area_faces": 0,
+          "signed_local_volume": 0.011749183764568596,
+          "finite_vertices": true,
+          "pass": true
+        },
+        {
+          "name": "Leg_Short_Stub.L.001",
+          "triangles": 5760,
+          "non_manifold_edges": 0,
+          "boundary_edges": 0,
+          "non_contiguous_edges": 0,
+          "zero_area_faces": 0,
+          "signed_local_volume": 0.022359011439345516,
+          "finite_vertices": true,
+          "pass": true
+        },
+        {
+          "name": "Foot_Flat_Sole_Rounded_Toe.L.001",
+          "triangles": 8832,
+          "non_manifold_edges": 0,
+          "boundary_edges": 0,
+          "non_contiguous_edges": 0,
+          "zero_area_faces": 0,
+          "signed_local_volume": 0.04498088089954336,
+          "finite_vertices": true,
+          "pass": true
+        },
+        {
+          "name": "Ear_Shallow_Disc.R.001",
+          "triangles": 8832,
+          "non_manifold_edges": 0,
+          "boundary_edges": 0,
+          "non_contiguous_edges": 0,
+          "zero_area_faces": 0,
+          "signed_local_volume": 0.010993976088868037,
+          "finite_vertices": true,
+          "pass": true
+        },
+        {
+          "name": "Arm_Tapered_Volume.R.001",
+          "triangles": 5760,
+          "non_manifold_edges": 0,
+          "boundary_edges": 0,
+          "non_contiguous_edges": 0,
+          "zero_area_faces": 0,
+          "signed_local_volume": 0.027052136664972772,
+          "finite_vertices": true,
+          "pass": true
+        },
+        {
+          "name": "Hand_Palm_Blockout.R.001",
+          "triangles": 8832,
+          "non_manifold_edges": 0,
+          "boundary_edges": 0,
+          "non_contiguous_edges": 0,
+          "zero_area_faces": 0,
+          "signed_local_volume": 0.011749183764568596,
+          "finite_vertices": true,
+          "pass": true
+        },
+        {
+          "name": "Leg_Short_Stub.R.001",
+          "triangles": 5760,
+          "non_manifold_edges": 0,
+          "boundary_edges": 0,
+          "non_contiguous_edges": 0,
+          "zero_area_faces": 0,
+          "signed_local_volume": 0.022359011439345516,
+          "finite_vertices": true,
+          "pass": true
+        },
+        {
+          "name": "Foot_Flat_Sole_Rounded_Toe.R.001",
+          "triangles": 8832,
+          "non_manifold_edges": 0,
+          "boundary_edges": 0,
+          "non_contiguous_edges": 0,
+          "zero_area_faces": 0,
+          "signed_local_volume": 0.04498088089954336,
+          "finite_vertices": true,
+          "pass": true
+        },
+        {
+          "name": "Tail_Low_Pelvis_Nub.001",
+          "triangles": 8832,
+          "non_manifold_edges": 0,
+          "boundary_edges": 0,
+          "non_contiguous_edges": 0,
+          "zero_area_faces": 0,
+          "signed_local_volume": 0.010820455065035695,
+          "finite_vertices": true,
+          "pass": true
+        },
+        {
+          "name": "Chili_Pepper_Blockout.001",
+          "triangles": 8064,
+          "non_manifold_edges": 0,
+          "boundary_edges": 0,
+          "non_contiguous_edges": 0,
+          "zero_area_faces": 0,
+          "signed_local_volume": 0.04001611721034707,
+          "finite_vertices": true,
+          "pass": true
+        },
+        {
+          "name": "Chili_Stem_Blockout.001",
+          "triangles": 1440,
+          "non_manifold_edges": 0,
+          "boundary_edges": 0,
+          "non_contiguous_edges": 0,
+          "zero_area_faces": 0,
+          "signed_local_volume": 0.00045219960229557043,
+          "finite_vertices": true,
+          "pass": true
+        }
+      ],
+      "guides": [
+        {
+          "name": "GUIDE_Eye_Placement.L.001",
+          "points": 64,
+          "projection_misses": 0,
+          "buried_points": 0,
+          "front_gap_range_m": [
+            0.00642704963684082,
+            0.00688701868057251
+          ],
+          "pass": true
+        },
+        {
+          "name": "GUIDE_Mask_Boundary.L.001",
+          "points": 64,
+          "projection_misses": 0,
+          "buried_points": 0,
+          "front_gap_range_m": [
+            0.006375670433044434,
+            0.007508575916290283
+          ],
+          "pass": true
+        },
+        {
+          "name": "GUIDE_Eye_Placement.R.001",
+          "points": 64,
+          "projection_misses": 0,
+          "buried_points": 0,
+          "front_gap_range_m": [
+            0.00642731785774231,
+            0.006887674331665039
+          ],
+          "pass": true
+        },
+        {
+          "name": "GUIDE_Mask_Boundary.R.001",
+          "points": 64,
+          "projection_misses": 0,
+          "buried_points": 0,
+          "front_gap_range_m": [
+            0.006375789642333984,
+            0.0075102150440216064
+          ],
+          "pass": true
+        },
+        {
+          "name": "GUIDE_Forehead_Marking.001",
+          "points": 64,
+          "projection_misses": 0,
+          "buried_points": 0,
+          "front_gap_range_m": [
+            0.006470620632171631,
+            0.00784611701965332
+          ],
+          "pass": true
+        }
+      ],
+      "height_pass": true,
+      "pass": true
+    }
+  ],
+  "blend_sha256_after": "ee667abc84052467c5eb02df492bddc5ac0f4a9d39dd3d44968e53fcad2ca249",
+  "blend_untouched": true,
+  "parameter_sensitivity": [
+    {
+      "parameter": "head_width",
+      "input_factor": 1.1,
+      "measured_object": "Head_Broad_Cheek_Cage",
+      "measurement": "local cage extent",
+      "axis": 0,
+      "baseline_extent": 1.1627999544143677,
+      "changed_extent": 1.2790800333023071,
+      "raw_extent_ratio": 1.100000071763421,
+      "fixed_cap_extension_removed": 0.0,
+      "intended_baseline_extent": 1.1627999544143677,
+      "intended_changed_extent": 1.2790800333023071,
+      "adjusted_metric_ratio": 1.100000071763421,
+      "metric_note": "Arm segment metric excludes fixed .002 pole extension at each end; other dimensions use their raw cage extent",
+      "pass": true
+    },
+    {
+      "parameter": "belly_fullness",
+      "input_factor": 1.1,
+      "measured_object": "Torso_Pear_Belly_Cage",
+      "measurement": "local cage extent",
+      "axis": 0,
+      "baseline_extent": 1.121999979019165,
+      "changed_extent": 1.2342000007629395,
+      "raw_extent_ratio": 1.100000021249428,
+      "fixed_cap_extension_removed": 0.0,
+      "intended_baseline_extent": 1.121999979019165,
+      "intended_changed_extent": 1.2342000007629395,
+      "adjusted_metric_ratio": 1.100000021249428,
+      "metric_note": "Arm segment metric excludes fixed .002 pole extension at each end; other dimensions use their raw cage extent",
+      "pass": true
+    },
+    {
+      "parameter": "arm_length",
+      "input_factor": 1.1,
+      "measured_object": "Arm_Tapered_Volume.L",
+      "measurement": "local cage extent",
+      "axis": 2,
+      "baseline_extent": 0.7300000190734863,
+      "changed_extent": 0.8026000261306763,
+      "raw_extent_ratio": 1.0994520618634143,
+      "fixed_cap_extension_removed": 0.004,
+      "intended_baseline_extent": 0.7260000190734863,
+      "intended_changed_extent": 0.7986000261306763,
+      "adjusted_metric_ratio": 1.1000000070934453,
+      "metric_note": "Arm segment metric excludes fixed .002 pole extension at each end; other dimensions use their raw cage extent",
+      "pass": true
+    },
+    {
+      "parameter": "foot_length",
+      "input_factor": 1.1,
+      "measured_object": "Foot_Flat_Sole_Rounded_Toe.L",
+      "measurement": "local cage extent",
+      "axis": 1,
+      "baseline_extent": 0.5799999833106995,
+      "changed_extent": 0.6380000114440918,
+      "raw_extent_ratio": 1.100000051383316,
+      "fixed_cap_extension_removed": 0.0,
+      "intended_baseline_extent": 0.5799999833106995,
+      "intended_changed_extent": 0.6380000114440918,
+      "adjusted_metric_ratio": 1.100000051383316,
+      "metric_note": "Arm segment metric excludes fixed .002 pole extension at each end; other dimensions use their raw cage extent",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

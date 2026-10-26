@@ -10,6 +10,11 @@ namespace FightingAllstar.Core.Combat
             ElementalContactCommit contact, ElementalActionContext context, List<FighterState> pendingDefeats)
         {
             var id = contact.Decision?.Reaction.Id ?? ElementalReactionId.None;
+            if (contact.Decision?.Reaction.AfterActionBarrier != null)
+            {
+                QueueReactionBarrier(state, source, card, contact);
+                return;
+            }
             if (context.DeferOutputs && IsFinalElementalOutput(id))
             {
                 if (!context.FinalOutputs.Contains(contact)) context.FinalOutputs.Add(contact);
@@ -34,10 +39,6 @@ namespace FightingAllstar.Core.Combat
                 case ElementalReactionId.Burning:
                     ApplyElementalReactionStatus(state, source, contact.Target, card, contact, ElementalReactionId.Burning);
                     break;
-                case ElementalReactionId.Crystallize:
-                    ApplyReactionStatus(state, source, source, card, contact, "status.reaction.crystallize",
-                        (int)Math.Min(int.MaxValue, (long)contact.HealthDamage + contact.ShieldDamage));
-                    break;
                 case ElementalReactionId.Superconduct:
                     foreach (var recipient in state.Team(contact.Target.Side).LivingActive())
                     {
@@ -48,7 +49,7 @@ namespace FightingAllstar.Core.Combat
                         policy.CannotCrit = policy.CannotBlock = true;
                         policy.DamageCap = state.ElementalRules.ReactionDamageCap;
                         ElementalReactionRules.ApplyElementPolicy(policy, ElementId.Cryo, source, recipient, state.ElementalRules);
-                        ElementalReactionRules.ApplyOwnReactionBonus(policy, source, context.CadenceDotBp);
+                        ApplyCadenceReactionBonuses(policy, source, context);
                         var damage = DamageResolver.Resolve(new DamagePacket { BaseAmount = ElementalReactionRules.LevelDamage(source, state.ElementalRules),
                             CoefficientBp = contact.Decision.Reaction.AttackCoefficientBp, Policy = policy },
                             StatusSystem.GetEffectiveStats(source), StatusSystem.GetEffectiveStats(recipient),
@@ -94,7 +95,7 @@ namespace FightingAllstar.Core.Combat
             policy.CannotCrit = policy.CannotBlock = true;
             policy.DamageCap = state.ElementalRules.ReactionDamageCap;
             ElementalReactionRules.ApplyElementPolicy(policy, reaction.OutputElement, source, target, state.ElementalRules);
-            ElementalReactionRules.ApplyOwnReactionBonus(policy, source, context.CadenceDotBp);
+            ApplyCadenceReactionBonuses(policy, source, context);
             var damage = DamageResolver.Resolve(new DamagePacket {
                 BaseAmount = ElementalReactionRules.LevelDamage(source, state.ElementalRules),
                 CoefficientBp = reaction.AttackCoefficientBp, Policy = policy },
@@ -174,17 +175,22 @@ namespace FightingAllstar.Core.Combat
         }
 
         private static bool ApplyReactionStatus(BattleState state, FighterState source, FighterState target,
-            CardState card, ElementalContactCommit contact, string recipeId, int? barrierDamageBasis = null)
+            CardState card, ElementalContactCommit contact, string recipeId) =>
+            ApplyReactionStatus(state, source, target, card, contact, GenshinStatusRecipes.CreateOutputs().Find(r => r.Id == recipeId));
+
+        private static bool ApplyReactionStatus(BattleState state, FighterState source, FighterState target,
+            CardState card, ElementalContactCommit contact, StatusRecipeDefinition recipe, long resolvedDamage = 0)
         {
             if (target.Health <= 0) return false;
-            var recipe = GenshinStatusRecipes.CreateOutputs().Find(r => r.Id == recipeId);
             if (recipe == null) return false;
+            var recipeId = recipe.Id;
             var order = state.Events.Count + 1;
             var shieldBefore = target.Shield;
+            var sourceStats = StatusSystem.GetEffectiveStats(source);
             var result = StatusSystem.Apply(target, source.Id, source.Side, recipe, "reaction:" + order,
-                card.Id, order, new StatusSnapshot { SourceAttack = barrierDamageBasis ?? contact.SourceAttack,
+                card.Id, order, new StatusSnapshot { SourceAttack = sourceStats.Attack, ResolvedDamage = resolvedDamage,
                     FixedAmount = recipeId == "status.reaction.charged" ? ElementalReactionRules.LevelDamage(source, state.ElementalRules) : 0,
-                    SourceMaxHealth = StatusSystem.GetEffectiveStats(source).MaxHealth,
+                    SourceDefense = sourceStats.Defense, SourceMaxHealth = sourceStats.MaxHealth, SourceStats = sourceStats,
                     TriggeringHealthDamage = contact.HealthDamage },
                 skipNextDurationClock: target.Side == state.ActingSide);
             if (!result.Accepted)

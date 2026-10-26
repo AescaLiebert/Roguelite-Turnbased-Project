@@ -1,0 +1,1 @@
+PASS: 19 saved Fischl Overload/Oz assertions through the normal battle controller (ResolvingSummon -> Acting -> visible lightning + Electro aura -> Idle, including nested Oz attack).

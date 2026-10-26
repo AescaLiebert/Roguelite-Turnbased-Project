@@ -1,0 +1,17 @@
+# General FCT vertical stacks
+
+General FCT uses compact absolute Y offsets per affected fighter. Results append in arrival order, oldest above newest, without recycling a four-lane position. Damage, additional/final-hit packets, DOT, healing, counters and status captions all use the same placement path. Rows retain their current text styling, kicker, affinity arrow, font, rise, pop, fade and lifetime. Number positions determine the stack: there is no flex column or reserved full line boxes and scale pops. Kickers add only their measured extra height. Genshin FCT retains its existing placement and animation.
+
+The first impact anchors each stack. Follow-up packets do not reproject older rows during camera shake or actor movement. Panel resizing scales the original anchor. Stacks grow upward and shift down when needed to keep their upper rows visible. Expiry releases individual rows; an empty stack removes its container. Skip/disable cleanup also returns rows to the pool and clears layout overrides before reuse.
+
+Opponent health fills use reference-inspired purple `#C149E8`, configurable on `CoreFighterHud`. Player HP keeps its authored fill color. The level/attribute, shield and power-gauge visuals are independent.
+
+Starting values: General Stack Line Height = 0.72 of adjacent text size, General Stack Spacing = 0 additional panel pixels in `Resources/UI/FloatingCombatTextSettings`. This replaces the previous loose full-row layout following user feedback. Validate a six-packet burst including critical and blocked kickers, arrows and a heal, followed by DOT/additional damage on the last hit. Pass: numbers form a compact readable cascade with a shared center; kickers remain readable and brief scale pops may overlap adjacent rows. A second target must have an independent stack. Increase line height if settled numbers obscure each other; decrease it if the stack feels too loose. Extremely tall bursts can exceed the viewport; no results are silently dropped or delayed to fit.
+
+Clarity improves through ordered results and team-colored HP; satisfaction comes from seeing the final-hit follow-ups together. Response, motivation and game identity retain their authored combat behavior, clocks and feedback. No player state transition, combat amount or attack animation sequence changes.
+
+Validation on 2026-10-25: Unity compiled the change. All 17 `FloatingCombatTextPoolTests` methods passed when invoked directly in the editor; the MCP test-runner job timed out before initialization. Coverage includes more than four mixed styles, target isolation, stable impact anchors, release/reuse into Genshin FCT, skip-style layer cleanup, and team color persistence across health updates. An offscreen UI Toolkit render verified six distinct mixed rows with no overlap (`Artifacts/GeneralFct/general-stack-offscreen.png`).
+
+Compact-offset revision: Unity compiled without errors and the same 17 checks passed directly in the editor. The new offscreen render (`Artifacts/GeneralFct/general-stack-compact.png`) shows the six mixed results occupying about 260 panel pixels vertically, compared with about 403 pixels in the earlier fixture. Crit/block kickers remain visible without reserving the old full-row/pop padding.
+
+Remaining manual feel checks: play an actual multi-hit skill with final-hit additional damage/DOT, compare Genshin and General sources, test simultaneous AOE and counter/heal feedback, then skip during playback. Confirm the stack stays readable with the desired camera framing and that no rows remain after cleanup.

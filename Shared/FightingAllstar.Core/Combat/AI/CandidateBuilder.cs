@@ -101,7 +101,7 @@ namespace FightingAllstar.Core.Combat.AI
             var draft = new PlanDraft(state);
             var plan = new CandidatePlan { StrategyName = "StanceBreak", Description = $"Dispel stance on {stanceThreat.FighterId}" };
 
-            string targetId = ResolveTargetForCard(cancelCard.Card, cancelCard.Owner, stanceThreat.FighterId, situation);
+            string targetId = ResolveTargetForCard(cancelCard.Card, cancelCard.Owner, stanceThreat.FighterId, situation, draft);
             if (draft.QueuePlay(cancelCard.CardId, targetId, out _))
             {
                 plan.Actions.Add(new PlannedAction { CardId = cancelCard.CardId, TargetFighterId = targetId });
@@ -115,13 +115,13 @@ namespace FightingAllstar.Core.Combat.AI
             var ultCards = situation.OwnHand.Where(c => c.IsPlayable && c.IsUltimate).ToList();
             foreach (var ult in ultCards)
             {
-                var targetThreat = SelectOptimalTargetForAttack(situation);
+                var targetThreat = SelectOptimalTargetForAttack(situation, CardTargetingSystem.IgnoresTaunt(state, ult.Owner, ult.Card));
                 if (targetThreat == null) continue;
 
                 var draft = new PlanDraft(state);
                 var plan = new CandidatePlan { StrategyName = "UltimateRush", Description = $"Lead with ultimate from {ult.Owner?.Id}" };
 
-                string targetId = ResolveTargetForCard(ult.Card, ult.Owner, targetThreat.FighterId, situation);
+                string targetId = ResolveTargetForCard(ult.Card, ult.Owner, targetThreat.FighterId, situation, draft);
                 if (draft.QueuePlay(ult.CardId, targetId, out _))
                 {
                     plan.Actions.Add(new PlannedAction { CardId = ult.CardId, TargetFighterId = targetId });
@@ -180,7 +180,7 @@ namespace FightingAllstar.Core.Combat.AI
                     if (upgradedCard != null && plan.Actions.Count < budget)
                     {
                         var target = SelectOptimalTargetForAttack(situation);
-                        string targetId = ResolveTargetForCard(upgradedCard, draft.Preview.FindFighter(upgradedCard.OwnerFighterId), target?.FighterId, situation);
+                        string targetId = ResolveTargetForCard(upgradedCard, draft.Preview.FindFighter(upgradedCard.OwnerFighterId), target?.FighterId, situation, draft);
                         if (draft.QueuePlay(upgradedCard.Id, targetId, out _))
                         {
                             plan.Actions.Add(new PlannedAction { CardId = upgradedCard.Id, TargetFighterId = targetId });
@@ -233,7 +233,7 @@ namespace FightingAllstar.Core.Combat.AI
                 var draft = new PlanDraft(state);
                 var plan = new CandidatePlan { StrategyName = "DebuffSetup", Description = "Apply debuff before striking" };
 
-                string targetId = ResolveTargetForCard(debuff.Card, debuff.Owner, primaryEnemy.FighterId, situation);
+                string targetId = ResolveTargetForCard(debuff.Card, debuff.Owner, primaryEnemy.FighterId, situation, draft);
                 if (draft.QueuePlay(debuff.CardId, targetId, out _))
                 {
                     plan.Actions.Add(new PlannedAction { CardId = debuff.CardId, TargetFighterId = targetId });
@@ -271,7 +271,7 @@ namespace FightingAllstar.Core.Combat.AI
                     foreach (var atk in allyAttacks)
                     {
                         if (plan.Actions.Count >= budget) break;
-                        string atkTargetId = ResolveTargetForCard(atk, draft.Preview.FindFighter(atk.OwnerFighterId), attackTarget?.FighterId, situation);
+                        string atkTargetId = ResolveTargetForCard(atk, draft.Preview.FindFighter(atk.OwnerFighterId), attackTarget?.FighterId, situation, draft);
                         if (draft.QueuePlay(atk.Id, atkTargetId, out _))
                         {
                             plan.Actions.Add(new PlannedAction { CardId = atk.Id, TargetFighterId = atkTargetId });
@@ -332,7 +332,7 @@ namespace FightingAllstar.Core.Combat.AI
                         if (card.Kind == CardKind.Ultimate && owner.PowerGauge < CardRules.UltimateGaugeCost && !disabled) continue;
 
                         // Identify target candidates based on TargetScope
-                        var targetIds = GetPossibleTargetsForCard(card, node.Draft.Preview, situation);
+                        var targetIds = GetPossibleTargetsForCard(card, node.Draft, situation);
                         foreach (var targetId in targetIds)
                         {
                             var childDraft = CloneDraftWithPlan(state, node.Plan);
@@ -417,7 +417,7 @@ namespace FightingAllstar.Core.Combat.AI
                     var disabled = IsDisabledByStatus(card, owner);
                     if (card.Kind == CardKind.Ultimate && owner.PowerGauge < CardRules.UltimateGaugeCost && !disabled) continue;
 
-                    var possibleTargets = GetPossibleTargetsForCard(card, draft.Preview, situation);
+                    var possibleTargets = GetPossibleTargetsForCard(card, draft, situation);
                     foreach (var targetId in possibleTargets)
                     {
                         float val = disabled ? .25f : EvaluateQuickActionScore(card, targetId, situation);
@@ -464,7 +464,7 @@ namespace FightingAllstar.Core.Combat.AI
                 foreach (var card in availableCards)
                 {
                     var owner = draft.Preview.FindFighter(card.OwnerFighterId);
-                    string targetId = ResolveTargetForCard(card, owner, focusEnemyId, situation);
+                    string targetId = ResolveTargetForCard(card, owner, focusEnemyId, situation, draft);
 
                     if (draft.QueuePlay(card.Id, targetId, out _))
                     {
@@ -541,8 +541,9 @@ namespace FightingAllstar.Core.Combat.AI
                 card.Kind == CardKind.Ultimate, effect.Sequence != null && effect.Sequence.Count > 0);
         }
 
-        private static List<string> GetPossibleTargetsForCard(CardState card, BattleTeamState friendlyTeam, BattleSituation situation)
+        private static List<string> GetPossibleTargetsForCard(CardState card, PlanDraft draft, BattleSituation situation)
         {
+            var friendlyTeam = draft.Preview;
             var targets = new List<string>();
             switch (card.TargetScope)
             {
@@ -562,7 +563,7 @@ namespace FightingAllstar.Core.Combat.AI
                     break;
                 default:
                     // Check taunt first
-                    var taunter = situation.PlayerFighters.FirstOrDefault(f => f.HasTaunt);
+                    var taunter = draft.IgnoresTaunt(card) ? null : situation.PlayerFighters.FirstOrDefault(f => f.IsActiveTaunt);
                     if (taunter != null)
                     {
                         targets.Add(taunter.FighterId);
@@ -576,7 +577,7 @@ namespace FightingAllstar.Core.Combat.AI
             return targets;
         }
 
-        private static string ResolveTargetForCard(CardState card, FighterState owner, string preferredTargetId, BattleSituation situation)
+        private static string ResolveTargetForCard(CardState card, FighterState owner, string preferredTargetId, BattleSituation situation, PlanDraft draft)
         {
             if (owner == null) return preferredTargetId;
             switch (card.TargetScope)
@@ -591,16 +592,16 @@ namespace FightingAllstar.Core.Combat.AI
                 case EffectTargetScope.AllEnemies:
                     return situation.PlayerFighters.FirstOrDefault()?.FighterId ?? preferredTargetId;
                 default:
-                    var taunter = situation.PlayerFighters.FirstOrDefault(f => f.HasTaunt);
+                    var taunter = draft.IgnoresTaunt(card) ? null : situation.PlayerFighters.FirstOrDefault(f => f.IsActiveTaunt);
                     if (taunter != null) return taunter.FighterId;
                     return preferredTargetId ?? situation.Weakest?.FighterId ?? situation.PlayerFighters.FirstOrDefault()?.FighterId;
             }
         }
 
-        private static ThreatProfile SelectOptimalTargetForAttack(BattleSituation situation)
+        private static ThreatProfile SelectOptimalTargetForAttack(BattleSituation situation, bool ignoresTaunt = false)
         {
             // If someone has taunt, must target taunter
-            var taunter = situation.PlayerFighters.FirstOrDefault(f => f.HasTaunt);
+            var taunter = ignoresTaunt ? null : situation.PlayerFighters.FirstOrDefault(f => f.IsActiveTaunt);
             if (taunter != null) return taunter;
 
             // Otherwise prioritize killable > weakest > most dangerous

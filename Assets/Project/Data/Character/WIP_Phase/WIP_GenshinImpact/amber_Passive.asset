@@ -14,9 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PassiveDefinitionSO
   statusVisuals: []
   definition:
+    Policies: []
     Support:
       Presence: 1
-      ExplosionMultiplierBp: 20000
+      ExplosionMultiplierBp: 10000
       SwirlStrengthBp: 0
       SwirlPresence: 2
       OpeningTeamGauge: 0
@@ -35,3 +36,5 @@ MonoBehaviour:
     Auras: []
     Reactions: []
     Triggers: []
+  studioSchema: 1
+  studioDefinitionJson: '{"Policies":[],"Support":{"Presence":1,"ExplosionMultiplierBp":20000,"SwirlStrengthBp":0,"SwirlPresence":2,"OpeningTeamGauge":0,"DamageHealLowestAllyBp":0,"BonusAgainstRecipeId":"","BonusCritChanceBp":0,"BonusDamageBp":0,"AttackerGaugeAgainstRecipeId":"","AttackerGaugeGainBp":0,"AfterAttackStatusRecipeId":"","RequiresElementalTeam":false,"AttackCadence":0,"CadenceDamageBp":0,"CadenceDotBp":0,"IsConfigured":true},"Id":"fighter.amber.passive.source","Auras":[],"Reactions":[],"Triggers":[]}'

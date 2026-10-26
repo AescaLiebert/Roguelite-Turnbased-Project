@@ -63,6 +63,7 @@ namespace FightingAllstar.Presentation.Combat
         private bool _targetPointerStarted;
         private Vector2 _targetPointerOrigin;
         private TargetReticle _targetReticle;
+        private TargetReticle _opponentTauntReticle;
         private bool _isPlayingEvents;
         private int _requestSequence;
         private readonly Dictionary<string, GameObject> _fighterViews = new Dictionary<string, GameObject>();
@@ -86,6 +87,8 @@ namespace FightingAllstar.Presentation.Combat
         {
             HandleInspectorInput();
             HandleTargetSelectionInput();
+            UpdateTargetVisual();
+            UpdateTauntVisuals();
         }
 
         private void EnsureTargetReticle()
@@ -99,6 +102,35 @@ namespace FightingAllstar.Presentation.Combat
                     _targetReticle = obj.AddComponent<TargetReticle>();
                 }
             }
+            _opponentTauntReticle = CreateTauntReticle("OpponentActiveTauntReticle");
+            _targetReticle.SetVisible(false);
+        }
+
+        private TargetReticle CreateTauntReticle(string reticleName)
+        {
+            var obj = new GameObject(reticleName);
+            obj.transform.SetParent(transform, false);
+            var reticle = obj.AddComponent<TargetReticle>();
+            reticle.SetTauntAppearance(true);
+            reticle.SetVisible(false);
+            return reticle;
+        }
+
+        private void UpdateTauntVisuals()
+        {
+            // Reticles belong to the local player's planning UI, including taunt indicators.
+            var show = CanPlan;
+            UpdateTauntVisual(_opponentTauntReticle, show ? _snapshot.Opponent : null);
+        }
+
+        private void UpdateTauntVisual(TargetReticle reticle, BattleTeamState team)
+        {
+            if (reticle == null) return;
+            var taunter = CardTargetingSystem.GetActiveTaunter(team);
+            if (taunter != null && _fighterViews.TryGetValue(taunter.Id, out var view) && view != null && view.activeInHierarchy)
+                reticle.AttachTo(view.transform);
+            else
+                reticle.AttachTo(null);
         }
 
         private void Start()
@@ -139,7 +171,8 @@ namespace FightingAllstar.Presentation.Combat
                 var playerFirst = _battleLab ? labInitial.ActingSide == TeamSide.Player : _trainingMode || playerCC >= opponentCC;
                 var firstSide = playerFirst ? TeamSide.Player : TeamSide.Opponent;
                 var initialState = labInitial ?? (_trainingMode || LocalEncounterContext.IsPreview
-                    ? RunBattleBridge.CreateLocalBattle(encounter, seed, firstSide, training: _trainingMode)
+                    ? RunBattleBridge.CreateLocalBattle(encounter, seed, firstSide, training: _trainingMode,
+                        mode: _trainingMode ? TrainingContext.PassiveMode : BattleModeMask.PvE)
                     : RunBattleBridge.CreateLocalBattle(encounter, firstSide));
                 _session = new LocalBattleSession(initialState, passiveOpponent: _battleLab && _trainingMode);
                 // LocalBattleSession may already have resolved an enemy-first turn. Display the opening state first.
@@ -312,9 +345,14 @@ namespace FightingAllstar.Presentation.Combat
                 }
             }
             if (level <= 0) level = 1;
+            var currentMaxHealth = StatusSystem.GetEffectiveStats(fighter).MaxHealth;
             var hud = factory.CreateFighterHud(target, ShortId(fighter.Definition.Id), fighter.Health,
-                StatusSystem.GetEffectiveStats(fighter).MaxHealth, fighter.Shield, fighter.PowerGauge, attrId, level);
-            if (hud != null) _fighterBillboards[fighter.Id] = hud;
+                currentMaxHealth, fighter.Shield, fighter.PowerGauge, attrId, level);
+            if (hud != null)
+            {
+                hud.SetTeamSide(fighter.Side);
+                _fighterBillboards[fighter.Id] = hud;
+            }
         }
 
         private void RefreshView()
@@ -516,12 +554,14 @@ namespace FightingAllstar.Presentation.Combat
         {
             _tooltipCardId = id;
             RenderTooltip();
+            UpdateTargetVisual();
         }
 
         private void HideTooltip()
         {
             _tooltipCardId = null;
             RenderTooltip();
+            UpdateTargetVisual();
         }
 
         private VisualElement _allyPicker;
@@ -566,11 +606,6 @@ namespace FightingAllstar.Presentation.Combat
                     _snapshot.Player.FindFighter(card.OwnerFighterId) :
                     _snapshot.Opponent.LivingActive().FirstOrDefault(fighter => fighter.Id == _preferredTargetId)
                     ?? _snapshot.Opponent.LivingActive().FirstOrDefault();
-            if (card.TargetScope == EffectTargetScope.SelectedEnemy)
-            {
-                var taunters = _snapshot.Opponent.LivingActive().Where(f => f.Statuses.Instances.Any(s => s.Recipe?.HasTaunt == true)).ToList();
-                if (taunters.Count > 0 && !taunters.Contains(target)) target = taunters[0];
-            }
             if (target == null)
             {
                 Debug.LogWarning("No living opponent can receive this card.", this);
@@ -675,11 +710,7 @@ namespace FightingAllstar.Presentation.Combat
         {
             if (_targetReticle == null) return;
 
-            var isPlanning = _openingSequenceComplete && !_isPlayingEvents && !_isAnimatingCards &&
-                _snapshot != null && _snapshot.Phase == BattlePhase.Planning &&
-                _snapshot.ActingSide == TeamSide.Player;
-
-            if (!isPlanning)
+            if (!CanPlan)
             {
                 _targetReticle.SetVisible(false);
                 return;
@@ -695,9 +726,15 @@ namespace FightingAllstar.Presentation.Combat
             var targetFighter = livingOpponents.FirstOrDefault(f => f.Id == _preferredTargetId) ?? livingOpponents[0];
             _preferredTargetId = targetFighter.Id;
 
+            var activeTaunter = CardTargetingSystem.GetActiveTaunter(_snapshot.Opponent);
+
             if (_fighterViews.TryGetValue(_preferredTargetId, out var targetView) && targetView != null && targetView.activeInHierarchy)
             {
-                _targetReticle.AttachTo(targetView.transform);
+                // Keep the chosen fallback visible unless the red taunt circle marks the same fighter.
+                if (activeTaunter?.Id == _preferredTargetId)
+                    _targetReticle.SetVisible(false);
+                else
+                    _targetReticle.AttachTo(targetView.transform);
             }
             else
             {
@@ -762,7 +799,8 @@ namespace FightingAllstar.Presentation.Combat
             _isPlayingEvents = true;
             SetControls(false);
             _passiveActivationActionsPresented.Clear();
-            if (_targetReticle != null) _targetReticle.SetVisible(false);
+            UpdateTargetVisual();
+            UpdateTauntVisuals();
             _executionIndex = -1;
             for (var index = 0; index < events.Count; index++)
             {

@@ -8,6 +8,7 @@ namespace FightingAllstar.Core.Combat
     {
         [NonSerialized] internal List<EntityReactionJob> EntityReactionJobs = new List<EntityReactionJob>();
         [NonSerialized] internal bool ResolvingEntityReaction;
+        [NonSerialized] internal List<PassiveFact> ElementalPassiveJobs = new List<PassiveFact>();
     }
 
     internal sealed class EntityReactionJob
@@ -20,6 +21,33 @@ namespace FightingAllstar.Core.Combat
 
     public static partial class BattleEngine
     {
+        private static void ResolvePassiveEntityDamage(BattleState state, FighterState owner, FighterState target,
+            DamageEffectRecipe damage, CardEffectContext context, string rootActionId)
+        {
+            var entity = state.Entities.Find(e => e.OwnerFighterId == owner.Id && BattleEntitySystem.IsAvailable(state, e) &&
+                (e.Definition.Id == damage.ActingEntityKey || e.Definition.PresentationKey == damage.ActingEntityKey));
+            if (entity == null) return;
+            // A distinct action token lets an Oz reaction nest inside Oz's normal turn-end attack.
+            var actionId = (rootActionId ?? entity.Id) + ":followup:" + (state.Events.Count + 1) + ":" + entity.Id;
+            var parent = context.EventFact?.ParentEventId ?? 0;
+            var started = BattleEntitySystem.Emit(state, BattleEventKind.EntityActionStarted, entity, actionId);
+            started.TargetId = target.Id; started.TargetIds.Add(target.Id); started.ParentEventId = parent;
+            var start = state.Events.Count;
+            ApplyPassiveDamageOperation(state, owner, target, damage, rootActionId, context.HitIndex, context.HitCount,
+                eligibleForSpread: context.IsFinalHit && context.EventFact?.CardOrigin == true);
+            for (var index = start; index < state.Events.Count; index++)
+            {
+                var fact = state.Events[index];
+                if (fact.SourceId != owner.Id || !string.IsNullOrEmpty(fact.EntityId)) continue;
+                fact.EntityId = entity.Id; fact.EntityOwnerFighterId = owner.Id;
+                fact.EntityDefinitionId = entity.Definition.Id;
+                if (fact.ParentEventId == 0) fact.ParentEventId = parent;
+            }
+            var ended = BattleEntitySystem.Emit(state, BattleEventKind.EntityActionEnded, entity, actionId);
+            ended.TargetId = target.Id; ended.ParentEventId = parent;
+            if (!state.Entities.Exists(e => e.Id == entity.Id)) ended.Entity = null;
+        }
+
         private static void ResolveTurnEndEntities(BattleState state, List<string> jobs, DeterministicRandom rng)
         {
             foreach (var id in jobs)
@@ -40,6 +68,12 @@ namespace FightingAllstar.Core.Combat
             if (attack == null || !BattleEntitySystem.IsAvailable(state, entity)) return;
             var owner = BattleEntitySystem.FindOwner(state, entity);
             var payload = attack.Clone();
+            long passiveBonus = payload.DamageBonusBp;
+            foreach (var contribution in owner.PassiveContributions)
+                if (contribution?.Modifier?.ResolvedTarget == ModifierTarget.EntityDamageDealt &&
+                    contribution.Modifier.EntityDefinitionId == entity.Definition.Id)
+                    passiveBonus += contribution.Modifier.Amount;
+            payload.DamageBonusBp = (int)Math.Max(int.MinValue, Math.Min(int.MaxValue, passiveBonus));
             if (entity.Definition.AttackCoefficientPerDotDealtBp > 0)
                 payload.DamageBonusBp = (int)Math.Min(int.MaxValue, (long)payload.DamageBonusBp +
                     (long)Math.Max(0, StatusSystem.GetExplicitFamilyDamageDealtBp(owner, DamageFamily.DamageOverTime)) *
@@ -73,6 +107,8 @@ namespace FightingAllstar.Core.Combat
                         var childStart = state.Events.Count;
                         complete();
                         if (contacted && target.Health > 0 && BattleEntitySystem.IsAvailable(state, entity))
+                            CharacterPassiveRuntime.NotifyEntityHit(state, owner, target, entity.Definition.Id, actionId);
+                        if (contacted && target.Health > 0 && BattleEntitySystem.IsAvailable(state, entity))
                             foreach (var status in entity.Definition.OnHitStatuses ?? new List<StatusRecipeDefinition>())
                                 if (status != null) ApplyCardUtilityEffectSingle(state, rng, owner, target,
                                     new EffectDefinition { Kind = EffectKind.ApplyStatus, StatusRecipe = status.Clone() }, actionId, false, cardOrigin: false);
@@ -90,6 +126,7 @@ namespace FightingAllstar.Core.Combat
             var freezeStart = state.Events.Count;
             foreach (var freeze in freezes) freeze();
             StampEntityFacts(state, entity, actionId, freezeStart);
+            ResolveCompletedActionOutputs(state, actionId);
             if (sharedPendingDefeats == null)
             {
                 ApplyPendingDefeats(state, pending, actionId, owner);
@@ -163,12 +200,16 @@ namespace FightingAllstar.Core.Combat
 
         internal static void FlushEntityReactionFollowUps(BattleState state, DeterministicRandom rng, List<FighterState> pendingDefeats)
         {
-            if (state == null || state.ResolvingEntityReaction || state.EntityReactionJobs == null || state.EntityReactionJobs.Count == 0) return;
+            if (state == null || state.ResolvingEntityReaction) return;
+            var passiveJobs = new List<PassiveFact>(state.ElementalPassiveJobs);
+            state.ElementalPassiveJobs.Clear();
             var jobs = new List<EntityReactionJob>(state.EntityReactionJobs);
+            if (jobs.Count == 0 && passiveJobs.Count == 0) return;
             state.EntityReactionJobs.Clear();
             state.ResolvingEntityReaction = true;
             try
             {
+                foreach (var fact in passiveJobs) CharacterPassiveRuntime.NotifyElementalReaction(state, fact);
                 foreach (var job in jobs)
                 {
                     var entity = state.Entities.Find(e => e.Id == job.EntityId);
@@ -178,6 +219,16 @@ namespace FightingAllstar.Core.Combat
                         (job.RootActionId ?? entity.Id) + ":followup:" + job.ParentEventId + ":" + entity.Id, job.ParentEventId, rng, pendingDefeats);
                 }
             }
+            finally { state.ResolvingEntityReaction = false; }
+        }
+
+        private static void FlushCompletedElementalPassives(BattleState state, string rootActionId)
+        {
+            if (state.ResolvingEntityReaction) return;
+            var jobs = state.ElementalPassiveJobs.FindAll(f => f.RootActionId == rootActionId);
+            state.ElementalPassiveJobs.RemoveAll(f => f.RootActionId == rootActionId);
+            state.ResolvingEntityReaction = true;
+            try { foreach (var fact in jobs) CharacterPassiveRuntime.NotifyElementalReaction(state, fact); }
             finally { state.ResolvingEntityReaction = false; }
         }
     }

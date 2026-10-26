@@ -16,9 +16,9 @@ MonoBehaviour:
   runtimeReady: 1
   familyId: family.andy
   seriesId: series.kof
+  role: 
   mainPhase: 2
   subPhase: 1
-  role: 
   traitIds:
   - trait.fatal-fury
   - trait.series-kof
@@ -95,8 +95,8 @@ MonoBehaviour:
   fighterCard2: {fileID: 0}
   fighterUltimate: {fileID: 0}
   fighter3DPrefab: {fileID: 413966902510188558, guid: e90363883aa40f44caa193cce3ffdb5b, type: 3}
-  fighter3DMesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
-  fighter3DMaterial: {fileID: 2100000, guid: 39000bdc1202c7347b72919671d31d21, type: 2}
+  fighter3DMesh: {fileID: 0}
+  fighter3DMaterial: {fileID: 2100000, guid: 87f4ca6e7f053b1448530fe04ab9419b, type: 2}
   fighterModelYawOffset: 0
   Skill1: {fileID: 11400000, guid: 84a40b485bae92542b80e79e9c91b651, type: 2}
   Skill2: {fileID: 11400000, guid: 422b2d60542ccba40ada3c34b3a15082, type: 2}

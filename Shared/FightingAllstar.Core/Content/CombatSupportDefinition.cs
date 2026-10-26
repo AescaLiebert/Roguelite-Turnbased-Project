@@ -2,6 +2,12 @@ using System;
 
 namespace FightingAllstar.Core.Content
 {
+    public enum CombatSupportCadenceTrigger
+    {
+        OwnerAttack,
+        IncomingAttack
+    }
+
     /// <summary>Reusable combat capabilities; the resolver never switches on character identity.</summary>
     [Serializable]
     public sealed class CombatSupportDefinition
@@ -20,6 +26,7 @@ namespace FightingAllstar.Core.Content
         public string AfterAttackStatusRecipeId;
         public bool RequiresElementalTeam;
         public int AttackCadence;
+        public CombatSupportCadenceTrigger CadenceTrigger;
         public int CadenceDamageBp;
         public int CadenceDotBp;
         public bool IsConfigured => ExplosionMultiplierBp > 10000 || SwirlStrengthBp != 0 || OpeningTeamGauge != 0 ||

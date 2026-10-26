@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "stage": "05-UV-and-painted-textures",
+  "resolution": 4096,
+  "padding_pixels": 16,
+  "uv_island_margin": 0.009,
+  "paint_method": "Script-authored shape strokes, flat palettes and soft washes rasterized to unique UVs in the neutral bind pose. No lighting, cast shadows, fur noise or mouth are painted into albedo.",
+  "face_policy": "Closed cream muzzle with no visible mouth, mouth line, opening or interior.",
+  "map_contract": {"BaseColor":"sRGB lit albedo", "ShadowColor":"sRGB authored chromatic shadow palette", "ControlMap":"Non-Color RGBA: R occlusion, G rim weight, B specular weight, A outline weight"},
+  "palette_srgb": {
+    "gold": {"lit":[0.965,0.738,0.365],"shadow":[0.690,0.371,0.125]},
+    "cream":{"lit":[0.995,0.978,0.905],"shadow":[0.775,0.725,0.625]},
+    "cocoa":{"lit":[0.326,0.239,0.141],"shadow":[0.207,0.124,0.078]},
+    "orange":{"lit":[0.954,0.534,0.168],"shadow":[0.728,0.306,0.080]},
+    "ochre":{"lit":[0.765,0.508,0.223],"shadow":[0.545,0.291,0.100]},
+    "motif":{"lit":[0.672,0.315,0.128],"shadow":[0.486,0.188,0.068]},
+    "knot":{"lit":[0.856,0.748,0.512],"shadow":[0.662,0.540,0.342]},
+    "nose":{"lit":[0.825,0.478,0.357],"shadow":[0.563,0.255,0.183]},
+    "chili":{"lit":[0.962,0.283,0.271],"shadow":[0.622,0.120,0.126]},
+    "chili_orange":{"lit":[0.979,0.586,0.257],"shadow":[0.755,0.305,0.093]},
+    "stem":{"lit":[0.447,0.598,0.257],"shadow":[0.198,0.330,0.102]}
+  },
+  "head_adjustments":{"mask_lobe_radius":[0.174,0.160],"forehead_outer_radius":[0.158,0.127],"forehead_inner_radius":[0.107,0.091],"forehead_inner_z_offset":0.162,"edge_softness":0.016},
+  "provisional_motifs":{"enabled":true,"basis":"Supplied fanart only; not confirmed by the supplied gameplay clip. Belly knot, back spiral, upper-arm stars and cuff curls are editable art-direction hypotheses.","back_emblem":true,"belly_knot":true,"shoulder_stars":true,"cuff_curls":true},
+  "starting_values_test_plan":{"status":"Authored starting settings, not extracted production textures.","micro_test":"Review unlit front/back/soles and 3 key-light directions. Check a UV checker, 1K downsample and seam continuity at model scale.","pass":"Closed cream muzzle; four toe pads plus one main pad; no painted directional shadow; stable markings between neutral and seated poses; padded nonoverlapping islands.","adjustment":"Correct paint coordinates or UV seams for marking errors before adding image resolution. Use shader threshold for lighting changes."}
+}

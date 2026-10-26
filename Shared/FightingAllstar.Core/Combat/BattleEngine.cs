@@ -15,6 +15,7 @@ namespace FightingAllstar.Core.Combat
         {
             public int EventStart;
             public CardState Card;
+            public EffectDefinition AbilityEffect;
             public FighterState Source;
             public EffectDefinition Effect;
             public long ImpactBatchId;
@@ -171,15 +172,24 @@ namespace FightingAllstar.Core.Combat
             if (current.ElementalSchemaVersion == ElementalRuleSet.CurrentSchemaVersion &&
                 current.ElementalRules?.NeedsDefaultUpgrade() == true)
             {
+                var previousReactionScale = current.ElementalRules.ContentVersion == ElementalRuleSet.PreviousContentVersion
+                    ? ElementalRuleSet.PreviousReactionDamagePerLevel
+                    : ElementalRuleSet.LegacyReactionDamagePerLevel;
                 current = current.Clone();
                 current.ElementalRules.UpgradeLegacyDefaults();
                 foreach (var migratedTeam in new[] { current.Player, current.Opponent })
                     foreach (var fighter in migratedTeam.Fighters)
+                    {
+                        foreach (var reactionStatus in fighter.ElementStatuses?.ReactionStatuses ?? new List<ElementalReactionStatusInstance>())
+                            if (reactionStatus?.Reaction == ElementalReactionId.ElectroCharged && reactionStatus.FixedDamageSnapshot > 0)
+                                reactionStatus.FixedDamageSnapshot = (int)((long)reactionStatus.FixedDamageSnapshot *
+                                    ElementalRuleSet.DefaultReactionDamagePerLevel / previousReactionScale);
                         foreach (var status in fighter.Statuses.Instances)
                             if (status.RecipeId == "status.reaction.charged" && status.Recipe?.PeriodicDamage?.CoefficientBp == 10000)
                                 status.Recipe.PeriodicDamage.CoefficientBp = 15000;
                             else if (status.RecipeId == "status.reaction.burning" && status.Recipe?.PeriodicDamage?.CoefficientBp == 10000)
                                 status.Recipe.PeriodicDamage.CoefficientBp = 30000;
+                    }
             }
             if (current.ElementalSchemaVersion != 0 && current.ElementalSchemaVersion != ElementalRuleSet.CurrentSchemaVersion ||
                 current.ElementalSchemaVersion == ElementalRuleSet.CurrentSchemaVersion && current.ElementalRules == null ||
@@ -306,7 +316,7 @@ namespace FightingAllstar.Core.Combat
             if (targets.Count == 0) { Fizzle(state, action, owner.Id, "No living active target remained."); return true; }
             var target = targets[0];
             var resolution = new ActionResolutionContext {
-                EventStart = state.Events.Count, Card = card,
+                EventStart = state.Events.Count, Card = card, AbilityEffect = effect,
                 RequiresSuccessfulHit = effect.Kind == EffectKind.Damage && IsAttack(category) };
             var deferStanceGroup = HasDeferredStanceGroup(effect);
             var stanceRootsByTarget = deferStanceGroup ? new Dictionary<string, string>(StringComparer.Ordinal) : null;
@@ -363,7 +373,13 @@ namespace FightingAllstar.Core.Combat
                         card.Kind == CardKind.Ultimate, includeGroupEffects: supportTarget == targets[0], resolution: resolution,
                         deferStanceGroup: deferStanceGroup, stanceRootsByTarget: stanceRootsByTarget);
                 ResolvePendingPassiveEffects(state, card.Id);
+                ResolveCompletedActionOutputs(state, card.Id);
                 AddEvent(state, BattleEventKind.ActionCompleted, owner.Id, null, card.Id, 0, "Action complete.");
+                foreach (var affectedTeam in new[] { state.Player, state.Opponent })
+                foreach (var recipient in affectedTeam.Fighters)
+                    if (recipient.IsAlive && recipient.Health <= 0 && !recipient.CannotDie && !resolution.PendingDefeats.Contains(recipient))
+                        resolution.PendingDefeats.Add(recipient);
+                ApplyPendingDefeats(state, resolution.PendingDefeats, card.Id, owner, card);
                 CheckOutcome(state);
                 return true;
             }
@@ -390,6 +406,7 @@ namespace FightingAllstar.Core.Combat
             FinishSupportAction(state, owner, card, effect, targets, rng, resolution);
             CharacterPassiveRuntime.ResolveActionDamageReactions(state, card.Id);
             ResolvePendingPassiveEffects(state, card.Id);
+            ResolveCompletedActionOutputs(state, card.Id);
             ConsumeSourceStackLayers(state, owner, effect, card.Id);
             AddEvent(state, BattleEventKind.ActionCompleted, owner.Id, null, card.Id, 0, "Action complete.");
             foreach (var recipient in targets)
@@ -400,6 +417,7 @@ namespace FightingAllstar.Core.Combat
             ResolveStanceCounters(state, owner, targets, card, rng);
             ResolveActionLifesteal(state, resolution, card.Id);
             ResolveDeferredFreezes(state, owner, card, resolution.Elemental);
+            ResolveCompletedActionOutputs(state, card.Id);
             CheckOutcome(state);
             return true;
         }
@@ -414,10 +432,12 @@ namespace FightingAllstar.Core.Combat
                 if (timing == CardEffectTiming.BeforeAction && committed?.Kind == BattleEventKind.CardPlayed)
                 {
                     var before = owner.Statuses.Instances.ConvertAll(s => s.Clone());
+                    var oldMaximum = Math.Max(1, StatusSystem.GetEffectiveStats(owner).MaxHealth);
                     foreach (var status in before)
                         if (status.Recipe?.BreakRule == StatusBreakRule.OnCardUsed) owner.Statuses.RemoveInstance(status.InstanceId);
                     if (before.Count != owner.Statuses.Instances.Count)
                     {
+                        StatusSystem.RescaleCurrentHealthForMaxHealthChange(owner, oldMaximum);
                         var shieldRemoved = RemoveExpiredBarrierShield(owner, before);
                         AddEvent(state, BattleEventKind.StatusRemoved, owner.Id, owner.Id, card.Id,
                             before.Count - owner.Statuses.Instances.Count, "Statuses broken by card use.");
@@ -467,7 +487,7 @@ namespace FightingAllstar.Core.Combat
                     if (targets.Count == 0) continue;
                     var effect = recipe.CounterEffect.ToRuntimeEffect();
                     var counterDealsDamage = IsAttack(counter.Category) && effect.Kind == EffectKind.Damage;
-                    var resolution = new ActionResolutionContext { RequiresSuccessfulHit = counterDealsDamage };
+                    var resolution = new ActionResolutionContext { RequiresSuccessfulHit = counterDealsDamage, AbilityEffect = effect };
                     using var counterImpact = counterDealsDamage ? OpenImpact(state, resolution, defender, counter, effect) : null;
                     resolution.AttackTargets.UnionWith(targets.ConvertAll(item => item.Id));
                     AddEvent(state, BattleEventKind.CounterStarted, defender.Id, targets[0].Id, counter.Id, 0, "COUNTER");
@@ -509,6 +529,7 @@ namespace FightingAllstar.Core.Combat
                     }
                     CharacterPassiveRuntime.ResolveActionDamageReactions(state, counter.Id);
                     ResolvePendingPassiveEffects(state, counter.Id);
+                    ResolveCompletedActionOutputs(state, counter.Id);
                     AddEvent(state, BattleEventKind.CounterEnded, defender.Id, attacker.Id, counter.Id, 0, "Counter complete.");
                     ApplyPendingDefeats(state, resolution.PendingDefeats, counter.Id, defender, counter);
                     if (IsAttack(counter.Category) && effect.Kind == EffectKind.Damage)
@@ -517,6 +538,7 @@ namespace FightingAllstar.Core.Combat
                         ResolveActionLifesteal(state, resolution, counter.Id);
                     }
                     ResolveDeferredFreezes(state, defender, counter, resolution.Elemental);
+                    ResolveCompletedActionOutputs(state, counter.Id);
                 }
             }
         }
@@ -544,8 +566,8 @@ namespace FightingAllstar.Core.Combat
                     break;
                 default:
                     var target = enemy.FindFighter(requestedTargetId);
-                    var taunters = enemy.LivingActive().FindAll(f => f.Statuses.Instances.Exists(s => s.Recipe?.HasTaunt == true));
-                    if (taunters.Count > 0 && !taunters.Contains(target)) target = taunters[0];
+                    var taunter = CardTargetingSystem.GetActiveTaunter(enemy);
+                    if (!CardTargetingSystem.IgnoresTaunt(state, owner, card, target) && taunter != null) target = taunter;
                     if (target == null || !target.IsAlive || target.IsReserve) target = RandomValidTarget(enemy, rng);
                     if (target != null) result.Add(target);
                     break;
@@ -614,13 +636,18 @@ namespace FightingAllstar.Core.Combat
                 RemoveStances(state, owner, target, card.Id);
             // Recompute after dispels; removed stance defenses must not survive in cached stats.
             calculation = AttackEffectSystem.Prepare(attackEffect, state, owner, target, effect.Family, card);
+            if (effect.Family != DamageFamily.Additional)
+                AttackCommandSystem.ApplyAbilityCommands(resolution?.AbilityEffect ?? effect,
+                    CreateSequenceContext(state, owner, target, card.Id, card.Kind == CardKind.Ultimate, resolution), calculation);
             ApplySupportHit(state, owner, target, effect, resolution, calculation);
-            if (target.Statuses.Instances.Exists(s => s.Recipe?.EvadeAttacks == true))
+            if (CombatPolicySystem.IsDamageImmune(target) || target.Statuses.Instances.Exists(s => s.Recipe?.EvadeAttacks == true))
             {
-                AddEvent(state, BattleEventKind.AttackEvaded, owner.Id, target.Id, card.Id, 0, "Evade");
+                AddEvent(state, BattleEventKind.AttackEvaded, owner.Id, target.Id, card.Id, 0,
+                    CombatPolicySystem.IsDamageImmune(target) ? "Invincible" : "Evade");
                 state.Events[state.Events.Count - 1].HitIndex = hitIndex;
                 state.Events[state.Events.Count - 1].HitCount = hitCount;
                 state.Events[state.Events.Count - 1].AttackRange = effect.Attack?.Range ?? AttackRange.Close;
+                RecordSupportIncomingAttack(state, owner, target, card);
                 return false;
             }
             foreach (var passiveId in calculation.TriggeredPassiveReactionIds)
@@ -654,7 +681,7 @@ namespace FightingAllstar.Core.Combat
             {
                 critRoll = rng.NextBasisPoints();
                 var critChance = Math.Max(0, Math.Min(10000, attacker.CritChanceBp - defender.CritResistanceBp));
-                if (calculation.Policy.CannotCrit || critRoll >= critChance) blockRoll = rng.NextBasisPoints();
+                if (calculation.Policy.CannotCrit || !calculation.Policy.GuaranteedCritical && critRoll >= critChance) blockRoll = rng.NextBasisPoints();
             }
             var damage = DamageResolver.Resolve(packet, attacker, defender, target.Health, target.Shield, critRoll, blockRoll);
             if (damage.WasCritical && resolution != null)
@@ -664,7 +691,7 @@ namespace FightingAllstar.Core.Combat
             }
             if (damage.WasBlocked) resolution?.BlockedTargets.Add(target.Id);
             var elementalContact = PrepareElementalContact(state, owner, target, effect, resolution, packet, attacker, hitIndex);
-            if (effect.DamageElement != ElementId.None || effect.ElementalApplication != null)
+            if (packet.Policy.Element != ElementId.None || effect.ElementalApplication != null)
                 damage = DamageResolver.Resolve(packet, attacker, defender, target.Health, target.Shield, critRoll, blockRoll);
             var policyReceipt = CombatPolicySystem.PrepareIncomingDamage(state, owner, target, damage, packet.Policy, card.Id,
                 new CardEffectContext { CardCategory = CardRules.GetEffectCategory(card), CardRank = card.Rank,
@@ -692,8 +719,8 @@ namespace FightingAllstar.Core.Combat
             var hitEvent = state.Events[state.Events.Count - 1];
             if (freezeBroken) QueueShatter(state, target, hitEvent, resolution?.Elemental);
             hitEvent.DamageOrigin = ElementalDamageOrigin.Card;
-            hitEvent.DamageElement = effect.DamageElement;
-            if (effect.DamageElement != ElementId.None) hitEvent.RootActionId = card.Id;
+            hitEvent.DamageElement = packet.Policy.Element;
+            if (packet.Policy.Element != ElementId.None) hitEvent.RootActionId = card.Id;
             if (elementalContact != null && damage.CalculatedDamage > 0 && resolution?.Elemental != null &&
                 resolution.Elemental.Applications.Add(target.Id))
             {
@@ -723,6 +750,7 @@ namespace FightingAllstar.Core.Combat
                 cardOrigin: true, isUltimate: card.Kind == CardKind.Ultimate, family: effect.Family,
                 category: CardRules.GetEffectCategory(card), cardRank: card.Rank, wasCritical: damage.WasCritical,
                 wasBlocked: damage.WasBlocked, hitIndex: hitIndex, hitCount: hitCount, deferUntilActionResolved: true);
+            RecordSupportIncomingAttack(state, owner, target, card);
 
             var hasSequenceGaugeDrain = effect?.Sequence != null && effect.Sequence.Exists(s => s?.Effect?.Kind == EffectKind.ChangePowerGauge);
             if (hitIndex == hitCount && !hasSequenceGaugeDrain && target.IsAlive && target.Health > 0 &&
@@ -970,7 +998,7 @@ namespace FightingAllstar.Core.Combat
                         {
                             ApplyPassiveDamageOperation(state, owner, effectTarget, SequenceDamage(resolvedEffect), cardId,
                                 finalizeDefeat: resolution == null, origin: stepContext, effectId: resolvedEffect.Id,
-                                eligibleForSpread: impactDamage);
+                                eligibleForSpread: impactDamage, cardOrigin: true);
                             CompleteTrace();
                             return;
                         }
@@ -1052,7 +1080,8 @@ namespace FightingAllstar.Core.Combat
         private static void ApplyCardUtilityEffectSingle(BattleState state, DeterministicRandom rng, FighterState owner, FighterState effectTarget,
             EffectDefinition effect, string cardId, bool isUltimate, int triggeringDamage = 0, int actualHealthDamage = 0,
             bool skipApplyChance = false, int? contactSnapshotDamage = null, string parentStanceInstanceId = null,
-            bool allowPendingDefeat = false, bool cardOrigin = true, CardEffectContext actionContext = null)
+            bool allowPendingDefeat = false, bool cardOrigin = true, CardEffectContext actionContext = null,
+            string parentStanceFighterId = null)
         {
             if (effectTarget == null || !effectTarget.IsAlive || effectTarget.Health <= 0 && !allowPendingDefeat) return;
             actionContext = actionContext ?? CreateSequenceContext(state, owner, effectTarget, cardId, isUltimate, null);
@@ -1075,7 +1104,9 @@ namespace FightingAllstar.Core.Combat
                     var statusInstanceId = state.MatchId + ":status:" + (state.Events.Count + 1);
                     var ownerStats = owner != null ? StatusSystem.GetEffectiveStats(owner) : new StatBlock();
                     var appliedRecipe = effect.StatusRecipe;
-                    if (appliedRecipe != null && (appliedRecipe.Behavior & StatusBehavior.Stance) == 0 &&
+                    // All-damage protection keeps its explicitly authored clock so a reactive
+                    // one-turn shield can cover the protected unit's next complete turn.
+                    if (appliedRecipe != null && !appliedRecipe.DamageImmunity && (appliedRecipe.Behavior & StatusBehavior.Stance) == 0 &&
                         (appliedRecipe.DurationClock == StatusDurationClock.TargetTurnStart ||
                          appliedRecipe.DurationClock == StatusDurationClock.TargetTurnEnd))
                     {
@@ -1095,6 +1126,7 @@ namespace FightingAllstar.Core.Combat
                         SourceAttack = ownerStats.Attack,
                         SourceDefense = ownerStats.Defense,
                         SourceMaxHealth = ownerStats.MaxHealth,
+                        SourceStats = ownerStats.Clone(),
                         TargetMaxHealth = targetStats.MaxHealth,
                         TriggeringHealthDamage = resolvedTriggeringDamage,
                         FixedAmount = effect.Magnitude
@@ -1139,8 +1171,21 @@ namespace FightingAllstar.Core.Combat
                     if (applyResult != null && applyResult.Accepted)
                     {
                         if (IsStanceStatus(effect) && !string.IsNullOrEmpty(parentStanceInstanceId))
+                        {
+                            var oldMaximum = Math.Max(1, StatusSystem.GetEffectiveStats(effectTarget).MaxHealth);
+                            foreach (var previousChild in statusesBeforeApplication)
+                                if (previousChild.ParentInstanceId == parentStanceInstanceId &&
+                                    previousChild.ParentFighterId == parentStanceFighterId && previousChild.RecipeId == appliedRecipe.Id)
+                                    effectTarget.Statuses.RemoveInstance(previousChild.InstanceId);
+                            StatusSystem.RescaleCurrentHealthForMaxHealthChange(effectTarget, oldMaximum);
                             applyResult.Instance.ParentInstanceId = parentStanceInstanceId;
+                            applyResult.Instance.ParentFighterId = parentStanceFighterId;
+                        }
+                        RemoveExpiredBarrierShield(effectTarget, statusesBeforeApplication);
                         var barrier = GrantBarrierShield(effectTarget, appliedRecipe, applyResult.Instance);
+                        foreach (var localChild in effectTarget.Statuses.Instances)
+                            if (localChild.ParentInstanceId == applyResult.Instance.InstanceId)
+                                barrier += GrantBarrierShield(effectTarget, localChild.Recipe, localChild);
                         var recipeId = effect.StatusRecipe.Id;
                         AddEvent(state, BattleEventKind.StatusApplied, owner?.Id, effectTarget.Id, cardId, Math.Max(1, effect.StatusStackCount),
                             recipeId);
@@ -1157,6 +1202,7 @@ namespace FightingAllstar.Core.Combat
                         CharacterPassiveRuntime.RecordStatusRemovals(state, owner, effectTarget, statusesBeforeApplication,
                             StatusRemovalReason.Replaced, cardId, cardOrigin);
                         CharacterPassiveRuntime.NotifyStatusApplied(state, owner, effectTarget, applyResult.Instance, cardId, cardOrigin);
+                        ApplyExternalStanceChildren(state, rng, owner, effectTarget, applyResult.Instance, cardId, isUltimate, cardOrigin);
                     }
                     else if (applyResult?.Outcome == StatusApplyOutcome.IgnoredWeaker)
                     {
@@ -1267,10 +1313,14 @@ namespace FightingAllstar.Core.Combat
             return ResolveUtilityTargets(state, owner, target, effect.Target);
         }
 
-        private static DamageEffectRecipe SequenceDamage(EffectOperationDefinition effect) => effect.DamageRecipe ??
-            new DamageEffectRecipe { Family = effect.Family, Scaling = effect.Scaling, ScalingStat = effect.ScalingStat,
+        private static DamageEffectRecipe SequenceDamage(EffectOperationDefinition effect)
+        {
+            var recipe = effect.DamageRecipe?.Clone() ?? new DamageEffectRecipe { Family = effect.Family, Scaling = effect.Scaling, ScalingStat = effect.ScalingStat,
                 FixedAmount = effect.Magnitude, CoefficientBp = effect.CoefficientBp, Profile = effect.DamageProfile,
                 KeywordFactorBp = effect.KeywordFactorBp, AttackEffectId = effect.KeywordId };
+            if (effect.DamageElement != ElementId.None) recipe.DamageElement = effect.DamageElement;
+            return recipe;
+        }
 
         /// <summary>Resolves supported effect operations emitted by passive reactions against their authored targets.</summary>
         internal static void ExecutePassiveOperation(BattleState state, FighterState effectOwner,
@@ -1295,7 +1345,8 @@ namespace FightingAllstar.Core.Combat
             }
             rootActionId = rootActionId ?? triggerContext.RootActionId;
             var isAdditionalDamageOnFinalHit = operation.Kind == CardEffectOperationKind.Damage &&
-                operation.Damage?.Family == DamageFamily.Additional && operation.Damage.AfterActionFollowUp == false && triggerContext.IsFinalHit;
+                (operation.Damage?.Family == DamageFamily.Additional || operation.Damage?.Family == DamageFamily.DamageOverTime) &&
+                operation.Damage.AfterActionFollowUp == false && triggerContext.IsFinalHit;
             if ((operation.Damage?.AfterActionFollowUp == true ||
                 triggerContext.ExecutionVersion == 0 && operation.Window == CardEffectWindow.AfterAction && !isAdditionalDamageOnFinalHit) &&
                 !string.IsNullOrEmpty(rootActionId))
@@ -1389,6 +1440,11 @@ namespace FightingAllstar.Core.Combat
                         ApplyPassiveStatTransfer(state, effectOwner, target, item.Operation.StatTransfer, rootActionId);
                         continue;
                     case CardEffectOperationKind.Damage:
+                        if (!string.IsNullOrEmpty(item.Operation.Damage?.ActingEntityKey))
+                        {
+                            ResolvePassiveEntityDamage(state, effectOwner, target, item.Operation.Damage, triggerContext, rootActionId);
+                            continue;
+                        }
                         ApplyPassiveDamageOperation(state, effectOwner, target, item.Operation.Damage, rootActionId,
                             triggerContext.HitIndex, triggerContext.HitCount,
                             eligibleForSpread: triggerContext.IsFinalHit && triggerContext.EventFact?.CardOrigin == true);
@@ -1411,7 +1467,7 @@ namespace FightingAllstar.Core.Combat
                         break;
                     case CardEffectOperationKind.RemoveStatus:
                         EmitStatusRemoval(state, effectOwner, target, item.Operation.RemovePolarity,
-                            item.Operation.RemoveAll, rootActionId, item.Operation.RemoveRecipeId, false);
+                            item.Operation.RemoveAll, rootActionId, item.Operation.RemoveRecipeId, false, item.Operation.RemoveTag);
                         continue;
                     case CardEffectOperationKind.Heal:
                         effect.Kind = EffectKind.Heal;
@@ -1468,11 +1524,32 @@ namespace FightingAllstar.Core.Combat
                     Target = ModifierTarget.Stat, Stat = stat, Operation = ModifierOperation.Flat, Amount = amount
                 });
             }
+            var transferEventStart = state.Events.Count;
             var targetResult = ApplyPassiveTransferStatus(state, source, target, targetRecipe,
                 targetRecipe.DefaultDuration, rootActionId);
             if (targetResult == null || !targetResult.Accepted) return;
-            ApplyPassiveTransferStatus(state, source, source, sourceRecipe, sourceRecipe.DefaultDuration, rootActionId);
+            var sourceResult = ApplyPassiveTransferStatus(state, source, source, sourceRecipe, sourceRecipe.DefaultDuration, rootActionId);
+            if (sourceResult?.Accepted == true)
+            {
+                LinkTransferStatus(sourceResult.Instance, target, targetResult.Instance);
+                LinkTransferStatus(targetResult.Instance, source, sourceResult.Instance);
+                // Both application events must carry the links for snapshots and playback.
+                for (var i = transferEventStart; i < state.Events.Count; i++)
+                {
+                    var statusEvent = state.Events[i];
+                    if (statusEvent.Kind != BattleEventKind.StatusApplied) continue;
+                    var recipient = statusEvent.TargetId == source.Id ? source : target;
+                    statusEvent.StatusesAfter = recipient.Statuses.Instances.ConvertAll(status => status.Clone());
+                }
+            }
             CharacterPassiveRuntime.Refresh(state);
+        }
+
+        private static void LinkTransferStatus(StatusInstance status, FighterState partner, StatusInstance partnerStatus)
+        {
+            if (status.TransferLinks == null) status.TransferLinks = new List<StatusTransferLink>();
+            if (!status.TransferLinks.Exists(link => link.FighterId == partner.Id && link.InstanceId == partnerStatus.InstanceId))
+                status.TransferLinks.Add(new StatusTransferLink { FighterId = partner.Id, InstanceId = partnerStatus.InstanceId });
         }
 
         private static StatusApplyResult ApplyPassiveTransferStatus(BattleState state, FighterState source,
@@ -1508,37 +1585,49 @@ namespace FightingAllstar.Core.Combat
 
         private static void ApplyPassiveDamageOperation(BattleState state, FighterState source,
             FighterState target, DamageEffectRecipe recipe, string rootActionId, int hitIndex = 0, int hitCount = 0,
-            bool finalizeDefeat = true, CardEffectContext origin = null, string effectId = null, bool eligibleForSpread = false)
+            bool finalizeDefeat = true, CardEffectContext origin = null, string effectId = null, bool eligibleForSpread = false,
+            bool cardOrigin = false)
         {
             if (state == null || source == null || target == null || recipe == null ||
                 !source.IsAlive) return;
 
-            var calculation = AttackEffectSystem.Prepare(origin == null ? null : FindAttackEffect(recipe.AttackEffectId), state, source, target, recipe.Family);
+            var grantingCard = cardOrigin ? state.Events.FindLast(e => e.Kind == BattleEventKind.CardPlayed && e.CardId == rootActionId)?.Card : null;
+            var calculation = AttackEffectSystem.Prepare(origin == null ? null : FindAttackEffect(recipe.AttackEffectId), state, source, target, recipe.Family,
+                singleTargetCard: grantingCard?.TargetScope == EffectTargetScope.SelectedEnemy);
             var attacker = calculation.Attacker;
             var defender = calculation.Defender;
             var packet = CardEffectSystem.CreateDamagePacket(recipe, calculation);
+            var damageElement = StatusSystem.ResolveDamageElement(source, recipe.DamageElement);
+            ElementalReactionRules.ApplyElementPolicy(packet.Policy, damageElement,
+                source, target, state.ElementalRules);
+            // Additional packets are real elemental contacts too (for example Oz's passive).
+            // Periodic/reaction damage remains terminal and does not reapply its display element.
+            var elementalContact = recipe.Family == DamageFamily.Normal || recipe.Family == DamageFamily.Additional;
+            var reaction = elementalContact && state.Team(source.Side).ElementalReactionsEnabled
+                ? ElementalReactionRules.Evaluate(state.ElementalRules, target, damageElement) : null;
+            packet.Policy.AmplificationBp = reaction?.Reaction.AmplificationBp ?? 10000;
             if (recipe.Family == DamageFamily.Additional && target.Statuses.Instances.Exists(s => s.Recipe?.AdditionalDamageImmunity == true))
                 packet.BaseAmount = 0;
             var critRoll = origin != null && !packet.Policy.CannotCrit ? state.ActiveRandom.NextBasisPoints() : -1;
             var critChance = Math.Max(0, Math.Min(10000, attacker.CritChanceBp - defender.CritResistanceBp));
-            var blockRoll = origin != null && !packet.Policy.CannotBlock && (critRoll < 0 || critRoll >= critChance)
+            var blockRoll = origin != null && !packet.Policy.CannotBlock && (!packet.Policy.GuaranteedCritical || packet.Policy.CannotCrit) && (critRoll < 0 || critRoll >= critChance)
                 ? state.ActiveRandom.NextBasisPoints() : -1;
             var damage = DamageResolver.Resolve(packet, attacker, defender, target.Health, target.Shield, critRoll, blockRoll);
             var policyReceipt = CombatPolicySystem.PrepareIncomingDamage(state, source, target, damage, packet.Policy, rootActionId, origin);
             var damageStatusesBefore = target.Statuses.Instances.ConvertAll(s => s.Clone());
-            var freezeBroken = StatusSystem.BreakFreezeOnAttack(target);
+            var freezeBroken = damage.CalculatedDamage > 0 && StatusSystem.BreakFreezeOnAttack(target);
             if (!target.CannotDie) target.Health = damage.RemainingHealth;
             target.Shield = damage.RemainingShield;
             var barrierBroken = ConsumeBarrierShield(target, damage.ShieldLost);
             AddEvent(state, BattleEventKind.DamageApplied, source.Id, target.Id, rootActionId,
                 damage.CalculatedDamage, origin == null ? "Passive additional damage." : "Skill follow-up damage.");
             var damageEvent = state.Events[state.Events.Count - 1];
+            damageEvent.WasCritical = damage.WasCritical; damageEvent.WasBlocked = damage.WasBlocked;
             if (origin != null)
             {
                 damageEvent.EffectOrigin = EffectOrigin.Skill; damageEvent.EffectId = effectId;
                 damageEvent.GrantingAbilityId = origin.SkillId; damageEvent.GrantingRank = origin.CardRank;
                 damageEvent.GrantingTier = origin.UltimateTier;
-                damageEvent.WasCritical = damage.WasCritical; damageEvent.WasBlocked = damage.WasBlocked;
             }
             if (hitIndex > 0 && hitCount > 0)
             {
@@ -1555,6 +1644,8 @@ namespace FightingAllstar.Core.Combat
                 damageEvent.StatusesAfter = target.Statuses.Instances.ConvertAll(s => s.Clone());
             damageEvent.WasEndured = damage.WasEndured;
             damageEvent.DamageFamily = recipe.Family;
+            damageEvent.DamageElement = packet.Policy.Element;
+            if (cardOrigin) { damageEvent.DamageOrigin = ElementalDamageOrigin.Card; damageEvent.RootActionId = rootActionId; }
             var impact = CurrentImpact(state, rootActionId);
             if (impact != null && !impact.ImpactSealed && eligibleForSpread && recipe.Family == DamageFamily.Additional &&
                 source.Side == impact.Source.Side && target.Side != impact.Source.Side)
@@ -1578,7 +1669,11 @@ namespace FightingAllstar.Core.Combat
                     new List<FighterState>());
             }
             CharacterPassiveRuntime.NotifyDamageResolved(state, source, target, damage.CalculatedDamage,
-                rootActionId, cardOrigin: false, family: recipe.Family);
+                rootActionId, cardOrigin: cardOrigin, family: recipe.Family,
+                category: origin?.CardCategory ?? CardCategory.Attack, cardRank: origin?.CardRank ?? 0,
+                isUltimate: origin?.IsUltimate ?? false);
+            if (elementalContact && damageElement != ElementId.None && damage.CalculatedDamage > 0)
+                ResolvePacketElementalContact(state, source, target, rootActionId, damageElement, reaction, damage, damageEvent, attacker.Attack);
 
             if (finalizeDefeat && impact == null && !target.CannotDie && target.Health <= 0 && target.IsAlive)
             {
@@ -1635,14 +1730,18 @@ namespace FightingAllstar.Core.Combat
         private static void RemoveStances(BattleState state, FighterState owner, FighterState target, string cardId, bool cardOrigin = true)
         {
             var statuses = new List<StatusInstance>(target.Statuses.Instances);
+            var oldMaximum = Math.Max(1, StatusSystem.GetEffectiveStats(target).MaxHealth);
             foreach (var status in statuses)
                 if (status.Recipe != null && ((status.Recipe.Behavior & StatusBehavior.Stance) != 0 ||
                     status.Recipe.Tags.Contains(CombatTags.Stance)))
                     target.Statuses.RemoveInstance(status.InstanceId);
             if (statuses.Count == target.Statuses.Instances.Count) return;
+            StatusSystem.RescaleCurrentHealthForMaxHealthChange(target, oldMaximum);
+            var shieldRemoved = RemoveExpiredBarrierShield(target, statuses);
             AddEvent(state, BattleEventKind.StatusRemoved, owner.Id, target.Id, cardId, 0, "Stance removed.");
             state.Events[state.Events.Count - 1].StatusesAfter = target.Statuses.Instances.ConvertAll(s => s.Clone());
             var cancelled = state.Events[state.Events.Count - 1];
+            if (shieldRemoved > 0) { cancelled.ShieldAfter = target.Shield; cancelled.ShieldChanged = true; }
             cancelled.HasHitReaction = true;
             cancelled.Reaction = HitReaction.KnockBack;
             cancelled.WasStanceCancelled = true;
@@ -1662,10 +1761,11 @@ namespace FightingAllstar.Core.Combat
         }
 
         private static void EmitStatusRemoval(BattleState state, FighterState owner, FighterState target,
-            StatusPolarity polarity, bool removeAll, string cardId, string recipeId = null, bool cardOrigin = true)
+            StatusPolarity polarity, bool removeAll, string cardId, string recipeId = null, bool cardOrigin = true,
+            string requiredTag = null)
         {
             var previous = new List<StatusInstance>(target.Statuses.Instances);
-            var removed = StatusSystem.Remove(target, polarity, removeAll, recipeId);
+            var removed = StatusSystem.Remove(target, polarity, removeAll, recipeId, requiredTag);
             var removedBarrierShield = RemoveExpiredBarrierShield(target, previous);
             if (removed > 0) AddEvent(state, BattleEventKind.StatusRemoved, owner.Id, target.Id, cardId, removed,
                 polarity == StatusPolarity.Buff ? "Buffs removed." : "Debuffs cleansed.");
@@ -1708,6 +1808,7 @@ namespace FightingAllstar.Core.Combat
         {
             var remaining = Math.Max(0, amount);
             if (target?.Statuses?.Instances == null || remaining == 0) return false;
+            var oldMaximum = Math.Max(1, StatusSystem.GetEffectiveStats(target).MaxHealth);
             var depletedBarrierIds = new List<string>();
             foreach (var status in target.Statuses.Instances)
             {
@@ -1722,6 +1823,7 @@ namespace FightingAllstar.Core.Combat
             }
             foreach (var instanceId in depletedBarrierIds)
                 target.Statuses.RemoveInstance(instanceId);
+            if (depletedBarrierIds.Count > 0) StatusSystem.RescaleCurrentHealthForMaxHealthChange(target, oldMaximum);
             return depletedBarrierIds.Count > 0;
         }
 
@@ -1752,12 +1854,17 @@ namespace FightingAllstar.Core.Combat
                 if (source == null || !source.IsAlive || source.Health <= 0) continue;
                 var reflected = (int)Math.Min(int.MaxValue, entry.Value / 10000);
                 if (reflected <= 0) continue;
+                var reflectionPolicy = new DamagePolicy { ShieldEfficiencyBp = StatusSystem.GetShieldEfficiencyBp(source) };
+                ElementalReactionRules.ApplyElementPolicy(reflectionPolicy, StatusSystem.ResolveDamageElement(reflector, ElementId.None),
+                    reflector, source, state.ElementalRules);
+                reflected = (int)BigInteger.Min(int.MaxValue, new BigInteger(reflected) * reflectionPolicy.ElementFactorBp *
+                    reflectionPolicy.ElementResistanceFactorBp / 100000000);
                 var shieldLost = Math.Min(Math.Max(0, source.Shield), reflected);
                 var healthLost = source.CannotDie ? 0 : Math.Min(Math.Max(0, source.Health), reflected - shieldLost);
                 var damage = new DamageResult { CalculatedDamage = reflected, ShieldLost = shieldLost, HealthLost = healthLost,
                     RemainingShield = source.Shield - shieldLost, RemainingHealth = source.Health - healthLost };
                 var policyReceipt = CombatPolicySystem.PrepareIncomingDamage(state, reflector, source, damage,
-                    new DamagePolicy(), rootActionId);
+                    reflectionPolicy, rootActionId);
                 source.Shield = damage.RemainingShield;
                 if (!source.CannotDie) source.Health = damage.RemainingHealth;
                 var damageStatusesBefore = source.Statuses.Instances.ConvertAll(s => s.Clone());
@@ -1766,6 +1873,7 @@ namespace FightingAllstar.Core.Combat
                     "Reflected damage.");
                 var evt = state.Events[state.Events.Count - 1];
                 evt.DamageOrigin = ElementalDamageOrigin.Reflection;
+                evt.DamageElement = reflectionPolicy.Element;
                 evt.HealthAfter = source.Health;
                 evt.ShieldAfter = source.Shield;
                 evt.ShieldLost = damage.ShieldLost;
@@ -1884,6 +1992,9 @@ namespace FightingAllstar.Core.Combat
 
         private static void BeginTurn(BattleState state, TeamSide side, DeterministicRandom cardRng, bool drawTurnCards = true)
         {
+            // This occurrence ages only statuses carried into it. Turn-start applications,
+            // including refreshes and reserve-entry grants, first age on a later occurrence.
+            var durationCutoff = state.Events.Count;
             var team = state.Team(side);
             var activeCount = team.LivingActive().Count;
             BattleEvent reserveEntry = null;
@@ -1915,7 +2026,12 @@ namespace FightingAllstar.Core.Combat
             ApplyTurnStartRecovery(state, team);
             var previousMaxHealth = new Dictionary<string, int>(StringComparer.Ordinal);
             foreach (var fighter in team.Fighters)
-                AdvanceStatuses(state, fighter, StatusDurationClock.TargetTurnStart, null, previousMaxHealth);
+                AdvanceStatuses(state, fighter, StatusDurationClock.TargetTurnStart, null, previousMaxHealth,
+                    maximumAppliedOrder: durationCutoff);
+            // Structural entity markers share this target-turn-start clock. Remove an entity as
+            // soon as its marker expires so it cannot supply an aura or intercept damage during
+            // the planning phase that follows.
+            BattleEntitySystem.Reconcile(state);
             CharacterPassiveRuntime.Refresh(state, previousMaxHealthOverrides: previousMaxHealth);
             if (team.LivingActive().Count < 3)
             {
@@ -1967,14 +2083,17 @@ namespace FightingAllstar.Core.Combat
 
         private static void AdvanceStatuses(BattleState state, FighterState fighter, StatusDurationClock clock,
             string source = null, Dictionary<string, int> previousMaxHealthOverrides = null,
-            List<StatusInstance> naturalExpiryAttacks = null)
+            List<StatusInstance> naturalExpiryAttacks = null, long maximumAppliedOrder = long.MaxValue)
         {
             if (fighter?.Statuses == null) return;
             var advances = fighter.Statuses.Instances.Exists(s => s.Recipe?.DurationClock == clock &&
+                Math.Max(s.AppliedOrder, s.LastAppliedOrder) <= maximumAppliedOrder &&
                 (clock != StatusDurationClock.SourceTurnEnd || s.SourceFighterId == source));
             if (advances && previousMaxHealthOverrides != null && !previousMaxHealthOverrides.ContainsKey(fighter.Id))
                 previousMaxHealthOverrides.Add(fighter.Id, StatusSystem.GetEffectiveStats(fighter).MaxHealth);
-            var expired = fighter.Statuses.Advance(clock, source);
+            var oldMaximum = Math.Max(1, StatusSystem.GetEffectiveStats(fighter).MaxHealth);
+            var expired = fighter.Statuses.Advance(clock, source, maximumAppliedOrder);
+            if (expired.Count > 0) StatusSystem.RescaleCurrentHealthForMaxHealthChange(fighter, oldMaximum);
             foreach (var status in expired)
                 if (status?.Recipe?.NaturalExpiryAttack != null) naturalExpiryAttacks?.Add(status);
             if (!advances) return;
@@ -2181,7 +2300,8 @@ namespace FightingAllstar.Core.Combat
                     policy.DamageCap = state.ElementalRules?.ReactionDamageCap ?? int.MaxValue;
                 if (tick.RecipeId == "status.reaction.charged")
                     ElementalReactionRules.ConfigureReactionDamagePolicy(policy, ElementalReactionId.ElectroCharged);
-                ElementalReactionRules.ApplyElementPolicy(policy, tick.Element, source, target, state.ElementalRules);
+                var tickElement = StatusSystem.ResolveDamageElement(source, tick.Element);
+                ElementalReactionRules.ApplyElementPolicy(policy, tickElement, source, target, state.ElementalRules);
                 if (tick.RecipeId == "status.reaction.charged") ElementalReactionRules.ApplyOwnReactionBonus(policy, source);
                 var damage = DamageResolver.Resolve(new DamagePacket { BaseAmount = tick.Amount, Policy = policy },
                     attacker, defender, target.Health, target.Shield, -1, -1);
@@ -2197,7 +2317,7 @@ namespace FightingAllstar.Core.Combat
                     damage.CalculatedDamage, "Status tick: " + tick.RecipeId);
                 var battleEvent = state.Events[state.Events.Count - 1];
                 battleEvent.DamageOrigin = ElementalDamageOrigin.DamageOverTime;
-                battleEvent.DamageElement = tick.Element;
+                battleEvent.DamageElement = tickElement;
                 battleEvent.StatusInstanceId = tick.StatusInstanceId;
                 battleEvent.StatusRecipeId = tick.RecipeId;
                 battleEvent.HealthAfter = target.Health;
@@ -2221,7 +2341,9 @@ namespace FightingAllstar.Core.Combat
                 if (tick.ConsumeOnTrigger)
                 {
                     var consumedStatusesBefore = target.Statuses.Instances.ConvertAll(s => s.Clone());
+                    var oldMaximum = Math.Max(1, StatusSystem.GetEffectiveStats(target).MaxHealth);
                     target.Statuses.RemoveInstance(tick.StatusInstanceId);
+                    StatusSystem.RescaleCurrentHealthForMaxHealthChange(target, oldMaximum);
                     AddEvent(state, BattleEventKind.StatusRemoved, tick.SourceFighterId, target.Id, null, 1,
                         "Status expired: " + tick.RecipeId);
                     var removeEvt = state.Events[state.Events.Count - 1];
@@ -2313,7 +2435,9 @@ namespace FightingAllstar.Core.Combat
         private static void AddEvent(BattleState state, BattleEventKind kind, string source, string target, string card, int amount, string message)
         {
             state.Events.Add(new BattleEvent { Id = state.Events.Count + 1, Kind = kind, SourceId = source,
-                TargetId = target, CardId = card, Amount = amount, Message = message, EntityOccurrence = state.EntityTurnOccurrence });
+                TargetId = target, CardId = card, Amount = amount, Message = message, EntityOccurrence = state.EntityTurnOccurrence,
+                WasDamageImmune = kind == BattleEventKind.DamageApplied && amount == 0 &&
+                    CombatPolicySystem.IsDamageImmune(FindFighter(state, target)) });
         }
     }
 }

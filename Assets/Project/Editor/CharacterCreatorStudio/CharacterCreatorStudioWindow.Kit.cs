@@ -63,7 +63,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             var source = _draft?.SourceCharacter;
             BuildKitProfileBanner(_host, c, source, true, false);
 
-            Section(_host, "ART ASSETS");
+            Section(_host, "ART & ASSETS");
             var art = new VisualElement(); art.AddToClassList("studio-art-grid"); art.AddToClassList("studio-art-grid-compact"); _host.Add(art);
             AddKitSpriteEditorTile(art, "Character icon sprite", source, "fighterIcon", source?.FighterIcon, false, "FighterIcon");
             AddKitSpriteEditorTile(art, "Full artwork", source, "fighterFull", source?.FighterFull, true, "FighterFull");
@@ -71,6 +71,32 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             AddKitSpriteEditorTile(art, "Skill 2 card", source?.Skill2, "cardIcon", source?.Skill2?.cardIcon, true, "SkillCardSO.cardIcon");
             AddKitSpriteEditorTile(art, "Ultimate card", source?.Ultimate, "icon", source?.Ultimate?.icon, true, "UltimateCardSO.icon");
             AddKitSpriteEditorTile(art, "Passive art", source, "fighterPassive", source?.FighterPassive, false, "FighterPassive");
+
+            Body(_host, "The shared character prefab keeps its Box mesh. The character icon texture is assigned to the material's Albedo map.", "studio-subtle");
+            AddKitCharacterVisualField(_host, "Universal character prefab", source, "fighter3DPrefab", typeof(GameObject));
+            AddKitCharacterVisualField(_host, "Icon material", source, "fighter3DMaterial", typeof(Material));
+            AddKitCharacterYawField(_host, source);
+            var buildIconVisual = Button(_host, "Build material from icon", () =>
+            {
+                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PreReleaseIconMeshBuilder.PrefabPath);
+                if (!PreReleaseIconMeshBuilder.TryBuild(source, prefab, out var error))
+                {
+                    SetStatus("Could not build the character icon material: " + error);
+                    return;
+                }
+                Rebuild();
+                SetStatus("Built the character material from " + source.FighterIcon.name + "; yaw offset is 0°.");
+            });
+            buildIconVisual.SetEnabled(source != null && !PreReleaseIconMeshBuilder.IsExcludedCharacter(source));
+            buildIconVisual.name = "studio-build-icon-material";
+            var buildRosterVisuals = Button(_host, "Build all pre-release icon materials", () =>
+            {
+                var report = PreReleaseIconMeshBuilder.BuildAll();
+                RecordKitSourcePreviewChange(source);
+                Rebuild();
+                SetStatus(report);
+            });
+            buildRosterVisuals.name = "studio-build-all-icon-materials";
 
             var identityColumns = new VisualElement(); identityColumns.AddToClassList("studio-kit-columns"); _host.Add(identityColumns);
             var identity = Node(identityColumns, "CHARACTER IDENTITY");
@@ -353,6 +379,59 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 EditorUtility.SetDirty(owner);
                 onApplied?.Invoke(value);
                 RecordKitSourcePreviewChange(_draft?.SourceCharacter);
+            });
+            parent.Add(field);
+        }
+
+        private void AddKitCharacterVisualField(VisualElement parent, string label, CharacterObject owner, string propertyName, Type objectType)
+        {
+            var serialized = owner == null ? null : new SerializedObject(owner);
+            serialized?.Update();
+            var property = serialized?.FindProperty(propertyName);
+            var field = new ObjectField(label)
+            {
+                objectType = objectType,
+                allowSceneObjects = false,
+                value = property?.objectReferenceValue
+            };
+            field.name = "studio-" + propertyName;
+            field.SetEnabled(owner != null);
+            field.RegisterValueChangedCallback(e =>
+            {
+                if (owner == null) return;
+                var current = new SerializedObject(owner);
+                current.Update();
+                var target = current.FindProperty(propertyName);
+                if (target == null) { SetStatus("Missing character visual field: " + propertyName); return; }
+                var value = e.newValue as UnityEngine.Object;
+                if (target.objectReferenceValue == value) return;
+                Undo.RecordObject(owner, "Assign " + label);
+                target.objectReferenceValue = value;
+                current.ApplyModifiedProperties();
+                EditorUtility.SetDirty(owner);
+                RecordKitSourcePreviewChange(owner);
+            });
+            parent.Add(field);
+        }
+
+        private void AddKitCharacterYawField(VisualElement parent, CharacterObject owner)
+        {
+            var value = owner == null ? 0f : owner.FighterModelYawOffset;
+            var field = new FloatField("Model yaw offset") { value = value, name = "studio-fighterModelYawOffset" };
+            field.tooltip = "Visual orientation correction applied beneath the battle actor root.";
+            field.SetEnabled(owner != null);
+            field.RegisterValueChangedCallback(e =>
+            {
+                if (owner == null) return;
+                var serialized = new SerializedObject(owner);
+                serialized.Update();
+                var property = serialized.FindProperty("fighterModelYawOffset");
+                if (property == null) { SetStatus("Missing fighterModelYawOffset field."); return; }
+                Undo.RecordObject(owner, "Edit model yaw offset");
+                property.floatValue = e.newValue;
+                serialized.ApplyModifiedProperties();
+                EditorUtility.SetDirty(owner);
+                RecordKitSourcePreviewChange(owner);
             });
             parent.Add(field);
         }
@@ -649,6 +728,10 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                     fields[fields.childCount - 1].name = "studio-modifier-family";
                 }
                 var flat = target == ModifierTarget.Stat && m.ResolvedOperation == ModifierOperation.Flat;
+                if (target == ModifierTarget.ElementalDamageDealt || target == ModifierTarget.ElementalResistance)
+                    EnumControl(fields, "Element", m.ResolvedElement, v => { m.Element = (ElementId)v; m.SerializedElement = -1; });
+                if (target == ModifierTarget.EntityDamageDealt)
+                    TextControl(fields, "Entity definition ID", m.EntityDefinitionId, v => m.EntityDefinitionId = v);
                 if (!m.ScaleByStatusPotency)
                 {
                     if (target == ModifierTarget.FlatDamageReduction || target == ModifierTarget.FinalDamageReduction)
@@ -719,6 +802,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
         {
             if (model == null) return;
             if (model is StatModifierDefinition modifier) { DrawKitModifier(parent, modifier); return; }
+            if (model is BattleEntityDefinition entity) { DrawBattleEntityDefinition(parent, entity, path); return; }
             if (model is CounterOperationDefinition counter) { DrawStanceCounterOperation(parent, counter, path); return; }
             var contract = KitContracts.ResolveContract(model.GetType()) as JsonObjectContract;
             if (contract == null) return;

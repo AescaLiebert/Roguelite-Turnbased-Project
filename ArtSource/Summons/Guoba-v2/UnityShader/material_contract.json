@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "shader": "GuobaV2/AuthoredPaletteToon",
+  "target": {"unity": "6000.3.4f1", "urp": "17.3.0", "color_space": "Linear"},
+  "scope": "Source shader counterpart; no gameplay Assets import, rig, renderer or exported model created.",
+  "face_policy": "Closed cream muzzle. No visible mouth, mouth line, cutout, cavity or dark mouth marking.",
+  "uv_channel": 0,
+  "shared_tiling_offset_property": "_BaseMap_ST",
+  "texture_slots": {
+    "BaseColor": {"property": "_BaseMap", "sRGB": true, "alpha_is_transparency": false, "wrap": "Clamp", "mipmaps": true},
+    "ShadowColor": {"property": "_ShadowMap", "sRGB": true, "alpha_is_transparency": false, "wrap": "Clamp", "mipmaps": true},
+    "ControlMap": {"property": "_ControlMap", "sRGB": false, "alpha_is_transparency": false, "wrap": "Clamp", "mipmaps": true, "neutral_rgba": [1,0,0,1], "channels": {"R": "occlusion (1 = unoccluded)", "G": "rim weight", "B": "specular weight", "A": "outline weight"}}
+  },
+  "material_starting_values": {
+    "_BaseColor": [1,1,1,1], "_ShadowColor": [1,1,1,1],
+    "_ToonThreshold": 0.43, "_ToonSoftness": 0.14, "_LightingScale": 1.0,
+    "_ReceiveShadowStrength": 1.0, "_OcclusionStrength": 0.25,
+    "_ScreenSpaceAOStrength": 0, "_LightColorInfluence": 0,
+    "_RimStrength": 0.06, "_RimPower": 1.0, "_RimThreshold": 0.78, "_RimSoftness": 0.36,
+    "_SpecularStrength": 0, "_SpecularExponent": 64, "_SpecularThreshold": 0.55, "_SpecularSoftness": 0.18,
+    "_DebugView": 0
+  },
+  "outline": {"shader": "GuobaV2/OptionalInvertedHullOutline", "default_width_pixels": 0, "created": false, "requires_separate_renderer": true, "cast_shadows": false, "zwrite": false, "budget_formula": "visible evaluated triangles + optional duplicated hull evaluated triangles <= 1500000"},
+  "starting_values_test_plan": {
+    "status": "Authored starting values, not extracted Genshin constants.",
+    "test": "Compare base/shadow diagnostics with Blender maps, then rotate a neutral key light; inspect muzzle, eye mask, forehead arch, belly symbol, limbs and soles at character and gameplay sizes.",
+    "pass": "No mouth appears; cream remains readable; gold lit areas are soft and shadows retain saturated amber; a moving light moves the terminator while painted markings remain attached to UVs.",
+    "adjust": "Correct texture/UV placement before lighting; tune threshold for lit area, widen transition slightly for band chatter, reduce rim/spec if the face reads glossy."
+  }
+}

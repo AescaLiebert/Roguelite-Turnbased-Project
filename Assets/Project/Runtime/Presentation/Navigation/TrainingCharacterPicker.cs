@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using System.Collections.Generic;
+using FightingAllstar.Core.Content;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
@@ -22,6 +23,9 @@ namespace FightingAllstar.Presentation.Navigation
             var close = new Button(dismiss) { text = "CLOSE" };
             heading.Add(close);
             panel.Add(new Label("Practice with any ready fighter. One action each turn. All skill ranks and ultimate are replenished; ultimate is free. No rewards."));
+            var passiveMode = new DropdownField("Passive rules", new List<string> { "PVE", "PVP" }, 0) { name = "training-passive-mode" };
+            panel.Add(passiveMode);
+            panel.Add(new Label("PvP/PvE selects mode-restricted passives. Elemental reaction base damage is character level × 100."));
             var filters = new VisualElement(); filters.AddToClassList("training-toolbar"); panel.Add(filters);
             var search = new TextField("Search") { name = "training-search" }; filters.Add(search);
             var attribute = new DropdownField("Attribute", new[] { "All" }.Concat(Enum.GetNames(typeof(FighterAttribute))).ToList(), 0); filters.Add(attribute);
@@ -59,7 +63,8 @@ namespace FightingAllstar.Presentation.Navigation
                     {
                         try
                         {
-                            TrainingContext.Prepare(character, tier.index);
+                            TrainingContext.Prepare(character, tier.index,
+                                passiveMode.index == 1 ? BattleModeMask.PvP : BattleModeMask.PvE);
                             ScreenMotion.LoadScene("Training");
                         }
                         catch (Exception exception) { status.text = exception.Message; }
