@@ -66,7 +66,7 @@ namespace FightingAllstar.Presentation.Combat
             new Term("Glacial Waltz", "Once per incoming attacking card, retaliates with Cryo damage equal to 15% of HP lost and heals 30% of retaliation HP damage. Only Kaeya receives its 30% damage reduction."),
             new Term("Melody Loop", "Attack +7%. Heals 6% of Barbara's snapshotted Max HP at the start of each protected ally's turn."),
             new Term("Swirl", "Preserves source setup and spreads one fresh elemental contact to occupied adjacent enemy slots. That contact can react."),
-            new Term("Crystallize", "After the action, grants a two-turn Geo shield equal to 30% of the source's total final resolved enemy damage from that action. Accumulates up to 100% of the source's Max HP."),
+            new Term("Crystallize", "After the action, grants a Geo shield equal to 30% of the source's total final resolved enemy damage from that action. It expires at the start of the holder's second turn and accumulates up to 100% of the source's Max HP."),
             new Term("Superconduct", "Deals 1.5x level × 100 Cryo reaction damage with DOT Damage Dealt bonuses to the target and adjacent enemies. Increases non-elemental damage taken by 40% for 2 target turns; cannot refresh."),
             new Term("Electro-Charged", "Deals 1.5x level × 100 Electro reaction damage with DOT Damage Dealt bonuses at target turn end for 2 turns. Preserves auras and spreads to adjacent Hydro enemies. Cannot refresh.", "Charged"),
             new Term("Overload", "Deals 2x level × 100 Pyro reaction damage with DOT Damage Dealt bonuses to the target and adjacent enemies. Their shields absorb this damage at 80% efficiency.", "Overloaded"),

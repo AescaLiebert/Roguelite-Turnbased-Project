@@ -6,6 +6,7 @@ using System.Security.Cryptography;
 using System.Text;
 using UnityEngine;
 using FightingAllstar.Core.Content;
+using FightingAllstar.Core.Economy;
 using FightingAllstar.Core.Run;
 
 [Serializable]
@@ -14,6 +15,7 @@ public sealed class OwnedCharacterRecord
     public string instanceId;
     public string definitionId;
     public int constellationTier;
+    public int constellationCrests;
     public int level = 1;
     public int levelCap = CharacterProgression.InitialCap;
 }
@@ -339,7 +341,7 @@ public sealed class PlayerInventoryService : MonoBehaviour
         if (character == null) return null;
         var definition = FightingAllstar.Presentation.Content.CharacterObjectCatalogBuilder.CreateDefinition(character);
         var owned = FindOwnedByDefinition(character.DefinitionId);
-        var levelStats = CharacterProgression.StatsAtLevel(definition.BaseStats, definition.StatGrowth, owned?.level ?? 1);
+        var levelStats = CharacterProgression.StatsAtLevel(definition.BaseStats, definition.StatGrowth, owned?.level ?? 1, owned?.constellationTier ?? 0);
         return ArtifactRules.ApplyStats(levelStats, GetEquippedArtifacts(owned?.instanceId));
     }
 
@@ -351,7 +353,7 @@ public sealed class PlayerInventoryService : MonoBehaviour
         // Freeze equipment with the run seed. Account changes must not alter fighters in an existing run.
         var runDefinition = definition.Clone();
         runDefinition.ArtifactLoadout = GetEquippedArtifacts(owned.instanceId).Select(a => a.Clone()).ToList();
-        var levelStats = CharacterProgression.StatsAtLevel(definition.BaseStats, definition.StatGrowth, owned.level);
+        var levelStats = CharacterProgression.StatsAtLevel(definition.BaseStats, definition.StatGrowth, owned.level, owned.constellationTier);
         return new RunFighterSeed { OwnedFighterId = owned.instanceId, Definition = runDefinition,
             ResolvedStats = ArtifactRules.ApplyStats(levelStats, runDefinition.ArtifactLoadout),
             Level = owned.level,
@@ -379,6 +381,31 @@ public sealed class PlayerInventoryService : MonoBehaviour
             Debug.LogError("Character upgrade save failed: " + exception.Message, this);
             return false;
         }
+        return true;
+    }
+
+    public bool TryUpgradeConstellation(string instanceId, out string error)
+    {
+        NormalizeSnapshot();
+        var owned = snapshot.FindOwned(instanceId);
+        if (owned == null || string.IsNullOrWhiteSpace(_loadedSubjectId))
+        { error = "Choose an owned fighter on a loaded account."; return false; }
+        if (owned.constellationTier >= CharacterProgression.MaxConstellationTier)
+        { error = "Maximum constellation reached."; return false; }
+        if (owned.constellationCrests < 1)
+        { error = "One crest for this fighter is required."; return false; }
+        owned.constellationCrests--;
+        owned.constellationTier++;
+        try { SaveCurrent(); }
+        catch (Exception exception)
+        {
+            owned.constellationTier--;
+            owned.constellationCrests++;
+            error = "Constellation upgrade could not be saved. Your crest was kept.";
+            Debug.LogError("Constellation upgrade save failed: " + exception.Message, this);
+            return false;
+        }
+        error = null;
         return true;
     }
     public int GuaranteeProgress => snapshot == null ? 0 : snapshot.featuredGuaranteeProgress;
@@ -490,22 +517,42 @@ public sealed class PlayerInventoryService : MonoBehaviour
         if (definition == null || string.IsNullOrWhiteSpace(definition.DefinitionId))
             throw new ArgumentException("A stable character definition is required.", nameof(definition));
         NormalizeSnapshot();
-        var owned = snapshot.FindDefinition(definition.DefinitionId);
+        var before = JsonUtility.ToJson(snapshot);
+        try
+        {
+            ApplyCharacterGrant(definition.DefinitionId, out var owned);
+            SaveCurrent();
+            return owned;
+        }
+        catch
+        {
+            snapshot = JsonUtility.FromJson<PlayerInventorySnapshot>(before);
+            throw;
+        }
+    }
+
+    private CharacterGrantOutcome ApplyCharacterGrant(string definitionId, out OwnedCharacterRecord owned)
+    {
+        owned = snapshot.FindDefinition(definitionId);
+        CharacterGrantKind kind;
         if (owned == null)
         {
-            owned = new OwnedCharacterRecord { instanceId = Guid.NewGuid().ToString("N"), definitionId = definition.DefinitionId };
+            owned = new OwnedCharacterRecord { instanceId = Guid.NewGuid().ToString("N"), definitionId = definitionId };
             snapshot.characters.Add(owned);
+            kind = CharacterGrantKind.NewCharacter;
         }
-        else if (owned.constellationTier < 5)
+        else if (CharacterProgression.CanEarnConstellationCrest(owned.constellationTier, owned.constellationCrests))
         {
-            owned.constellationTier++;
+            owned.constellationCrests++;
+            kind = CharacterGrantKind.DuplicateCrest;
         }
         else
         {
-            GrantCharacterDupeToken(definition.DefinitionId);
+            GrantCharacterDupeToken(definitionId);
+            kind = CharacterGrantKind.CharacterDupeToken;
         }
-        SaveCurrent();
-        return owned;
+        return new CharacterGrantOutcome { CharacterId = definitionId, Kind = kind,
+            ConstellationTier = owned.constellationTier, CrestCount = owned.constellationCrests };
     }
 
     public bool TrySpendForSummon(int count, out string error)
@@ -521,8 +568,13 @@ public sealed class PlayerInventoryService : MonoBehaviour
     }
 
     public bool TrySummon(int count, SummonBannerConfigurationSO banner, out List<CharacterObject> results, out string error)
+        => TrySummon(count, banner, out results, out _, out error);
+
+    public bool TrySummon(int count, SummonBannerConfigurationSO banner, out List<CharacterObject> results,
+        out List<CharacterGrantOutcome> grants, out string error)
     {
         results = new List<CharacterObject>();
+        grants = new List<CharacterGrantOutcome>();
         error = null;
         if (count != 1 && count != 10) { error = "Choose one or ten summons."; return false; }
         if (banner == null || !banner.Validate(out error))
@@ -556,10 +608,7 @@ public sealed class PlayerInventoryService : MonoBehaviour
                     : poolCharacters[UnityEngine.Random.Range(0, poolCharacters.Count)];
                 if (character == null) throw new InvalidOperationException("Banner roll did not resolve to a character.");
                 results.Add(character);
-                var owned = snapshot.FindDefinition(character.DefinitionId);
-                if (owned == null) snapshot.characters.Add(new OwnedCharacterRecord { instanceId = Guid.NewGuid().ToString("N"), definitionId = character.DefinitionId });
-                else if (owned.constellationTier < 5) owned.constellationTier++;
-                else GrantCharacterDupeToken(character.DefinitionId);
+                grants.Add(ApplyCharacterGrant(character.DefinitionId, out _));
                 snapshot.featuredGuaranteeProgress++;
                 if (snapshot.featuredGuaranteeProgress >= GuaranteeThreshold)
                 {
@@ -575,7 +624,7 @@ public sealed class PlayerInventoryService : MonoBehaviour
         {
             Debug.LogException(ex, this);
             snapshot = JsonUtility.FromJson<PlayerInventorySnapshot>(before);
-            results.Clear(); error = "Summon could not be saved: " + ex.Message; return false;
+            results.Clear(); grants.Clear(); error = "Summon could not be saved: " + ex.Message; return false;
         }
     }
 
@@ -598,16 +647,32 @@ public sealed class PlayerInventoryService : MonoBehaviour
     }
 
     public bool TryClaimSelector(CharacterObject definition, out string error)
+        => TryClaimSelector(definition, out _, out error);
+
+    public bool TryClaimSelector(CharacterObject definition, out CharacterGrantOutcome grant, out string error)
     {
+        grant = null;
         error = null;
         if (definition == null || definition.FighterRarity != FighterRarity.SSR)
         { error = "Choose an available featured SSR character."; return false; }
         NormalizeSnapshot();
         if (snapshot.selectorEntitlements < 1) { error = "No featured selector has been earned."; return false; }
-        snapshot.selectorEntitlements--;
-        GrantCharacter(definition);
-        SaveCurrent();
-        return true;
+        var before = JsonUtility.ToJson(snapshot);
+        try
+        {
+            snapshot.selectorEntitlements--;
+            grant = ApplyCharacterGrant(definition.DefinitionId, out _);
+            SaveCurrent();
+            return true;
+        }
+        catch (Exception exception)
+        {
+            snapshot = JsonUtility.FromJson<PlayerInventorySnapshot>(before);
+            grant = null;
+            error = "Selector reward could not be saved.";
+            Debug.LogException(exception, this);
+            return false;
+        }
     }
 
     public bool TrySetFormationSlot(int slot, string ownedInstanceId)
@@ -865,7 +930,8 @@ public sealed class PlayerInventoryService : MonoBehaviour
         foreach (var owned in snapshot.characters)
             if (owned != null)
             {
-                owned.constellationTier = Mathf.Clamp(owned.constellationTier, 0, 5);
+                owned.constellationTier = Mathf.Clamp(owned.constellationTier, 0, CharacterProgression.MaxConstellationTier);
+                owned.constellationCrests = Mathf.Clamp(owned.constellationCrests, 0, CharacterProgression.MaxConstellationTier - owned.constellationTier);
                 owned.level = CharacterProgression.NormalizeLevel(owned.level);
                 owned.levelCap = CharacterProgression.NormalizeCap(owned.level, owned.levelCap);
             }

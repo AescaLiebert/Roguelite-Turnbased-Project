@@ -152,6 +152,7 @@ namespace FightingAllstar.Core.Content
     {
         public ElementId Element;
         public DamageFamily Family = DamageFamily.DamageOverTime;
+        public DotType DotType;
         public StatusTickTiming Timing = StatusTickTiming.TargetTurnEnd;
         public StatusSnapshotScaling Scaling = StatusSnapshotScaling.TriggeringHealthDamage;
         public int CoefficientBp = 10000;
@@ -226,6 +227,7 @@ namespace FightingAllstar.Core.Content
         public EffectKind Kind = EffectKind.Damage;
         public EffectTargetScope Target = EffectTargetScope.SelectedEnemy;
         public DamageFamily Family;
+        public DotType DotType;
         public StatScaling Scaling = StatScaling.Attack;
         public int CoefficientBp = 10000;
         public int Magnitude;
@@ -244,7 +246,7 @@ namespace FightingAllstar.Core.Content
           public EffectDefinition ToEffect() => new EffectDefinition {
               Spread = Spread?.Clone(),
               Attack = Attack?.Clone() ?? new DamageAttackDefinition(),
-            Kind = Kind, Target = Target, Family = Family, Scaling = Scaling,
+            Kind = Kind, Target = Target, Family = Family, DotType = DotType, Scaling = Scaling,
             CoefficientBp = CoefficientBp, Magnitude = Magnitude, KeywordId = KeywordId,
             HealValue = new EffectValueDefinition { Source = HealSource, FixedAmount = HealAmount, CoefficientBp = HealCoefficientBp },
             StatusRecipe = string.IsNullOrWhiteSpace(StatusRecipeId) ? null :
@@ -447,6 +449,7 @@ namespace FightingAllstar.Core.Content
         public bool AfterActionFollowUp;
         public DamageProfileDefinition Profile;
         public DamageFamily Family;
+        public DotType DotType;
         public StatScaling Scaling = StatScaling.Attack;
         public DamageStatSource StatSource;
         public StatId ScalingStat = StatId.Attack;
@@ -633,6 +636,10 @@ namespace FightingAllstar.Core.Content
                         if (modifier != null && (modifier.MissingHealthStepBp < 0 || modifier.MissingHealthStepBp > 10000 ||
                             modifier.MissingHealthStepBp > 0 && (modifier.ResolvedTarget != ModifierTarget.Stat || modifier.ResolvedStat == StatId.MaxHealth)))
                             errors.Add(status.Id + ": invalid missing-HP stat modifier formula.");
+                        if (modifier?.ResolvedTarget == ModifierTarget.DotTypeDamageDealt &&
+                            (modifier.ResolvedDotType == DotType.None || !Enum.IsDefined(typeof(DotType), modifier.ResolvedDotType) ||
+                             modifier.ResolvedOperation != ModifierOperation.PercentagePoints))
+                            errors.Add(status.Id + ": a specific DOT bonus requires a DOT type and percentage points.");
                     }
                     if (status.DurationClock != StatusDurationClock.Permanent && status.DefaultDuration <= 0)
                         errors.Add(status.Id + " requires a positive default duration.");

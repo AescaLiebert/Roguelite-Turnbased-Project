@@ -23,4 +23,4 @@ MonoBehaviour:
   - status.buff.geo-shield
   - status.reaction.crystallize
   - Crystallize
-  description: Crystallize shield. Its capacity absorbs incoming damage until depleted.
+  description: Absorbs incoming damage until depleted or until the start of the holder's second turn.

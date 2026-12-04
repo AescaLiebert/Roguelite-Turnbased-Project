@@ -15,7 +15,7 @@ MonoBehaviour:
   definitionId: fighter.pre-release.goro95
   runtimeReady: 1
   familyId: family.goro
-  seriesId: series.kof
+  seriesId: series.kof95
   role: 
   mainPhase: 2
   subPhase: 1
@@ -32,10 +32,10 @@ MonoBehaviour:
   passiveDefinition: {fileID: 11400000, guid: 5bd594eb4d0a0f04ba85ae9f09aa8495, type: 2}
   studioSchema: 1
   studioMetadataJson: "{\"CategoryId\":2003,\"MainPhase\":2,\"SubPhase\":1,\"SchemaVersion\":1,\"RuntimeReady\":true,\"Id\":\"fighter.pre-release.goro95\",\"SourceId\":\"pre-release-character.csv#row-3\",\"SourceRecord\":3,\"DisplayName\":\"Goro
-    Daimon95\",\"FamilyId\":\"family.goro\",\"Role\":\"\",\"SeriesId\":\"series.kof\",\"AttributeId\":\"attribute.red\",\"RarityId\":\"rarity.ssr\",\"TraitIds\":[\"trait.hero-team\",\"trait.japan\",\"trait.series-kof\",\"trait.male\"],\"BaseStats\":{\"Attack\":510,\"Defense\":350,\"MaxHealth\":7000,\"CombatClass\":3690,\"HasDerivedCombatClass\":false,\"CombatClassReferenceValue\":0,\"CombatClassFlatBonus\":0,\"CombatClassReferenceScore\":0,\"CombatClassGrowthScore\":0,\"PierceBp\":4000,\"ResistanceBp\":0,\"RegenerationBp\":0,\"CritChanceBp\":1500,\"CritDamageBp\":15000,\"CritResistanceBp\":3000,\"CritDefenseBp\":2000,\"RecoveryBp\":11000,\"BlockChanceBp\":0,\"BlockPowerBp\":0,\"LifeStealBp\":1500,\"EvadeBp\":0,\"PerceptionBp\":10000,\"ControlBp\":10000,\"AvoidanceBp\":10000,\"ReflectDamageBp\":0,\"DamageOverTimeDealtBp\":0,\"DamageDealtBp\":0,\"AdditionalDamageDealtBp\":0,\"ElementalModifiers\":[]},\"StatGrowth\":{\"AttackBp\":2135,\"DefenseBp\":2135,\"HealthBp\":2135,\"CombatClassBp\":0},\"ArtifactLoadout\":[],\"Skills\":[],\"PassiveId\":\"fighter.pre-release.goro95.passive\",\"PassiveSource\":{\"SourceType\":\"Off-Field\",\"Description\":\"\u0E25\u0E14\u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48
+    Daimon95\",\"FamilyId\":\"family.goro\",\"Role\":\"\",\"SeriesId\":\"series.kof95\",\"AttributeId\":\"attribute.red\",\"RarityId\":\"rarity.ssr\",\"TraitIds\":[\"trait.hero-team\",\"trait.japan\",\"trait.series-kof\",\"trait.male\"],\"BaseStats\":{\"Attack\":490,\"Defense\":350,\"MaxHealth\":7000,\"CombatClass\":3690,\"HasDerivedCombatClass\":false,\"CombatClassReferenceValue\":0,\"CombatClassFlatBonus\":0,\"ConstellationCombatClassBonus\":0,\"CombatClassReferenceScore\":0,\"CombatClassGrowthScore\":0,\"PierceBp\":4000,\"ResistanceBp\":0,\"RegenerationBp\":0,\"CritChanceBp\":1500,\"CritDamageBp\":15000,\"CritResistanceBp\":3000,\"CritDefenseBp\":2000,\"RecoveryBp\":11000,\"BlockChanceBp\":0,\"BlockPowerBp\":0,\"LifeStealBp\":1500,\"EvadeBp\":0,\"PerceptionBp\":10000,\"ControlBp\":10000,\"AvoidanceBp\":10000,\"ReflectDamageBp\":0,\"DamageOverTimeDealtBp\":0,\"DamageDealtBp\":0,\"AdditionalDamageDealtBp\":0,\"ShieldEfficiencyBp\":0,\"ElementalModifiers\":[]},\"StatGrowth\":{\"AttackBp\":2135,\"DefenseBp\":2135,\"HealthBp\":2135,\"CombatClassBp\":0},\"ArtifactLoadout\":[],\"Skills\":[],\"PassiveId\":\"fighter.pre-release.goro95.passive\",\"PassiveSource\":{\"SourceType\":\"Off-Field\",\"Description\":\"\u0E25\u0E14\u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48
     \\\"\u0E17\u0E35\u0E21\u0E0D\u0E35\u0E48\u0E1B\u0E38\u0E48\u0E19\\\" \u0E44\u0E14\u0E49\u0E23\u0E31\u0E1A
     20%\",\"Restriction\":\"ALL\",\"Provenance\":\"ArtDirection/Character Database/Pre-Release-Character.csv\",\"Wording\":{\"Text\":\"Reduce
-    Damage Taken of <color=#60A5FA><b>Japan Team</b></color> by <color=#fbbf24><b>20%</b></color>\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},\"Passive\":null,\"HolyRelicSource\":null,\"ReviewNotes\":[\"Source:
+    Damage Taken of <color=#60A5FA><b>Japan Team</b></color> by <color=#fbbf24><b>30%</b></color>\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},\"Passive\":null,\"HolyRelicSource\":null,\"ReviewNotes\":[\"Source:
     ArtDirection/Character Database/Pre-Release-Character.csv, CSV row 3; release
     label: Pre-Lunch.\",\"The source provides one value per Skill and Ultimate. That
     value is preserved across ranks 1-3 and Ultimate tiers C0-C5 until progression
@@ -73,8 +73,8 @@ MonoBehaviour:
     supplied\",\"SourceValue\":100.0,\"Unit\":\"percent\",\"Provenance\":\"Project
     neutral default; absent from CSV\",\"Value\":10000.0},{\"StatId\":\"Avoidance\",\"SourceField\":\"Not
     supplied\",\"SourceValue\":100.0,\"Unit\":\"percent\",\"Provenance\":\"Project
-    neutral default; absent from CSV\",\"Value\":10000.0}],\"UltimateTiers\":[],\"HasUltimateCardSettings\":true,\"UltimateCategory\":0,\"UltimateTargetScope\":1,\"UltimateDamageAnimation\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"StatsProvenance\":0}"
-  studioBundleHash: studio-bundle-v1:bfe5b3fe7094a5f1a85e4287e2fe81936c8ecd66769b89b39ff9db1a8f05a197
+    neutral default; absent from CSV\",\"Value\":10000.0}],\"UltimateTiers\":[],\"HasUltimateCardSettings\":true,\"UltimateCategory\":0,\"UltimateTargetScope\":3,\"UltimateDamageAnimation\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"StatsProvenance\":0}"
+  studioBundleHash: studio-bundle-v1:b242b465cc5ff504334b5c0bc9f24c9240f193fcc04c82a48d72d1cfe961fa67
   studioAuthoringJson: "{\"SchemaVersion\":5,\"Id\":\"studio.pre-release.goro95\",\"Name\":\"Goro
     Daimon95\",\"SourceCharacterId\":\"fighter.pre-release.goro95\",\"LegacyCharacter\":null,\"AuthoredCharacter\":null,\"OwnsOpeningGauge\":false,\"ReplacedNativeReactionIds\":[],\"NativeReactionOrder\":[],\"CompatibilityReasons\":{},\"Parameters\":[],\"Rules\":[],\"Conditions\":[],\"Actions\":[],\"Modules\":[],\"Resources\":[],\"Statuses\":[],\"Policies\":[],\"AbilityVariants\":[],\"AbilityOverrides\":[],\"Description\":{\"SchemaVersion\":1,\"Id\":\"description.default\",\"OwnerId\":\"studio.pre-release.goro95\",\"DefaultLocale\":\"en\",\"Locales\":[{\"Locale\":\"en\",\"ReviewState\":\"Draft\",\"ReviewedTextHash\":\"\",\"ReviewedGameplayHash\":\"\",\"Blocks\":[{\"Id\":\"paragraph.main\",\"Kind\":0,\"StyleId\":\"\",\"Source\":\"\u0E25\u0E14\u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48
     \\\"\u0E17\u0E35\u0E21\u0E0D\u0E35\u0E48\u0E1B\u0E38\u0E48\u0E19\\\" \u0E44\u0E14\u0E49\u0E23\u0E31\u0E1A
@@ -111,7 +111,7 @@ MonoBehaviour:
     DefenseBp: 2135
     HealthBp: 2135
   Classpower: 3690
-  attack: 510
+  attack: 490
   defense: 350
   health: 7000
   SecondaryStats:

@@ -15,17 +15,33 @@ MonoBehaviour:
   definitionId: fighter.kensou94
   runtimeReady: 1
   familyId: family.kensou
-  seriesId: series.kof
+  seriesId: series.kof94
   role: 4th Slot Support (Sub)
+  mainPhase: 1
+  subPhase: 2
   traitIds:
   - trait.chinese
   - trait.psycho-soldier
   - trait.series-kof
   - trait.male
-  passiveSourceDescription: Increases allies's Recovery Rate by 40%
+  passiveSourceDescription: Increases allies' Recovery Rate by 40%.
   passiveSourceType: 2
   passiveRestriction: 1
   passiveDefinition: {fileID: 11400000, guid: 874047c902d92704faee99ba75b6da73, type: 2}
+  studioSchema: 1
+  studioMetadataJson: '{"CategoryId":1112,"MainPhase":1,"SubPhase":2,"SchemaVersion":1,"RuntimeReady":true,"Id":"fighter.kensou94","SourceId":"fighter.kensou94","SourceRecord":0,"DisplayName":"Sie
+    Kensou 94","FamilyId":"family.kensou","Role":"4th Slot Support (Sub)","SeriesId":"series.kof94","AttributeId":"attribute.blue","RarityId":"rarity.r","TraitIds":["trait.chinese","trait.psycho-soldier","trait.series-kof","trait.male"],"BaseStats":{"Attack":310,"Defense":120,"MaxHealth":3200,"CombatClass":2761,"HasDerivedCombatClass":false,"CombatClassReferenceValue":0,"CombatClassFlatBonus":0,"ConstellationCombatClassBonus":0,"CombatClassReferenceScore":0,"CombatClassGrowthScore":0,"PierceBp":500,"ResistanceBp":0,"RegenerationBp":3500,"CritChanceBp":4000,"CritDamageBp":13000,"CritResistanceBp":0,"CritDefenseBp":0,"RecoveryBp":15000,"BlockChanceBp":0,"BlockPowerBp":0,"LifeStealBp":2000,"EvadeBp":0,"PerceptionBp":10000,"ControlBp":10000,"AvoidanceBp":10000,"ReflectDamageBp":0,"DamageOverTimeDealtBp":0,"DamageDealtBp":0,"AdditionalDamageDealtBp":0,"ShieldEfficiencyBp":0,"ElementalModifiers":[]},"StatGrowth":{"AttackBp":3035,"DefenseBp":3035,"HealthBp":3035,"CombatClassBp":0},"ArtifactLoadout":[],"Skills":[],"PassiveId":"fighter.kensou94.passive.source","PassiveSource":{"SourceType":"Off-Field","Description":"Increases
+    allies'' Recovery Rate by 40%.","Restriction":"All","Provenance":"CharacterObject","Wording":null},"Passive":null,"HolyRelicSource":null,"ReviewNotes":[],"SourceTraits":[],"SourceStats":[],"UltimateTiers":[],"HasUltimateCardSettings":true,"UltimateCategory":3,"UltimateTargetScope":2,"UltimateDamageAnimation":null,"StatsProvenance":0}'
+  studioBundleHash: studio-bundle-v1:15c181913e2921b0b39092ace548ac7c6e8513ec1406fec461f2b6245040b14d
+  studioAuthoringJson: '{"SchemaVersion":5,"Id":"studio.native.3e584b02d179fe24194287b9a88b91c1","Name":"Sie
+    Kensou 94","SourceCharacterId":"fighter.kensou94","LegacyCharacter":null,"AuthoredCharacter":null,"OwnsOpeningGauge":false,"ReplacedNativeReactionIds":[],"NativeReactionOrder":[],"CompatibilityReasons":{},"Parameters":[],"Rules":[],"Conditions":[],"Actions":[],"Modules":[],"Resources":[],"Statuses":[],"Policies":[],"AbilityVariants":[],"AbilityOverrides":[],"Description":{"SchemaVersion":1,"Id":"description.default","OwnerId":"studio.native.3e584b02d179fe24194287b9a88b91c1","DefaultLocale":"en","Locales":[{"Locale":"en","ReviewState":"Draft","ReviewedTextHash":"","ReviewedGameplayHash":"","Blocks":[{"Id":"paragraph.main","Kind":0,"StyleId":"","Source":"Increases
+    allies'' Recovery Rate by 40%.","MechanicIds":[],"HasFallback":true,"Branches":[],"DetachedSnippetOrigins":[]}]}],"Bindings":[]},"Presentation":{"Id":"presentation.default","ActorAssetGuid":null,"ActionClipGuid":null,"ReactionClipGuid":null,"DurationMilliseconds":1000}}'
+  studioLibraryJson: "{\"SchemaVersion\":1,\"Terms\":[{\"Id\":\"keyword.power-gauge\",\"Revision\":1,\"Category\":\"Resource\",\"GameplayDefinitionId\":\"\",\"StyleId\":\"style.keyword\",\"Names\":[{\"Locale\":\"en\",\"Text\":\"Power
+    Gauge\"},{\"Locale\":\"th\",\"Text\":\"\u0E40\u0E01\u0E08\u0E1E\u0E25\u0E31\u0E07\"}],\"Definitions\":[{\"Locale\":\"en\",\"Text\":\"Resource
+    used to activate an ultimate.\"},{\"Locale\":\"th\",\"Text\":\"\u0E17\u0E23\u0E31\u0E1E\u0E22\u0E32\u0E01\u0E23\u0E17\u0E35\u0E48\u0E43\u0E0A\u0E49\u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E2D\u0E2D\u0E01\u0E17\u0E48\u0E32\u0E44\u0E21\u0E49\u0E15\u0E32\u0E22\"}],\"Aliases\":[],\"Deprecated\":false,\"Tooltip\":null}],\"Styles\":[{\"Id\":\"style.keyword\",\"Revision\":1,\"Name\":\"Keyword\",\"Color\":\"#70D6FF\",\"Bold\":true,\"Italic\":false},{\"Id\":\"style.value\",\"Revision\":1,\"Name\":\"Bound
+    value\",\"Color\":\"#FFD580\",\"Bold\":true,\"Italic\":false}],\"Snippets\":[{\"Id\":\"snippet.opening-gauge\",\"Name\":\"\",\"Category\":\"Wording\",\"UsageNotes\":\"\",\"Revision\":1,\"Inputs\":[{\"Id\":\"amount\",\"Kind\":0},{\"Id\":\"resource\",\"Kind\":1}],\"Templates\":[{\"Locale\":\"en\",\"Text\":\"At
+    battle start, active allies gain {{value:$amount|integer}} {{term:$resource}}.\"},{\"Locale\":\"th\",\"Text\":\"\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E40\u0E23\u0E34\u0E48\u0E21\u0E15\u0E48\u0E2D\u0E2A\u0E39\u0E49
+    \u0E40\u0E1E\u0E34\u0E48\u0E21{{term:$resource}} {{value:$amount|integer}} \u0E08\u0E38\u0E14\u0E43\u0E2B\u0E49\u0E1E\u0E31\u0E19\u0E18\u0E21\u0E34\u0E15\u0E23\u0E17\u0E35\u0E48\u0E2D\u0E22\u0E39\u0E48\u0E43\u0E19\u0E2A\u0E19\u0E32\u0E21\u0E41\u0E25\u0E30\u0E22\u0E31\u0E07\u0E21\u0E35\u0E0A\u0E35\u0E27\u0E34\u0E15\"}]}]}"
   id: 1112
   fighterName: Sie Kensou 94
   fighterPic: {fileID: 21300000, guid: 39d71fea6c2c83c45985c06bde80db65, type: 3}
@@ -48,9 +64,9 @@ MonoBehaviour:
   fighterAwakening: 0
   fighterUltimateLevel: 0
   LevelGrowth:
-    AttackBp: 2135
-    DefenseBp: 2135
-    HealthBp: 2135
+    AttackBp: 3035
+    DefenseBp: 3035
+    HealthBp: 3035
   Classpower: 2761
   attack: 310
   defense: 120

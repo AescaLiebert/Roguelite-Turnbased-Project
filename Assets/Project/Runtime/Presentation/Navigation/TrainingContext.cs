@@ -40,10 +40,10 @@ namespace FightingAllstar.Presentation.Navigation
             _playerLevel = Math.Max(1, owned?.level ?? 1);
             _player.ArtifactLoadout = inventory?.GetEquippedArtifacts(owned?.instanceId).Select(a => a.Clone()).ToList()
                 ?? new System.Collections.Generic.List<ArtifactInstance>();
-            var levelStats = CharacterProgression.StatsAtLevel(playerDefinition.BaseStats, playerDefinition.StatGrowth, owned?.level ?? 1);
+            _tier = Math.Max(0, Math.Min(playerDefinition.UltimateTiers.Max(t => t.Tier), tier));
+            var levelStats = CharacterProgression.StatsAtLevel(playerDefinition.BaseStats, playerDefinition.StatGrowth, _playerLevel, _tier);
             _player.BaseStats = ArtifactRules.ApplyStats(levelStats, _player.ArtifactLoadout);
             _dummy = dummyDefinition;
-            _tier = Math.Max(0, Math.Min(playerDefinition.UltimateTiers.Max(t => t.Tier), tier));
             PassiveMode = passiveMode;
         }
 

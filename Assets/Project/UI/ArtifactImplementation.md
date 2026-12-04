@@ -17,7 +17,7 @@ Implemented from [Artifact System Design Brief](ArtifactSystemDesignBrief.md) an
 
 There are 15 identities: three oaths × Flower, Feather, Sand Clock, Goblet, Crown. Rarity belongs to each instance. Dungeon acquisition uses the stage-specific pair in [DungeonArtifactBaskets.md](DungeonArtifactBaskets.md). Existing generic rarity items migrate deterministically without losing their instance or acquisition identifiers.
 
-Every artifact has one percentage main stat from its slot's authored pool. Flower and Feather use basic percentages; Sand Clock, Goblet and Crown also admit the authored secondary rates. Common / Uncommon / R / SR / SSR have 0 / 1 / 2 / 3 / 4 distinct substat identities from the shared 19-line pool. The exact main identity cannot repeat as a substat; flat and percentage versions of a basic stat are distinct. Main-stat growth has no quality or rarity multiplier. Substat rolls multiply their authored base by quality 0.7–1.0 and rarity / 5, flooring once. [ArtifactBalanceTable.md](ArtifactBalanceTable.md) contains the complete authored table, damage-stat mapping and schema-2 migration. Inspection and enhancement preview never advance gameplay RNG.
+Every artifact has one percentage main stat from its slot's authored pool. Flower uses Max HP%, Feather uses ATK%, and Sand Clock uses DEF%. Goblet and Crown share the secondary main stat pool. Common / Uncommon / R / SR / SSR have 0 / 1 / 2 / 3 / 4 distinct substat identities from the shared 19-line pool. The exact main identity cannot repeat as a substat; flat and percentage versions of a basic stat are distinct. Main-stat growth has no quality or rarity multiplier. Basic percentage mains retain their values, while secondary mains and each quality-scaled substat roll are halved. [ArtifactBalanceTable.md](ArtifactBalanceTable.md) contains the complete authored table, damage-stat mapping and schema-3 migration. Inspection and enhancement preview never advance gameplay RNG.
 
 Enhancement is guaranteed from +0 through +20. The main stat improves at every level. +6, +12, and +18 each improve one existing substat; Common skips those events, and +20 has no milestone. XP carries between levels. Excess at +20 is displayed before confirmation and discarded; Coins are charged for usable XP.
 
@@ -35,7 +35,7 @@ The stat table is authored in [ArtifactBalanceTable.md](ArtifactBalanceTable.md)
 
 | Rule | Starting value |
 |---|---|
-| Main eligibility | Flower/Feather: HP%, DEF%, ATK%; Sand Clock/Goblet/Crown: those plus 13 authored secondary rates |
+| Main eligibility | Flower: HP%; Feather: ATK%; Sand Clock: DEF%; Goblet/Crown: 13 secondary rates |
 | Set / slot / main / quality selection | Two-set dungeon basket, uniform eligible set / slot / main / quality draws; rarity follows dungeon difficulty |
 | Main +0 → +20, every rarity | HP/ATK/DOT Dealt/Damage Dealt 7% → 46.6%; DEF/Pierce 8.7% → 58.3%; other endpoints in the authored table |
 | Main scaling | Linear level growth; no quality or rarity multiplier |

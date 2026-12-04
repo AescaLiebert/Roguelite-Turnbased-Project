@@ -21,7 +21,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
         [SerializeField] private int _selectedTrace = -1;
         [SerializeField] private string _outlineSearch = "";
         [SerializeField] private string _selectedModule;
-        private static readonly string[] Workspaces = { "overview", "identity", "skill1", "skill2", "ultimate", "passive", "rules", "modules", "resources", "abilities", "parameters", "descriptions", "scenario", "lab", "presentation", "capabilities", "bundle" };
+        private static readonly string[] Workspaces = { "overview", "identity", "skill1", "skill2", "ultimate", "passive", "rules", "modules", "resources", "abilities", "parameters", "descriptions", "scenario", "lab", "presentation", "capabilities", "bundle", "stats" };
         private StudioBindingAnalysis _bindings;
 
         private void Navigate(string page, string node = null)

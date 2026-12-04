@@ -110,8 +110,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
         public IReadOnlyList<BattleEvent> RecordPresentationAction()
         {
             Compile();if(_compiled?.Success!=true)throw new InvalidOperationException("Repair the current gameplay draft before recording.");
-            var config=BuildLabConfiguration();config.Mode=BattleLabMode.TrainingBattle;config.FirstTurn=BattleLabFirstTurn.Player;
-            config.Actors=config.Actors.Take(1).ToList();config.Targets=config.Targets.Take(1).ToList();
+            var config=BuildLabConfiguration(BattleLabMode.TrainingBattle);config.FirstTurn=BattleLabFirstTurn.Player;
             var initial=BattleLabSimulation.Create(config,out _);var session=new LocalBattleSession(initial,true);var state=session.GetSnapshot();
             var skill=_presentationAbility?.SkillId ?? state.Player.Hand.FirstOrDefault(c=>c.Rank==_presentationRank)?.SkillId;
             var card=state.Player.Hand.FirstOrDefault(c=>AbilityPresentationProfile.AbilityKey(c)==skill && (c.Kind==CardKind.Ultimate || c.Rank==_presentationRank) &&

@@ -18,11 +18,19 @@ namespace FightingAllstar.Core.Combat
     {
         private BattleState _state;
         private readonly bool _passiveOpponent;
+        private readonly bool _expertOpponent;
         private readonly Dictionary<string, Receipt> _receipts = new Dictionary<string, Receipt>();
+        private readonly AI.TacticalAdaptation _opponentAdaptation = new AI.TacticalAdaptation();
 
         public LocalBattleSession(BattleState initialState, bool passiveOpponent = false)
+            : this(initialState, passiveOpponent, expertOpponent: false)
+        {
+        }
+
+        public LocalBattleSession(BattleState initialState, bool passiveOpponent, bool expertOpponent)
         {
             _passiveOpponent = passiveOpponent;
+            _expertOpponent = expertOpponent;
             _state = initialState?.Clone();
             BattleEntitySystem.ValidateSnapshot(_state);
             if (!AdvanceOpponentTurns(out var error))
@@ -60,9 +68,13 @@ namespace FightingAllstar.Core.Combat
             error = null;
             while (_state != null && _state.Phase == BattlePhase.Planning && _state.ActingSide == TeamSide.Opponent)
             {
+                var tactical = !_passiveOpponent && !_state.IsTraining;
+                var profile = tactical && _expertOpponent ? AI.AiPersonalityProfile.ForExpert(_state.Opponent) : null;
                 var aiPlan = _passiveOpponent ? new TurnPlan { RequestId = _state.MatchId + ":dummy:" + _state.Revision, ExpectedRevision = _state.Revision }
-                    : _state.IsTraining ? LegalAi.CreatePlan(_state) : AI.EnemyAiPlanner.CreatePlan(_state) ?? LegalAi.CreatePlan(_state);
+                    : tactical ? AI.EnemyAiPlanner.CreatePlan(_state, profile, _opponentAdaptation) ?? LegalAi.CreatePlan(_state)
+                    : LegalAi.CreatePlan(_state);
                 if (!BattleEngine.TryResolvePlan(_state, aiPlan, out var next, out error)) return false;
+                if (tactical && next.Phase != BattlePhase.Complete) _opponentAdaptation.Observe(_state, aiPlan, next);
                 _state = next;
             }
             return true;

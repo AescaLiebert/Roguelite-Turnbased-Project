@@ -17,10 +17,13 @@ namespace FightingAllstar.Core.Combat
         public TurnExecutionState Clone() => new TurnExecutionState { Side = Side, Revision = Revision,
             CurrentIndex = CurrentIndex, Actions = Actions.ConvertAll(action => action.Clone()) };
 
-        public static bool TryCreate(BattleState snapshot, TurnPlan plan, out TurnExecutionState execution, out string error)
+        public static bool TryCreate(BattleState snapshot, TurnPlan plan, out TurnExecutionState execution, out string error) =>
+            TryCreate(snapshot, plan, new PlanDraft(snapshot), out execution, out error);
+
+        internal static bool TryCreate(BattleState snapshot, TurnPlan plan, PlanDraft draft,
+            out TurnExecutionState execution, out string error, bool captureDraftEvents = false)
         {
             execution = new TurnExecutionState { Side = snapshot.ActingSide, Revision = snapshot.Revision };
-            var draft = new PlanDraft(snapshot);
             error = null;
             foreach (var action in plan.Actions)
             {
@@ -30,7 +33,13 @@ namespace FightingAllstar.Core.Combat
                     ? draft.QueueMove(action.CardId, action.DestinationIndex, out error)
                     : draft.QueuePlay(action.CardId, action.TargetFighterId, out error);
                 if (!valid) return false;
-                execution.Actions.Add(new QueuedBattleAction { Action = action.Clone(), Card = card });
+                var queued = new QueuedBattleAction { Action = action.Clone(), Card = card };
+                if (captureDraftEvents)
+                {
+                    queued.DraftEvents = new List<BattleEvent>(draft.LastEvents.Count);
+                    foreach (var fact in draft.LastEvents) queued.DraftEvents.Add(fact.Clone());
+                }
+                execution.Actions.Add(queued);
             }
             return true;
         }
@@ -42,6 +51,8 @@ namespace FightingAllstar.Core.Combat
         public PlannedAction Action;
         public CardState Card;
         public PlannedActionState State;
-        public QueuedBattleAction Clone() => new QueuedBattleAction { Action = Action?.Clone(), Card = Card?.Clone(), State = State };
+        public List<BattleEvent> DraftEvents;
+        public QueuedBattleAction Clone() => new QueuedBattleAction { Action = Action?.Clone(), Card = Card?.Clone(), State = State,
+            DraftEvents = DraftEvents?.ConvertAll(fact => fact.Clone()) };
     }
 }

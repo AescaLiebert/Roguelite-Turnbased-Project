@@ -262,7 +262,8 @@ namespace FightingAllstar.Presentation.Combat
         }
 
         public Item Acquire(string text, string kind, AttributeAffinity affinity = AttributeAffinity.Neutral,
-            ElementId element = ElementId.None, ElementalReactionId reaction = ElementalReactionId.None, bool genshin = false)
+            ElementId element = ElementId.None, ElementalReactionId reaction = ElementalReactionId.None, bool genshin = false,
+            DotType dotType = DotType.None)
         {
             Item item;
             if (_inactive.Count > 0)
@@ -385,6 +386,12 @@ namespace FightingAllstar.Presentation.Combat
             // Setup attribute affinity arrow for damage hits
             item.CurrentAffinity = affinity;
             var isDamage = kind == "damage" || kind == "critical" || kind == "blocked";
+            if (isDamage && dotType != DotType.None &&
+                (Settings ?? FloatingCombatTextSettingsSO.GetDefault()).DotDamageColor(dotType) is Color dotColor)
+            {
+                item.Label.style.color = dotColor;
+                item.Label.style.unityTextOutlineColor = GenshinCombatTextStyle.Outline(dotColor);
+            }
             var advantageSprite = (Settings != null && Settings.AdvantageArrowSprite != null) ? Settings.AdvantageArrowSprite : _advantageSprite;
             var disadvantageSprite = (Settings != null && Settings.DisadvantageArrowSprite != null) ? Settings.DisadvantageArrowSprite : _disadvantageSprite;
 
@@ -515,10 +522,26 @@ namespace FightingAllstar.Presentation.Combat
             if (float.IsNaN(size.x) || float.IsNaN(size.y) || size.x <= 0 || size.y <= 0) size = stack.LayerSize;
             var anchor = new Vector2(stack.Anchor.x * size.x / Mathf.Max(1f, stack.LayerSize.x),
                 stack.Anchor.y * size.y / Mathf.Max(1f, stack.LayerSize.y));
-            stack.Root.style.left = Mathf.Clamp(anchor.x - 140f, 4f, Mathf.Max(4f, size.x - 284f));
+            var position = GeneralStackPosition(stack, anchor, size);
+            stack.Root.style.left = position.x;
+            stack.Root.style.top = position.y;
+        }
+
+        // A following row shares the stack's spacing while retaining its own projected anchor.
+        internal Vector2 GeneralStackAnchorOffset(Item item, Vector2 anchor, Vector2 layerSize)
+        {
+            if (item.StackKey == null || !_generalStacks.TryGetValue(item.StackKey, out var stack))
+                return Vector2.zero;
+            var position = GeneralStackPosition(stack, anchor, layerSize);
+            return position - new Vector2(stack.Root.style.left.value.value, stack.Root.style.top.value.value);
+        }
+
+        private static Vector2 GeneralStackPosition(GeneralStack stack, Vector2 anchor, Vector2 size)
+        {
+            var left = Mathf.Clamp(anchor.x - 140f, 4f, Mathf.Max(4f, size.x - 284f));
             var maxTop = Mathf.Max(4f, size.y - stack.BottomExtent - 4f);
             var minTop = Mathf.Min(maxTop, stack.TopExtent + stack.RiseClearance + 4f);
-            stack.Root.style.top = Mathf.Clamp(anchor.y, minTop, maxTop);
+            return new Vector2(left, Mathf.Clamp(anchor.y, minTop, maxTop));
         }
 
         private void OnLayerGeometryChanged(GeometryChangedEvent evt)

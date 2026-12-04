@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using FightingAllstar.Core.Content;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 [Serializable]
 public sealed class SummonBannerRarityPool
@@ -8,7 +10,7 @@ public sealed class SummonBannerRarityPool
     [SerializeField] private FighterRarity rarity = FighterRarity.R;
     [SerializeField, Min(1), Tooltip("Chance for this rarity in basis points. 100 basis points equals 1%.")]
     private int rateBasisPoints = 1;
-    [SerializeField, Tooltip("Banner-specific characters for SSR and higher. R and SR are discovered automatically across all series.")]
+    [SerializeField, Tooltip("Banner-specific characters for SSR and higher. R and SR use the shared roster.")]
     private List<CharacterObject> characters = new List<CharacterObject>();
 
     public FighterRarity Rarity => rarity;
@@ -23,7 +25,9 @@ public sealed class SummonBannerRarityPool
 public sealed class SummonBannerConfigurationSO : ScriptableObject
 {
     [SerializeField] private string bannerName = "KOF Fighters";
-    [SerializeField] private string seriesId = "series.kof";
+    [FormerlySerializedAs("seriesId")]
+    [SerializeField, Tooltip("Franchise trait required for banner-specific characters.")]
+    private string traitId = "trait.kof";
     [SerializeField, Tooltip("Full promotional artwork. If empty, the UI uses a fighter from this banner's pool.")]
     private Texture2D bannerArtwork;
     [SerializeField, Tooltip("Optional artwork for the left banner list; falls back to promotional art or a pool fighter.")]
@@ -34,7 +38,7 @@ public sealed class SummonBannerConfigurationSO : ScriptableObject
     [SerializeField] private List<SummonBannerRarityPool> rarityPools = new List<SummonBannerRarityPool>();
 
     public string BannerName => bannerName;
-    public string SeriesId => seriesId;
+    public string TraitId => FranchiseTraits.FromSeriesId(traitId);
     public Texture2D BannerArtwork => bannerArtwork;
     public Texture2D Thumbnail => thumbnail;
     public string Description => description;
@@ -54,7 +58,8 @@ public sealed class SummonBannerConfigurationSO : ScriptableObject
     {
         error = null;
         if (string.IsNullOrWhiteSpace(bannerName)) { error = "Banner name is required."; return false; }
-        if (string.IsNullOrWhiteSpace(seriesId)) { error = "Banner series ID is required."; return false; }
+        var requiredTraitId = TraitId;
+        if (string.IsNullOrWhiteSpace(requiredTraitId)) { error = "Banner trait ID is required."; return false; }
         if (totalRateBasisPoints != 10000) { error = "Total banner rate must be 10000 basis points (100%)."; return false; }
         if (rarityPools == null || rarityPools.Count == 0) { error = "Banner has no rarity pools."; return false; }
 
@@ -76,7 +81,8 @@ public sealed class SummonBannerConfigurationSO : ScriptableObject
             {
                 if (character == null) { error = "Every banner pool entry needs a Character asset."; return false; }
                 if (string.IsNullOrWhiteSpace(character.DefinitionId)) { error = character.name + " has no Definition ID."; return false; }
-                if (!pool.UsesSharedCharacters && character.SeriesId != seriesId) { error = character.DefinitionId + " is outside banner series " + seriesId + "."; return false; }
+                if (!pool.UsesSharedCharacters && !FranchiseTraits.Matches(character.TraitIds, requiredTraitId))
+                { error = character.DefinitionId + " is missing banner trait " + requiredTraitId + "."; return false; }
                 if (pool.Rarity != character.FighterRarity) { error = character.DefinitionId + " rarity does not match its rarity pool."; return false; }
                 if (!ids.Add(character.DefinitionId)) { error = "Banner contains duplicate fighter " + character.DefinitionId + "."; return false; }
             }

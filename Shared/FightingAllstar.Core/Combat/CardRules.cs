@@ -75,6 +75,11 @@ namespace FightingAllstar.Core.Combat
         public static bool TryMove(BattleTeamState team, int from, int to, bool grantGauge, out string reason,
             List<string> mergedCardIds, List<BattleEvent> timeline = null,
             Action<FighterState, int, int> gaugeChanged = null)
+            => TryMove(team, from, to, grantGauge, out reason, mergedCardIds, timeline, gaugeChanged, null);
+
+        internal static bool TryMove(BattleTeamState team, int from, int to, bool grantGauge, out string reason,
+            List<string> mergedCardIds, List<BattleEvent> timeline, Action<FighterState, int, int> gaugeChanged,
+            Action<BattleEvent> handChanged)
         {
             reason = null;
             if (from < 0 || from >= team.Hand.Count || to < 0 || to >= team.Hand.Count) { reason = "Card slot is outside the hand."; return false; }
@@ -93,17 +98,27 @@ namespace FightingAllstar.Core.Combat
                     gaugeChanged?.Invoke(owner, previousGauge, previousRemainderBp);
                 }
             }
-            timeline?.Add(new BattleEvent { Kind = BattleEventKind.CardMoved, SourceId = card.OwnerFighterId,
-                CardId = card.Id, Card = card.Clone(), DestinationIndex = to,
-                PowerGaugeAfter = team.FindFighter(card.OwnerFighterId)?.PowerGauge ?? -1, Message = "Card moved." });
-            if (timeline != null) timeline[timeline.Count - 1].PowerGaugeRemainderAfter = team.FindFighter(card.OwnerFighterId)?.PowerGaugeRemainderBp ?? -1;
-            MergeAdjacent(team, mergedCardIds, timeline, grantGauge, gaugeChanged);
+            if (timeline != null || handChanged != null)
+            {
+                var owner = grantGauge ? team.FindFighter(card.OwnerFighterId) : null;
+                var moved = new BattleEvent { Kind = BattleEventKind.CardMoved, SourceId = card.OwnerFighterId,
+                    CardId = card.Id, Card = card.Clone(), DestinationIndex = to, Message = "Card moved.",
+                    PowerGaugeAfter = owner?.PowerGauge ?? -1, PowerGaugeRemainderAfter = owner?.PowerGaugeRemainderBp ?? -1 };
+                timeline?.Add(moved);
+                handChanged?.Invoke(moved);
+            }
+            MergeAdjacent(team, mergedCardIds, timeline, grantGauge, gaugeChanged, handChanged);
             return true;
         }
 
         public static bool MergeAdjacent(BattleTeamState team, List<string> mergedCardIds = null,
             List<BattleEvent> timeline = null, bool grantGauge = true,
             Action<FighterState, int, int> gaugeChanged = null)
+            => MergeAdjacent(team, mergedCardIds, timeline, grantGauge, gaugeChanged, null);
+
+        internal static bool MergeAdjacent(BattleTeamState team, List<string> mergedCardIds,
+            List<BattleEvent> timeline, bool grantGauge, Action<FighterState, int, int> gaugeChanged,
+            Action<BattleEvent> handChanged)
         {
             bool any = false;
             for (var i = 0; i + 1 < team.Hand.Count;)
@@ -125,11 +140,16 @@ namespace FightingAllstar.Core.Combat
                         PowerGaugeRules.GainForAction(owner);
                         gaugeChanged?.Invoke(owner, previousGauge, previousRemainderBp);
                     }
-                    timeline?.Add(new BattleEvent { Kind = BattleEventKind.CardsMerged, SourceId = left.OwnerFighterId,
-                        CardId = left.Id, Card = left.Clone(), ConsumedCardId = right.Id, Amount = left.Rank,
-                        PowerGaugeAfter = grantGauge && owner != null ? owner.PowerGauge : -1,
-                        Message = "RANK UP" });
-                    if (timeline != null) timeline[timeline.Count - 1].PowerGaugeRemainderAfter = owner?.PowerGaugeRemainderBp ?? -1;
+                    if (timeline != null || handChanged != null)
+                    {
+                        var merged = new BattleEvent { Kind = BattleEventKind.CardsMerged, SourceId = left.OwnerFighterId,
+                            CardId = left.Id, Card = left.Clone(), ConsumedCardId = right.Id, Amount = left.Rank,
+                            PowerGaugeAfter = grantGauge && owner != null ? owner.PowerGauge : -1,
+                            PowerGaugeRemainderAfter = grantGauge && owner != null ? owner.PowerGaugeRemainderBp : -1,
+                            Message = "RANK UP" };
+                        timeline?.Add(merged);
+                        handChanged?.Invoke(merged);
+                    }
                     any = true;
                     if (i > 0) i--;
                 }

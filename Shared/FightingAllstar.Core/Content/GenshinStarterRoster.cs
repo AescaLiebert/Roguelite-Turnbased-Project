@@ -87,6 +87,7 @@ namespace FightingAllstar.Core.Content
 
             var lumine = Fighter("lumine-anemo", "Anemo Lumine", "green", "ssr", 420, 300, 5600, 3500, 2000, 1500, 2500, 1000, 2000, 1000, 2500);
             lumine.TraitIds.Remove("trait.region.mondstadt");
+            lumine.Passive.BattleTraitGrants.Add("trait.region.*");
             // Reserve aura and active incoming-hit cadence have independent availability.
             lumine.Passive.Support = new CombatSupportDefinition { SwirlStrengthBp = 4000,
                 AttackCadence = 3, CadenceTrigger = CombatSupportCadenceTrigger.IncomingAttack,

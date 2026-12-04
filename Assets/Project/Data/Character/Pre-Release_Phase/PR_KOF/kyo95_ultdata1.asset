@@ -63,6 +63,7 @@ MonoBehaviour:
       Id: 
       Kind: 0
       Family: 0
+      DotType: 0
       Scaling: 0
       ScalingStat: 0
       Magnitude: 0
@@ -71,10 +72,13 @@ MonoBehaviour:
       KeywordId: 
       Conditions: []
       StatusRecipe:
+        DamageInfusionElement: 0
         StructuralEntityMarker: 0
         PowerGaugeGainBp: 0
         EndTurnPowerGaugeLoss: 0
         PhysicalDamageReceivedBp: 0
+        PhysicalDamageDealtBp: 0
+        CardDisableImmunityMask: 0
         SourceOnlyDamageReductionBp: 0
         SkipApplyingTurnEnd: 0
         NaturalExpiryAttack:
@@ -140,6 +144,7 @@ MonoBehaviour:
         PeriodicDamage:
           Element: 0
           Family: 3
+          DotType: 0
           Timing: 2
           Scaling: 1
           CoefficientBp: 10000
@@ -152,6 +157,7 @@ MonoBehaviour:
           FixedAmount: 0
         DebuffImmunity: 0
         AdditionalDamageImmunity: 0
+        DamageImmunity: 0
         Taunt: 0
         EvadeAttacks: 0
         StanceChildren: []
@@ -173,6 +179,7 @@ MonoBehaviour:
           Kind: 0
           Target: 1
           Family: 0
+          DotType: 0
           Scaling: 0
           CoefficientBp: 10000
           Magnitude: 0
@@ -197,10 +204,13 @@ MonoBehaviour:
         CoefficientBp: 5000
         Stats: 0000000001000000
         SourceStatus:
+          DamageInfusionElement: 0
           StructuralEntityMarker: 0
           PowerGaugeGainBp: 0
           EndTurnPowerGaugeLoss: 0
           PhysicalDamageReceivedBp: 0
+          PhysicalDamageDealtBp: 0
+          CardDisableImmunityMask: 0
           SourceOnlyDamageReductionBp: 0
           SkipApplyingTurnEnd: 0
           NaturalExpiryAttack:
@@ -266,6 +276,7 @@ MonoBehaviour:
           PeriodicDamage:
             Element: 0
             Family: 3
+            DotType: 0
             Timing: 2
             Scaling: 1
             CoefficientBp: 10000
@@ -278,6 +289,7 @@ MonoBehaviour:
             FixedAmount: 0
           DebuffImmunity: 0
           AdditionalDamageImmunity: 0
+          DamageImmunity: 0
           Taunt: 0
           EvadeAttacks: 0
           StanceChildren: []
@@ -299,6 +311,7 @@ MonoBehaviour:
             Kind: 0
             Target: 1
             Family: 0
+            DotType: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -320,10 +333,13 @@ MonoBehaviour:
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
         TargetStatus:
+          DamageInfusionElement: 0
           StructuralEntityMarker: 0
           PowerGaugeGainBp: 0
           EndTurnPowerGaugeLoss: 0
           PhysicalDamageReceivedBp: 0
+          PhysicalDamageDealtBp: 0
+          CardDisableImmunityMask: 0
           SourceOnlyDamageReductionBp: 0
           SkipApplyingTurnEnd: 0
           NaturalExpiryAttack:
@@ -389,6 +405,7 @@ MonoBehaviour:
           PeriodicDamage:
             Element: 0
             Family: 3
+            DotType: 0
             Timing: 2
             Scaling: 1
             CoefficientBp: 10000
@@ -401,6 +418,7 @@ MonoBehaviour:
             FixedAmount: 0
           DebuffImmunity: 0
           AdditionalDamageImmunity: 0
+          DamageImmunity: 0
           Taunt: 0
           EvadeAttacks: 0
           StanceChildren: []
@@ -422,6 +440,7 @@ MonoBehaviour:
             Kind: 0
             Target: 1
             Family: 0
+            DotType: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -452,11 +471,14 @@ MonoBehaviour:
         Source: 0
         FixedAmount: 0
         CoefficientBp: 10000
+        AdditiveSourceStat: 1
+        AdditiveSourceStatCoefficientBp: 0
         MaximumAmount: 2147483647
       HealScalingStat: 0
       HealCoefficientBp: 0
       PowerGaugeAmount: 0
       Target: 1
+      TargetingRules: []
       AttributeAdvantageDamageBonusBp: 0
       Batches: []
       Sequence: []
@@ -507,6 +529,7 @@ MonoBehaviour:
       Id: 
       Kind: 0
       Family: 0
+      DotType: 0
       Scaling: 0
       ScalingStat: 0
       Magnitude: 0
@@ -515,10 +538,13 @@ MonoBehaviour:
       KeywordId: 
       Conditions: []
       StatusRecipe:
+        DamageInfusionElement: 0
         StructuralEntityMarker: 0
         PowerGaugeGainBp: 0
         EndTurnPowerGaugeLoss: 0
         PhysicalDamageReceivedBp: 0
+        PhysicalDamageDealtBp: 0
+        CardDisableImmunityMask: 0
         SourceOnlyDamageReductionBp: 0
         SkipApplyingTurnEnd: 0
         NaturalExpiryAttack:
@@ -584,6 +610,7 @@ MonoBehaviour:
         PeriodicDamage:
           Element: 0
           Family: 3
+          DotType: 0
           Timing: 2
           Scaling: 1
           CoefficientBp: 10000
@@ -596,6 +623,7 @@ MonoBehaviour:
           FixedAmount: 0
         DebuffImmunity: 0
         AdditionalDamageImmunity: 0
+        DamageImmunity: 0
         Taunt: 0
         EvadeAttacks: 0
         StanceChildren: []
@@ -617,6 +645,7 @@ MonoBehaviour:
           Kind: 0
           Target: 1
           Family: 0
+          DotType: 0
           Scaling: 0
           CoefficientBp: 10000
           Magnitude: 0
@@ -641,10 +670,13 @@ MonoBehaviour:
         CoefficientBp: 5000
         Stats: 0000000001000000
         SourceStatus:
+          DamageInfusionElement: 0
           StructuralEntityMarker: 0
           PowerGaugeGainBp: 0
           EndTurnPowerGaugeLoss: 0
           PhysicalDamageReceivedBp: 0
+          PhysicalDamageDealtBp: 0
+          CardDisableImmunityMask: 0
           SourceOnlyDamageReductionBp: 0
           SkipApplyingTurnEnd: 0
           NaturalExpiryAttack:
@@ -710,6 +742,7 @@ MonoBehaviour:
           PeriodicDamage:
             Element: 0
             Family: 3
+            DotType: 0
             Timing: 2
             Scaling: 1
             CoefficientBp: 10000
@@ -722,6 +755,7 @@ MonoBehaviour:
             FixedAmount: 0
           DebuffImmunity: 0
           AdditionalDamageImmunity: 0
+          DamageImmunity: 0
           Taunt: 0
           EvadeAttacks: 0
           StanceChildren: []
@@ -743,6 +777,7 @@ MonoBehaviour:
             Kind: 0
             Target: 1
             Family: 0
+            DotType: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -764,10 +799,13 @@ MonoBehaviour:
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
         TargetStatus:
+          DamageInfusionElement: 0
           StructuralEntityMarker: 0
           PowerGaugeGainBp: 0
           EndTurnPowerGaugeLoss: 0
           PhysicalDamageReceivedBp: 0
+          PhysicalDamageDealtBp: 0
+          CardDisableImmunityMask: 0
           SourceOnlyDamageReductionBp: 0
           SkipApplyingTurnEnd: 0
           NaturalExpiryAttack:
@@ -833,6 +871,7 @@ MonoBehaviour:
           PeriodicDamage:
             Element: 0
             Family: 3
+            DotType: 0
             Timing: 2
             Scaling: 1
             CoefficientBp: 10000
@@ -845,6 +884,7 @@ MonoBehaviour:
             FixedAmount: 0
           DebuffImmunity: 0
           AdditionalDamageImmunity: 0
+          DamageImmunity: 0
           Taunt: 0
           EvadeAttacks: 0
           StanceChildren: []
@@ -866,6 +906,7 @@ MonoBehaviour:
             Kind: 0
             Target: 1
             Family: 0
+            DotType: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -896,11 +937,14 @@ MonoBehaviour:
         Source: 0
         FixedAmount: 0
         CoefficientBp: 10000
+        AdditiveSourceStat: 1
+        AdditiveSourceStatCoefficientBp: 0
         MaximumAmount: 2147483647
       HealScalingStat: 0
       HealCoefficientBp: 0
       PowerGaugeAmount: 0
       Target: 1
+      TargetingRules: []
       AttributeAdvantageDamageBonusBp: 0
       Batches: []
       Sequence: []
@@ -951,6 +995,7 @@ MonoBehaviour:
       Id: 
       Kind: 0
       Family: 0
+      DotType: 0
       Scaling: 0
       ScalingStat: 0
       Magnitude: 0
@@ -959,10 +1004,13 @@ MonoBehaviour:
       KeywordId: 
       Conditions: []
       StatusRecipe:
+        DamageInfusionElement: 0
         StructuralEntityMarker: 0
         PowerGaugeGainBp: 0
         EndTurnPowerGaugeLoss: 0
         PhysicalDamageReceivedBp: 0
+        PhysicalDamageDealtBp: 0
+        CardDisableImmunityMask: 0
         SourceOnlyDamageReductionBp: 0
         SkipApplyingTurnEnd: 0
         NaturalExpiryAttack:
@@ -1028,6 +1076,7 @@ MonoBehaviour:
         PeriodicDamage:
           Element: 0
           Family: 3
+          DotType: 0
           Timing: 2
           Scaling: 1
           CoefficientBp: 10000
@@ -1040,6 +1089,7 @@ MonoBehaviour:
           FixedAmount: 0
         DebuffImmunity: 0
         AdditionalDamageImmunity: 0
+        DamageImmunity: 0
         Taunt: 0
         EvadeAttacks: 0
         StanceChildren: []
@@ -1061,6 +1111,7 @@ MonoBehaviour:
           Kind: 0
           Target: 1
           Family: 0
+          DotType: 0
           Scaling: 0
           CoefficientBp: 10000
           Magnitude: 0
@@ -1085,10 +1136,13 @@ MonoBehaviour:
         CoefficientBp: 5000
         Stats: 0000000001000000
         SourceStatus:
+          DamageInfusionElement: 0
           StructuralEntityMarker: 0
           PowerGaugeGainBp: 0
           EndTurnPowerGaugeLoss: 0
           PhysicalDamageReceivedBp: 0
+          PhysicalDamageDealtBp: 0
+          CardDisableImmunityMask: 0
           SourceOnlyDamageReductionBp: 0
           SkipApplyingTurnEnd: 0
           NaturalExpiryAttack:
@@ -1154,6 +1208,7 @@ MonoBehaviour:
           PeriodicDamage:
             Element: 0
             Family: 3
+            DotType: 0
             Timing: 2
             Scaling: 1
             CoefficientBp: 10000
@@ -1166,6 +1221,7 @@ MonoBehaviour:
             FixedAmount: 0
           DebuffImmunity: 0
           AdditionalDamageImmunity: 0
+          DamageImmunity: 0
           Taunt: 0
           EvadeAttacks: 0
           StanceChildren: []
@@ -1187,6 +1243,7 @@ MonoBehaviour:
             Kind: 0
             Target: 1
             Family: 0
+            DotType: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -1208,10 +1265,13 @@ MonoBehaviour:
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
         TargetStatus:
+          DamageInfusionElement: 0
           StructuralEntityMarker: 0
           PowerGaugeGainBp: 0
           EndTurnPowerGaugeLoss: 0
           PhysicalDamageReceivedBp: 0
+          PhysicalDamageDealtBp: 0
+          CardDisableImmunityMask: 0
           SourceOnlyDamageReductionBp: 0
           SkipApplyingTurnEnd: 0
           NaturalExpiryAttack:
@@ -1277,6 +1337,7 @@ MonoBehaviour:
           PeriodicDamage:
             Element: 0
             Family: 3
+            DotType: 0
             Timing: 2
             Scaling: 1
             CoefficientBp: 10000
@@ -1289,6 +1350,7 @@ MonoBehaviour:
             FixedAmount: 0
           DebuffImmunity: 0
           AdditionalDamageImmunity: 0
+          DamageImmunity: 0
           Taunt: 0
           EvadeAttacks: 0
           StanceChildren: []
@@ -1310,6 +1372,7 @@ MonoBehaviour:
             Kind: 0
             Target: 1
             Family: 0
+            DotType: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -1340,11 +1403,14 @@ MonoBehaviour:
         Source: 0
         FixedAmount: 0
         CoefficientBp: 10000
+        AdditiveSourceStat: 1
+        AdditiveSourceStatCoefficientBp: 0
         MaximumAmount: 2147483647
       HealScalingStat: 0
       HealCoefficientBp: 0
       PowerGaugeAmount: 0
       Target: 1
+      TargetingRules: []
       AttributeAdvantageDamageBonusBp: 0
       Batches: []
       Sequence: []
@@ -1395,6 +1461,7 @@ MonoBehaviour:
       Id: 
       Kind: 0
       Family: 0
+      DotType: 0
       Scaling: 0
       ScalingStat: 0
       Magnitude: 0
@@ -1403,10 +1470,13 @@ MonoBehaviour:
       KeywordId: 
       Conditions: []
       StatusRecipe:
+        DamageInfusionElement: 0
         StructuralEntityMarker: 0
         PowerGaugeGainBp: 0
         EndTurnPowerGaugeLoss: 0
         PhysicalDamageReceivedBp: 0
+        PhysicalDamageDealtBp: 0
+        CardDisableImmunityMask: 0
         SourceOnlyDamageReductionBp: 0
         SkipApplyingTurnEnd: 0
         NaturalExpiryAttack:
@@ -1472,6 +1542,7 @@ MonoBehaviour:
         PeriodicDamage:
           Element: 0
           Family: 3
+          DotType: 0
           Timing: 2
           Scaling: 1
           CoefficientBp: 10000
@@ -1484,6 +1555,7 @@ MonoBehaviour:
           FixedAmount: 0
         DebuffImmunity: 0
         AdditionalDamageImmunity: 0
+        DamageImmunity: 0
         Taunt: 0
         EvadeAttacks: 0
         StanceChildren: []
@@ -1505,6 +1577,7 @@ MonoBehaviour:
           Kind: 0
           Target: 1
           Family: 0
+          DotType: 0
           Scaling: 0
           CoefficientBp: 10000
           Magnitude: 0
@@ -1529,10 +1602,13 @@ MonoBehaviour:
         CoefficientBp: 5000
         Stats: 0000000001000000
         SourceStatus:
+          DamageInfusionElement: 0
           StructuralEntityMarker: 0
           PowerGaugeGainBp: 0
           EndTurnPowerGaugeLoss: 0
           PhysicalDamageReceivedBp: 0
+          PhysicalDamageDealtBp: 0
+          CardDisableImmunityMask: 0
           SourceOnlyDamageReductionBp: 0
           SkipApplyingTurnEnd: 0
           NaturalExpiryAttack:
@@ -1598,6 +1674,7 @@ MonoBehaviour:
           PeriodicDamage:
             Element: 0
             Family: 3
+            DotType: 0
             Timing: 2
             Scaling: 1
             CoefficientBp: 10000
@@ -1610,6 +1687,7 @@ MonoBehaviour:
             FixedAmount: 0
           DebuffImmunity: 0
           AdditionalDamageImmunity: 0
+          DamageImmunity: 0
           Taunt: 0
           EvadeAttacks: 0
           StanceChildren: []
@@ -1631,6 +1709,7 @@ MonoBehaviour:
             Kind: 0
             Target: 1
             Family: 0
+            DotType: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -1652,10 +1731,13 @@ MonoBehaviour:
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
         TargetStatus:
+          DamageInfusionElement: 0
           StructuralEntityMarker: 0
           PowerGaugeGainBp: 0
           EndTurnPowerGaugeLoss: 0
           PhysicalDamageReceivedBp: 0
+          PhysicalDamageDealtBp: 0
+          CardDisableImmunityMask: 0
           SourceOnlyDamageReductionBp: 0
           SkipApplyingTurnEnd: 0
           NaturalExpiryAttack:
@@ -1721,6 +1803,7 @@ MonoBehaviour:
           PeriodicDamage:
             Element: 0
             Family: 3
+            DotType: 0
             Timing: 2
             Scaling: 1
             CoefficientBp: 10000
@@ -1733,6 +1816,7 @@ MonoBehaviour:
             FixedAmount: 0
           DebuffImmunity: 0
           AdditionalDamageImmunity: 0
+          DamageImmunity: 0
           Taunt: 0
           EvadeAttacks: 0
           StanceChildren: []
@@ -1754,6 +1838,7 @@ MonoBehaviour:
             Kind: 0
             Target: 1
             Family: 0
+            DotType: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -1784,11 +1869,14 @@ MonoBehaviour:
         Source: 0
         FixedAmount: 0
         CoefficientBp: 10000
+        AdditiveSourceStat: 1
+        AdditiveSourceStatCoefficientBp: 0
         MaximumAmount: 2147483647
       HealScalingStat: 0
       HealCoefficientBp: 0
       PowerGaugeAmount: 0
       Target: 1
+      TargetingRules: []
       AttributeAdvantageDamageBonusBp: 0
       Batches: []
       Sequence: []
@@ -1839,6 +1927,7 @@ MonoBehaviour:
       Id: 
       Kind: 0
       Family: 0
+      DotType: 0
       Scaling: 0
       ScalingStat: 0
       Magnitude: 0
@@ -1847,10 +1936,13 @@ MonoBehaviour:
       KeywordId: 
       Conditions: []
       StatusRecipe:
+        DamageInfusionElement: 0
         StructuralEntityMarker: 0
         PowerGaugeGainBp: 0
         EndTurnPowerGaugeLoss: 0
         PhysicalDamageReceivedBp: 0
+        PhysicalDamageDealtBp: 0
+        CardDisableImmunityMask: 0
         SourceOnlyDamageReductionBp: 0
         SkipApplyingTurnEnd: 0
         NaturalExpiryAttack:
@@ -1916,6 +2008,7 @@ MonoBehaviour:
         PeriodicDamage:
           Element: 0
           Family: 3
+          DotType: 0
           Timing: 2
           Scaling: 1
           CoefficientBp: 10000
@@ -1928,6 +2021,7 @@ MonoBehaviour:
           FixedAmount: 0
         DebuffImmunity: 0
         AdditionalDamageImmunity: 0
+        DamageImmunity: 0
         Taunt: 0
         EvadeAttacks: 0
         StanceChildren: []
@@ -1949,6 +2043,7 @@ MonoBehaviour:
           Kind: 0
           Target: 1
           Family: 0
+          DotType: 0
           Scaling: 0
           CoefficientBp: 10000
           Magnitude: 0
@@ -1973,10 +2068,13 @@ MonoBehaviour:
         CoefficientBp: 5000
         Stats: 0000000001000000
         SourceStatus:
+          DamageInfusionElement: 0
           StructuralEntityMarker: 0
           PowerGaugeGainBp: 0
           EndTurnPowerGaugeLoss: 0
           PhysicalDamageReceivedBp: 0
+          PhysicalDamageDealtBp: 0
+          CardDisableImmunityMask: 0
           SourceOnlyDamageReductionBp: 0
           SkipApplyingTurnEnd: 0
           NaturalExpiryAttack:
@@ -2042,6 +2140,7 @@ MonoBehaviour:
           PeriodicDamage:
             Element: 0
             Family: 3
+            DotType: 0
             Timing: 2
             Scaling: 1
             CoefficientBp: 10000
@@ -2054,6 +2153,7 @@ MonoBehaviour:
             FixedAmount: 0
           DebuffImmunity: 0
           AdditionalDamageImmunity: 0
+          DamageImmunity: 0
           Taunt: 0
           EvadeAttacks: 0
           StanceChildren: []
@@ -2075,6 +2175,7 @@ MonoBehaviour:
             Kind: 0
             Target: 1
             Family: 0
+            DotType: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -2096,10 +2197,13 @@ MonoBehaviour:
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
         TargetStatus:
+          DamageInfusionElement: 0
           StructuralEntityMarker: 0
           PowerGaugeGainBp: 0
           EndTurnPowerGaugeLoss: 0
           PhysicalDamageReceivedBp: 0
+          PhysicalDamageDealtBp: 0
+          CardDisableImmunityMask: 0
           SourceOnlyDamageReductionBp: 0
           SkipApplyingTurnEnd: 0
           NaturalExpiryAttack:
@@ -2165,6 +2269,7 @@ MonoBehaviour:
           PeriodicDamage:
             Element: 0
             Family: 3
+            DotType: 0
             Timing: 2
             Scaling: 1
             CoefficientBp: 10000
@@ -2177,6 +2282,7 @@ MonoBehaviour:
             FixedAmount: 0
           DebuffImmunity: 0
           AdditionalDamageImmunity: 0
+          DamageImmunity: 0
           Taunt: 0
           EvadeAttacks: 0
           StanceChildren: []
@@ -2198,6 +2304,7 @@ MonoBehaviour:
             Kind: 0
             Target: 1
             Family: 0
+            DotType: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -2228,11 +2335,14 @@ MonoBehaviour:
         Source: 0
         FixedAmount: 0
         CoefficientBp: 10000
+        AdditiveSourceStat: 1
+        AdditiveSourceStatCoefficientBp: 0
         MaximumAmount: 2147483647
       HealScalingStat: 0
       HealCoefficientBp: 0
       PowerGaugeAmount: 0
       Target: 1
+      TargetingRules: []
       AttributeAdvantageDamageBonusBp: 0
       Batches: []
       Sequence: []
@@ -2283,6 +2393,7 @@ MonoBehaviour:
       Id: 
       Kind: 0
       Family: 0
+      DotType: 0
       Scaling: 0
       ScalingStat: 0
       Magnitude: 0
@@ -2291,10 +2402,13 @@ MonoBehaviour:
       KeywordId: 
       Conditions: []
       StatusRecipe:
+        DamageInfusionElement: 0
         StructuralEntityMarker: 0
         PowerGaugeGainBp: 0
         EndTurnPowerGaugeLoss: 0
         PhysicalDamageReceivedBp: 0
+        PhysicalDamageDealtBp: 0
+        CardDisableImmunityMask: 0
         SourceOnlyDamageReductionBp: 0
         SkipApplyingTurnEnd: 0
         NaturalExpiryAttack:
@@ -2360,6 +2474,7 @@ MonoBehaviour:
         PeriodicDamage:
           Element: 0
           Family: 3
+          DotType: 0
           Timing: 2
           Scaling: 1
           CoefficientBp: 10000
@@ -2372,6 +2487,7 @@ MonoBehaviour:
           FixedAmount: 0
         DebuffImmunity: 0
         AdditionalDamageImmunity: 0
+        DamageImmunity: 0
         Taunt: 0
         EvadeAttacks: 0
         StanceChildren: []
@@ -2393,6 +2509,7 @@ MonoBehaviour:
           Kind: 0
           Target: 1
           Family: 0
+          DotType: 0
           Scaling: 0
           CoefficientBp: 10000
           Magnitude: 0
@@ -2417,10 +2534,13 @@ MonoBehaviour:
         CoefficientBp: 5000
         Stats: 0000000001000000
         SourceStatus:
+          DamageInfusionElement: 0
           StructuralEntityMarker: 0
           PowerGaugeGainBp: 0
           EndTurnPowerGaugeLoss: 0
           PhysicalDamageReceivedBp: 0
+          PhysicalDamageDealtBp: 0
+          CardDisableImmunityMask: 0
           SourceOnlyDamageReductionBp: 0
           SkipApplyingTurnEnd: 0
           NaturalExpiryAttack:
@@ -2486,6 +2606,7 @@ MonoBehaviour:
           PeriodicDamage:
             Element: 0
             Family: 3
+            DotType: 0
             Timing: 2
             Scaling: 1
             CoefficientBp: 10000
@@ -2498,6 +2619,7 @@ MonoBehaviour:
             FixedAmount: 0
           DebuffImmunity: 0
           AdditionalDamageImmunity: 0
+          DamageImmunity: 0
           Taunt: 0
           EvadeAttacks: 0
           StanceChildren: []
@@ -2519,6 +2641,7 @@ MonoBehaviour:
             Kind: 0
             Target: 1
             Family: 0
+            DotType: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -2540,10 +2663,13 @@ MonoBehaviour:
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
         TargetStatus:
+          DamageInfusionElement: 0
           StructuralEntityMarker: 0
           PowerGaugeGainBp: 0
           EndTurnPowerGaugeLoss: 0
           PhysicalDamageReceivedBp: 0
+          PhysicalDamageDealtBp: 0
+          CardDisableImmunityMask: 0
           SourceOnlyDamageReductionBp: 0
           SkipApplyingTurnEnd: 0
           NaturalExpiryAttack:
@@ -2609,6 +2735,7 @@ MonoBehaviour:
           PeriodicDamage:
             Element: 0
             Family: 3
+            DotType: 0
             Timing: 2
             Scaling: 1
             CoefficientBp: 10000
@@ -2621,6 +2748,7 @@ MonoBehaviour:
             FixedAmount: 0
           DebuffImmunity: 0
           AdditionalDamageImmunity: 0
+          DamageImmunity: 0
           Taunt: 0
           EvadeAttacks: 0
           StanceChildren: []
@@ -2642,6 +2770,7 @@ MonoBehaviour:
             Kind: 0
             Target: 1
             Family: 0
+            DotType: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -2672,11 +2801,14 @@ MonoBehaviour:
         Source: 0
         FixedAmount: 0
         CoefficientBp: 10000
+        AdditiveSourceStat: 1
+        AdditiveSourceStatCoefficientBp: 0
         MaximumAmount: 2147483647
       HealScalingStat: 0
       HealCoefficientBp: 0
       PowerGaugeAmount: 0
       Target: 1
+      TargetingRules: []
       AttributeAdvantageDamageBonusBp: 0
       Batches: []
       Sequence: []
@@ -2684,22 +2816,22 @@ MonoBehaviour:
   studioDefinitionJson: "[{\"Category\":5,\"Tier\":0,\"SourceLabel\":\"Kyo95 \xB7
     Ultimate\",\"Description\":\"500% \u0E15\u0E34\u0E14\u0E40\u0E1C\u0E32\u0E44\u0E2B\u0E21\u0E49\u0E01\u0E31\u0E1A\u0E28\u0E31\u0E15\u0E23\u0E39\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14
     3 \u0E2D\u0E31\u0E19\",\"SourceDescription\":\"500% \u0E15\u0E34\u0E14\u0E40\u0E1C\u0E32\u0E44\u0E2B\u0E21\u0E49\u0E01\u0E31\u0E1A\u0E28\u0E31\u0E15\u0E23\u0E39\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14
-    3 \u0E2D\u0E31\u0E19\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":3,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.kyo95.ultimate-burning.c0\",\"Kind\":1,\"Family\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":{\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"SourceOnlyDamageReductionBp\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"status.debuff.ignite\",\"NameKey\":null,\"Polarity\":1,\"Color\":0,\"Behavior\":1,\"Stacking\":2,\"Identity\":0,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":10,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[\"status.ignite\",\"status.dot\"],\"Modifiers\":[{\"Target\":2,\"Stat\":0,\"Bundle\":0,\"Family\":0,\"Operation\":2,\"Amount\":1000,\"ScaleByStatusPotency\":false,\"PotencyCoefficientBp\":10000,\"SerializedTarget\":-1,\"SerializedStat\":-1,\"SerializedBundle\":-1,\"SerializedFamily\":-1,\"SerializedOperation\":-1,\"ResolvedTarget\":2,\"ResolvedStat\":0,\"ResolvedBundle\":0,\"ResolvedFamily\":0,\"ResolvedOperation\":2}],\"PeriodicDamage\":null,\"PeriodicHealing\":null,\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":null,\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"HasTaunt\":false,\"Reactions\":[]},\"StatTransfer\":null,\"StatusDurationOverride\":3,\"StatusStackCount\":3,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.kyo95.ultimate.damage.c0\",\"Kind\":0,\"Family\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":50000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null},\"Provenance\":0,\"Wording\":null},{\"Category\":5,\"Tier\":1,\"SourceLabel\":\"Kyo95
+    3 \u0E2D\u0E31\u0E19\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":3,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.kyo95.ultimate-burning.c0\",\"Kind\":1,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SourceOnlyDamageReductionBp\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"status.debuff.ignite\",\"NameKey\":null,\"Polarity\":1,\"Color\":0,\"Behavior\":1,\"Stacking\":2,\"Identity\":0,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":10,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[\"status.ignite\",\"status.dot\"],\"Modifiers\":[{\"Target\":2,\"Stat\":0,\"Bundle\":0,\"Family\":0,\"Operation\":2,\"Amount\":1000,\"MissingHealthStepBp\":0,\"Element\":0,\"EntityDefinitionId\":null,\"AdditiveSourceStat\":1,\"AdditiveSourceStatCoefficientBp\":0,\"ScaleByStatusPotency\":false,\"PotencyCoefficientBp\":10000,\"SerializedTarget\":-1,\"SerializedStat\":-1,\"SerializedBundle\":-1,\"SerializedFamily\":-1,\"SerializedOperation\":-1,\"SerializedElement\":-1,\"SerializedDotType\":-1,\"DotType\":0,\"IsLegacyDotDealt\":false,\"ResolvedTarget\":2,\"ResolvedStat\":0,\"ResolvedBundle\":0,\"ResolvedFamily\":0,\"ResolvedOperation\":2,\"ResolvedElement\":0,\"ResolvedDotType\":0}],\"PeriodicDamage\":null,\"PeriodicHealing\":null,\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":null,\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"HasTaunt\":false,\"Reactions\":[]},\"StatTransfer\":null,\"StatusDurationOverride\":3,\"StatusStackCount\":3,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.kyo95.ultimate.damage.c0\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":50000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null},\"Provenance\":0,\"Wording\":null},{\"Category\":5,\"Tier\":1,\"SourceLabel\":\"Kyo95
     \xB7 Ultimate\",\"Description\":\"500% \u0E15\u0E34\u0E14\u0E40\u0E1C\u0E32\u0E44\u0E2B\u0E21\u0E49\u0E01\u0E31\u0E1A\u0E28\u0E31\u0E15\u0E23\u0E39\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14
     3 \u0E2D\u0E31\u0E19\",\"SourceDescription\":\"500% \u0E15\u0E34\u0E14\u0E40\u0E1C\u0E32\u0E44\u0E2B\u0E21\u0E49\u0E01\u0E31\u0E1A\u0E28\u0E31\u0E15\u0E23\u0E39\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14
-    3 \u0E2D\u0E31\u0E19\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":3,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.kyo95.ultimate-burning.c1\",\"Kind\":1,\"Family\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":{\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"SourceOnlyDamageReductionBp\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"status.debuff.ignite\",\"NameKey\":null,\"Polarity\":1,\"Color\":0,\"Behavior\":1,\"Stacking\":2,\"Identity\":0,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":10,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[\"status.ignite\",\"status.dot\"],\"Modifiers\":[{\"Target\":2,\"Stat\":0,\"Bundle\":0,\"Family\":0,\"Operation\":2,\"Amount\":1000,\"ScaleByStatusPotency\":false,\"PotencyCoefficientBp\":10000,\"SerializedTarget\":-1,\"SerializedStat\":-1,\"SerializedBundle\":-1,\"SerializedFamily\":-1,\"SerializedOperation\":-1,\"ResolvedTarget\":2,\"ResolvedStat\":0,\"ResolvedBundle\":0,\"ResolvedFamily\":0,\"ResolvedOperation\":2}],\"PeriodicDamage\":null,\"PeriodicHealing\":null,\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":null,\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"HasTaunt\":false,\"Reactions\":[]},\"StatTransfer\":null,\"StatusDurationOverride\":3,\"StatusStackCount\":3,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.kyo95.ultimate.damage.c1\",\"Kind\":0,\"Family\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":55000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null},\"Provenance\":0,\"Wording\":null},{\"Category\":5,\"Tier\":2,\"SourceLabel\":\"Kyo95
+    3 \u0E2D\u0E31\u0E19\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":3,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.kyo95.ultimate-burning.c1\",\"Kind\":1,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SourceOnlyDamageReductionBp\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"status.debuff.ignite\",\"NameKey\":null,\"Polarity\":1,\"Color\":0,\"Behavior\":1,\"Stacking\":2,\"Identity\":0,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":10,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[\"status.ignite\",\"status.dot\"],\"Modifiers\":[{\"Target\":2,\"Stat\":0,\"Bundle\":0,\"Family\":0,\"Operation\":2,\"Amount\":1000,\"MissingHealthStepBp\":0,\"Element\":0,\"EntityDefinitionId\":null,\"AdditiveSourceStat\":1,\"AdditiveSourceStatCoefficientBp\":0,\"ScaleByStatusPotency\":false,\"PotencyCoefficientBp\":10000,\"SerializedTarget\":-1,\"SerializedStat\":-1,\"SerializedBundle\":-1,\"SerializedFamily\":-1,\"SerializedOperation\":-1,\"SerializedElement\":-1,\"SerializedDotType\":-1,\"DotType\":0,\"IsLegacyDotDealt\":false,\"ResolvedTarget\":2,\"ResolvedStat\":0,\"ResolvedBundle\":0,\"ResolvedFamily\":0,\"ResolvedOperation\":2,\"ResolvedElement\":0,\"ResolvedDotType\":0}],\"PeriodicDamage\":null,\"PeriodicHealing\":null,\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":null,\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"HasTaunt\":false,\"Reactions\":[]},\"StatTransfer\":null,\"StatusDurationOverride\":3,\"StatusStackCount\":3,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.kyo95.ultimate.damage.c1\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":55000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null},\"Provenance\":0,\"Wording\":null},{\"Category\":5,\"Tier\":2,\"SourceLabel\":\"Kyo95
     \xB7 Ultimate\",\"Description\":\"500% \u0E15\u0E34\u0E14\u0E40\u0E1C\u0E32\u0E44\u0E2B\u0E21\u0E49\u0E01\u0E31\u0E1A\u0E28\u0E31\u0E15\u0E23\u0E39\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14
     3 \u0E2D\u0E31\u0E19\",\"SourceDescription\":\"500% \u0E15\u0E34\u0E14\u0E40\u0E1C\u0E32\u0E44\u0E2B\u0E21\u0E49\u0E01\u0E31\u0E1A\u0E28\u0E31\u0E15\u0E23\u0E39\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14
-    3 \u0E2D\u0E31\u0E19\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":3,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.kyo95.ultimate-burning.c2\",\"Kind\":1,\"Family\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":{\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"SourceOnlyDamageReductionBp\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"status.debuff.ignite\",\"NameKey\":null,\"Polarity\":1,\"Color\":0,\"Behavior\":1,\"Stacking\":2,\"Identity\":0,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":10,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[\"status.ignite\",\"status.dot\"],\"Modifiers\":[{\"Target\":2,\"Stat\":0,\"Bundle\":0,\"Family\":0,\"Operation\":2,\"Amount\":1000,\"ScaleByStatusPotency\":false,\"PotencyCoefficientBp\":10000,\"SerializedTarget\":-1,\"SerializedStat\":-1,\"SerializedBundle\":-1,\"SerializedFamily\":-1,\"SerializedOperation\":-1,\"ResolvedTarget\":2,\"ResolvedStat\":0,\"ResolvedBundle\":0,\"ResolvedFamily\":0,\"ResolvedOperation\":2}],\"PeriodicDamage\":null,\"PeriodicHealing\":null,\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":null,\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"HasTaunt\":false,\"Reactions\":[]},\"StatTransfer\":null,\"StatusDurationOverride\":3,\"StatusStackCount\":3,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.kyo95.ultimate.damage.c2\",\"Kind\":0,\"Family\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":60000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null},\"Provenance\":0,\"Wording\":null},{\"Category\":5,\"Tier\":3,\"SourceLabel\":\"Kyo95
+    3 \u0E2D\u0E31\u0E19\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":3,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.kyo95.ultimate-burning.c2\",\"Kind\":1,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SourceOnlyDamageReductionBp\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"status.debuff.ignite\",\"NameKey\":null,\"Polarity\":1,\"Color\":0,\"Behavior\":1,\"Stacking\":2,\"Identity\":0,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":10,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[\"status.ignite\",\"status.dot\"],\"Modifiers\":[{\"Target\":2,\"Stat\":0,\"Bundle\":0,\"Family\":0,\"Operation\":2,\"Amount\":1000,\"MissingHealthStepBp\":0,\"Element\":0,\"EntityDefinitionId\":null,\"AdditiveSourceStat\":1,\"AdditiveSourceStatCoefficientBp\":0,\"ScaleByStatusPotency\":false,\"PotencyCoefficientBp\":10000,\"SerializedTarget\":-1,\"SerializedStat\":-1,\"SerializedBundle\":-1,\"SerializedFamily\":-1,\"SerializedOperation\":-1,\"SerializedElement\":-1,\"SerializedDotType\":-1,\"DotType\":0,\"IsLegacyDotDealt\":false,\"ResolvedTarget\":2,\"ResolvedStat\":0,\"ResolvedBundle\":0,\"ResolvedFamily\":0,\"ResolvedOperation\":2,\"ResolvedElement\":0,\"ResolvedDotType\":0}],\"PeriodicDamage\":null,\"PeriodicHealing\":null,\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":null,\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"HasTaunt\":false,\"Reactions\":[]},\"StatTransfer\":null,\"StatusDurationOverride\":3,\"StatusStackCount\":3,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.kyo95.ultimate.damage.c2\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":60000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null},\"Provenance\":0,\"Wording\":null},{\"Category\":5,\"Tier\":3,\"SourceLabel\":\"Kyo95
     \xB7 Ultimate\",\"Description\":\"500% \u0E15\u0E34\u0E14\u0E40\u0E1C\u0E32\u0E44\u0E2B\u0E21\u0E49\u0E01\u0E31\u0E1A\u0E28\u0E31\u0E15\u0E23\u0E39\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14
     3 \u0E2D\u0E31\u0E19\",\"SourceDescription\":\"500% \u0E15\u0E34\u0E14\u0E40\u0E1C\u0E32\u0E44\u0E2B\u0E21\u0E49\u0E01\u0E31\u0E1A\u0E28\u0E31\u0E15\u0E23\u0E39\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14
-    3 \u0E2D\u0E31\u0E19\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":3,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.kyo95.ultimate-burning.c3\",\"Kind\":1,\"Family\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":{\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"SourceOnlyDamageReductionBp\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"status.debuff.ignite\",\"NameKey\":null,\"Polarity\":1,\"Color\":0,\"Behavior\":1,\"Stacking\":2,\"Identity\":0,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":10,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[\"status.ignite\",\"status.dot\"],\"Modifiers\":[{\"Target\":2,\"Stat\":0,\"Bundle\":0,\"Family\":0,\"Operation\":2,\"Amount\":1000,\"ScaleByStatusPotency\":false,\"PotencyCoefficientBp\":10000,\"SerializedTarget\":-1,\"SerializedStat\":-1,\"SerializedBundle\":-1,\"SerializedFamily\":-1,\"SerializedOperation\":-1,\"ResolvedTarget\":2,\"ResolvedStat\":0,\"ResolvedBundle\":0,\"ResolvedFamily\":0,\"ResolvedOperation\":2}],\"PeriodicDamage\":null,\"PeriodicHealing\":null,\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":null,\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"HasTaunt\":false,\"Reactions\":[]},\"StatTransfer\":null,\"StatusDurationOverride\":3,\"StatusStackCount\":3,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.kyo95.ultimate.damage.c3\",\"Kind\":0,\"Family\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":65000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null},\"Provenance\":0,\"Wording\":null},{\"Category\":5,\"Tier\":4,\"SourceLabel\":\"Kyo95
+    3 \u0E2D\u0E31\u0E19\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":3,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.kyo95.ultimate-burning.c3\",\"Kind\":1,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SourceOnlyDamageReductionBp\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"status.debuff.ignite\",\"NameKey\":null,\"Polarity\":1,\"Color\":0,\"Behavior\":1,\"Stacking\":2,\"Identity\":0,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":10,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[\"status.ignite\",\"status.dot\"],\"Modifiers\":[{\"Target\":2,\"Stat\":0,\"Bundle\":0,\"Family\":0,\"Operation\":2,\"Amount\":1000,\"MissingHealthStepBp\":0,\"Element\":0,\"EntityDefinitionId\":null,\"AdditiveSourceStat\":1,\"AdditiveSourceStatCoefficientBp\":0,\"ScaleByStatusPotency\":false,\"PotencyCoefficientBp\":10000,\"SerializedTarget\":-1,\"SerializedStat\":-1,\"SerializedBundle\":-1,\"SerializedFamily\":-1,\"SerializedOperation\":-1,\"SerializedElement\":-1,\"SerializedDotType\":-1,\"DotType\":0,\"IsLegacyDotDealt\":false,\"ResolvedTarget\":2,\"ResolvedStat\":0,\"ResolvedBundle\":0,\"ResolvedFamily\":0,\"ResolvedOperation\":2,\"ResolvedElement\":0,\"ResolvedDotType\":0}],\"PeriodicDamage\":null,\"PeriodicHealing\":null,\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":null,\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"HasTaunt\":false,\"Reactions\":[]},\"StatTransfer\":null,\"StatusDurationOverride\":3,\"StatusStackCount\":3,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.kyo95.ultimate.damage.c3\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":65000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null},\"Provenance\":0,\"Wording\":null},{\"Category\":5,\"Tier\":4,\"SourceLabel\":\"Kyo95
     \xB7 Ultimate\",\"Description\":\"500% \u0E15\u0E34\u0E14\u0E40\u0E1C\u0E32\u0E44\u0E2B\u0E21\u0E49\u0E01\u0E31\u0E1A\u0E28\u0E31\u0E15\u0E23\u0E39\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14
     3 \u0E2D\u0E31\u0E19\",\"SourceDescription\":\"500% \u0E15\u0E34\u0E14\u0E40\u0E1C\u0E32\u0E44\u0E2B\u0E21\u0E49\u0E01\u0E31\u0E1A\u0E28\u0E31\u0E15\u0E23\u0E39\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14
-    3 \u0E2D\u0E31\u0E19\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":3,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.kyo95.ultimate-burning.c4\",\"Kind\":1,\"Family\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":{\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"SourceOnlyDamageReductionBp\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"status.debuff.ignite\",\"NameKey\":null,\"Polarity\":1,\"Color\":0,\"Behavior\":1,\"Stacking\":2,\"Identity\":0,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":10,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[\"status.ignite\",\"status.dot\"],\"Modifiers\":[{\"Target\":2,\"Stat\":0,\"Bundle\":0,\"Family\":0,\"Operation\":2,\"Amount\":1000,\"ScaleByStatusPotency\":false,\"PotencyCoefficientBp\":10000,\"SerializedTarget\":-1,\"SerializedStat\":-1,\"SerializedBundle\":-1,\"SerializedFamily\":-1,\"SerializedOperation\":-1,\"ResolvedTarget\":2,\"ResolvedStat\":0,\"ResolvedBundle\":0,\"ResolvedFamily\":0,\"ResolvedOperation\":2}],\"PeriodicDamage\":null,\"PeriodicHealing\":null,\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":null,\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"HasTaunt\":false,\"Reactions\":[]},\"StatTransfer\":null,\"StatusDurationOverride\":3,\"StatusStackCount\":3,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.kyo95.ultimate.damage.c4\",\"Kind\":0,\"Family\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":70000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null},\"Provenance\":0,\"Wording\":null},{\"Category\":5,\"Tier\":5,\"SourceLabel\":\"Kyo95
+    3 \u0E2D\u0E31\u0E19\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":3,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.kyo95.ultimate-burning.c4\",\"Kind\":1,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SourceOnlyDamageReductionBp\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"status.debuff.ignite\",\"NameKey\":null,\"Polarity\":1,\"Color\":0,\"Behavior\":1,\"Stacking\":2,\"Identity\":0,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":10,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[\"status.ignite\",\"status.dot\"],\"Modifiers\":[{\"Target\":2,\"Stat\":0,\"Bundle\":0,\"Family\":0,\"Operation\":2,\"Amount\":1000,\"MissingHealthStepBp\":0,\"Element\":0,\"EntityDefinitionId\":null,\"AdditiveSourceStat\":1,\"AdditiveSourceStatCoefficientBp\":0,\"ScaleByStatusPotency\":false,\"PotencyCoefficientBp\":10000,\"SerializedTarget\":-1,\"SerializedStat\":-1,\"SerializedBundle\":-1,\"SerializedFamily\":-1,\"SerializedOperation\":-1,\"SerializedElement\":-1,\"SerializedDotType\":-1,\"DotType\":0,\"IsLegacyDotDealt\":false,\"ResolvedTarget\":2,\"ResolvedStat\":0,\"ResolvedBundle\":0,\"ResolvedFamily\":0,\"ResolvedOperation\":2,\"ResolvedElement\":0,\"ResolvedDotType\":0}],\"PeriodicDamage\":null,\"PeriodicHealing\":null,\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":null,\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"HasTaunt\":false,\"Reactions\":[]},\"StatTransfer\":null,\"StatusDurationOverride\":3,\"StatusStackCount\":3,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.kyo95.ultimate.damage.c4\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":70000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null},\"Provenance\":0,\"Wording\":null},{\"Category\":5,\"Tier\":5,\"SourceLabel\":\"Kyo95
     \xB7 Ultimate\",\"Description\":\"500% \u0E15\u0E34\u0E14\u0E40\u0E1C\u0E32\u0E44\u0E2B\u0E21\u0E49\u0E01\u0E31\u0E1A\u0E28\u0E31\u0E15\u0E23\u0E39\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14
     3 \u0E2D\u0E31\u0E19\",\"SourceDescription\":\"500% \u0E15\u0E34\u0E14\u0E40\u0E1C\u0E32\u0E44\u0E2B\u0E21\u0E49\u0E01\u0E31\u0E1A\u0E28\u0E31\u0E15\u0E23\u0E39\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14
-    3 \u0E2D\u0E31\u0E19\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":3,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.kyo95.ultimate-burning.c5\",\"Kind\":1,\"Family\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":{\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"SourceOnlyDamageReductionBp\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"status.debuff.ignite\",\"NameKey\":null,\"Polarity\":1,\"Color\":0,\"Behavior\":1,\"Stacking\":2,\"Identity\":0,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":10,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[\"status.ignite\",\"status.dot\"],\"Modifiers\":[{\"Target\":2,\"Stat\":0,\"Bundle\":0,\"Family\":0,\"Operation\":2,\"Amount\":1000,\"ScaleByStatusPotency\":false,\"PotencyCoefficientBp\":10000,\"SerializedTarget\":-1,\"SerializedStat\":-1,\"SerializedBundle\":-1,\"SerializedFamily\":-1,\"SerializedOperation\":-1,\"ResolvedTarget\":2,\"ResolvedStat\":0,\"ResolvedBundle\":0,\"ResolvedFamily\":0,\"ResolvedOperation\":2}],\"PeriodicDamage\":null,\"PeriodicHealing\":null,\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":null,\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"HasTaunt\":false,\"Reactions\":[]},\"StatTransfer\":null,\"StatusDurationOverride\":3,\"StatusStackCount\":3,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.kyo95.ultimate.damage.c5\",\"Kind\":0,\"Family\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":75000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null},\"Provenance\":0,\"Wording\":null}]"
+    3 \u0E2D\u0E31\u0E19\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":3,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.kyo95.ultimate-burning.c5\",\"Kind\":1,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SourceOnlyDamageReductionBp\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"status.debuff.ignite\",\"NameKey\":null,\"Polarity\":1,\"Color\":0,\"Behavior\":1,\"Stacking\":2,\"Identity\":0,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":10,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[\"status.ignite\",\"status.dot\"],\"Modifiers\":[{\"Target\":2,\"Stat\":0,\"Bundle\":0,\"Family\":0,\"Operation\":2,\"Amount\":1000,\"MissingHealthStepBp\":0,\"Element\":0,\"EntityDefinitionId\":null,\"AdditiveSourceStat\":1,\"AdditiveSourceStatCoefficientBp\":0,\"ScaleByStatusPotency\":false,\"PotencyCoefficientBp\":10000,\"SerializedTarget\":-1,\"SerializedStat\":-1,\"SerializedBundle\":-1,\"SerializedFamily\":-1,\"SerializedOperation\":-1,\"SerializedElement\":-1,\"SerializedDotType\":-1,\"DotType\":0,\"IsLegacyDotDealt\":false,\"ResolvedTarget\":2,\"ResolvedStat\":0,\"ResolvedBundle\":0,\"ResolvedFamily\":0,\"ResolvedOperation\":2,\"ResolvedElement\":0,\"ResolvedDotType\":0}],\"PeriodicDamage\":null,\"PeriodicHealing\":null,\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":null,\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"HasTaunt\":false,\"Reactions\":[]},\"StatTransfer\":null,\"StatusDurationOverride\":3,\"StatusStackCount\":3,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.kyo95.ultimate.damage.c5\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":75000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null},\"Provenance\":0,\"Wording\":null}]"
   hasStudioCardSettings: 1
   studioCategory: 5
   studioTargetScope: 1

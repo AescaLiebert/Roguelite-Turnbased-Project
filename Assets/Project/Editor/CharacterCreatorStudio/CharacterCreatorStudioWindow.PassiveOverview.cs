@@ -26,6 +26,17 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             _inspector.Add(wording);
             BuildNativeWordingEditor(wording, NativeWordingTarget("Passive"));
             BuildPassiveAvailability(_host);
+            var traits = new Foldout { text = "Battle trait grants", value = c.Passive.BattleTraitGrants.Count > 0 };
+            _host.Add(traits);
+            Body(traits, "The owner counts as these traits in battle. Enter a trait ID or a namespace ending in .*.", "studio-subtle");
+            for (var i = 0; i < c.Passive.BattleTraitGrants.Count; i++)
+            {
+                var index = i;
+                var trait = Row(traits);
+                TextControl(trait, "Trait ID or namespace", c.Passive.BattleTraitGrants[index], value => c.Passive.BattleTraitGrants[index] = value);
+                Button(trait, "Remove", () => Edit("Remove battle trait grant", () => c.Passive.BattleTraitGrants.RemoveAt(index), true));
+            }
+            Button(traits, "+ Trait grant", () => Edit("Add battle trait grant", () => c.Passive.BattleTraitGrants.Add("trait."), true));
             var row = Row(_host);
             Button(row, "+ Event rule", AddRule).name = "studio-passive-add-event";
             Button(row, "+ Continuous rule", () => Edit("Add continuous rule", () => {

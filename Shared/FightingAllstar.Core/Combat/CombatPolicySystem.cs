@@ -40,14 +40,22 @@ namespace FightingAllstar.Core.Combat
 
         public static CombatPolicyReceipt PrepareIncomingDamage(BattleState state, FighterState source,
             FighterState target, DamageResult damage, DamagePolicy damagePolicy, string rootActionId, CardEffectContext origin)
+            => PrepareIncomingDamage(state, source, target, damage, damagePolicy, rootActionId, origin, null);
+
+        internal static CombatPolicyReceipt PrepareIncomingDamage(BattleState state, FighterState source,
+            FighterState target, DamageResult damage, DamagePolicy damagePolicy, string rootActionId, CardEffectContext origin,
+            (int Health, int Shield)? available)
         {
             var receipt = new CombatPolicyReceipt { BypassFatalSave = damagePolicy?.BypassFatalSave == true };
             if (state == null || target == null || damage == null || damage.CalculatedDamage <= 0) return receipt;
-            if (PreventImmuneDamage(state, source, target, damage, damagePolicy, rootActionId)) return receipt;
+            void Allocate() => DamageResolver.Allocate(damage, damagePolicy ?? new DamagePolicy(),
+                available?.Health ?? target.Health, available?.Shield ?? target.Shield);
+
+            if (PreventImmuneDamage(state, source, target, damage, damagePolicy, rootActionId, available)) return receipt;
             if (damage.FormulaDamage == 0)
             {
                 damage.FormulaDamage = damage.CalculatedDamage;
-                DamageResolver.Allocate(damage, damagePolicy ?? new DamagePolicy(), target.Health, target.Shield);
+                Allocate();
             }
             var contact = new PassiveFact { Kind = PassiveEventKind.BeforeDamageCommit,
                 ActorId = source?.Id, TargetId = target.Id, RootActionId = rootActionId, TurnSide = state.ActingSide,
@@ -60,15 +68,15 @@ namespace FightingAllstar.Core.Combat
             // Outcomes are known; reduce only this contact before construct/shield allocation and caps.
             var originalDamage = damage.FormulaDamage;
             CharacterPassiveRuntime.EmitInterceptFact(state, contact);
-            if (PreventImmuneDamage(state, source, target, damage, damagePolicy, rootActionId)) return receipt;
+            if (PreventImmuneDamage(state, source, target, damage, damagePolicy, rootActionId, available)) return receipt;
             if (damage.FormulaDamage != originalDamage)
-                DamageResolver.Allocate(damage, damagePolicy ?? new DamagePolicy(), target.Health, target.Shield);
+                Allocate();
             if (damage.ConstructAbsorbed == 0 && damagePolicy?.BypassConstruct != true)
             {
                 damage.ConstructAbsorbed = BattleEntitySystem.Absorb(state, source, target, damage.FormulaDamage, rootActionId,
                     damagePolicy?.ShieldEfficiencyBp);
                 if (damage.ConstructAbsorbed > 0)
-                    DamageResolver.Allocate(damage, damagePolicy ?? new DamagePolicy(), target.Health, target.Shield);
+                    Allocate();
             }
             if (target.CannotDie) return receipt;
             foreach (var policy in Policies(target))
@@ -89,7 +97,7 @@ namespace FightingAllstar.Core.Combat
                 // Interception may only reduce a previously resolved loss. It must not undo an
                 // earlier survival rule or charge HP that a shield already absorbed.
                 damage.HealthLost = Math.Min(damage.HealthLost, cap);
-                damage.RemainingHealth = Math.Max(0, target.Health - damage.HealthLost);
+                damage.RemainingHealth = Math.Max(0, (available?.Health ?? target.Health) - damage.HealthLost);
                 damage.CalculatedDamage = (int)Math.Min(int.MaxValue, (long)damage.ConstructAbsorbed + absorbed + cap);
                 damage.WasCapped = true;
                 damage.Executed = false;
@@ -101,12 +109,12 @@ namespace FightingAllstar.Core.Combat
             target?.Statuses?.Instances?.Exists(s => s.Recipe?.DamageImmunity == true) == true;
 
         private static bool PreventImmuneDamage(BattleState state, FighterState source, FighterState target,
-            DamageResult damage, DamagePolicy policy, string rootActionId)
+            DamageResult damage, DamagePolicy policy, string rootActionId, (int Health, int Shield)? available)
         {
             if (!IsDamageImmune(target)) return false;
             damage.FormulaDamage = damage.CalculatedDamage = damage.ConstructAbsorbed = 0;
             damage.WasCritical = damage.WasBlocked = damage.WasEndured = damage.WasCapped = false;
-            DamageResolver.Allocate(damage, policy ?? new DamagePolicy(), target.Health, target.Shield);
+            DamageResolver.Allocate(damage, policy ?? new DamagePolicy(), available?.Health ?? target.Health, available?.Shield ?? target.Shield);
             Emit(state, BattleEventKind.AttackEvaded, source, target, rootActionId, 0, "Invincible");
             return true;
         }
@@ -115,6 +123,13 @@ namespace FightingAllstar.Core.Combat
             DamageResult damage, CombatPolicyReceipt receipt, string rootActionId = null)
         {
             if (state == null || target == null || damage == null) return false;
+            ApplyDamageCommitEffects(state, source, target, damage, receipt, rootActionId);
+            return ResolveFatalDamage(state, source, target, damage, receipt, rootActionId);
+        }
+
+        internal static void ApplyDamageCommitEffects(BattleState state, FighterState source, FighterState target,
+            DamageResult damage, CombatPolicyReceipt receipt, string rootActionId)
+        {
             if (damage.CalculatedDamage > 0)
             {
                 var previous = target.Statuses.Instances.ConvertAll(s => s.Clone());
@@ -138,8 +153,7 @@ namespace FightingAllstar.Core.Combat
                         StatusRemovalReason.Broken, rootActionId);
                 }
             }
-            if (target.CannotDie) return false;
-            if (receipt?.CapReached == true)
+            if (!target.CannotDie && receipt?.CapReached == true)
             {
                 Emit(state, BattleEventKind.PassiveTriggered, target, target, rootActionId, receipt.CapAmount,
                     "CapReached: " + receipt.CapPolicyId);
@@ -149,7 +163,12 @@ namespace FightingAllstar.Core.Combat
                     ActorId = source?.Id, TargetId = target.Id, RootActionId = rootActionId,
                     DamageAmount = damage.HealthLost, TurnSide = state.ActingSide });
             }
-            if (target.Health > 0 || !target.IsAlive) return false;
+        }
+
+        internal static bool ResolveFatalDamage(BattleState state, FighterState source, FighterState target,
+            DamageResult damage, CombatPolicyReceipt receipt, string rootActionId)
+        {
+            if (target.CannotDie || target.Health > 0 || !target.IsAlive) return false;
             Emit(state, BattleEventKind.PassiveTriggered, target, target, rootActionId, 0, "BeforeDefeat");
             // BeforeDefeat compositions are bypassable save hooks. An explicitly unbypassable
             // authored policy below may still save; ordinary callbacks cannot evade this flag.
@@ -206,6 +225,7 @@ namespace FightingAllstar.Core.Combat
                 var heal = Emit(state, BattleEventKind.HealApplied, target, target, rootActionId, amount,
                     "BeforeDefeat save: " + policy.Id);
                 heal.HealthAfter = target.Health;
+                heal.HealthRestored = amount;
                 CharacterPassiveRuntime.RecordStatusRemovals(state, target, target, statusesBefore,
                     StatusRemovalReason.Cleansed, rootActionId);
                 CharacterPassiveRuntime.NotifyHealed(state, target, target, amount, rootActionId);

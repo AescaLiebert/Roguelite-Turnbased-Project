@@ -210,7 +210,12 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             if (op.TargetQuery != null) DrawQuery(parent, op.TargetQuery);
             if (op.Kind == CardEffectOperationKind.Damage)
             {
-                DrawDamagePacket(parent, op.Damage, node.Id);
+                var damageBased = node.Command.ValueSource == PassiveValueSource.EventDamage &&
+                    node.Command.EffectBinding == PassiveEffectBindingField.DamageFixedAmount;
+                if (damageBased)
+                    BasisPointPercentControl(parent, "Damage dealt used for follow-up (%)", node.Command.ScalingCoefficientBp,
+                        v => node.Command.ScalingCoefficientBp = v);
+                DrawDamagePacket(parent, op.Damage, node.Id, damageBased);
             }
             else if (op.Kind == CardEffectOperationKind.Heal)
             {
@@ -255,16 +260,18 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 ParameterBinding(parent, "Coefficient binding", node.CoefficientParameterId, StudioParameterUnit.BasisPoints, v => node.CoefficientParameterId = v);
         }
 
-        private void DrawDamagePacket(VisualElement parent, DamageEffectRecipe damage, string id)
+        private void DrawDamagePacket(VisualElement parent, DamageEffectRecipe damage, string id, bool eventDamage = false)
         {
                 TextControl(parent, "Acting summon (definition or presentation key)", damage.ActingEntityKey, v => damage.ActingEntityKey = v);
                 EnumControl(parent, "Damage element", damage.DamageElement, v => damage.DamageElement = (ElementId)v);
-                EnumControl(parent, "Damage family", damage.Family, v => damage.Family = (DamageFamily)v);
+                DamageFamilyControl(parent, damage.Family, StandardDotRules.TypeFor(damage, id), (family, type) => {
+                    damage.Family = family; damage.DotType = type;
+                });
                 EnumControl(parent, "Scaling stat", damage.Scaling, v => damage.Scaling = (StatScaling)v);
                 EnumControl(parent, "Stat source", damage.StatSource, v => damage.StatSource = (DamageStatSource)v);
                 if (damage.Scaling == StatScaling.SpecificStat) EnumControl(parent, "Specific stat", damage.ScalingStat, v => damage.ScalingStat = (StatId)v);
                 IntControl(parent, "Damage coefficient (bp)", damage.CoefficientBp, v => damage.CoefficientBp = v);
-                IntControl(parent, "Fixed damage", damage.FixedAmount, v => damage.FixedAmount = v);
+                if (!eventDamage) IntControl(parent, "Fixed damage", damage.FixedAmount, v => damage.FixedAmount = v);
                 ToggleControl(parent, "Cannot crit", damage.CannotCrit, v => damage.CannotCrit = v);
                 ToggleControl(parent, "Cannot block", damage.CannotBlock, v => damage.CannotBlock = v);
                 ToggleControl(parent, "Delayed after-action follow-up", damage.AfterActionFollowUp, v => damage.AfterActionFollowUp = v);

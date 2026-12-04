@@ -15,22 +15,24 @@ MonoBehaviour:
   definitionId: fighter.joe96
   runtimeReady: 1
   familyId: family.joe
-  seriesId: series.kof
+  seriesId: series.kof96
   role: 4th Slot Support (Sub)
+  mainPhase: 1
+  subPhase: 4
   traitIds:
   - trait.fatal-fury
   - trait.series-kof
   passiveSourceDescription: Increases Blue attribute allies' Defense by 60%.
   passiveSourceType: 2
-  passiveRestriction: 0
+  passiveRestriction: 1
   passiveDefinition: {fileID: 11400000, guid: 151f8e0d0d00a2548b98089c769e56e5, type: 2}
   studioSchema: 1
-  studioMetadataJson: '{"CategoryId":1316,"SchemaVersion":1,"RuntimeReady":true,"Id":"fighter.joe96","SourceId":"fighter.joe96","SourceRecord":0,"DisplayName":"Joe
-    Higashi 96","FamilyId":"family.joe","Role":"4th Slot Support (Sub)","SeriesId":"series.kof","AttributeId":"attribute.blue","RarityId":"rarity.sr","TraitIds":["trait.fatal-fury","trait.series-kof"],"BaseStats":{"Attack":250,"Defense":200,"MaxHealth":4500,"CombatClass":2750,"HasDerivedCombatClass":false,"CombatClassReferenceValue":0,"CombatClassFlatBonus":0,"CombatClassReferenceScore":0,"CombatClassGrowthScore":0,"PierceBp":500,"ResistanceBp":0,"RegenerationBp":1000,"CritChanceBp":1500,"CritDamageBp":12000,"CritResistanceBp":0,"CritDefenseBp":3000,"RecoveryBp":13000,"BlockChanceBp":3000,"BlockPowerBp":2000,"LifeStealBp":0,"EvadeBp":0,"PerceptionBp":10000,"ControlBp":10000,"AvoidanceBp":10000,"ReflectDamageBp":0,"DamageOverTimeDealtBp":0,"DamageDealtBp":0,"AdditionalDamageDealtBp":0,"ElementalModifiers":[]},"StatGrowth":{"AttackBp":2135,"DefenseBp":2135,"HealthBp":2135,"CombatClassBp":0},"ArtifactLoadout":[],"Skills":[],"PassiveId":"fighter.joe96.passive.source","PassiveSource":{"SourceType":"SUB","Description":"Increases
-    Blue attribute allies'' Defense by 60%.","Restriction":"","Provenance":"CharacterObject"},"Passive":null,"HolyRelicSource":null,"ReviewNotes":[],"SourceTraits":[],"SourceStats":[],"UltimateTiers":[],"StatsProvenance":0}'
-  studioBundleHash: studio-bundle-v1:c0ee7cd42b21ceeaa3abad54d9eb954c66e5ef88c4fab906f88754234517deae
-  studioAuthoringJson: '{"SchemaVersion":4,"Id":"studio.102b896e6cec45b592fa186e139f3fae","Name":"Joe
-    Higashi 96","SourceCharacterId":"fighter.joe96","LegacyCharacter":null,"AuthoredCharacter":null,"OwnsOpeningGauge":false,"Parameters":[],"Rules":[],"Conditions":[],"Actions":[],"Modules":[],"Resources":[],"Statuses":[],"Policies":[],"AbilityVariants":[],"AbilityOverrides":[],"Description":{"SchemaVersion":1,"Id":"description.default","OwnerId":"studio.102b896e6cec45b592fa186e139f3fae","DefaultLocale":"en","Locales":[{"Locale":"en","ReviewState":"Draft","ReviewedTextHash":"","ReviewedGameplayHash":"","Blocks":[{"Id":"paragraph.main","Kind":0,"StyleId":"","Source":"Increases
+  studioMetadataJson: '{"CategoryId":1316,"MainPhase":1,"SubPhase":4,"SchemaVersion":1,"RuntimeReady":true,"Id":"fighter.joe96","SourceId":"fighter.joe96","SourceRecord":0,"DisplayName":"Joe
+    Higashi 96","FamilyId":"family.joe","Role":"4th Slot Support (Sub)","SeriesId":"series.kof96","AttributeId":"attribute.blue","RarityId":"rarity.sr","TraitIds":["trait.fatal-fury","trait.series-kof"],"BaseStats":{"Attack":250,"Defense":200,"MaxHealth":4500,"CombatClass":2750,"HasDerivedCombatClass":false,"CombatClassReferenceValue":0,"CombatClassFlatBonus":0,"ConstellationCombatClassBonus":0,"CombatClassReferenceScore":0,"CombatClassGrowthScore":0,"PierceBp":500,"ResistanceBp":0,"RegenerationBp":1000,"CritChanceBp":1500,"CritDamageBp":12000,"CritResistanceBp":0,"CritDefenseBp":3000,"RecoveryBp":13000,"BlockChanceBp":3000,"BlockPowerBp":2000,"LifeStealBp":0,"EvadeBp":0,"PerceptionBp":10000,"ControlBp":10000,"AvoidanceBp":10000,"ReflectDamageBp":0,"DamageOverTimeDealtBp":0,"DamageDealtBp":0,"AdditionalDamageDealtBp":0,"ShieldEfficiencyBp":0,"ElementalModifiers":[]},"StatGrowth":{"AttackBp":2635,"DefenseBp":2635,"HealthBp":2635,"CombatClassBp":0},"ArtifactLoadout":[],"Skills":[],"PassiveId":"fighter.joe96.passive.source","PassiveSource":{"SourceType":"SUB","Description":"Increases
+    Blue attribute allies'' Defense by 60%.","Restriction":"ALL","Provenance":"CharacterObject","Wording":null},"Passive":null,"HolyRelicSource":null,"ReviewNotes":[],"SourceTraits":[],"SourceStats":[],"UltimateTiers":[],"HasUltimateCardSettings":true,"UltimateCategory":0,"UltimateTargetScope":1,"UltimateDamageAnimation":{"HitCount":1,"Range":0,"Reaction":4,"ReactionTiming":0,"ResolvedHitCount":1},"StatsProvenance":0}'
+  studioBundleHash: studio-bundle-v1:cec9ce80b4436af30dc91f3605e9a4224f92801ab6a24b0d3343fddbf07244f0
+  studioAuthoringJson: '{"SchemaVersion":5,"Id":"studio.102b896e6cec45b592fa186e139f3fae","Name":"Joe
+    Higashi 96","SourceCharacterId":"fighter.joe96","LegacyCharacter":null,"AuthoredCharacter":null,"OwnsOpeningGauge":false,"ReplacedNativeReactionIds":[],"NativeReactionOrder":[],"CompatibilityReasons":{},"Parameters":[],"Rules":[],"Conditions":[],"Actions":[],"Modules":[],"Resources":[],"Statuses":[],"Policies":[],"AbilityVariants":[],"AbilityOverrides":[],"Description":{"SchemaVersion":1,"Id":"description.default","OwnerId":"studio.102b896e6cec45b592fa186e139f3fae","DefaultLocale":"en","Locales":[{"Locale":"en","ReviewState":"Draft","ReviewedTextHash":"","ReviewedGameplayHash":"","Blocks":[{"Id":"paragraph.main","Kind":0,"StyleId":"","Source":"Increases
     Blue attribute allies Defense by 60%.","MechanicIds":[],"HasFallback":true,"Branches":[],"DetachedSnippetOrigins":[]}]}],"Bindings":[]},"Presentation":{"Id":"presentation.default","ActorAssetGuid":null,"ActionClipGuid":null,"ReactionClipGuid":null,"DurationMilliseconds":1000}}'
   studioLibraryJson: "{\"SchemaVersion\":1,\"Terms\":[{\"Id\":\"keyword.power-gauge\",\"Revision\":1,\"Category\":\"Resource\",\"GameplayDefinitionId\":\"\",\"StyleId\":\"style.keyword\",\"Names\":[{\"Locale\":\"en\",\"Text\":\"Power
     Gauge\"},{\"Locale\":\"th\",\"Text\":\"\u0E40\u0E01\u0E08\u0E1E\u0E25\u0E31\u0E07\"}],\"Definitions\":[{\"Locale\":\"en\",\"Text\":\"Resource
@@ -60,9 +62,9 @@ MonoBehaviour:
   fighterAwakening: 0
   fighterUltimateLevel: 0
   LevelGrowth:
-    AttackBp: 2135
-    DefenseBp: 2135
-    HealthBp: 2135
+    AttackBp: 2635
+    DefenseBp: 2635
+    HealthBp: 2635
   Classpower: 2750
   attack: 250
   defense: 200

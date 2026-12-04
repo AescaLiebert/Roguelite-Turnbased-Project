@@ -7,6 +7,39 @@ namespace FightingAllstar.Core.Content
     {
         public const int ShockBp = 4500, PoisonBp = 4500, BleedBp = 7000;
 
+        public static string Name(DotType type) => type == DotType.FrostBite ? "Frost Bite" : type.ToString();
+
+        // Older saved versions of this command predate the explicit DOT type field.
+        public static DotType TypeFor(DamageEffectRecipe damage, string effectId) =>
+            damage.Family != DamageFamily.DamageOverTime ? DotType.None :
+            damage.DotType != DotType.None ? damage.DotType :
+            effectId == HeihachiPassive.TriggerId + ".dot-damage" ? DotType.Shock : DotType.None;
+
+        public static DotType TypeFor(string id) => id switch
+        {
+            "status.debuff.bleed" or CombatTags.Bleed => DotType.Bleed,
+            "status.debuff.shock" or CombatTags.Shock => DotType.Shock,
+            "status.debuff.poison" or CombatTags.Poison => DotType.Poison,
+            "status.debuff.frost-bite" or "status.frost-bite" => DotType.FrostBite,
+            "status.debuff.corrosion" or "status.corrosion" => DotType.Corrosion,
+            _ => DotType.None
+        };
+
+        public static DotType TypeFor(StatusRecipeDefinition recipe)
+        {
+            if (recipe?.PeriodicDamage == null || recipe.PeriodicDamage.Family != DamageFamily.DamageOverTime)
+                return DotType.None;
+            if (recipe.PeriodicDamage.DotType != DotType.None) return recipe.PeriodicDamage.DotType;
+            var type = TypeFor(recipe.Id);
+            if (type != DotType.None) return type;
+            if (recipe.Tags != null) foreach (var tag in recipe.Tags)
+            {
+                type = TypeFor(tag);
+                if (type != DotType.None) return type;
+            }
+            return DotType.None;
+        }
+
         public static int CoefficientFor(string recipeId)
         {
             switch (recipeId)

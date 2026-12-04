@@ -246,7 +246,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             BasisPointPercentControl(parent, "Control", stats.ControlBp, value => stats.ControlBp = value);
             BasisPointPercentControl(parent, "Avoidance", stats.AvoidanceBp, value => stats.AvoidanceBp = value);
             BasisPointPercentControl(parent, "Reflect damage", stats.ReflectDamageBp, value => stats.ReflectDamageBp = value);
-            BasisPointPercentControl(parent, "Damage over time dealt", stats.DamageOverTimeDealtBp, value => stats.DamageOverTimeDealtBp = value);
+            BasisPointPercentControl(parent, "DOT Dealt", stats.DamageOverTimeDealtBp, value => stats.DamageOverTimeDealtBp = value);
             BasisPointPercentControl(parent, "Damage dealt", stats.DamageDealtBp, value => stats.DamageDealtBp = value);
             BasisPointPercentControl(parent, "Additional damage dealt", stats.AdditionalDamageDealtBp, value => stats.AdditionalDamageDealtBp = value);
         }
@@ -703,6 +703,8 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 fields.Clear();
                 EnumControl(fields, "Modifier target", m.ResolvedTarget, v => {
                     m.Target = (ModifierTarget)v; m.SerializedTarget = -1;
+                    if (m.Target == ModifierTarget.FamilyDamageDealt && m.ResolvedFamily == DamageFamily.DamageOverTime)
+                    { m.Family = DamageFamily.Normal; m.SerializedFamily = -1; }
                     if (m.Target != ModifierTarget.Stat && m.Target != ModifierTarget.StatBundle)
                     { m.Operation = ModifierOperation.PercentagePoints; m.SerializedOperation = -1; }
                     if (m.Target == ModifierTarget.StatBundle && m.ResolvedBundle == StatBundleKind.None)
@@ -713,8 +715,23 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 var target = m.ResolvedTarget;
                 if (target == ModifierTarget.Stat)
                 {
-                    EnumControl(fields, "Stat", m.ResolvedStat, v => { m.Stat = (StatId)v; m.SerializedStat = -1; });
-                    EnumControl(fields, "Operation", m.ResolvedOperation, v => { m.Operation = (ModifierOperation)v; m.SerializedOperation = -1; render(); });
+                    void UpgradeLegacy()
+                    {
+                        if (!m.IsLegacyDotDealt) return;
+                        m.Target = ModifierTarget.Stat; m.SerializedTarget = -1;
+                        m.Stat = StatId.DamageOverTimeDealt; m.SerializedStat = -1;
+                        m.Operation = ModifierOperation.PercentagePoints; m.SerializedOperation = -1;
+                    }
+                    EnumControl(fields, "Stat", m.ResolvedStat, v => {
+                        UpgradeLegacy();
+                        m.Stat = (StatId)v; m.SerializedStat = -1;
+                        if (m.Stat == StatId.DamageOverTimeDealt)
+                        { m.Operation = ModifierOperation.PercentagePoints; m.SerializedOperation = -1; }
+                        render();
+                    });
+                    EnumControl(fields, "Operation", m.ResolvedOperation, v => {
+                        UpgradeLegacy(); m.Operation = (ModifierOperation)v; m.SerializedOperation = -1; render();
+                    });
                 }
                 if (target == ModifierTarget.StatBundle)
                 {
@@ -722,10 +739,28 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                     fields[fields.childCount - 1].name = "studio-modifier-bundle";
                     Body(fields, "Primary stats use % of base; other bundle members use percentage points.", "studio-subtle");
                 }
-                if (target == ModifierTarget.FamilyDamageDealt || target == ModifierTarget.FamilyDamageReceived)
+                if (target == ModifierTarget.FamilyDamageDealt)
+                {
+                    var families = Enum.GetValues(typeof(DamageFamily)).Cast<DamageFamily>()
+                        .Where(family => family != DamageFamily.DamageOverTime).ToList();
+                    var names = families.Select(family => ObjectNames.NicifyVariableName(family.ToString())).ToList();
+                    var index = families.IndexOf(m.ResolvedFamily);
+                    ChoiceControl(fields, "Damage family", names, index < 0 ? null : names[index], v => {
+                        m.Family = families[names.IndexOf(v)]; m.SerializedFamily = -1;
+                    });
+                }
+                if (target == ModifierTarget.FamilyDamageReceived)
                 {
                     EnumControl(fields, "Damage family", m.ResolvedFamily, v => { m.Family = (DamageFamily)v; m.SerializedFamily = -1; });
                     fields[fields.childCount - 1].name = "studio-modifier-family";
+                }
+                if (target == ModifierTarget.DotTypeDamageDealt)
+                {
+                    var types = Enum.GetValues(typeof(DotType)).Cast<DotType>().Where(type => type != DotType.None).ToList();
+                    var names = types.Select(StandardDotRules.Name).ToList();
+                    ChoiceControl(fields, "DOT type", names, m.ResolvedDotType == DotType.None ? null : StandardDotRules.Name(m.ResolvedDotType), v => {
+                        m.DotType = types[names.IndexOf(v)]; m.SerializedDotType = -1;
+                    });
                 }
                 var flat = target == ModifierTarget.Stat && m.ResolvedOperation == ModifierOperation.Flat;
                 if (target == ModifierTarget.ElementalDamageDealt || target == ModifierTarget.ElementalResistance)
@@ -837,6 +872,13 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                         Button(row, "Move earlier", () => Edit("Reorder " + label, () => { if (index > 0) { var item = entries[index]; entries.RemoveAt(index); entries.Insert(index - 1, item); } }, true));
                     }
                     Button(content, "+ Entry", () => Edit("Add " + label, () => entries.Add(element == typeof(string) ? "" : Activator.CreateInstance(element)), true));
+                }
+                else if (value is PeriodicDamageDefinition periodic)
+                {
+                    DamageFamilyControl(content, periodic.Family, periodic.DotType, (family, type) => {
+                        periodic.Family = family; periodic.DotType = type;
+                    });
+                    KitMembers(content, value, path, depth + 1, nameof(periodic.Family), nameof(periodic.DotType));
                 }
                 else KitMembers(content, value, path, depth + 1);
             });

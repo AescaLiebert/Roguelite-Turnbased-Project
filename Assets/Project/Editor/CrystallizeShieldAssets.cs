@@ -60,7 +60,7 @@ namespace FightingAllstar.EditorTools
             keywords.GetArrayElementAtIndex(1).stringValue = "status.buff.geo-shield";
             keywords.GetArrayElementAtIndex(2).stringValue = "status.reaction.crystallize";
             keywords.GetArrayElementAtIndex(3).stringValue = "Crystallize";
-            fields.FindProperty("description").stringValue = "Crystallize shield. Its capacity absorbs incoming damage until depleted.";
+            fields.FindProperty("description").stringValue = "Absorbs incoming damage until depleted or until the start of the holder's second turn.";
             fields.ApplyModifiedPropertiesWithoutUndo();
             var catalog = AssetDatabase.LoadAssetAtPath<StatusVisualDataCatalog>("Assets/Resources/StatusData/StatusVisualDataCatalog.asset");
             if (catalog == null) throw new InvalidOperationException("The player-build status visual catalog is missing.");

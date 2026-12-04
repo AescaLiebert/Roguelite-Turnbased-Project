@@ -13,6 +13,7 @@ namespace FightingAllstar.Core.Combat
         public int RemainingDuration = 2;
         public int SourceAttackSnapshot;
         public int FixedDamageSnapshot;
+        public int DotDamageDealtSnapshotBp = -1;
         public int DamageCoefficientBp;
         public ElementId DamageElement;
         public int NonElementalDamageTakenBp;
@@ -46,6 +47,7 @@ namespace FightingAllstar.Core.Combat
         public string InstanceId;
         public ElementId Element;
         public string SourceFighterId;
+        public int DotDamageDealtSnapshotBp = -1;
         public int RemainingDuration = ElementStatusContainer.Duration;
         public StatusPolarity Polarity => StatusPolarity.Neutral;
         public ElementStatusInstance Clone() => (ElementStatusInstance)MemberwiseClone();
@@ -80,8 +82,16 @@ namespace FightingAllstar.Core.Combat
             Instances.Add(new ElementStatusInstance { Element = element, SourceFighterId = sourceId, InstanceId = instanceId });
             return true;
         }
+        public bool Apply(ElementId element, string sourceId, string instanceId, int dotDamageDealtSnapshotBp)
+        {
+            if (!CanApply(element) || Has(element)) return false;
+            Instances.Add(new ElementStatusInstance { Element = element, SourceFighterId = sourceId,
+                InstanceId = instanceId, DotDamageDealtSnapshotBp = dotDamageDealtSnapshotBp });
+            return true;
+        }
         public bool ApplyReaction(ElementalReactionId reaction, string sourceId, string instanceId,
-            int sourceAttackSnapshot, int fixedDamageSnapshot, bool skipNextDurationClock = false)
+            int sourceAttackSnapshot, int fixedDamageSnapshot, bool skipNextDurationClock = false,
+            int dotDamageDealtSnapshotBp = -1)
         {
             if (reaction != ElementalReactionId.Superconduct && reaction != ElementalReactionId.ElectroCharged &&
                 reaction != ElementalReactionId.Burning) return false;
@@ -93,7 +103,7 @@ namespace FightingAllstar.Core.Combat
             ReactionStatuses.Add(new ElementalReactionStatusInstance {
                 InstanceId = instanceId, Reaction = reaction, SourceFighterId = sourceId,
                 RemainingDuration = ReactionDuration, SourceAttackSnapshot = sourceAttackSnapshot,
-                FixedDamageSnapshot = fixedDamageSnapshot,
+                FixedDamageSnapshot = fixedDamageSnapshot, DotDamageDealtSnapshotBp = dotDamageDealtSnapshotBp,
                 DamageCoefficientBp = reaction == ElementalReactionId.Burning ? 30000 :
                     reaction == ElementalReactionId.ElectroCharged ? 15000 : 0,
                 DamageElement = reaction == ElementalReactionId.Burning ? ElementId.Pyro :

@@ -43,7 +43,7 @@ MonoBehaviour:
   passiveDefinition: {fileID: 11400000, guid: ab08a3fdbe3531c49a72b6ed9d6886f3, type: 2}
   studioSchema: 1
   studioMetadataJson: '{"CategoryId":1412,"MainPhase":1,"SubPhase":5,"SchemaVersion":1,"RuntimeReady":true,"Id":"fighter.barbara","SourceId":"fighter.barbara","SourceRecord":0,"DisplayName":"[Genshin
-    Impact] Barbara","FamilyId":"family.barbara","Role":"","SeriesId":"series.genshin-impact","AttributeId":"attribute.blue","RarityId":"rarity.sr","TraitIds":["trait.genshin-impact","trait.region.mondstadt","trait.women"],"BaseStats":{"Attack":230,"Defense":300,"MaxHealth":5700,"CombatClass":3200,"HasDerivedCombatClass":false,"CombatClassReferenceValue":0,"CombatClassFlatBonus":0,"CombatClassReferenceScore":0,"CombatClassGrowthScore":0,"PierceBp":500,"ResistanceBp":2000,"RegenerationBp":500,"CritChanceBp":500,"CritDamageBp":15000,"CritResistanceBp":2000,"CritDefenseBp":3000,"RecoveryBp":11000,"BlockChanceBp":1000,"BlockPowerBp":2500,"LifeStealBp":0,"EvadeBp":0,"PerceptionBp":10000,"ControlBp":10000,"AvoidanceBp":10000,"ReflectDamageBp":0,"DamageOverTimeDealtBp":0,"DamageDealtBp":0,"AdditionalDamageDealtBp":0,"ShieldEfficiencyBp":0,"ElementalModifiers":[]},"StatGrowth":{"AttackBp":2135,"DefenseBp":2135,"HealthBp":2135,"CombatClassBp":0},"ArtifactLoadout":[],"Skills":[],"PassiveId":"fighter.barbara.passive.source","PassiveSource":{"SourceType":"Off-Field","Description":"Increase
+    Impact] Barbara","FamilyId":"family.barbara","Role":"","SeriesId":"series.genshin-impact","AttributeId":"attribute.blue","RarityId":"rarity.sr","TraitIds":["trait.genshin-impact","trait.region.mondstadt","trait.women"],"BaseStats":{"Attack":310,"Defense":300,"MaxHealth":5700,"CombatClass":3200,"HasDerivedCombatClass":false,"CombatClassReferenceValue":0,"CombatClassFlatBonus":0,"ConstellationCombatClassBonus":0,"CombatClassReferenceScore":0,"CombatClassGrowthScore":0,"PierceBp":500,"ResistanceBp":2000,"RegenerationBp":500,"CritChanceBp":500,"CritDamageBp":15000,"CritResistanceBp":2000,"CritDefenseBp":3000,"RecoveryBp":11000,"BlockChanceBp":1000,"BlockPowerBp":2500,"LifeStealBp":0,"EvadeBp":0,"PerceptionBp":10000,"ControlBp":10000,"AvoidanceBp":10000,"ReflectDamageBp":0,"DamageOverTimeDealtBp":0,"DamageDealtBp":0,"AdditionalDamageDealtBp":0,"ShieldEfficiencyBp":0,"ElementalModifiers":[]},"StatGrowth":{"AttackBp":2635,"DefenseBp":2635,"HealthBp":2635,"CombatClassBp":0},"ArtifactLoadout":[],"Skills":[],"PassiveId":"fighter.barbara.passive.source","PassiveSource":{"SourceType":"Off-Field","Description":"Increase
     applicable allies Max HP by 30%\n\nEverytime the hero do damage will regenerate
     HP to lowest HP ratio allies 30% of Damage Dealt\n\nWhen the hero can successful
     regenerate HP, target will grant Melody Loop for 2 turns\n\n[Gnosis Reaction:
@@ -58,7 +58,7 @@ MonoBehaviour:
     When all formatting team<color=#60A5FA><b>(including SUB)</b></color> consists
     of <color=#60A5FA><b>Genshin Impact</b></color>, Elemental Damage applies Elemental
     Status and can trigger Elemental Reactions]","AutoHighlight":false,"AutomaticKeywords":true,"KeywordNotes":"","Highlights":[]}},"Passive":null,"HolyRelicSource":null,"ReviewNotes":[],"SourceTraits":[],"SourceStats":[],"UltimateTiers":[],"HasUltimateCardSettings":true,"UltimateCategory":3,"UltimateTargetScope":4,"UltimateDamageAnimation":null,"StatsProvenance":0}'
-  studioBundleHash: studio-bundle-v1:5a9b9c74a21bb98fa13c382e73f3bd0afe3e0c1e5f50682fcecdf16da0a6298e
+  studioBundleHash: studio-bundle-v1:3ef29fe95ec019bedec67bf388986eae780d7b5d68014adc0a2a3c9e80b34a32
   studioAuthoringJson: '{"SchemaVersion":5,"Id":"studio.native.8cb12706f6c60da40beef99f19ae28c6","Name":"[Genshin
     Impact] Barbara","SourceCharacterId":"fighter.barbara","LegacyCharacter":null,"AuthoredCharacter":null,"OwnsOpeningGauge":false,"ReplacedNativeReactionIds":[],"NativeReactionOrder":[],"CompatibilityReasons":{},"Parameters":[],"Rules":[],"Conditions":[],"Actions":[],"Modules":[],"Resources":[],"Statuses":[],"Policies":[],"AbilityVariants":[],"AbilityOverrides":[],"Description":{"SchemaVersion":1,"Id":"description.default","OwnerId":"studio.native.8cb12706f6c60da40beef99f19ae28c6","DefaultLocale":"en","Locales":[{"Locale":"en","ReviewState":"Draft","ReviewedTextHash":"","ReviewedGameplayHash":"","Blocks":[{"Id":"paragraph.main","Kind":0,"StyleId":"","Source":"Increase
     applicable allies Max HP by 30%\n\nEverytime the hero do damage will regenerate
@@ -94,11 +94,11 @@ MonoBehaviour:
   fighterAwakening: 0
   fighterUltimateLevel: 0
   LevelGrowth:
-    AttackBp: 2135
-    DefenseBp: 2135
-    HealthBp: 2135
+    AttackBp: 2635
+    DefenseBp: 2635
+    HealthBp: 2635
   Classpower: 3200
-  attack: 230
+  attack: 310
   defense: 300
   health: 5700
   SecondaryStats:

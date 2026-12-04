@@ -122,6 +122,7 @@ namespace FightingAllstar.Core.Combat
                 ImpactOriginId = battleEvent.ImpactOriginId,
                 SpreadBasisAmount = battleEvent.SpreadBasisAmount,
                 DamageFamily = battleEvent.DamageFamily.ToString(),
+                DotType = battleEvent.DotType.ToString(),
                 Entity = battleEvent.Entity == null ? null : BuildEntity(state, battleEvent.Entity, battleEvent.EntityRemainingDuration),
                 EntityId = battleEvent.EntityId,
                 EntityOwnerFighterId = battleEvent.EntityOwnerFighterId,
@@ -139,6 +140,9 @@ namespace FightingAllstar.Core.Combat
                 ElementalReactionStatusAlreadyActive = battleEvent.ElementalReactionStatusAlreadyActive,
                 ElementalReaction = battleEvent.ElementalReaction.ToString(),
                 DamageOrigin = battleEvent.DamageOrigin.ToString(),
+                ReflectionContributions = battleEvent.ReflectionContributions?.ConvertAll(contribution => new ReflectionDamageContributionView {
+                    SourceId = contribution.SourceId, Amount = contribution.Amount, FormulaDamage = contribution.FormulaDamage,
+                    HealthLost = contribution.HealthLost, ShieldLost = contribution.ShieldLost, ConstructAbsorbed = contribution.ConstructAbsorbed }),
                 EffectOrigin = battleEvent.EffectOrigin.ToString(), EffectId = battleEvent.EffectId,
                 GrantingAbilityId = battleEvent.GrantingAbilityId, GrantingRank = battleEvent.GrantingRank, GrantingTier = battleEvent.GrantingTier,
                 ParentEventId = battleEvent.ParentEventId,

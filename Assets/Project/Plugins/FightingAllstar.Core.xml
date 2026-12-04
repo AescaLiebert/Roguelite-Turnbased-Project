@@ -45,7 +45,7 @@
             </summary>
         </member>
         <member name="T:FightingAllstar.Core.Combat.AI.AiPlanningObservation">
-            <summary>Detached planning inputs. Never copies the other hand, event history or live random streams.</summary>
+            <summary>Detached planning inputs and public facts from resolved actions.</summary>
         </member>
         <member name="T:FightingAllstar.Core.Combat.AI.AllyTargetEvaluator">
             <summary>
@@ -80,14 +80,6 @@
         <member name="T:FightingAllstar.Core.Combat.AI.ElementalPlanEvaluator">
             <summary>Expected public outcomes, not prediction of the encounter's future rolls.</summary>
         </member>
-        <member name="T:FightingAllstar.Core.Combat.AI.EnemyAiPlanner">
-            <summary>
-            Master Enemy AI Planner.
-            Orchestrates situation assessment, strategic candidate generation, utility scoring,
-            simulation validation, and optimal plan selection.
-            Replaces the naive 1-card LegalAi with full tactical team play.
-            </summary>
-        </member>
         <member name="T:FightingAllstar.Core.Combat.AI.MergeScanner">
             <summary>
             Scans hand for merge possibilities and determines optimal move actions.
@@ -106,6 +98,15 @@
             Phase 4: Validates candidate plans using PlanDraft to ensure no actions fizzle,
             taunts/statuses are respected, and hand updates match simulation.
             </summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Combat.AI.TacticalAdaptation">
+            <summary>Battle-local corrections from comparable resolved contacts.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Combat.AI.TacticalOutcomeEvaluator">
+            <summary>Measures resolved outcomes from a single side's observation, in fighter-health units.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Combat.AI.TacticalKitInference">
+            <summary>Recognizes offensive, support, control and elemental capabilities from typed skills and passives.</summary>
         </member>
         <member name="T:FightingAllstar.Core.Combat.AI.UtilityScorer">
             <summary>
@@ -255,7 +256,7 @@
             <summary>Deterministic trigger matching shared by cards, statuses, turn windows, and passives.</summary>
         </member>
         <member name="T:FightingAllstar.Core.Combat.PlanDraft">
-            <summary>A disposable preview. Reset rebuilds from the captured authority snapshot and never advances RNG.</summary>
+            <summary>A disposable draft. Reset restores the captured battle and its random stream.</summary>
         </member>
         <member name="M:FightingAllstar.Core.Combat.PowerGaugeRules.HighestActiveGauge(FightingAllstar.Core.Combat.BattleState)">
             <summary>Current whole gauge points across both living, on-field teams; reserves do not contribute.</summary>
@@ -291,7 +292,7 @@
             </summary>
         </member>
         <member name="M:FightingAllstar.Core.Content.ArtifactRules.Generate(System.String,FightingAllstar.Core.Content.ArtifactRarity,System.Int32)">
-            <summary>Flower/Feather draw basic percentages; Sand Clock/Goblet/Crown also draw the authored secondary rates.</summary>
+            <summary>Generates an artifact with a main stat from its slot's pool.</summary>
         </member>
         <member name="M:FightingAllstar.Core.Content.ArtifactRules.Normalize(FightingAllstar.Core.Run.ArtifactInstance)">
             <summary>Migrates old rarity-only instances without changing their unique receipt identity.</summary>
@@ -509,6 +510,9 @@
         </member>
         <member name="T:FightingAllstar.Core.Studio.BattleLabSimulation">
             <summary>Disposable in-memory setup over the production engine. No scenario persistence or economy writes.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Studio.BattleLabStatistics">
+            <summary>Totals from the battle's ordered event stream, keyed by runtime fighter ID.</summary>
         </member>
         <member name="T:FightingAllstar.Core.Studio.PresentationTimeline">
             <summary>Pure presentation clock. Committed event order and contact identities are immutable.</summary>

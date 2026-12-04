@@ -49,8 +49,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 {
                     case 0:
                         var w=CharacterCreatorStudioWindow.Open();w.ShowWorkspace("lab");
-                        w.rootVisualElement.Query<EnumField>().ToList().First(f=>f.label=="Battle mode").value=BattleLabMode.TrainingBattle;
-                        var config=w.BuildLabConfiguration();var id="Player:0:"+config.Actors[0].Definition.Id;
+                        var config=w.BuildLabConfiguration(BattleLabMode.TrainingBattle);var id="Player:0:"+config.Actors[0].Definition.Id;
                         Stage(1);StudioBattleLabBridge.Launch(config,new List<StudioBattleLabBridge.VisualSelection>{new StudioBattleLabBridge.VisualSelection{FighterId=id,ProfilePath=trial.Directory+"/Actor.asset"}});break;
                     case 1:
                         if(controller==null || !controller.LabCanAct)return;

@@ -25,7 +25,8 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
         [Serializable] private sealed class Trial
         {
             public bool Running = true; public int Stage; public double Deadline;
-            public string Error, OriginalScene, SourcePath, SourceHash, SceneHash, Card, Target, TrainingOpeningHash;
+            public string Error, OriginalScene, SourcePath, SourceHash, SceneHash, Card, Target;
+            public ulong CombatSeed, CardSeed;
             public bool OriginalDirty, SawFct, SawAudio, SawMotion;
             public int ExpectedHits, TargetHp;
             public long PausedRevision;
@@ -72,13 +73,29 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 {
                     case 0:
                     {
-                        var w = Lab(); SetMode(w, BattleLabMode.TrainingBattle);
-                        var actor = w.rootVisualElement.Query<Foldout>().ToList().First(f => f.text.StartsWith("Actor 1"));
+                        var w = Lab();
+                        var host = w.rootVisualElement.Q<ScrollView>("studio-document-host");
+                        Check(host.contentContainer.Q("lab-setup") != null, "Battle Lab setup is inside the workspace scroll content.");
+                        foreach (var page in new[] { "identity", "descriptions", "presentation" })
+                        {
+                            w.ShowWorkspace(page);
+                            Check(w.rootVisualElement.Q("lab-setup") == null && w.rootVisualElement.Q("lab-slot-inspector") == null,
+                                "Battle Lab is detached when switching to " + page + ".");
+                            w.ShowWorkspace("lab");
+                        }
+                        Check(w.rootVisualElement.Query<VisualElement>("lab-setup").ToList().Count == 1, "Repeated tab switches leave one Battle Lab panel.");
+                        Check(w.rootVisualElement.Q<Button>("lab-challenge-boss")?.enabledSelf == false &&
+                              w.rootVisualElement.Q("lab-actor-cc") != null && w.rootVisualElement.Q("lab-enemy-cc") != null &&
+                              w.rootVisualElement.Query<IntegerField>().ToList().All(field => field.label != "RNG seed"), "CCS exposes the two team grids and disables Challenge Boss.");
+                        Next(100); Click(w, "lab-actor-0"); break;
+                    }
+                    case 100:
+                    {
+                        var w = Lab();
+                        var actor = w.rootVisualElement.Q("lab-slot-inspector");
                         actor.Query<FloatField>().ToList().First(f => f.label == "Model scale").value = 1;
                         actor.Query<UnityEditor.UIElements.ObjectField>().ToList().First(f => f.label == "Model / rig prefab").value = null;
-                        var target = w.rootVisualElement.Query<Foldout>().ToList().First(f => f.text.StartsWith("Target 1"));
-                        target.Query<PopupField<string>>().ToList().First(f => f.label == "Starting status").value = "None";
-                        Next(1); Click(w, "Launch 3D Battle Lab"); break;
+                        Next(1); w.LaunchBattleLab(BattleLabMode.TrainingBattle); break;
                     }
                     case 1:
                     {
@@ -87,7 +104,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                         Check(state.IsTraining && state.Player.Hand.Count == 7 && state.Player.Fighters[0].CannotDie, "Training launch uses the real practice state and rank deck.");
                         Check(controller.LabFighterViewCount == 2 && UnityEngine.Object.FindObjectsByType<Renderer>(FindObjectsSortMode.None).Any(r => r.transform.root.name.StartsWith("CoreFighter_")), "Selected runtime actor prefabs and renderers are instantiated.");
                         Check(PlayerInventoryService.Instance == null, "The lab does not bootstrap the account inventory service.");
-                        trial.TrainingOpeningHash = StudioSimulation.StateHash(state);
+                        trial.CombatSeed = BattleLabContext.Seed; trial.CardSeed = BattleLabContext.CardSeed;
                         var card = state.Player.Hand.First(c => c.Kind == CardKind.Skill && c.SkillId == state.Player.Fighters[0].Definition.Skills.OrderBy(s => s.Slot).First().Id && c.Rank == 1);
                         var owner = state.Player.FindFighter(card.OwnerFighterId); AbilityVariantSystem.TryResolve(owner, card.Clone(), out var effect);
                         trial.ExpectedHits = effect.Attack?.HitCount ?? 1; trial.Card = card.Id; trial.Target = state.Opponent.Fighters[0].Id; trial.TargetHp = state.Opponent.Fighters[0].Health;
@@ -137,20 +154,25 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                     {
                         if (controller?.LabCanAct != true) return;
                         var w = Lab();
-                        var actor = w.rootVisualElement.Query<Foldout>().ToList().First(f => f.text.StartsWith("Actor 1"));
+                        var actor = w.rootVisualElement.Q("lab-slot-inspector");
                         actor.Query<FloatField>().ToList().First(f => f.label == "Model scale").value = 1.25f;
                         actor.Query<UnityEditor.UIElements.ObjectField>().ToList().First(f => f.label == "Model / rig prefab").value = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Project/Prefabs/In-Game-CharacterPrefab.prefab");
-                        Next(5); Click(w, "Apply setup & restart"); break;
+                        Next(5); w.LaunchBattleLab(BattleLabMode.TrainingBattle); break;
                     }
                     case 5:
                     {
                         if (controller?.LabCanAct != true || controller.LabSnapshot.CompletedTurnCount != 0) return;
-                        Check(StudioSimulation.StateHash(controller.LabSnapshot) == trial.TrainingOpeningHash, "Restart restores the same opening state and RNG without a scenario file.");
+                        Check(BattleLabContext.Seed != trial.CombatSeed && BattleLabContext.CardSeed != trial.CardSeed, "Re-entry generates fresh combat and card RNG seeds.");
                         var view = GameObject.Find("CoreFighter_" + controller.LabSnapshot.Player.Fighters[0].Id);
-                        Check(view != null && Mathf.Abs(view.transform.localScale.x - 1.25f) < .001f, "Transient model/prefab overrides affect presentation while leaving combat state identical.");
-                        var w = Lab(); SetMode(w, BattleLabMode.RealBattle);
-                        var first = w.rootVisualElement.Query<EnumField>().ToList().First(f => f.label == "First turn"); first.value = BattleLabFirstTurn.Player;
-                        var target = w.rootVisualElement.Query<Foldout>().ToList().First(f => f.text.StartsWith("Target 1")); target.value = true;
+                        Check(view != null && Mathf.Abs(view.transform.localScale.x - 1.25f) < .001f, "Transient model/prefab overrides affect presentation on re-entry.");
+                        var w = Lab();
+                        var first = w.rootVisualElement.Query<DropdownField>().ToList().First(f => f.label == "First turn"); first.value = "Actors";
+                        Next(50); Click(w, "lab-enemy-0"); break;
+                    }
+                    case 50:
+                    {
+                        var w = Lab();
+                        var target = w.rootVisualElement.Q("lab-slot-inspector");
                         var status = target.Query<PopupField<string>>().ToList().First(f => f.label == "Starting status"); status.value = "status.debuff.bleed";
                         Next(6); Click(w, "Apply setup & restart"); break;
                     }
@@ -158,7 +180,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                     {
                         if (controller?.LabCanAct != true || controller.LabSnapshot.IsTraining) return;
                         var state = controller.LabSnapshot;
-                        Check(!state.Player.Fighters[0].CannotDie && !state.Player.TrainingDeck && state.Opponent.Fighters[0].Statuses.Instances.Any(s => s.RecipeId == "status.debuff.bleed"), "Switching to Real Battle removes practice cheats and applies the selected starting status.");
+                        Check(state.Mode == BattleModeMask.PvP && !state.Player.Fighters[0].CannotDie && !state.Player.TrainingDeck && state.Opponent.Fighters[0].Statuses.Instances.Any(s => s.RecipeId == "status.debuff.bleed"), "Normal Battle uses PvP passives, normal defeat, and the selected starting status.");
                         var w = Lab(); Next(7); Click(w, "Pass turn / advance status clocks"); break;
                     }
                     case 7:
@@ -187,11 +209,11 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             }
             catch (Exception e) { trial.Error = "Stage " + trial.Stage + ": " + e; trial.Running = false; Store(); Write(); EditorApplication.update -= Tick; if (EditorApplication.isPlaying) StudioBattleLabBridge.Stop(); }
         }
-        private static void SetMode(CharacterCreatorStudioWindow w, BattleLabMode mode) => w.rootVisualElement.Query<EnumField>().ToList().First(f => f.label == "Battle mode").value = mode;
         private static void Popup(CharacterCreatorStudioWindow w, string label, string value) => w.rootVisualElement.Query<PopupField<string>>().ToList().First(f => f.label == label).value = value;
         private static void Click(CharacterCreatorStudioWindow w, string label)
         {
-            var b = w.rootVisualElement.Query<Button>().ToList().First(x => x.text == label);
+            var b = w.rootVisualElement.Query<Button>().ToList().First(x => x.name == label || x.text == label);
+            for (var p = b.parent; p != null; p = p.parent) if (p is Foldout fold) fold.value = true;
             for (var p = b.parent; p != null; p = p.parent) if (p is ScrollView scroll) { scroll.ScrollTo(b); break; }
             if (!b.enabledInHierarchy) throw new InvalidOperationException("Disabled lab button: " + label);
             waitingPointer = true;

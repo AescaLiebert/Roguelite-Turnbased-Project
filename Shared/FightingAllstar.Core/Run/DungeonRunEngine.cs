@@ -225,7 +225,7 @@ namespace FightingAllstar.Core.Run
                             ? new List<ArtifactInstance>() : frozenArtifacts;
                         encounterEnemy.Definition = updatedDefinition;
                         var level = isEasyEncounter ? 1 : CharacterProgression.NormalizeLevel(encounterEnemy.Level);
-                        var stats = CharacterProgression.StatsAtLevel(source.BaseStats, source.StatGrowth, level);
+                        var stats = CharacterProgression.StatsAtLevel(source.BaseStats, source.StatGrowth, level, encounterEnemy.ConstellationTier);
                         encounterEnemy.Stats = ArtifactRules.ApplyStats(stats, updatedDefinition.ArtifactLoadout);
                         encounterEnemy.Level = level;
                         encounterEnemy.CurrentHealth = encounterEnemy.Stats.MaxHealth;

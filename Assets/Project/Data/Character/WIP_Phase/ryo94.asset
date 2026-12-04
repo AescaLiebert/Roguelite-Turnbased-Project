@@ -15,16 +15,32 @@ MonoBehaviour:
   definitionId: fighter.ryo94
   runtimeReady: 1
   familyId: family.ryo
-  seriesId: series.kof
+  seriesId: series.kof94
   role: Heavy Tank
+  mainPhase: 1
+  subPhase: 1
   traitIds:
   - trait.art-of-fighting
   - trait.series-kof
   - trait.male
-  passiveSourceDescription: Reflects 15% of damage received
+  passiveSourceDescription: Reflects 15% of damage taken.
   passiveSourceType: 1
   passiveRestriction: 2
   passiveDefinition: {fileID: 11400000, guid: 1b01f4ceddea43c5a18a251e1225e25a, type: 2}
+  studioSchema: 1
+  studioMetadataJson: '{"CategoryId":1021,"MainPhase":1,"SubPhase":1,"SchemaVersion":1,"RuntimeReady":true,"Id":"fighter.ryo94","SourceId":"fighter.ryo94","SourceRecord":0,"DisplayName":"Ryo
+    Sakazaki 94","FamilyId":"family.ryo","Role":"Heavy Tank","SeriesId":"series.kof94","AttributeId":"attribute.yellow","RarityId":"rarity.r","TraitIds":["trait.art-of-fighting","trait.series-kof","trait.male"],"BaseStats":{"Attack":270,"Defense":290,"MaxHealth":5500,"CombatClass":2550,"HasDerivedCombatClass":false,"CombatClassReferenceValue":0,"CombatClassFlatBonus":0,"ConstellationCombatClassBonus":0,"CombatClassReferenceScore":0,"CombatClassGrowthScore":0,"PierceBp":500,"ResistanceBp":0,"RegenerationBp":500,"CritChanceBp":500,"CritDamageBp":13000,"CritResistanceBp":0,"CritDefenseBp":3000,"RecoveryBp":14500,"BlockChanceBp":2500,"BlockPowerBp":2000,"LifeStealBp":0,"EvadeBp":0,"PerceptionBp":10000,"ControlBp":10000,"AvoidanceBp":10000,"ReflectDamageBp":0,"DamageOverTimeDealtBp":0,"DamageDealtBp":0,"AdditionalDamageDealtBp":0,"ShieldEfficiencyBp":0,"ElementalModifiers":[]},"StatGrowth":{"AttackBp":3035,"DefenseBp":3035,"HealthBp":3035,"CombatClassBp":0},"ArtifactLoadout":[],"Skills":[],"PassiveId":"fighter.ryo94.passive.source","PassiveSource":{"SourceType":"On-Field","Description":"Reflects
+    15% of damage taken.","Restriction":"Own","Provenance":"CharacterObject","Wording":null},"Passive":null,"HolyRelicSource":null,"ReviewNotes":[],"SourceTraits":[],"SourceStats":[],"UltimateTiers":[],"HasUltimateCardSettings":true,"UltimateCategory":0,"UltimateTargetScope":3,"UltimateDamageAnimation":{"HitCount":4,"Range":1,"Reaction":4,"ReactionTiming":0,"ResolvedHitCount":4},"StatsProvenance":0}'
+  studioBundleHash: studio-bundle-v1:13ce36d50e4c1ea8677703fbd26775a79307c1a8030902ab63fbfff4c21df071
+  studioAuthoringJson: '{"SchemaVersion":5,"Id":"studio.native.43a277f2fc4869b489688e67373e1f7c","Name":"Ryo
+    Sakazaki 94","SourceCharacterId":"fighter.ryo94","LegacyCharacter":null,"AuthoredCharacter":null,"OwnsOpeningGauge":false,"ReplacedNativeReactionIds":[],"NativeReactionOrder":[],"CompatibilityReasons":{},"Parameters":[],"Rules":[],"Conditions":[],"Actions":[],"Modules":[],"Resources":[],"Statuses":[],"Policies":[],"AbilityVariants":[],"AbilityOverrides":[],"Description":{"SchemaVersion":1,"Id":"description.default","OwnerId":"studio.native.43a277f2fc4869b489688e67373e1f7c","DefaultLocale":"en","Locales":[{"Locale":"en","ReviewState":"Draft","ReviewedTextHash":"","ReviewedGameplayHash":"","Blocks":[{"Id":"paragraph.main","Kind":0,"StyleId":"","Source":"Reflects
+    15% of damage taken.","MechanicIds":[],"HasFallback":true,"Branches":[],"DetachedSnippetOrigins":[]}]}],"Bindings":[]},"Presentation":{"Id":"presentation.default","ActorAssetGuid":null,"ActionClipGuid":null,"ReactionClipGuid":null,"DurationMilliseconds":1000}}'
+  studioLibraryJson: "{\"SchemaVersion\":1,\"Terms\":[{\"Id\":\"keyword.power-gauge\",\"Revision\":1,\"Category\":\"Resource\",\"GameplayDefinitionId\":\"\",\"StyleId\":\"style.keyword\",\"Names\":[{\"Locale\":\"en\",\"Text\":\"Power
+    Gauge\"},{\"Locale\":\"th\",\"Text\":\"\u0E40\u0E01\u0E08\u0E1E\u0E25\u0E31\u0E07\"}],\"Definitions\":[{\"Locale\":\"en\",\"Text\":\"Resource
+    used to activate an ultimate.\"},{\"Locale\":\"th\",\"Text\":\"\u0E17\u0E23\u0E31\u0E1E\u0E22\u0E32\u0E01\u0E23\u0E17\u0E35\u0E48\u0E43\u0E0A\u0E49\u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E2D\u0E2D\u0E01\u0E17\u0E48\u0E32\u0E44\u0E21\u0E49\u0E15\u0E32\u0E22\"}],\"Aliases\":[],\"Deprecated\":false,\"Tooltip\":null}],\"Styles\":[{\"Id\":\"style.keyword\",\"Revision\":1,\"Name\":\"Keyword\",\"Color\":\"#70D6FF\",\"Bold\":true,\"Italic\":false},{\"Id\":\"style.value\",\"Revision\":1,\"Name\":\"Bound
+    value\",\"Color\":\"#FFD580\",\"Bold\":true,\"Italic\":false}],\"Snippets\":[{\"Id\":\"snippet.opening-gauge\",\"Name\":\"\",\"Category\":\"Wording\",\"UsageNotes\":\"\",\"Revision\":1,\"Inputs\":[{\"Id\":\"amount\",\"Kind\":0},{\"Id\":\"resource\",\"Kind\":1}],\"Templates\":[{\"Locale\":\"en\",\"Text\":\"At
+    battle start, active allies gain {{value:$amount|integer}} {{term:$resource}}.\"},{\"Locale\":\"th\",\"Text\":\"\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E40\u0E23\u0E34\u0E48\u0E21\u0E15\u0E48\u0E2D\u0E2A\u0E39\u0E49
+    \u0E40\u0E1E\u0E34\u0E48\u0E21{{term:$resource}} {{value:$amount|integer}} \u0E08\u0E38\u0E14\u0E43\u0E2B\u0E49\u0E1E\u0E31\u0E19\u0E18\u0E21\u0E34\u0E15\u0E23\u0E17\u0E35\u0E48\u0E2D\u0E22\u0E39\u0E48\u0E43\u0E19\u0E2A\u0E19\u0E32\u0E21\u0E41\u0E25\u0E30\u0E22\u0E31\u0E07\u0E21\u0E35\u0E0A\u0E35\u0E27\u0E34\u0E15\"}]}]}"
   id: 1021
   fighterName: Ryo Sakazaki 94
   fighterPic: {fileID: 21300000, guid: 463efe8849cc21a48bc5471759486073, type: 3}
@@ -47,9 +63,9 @@ MonoBehaviour:
   fighterAwakening: 0
   fighterUltimateLevel: 0
   LevelGrowth:
-    AttackBp: 2135
-    DefenseBp: 2135
-    HealthBp: 2135
+    AttackBp: 3035
+    DefenseBp: 3035
+    HealthBp: 3035
   Classpower: 2550
   attack: 270
   defense: 290

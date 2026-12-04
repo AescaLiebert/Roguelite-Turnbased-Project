@@ -49,7 +49,7 @@ namespace FightingAllstar.Core.Combat
                         policy.CannotCrit = policy.CannotBlock = true;
                         policy.DamageCap = state.ElementalRules.ReactionDamageCap;
                         ElementalReactionRules.ApplyElementPolicy(policy, ElementId.Cryo, source, recipient, state.ElementalRules);
-                        ApplyCadenceReactionBonuses(policy, source, context);
+                        ApplyCadenceReactionBonuses(policy, source, context, contact);
                         var damage = DamageResolver.Resolve(new DamagePacket { BaseAmount = ElementalReactionRules.LevelDamage(source, state.ElementalRules),
                             CoefficientBp = contact.Decision.Reaction.AttackCoefficientBp, Policy = policy },
                             StatusSystem.GetEffectiveStats(source), StatusSystem.GetEffectiveStats(recipient),
@@ -95,7 +95,7 @@ namespace FightingAllstar.Core.Combat
             policy.CannotCrit = policy.CannotBlock = true;
             policy.DamageCap = state.ElementalRules.ReactionDamageCap;
             ElementalReactionRules.ApplyElementPolicy(policy, reaction.OutputElement, source, target, state.ElementalRules);
-            ApplyCadenceReactionBonuses(policy, source, context);
+            ApplyCadenceReactionBonuses(policy, source, context, contact);
             var damage = DamageResolver.Resolve(new DamagePacket {
                 BaseAmount = ElementalReactionRules.LevelDamage(source, state.ElementalRules),
                 CoefficientBp = reaction.AttackCoefficientBp, Policy = policy },
@@ -157,6 +157,8 @@ namespace FightingAllstar.Core.Combat
                     queue.Enqueue(neighbor);
                     var spread = new ElementalContactCommit { Target = neighbor, SourceAttack = contact.SourceAttack,
                         ParentEventId = contact.ParentEventId, HitIndex = contact.HitIndex, HitCount = contact.HitCount,
+                        CombinedDotDamageDealtSnapshotBp = contact.CombinedDotDamageDealtSnapshotBp,
+                        DotDamageSnapshotCaptured = contact.DotDamageSnapshotCaptured,
                         Decision = new ElementalReactionDecision { IncomingElement = ElementId.Electro,
                             Reaction = new ElementalReactionDefinition { Id = ElementalReactionId.ElectroCharged,
                                 ExistingElement = ElementId.Hydro, IncomingElement = ElementId.Electro, PreserveFuel = true } } };
@@ -192,7 +194,8 @@ namespace FightingAllstar.Core.Combat
                     FixedAmount = recipeId == "status.reaction.charged" ? ElementalReactionRules.LevelDamage(source, state.ElementalRules) : 0,
                     SourceDefense = sourceStats.Defense, SourceMaxHealth = sourceStats.MaxHealth, SourceStats = sourceStats,
                     TriggeringHealthDamage = contact.HealthDamage },
-                skipNextDurationClock: target.Side == state.ActingSide);
+                skipNextDurationClock: recipe.DurationClock == StatusDurationClock.TargetTurnEnd && target.Side == state.ActingSide ||
+                    recipe.DurationClock == StatusDurationClock.SourceTurnEnd && source.Side == state.ActingSide);
             if (!result.Accepted)
             {
                 if (recipeId == "status.debuff.freeze")
@@ -224,9 +227,13 @@ namespace FightingAllstar.Core.Combat
             var instanceId = "reaction:" + order;
             var fixedDamage = reaction == ElementalReactionId.ElectroCharged
                 ? ElementalReactionRules.LevelDamage(source, state.ElementalRules) : 0;
+            var dotDamageDealtSnapshotBp = reaction == ElementalReactionId.ElectroCharged &&
+                contact?.DotDamageSnapshotCaptured == true
+                ? (int)Math.Max(int.MinValue, Math.Min(int.MaxValue, contact.CombinedDotDamageDealtSnapshotBp)) : -1;
             if (!target.ElementStatuses.ApplyReaction(reaction, source.Id, instanceId,
                 contact?.SourceAttack ?? StatusSystem.GetEffectiveStats(source).Attack, fixedDamage,
-                skipNextDurationClock: target.Side == state.ActingSide)) return false;
+                skipNextDurationClock: target.Side == state.ActingSide,
+                dotDamageDealtSnapshotBp: dotDamageDealtSnapshotBp)) return false;
 
             if (contact?.ReactionEventId > 0)
             {

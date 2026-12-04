@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using FightingAllstar.Core.Content;
 using FightingAllstar.Core.Studio;
+using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine.UIElements;
 
@@ -181,6 +182,15 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
         { var f = new Toggle(label) { value = value }; f.RegisterValueChangedCallback(e => Edit("Edit " + label, () => setter(e.newValue), rebuild)); p.Add(f); }
         private void EnumControl(VisualElement p, string label, Enum value, Action<Enum> setter, bool rebuild = false)
         {
+            if (value is StatId stat)
+            {
+                var stats = Enum.GetValues(typeof(StatId)).Cast<StatId>().ToList();
+                var field = new PopupField<StatId>(label, stats, stat,
+                    item => item == StatId.DamageOverTimeDealt ? "DOT Dealt" : ObjectNames.NicifyVariableName(item.ToString()),
+                    item => item == StatId.DamageOverTimeDealt ? "DOT Dealt" : ObjectNames.NicifyVariableName(item.ToString()));
+                field.RegisterValueChangedCallback(e => Edit("Edit " + label, () => setter(e.newValue), rebuild));
+                p.Add(field); return;
+            }
             if (value is ModifierTarget target)
             {
                 var targets = Enum.GetValues(typeof(ModifierTarget)).Cast<ModifierTarget>().ToList();
@@ -190,6 +200,32 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 p.Add(field); return;
             }
             var f = new EnumField(label, value); f.RegisterValueChangedCallback(e => Edit("Edit " + label, () => setter(e.newValue), rebuild)); p.Add(f);
+        }
+
+        private void DamageFamilyControl(VisualElement parent, DamageFamily family, DotType dotType,
+            Action<DamageFamily, DotType> setter)
+        {
+            var choices = Enum.GetValues(typeof(DamageFamily)).Cast<DamageFamily>()
+                .Where(value => value != DamageFamily.DamageOverTime)
+                .Select(value => (Family: value, Type: DotType.None)).ToList();
+            choices.AddRange(Enum.GetValues(typeof(DotType)).Cast<DotType>().Where(type => type != DotType.None)
+                .Select(type => (Family: DamageFamily.DamageOverTime, Type: type)));
+            var current = (Family: family, Type: family == DamageFamily.DamageOverTime ? dotType : DotType.None);
+            if (!choices.Contains(current)) choices.Add(current);
+            string Label((DamageFamily Family, DotType Type) value) => value.Family == DamageFamily.DamageOverTime
+                ? value.Type == DotType.None ? "DOT (choose a type)" : "DOT · " + StandardDotRules.Name(value.Type)
+                : ObjectNames.NicifyVariableName(value.Family.ToString());
+            var field = new PopupField<(DamageFamily Family, DotType Type)>("Damage family", choices, current, Label, Label);
+            field.RegisterValueChangedCallback(e =>
+            {
+                if (e.newValue.Family == DamageFamily.DamageOverTime && e.newValue.Type == DotType.None)
+                {
+                    field.SetValueWithoutNotify(e.previousValue);
+                    return;
+                }
+                Edit("Edit damage family", () => setter(e.newValue.Family, e.newValue.Type), true);
+            });
+            parent.Add(field);
         }
         private void ChoiceControl(VisualElement p, string label, List<string> choices, string value, Action<string> setter, bool rebuild = false)
         {

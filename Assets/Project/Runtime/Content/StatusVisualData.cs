@@ -38,6 +38,8 @@ namespace FightingAllstar.Presentation.Combat
 
         [TextArea]
         [SerializeField] private string description;
+        [SerializeField, Tooltip("Describe the applied status recipe, including tier-specific values.")]
+        private bool useRecipeDescription;
 
         public string Id => id;
         public string DisplayName => string.IsNullOrEmpty(displayName) ? id : displayName;
@@ -47,6 +49,7 @@ namespace FightingAllstar.Presentation.Combat
         public StatusPolarity Polarity => polarity;
         public string[] Keywords => keywords;
         public string Description => description;
+        public bool UseRecipeDescription => useRecipeDescription;
 
         // Static registry for fast lookup and decoupling presentation from hardcoded string checks
         private static readonly Dictionary<string, StatusVisualData> Registry = new Dictionary<string, StatusVisualData>(StringComparer.OrdinalIgnoreCase);

@@ -47,11 +47,12 @@ namespace FightingAllstar.Core.Studio
         {
             if (modifier == null) return "Missing modifier";
             var target = modifier.ResolvedTarget;
-            var label = target == ModifierTarget.Stat ? Words(modifier.ResolvedStat) :
+            var label = target == ModifierTarget.Stat ? (modifier.ResolvedStat == StatId.DamageOverTimeDealt ? "DOT Dealt" : Words(modifier.ResolvedStat)) :
                 target == ModifierTarget.StatBundle ? Words(modifier.ResolvedBundle) + " bundle" :
                 target == ModifierTarget.ElementalDamageDealt ? Words(modifier.ResolvedElement) + " damage dealt" :
                 target == ModifierTarget.ElementalResistance ? Words(modifier.ResolvedElement) + " resistance" :
                 target == ModifierTarget.EntityDamageDealt ? modifier.EntityDefinitionId + " damage dealt" :
+                target == ModifierTarget.DotTypeDamageDealt ? StandardDotRules.Name(modifier.ResolvedDotType) + " DOT Dealt" :
                 target == ModifierTarget.FamilyDamageDealt ? Words(modifier.ResolvedFamily) + " damage dealt" :
                 target == ModifierTarget.FamilyDamageReceived ? Words(modifier.ResolvedFamily) + " damage received" : ModifierTargetDisplay.Name(target);
             var flat = target == ModifierTarget.Stat && modifier.ResolvedOperation == ModifierOperation.Flat;

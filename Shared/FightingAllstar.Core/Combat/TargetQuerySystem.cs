@@ -89,7 +89,7 @@ namespace FightingAllstar.Core.Combat
             return (string.IsNullOrEmpty(filter.AttributeId) || fighter.Definition?.AttributeId == filter.AttributeId) &&
                 (string.IsNullOrEmpty(filter.SeriesId) || fighter.Definition?.SeriesId == filter.SeriesId) &&
                 (string.IsNullOrEmpty(filter.FamilyId) || fighter.Definition?.FamilyId == filter.FamilyId) &&
-                (string.IsNullOrEmpty(filter.TraitId) || fighter.Definition?.TraitIds?.Contains(filter.TraitId) == true);
+                (string.IsNullOrEmpty(filter.TraitId) || fighter.HasTrait(filter.TraitId));
         }
 
         private static bool InScope(FighterState fighter, EffectTargetScope scope, CardEffectContext context, FighterState anchor)

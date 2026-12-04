@@ -60,15 +60,6 @@ namespace FightingAllstar.Presentation.Content
             if (character.Skill1 == null || character.Skill2 == null || character.Ultimate == null)
                 throw new InvalidOperationException(character.DefinitionId + " must reference Skill 1, Skill 2, and Ultimate ScriptableObjects.");
 
-            var stats = new StatBlock
-            {
-                Attack = Mathf.RoundToInt(character.attack),
-                Defense = Mathf.RoundToInt(character.defense),
-                MaxHealth = Mathf.RoundToInt(character.health),
-                CombatClass = Mathf.RoundToInt(character.Classpower)
-            };
-            CopySecondaryStats(character.SecondaryStats, stats);
-
             var passive = character.GetPassiveDefinition();
             if (passive == null || string.IsNullOrWhiteSpace(passive.Id))
                 throw new InvalidOperationException(character.DefinitionId + " has no PassiveDefinitionSO assigned.");
@@ -88,7 +79,7 @@ namespace FightingAllstar.Presentation.Content
                 SeriesId = character.SeriesId,
                 AttributeId = "attribute." + character.FighterAttribute.ToString().ToLowerInvariant(),
                 RarityId = "rarity." + character.FighterRarity.ToString().ToLowerInvariant(),
-                BaseStats = stats,
+                BaseStats = ReadNativeBaseStats(character),
                 StatGrowth = character.LevelGrowth?.Clone() ?? new CharacterStatGrowth(),
                 PassiveId = passive.Id,
                 PassiveSource = new PassiveSourceDefinition
@@ -262,6 +253,19 @@ namespace FightingAllstar.Presentation.Content
                     if (step?.Effect?.Kind == EffectKind.Damage && step.Effect.Attack != null)
                         return step.Effect.Attack.Clone();
             return null;
+        }
+
+        public static StatBlock ReadNativeBaseStats(CharacterObject character)
+        {
+            var stats = new StatBlock
+            {
+                Attack = Mathf.RoundToInt(character.attack),
+                Defense = Mathf.RoundToInt(character.defense),
+                MaxHealth = Mathf.RoundToInt(character.health),
+                CombatClass = Mathf.RoundToInt(character.Classpower)
+            };
+            CopySecondaryStats(character.SecondaryStats, stats);
+            return stats;
         }
 
         private static void CopySecondaryStats(CharacterSecondaryStats source, StatBlock target)

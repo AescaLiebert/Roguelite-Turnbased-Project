@@ -401,23 +401,7 @@ namespace FightingAllstar.Presentation.Combat
         {
             var r = status.Recipe;
             if (r == null) return "Active combat effect.";
-            var parts = new System.Collections.Generic.List<string>();
-            foreach (var m in r.Modifiers)
-            {
-                var amount = m.ScaleByStatusPotency ? (long)status.PotencyBp * m.PotencyCoefficientBp / 10000 : m.Amount;
-                if (r.Stacking == StatusStackingPolicy.AddStacks && m.Operation != ModifierOperation.Multiplier) amount *= Math.Max(1, status.StackCount);
-                parts.Add(CombatDetailFormatter.DescribeModifier(m,amount));
-            }
-            if (r.ElementalModifiers != null) foreach (var modifier in r.ElementalModifiers)
-            {
-                if (modifier == null) continue;
-                if (modifier.DamageDealtBp != 0)
-                    parts.Add((modifier.DamageDealtBp > 0 ? "Increases " : "Decreases ") + modifier.Element + " damage dealt by " +
-                        (Math.Abs((long)modifier.DamageDealtBp) / 100d).ToString("0.##") + "%." );
-                if (modifier.ResistanceBp != 0)
-                    parts.Add((modifier.ResistanceBp < 0 ? "Increases " : "Decreases ") + modifier.Element + " damage taken by " +
-                        (Math.Abs((long)modifier.ResistanceBp) / 100d).ToString("0.##") + "%." );
-            }
+            var parts = new System.Collections.Generic.List<string>(CombatDetailFormatter.DescribeStatusModifiers(r, status.PotencyBp, status.StackCount));
             if (r.PeriodicDamage != null && (r.Behavior & StatusBehavior.DamageOverTime) != 0)
                 parts.Add("Deals " + (r.PeriodicDamage.Scaling == StatusSnapshotScaling.Fixed ? r.PeriodicDamage.FixedAmount.ToString() :
                     (r.PeriodicDamage.CoefficientBp / 100d).ToString("0.##") + "% of " + Label(r.PeriodicDamage.Scaling.ToString())) +

@@ -12,6 +12,7 @@ internal static partial class BattlePlaybackChecks
     private static void DeckFeedbackQueueChecks()
     {
         DisabledCardCheckpointChecks();
+        EnemyPlayRealignmentChecks();
         foreach (var side in new[] { TeamSide.Player, TeamSide.Opponent })
         {
             var state = Create(3101, side);
@@ -124,6 +125,53 @@ internal static partial class BattlePlaybackChecks
                 "Playback must cancel the pending queue when battle completes.");
         }
         Console.WriteLine("PASS: shared player/enemy frozen queue, mid-turn stun, removed queued cards, event isolation and queue replay.");
+    }
+
+    private static void EnemyPlayRealignmentChecks()
+    {
+        var state = Create(3104, TeamSide.Opponent);
+        var team = state.Opponent;
+        var mergeOwner = team.Fighters[0];
+        var separatorOwner = team.Fighters[1];
+        var target = state.Player.Fighters[0];
+        mergeOwner.PowerGauge = separatorOwner.PowerGauge = 0;
+        mergeOwner.PowerGaugeRemainderBp = separatorOwner.PowerGaugeRemainderBp = 0;
+        state.ActionBudget = 2;
+        team.Hand.Clear();
+        team.Hand.Add(QueueCardFixture("realign-r2", mergeOwner, 1, 2));
+        team.Hand.Add(QueueCardFixture("realign-r1-left", mergeOwner, 1));
+        team.Hand.Add(QueueCardFixture("realign-separator", separatorOwner, 1));
+        team.Hand.Add(QueueCardFixture("realign-r1-right", mergeOwner, 1));
+        team.Hand.Add(QueueCardFixture("realign-tail", separatorOwner, 2));
+
+        var draft = new PlanDraft(state);
+        Check(draft.QueuePlay("realign-separator", target.Id, out var error), error);
+        Check(draft.Preview.Hand.Select(card => (card.Id, card.Rank)).SequenceEqual(
+            new[] { ("realign-r2", 3), ("realign-tail", 1) }), "Draft realignment must settle the chained survivor and tail in order.");
+        Check(draft.QueuePlay("realign-r2", target.Id, out error), error);
+        Check(BattleEngine.TryResolvePlan(state, draft.BuildPlan("realign-chain"), out var next, out error), error);
+
+        var events = next.Events.Skip(state.Events.Count).ToList();
+        var merges = events.Where(item => item.Kind == BattleEventKind.CardsMerged && item.SourceId == mergeOwner.Id).ToList();
+        Check(merges.Select(item => (item.CardId, item.ConsumedCardId, item.Amount)).SequenceEqual(new[] {
+            ("realign-r1-left", "realign-r1-right", 2), ("realign-r2", "realign-r1-left", 3) }),
+            "Authority must record the chain in collision order with stable survivor IDs.");
+        Check(merges.All(item => item.Clone().HandRealignActionId == "realign-separator"),
+            "Both merge facts must retain the consumed card's action ID in playback.");
+        var played = events.Where(item => item.Kind == BattleEventKind.CardPlayed).ToList();
+        Check(played.Count == 2 && played[1].CardId == "realign-r2" && played[1].Card.Rank == 3 &&
+            played[0].Id < merges[0].Id && merges[1].Id < played[1].Id,
+            "The same committed queue must play the upgraded survivor after the chain.");
+        var actionEvents = events.TakeWhile(item => item.Kind != BattleEventKind.TurnEnded).ToList();
+        Check(actionEvents.All(item => item.Kind != BattleEventKind.CardDrawn),
+            "Enemy realignment must not trigger an immediate draw.");
+
+        var display = state.Clone();
+        foreach (var item in actionEvents) BattlePlaybackState.Apply(display, item);
+        Check(display.Opponent.FindFighter(mergeOwner.Id).PowerGauge == 3 &&
+            display.Opponent.FindFighter(separatorOwner.Id).PowerGauge == 1, "Realignment must preserve the existing play and merge PG.");
+        foreach (var item in events.Skip(actionEvents.Count)) BattlePlaybackState.Apply(display, item);
+        EqualDisplay(display, next);
     }
 
     private static void DisabledCardCheckpointChecks()

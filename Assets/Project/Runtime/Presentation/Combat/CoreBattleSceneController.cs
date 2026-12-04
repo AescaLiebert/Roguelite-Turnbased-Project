@@ -154,7 +154,6 @@ namespace FightingAllstar.Presentation.Combat
             ulong seed = 0;
             var hasEncounter = _battleLab ? true : _trainingMode ? TrainingContext.TryCreateEncounter(out encounter, out seed) :
                 LocalEncounterContext.TryConsumeEncounter(out encounter, out seed);
-            if (_battleLab) { encounter = null; seed = BattleLabContext.Seed; }
             if (!hasEncounter)
             {
                 Debug.LogWarning("No battle encounter is pending. Open Gacha, set CharacterLoadOut, then enter a Dungeon.", this);
@@ -164,17 +163,19 @@ namespace FightingAllstar.Presentation.Combat
 
             try
             {
-                var labInitial = _battleLab ? FightingAllstar.Core.Studio.BattleLabSimulation.Create(BattleLabContext.Snapshot, out encounter) : null;
+                var labInitial = _battleLab ? BattleLabContext.CreateBattle(out encounter) : null;
                 EnsureFighterAttributes(encounter);
-                var playerCC = encounter.PlayerTeam.Sum(fighter => fighter.Stats == null ? 0 : fighter.Stats.CombatClass);
-                var opponentCC = encounter.EnemyTeam.Sum(fighter => fighter.Stats == null ? 0 : fighter.Stats.CombatClass);
+                var playerCC = DungeonEnemyFactory.TeamCombatClass(encounter.PlayerTeam);
+                var opponentCC = DungeonEnemyFactory.TeamCombatClass(encounter.EnemyTeam);
                 var playerFirst = _battleLab ? labInitial.ActingSide == TeamSide.Player : _trainingMode || playerCC >= opponentCC;
                 var firstSide = playerFirst ? TeamSide.Player : TeamSide.Opponent;
                 var initialState = labInitial ?? (_trainingMode || LocalEncounterContext.IsPreview
                     ? RunBattleBridge.CreateLocalBattle(encounter, seed, firstSide, training: _trainingMode,
                         mode: _trainingMode ? TrainingContext.PassiveMode : BattleModeMask.PvE)
                     : RunBattleBridge.CreateLocalBattle(encounter, firstSide));
-                _session = new LocalBattleSession(initialState, passiveOpponent: _battleLab && _trainingMode);
+                var expertOpponent = DungeonDifficulty.Level(encounter.DifficultyBonusPercent) >= 4;
+                _session = new LocalBattleSession(initialState, passiveOpponent: _battleLab && _trainingMode,
+                    expertOpponent: expertOpponent);
                 // LocalBattleSession may already have resolved an enemy-first turn. Display the opening state first.
                 _snapshot = initialState.Clone();
                 _displayState = BattlePlaybackState.BeforeOpeningDeal(initialState);
@@ -205,7 +206,7 @@ namespace FightingAllstar.Presentation.Combat
             if (target != null) target.SetActive(true);
         }
 
-        private void PlayOpeningSequence(int playerCC, int opponentCC, bool playerFirst, EncounterProjection encounter)
+        private void PlayOpeningSequence(long playerCC, long opponentCC, bool playerFirst, EncounterProjection encounter)
         {
             var openingPresenter = FindFirstObjectByType<BattleOpeningPresenter>(FindObjectsInactive.Include);
             openingPresenter?.HideCoreIntro();
@@ -216,7 +217,7 @@ namespace FightingAllstar.Presentation.Combat
         private static Sprite LoadOpeningIcon(IReadOnlyList<EncounterFighterSnapshot> team)
         {
             if (team == null || team.Count == 0) return null;
-            var first = team.OrderBy(fighter => fighter.FormationSlot).First();
+            var first = team.OrderBy(fighter => fighter.IsReserve).ThenBy(fighter => fighter.FormationSlot).First();
             return LoadCharacter(first.DefinitionId)?.FighterIcon;
         }
 
@@ -361,7 +362,7 @@ namespace FightingAllstar.Presentation.Combat
             if (_openingSequenceComplete && !_isPlayingEvents && !_isAnimatingCards)
             {
                 _snapshot = _session.GetSnapshot();
-                _displayState = _snapshot.Clone();
+                _displayState = _draft?.GetPreviewSnapshot() ?? _snapshot.Clone();
             }
             RefreshWorldViews();
             SyncUltimateReady();
@@ -600,7 +601,6 @@ namespace FightingAllstar.Presentation.Combat
                 return;
             }
             ScreenMotion.Remove(_allyPicker); _allyPicker = null;
-            var before = _draft.Preview.Clone();
             var target = card.TargetScope == EffectTargetScope.SelectedAlly ? _snapshot.Player.FindFighter(allyId) :
                 card.TargetScope == EffectTargetScope.Self || card.TargetScope == EffectTargetScope.AllAllies ?
                     _snapshot.Player.FindFighter(card.OwnerFighterId) :
@@ -620,7 +620,7 @@ namespace FightingAllstar.Presentation.Combat
             }
             _tooltipCardId = null;
             _draftCards.Add(_draft.LastEvents[0].Card.Clone());
-            StartCoroutine(AnimateDraft(before, _draft.LastEvents.Select(e => e.Clone()).ToList()));
+            StartCoroutine(AnimateDraft(_draft.LastEvents.Select(e => e.Clone()).ToList()));
         }
 
         private void SelectTarget(string targetId)
@@ -755,6 +755,7 @@ namespace FightingAllstar.Presentation.Combat
             _allyPicker?.RemoveFromHierarchy(); _allyPicker = null;
             _draft?.Reset();
             _draftCards.Clear();
+            _passiveActivationActionsPresented.Clear();
             _tooltipCardId = null;
             Debug.Log("Action field reset.", this);
             RefreshView();
@@ -778,12 +779,8 @@ namespace FightingAllstar.Presentation.Combat
             }
 
             var events = _session.GetEventsAfter(previousEventId);
-            _displayState = _snapshot.Clone();
-            if (_draft != null)
-            {
-                _displayState.Player.Hand = _draft.Preview.Hand.Select(c => c.Clone()).ToList();
-            }
-            _suppressDraftCardPlayback = true;
+            _suppressDraftCardPlayback = _draft != null && _draftCards.Count > 0;
+            _displayState = _suppressDraftCardPlayback ? _draft.GetPreviewSnapshot() : _snapshot.Clone();
             _draft = null;
             _draftCards.Clear();
             _tooltipCardId = null;
@@ -797,6 +794,7 @@ namespace FightingAllstar.Presentation.Combat
             _allyPicker?.RemoveFromHierarchy();
             _allyPicker = null;
             _isPlayingEvents = true;
+            _beforeActionWindow = false;
             SetControls(false);
             _passiveActivationActionsPresented.Clear();
             UpdateTargetVisual();
@@ -805,6 +803,21 @@ namespace FightingAllstar.Presentation.Combat
             for (var index = 0; index < events.Count; index++)
             {
                 var item = events[index];
+                if (item.ResolvedInDraft && (_suppressDraftCardPlayback || _presentedEnemyDraft))
+                {
+                    RecordLabPresented(item);
+                    continue;
+                }
+                if (item.Kind == BattleEventKind.ActionTiming)
+                {
+                    _beforeActionWindow = item.Timing == CardEffectTiming.BeforeAction;
+                    if (_beforeActionWindow)
+                    {
+                        _hitWindow = false;
+                        RecordLabPresented(item);
+                        continue;
+                    }
+                }
                 if (item.Kind == BattleEventKind.CardPlayed || item.Kind == BattleEventKind.CounterStarted)
                 {
                     _actionFramingReaction = SnapshotActionReaction(events, index);
@@ -817,16 +830,19 @@ namespace FightingAllstar.Presentation.Combat
                 {
                     var batch = new List<BattleEvent> { item };
                     while (index + 1 < events.Count && ImpactPresentationRules.IsImpactMember(events[index + 1]) &&
-                        (item.ImpactBatchId == 0 || events[index + 1].ImpactBatchId == 0 || events[index + 1].ImpactBatchId == item.ImpactBatchId))
+                        ImpactPresentationRules.SharesImpactBatch(item, events[index + 1]))
                         batch.Add(events[++index]);
-                    yield return PresentFeedbackBatch(batch);
+                    if (_beforeActionWindow) PresentBeforeActionFeedback(batch);
+                    else yield return PresentFeedbackBatch(batch);
                     foreach (var presented in batch) RecordLabPresented(presented);
                     continue;
                 }
 
-                yield return PresentEvent(item);
+                if (_beforeActionWindow) PresentBeforeActionEvent(item);
+                else yield return PresentEvent(item);
                 RecordLabPresented(item);
             }
+            _beforeActionWindow = false;
             yield return FinishActionVisual();
             yield return _stage.Turn(TeamSide.Player);
             _openingSequenceComplete = true;
@@ -885,27 +901,12 @@ namespace FightingAllstar.Presentation.Combat
                 if (visible) PositionView(fighter, view);
                 if (_fighterBillboards.TryGetValue(fighter.Id, out var billboard) && billboard != null)
                 {
-                    var isPlayerDraft = fighter.Side == TeamSide.Player && _draft != null && !_isPlayingEvents;
-                    var trueFighter = isPlayerDraft ? _snapshot.Player.FindFighter(fighter.Id) : null;
-                    var truePG = trueFighter?.PowerGauge ?? fighter.PowerGauge;
-                    var draftPG = isPlayerDraft ? (_draft.Preview.FindFighter(fighter.Id)?.PowerGauge ?? truePG) : truePG;
-
                     billboard.gameObject.SetActive(visible && _hudRevealed);
                     billboard.SetCoreHealth(fighter.Health, StatusSystem.GetEffectiveStats(fighter).MaxHealth);
                     billboard.SetArtifactState(fighter);
                     billboard.SetPowerGaugeVisible(!fighter.PowerGaugeDisabled);
                     billboard.SetShield(fighter.Shield, StatusSystem.GetEffectiveStats(fighter).MaxHealth);
-                    if (isPlayerDraft)
-                    {
-                        billboard.SetPowerGauge(truePG, draftPG);
-                    }
-                    else
-                    {
-                        billboard.SetPowerGauge(fighter.PowerGauge);
-                    }
-                    billboard.SetPowerGaugeRemainder(isPlayerDraft
-                        ? (_draft.Preview.FindFighter(fighter.Id)?.PowerGaugeRemainderBp ?? fighter.PowerGaugeRemainderBp)
-                        : fighter.PowerGaugeRemainderBp);
+                    ShowPowerGauge(billboard, fighter);
                     billboard.SetStatuses(CoreFighterHud.DisplayStatuses(fighter));
                     billboard.SetElementStatuses(fighter.ElementStatuses.Instances, fighter.ElementStatuses.ReactionStatuses);
                 }
@@ -1264,7 +1265,6 @@ namespace FightingAllstar.Presentation.Combat
         {
             if (!CanPlan) return;
             if (_draft == null) _draft = new PlanDraft(_snapshot);
-            var before = _draft.Preview.Clone();
             if (!_draft.QueueMove(cardId, destination, out var error))
             {
                 Debug.LogWarning(error, this);
@@ -1272,7 +1272,7 @@ namespace FightingAllstar.Presentation.Combat
             }
             _tooltipCardId = null;
             _draftCards.Add(null);
-            StartCoroutine(AnimateDraft(before, _draft.LastEvents.Select(e => e.Clone()).ToList()));
+            StartCoroutine(AnimateDraft(_draft.LastEvents.Select(e => e.Clone()).ToList()));
         }
 
         private static Sprite GetCardIcon(CardState card, FighterState owner)

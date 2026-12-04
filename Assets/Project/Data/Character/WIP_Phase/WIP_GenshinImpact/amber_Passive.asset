@@ -30,6 +30,7 @@ MonoBehaviour:
       AfterAttackStatusRecipeId: 
       RequiresElementalTeam: 0
       AttackCadence: 0
+      CadenceTrigger: 0
       CadenceDamageBp: 0
       CadenceDotBp: 0
     Id: fighter.amber.passive.source
@@ -37,4 +38,4 @@ MonoBehaviour:
     Reactions: []
     Triggers: []
   studioSchema: 1
-  studioDefinitionJson: '{"Policies":[],"Support":{"Presence":1,"ExplosionMultiplierBp":20000,"SwirlStrengthBp":0,"SwirlPresence":2,"OpeningTeamGauge":0,"DamageHealLowestAllyBp":0,"BonusAgainstRecipeId":"","BonusCritChanceBp":0,"BonusDamageBp":0,"AttackerGaugeAgainstRecipeId":"","AttackerGaugeGainBp":0,"AfterAttackStatusRecipeId":"","RequiresElementalTeam":false,"AttackCadence":0,"CadenceDamageBp":0,"CadenceDotBp":0,"IsConfigured":true},"Id":"fighter.amber.passive.source","Auras":[],"Reactions":[],"Triggers":[]}'
+  studioDefinitionJson: '{"Policies":[],"Support":{"Presence":1,"ExplosionMultiplierBp":20000,"SwirlStrengthBp":0,"SwirlPresence":2,"OpeningTeamGauge":0,"DamageHealLowestAllyBp":0,"BonusAgainstRecipeId":"","BonusCritChanceBp":0,"BonusDamageBp":0,"AttackerGaugeAgainstRecipeId":"","AttackerGaugeGainBp":0,"AfterAttackStatusRecipeId":"","RequiresElementalTeam":false,"AttackCadence":0,"CadenceTrigger":0,"CadenceDamageBp":0,"CadenceDotBp":0,"IsConfigured":true},"Id":"fighter.amber.passive.source","Auras":[],"Reactions":[],"Triggers":[]}'

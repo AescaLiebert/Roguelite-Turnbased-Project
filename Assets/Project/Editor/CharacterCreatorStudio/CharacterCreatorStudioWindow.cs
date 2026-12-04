@@ -94,6 +94,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             rootVisualElement.UnregisterCallback<KeyDownEvent>(OnStudioKeyDown, TrickleDown.TrickleDown);
             rootVisualElement.RegisterCallback<KeyDownEvent>(OnStudioKeyDown, TrickleDown.TrickleDown);
             Bind("studio-collapse-evidence", ToggleExecutionEvidence);
+            Bind("studio-tab-stats", () => ShowWorkspace(_page == "stats" ? _statTableReturnPage : "stats"));
             Bind("studio-save", SaveDraft);
             Bind("studio-undo", Undo.PerformUndo);
             Bind("studio-redo", Undo.PerformRedo);
@@ -121,11 +122,12 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 if (_draft == null)
                 {
                     var path = string.IsNullOrEmpty(_nativeCharacterPath) ? EditorPrefs.GetString(PreferenceKey + ".character", "") : _nativeCharacterPath;
-                    var source = AssetDatabase.LoadAssetAtPath<CharacterObject>(path) ?? CharacterObjectRegistrySO.LoadAll().First(c => c != null);
-                    _draft = StudioProductionBridge.OpenSource(source);
+                    var source = AssetDatabase.LoadAssetAtPath<CharacterObject>(path) ?? CharacterObjectRegistrySO.LoadAll().FirstOrDefault(c => c != null);
+                    if (source != null) _draft = StudioProductionBridge.OpenSource(source);
                 }
                 ReadDraft(); Rebuild();
-                SetStatus("Edit the CharacterObject and its four native data assets from the kit outline. Use Save character or Ctrl+S to save; unsaved edits stay in memory.");
+                SetStatus(_page == "stats" ? StatTableStatus :
+                    "Edit the CharacterObject and its four native data assets from the kit outline. Use Save character or Ctrl+S to save; unsaved edits stay in memory.");
             });
         }
 
@@ -179,7 +181,9 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
         public void ShowWorkspace(string page)
         {
             if (!Workspaces.Contains(page)) throw new ArgumentException("Unknown Studio workspace.");
+            if (page == "stats" && _page != "stats") _statTableReturnPage = _page;
             _page = page; Rebuild();
+            if (page == "stats") SetStatus(StatTableStatus);
             ResetWorkspaceScroll();
         }
 
@@ -228,7 +232,8 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             if (evt == null || evt.keyCode != KeyCode.S || !evt.actionKey) return;
             rootVisualElement.focusController?.IgnoreEvent(evt);
             evt.StopImmediatePropagation();
-            SaveDraft();
+            if (_page == "stats") Guard(SaveStatTableEdits);
+            else SaveDraft();
         }
 
         private void Edit(string label, Action change, bool rebuild = false)
@@ -255,6 +260,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
         {
             if (_host == null) return;
             _sourcePicker?.SetValueWithoutNotify(_draft?.SourceCharacter);
+            if (ShowStatTable()) return;
             DisposePreviews();
             _kitAbilityPreviewRefresh = null;
             _sourceField = null;
@@ -483,7 +489,9 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
         {
             if (state != PlayModeStateChange.EnteredEditMode && state != PlayModeStateChange.EnteredPlayMode) return;
             EditorApplication.delayCall += () => {
-                if (this == null || _draft != null || string.IsNullOrEmpty(_nativeCharacterPath)) return;
+                if (this == null) return;
+                if (_draft != null) { if (_page == "lab" || _page == "stats") Rebuild(); return; }
+                if (string.IsNullOrEmpty(_nativeCharacterPath)) return;
                 var source = AssetDatabase.LoadAssetAtPath<CharacterObject>(_nativeCharacterPath); if (source == null) return;
                 var session = StudioProductionBridge.OpenSource(source);
                 LoadDraft(session); SetStatus("Native editing session reopened from saved assets. Unsaved changes from before the reload were discarded.");

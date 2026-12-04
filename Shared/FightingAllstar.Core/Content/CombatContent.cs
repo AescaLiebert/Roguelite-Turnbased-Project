@@ -4,6 +4,7 @@ using System.Collections.Generic;
 namespace FightingAllstar.Core.Content
 {
     public enum DamageFamily { Normal, True, Additional, DamageOverTime, Destructive, ElementalReaction, Spread }
+    public enum DotType { None, Bleed, Shock, Poison, FrostBite, Corrosion }
     public enum StatScaling { Attack, Defense, MaxHealth, Fixed, SpecificStat }
     public enum SourceProvenance { Supplied, Derived, Proposal, GeneratedStartingValue }
     public enum StatId
@@ -21,12 +22,13 @@ namespace FightingAllstar.Core.Content
     public enum ModifierOperation { Flat, PercentOfBase, PercentagePoints, Multiplier }
     // Keep the historical names and numeric IDs for authored Unity/JSON compatibility.
     // FlatDamageReduction now means percentage damage reduction, not flat subtraction.
-    public enum ModifierTarget { Stat, AnyDamageDealt, AnyDamageReceived, FamilyDamageDealt, FamilyDamageReceived, FinalDamageReduction, FlatDamageReduction, StatBundle, UltimateDamageDealt, AttributeAdvantageDamageDealt, ElementalDamageDealt, ElementalResistance, EntityDamageDealt, SingleTargetDamageDealt }
+    public enum ModifierTarget { Stat, AnyDamageDealt, AnyDamageReceived, FamilyDamageDealt, FamilyDamageReceived, FinalDamageReduction, FlatDamageReduction, StatBundle, UltimateDamageDealt, AttributeAdvantageDamageDealt, ElementalDamageDealt, ElementalResistance, EntityDamageDealt, SingleTargetDamageDealt, DotTypeDamageDealt }
     public static class ModifierTargetDisplay
     {
         public static string Name(ModifierTarget target) => target == ModifierTarget.FlatDamageReduction ? "Damage Reduction" :
             target == ModifierTarget.FinalDamageReduction ? "Actual Final Damage Reduction" :
             target == ModifierTarget.AttributeAdvantageDamageDealt ? "Damage Dealt with Attribute Advantage" :
+            target == ModifierTarget.DotTypeDamageDealt ? "Specific DOT Type Dealt" :
             System.Text.RegularExpressions.Regex.Replace(target.ToString(), "([a-z])([A-Z])", "$1 $2");
     }
     public enum StatBundleKind { None, AttackRelated, DefenseRelated, HpRelated, BasicStats, AllStats }
@@ -60,6 +62,7 @@ namespace FightingAllstar.Core.Content
         public int CombatClass;
         public bool HasDerivedCombatClass;
         public int CombatClassReferenceValue, CombatClassFlatBonus;
+        public int ConstellationCombatClassBonus;
         public long CombatClassReferenceScore, CombatClassGrowthScore;
         public int PierceBp;
         public int ResistanceBp;
@@ -272,6 +275,7 @@ namespace FightingAllstar.Core.Content
         public string Id;
         public EffectKind Kind = EffectKind.Damage;
         public DamageFamily Family;
+        public DotType DotType;
         public StatScaling Scaling;
         public StatId ScalingStat = StatId.Attack;
         public int Magnitude;
@@ -448,13 +452,19 @@ namespace FightingAllstar.Core.Content
         public int SerializedFamily = -1;
         public int SerializedOperation = -1;
         public int SerializedElement = -1;
+        public int SerializedDotType = -1;
+        public DotType DotType;
 
-        public ModifierTarget ResolvedTarget => SerializedTarget >= 0 ? (ModifierTarget)SerializedTarget : Target;
-        public StatId ResolvedStat => SerializedStat >= 0 ? (StatId)SerializedStat : Stat;
+        private ModifierTarget AuthoredTarget => SerializedTarget >= 0 ? (ModifierTarget)SerializedTarget : Target;
+        public bool IsLegacyDotDealt => AuthoredTarget == ModifierTarget.FamilyDamageDealt && ResolvedFamily == DamageFamily.DamageOverTime;
+        public ModifierTarget ResolvedTarget => IsLegacyDotDealt ? ModifierTarget.Stat : AuthoredTarget;
+        public StatId ResolvedStat => IsLegacyDotDealt ? StatId.DamageOverTimeDealt : SerializedStat >= 0 ? (StatId)SerializedStat : Stat;
         public StatBundleKind ResolvedBundle => SerializedBundle >= 0 ? (StatBundleKind)SerializedBundle : Bundle;
         public DamageFamily ResolvedFamily => SerializedFamily >= 0 ? (DamageFamily)SerializedFamily : Family;
-        public ModifierOperation ResolvedOperation => SerializedOperation >= 0 ? (ModifierOperation)SerializedOperation : Operation;
+        public ModifierOperation ResolvedOperation => IsLegacyDotDealt ? ModifierOperation.PercentagePoints :
+            SerializedOperation >= 0 ? (ModifierOperation)SerializedOperation : Operation;
         public ElementId ResolvedElement => SerializedElement >= 0 ? (ElementId)SerializedElement : Element;
+        public DotType ResolvedDotType => SerializedDotType >= 0 ? (DotType)SerializedDotType : DotType;
 
         public StatModifierDefinition Clone() => (StatModifierDefinition)MemberwiseClone();
     }
@@ -512,6 +522,7 @@ namespace FightingAllstar.Core.Content
     [Serializable]
     public sealed class PassiveDefinition
     {
+        public List<string> BattleTraitGrants = new List<string>();
         public List<CombatPolicyDefinition> Policies = new List<CombatPolicyDefinition>();
         public CombatSupportDefinition Support;
         public string Id;
@@ -521,6 +532,7 @@ namespace FightingAllstar.Core.Content
         public PassiveDefinition Clone()
         {
             var copy = new PassiveDefinition { Id = Id, Support = Support?.IsConfigured == true ? Support.Clone() : null };
+            if (BattleTraitGrants != null) copy.BattleTraitGrants.AddRange(BattleTraitGrants);
             if (Policies != null) foreach (var policy in Policies) copy.Policies.Add(policy?.Clone());
             if (Auras != null) foreach (var aura in Auras) copy.Auras.Add(aura?.Clone());
             if (Reactions != null) foreach (var reaction in Reactions) copy.Reactions.Add(reaction?.Clone());

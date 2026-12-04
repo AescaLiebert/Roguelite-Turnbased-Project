@@ -17,13 +17,23 @@ namespace FightingAllstar.Core.Content
     public static class CharacterProgression
     {
         public const int MaxLevel = 90, InitialCap = 10;
+        public const int MaxConstellationTier = 5, CombatClassPerConstellation = 400;
+        public static int ConstellationBonus(int tier) =>
+            Math.Max(0, Math.Min(MaxConstellationTier, tier)) * CombatClassPerConstellation;
+
+        public static bool CanEarnConstellationCrest(int tier, int pendingCrests) =>
+            (long)pendingCrests + tier < MaxConstellationTier;
+
 
         public static int NormalizeLevel(int level) => Math.Max(1, Math.Min(MaxLevel, level));
         // Missing caps in old saves migrate to the smallest legal cap containing their level.
         public static int NormalizeCap(int level, int cap) => Math.Max(((NormalizeLevel(level) + 9) / 10) * 10,
             Math.Max(InitialCap, Math.Min(MaxLevel, cap / 10 * 10)));
 
-        public static StatBlock StatsAtLevel(StatBlock basis, CharacterStatGrowth growth, int level)
+        public static StatBlock StatsAtLevel(StatBlock basis, CharacterStatGrowth growth, int level) =>
+            StatsAtLevel(basis, growth, level, 0);
+
+        public static StatBlock StatsAtLevel(StatBlock basis, CharacterStatGrowth growth, int level, int constellationTier)
         {
             if (basis == null) throw new ArgumentNullException(nameof(basis));
             var stats = basis.Clone();
@@ -37,6 +47,7 @@ namespace FightingAllstar.Core.Content
             maximum.Defense = Scale(basis.Defense, growth.DefenseBp, MaxLevel - 1);
             maximum.MaxHealth = Scale(basis.MaxHealth, growth.HealthBp, MaxLevel - 1);
             CombatClassRules.Calibrate(stats, basis, maximum);
+            CombatClassRules.ApplyConstellationBonus(stats, constellationTier);
             return stats;
         }
 

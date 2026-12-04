@@ -15,21 +15,40 @@ MonoBehaviour:
   definitionId: fighter.leona96
   runtimeReady: 1
   familyId: family.leona
-  seriesId: series.kof
+  seriesId: series.kof96
   role: Glass Attacker
+  mainPhase: 1
+  subPhase: 5
   traitIds:
   - trait.orochi
   - trait.Ikari
   - trait.series-kof
   - trait.women
-  passiveSourceDescription: 'Increases own LifeSteal by 25%
+  passiveSourceDescription: 'Increases the hero''s Lifesteal by 25%
 
 
-    Deals 40% more
-    damage to enemies below 35% HP'
+    Deals 40%
+    more damage to enemies below 35% HP.'
   passiveSourceType: 1
   passiveRestriction: 2
   passiveDefinition: {fileID: 11400000, guid: 94ebcad408bb87846807b68310d8443b, type: 2}
+  studioSchema: 1
+  studioMetadataJson: '{"CategoryId":1418,"MainPhase":1,"SubPhase":5,"SchemaVersion":1,"RuntimeReady":true,"Id":"fighter.leona96","SourceId":"fighter.leona96","SourceRecord":0,"DisplayName":"Leona
+    Heidern 96","FamilyId":"family.leona","Role":"Glass Attacker","SeriesId":"series.kof96","AttributeId":"attribute.green","RarityId":"rarity.ssr","TraitIds":["trait.orochi","trait.Ikari","trait.series-kof","trait.women"],"BaseStats":{"Attack":460,"Defense":320,"MaxHealth":5500,"CombatClass":4000,"HasDerivedCombatClass":false,"CombatClassReferenceValue":0,"CombatClassFlatBonus":0,"ConstellationCombatClassBonus":0,"CombatClassReferenceScore":0,"CombatClassGrowthScore":0,"PierceBp":2500,"ResistanceBp":2500,"RegenerationBp":2000,"CritChanceBp":2500,"CritDamageBp":16000,"CritResistanceBp":2500,"CritDefenseBp":2500,"RecoveryBp":10000,"BlockChanceBp":0,"BlockPowerBp":0,"LifeStealBp":1000,"EvadeBp":0,"PerceptionBp":10000,"ControlBp":10000,"AvoidanceBp":10000,"ReflectDamageBp":0,"DamageOverTimeDealtBp":0,"DamageDealtBp":0,"AdditionalDamageDealtBp":0,"ShieldEfficiencyBp":0,"ElementalModifiers":[]},"StatGrowth":{"AttackBp":2135,"DefenseBp":2135,"HealthBp":2135,"CombatClassBp":0},"ArtifactLoadout":[],"Skills":[],"PassiveId":"fighter.leona96.passive.source","PassiveSource":{"SourceType":"On-Field","Description":"Increases
+    the hero''s Lifesteal by 25%\n\nDeals 40% more damage to enemies below 35% HP.","Restriction":"Own","Provenance":"CharacterObject","Wording":null},"Passive":null,"HolyRelicSource":null,"ReviewNotes":[],"SourceTraits":[],"SourceStats":[],"UltimateTiers":[],"HasUltimateCardSettings":true,"UltimateCategory":0,"UltimateTargetScope":1,"UltimateDamageAnimation":{"HitCount":10,"Range":0,"Reaction":4,"ReactionTiming":0,"ResolvedHitCount":10},"StatsProvenance":0}'
+  studioBundleHash: studio-bundle-v1:381135cfeef1fce03b15aa60b3832e992591001160ff8e10d4872a1d369475f6
+  studioAuthoringJson: "{\"SchemaVersion\":5,\"Id\":\"studio.native.59b2b466618eee4478deec0de02d5715\",\"Name\":\"Leona
+    Heidern 96\",\"SourceCharacterId\":\"fighter.leona96\",\"LegacyCharacter\":null,\"AuthoredCharacter\":null,\"OwnsOpeningGauge\":false,\"ReplacedNativeReactionIds\":[],\"NativeReactionOrder\":[\"low-health-damage-bonus\",\"lowest-health-ultimate-bonus\",\"ultimate-kill-heal\"],\"CompatibilityReasons\":{\"low-health-damage-bonus\":\"Use
+    a living owner, tier 0\u20135, and a supported presence/mode.\",\"lowest-health-ultimate-bonus\":\"Use
+    a living owner, tier 0\u20135, and a supported presence/mode.\",\"ultimate-kill-heal\":\"Use
+    a living owner, tier 0\u20135, and a supported presence/mode.\"},\"Parameters\":[],\"Rules\":[],\"Conditions\":[],\"Actions\":[],\"Modules\":[],\"Resources\":[],\"Statuses\":[],\"Policies\":[],\"AbilityVariants\":[],\"AbilityOverrides\":[],\"Description\":{\"SchemaVersion\":1,\"Id\":\"description.default\",\"OwnerId\":\"studio.native.59b2b466618eee4478deec0de02d5715\",\"DefaultLocale\":\"en\",\"Locales\":[{\"Locale\":\"en\",\"ReviewState\":\"Draft\",\"ReviewedTextHash\":\"\",\"ReviewedGameplayHash\":\"\",\"Blocks\":[{\"Id\":\"paragraph.main\",\"Kind\":0,\"StyleId\":\"\",\"Source\":\"Increases
+    the hero's Lifesteal by 25%\\n\\nDeals 40% more damage to enemies below 35% HP.\",\"MechanicIds\":[],\"HasFallback\":true,\"Branches\":[],\"DetachedSnippetOrigins\":[]}]}],\"Bindings\":[]},\"Presentation\":{\"Id\":\"presentation.default\",\"ActorAssetGuid\":null,\"ActionClipGuid\":null,\"ReactionClipGuid\":null,\"DurationMilliseconds\":1000}}"
+  studioLibraryJson: "{\"SchemaVersion\":1,\"Terms\":[{\"Id\":\"keyword.power-gauge\",\"Revision\":1,\"Category\":\"Resource\",\"GameplayDefinitionId\":\"\",\"StyleId\":\"style.keyword\",\"Names\":[{\"Locale\":\"en\",\"Text\":\"Power
+    Gauge\"},{\"Locale\":\"th\",\"Text\":\"\u0E40\u0E01\u0E08\u0E1E\u0E25\u0E31\u0E07\"}],\"Definitions\":[{\"Locale\":\"en\",\"Text\":\"Resource
+    used to activate an ultimate.\"},{\"Locale\":\"th\",\"Text\":\"\u0E17\u0E23\u0E31\u0E1E\u0E22\u0E32\u0E01\u0E23\u0E17\u0E35\u0E48\u0E43\u0E0A\u0E49\u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E2D\u0E2D\u0E01\u0E17\u0E48\u0E32\u0E44\u0E21\u0E49\u0E15\u0E32\u0E22\"}],\"Aliases\":[],\"Deprecated\":false,\"Tooltip\":null}],\"Styles\":[{\"Id\":\"style.keyword\",\"Revision\":1,\"Name\":\"Keyword\",\"Color\":\"#70D6FF\",\"Bold\":true,\"Italic\":false},{\"Id\":\"style.value\",\"Revision\":1,\"Name\":\"Bound
+    value\",\"Color\":\"#FFD580\",\"Bold\":true,\"Italic\":false}],\"Snippets\":[{\"Id\":\"snippet.opening-gauge\",\"Name\":\"\",\"Category\":\"Wording\",\"UsageNotes\":\"\",\"Revision\":1,\"Inputs\":[{\"Id\":\"amount\",\"Kind\":0},{\"Id\":\"resource\",\"Kind\":1}],\"Templates\":[{\"Locale\":\"en\",\"Text\":\"At
+    battle start, active allies gain {{value:$amount|integer}} {{term:$resource}}.\"},{\"Locale\":\"th\",\"Text\":\"\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E40\u0E23\u0E34\u0E48\u0E21\u0E15\u0E48\u0E2D\u0E2A\u0E39\u0E49
+    \u0E40\u0E1E\u0E34\u0E48\u0E21{{term:$resource}} {{value:$amount|integer}} \u0E08\u0E38\u0E14\u0E43\u0E2B\u0E49\u0E1E\u0E31\u0E19\u0E18\u0E21\u0E34\u0E15\u0E23\u0E17\u0E35\u0E48\u0E2D\u0E22\u0E39\u0E48\u0E43\u0E19\u0E2A\u0E19\u0E32\u0E21\u0E41\u0E25\u0E30\u0E22\u0E31\u0E07\u0E21\u0E35\u0E0A\u0E35\u0E27\u0E34\u0E15\"}]}]}"
   id: 1418
   fighterName: Leona Heidern 96
   fighterPic: {fileID: 21300000, guid: 6bbb526a889f8ea4fa743890c3083af1, type: 3}
@@ -56,8 +75,8 @@ MonoBehaviour:
     DefenseBp: 2135
     HealthBp: 2135
   Classpower: 4000
-  attack: 560
-  defense: 290
+  attack: 460
+  defense: 320
   health: 5500
   SecondaryStats:
     PierceRate: 25

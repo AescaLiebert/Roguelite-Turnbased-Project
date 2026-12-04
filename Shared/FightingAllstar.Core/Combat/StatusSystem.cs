@@ -100,6 +100,7 @@ namespace FightingAllstar.Core.Combat
     public sealed class StatusTick
     {
         public ElementId Element;
+        public DotType DotType;
         public string StatusInstanceId;
         public string RecipeId;
         public string SourceFighterId;
@@ -365,7 +366,7 @@ namespace FightingAllstar.Core.Combat
                 if (amount <= 0 && !periodic.ConsumeOnTrigger) continue;
                 ticks.Add(new StatusTick { StatusInstanceId = instance.InstanceId, RecipeId = instance.RecipeId,
                     SourceFighterId = instance.SourceFighterId, TargetFighterId = instance.TargetFighterId,
-                    Family = periodic.Family, Element = periodic.Element,
+                    Family = periodic.Family, Element = periodic.Element, DotType = StandardDotRules.TypeFor(instance.Recipe),
                     Amount = (int)Math.Min(int.MaxValue, (long)amount * Math.Max(1, instance.StackCount)),
                     ConsumeOnTrigger = periodic.ConsumeOnTrigger });
             }
@@ -562,6 +563,7 @@ namespace FightingAllstar.Core.Combat
 
     public static class StatusSystem
     {
+        private static readonly StatId[] StatIds = (StatId[])Enum.GetValues(typeof(StatId));
         public const string FreezeRecipeId = "status.debuff.freeze";
 
         public static bool IsFrozen(FighterState fighter) =>
@@ -745,7 +747,7 @@ namespace FightingAllstar.Core.Combat
                 statuses.Add(new StatusInstance { Recipe = passiveStats });
             }
             int? missingHealthMaximum = null;
-            foreach (StatId stat in Enum.GetValues(typeof(StatId)))
+            foreach (var stat in StatIds)
             {
                 var baseValue = baseStats.Get(stat);
                 long flat = 0, percentOfBase = 0, points = 0, multiplier = 10000;
@@ -780,6 +782,11 @@ namespace FightingAllstar.Core.Combat
                         }
                     }
                 }
+                if (flat == 0 && percentOfBase == 0 && points == 0 && multiplier == 10000)
+                {
+                    effective.Set(stat, Math.Max(0, baseValue));
+                    continue;
+                }
                 var value = new BigInteger(baseValue) + flat + BigInteger.Divide(new BigInteger(baseValue) * percentOfBase, 10000);
                 value = BigInteger.Divide(value * multiplier, 10000) + points;
                 effective.Set(stat, (int)BigInteger.Max(BigInteger.Zero, BigInteger.Min(int.MaxValue, value)));
@@ -809,7 +816,7 @@ namespace FightingAllstar.Core.Combat
                 e.Definition.CapacityIsShield && BattleEntitySystem.IsAvailable(state, e)) == true);
 
         public static DamagePolicy BuildDamagePolicy(FighterState attacker, FighterState defender,
-            DamageFamily family, bool isUltimate = false, bool isSingleTarget = false)
+            DamageFamily family, bool isUltimate = false, bool isSingleTarget = false, DotType dotType = DotType.None)
         {
             var policy = new DamagePolicy { Family = family, ShieldEfficiencyBp = GetShieldEfficiencyBp(defender),
                 BypassDefense = family == DamageFamily.True, BypassResistance = family == DamageFamily.True,
@@ -823,7 +830,7 @@ namespace FightingAllstar.Core.Combat
             }
             Accumulate(attacker, family, true, isUltimate, policy,
                 AttributeRules.GetAffinity(attacker?.Definition?.AttributeId, defender?.Definition?.AttributeId) == AttributeAffinity.Advantage,
-                isSingleTarget);
+                isSingleTarget, dotType);
             Accumulate(defender, family, false, isUltimate, policy);
             var attackStats = GetEffectiveStats(attacker);
             var globalDamage = Math.Max(0, attackStats.DamageDealtBp);
@@ -887,7 +894,8 @@ namespace FightingAllstar.Core.Combat
         }
 
         private static void Accumulate(FighterState fighter, DamageFamily family, bool dealt,
-            bool isUltimate, DamagePolicy policy, bool attributeAdvantage = false, bool isSingleTarget = false)
+            bool isUltimate, DamagePolicy policy, bool attributeAdvantage = false, bool isSingleTarget = false,
+            DotType dotType = DotType.None)
         {
             if (fighter?.PassiveContributions != null)
                 foreach (var contribution in fighter.PassiveContributions)
@@ -912,6 +920,8 @@ namespace FightingAllstar.Core.Combat
                         case ModifierTarget.AnyDamageReceived when !dealt:
                             if (amount >= 0) policy.IncomingIncreaseBp += amount; else policy.IncomingDecreaseBp += -amount;
                             break;
+                        case ModifierTarget.DotTypeDamageDealt when dealt && family == DamageFamily.DamageOverTime &&
+                            dotType != DotType.None && modifier.ResolvedDotType == dotType:
                         case ModifierTarget.FamilyDamageDealt when dealt && modifier.ResolvedFamily == family:
                             if (family == DamageFamily.Normal || family == DamageFamily.True || family == DamageFamily.Destructive)
                             { if (amount >= 0) policy.OutgoingIncreaseBp += amount; else policy.OutgoingDecreaseBp += -amount; }
@@ -953,6 +963,8 @@ namespace FightingAllstar.Core.Combat
                             if (amount >= 0) policy.OutgoingIncreaseBp += amount; else policy.OutgoingDecreaseBp += -amount; break;
                         case ModifierTarget.AnyDamageReceived when !dealt:
                             if (amount >= 0) policy.IncomingIncreaseBp += amount; else policy.IncomingDecreaseBp += -amount; break;
+                        case ModifierTarget.DotTypeDamageDealt when dealt && family == DamageFamily.DamageOverTime &&
+                            dotType != DotType.None && modifier.ResolvedDotType == dotType:
                         case ModifierTarget.FamilyDamageDealt when dealt && modifier.ResolvedFamily == family:
                             if (family == DamageFamily.Normal || family == DamageFamily.True || family == DamageFamily.Destructive)
                             { if (amount >= 0) policy.OutgoingIncreaseBp += amount; else policy.OutgoingDecreaseBp += -amount; }
@@ -981,10 +993,8 @@ namespace FightingAllstar.Core.Combat
         public static int GetExplicitFamilyDamageDealtBp(FighterState fighter, DamageFamily family)
         {
             var stats = GetEffectiveStats(fighter);
-            // Family stats participate in the existing DOT-to-reaction bridge. Global Damage Dealt
-            // is handled by the damage policy and must not be counted again here.
-            var total = new BigInteger(family == DamageFamily.DamageOverTime ? stats.DamageOverTimeDealtBp :
-                family == DamageFamily.Additional ? stats.AdditionalDamageDealtBp : 0);
+            if (family == DamageFamily.DamageOverTime) return stats.DamageOverTimeDealtBp;
+            var total = new BigInteger(family == DamageFamily.Additional ? stats.AdditionalDamageDealtBp : 0);
             if (fighter?.PassiveContributions != null) foreach (var contribution in fighter.PassiveContributions)
             {
                 var modifier = contribution?.Modifier;

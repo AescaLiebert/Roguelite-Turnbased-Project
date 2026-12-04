@@ -59,7 +59,7 @@ Each individual artifact rolls one **main stat** and a rarity-sized **substat co
 
 ### Main stat
 
-Flower and Feather roll **ATK%, DEF%, or Max HP%**. Sand Clock, Goblet and Crown use those identities plus the 13 secondary percentage stats in the [Artifact Balance Table](ArtifactBalanceTable.md). Main stats have no quality or rarity multiplier; the table specifies their +0 and +20 endpoints with linear growth in between. Flat mains are excluded.
+Flower uses **Max HP%**, Feather uses **ATK%**, and Sand Clock uses **DEF%**. Goblet and Crown each roll one of the 13 secondary percentage stats in the [Artifact Balance Table](ArtifactBalanceTable.md). Main stats grow linearly from the +0 value to the +20 value without a quality or rarity multiplier.
 
 ### Substat compact by rarity
 
@@ -83,7 +83,7 @@ All slots share the 19 substat identities below. Percentage-form basic stats are
 | Offense / defense / sustain | Pierce, Regeneration, Crit Chance, Crit Damage, Crit Resistance, Crit Defense, Recovery, Block Chance, Block Power, Life Steal |
 | Damage bonuses | DOT Dealt, Damage Dealt, Additional Damage |
 
-Combat Class, Reflect Damage, Resistance, Evade, Perception, Control and Avoidance are excluded from this substat pool. Resistance remains an eligible main stat on Sand Clock, Goblet and Crown. Additional Damage is a substat only. Flat versions of secondary stats are excluded because the project stores those stats as basis-point values.
+Combat Class, Reflect Damage, Resistance, Evade, Perception, Control and Avoidance are excluded from this substat pool. Resistance is eligible as a main stat on Goblet and Crown. Additional Damage is a substat only. Flat versions of secondary stats are excluded because the project stores those stats as basis-point values.
 
 ## Set bonuses and battle state
 

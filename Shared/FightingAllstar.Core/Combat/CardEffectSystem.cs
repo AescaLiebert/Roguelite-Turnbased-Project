@@ -94,7 +94,7 @@ namespace FightingAllstar.Core.Combat
             FighterState target, AttackEffectRecipeDefinition attackEffect = null, BattleState battle = null)
         {
             if (recipe == null) throw new ArgumentNullException(nameof(recipe));
-            var calculation = AttackEffectSystem.Prepare(attackEffect, battle, source, target, recipe.Family);
+            var calculation = AttackEffectSystem.Prepare(attackEffect, battle, source, target, recipe.Family, dotType: recipe.DotType);
             return CreateDamagePacket(recipe, calculation);
         }
 
@@ -278,8 +278,7 @@ namespace FightingAllstar.Core.Combat
                     observed = context.CardRank;
                     return observed >= condition.Threshold;
                 case EffectConditionKind.TargetTraitIs:
-                    return ContainsContentId(subject?.Definition?.TraitIds,
-                        FirstValue(condition.StringValue, condition.Tag), "trait.");
+                    return subject?.HasTrait(FirstValue(condition.StringValue, condition.Tag)) == true;
                 case EffectConditionKind.TargetSeriesIs:
                     return MatchesContentId(subject?.Definition?.SeriesId,
                         FirstValue(condition.StringValue, condition.Tag), "series.");
@@ -335,14 +334,6 @@ namespace FightingAllstar.Core.Combat
             return string.Empty;
         }
 
-        private static bool ContainsContentId(List<string> values, string authored, string prefix)
-        {
-            if (values == null) return false;
-            foreach (var value in values)
-                if (MatchesContentId(value, authored, prefix)) return true;
-            return false;
-        }
-
         private static bool MatchesContentId(string actual, string authored, string prefix)
         {
             if (string.IsNullOrWhiteSpace(actual) || string.IsNullOrWhiteSpace(authored)) return false;
@@ -377,7 +368,7 @@ namespace FightingAllstar.Core.Combat
                 if (!related || !string.IsNullOrEmpty(filter.AttributeId) && fighter.Definition?.AttributeId != filter.AttributeId ||
                     !string.IsNullOrEmpty(filter.SeriesId) && fighter.Definition?.SeriesId != filter.SeriesId ||
                     !string.IsNullOrEmpty(filter.FamilyId) && fighter.Definition?.FamilyId != filter.FamilyId ||
-                    !string.IsNullOrEmpty(filter.TraitId) && fighter.Definition?.TraitIds?.Contains(filter.TraitId) != true)
+                    !string.IsNullOrEmpty(filter.TraitId) && !fighter.HasTrait(filter.TraitId))
                     continue;
                 count++;
             }

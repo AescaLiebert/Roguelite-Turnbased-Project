@@ -1484,3 +1484,39 @@
 }
 
 .ultimate-portrait-layout .ultimate-cut-in-title { font-size: 38px; }
+.lab-statistics-overlay {
+    position: absolute;
+    left: 0; right: 0; top: 0; bottom: 0;
+    align-items: center;
+    justify-content: center;
+    color: rgb(235, 243, 255);
+    background-color: rgba(7, 12, 20, .76);
+}
+.lab-statistics-panel {
+    width: 720px;
+    max-width: 94%;
+    max-height: 90%;
+    padding: 16px;
+    background-color: rgb(26, 38, 55);
+    border-width: 1px;
+    border-color: rgb(70, 90, 112);
+    border-radius: 8px;
+    font-size: 14px;
+}
+.lab-statistics-header, .lab-statistics-metrics, .lab-statistics-teams, .lab-statistics-row, .lab-statistics-line { flex-direction: row; }
+.lab-statistics-header, .lab-statistics-line { justify-content: space-between; }
+.lab-statistics-header { align-items: center; font-size: 17px; }
+.lab-statistics-metrics { flex-wrap: wrap; margin-top: 6px; margin-bottom: 10px; }
+.lab-statistics-panel Button { background-color: rgb(38, 55, 76); color: rgb(235, 243, 255); border-color: rgb(81, 104, 135); padding: 4px 7px; margin: 2px; }
+.lab-statistics-panel Button:hover, .lab-statistics-panel .lab-statistics-selected { background-color: rgb(56, 82, 115); border-color: rgb(160, 197, 249); }
+.lab-statistics-scroll { flex-shrink: 1; min-height: 0; }
+.lab-statistics-team { flex-grow: 1; flex-basis: 0; min-width: 0; margin: 0 6px; }
+.lab-statistics-team-title { white-space: normal; margin-bottom: 8px; }
+.lab-statistics-row { align-items: center; margin-bottom: 5px; }
+.lab-statistics-values { flex-grow: 1; min-width: 0; margin-left: 8px; }
+.lab-statistics-line { flex-wrap: wrap; }
+.lab-statistics-line #share { color: rgb(182, 203, 228); }
+.lab-statistics-track { height: 4px; margin-top: 4px; background-color: rgb(49, 66, 89); }
+.lab-statistics-bar { height: 100%; background-color: rgb(147, 200, 244); }
+.lab-statistics-enemies .lab-statistics-bar { background-color: rgb(243, 171, 133); }
+.lab-statistics-defeated { opacity: .48; }

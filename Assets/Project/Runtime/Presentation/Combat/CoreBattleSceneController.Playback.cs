@@ -8,7 +8,7 @@ using UnityEngine.UIElements;
 
 namespace FightingAllstar.Presentation.Combat
 {
-    public enum BattlePresentationPhase { ComparingCC, OpeningDeal, Planning, CardExecution, TurnSwitch, Complete, ResolvingStatus, EnemyPlanning, ResolvingSummon }
+    public enum BattlePresentationPhase { ComparingCC, OpeningDeal, Planning, CardExecution, TurnSwitch, Complete, ResolvingStatus, EnemyPlanning, ResolvingSummon, DeckRealign }
 
     public sealed partial class CoreBattleSceneController
     {
@@ -86,7 +86,7 @@ namespace FightingAllstar.Presentation.Combat
         private Button _skipButton;
         private readonly Dictionary<string, int> _textLanes = new Dictionary<string, int>();
         private readonly FloatingCombatTextPool _fctPool = new FloatingCombatTextPool();
-        private bool CanPlan => _inspector == null && _openingSequenceComplete && !_isPlayingEvents && !_isAnimatingCards && !_commitPending &&
+        private bool CanPlan => _inspector == null && !LabStatisticsOpen && _openingSequenceComplete && !_isPlayingEvents && !_isAnimatingCards && !_commitPending &&
             _snapshot != null && _snapshot.Phase == BattlePhase.Planning && _snapshot.ActingSide == TeamSide.Player &&
             PresentationPhase == BattlePresentationPhase.Planning;
 
@@ -160,6 +160,7 @@ namespace FightingAllstar.Presentation.Combat
                 BattlePresentationPhase.OpeningDeal => "DECK INITIATE",
                 BattlePresentationPhase.Planning => "YOUR TURN  ·  SELECT CARDS IN ORDER",
                 BattlePresentationPhase.EnemyPlanning => "ENEMY TURN  ·  PLANNING ACTIONS",
+                BattlePresentationPhase.DeckRealign => "ENEMY DECK  ·  REALIGNING",
                 BattlePresentationPhase.CardExecution => "CARD EXECUTION",
                 BattlePresentationPhase.TurnSwitch => "TURN CHANGE",
                 BattlePresentationPhase.ResolvingStatus => "RESOLVING STATUS",
@@ -184,7 +185,7 @@ namespace FightingAllstar.Presentation.Combat
             }
         }
 
-        private IEnumerator CompareCombatClass(int playerCC, int enemyCC, bool playerFirst, Sprite playerIcon, Sprite enemyIcon)
+        private IEnumerator CompareCombatClass(long playerCC, long enemyCC, bool playerFirst, Sprite playerIcon, Sprite enemyIcon)
         {
             if (_ccComparison == null) { yield return FallbackOpening(playerCC, enemyCC, playerFirst); yield break; }
             _ccComparison.style.display = DisplayStyle.Flex;
@@ -205,8 +206,8 @@ namespace FightingAllstar.Presentation.Combat
             });
             yield return BattleStagePresenter.Tween(1f, t =>
             {
-                playerValue.text = Mathf.RoundToInt(playerCC * t).ToString("N0");
-                enemyValue.text = Mathf.RoundToInt(enemyCC * t).ToString("N0");
+                playerValue.text = ((long)System.Math.Round(playerCC * (double)t)).ToString("N0");
+                enemyValue.text = ((long)System.Math.Round(enemyCC * (double)t)).ToString("N0");
             });
             var winner = playerFirst ? player : enemy;
             winner.AddToClassList("initiative-winner");
@@ -223,7 +224,7 @@ namespace FightingAllstar.Presentation.Combat
             yield return OpeningDeal();
         }
 
-        private IEnumerator FallbackOpening(int playerCC, int enemyCC, bool playerFirst)
+        private IEnumerator FallbackOpening(long playerCC, long enemyCC, bool playerFirst)
         {
             yield return Banner("COMBAT CLASS\n" + playerCC.ToString("N0") + "   VS   " + enemyCC.ToString("N0"), false, 1.5f);
             yield return Banner(playerFirst ? "YOU GO FIRST" : "ENEMY GOES FIRST", !playerFirst, .8f);
@@ -242,15 +243,14 @@ namespace FightingAllstar.Presentation.Combat
             yield return PlayEvents(_session.GetEventsAfter(0));
         }
 
-        private IEnumerator AnimateDraft(BattleTeamState before, IReadOnlyList<BattleEvent> events)
+        private IEnumerator AnimateDraft(IReadOnlyList<BattleEvent> events)
         {
             _isAnimatingCards = true;
-            _displayState = _snapshot.Clone();
-            _displayState.Player = before;
             SetControls(false);
             HideTooltip();
             RenderActionField();
-            foreach (var item in events) yield return AnimateCardEvent(item, true);
+            RefreshGaugePreviews();
+            yield return PresentDraftEvents(events);
             _isAnimatingCards = false;
             RefreshView();
             if (_draft != null && _draft.Actions.Count >= _snapshot.ActionBudget)
@@ -260,12 +260,35 @@ namespace FightingAllstar.Presentation.Combat
             }
         }
 
-        private IEnumerator AnimateCardEvent(BattleEvent item, bool drafting = false)
+        private IEnumerator PresentDraftEvents(IReadOnlyList<BattleEvent> events)
+        {
+            for (var i = 0; i < events.Count; i++)
+            {
+                var item = events[i];
+                if (item.Kind == BattleEventKind.CardPlayed || item.Kind == BattleEventKind.CardMoved ||
+                    item.Kind == BattleEventKind.CardsMerged)
+                    yield return AnimateCardEvent(item, true);
+                else if (ImpactPresentationRules.IsImpactMember(item))
+                {
+                    var batch = new List<BattleEvent> { item };
+                    while (i + 1 < events.Count && ImpactPresentationRules.IsImpactMember(events[i + 1]) &&
+                        ImpactPresentationRules.SharesImpactBatch(item, events[i + 1]))
+                        batch.Add(events[++i]);
+                    yield return PresentFeedbackBatch(batch);
+                }
+                else yield return PresentEventCore(item);
+            }
+        }
+
+        private IEnumerator AnimateCardEvent(BattleEvent item, bool drafting = false) =>
+            AnimateCardEventCore(item, drafting);
+
+        private IEnumerator AnimateCardEventCore(BattleEvent item, bool drafting, List<CardState> enemyHandAfter = null)
         {
             var owner = _displayState.Player.FindFighter(item.SourceId) ?? _displayState.Opponent.FindFighter(item.SourceId);
             if (owner == null)
             {
-                BattlePlaybackState.Apply(_displayState, item);
+                ApplyHandPresentationEvent(item, enemyHandAfter);
                 yield break;
             }
             var side = owner.Side;
@@ -301,7 +324,7 @@ namespace FightingAllstar.Presentation.Combat
                     consumed.RemoveFromClassList("merge-colliding");
                     handPositions = CaptureHandPositions(side);
                 }
-                BattlePlaybackState.Apply(_displayState, item);
+                ApplyHandPresentationEvent(item, enemyHandAfter);
                 RenderHand(side);
                 if (collided) StartCoroutine(MergeImpact(impactPosition, impactWidth, impactHeight));
                 yield return ReflowHand(handPositions, item.CardId, side);
@@ -329,7 +352,7 @@ namespace FightingAllstar.Presentation.Combat
                     _actionContents[slot].style.opacity = 1;
                 }
             }
-            BattlePlaybackState.Apply(_displayState, item);
+            ApplyHandPresentationEvent(item, enemyHandAfter);
             RenderHand(side);
             if (item.Kind == BattleEventKind.CardDrawn && handViews.TryGetValue(item.CardId, out view))
             {
@@ -364,6 +387,7 @@ namespace FightingAllstar.Presentation.Combat
         private float _feedbackSettlesAt;
         private bool _resolvingTeamStatuses;
         private bool _hitWindow;
+        private bool _beforeActionWindow;
         private bool _hasQueuedCardExecution;
         private bool _turnChangePresented;
         private readonly HashSet<string> _statusAnimationActors = new HashSet<string>();
@@ -380,7 +404,9 @@ namespace FightingAllstar.Presentation.Combat
         private void PlayStatusAnimation(BattleEvent item)
         {
             if (string.IsNullOrEmpty(item.TargetId)) return;
+            if (_beforeActionWindow && item.TargetId == _pendingActionMotion?.SourceId) return;
             var duration = _stage.ActorStatusFeedback(item);
+            if (_beforeActionWindow) return;
             _feedbackSettlesAt = Mathf.Max(_feedbackSettlesAt, Time.unscaledTime + duration);
             _statusAnimationActors.Add(item.TargetId);
         }
@@ -456,6 +482,21 @@ namespace FightingAllstar.Presentation.Combat
 
         private IEnumerator PresentFeedbackBatch(IReadOnlyList<BattleEvent> batch)
         {
+            var (impacts, hitCount, visible) = ApplyFeedbackBatch(batch);
+            if (impacts.Count > 0) yield return _stage.ReactMultiple(impacts, HitImpactScale(hitCount));
+            else if (visible) _stage.PlayCue(3);
+            if (visible && !_hitWindow && eventDelay > 0) yield return new WaitForSecondsRealtime(eventDelay);
+        }
+
+        private void PresentBeforeActionFeedback(IReadOnlyList<BattleEvent> batch)
+        {
+            var (impacts, hitCount, visible) = ApplyFeedbackBatch(batch);
+            if (impacts.Count > 0) StartCoroutine(_stage.ReactMultiple(impacts, HitImpactScale(hitCount)));
+            else if (visible) _stage.PlayCue(3);
+        }
+
+        private (List<BattleEvent> Impacts, int HitCount, bool Visible) ApplyFeedbackBatch(IReadOnlyList<BattleEvent> batch)
+        {
             var impacts = new List<BattleEvent>();
             var spreadOrigins = new HashSet<string>();
             var hitCount = 1;
@@ -463,8 +504,10 @@ namespace FightingAllstar.Presentation.Combat
             foreach (var item in batch)
             {
                 if (item.Kind == BattleEventKind.DamageApplied && !item.WasDamageImmune) _stage.ActorStatusDamageFeedback(item);
+                SettleCardGaugePreview(item);
                 BattlePlaybackState.Apply(_displayState, item);
-                UpdateDisplayedHud(item.TargetId, item);
+                if (!ImpactPresentationRules.IsReflectedDamage(item))
+                    UpdateDisplayedHud(item.TargetId, item);
                 if (item.Kind == BattleEventKind.StatusApplied || item.Kind == BattleEventKind.StatusRemoved ||
                     item.Kind == BattleEventKind.StatusesChanged || item.Kind == BattleEventKind.DamageApplied && item.StatusesAfter != null)
                     RefreshCardAvailability(item.TargetId);
@@ -490,14 +533,19 @@ namespace FightingAllstar.Presentation.Combat
                         break;
                     case BattleEventKind.DamageApplied:
                         if (item.WasDamageImmune) break;
+                        if (ImpactPresentationRules.IsReflectedDamage(item))
+                        {
+                            impacts.Add(item);
+                            break;
+                        }
                         if (item.DamageOrigin == ElementalDamageOrigin.Spread && spreadOrigins.Add(item.ImpactOriginId ?? item.TargetId))
                             StartCoroutine(_stage.SpreadBurst(item.ImpactOriginId, item.Message == "Final Spread"));
                         hitCount = Mathf.Max(hitCount, item.HitCount);
                         visible = true;
-                        FloatText(item.TargetId, item.WasEndured ? "Patience" :
+                        FloatDamageText(item, item.WasEndured ? "Patience" :
                             (item.WasBlocked ? "BLOCK\n" : "") + item.Amount.ToString("N0"),
                             item.WasEndured ? "status" : item.WasCritical ? "critical" : item.WasBlocked ? "blocked" : "damage",
-                            hitCount, 1f, ResolveEventAffinity(item), FeedbackElement(item), item.ElementalReaction, styleSourceId: item.SourceId);
+                            hitCount, 1f);
                         PresentShieldDamage(item, hitCount);
                         UpdateDamageTotal(item.SourceId, (long)item.Amount);
                         impacts.Add(item);
@@ -509,7 +557,7 @@ namespace FightingAllstar.Presentation.Combat
                         break;
                     case BattleEventKind.RecoveryBlocked:
                         visible = true;
-                        FloatText(item.TargetId, RecoveryBlockedMessage, "status");
+                        FloatRecoveryBlocked(item.TargetId);
                         break;
                     case BattleEventKind.PassiveTriggered:
                         if (ShouldPresentPassiveActivation(item))
@@ -553,25 +601,63 @@ namespace FightingAllstar.Presentation.Combat
                         break;
                 }
             }
-            if (impacts.Count > 0) yield return _stage.ReactMultiple(impacts, HitImpactScale(hitCount));
-            else if (visible) _stage.PlayCue(3);
-            if (visible && !_hitWindow && eventDelay > 0) yield return new WaitForSecondsRealtime(eventDelay);
+            long reflectionTotal = 0;
+            foreach (var reflection in impacts.Where(ImpactPresentationRules.IsReflectedDamage)
+                .GroupBy(item => item.TargetId))
+            {
+                var last = reflection.Last();
+                UpdateDisplayedHud(reflection.Key, last);
+                var verticalOffset = 0f;
+                foreach (var tick in reflection.GroupBy(item => (item.DamageFamily, item.DamageElement)))
+                {
+                    var amount = tick.Sum(item =>
+                        item.ReflectionContributions?.Sum(contribution => (long)contribution.Amount) ?? item.Amount);
+                    reflectionTotal += amount;
+                    var element = tick.Key.DamageElement;
+                    var type = element == ElementId.None ? tick.Key.DamageFamily.ToString() : element.ToString();
+                    var caption = type.ToUpperInvariant() + " REFLECT";
+                    var first = tick.First();
+                    FloatText(reflection.Key, caption + "\n" + amount.ToString("N0"), "damage",
+                        element: element, styleSourceId: first.ImpactOriginId ?? first.SourceId, verticalOffset: verticalOffset);
+                    verticalOffset += .7f;
+                }
+                PresentShieldDamage(reflection.Key, reflection.Sum(item => item.ShieldLost), last.ShieldAfter, 1, 1f);
+                visible = true;
+            }
+            if (reflectionTotal > 0)
+            {
+                if (_resolvingTeamStatuses) UpdateDamageTotal(null, reflectionTotal);
+                else ShowDamageTotal(reflectionTotal, "TOTAL REFLECT DAMAGE");
+            }
+            return (impacts, hitCount, visible);
         }
 
         private static float HitImpactScale(int hitCount) => hitCount > 3
             ? Mathf.Clamp(.72f / hitCount / .28f, .1f, 1f) : 1f;
+
+        private static bool UsesAreaCamera(CardState card, IReadOnlyList<string> targets) =>
+            card?.TargetScope == EffectTargetScope.AllEnemies || card?.TargetScope == EffectTargetScope.AllAllies ||
+            targets?.Count > 1;
 
         private IEnumerator PlayPendingActionMotion()
         {
             var action = _pendingActionMotion;
             _pendingActionMotion = null;
             if (action == null) yield break;
+            HideExecutionActorVisuals(action.SourceId);
+            if (action.Card?.Kind == CardKind.Ultimate)
+            {
+                if (_fighterBillboards.TryGetValue(action.SourceId, out var hud) && hud != null)
+                    yield return hud.WaitForPowerGaugeDepletion();
+                yield return UltimateCutIn(action);
+            }
             _stage.ReserveImpactTargets(action.SourceId, _actionFeedbackTargets, _actionFramingReaction);
             if (_profilePlayback?.CanPlay(action) == true) { yield return _profilePlayback.BeginAction(action); yield break; }
+            yield return _stage.PlayWindUp();
             var targetIds = action.TargetIds != null && action.TargetIds.Count > 0
                 ? action.TargetIds : new List<string> { action.TargetId };
             var category = CardRules.GetEffectCategory(action.Card);
-            var area = action.Card?.TargetScope == EffectTargetScope.AllEnemies || targetIds.Count > 1;
+            var area = UsesAreaCamera(action.Card, targetIds);
             if (action.HitCount > 0)
                 yield return _stage.BeginDamageAttack(action.SourceId, targetIds, action.HitCount, action.AttackRange,
                     area, _actionFramingReaction);
@@ -585,6 +671,68 @@ namespace FightingAllstar.Presentation.Combat
         }
 
         private IEnumerator PresentEvent(BattleEvent item)
+        {
+            if (ApplyAlreadyPresentedEnemyHandEvent(item)) yield break;
+            if (TryStageEnemyHandChange(item)) yield break;
+            yield return PresentEventCore(item);
+        }
+
+        private void PresentBeforeActionEvent(BattleEvent item)
+        {
+            if (ApplyAlreadyPresentedEnemyHandEvent(item)) return;
+            if (item.Kind == BattleEventKind.FighterDefeated)
+            {
+                PresentDefeat(item);
+                return;
+            }
+            SettleCardGaugePreview(item);
+            BattlePlaybackState.Apply(_displayState, item);
+            switch (item.Kind)
+            {
+                case BattleEventKind.PowerGaugeChanged:
+                    UpdateDisplayedHud(item.TargetId, item);
+                    break;
+                case BattleEventKind.EntityCreated:
+                    StartCoroutine(_stage.Entities.Create(item, _displayState));
+                    break;
+                case BattleEventKind.EntityActionStarted:
+                    StartCoroutine(_stage.Entities.BeginAction(item, _displayState));
+                    break;
+                case BattleEventKind.EntityActionEnded:
+                    StartCoroutine(_stage.Entities.EndAction(item));
+                    break;
+                case BattleEventKind.EntityAbsorbedDamage:
+                    StartCoroutine(_stage.Entities.Absorb(item));
+                    break;
+                case BattleEventKind.EntityRemoved:
+                    StartCoroutine(_stage.Entities.Remove(item));
+                    break;
+                case BattleEventKind.CardDrawn:
+                case BattleEventKind.CardsMerged:
+                case BattleEventKind.CardRemoved:
+                case BattleEventKind.CardRankChanged:
+                {
+                    var ownerId = item.Card?.OwnerFighterId ?? item.TargetId ?? item.SourceId;
+                    var owner = _displayState.Player.FindFighter(ownerId) ?? _displayState.Opponent.FindFighter(ownerId);
+                    if (owner != null) RenderHand(owner.Side);
+                    UpdateDisplayedHud(ownerId);
+                    if (item.Kind == BattleEventKind.CardRankChanged)
+                    {
+                        var rankedUp = string.IsNullOrEmpty(item.Message) || !item.Message.Contains("decreased");
+                        FloatText(item.TargetId, rankedUp ? "RANK UP" : "RANK DOWN", "status");
+                    }
+                    break;
+                }
+                case BattleEventKind.ReserveEntered:
+                    RefreshWorldViews();
+                    _stage.RememberPose(item.SourceId);
+                    FloatText(item.SourceId, "SUB ENTER", "status");
+                    StartCoroutine(_stage.EnterFromSky(item.SourceId));
+                    break;
+            }
+        }
+
+        private IEnumerator PresentEventCore(BattleEvent item, List<CardState> enemyHandAfter = null)
         {
             switch (item.Kind)
             {
@@ -627,11 +775,13 @@ namespace FightingAllstar.Presentation.Combat
                     yield break;
                 case BattleEventKind.ActionTiming:
                     _hitWindow = item.Timing == CardEffectTiming.Damaging;
-                    if (item.Timing == CardEffectTiming.Damaging && _pendingActionMotion != null)
+                    if (_hitWindow && _pendingGaugeCard != null)
                     {
-                        yield return _stage.WaitForWindUp();
-                        yield return PlayPendingActionMotion();
+                        _pendingGaugeCard = null;
+                        RefreshGaugePreviews();
                     }
+                    if (item.Timing == CardEffectTiming.Damaging && _pendingActionMotion != null)
+                        yield return PlayPendingActionMotion();
                     else if (item.Timing == CardEffectTiming.AfterDamage)
                     {
                         yield return _stage.WaitForLastHit();
@@ -643,7 +793,9 @@ namespace FightingAllstar.Presentation.Combat
                     // Damaging/AfterDamage are barriers: do not batch across a hit boundary.
                     yield break;
                 case BattleEventKind.ActionCompleted:
+                    BattlePlaybackState.Apply(_displayState, item);
                     yield return FinishActionVisual();
+                    yield return SettleEnemyHand();
                     if (_isExecutionOverlayVisible) yield return AnimateExecutionExit();
                     if (!_hasQueuedCardExecution && _targetReticle != null) _targetReticle.SetVisible(false);
                     yield return _stage.CompleteExecution(_hasQueuedCardExecution, _displayState.ActingSide);
@@ -651,6 +803,7 @@ namespace FightingAllstar.Presentation.Combat
                 case BattleEventKind.StatusResolutionStarted:
                     yield return FinishActionVisual();
                     if (_isExecutionOverlayVisible) yield return AnimateExecutionExit();
+                    ResetDamageTotal();
                     _resolvingTeamStatuses = true;
                     SetPhase(BattlePresentationPhase.ResolvingStatus);
                     if (_targetReticle != null) _targetReticle.SetVisible(false);
@@ -661,11 +814,13 @@ namespace FightingAllstar.Presentation.Combat
                     yield break;
                 case BattleEventKind.StatusResolutionEnded:
                     yield return WaitForFeedback();
+                    if (_damageTotalAmount > 0) _damageTotalLastImpact = Time.realtimeSinceStartup;
                     _resolvingTeamStatuses = false;
                     yield break;
                 case BattleEventKind.PassiveStatsChanged:
                 case BattleEventKind.PowerGaugeChanged:
                 case BattleEventKind.StatusesChanged:
+                    SettleCardGaugePreview(item);
                     BattlePlaybackState.Apply(_displayState, item);
                     UpdateDisplayedHud(item.TargetId, item);
                     RefreshCardAvailability(item.TargetId);
@@ -713,7 +868,8 @@ namespace FightingAllstar.Presentation.Combat
                     PlayStatusRefreshFeedback(item, false);
                     yield break;
                 case BattleEventKind.CardRemoved:
-                    var removedOwner = _displayState.Player.FindFighter(item.SourceId) ?? _displayState.Opponent.FindFighter(item.SourceId);
+                    var removedOwnerId = item.Card?.OwnerFighterId ?? item.TargetId ?? item.SourceId;
+                    var removedOwner = _displayState.Player.FindFighter(removedOwnerId) ?? _displayState.Opponent.FindFighter(removedOwnerId);
                     var removedSide = removedOwner?.Side ?? TeamSide.Player;
                     var removedViews = HandCardViews(removedSide);
                     var handPositions = CaptureHandPositions(removedSide);
@@ -728,7 +884,7 @@ namespace FightingAllstar.Presentation.Combat
                             removedView.style.opacity = 1 - t;
                         });
                     }
-                    BattlePlaybackState.Apply(_displayState, item);
+                    ApplyHandPresentationEvent(item, enemyHandAfter);
                     RenderHand(removedSide);
                     yield return ReflowHand(handPositions, null, removedSide);
                     SyncUltimateReady();
@@ -747,10 +903,12 @@ namespace FightingAllstar.Presentation.Combat
                     yield break;
                 case BattleEventKind.TurnStarted:
                     yield return FinishActionVisual();
+                    yield return SettleEnemyHand();
                     BattlePlaybackState.Apply(_displayState, item);
                     _executionIndex = -1;
                     ClearExecution();
                     ClearEnemyPlan();
+                    RefreshGaugePreviews();
                     if (_turnChangePresented) _turnChangePresented = false;
                     else
                     {
@@ -762,10 +920,12 @@ namespace FightingAllstar.Presentation.Combat
                     yield return _stage.PresentDisabledTurn(_displayState, _displayState.ActingSide);
                     yield break;
                 case BattleEventKind.TurnEnded:
+                    yield return SettleEnemyHand();
                     _suppressDraftCardPlayback = false;
                     _executionIndex = -1;
                     ClearExecution();
                     ClearEnemyPlan();
+                    RefreshGaugePreviews();
                     var incomingSide = _displayState.ActingSide == TeamSide.Player ? TeamSide.Opponent : TeamSide.Player;
                     _turnChangePresented = true;
                     SetPhase(BattlePresentationPhase.TurnSwitch);
@@ -777,22 +937,21 @@ namespace FightingAllstar.Presentation.Combat
                 case BattleEventKind.CardDrawn:
                 case BattleEventKind.CardsMerged:
                 case BattleEventKind.CardMoved:
-                    if (_hitWindow && item.Kind == BattleEventKind.CardsMerged)
+                    if (item.Kind == BattleEventKind.CardMoved) AdvanceExecution(item);
+                    if (_suppressDraftCardPlayback && _displayState.Player.FindFighter(item.SourceId) != null)
+                    {
+                        if (item.Kind == BattleEventKind.CardMoved) yield break;
+                        if (item.Kind == BattleEventKind.CardsMerged &&
+                            !_displayState.Player.Hand.Exists(card => card.Id == item.ConsumedCardId)) yield break;
+                    }
+                    if (_hitWindow && enemyHandAfter == null && item.Kind == BattleEventKind.CardsMerged)
                     {
                         var mergeOwner = _displayState.Player.FindFighter(item.SourceId) ?? _displayState.Opponent.FindFighter(item.SourceId);
                         BattlePlaybackState.Apply(_displayState, item);
                         if (mergeOwner != null) RenderHand(mergeOwner.Side);
                         yield break;
                     }
-                    if (item.Kind == BattleEventKind.CardMoved) AdvanceExecution(item);
-                    if (_suppressDraftCardPlayback && item.Kind != BattleEventKind.CardDrawn &&
-                        _displayState.Player.FindFighter(item.SourceId) != null)
-                    {
-                        UpdateDisplayedGauge(item);
-                        if (item.Kind == BattleEventKind.CardMoved) yield return new WaitForSecondsRealtime(.25f);
-                        yield break;
-                    }
-                    yield return AnimateCardEvent(item);
+                    yield return AnimateCardEventCore(item, false, enemyHandAfter);
                     yield break;
                 case BattleEventKind.CounterStarted:
                     ResetDamageTotal(true);
@@ -808,12 +967,12 @@ namespace FightingAllstar.Presentation.Combat
                     _stage.PlayCue(3);
                     FloatText(item.SourceId, "COUNTER", "passive");
                     yield return new WaitForSecondsRealtime(.35f);
-                    HideExecutionActorVisuals(item.SourceId);
                     var counterCategory = CardRules.GetEffectCategory(item.Card);
                     yield return _stage.BeginExecution(item.SourceId, item.TargetId, 1, false, counterCategory,
-                        item.TargetIds, item.Card?.TargetScope == EffectTargetScope.AllEnemies || item.TargetIds.Count > 1,
-                        item.Card?.TargetScope == EffectTargetScope.Self, overlapBeforeAction: true);
+                        item.TargetIds, UsesAreaCamera(item.Card, item.TargetIds),
+                        item.Card?.TargetScope == EffectTargetScope.Self, prepareBeforeAction: true);
                     _pendingActionMotion = item;
+                    _pendingGaugeCard = item.Card;
                     yield break;
                 case BattleEventKind.CounterEnded:
                     _damageTotalActionOpen = false;
@@ -828,32 +987,33 @@ namespace FightingAllstar.Presentation.Combat
                     ResetDamageTotal(true);
                     yield return WaitForFeedback();
                     yield return RecoverExecutionActorVisuals();
-                    SetPhase(BattlePresentationPhase.CardExecution);
                     if (_isExecutionOverlayVisible) yield return AnimateExecutionExit();
+                    _pendingActionMotion = item;
                     AdvanceExecution(item);
                     var playedOwner = _displayState.Player.FindFighter(item.SourceId) ?? _displayState.Opponent.FindFighter(item.SourceId);
-                    if (playedOwner?.Side == TeamSide.Opponent)
+                    if (playedOwner?.Side == TeamSide.Opponent && _enemyDraftHand == null)
+                    {
+                        SetPhase(BattlePresentationPhase.DeckRealign);
                         yield return AnimateEnemyCardUse(item);
+                    }
                     else
                     {
                         BattlePlaybackState.Apply(_displayState, item);
-                        RenderHand();
+                        RenderHand(playedOwner?.Side ?? TeamSide.Player);
                     }
+                    SetPhase(BattlePresentationPhase.CardExecution);
                     UpdateDisplayedHud(item.SourceId);
                     if (_executionOverlay != null)
                     {
                         yield return AnimateExecutionEnter();
                     }
-                    if (item.Card?.Kind == CardKind.Ultimate) yield return UltimateCutIn(item);
-                    HideExecutionActorVisuals(item.SourceId);
                     var targetIds = item.TargetIds != null && item.TargetIds.Count > 0
                         ? item.TargetIds : new List<string> { item.TargetId };
                     var effectCategory = CardRules.GetEffectCategory(item.Card);
                     yield return _stage.BeginExecution(item.SourceId, item.TargetId, item.Card?.Rank ?? 1,
                         item.Card?.Kind == CardKind.Ultimate, effectCategory, targetIds,
-                        item.Card?.TargetScope == EffectTargetScope.AllEnemies || targetIds.Count > 1,
-                        item.Card?.TargetScope == EffectTargetScope.Self, overlapBeforeAction: true);
-                    _pendingActionMotion = item;
+                        UsesAreaCamera(item.Card, targetIds),
+                        item.Card?.TargetScope == EffectTargetScope.Self, prepareBeforeAction: true);
                     yield break;
                 case BattleEventKind.DamageApplied:
                     if (item.WasDamageImmune)
@@ -870,14 +1030,14 @@ namespace FightingAllstar.Presentation.Combat
                         ? Mathf.Clamp((1.2f / Mathf.Sqrt(item.HitCount)) / 1.45f, .65f, 1f) : 1f;
                     if (item.WasEndured)
                     {
-                        FloatText(item.TargetId, "Patience", "status", item.HitCount, textLifetimeScale);
+                        FloatDamageText(item, "Patience", "status", item.HitCount, textLifetimeScale);
                     }
                     else
                     {
                         var caption = (item.WasBlocked ? "BLOCK\n" : "") + item.Amount.ToString("N0");
-                        FloatText(item.TargetId, caption, item.WasCritical ? "critical" : item.WasBlocked ? "blocked" : "damage", item.HitCount, textLifetimeScale, ResolveEventAffinity(item), FeedbackElement(item), item.ElementalReaction, styleSourceId: item.SourceId);
-                        UpdateDamageTotal(item.SourceId, (long)item.Amount);
+                        FloatDamageText(item, caption, item.WasCritical ? "critical" : item.WasBlocked ? "blocked" : "damage", item.HitCount, textLifetimeScale);
                     }
+                    if (!item.WasEndured || _resolvingTeamStatuses) UpdateDamageTotal(item.SourceId, item.Amount);
                     PresentShieldDamage(item, item.HitCount, textLifetimeScale);
                     yield return _stage.React(item, HitImpactScale(item.HitCount));
                     if (eventDelay > 0) yield return new WaitForSecondsRealtime(eventDelay);
@@ -895,15 +1055,16 @@ namespace FightingAllstar.Presentation.Combat
                     if (eventDelay > 0) yield return new WaitForSecondsRealtime(eventDelay);
                     yield break;
                 case BattleEventKind.RecoveryBlocked:
-                    FloatText(item.TargetId, RecoveryBlockedMessage, "status");
+                    FloatRecoveryBlocked(item.TargetId);
                     yield break;
                 case BattleEventKind.CardRankChanged:
-                    var rankOwner = _displayState.Player.FindFighter(item.SourceId) ?? _displayState.Opponent.FindFighter(item.SourceId);
+                    var rankOwnerId = item.Card?.OwnerFighterId ?? item.TargetId ?? item.SourceId;
+                    var rankOwner = _displayState.Player.FindFighter(rankOwnerId) ?? _displayState.Opponent.FindFighter(rankOwnerId);
                     var rankSide = rankOwner?.Side ?? TeamSide.Player;
                     var rankViews = HandCardViews(rankSide);
                     var rankPositions = CaptureHandPositions(rankSide);
                     rankViews.TryGetValue(item.CardId ?? string.Empty, out var rankedView);
-                    BattlePlaybackState.Apply(_displayState, item);
+                    ApplyHandPresentationEvent(item, enemyHandAfter);
                     RenderHand(rankSide);
                     var rankedUp = string.IsNullOrEmpty(item.Message) || !item.Message.Contains("decreased");
                     if (rankedView != null)
@@ -916,16 +1077,7 @@ namespace FightingAllstar.Presentation.Combat
                     FloatText(item.TargetId, rankedUp ? "RANK UP" : "RANK DOWN", "status");
                     yield break;
                 case BattleEventKind.FighterDefeated:
-                    _profilePlayback?.Record(item);
-                    if (_fighterBillboards.TryGetValue(item.SourceId, out var hud) && hud != null) hud.gameObject.SetActive(false);
-                    if (_targetReticle != null) _targetReticle.SetVisible(false);
-                    FloatText(item.SourceId, "DEFEATED", "status");
-                    _stage.BeginDefeat(item.SourceId);
-                    BattlePlaybackState.Apply(_displayState, item);
-                    SyncUltimateReady();
-                    if (_preferredTargetId == item.SourceId) _preferredTargetId = null;
-                    RenderHand();
-                    RenderEnemyHand();
+                    PresentDefeat(item);
                     yield break;
                 case BattleEventKind.ReserveEntered:
                     BattlePlaybackState.Apply(_displayState, item);
@@ -936,6 +1088,7 @@ namespace FightingAllstar.Presentation.Combat
                     yield return new WaitForSecondsRealtime(.2f);
                     yield break;
                 case BattleEventKind.ActionFizzled:
+                    BattlePlaybackState.Apply(_displayState, item);
                     AdvanceExecution(item);
                     if (_isExecutionOverlayVisible) yield return AnimateExecutionExit();
                     if (_executionLabel != null) _executionLabel.text = "SKIPPED · " + item.Message;
@@ -954,23 +1107,54 @@ namespace FightingAllstar.Presentation.Combat
                     }
                     yield break;
                 case BattleEventKind.BattleCompleted:
+                    BattlePlaybackState.Apply(_displayState, item);
                     yield return FinishActionVisual();
+                    yield return SettleEnemyHand();
+                    ClearEnemyPlan();
                     yield return RecoverExecutionActorVisuals();
                     yield return new WaitForSecondsRealtime(.45f);
                     yield break;
             }
         }
 
+        private void PresentDefeat(BattleEvent item)
+        {
+            _profilePlayback?.Record(item);
+            if (_fighterBillboards.TryGetValue(item.SourceId, out var hud) && hud != null) hud.gameObject.SetActive(false);
+            if (_targetReticle != null) _targetReticle.SetVisible(false);
+            FloatText(item.SourceId, "DEFEATED", "status");
+            _stage.BeginDefeat(item.SourceId);
+            BattlePlaybackState.Apply(_displayState, item);
+            SyncUltimateReady();
+            if (_preferredTargetId == item.SourceId) _preferredTargetId = null;
+            RenderHand();
+            RenderEnemyHand();
+        }
+
         private void UpdateDamageTotal(string ownerId, long appliedDamage)
         {
-            if (string.IsNullOrEmpty(ownerId) || appliedDamage <= 0) return;
-            EnsureDamageTotal();
-            if (_damageTotalOwnerId != ownerId) { _damageTotalOwnerId = ownerId; _damageTotalAmount = 0; }
+            if (appliedDamage <= 0) return;
+            if (!_resolvingTeamStatuses)
+            {
+                if (string.IsNullOrEmpty(ownerId)) return;
+                if (_damageTotalOwnerId != ownerId)
+                {
+                    _damageTotalOwnerId = ownerId;
+                    _damageTotalAmount = 0;
+                }
+            }
             _damageTotalAmount = System.Math.Min(long.MaxValue - appliedDamage, _damageTotalAmount) + appliedDamage;
+            ShowDamageTotal(_damageTotalAmount, "TOTAL DAMAGE");
+        }
+
+        private void ShowDamageTotal(long amount, string title)
+        {
+            EnsureDamageTotal();
             _damageTotalLastImpact = Time.realtimeSinceStartup;
             if (_damageTotalLabel != null)
             {
-                _damageTotalLabel.text = _damageTotalAmount.ToString("N0");
+                _damageTotalTitle.text = title;
+                _damageTotalLabel.text = amount.ToString("N0");
                 // Preserve every digit for large totals; no ellipsis or numeric rounding.
                 var width = Mathf.Clamp(_effectsLayer.resolvedStyle.width * .36f, 160f, 292f);
                 _damageTotalElement.style.width = width;
@@ -991,7 +1175,8 @@ namespace FightingAllstar.Presentation.Combat
                 _damageTotalElement.style.scale = new Scale(Vector3.one * (1f + .16f * Mathf.Sin(t * Mathf.PI)));
                 _damageTotalElement.style.translate = new Translate(0, -5f * Mathf.Sin(t * Mathf.PI));
             });
-            while (_damageTotalActionOpen || Time.realtimeSinceStartup < _damageTotalLastImpact + 1.35f) yield return null;
+            while (_damageTotalActionOpen || _resolvingTeamStatuses ||
+                Time.realtimeSinceStartup < _damageTotalLastImpact + 1.35f) yield return null;
             yield return BattleStagePresenter.Tween(.22f, t =>
             {
                 if (_damageTotalElement != null) _damageTotalElement.style.opacity = 1f - t;
@@ -1009,14 +1194,15 @@ namespace FightingAllstar.Presentation.Combat
                 UpdateDisplayedHud(item.TargetId, item);
                 if (item.WasEndured)
                 {
-                    FloatText(item.TargetId, "Patience", "status");
+                    FloatDamageText(item, "Patience", "status");
                 }
                 else
                 {
                     var caption = (item.WasBlocked ? "BLOCK\n" : "") + item.Amount.ToString("N0");
-                    FloatText(item.TargetId, caption, item.WasCritical ? "critical" : item.WasBlocked ? "blocked" : "damage", 1, 1f, ResolveEventAffinity(item), FeedbackElement(item), item.ElementalReaction, styleSourceId: item.SourceId);
-                    UpdateDamageTotal(item.SourceId, (long)item.Amount);
+                    FloatDamageText(item, caption, item.WasCritical ? "critical" : item.WasBlocked ? "blocked" : "damage");
                 }
+                if (!item.WasDamageImmune && (!item.WasEndured || _resolvingTeamStatuses))
+                    UpdateDamageTotal(item.SourceId, item.Amount);
                 PresentShieldDamage(item);
                 impacts.Add(item);
             }
@@ -1054,14 +1240,6 @@ namespace FightingAllstar.Presentation.Combat
             yield return new WaitForSecondsRealtime(.35f);
         }
 
-        private void UpdateDisplayedGauge(BattleEvent item)
-        {
-            var fighter = _displayState.Player.FindFighter(item.SourceId) ?? _displayState.Opponent.FindFighter(item.SourceId);
-            if (fighter != null && item.PowerGaugeAfter >= 0) fighter.PowerGauge = item.PowerGaugeAfter;
-            if (fighter != null && item.PowerGaugeRemainderAfter >= 0) fighter.PowerGaugeRemainderBp = item.PowerGaugeRemainderAfter;
-            UpdateDisplayedHud(item.SourceId);
-        }
-
         private void UpdateDisplayedHud(string id, BattleEvent cause = null)
         {
             SyncUltimateReady();
@@ -1085,29 +1263,23 @@ namespace FightingAllstar.Presentation.Combat
             hud.SetStatuses(shownStatuses);
             hud.SetElementStatuses(fighter.ElementStatuses.Instances, fighter.ElementStatuses.ReactionStatuses);
 
-            var isPlayerDraft = fighter.Side == TeamSide.Player && _draft != null && !_isPlayingEvents;
-            if (isPlayerDraft)
-            {
-                var truePG = _snapshot.Player.FindFighter(id)?.PowerGauge ?? fighter.PowerGauge;
-                var draftPG = fighter.PowerGauge;
-                hud.SetPowerGauge(truePG, draftPG);
-            }
-            else
-            {
-                hud.SetPowerGauge(fighter.PowerGauge);
-            }
-            hud.SetPowerGaugeRemainder(fighter.PowerGaugeRemainderBp);
+            ShowPowerGauge(hud, fighter);
         }
 
         private void PresentShieldDamage(BattleEvent item, int hitCount = 1, float durationScale = 1f)
         {
-            if (item == null || item.ShieldLost <= 0) return;
-            var broken = item.ShieldAfter <= 0;
+            if (item != null) PresentShieldDamage(item.TargetId, item.ShieldLost, item.ShieldAfter, hitCount, durationScale);
+        }
+
+        private void PresentShieldDamage(string targetId, int shieldLost, int shieldAfter, int hitCount, float durationScale)
+        {
+            if (shieldLost <= 0) return;
+            var broken = shieldAfter <= 0;
             var message = broken
-                ? "SHIELD BREAK\n−" + item.ShieldLost.ToString("N0")
-                : "SHIELD −" + item.ShieldLost.ToString("N0");
-            FloatText(item.TargetId, message, "status", hitCount, durationScale);
-            _stage?.ShieldImpact(item.TargetId, broken);
+                ? "SHIELD BREAK\n−" + shieldLost.ToString("N0")
+                : "SHIELD −" + shieldLost.ToString("N0");
+            FloatText(targetId, message, "status", hitCount, durationScale);
+            _stage?.ShieldImpact(targetId, broken);
         }
 
         private static bool IsExecutionEvent(BattleEvent item) => item.Kind == BattleEventKind.CardPlayed ||
@@ -1138,6 +1310,7 @@ namespace FightingAllstar.Presentation.Combat
                 _actionSlots[i].style.opacity = order < _executionIndex ? .25f : 1;
             }
             _executionIndex++;
+            RefreshGaugePreviews();
 
             if (item.Kind == BattleEventKind.CardPlayed && item.Card != null)
             {
@@ -1378,14 +1551,30 @@ namespace FightingAllstar.Presentation.Combat
         }
 
         private void FloatText(string fighterId, string text, string kind, int hitCount = 1, float durationScale = 1f, AttributeAffinity affinity = AttributeAffinity.Neutral,
-            ElementId element = ElementId.None, ElementalReactionId reaction = ElementalReactionId.None, string styleSourceId = null)
+            ElementId element = ElementId.None, ElementalReactionId reaction = ElementalReactionId.None, string styleSourceId = null, float verticalOffset = 0f)
         {
             if (string.IsNullOrEmpty(fighterId) || string.IsNullOrEmpty(text)) return;
-            EmitFloatText(fighterId, text, kind, hitCount, durationScale, affinity, element, reaction, styleSourceId);
+            EmitFloatText(fighterId, text, kind, hitCount, durationScale, affinity, element, reaction, styleSourceId, verticalOffset);
         }
 
-        private void EmitFloatText(string fighterId, string text, string kind, int hitCount = 1, float durationScale = 1f, AttributeAffinity affinity = AttributeAffinity.Neutral,
-            ElementId element = ElementId.None, ElementalReactionId reaction = ElementalReactionId.None, string styleSourceId = null)
+        private void FloatDamageText(BattleEvent item, string text, string kind, int hitCount = 1, float durationScale = 1f)
+        {
+            var dotType = item.DotType;
+            if (dotType == DotType.None && (item.DamageFamily == DamageFamily.DamageOverTime ||
+                item.DamageOrigin == ElementalDamageOrigin.DamageOverTime))
+                dotType = StandardDotRules.TypeFor(item.StatusRecipeId);
+            EmitFloatText(item.TargetId, text, kind, hitCount, durationScale, ResolveEventAffinity(item),
+                FeedbackElement(item), item.ElementalReaction, item.SourceId, 0f, dotType,
+                followRecipient: item.DamageOrigin == ElementalDamageOrigin.DamageOverTime);
+        }
+
+        private void FloatRecoveryBlocked(string fighterId) =>
+            EmitFloatText(fighterId, RecoveryBlockedMessage, "status", 1, 1f, AttributeAffinity.Neutral,
+                ElementId.None, ElementalReactionId.None, null, 0f, followRecipient: true);
+
+        private void EmitFloatText(string fighterId, string text, string kind, int hitCount, float durationScale, AttributeAffinity affinity,
+            ElementId element, ElementalReactionId reaction, string styleSourceId, float verticalOffset, DotType dotType = DotType.None,
+            bool followRecipient = false)
         {
             if (string.IsNullOrEmpty(fighterId) || _effectsLayer == null || !_fighterViews.TryGetValue(fighterId, out var view) || view == null || !view.activeInHierarchy) return;
             var genshin = UsesGenshinCombatText(styleSourceId ?? fighterId);
@@ -1399,9 +1588,10 @@ namespace FightingAllstar.Presentation.Combat
                 durationScale = Mathf.Clamp((1.2f / Mathf.Sqrt(hitCount)) / FctSettings.BaseDurationNumeric, FctSettings.MinMultiHitDurationScale, 1f);
 
             var isStatus = kind == "status" || kind == "passive" || kind == "reaction";
-            var world = view.transform.position + Vector3.up * (isStatus && !(genshin && kind == "reaction") ? 2.6f : 2.25f);
-            StartCoroutine(AnimateCombatText(world, text, kind, lane, durationScale, affinity, element, reaction,
-                genshin, fighterId));
+            var height = isStatus && !(genshin && kind == "reaction") ? 2.6f : 2.25f;
+            StartCoroutine(AnimateCombatText(view.transform, Vector3.up * (height + verticalOffset),
+                text, kind, lane, durationScale, affinity, element, reaction, genshin, fighterId, dotType,
+                followRecipient || kind == "heal"));
         }
 
         private bool UsesGenshinCombatText(string sourceId)
@@ -1411,52 +1601,55 @@ namespace FightingAllstar.Presentation.Combat
             return fighter?.Definition?.TraitIds?.Contains(ElementalRuleSet.GenshinTrait) == true;
         }
 
-        private IEnumerator AnimateCombatText(Vector3 world, string text, string kind, int lane, float durationScale = 1f, AttributeAffinity affinity = AttributeAffinity.Neutral,
-            ElementId element = ElementId.None, ElementalReactionId reaction = ElementalReactionId.None, bool genshin = false, string fighterId = null)
+        private bool TryProjectCombatText(Vector3 world, out Vector2 point, out Vector2 layerSize)
         {
+            point = Vector2.zero;
+            layerSize = _effectsLayer?.layout.size ?? Vector2.zero;
+            var camera = Camera.main;
+            if (camera == null || _effectsLayer?.panel == null || !(layerSize.x > 0f && layerSize.y > 0f))
+                return false;
+            var viewport = camera.WorldToViewportPoint(world);
+            if (viewport.z <= 0f) return false;
+            // The effects layer fills the viewport in panel units, including with DPI scaling.
+            point = new Vector2(viewport.x * layerSize.x, (1f - viewport.y) * layerSize.y);
+            return true;
+        }
+
+        private IEnumerator AnimateCombatText(Transform recipient, Vector3 worldOffset, string text, string kind, int lane,
+            float durationScale, AttributeAffinity affinity, ElementId element, ElementalReactionId reaction, bool genshin,
+            string fighterId, DotType dotType, bool followRecipient)
+        {
+            var projected = TryProjectCombatText(recipient.position + worldOffset, out var point, out var layerSize);
+            if (!followRecipient && !projected) yield break;
             if (_fctPool.TotalCount == 0 && _effectsLayer != null)
                 _fctPool.Initialize(_effectsLayer, 24, FctSettings);
-            var item = _fctPool.Acquire(text, kind, affinity, element, reaction, genshin);
+            var item = _fctPool.Acquire(text, kind, affinity, element, reaction, genshin, dotType);
             var group = item.Group;
             var numeric = kind == "damage" || kind == "critical" || kind == "blocked" || kind == "heal";
             var settings = FctSettings;
             var duration = (numeric ? settings.BaseDurationNumeric : settings.BaseDurationStatus) * Mathf.Clamp(durationScale, settings.MinMultiHitDurationScale, 1f);
             if (genshin) duration = (kind == "reaction" ? 1.2f : 1.15f) * Mathf.Clamp(durationScale, settings.MinMultiHitDurationScale, 1f);
-            _feedbackSettlesAt = Mathf.Max(_feedbackSettlesAt, Time.unscaledTime + Mathf.Min(duration, 0.75f));
+            if (!_beforeActionWindow)
+                _feedbackSettlesAt = Mathf.Max(_feedbackSettlesAt, Time.unscaledTime + Mathf.Min(duration, 0.75f));
 
-            // Project once at impact: camera shake must not drag glyphs around the screen.
-            var camera = Camera.main;
-            if (camera == null || _effectsLayer.panel == null)
-            {
-                _fctPool.Release(item);
-                yield break;
-            }
-            var viewport = camera.WorldToViewportPoint(world);
-            if (viewport.z <= 0)
-            {
-                _fctPool.Release(item);
-                yield break;
-            }
-            var width = _effectsLayer.resolvedStyle.width;
-            var height = _effectsLayer.resolvedStyle.height;
-            // The effects layer fills the camera viewport. Normalized coordinates also work
-            // with DPI scaling and offscreen panels, unlike mixing Game View pixel sizes.
-            var point = new Vector2(viewport.x * width, (1 - viewport.y) * height);
-            var x = 0f;
-            var y = 0f;
-            if (!genshin)
-                _fctPool.PlaceInGeneralStack(item, fighterId, point, new Vector2(width, height));
-            if (genshin)
-            {
-                var placement = GenshinCombatTextStyle.Placement(lane, kind == "reaction");
-                x = Mathf.Clamp(point.x - GenshinCombatTextStyle.Width / 2 + placement.x, 4, Mathf.Max(4, width - GenshinCombatTextStyle.Width - 4));
-                y = Mathf.Clamp(point.y + placement.y, 62, Mathf.Max(62, height - 130));
-            }
+            var inStack = false;
+            var placement = genshin ? GenshinCombatTextStyle.Placement(lane, kind == "reaction") : Vector2.zero;
             yield return BattleStagePresenter.Tween(duration, t =>
             {
+                if (followRecipient)
+                    projected = recipient != null && recipient.gameObject.activeInHierarchy &&
+                        TryProjectCombatText(recipient.position + worldOffset, out point, out layerSize);
+                if (!projected)
+                {
+                    group.style.opacity = 0f;
+                    return;
+                }
                 var seconds = t * duration;
                 if (genshin)
                 {
+                    var x = Mathf.Clamp(point.x - GenshinCombatTextStyle.Width / 2 + placement.x, 4,
+                        Mathf.Max(4, layerSize.x - GenshinCombatTextStyle.Width - 4));
+                    var y = Mathf.Clamp(point.y + placement.y, 62, Mathf.Max(62, layerSize.y - 130));
                     var offset = GenshinCombatTextStyle.Offset(seconds, duration, lane, kind == "reaction");
                     group.style.left = x + offset.x;
                     group.style.top = y + offset.y;
@@ -1464,10 +1657,17 @@ namespace FightingAllstar.Presentation.Combat
                     group.style.opacity = GenshinCombatTextStyle.Opacity(seconds, duration);
                     return;
                 }
+                if (!inStack)
+                {
+                    _fctPool.PlaceInGeneralStack(item, fighterId, point, layerSize);
+                    inStack = true;
+                }
+                var anchorOffset = followRecipient ? _fctPool.GeneralStackAnchorOffset(item, point, layerSize) : Vector2.zero;
                 var rise = numeric
                     ? (seconds < .12f ? settings.InitialRisePixels * (seconds / .12f) : settings.InitialRisePixels + settings.DriftRisePixels * Mathf.Pow(t, .7f))
                     : (settings.InitialRisePixels + settings.DriftRisePixels) * t;
-                group.style.left = x; group.style.top = y - rise;
+                group.style.left = anchorOffset.x;
+                group.style.top = anchorOffset.y - rise;
                 var pop = 1f;
                 if (numeric || kind == "evade" || kind == "immunity")
                 {
@@ -1506,7 +1706,7 @@ namespace FightingAllstar.Presentation.Combat
             SetControls(false);
             ClearExecution();
             if (_targetReticle != null) _targetReticle.SetVisible(false);
-            if (!_trainingMode && !FightingAllstar.Adapters.LocalEncounterContext.IsPreview &&
+            if (!_battleLab && !_trainingMode && !FightingAllstar.Adapters.LocalEncounterContext.IsPreview &&
                 FightingAllstar.Presentation.Route.DungeonFlowContext.ActiveRun?.PendingBattleId == _snapshot.MatchId)
             {
                 // Battle playback has finished: return straight to the run's victory grant popup or retryable stage.
@@ -1516,6 +1716,7 @@ namespace FightingAllstar.Presentation.Combat
             if (_resultPanel != null) ScreenMotion.ShowModal(_resultPanel);
             if (_resultTitle != null) _resultTitle.text = _snapshot.IsDraw ? "DRAW" :
                 _snapshot.Winner == TeamSide.Player ? "VICTORY" : "DEFEAT";
+            CompleteLabStatistics();
             if (_resultPanel == null) FinishBattle();
         }
 
@@ -1526,6 +1727,7 @@ namespace FightingAllstar.Presentation.Combat
             StopAllCoroutines();
             ClearHandDrag();
             ClearEnemyPlan();
+            ClearEnemyHandRealignment();
             ClearCinematicHud();
             _stage?.SnapToPlanning();
             _stage?.ClearAuras();
@@ -1535,7 +1737,7 @@ namespace FightingAllstar.Presentation.Combat
             _statusAnimationActors.Clear();
             _feedbackSettlesAt = 0f;
             _resolvingTeamStatuses = false;
-            _hitWindow = false;
+            _beforeActionWindow = _hitWindow = false;
             _turnChangePresented = false;
             _effectsLayer?.Clear();
             if (_ccComparison != null) _ccComparison.style.display = DisplayStyle.None;
@@ -1549,6 +1751,7 @@ namespace FightingAllstar.Presentation.Combat
             RefreshView();
             _entityPhaseStack.Clear();
             _stage?.Entities?.CancelAndSync(_displayState);
+            CompleteLabStatistics();
             if (_snapshot.Phase == BattlePhase.Complete) ShowBattleResult();
         }
 
@@ -1581,11 +1784,12 @@ namespace FightingAllstar.Presentation.Combat
             StopAllCoroutines();
             ClearHandDrag();
             ClearEnemyPlan();
+            ClearEnemyHandRealignment();
             ClearCinematicHud();
             _fctPool?.Clear();
             _feedbackSettlesAt = 0f;
             _turnChangePresented = false;
-            _hitWindow = _resolvingTeamStatuses = false;
+            _beforeActionWindow = _hitWindow = _resolvingTeamStatuses = false;
             _statusAnimationActors.Clear();
             if (_stage != null) { _stage.Restore(); _stage.ClearAuras(); }
             _effectsLayer?.Clear();

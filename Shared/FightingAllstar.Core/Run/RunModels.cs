@@ -80,10 +80,14 @@ namespace FightingAllstar.Core.Run
         public static readonly string[] PhaseNames = CharacterPhaseRules.MainPhaseNames;
         public static readonly string[] SubPhaseNames = CharacterPhaseRules.SubPhaseNames;
 
-        public bool Accepts(CharacterDefinition character) => character != null &&
-            (string.IsNullOrEmpty(SeriesId) || string.Equals(NormalizeSeriesId(SeriesId), NormalizeSeriesId(character.SeriesId), StringComparison.OrdinalIgnoreCase)) &&
-            (Phase == 0 || IncludesCharacter(character)) &&
-            (EligibleCharacterIds == null || EligibleCharacterIds.Count == 0 || EligibleCharacterIds.Contains(character.Id));
+        public bool Accepts(CharacterDefinition character)
+        {
+            if (character == null) return false;
+            var traitId = FranchiseTraits.FromSeriesId(SeriesId);
+            return (string.IsNullOrEmpty(traitId) || FranchiseTraits.Matches(character.TraitIds, traitId)) &&
+                (Phase == 0 || IncludesCharacter(character)) &&
+                (EligibleCharacterIds == null || EligibleCharacterIds.Count == 0 || EligibleCharacterIds.Contains(character.Id));
+        }
 
         // IDs encode phase / sub-phase / character index. The chosen stage is an inclusive
         // release cutoff, so every earlier phase and sub-phase remains eligible.

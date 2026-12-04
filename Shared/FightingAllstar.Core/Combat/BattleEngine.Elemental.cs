@@ -32,17 +32,23 @@ namespace FightingAllstar.Core.Combat
             public int SourceAttack;
             public int HealthDamage;
             public int ShieldDamage;
+            public long CombinedDotDamageDealtSnapshotBp;
+            public bool DotDamageSnapshotCaptured;
             public int HitIndex;
             public int HitCount;
             public long ParentEventId;
             public long ReactionEventId;
         }
 
-        private static void ApplyCadenceReactionBonuses(DamagePolicy policy, FighterState source, ElementalActionContext context)
+        private static void ApplyCadenceReactionBonuses(DamagePolicy policy, FighterState source,
+            ElementalActionContext context, ElementalContactCommit contact = null)
         {
             if (context == null || policy == null) return;
             AddCadenceDamageBonus(policy, context.CadenceDamageBp);
-            ElementalReactionRules.ApplyOwnReactionBonus(policy, source, context.CadenceDotBp);
+            if (contact?.DotDamageSnapshotCaptured == true)
+                ElementalReactionRules.ApplyReactionDotSnapshot(policy,
+                    contact.CombinedDotDamageDealtSnapshotBp + context.CadenceDotBp);
+            else ElementalReactionRules.ApplyOwnReactionBonus(policy, source, context.CadenceDotBp);
         }
 
         private static void InitializeElementalRules(BattleState state, ElementalRuleSet rules)
@@ -190,6 +196,22 @@ namespace FightingAllstar.Core.Combat
             ElementalContactCommit contact, ElementalActionContext context)
         {
             var decision = contact.Decision;
+            if (!contact.DotDamageSnapshotCaptured)
+            {
+                long auraDotBonus = 0;
+                foreach (var aura in contact.Target.ElementStatuses.Instances)
+                {
+                    if (!decision.SourceInstanceIds.Contains(aura.InstanceId)) continue;
+                    var snapshot = aura.DotDamageDealtSnapshotBp;
+                    if (snapshot < 0)
+                        snapshot = StatusSystem.GetExplicitFamilyDamageDealtBp(FindFighter(state, aura.SourceFighterId),
+                            DamageFamily.DamageOverTime);
+                    auraDotBonus += snapshot;
+                }
+                contact.CombinedDotDamageDealtSnapshotBp = auraDotBonus +
+                    StatusSystem.GetExplicitFamilyDamageDealtBp(source, DamageFamily.DamageOverTime);
+                contact.DotDamageSnapshotCaptured = true;
+            }
             context.ReactionReceipts.Add(contact.Target.Id + ":" + decision.Reaction.Id);
             foreach (var id in decision.ConsumedInstanceIds) contact.Target.ElementStatuses.RemoveInstance(id);
             if (decision.ConsumedInstanceIds.Count > 0)
@@ -272,7 +294,7 @@ namespace FightingAllstar.Core.Combat
                     policy.CannotCrit = policy.CannotBlock = true;
                     policy.DamageCap = state.ElementalRules.ReactionDamageCap;
                     ElementalReactionRules.ApplyElementPolicy(policy, ElementId.Pyro, source, recipient, state.ElementalRules);
-                    ApplyCadenceReactionBonuses(policy, source, context);
+                    ApplyCadenceReactionBonuses(policy, source, context, contact);
                     policy.ShieldEfficiencyBp = (int)((long)policy.ShieldEfficiencyBp * 8000 / 10000);
                     var damage = DamageResolver.Resolve(new DamagePacket { BaseAmount = ElementalReactionRules.LevelDamage(source, state.ElementalRules),
                         CoefficientBp = contact.Decision.Reaction.AttackCoefficientBp, Policy = policy },
@@ -326,7 +348,7 @@ namespace FightingAllstar.Core.Combat
                 policy.AmplificationBp = childDecision?.Reaction.AmplificationBp ?? 10000;
                 policy.ExplosionFactorBp = TeamSwirlFactor(state, source);
                 ElementalReactionRules.ApplyElementPolicy(policy, decision.Reaction.OutputElement, source, recipient, state.ElementalRules);
-                ApplyCadenceReactionBonuses(policy, source, context);
+                ApplyCadenceReactionBonuses(policy, source, context, contact);
                 var damage = DamageResolver.Resolve(new DamagePacket { BaseAmount = contact.SourceAttack,
                     CoefficientBp = decision.Reaction.AttackCoefficientBp, Policy = policy },
                     StatusSystem.GetEffectiveStats(source), StatusSystem.GetEffectiveStats(recipient),
@@ -378,7 +400,9 @@ namespace FightingAllstar.Core.Combat
         private static bool ApplyElementStatus(BattleState state, FighterState source, FighterState target,
             ElementId element, string actionId, long parentId = 0)
         {
-            if (!state.Team(source.Side).ElementalReactionsEnabled || target.Health <= 0 || !target.ElementStatuses.Apply(element, source.Id, "element:" + (state.Events.Count + 1))) return false;
+            if (!state.Team(source.Side).ElementalReactionsEnabled || target.Health <= 0 ||
+                !target.ElementStatuses.Apply(element, source.Id, "element:" + (state.Events.Count + 1),
+                    StatusSystem.GetExplicitFamilyDamageDealtBp(source, DamageFamily.DamageOverTime))) return false;
             AddEvent(state, BattleEventKind.ElementStatusApplied, source.Id, target.Id, actionId, 1, element.ToString());
             var evt = state.Events[state.Events.Count - 1];
             evt.DamageElement = element;

@@ -19,14 +19,15 @@ namespace FightingAllstar.Core.Combat
     public static class AttackEffectSystem
     {
         public static AttackEffectCalculation Prepare(AttackEffectRecipeDefinition recipe, BattleState battle,
-            FighterState source, FighterState target, DamageFamily family, CardState card = null, bool singleTargetCard = false)
+            FighterState source, FighterState target, DamageFamily family, CardState card = null, bool singleTargetCard = false,
+            DotType dotType = DotType.None)
         {
             var additional = family == DamageFamily.Additional;
             var result = new AttackEffectCalculation {
                 Attacker = StatusSystem.GetEffectiveStats(source),
                 Defender = StatusSystem.GetEffectiveStats(target),
                 Policy = StatusSystem.BuildDamagePolicy(source, target, family,
-                    card?.Kind == CardKind.Ultimate, singleTargetCard || card?.TargetScope == EffectTargetScope.SelectedEnemy) };
+                    card?.Kind == CardKind.Ultimate, singleTargetCard || card?.TargetScope == EffectTargetScope.SelectedEnemy, dotType) };
             // Additional uses current effective stats as inputs to its authored formula.
             // Normal before-damage boosts and attack keywords do not modify that formula.
             if (additional) return result;

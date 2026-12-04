@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using FightingAllstar.Core.Combat;
+using FightingAllstar.Core.Run;
 using FightingAllstar.Core.Studio;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -21,13 +23,19 @@ namespace FightingAllstar.Presentation.Combat
         private static BattleLabConfiguration configuration;
         public static bool IsReady => configuration != null;
         public static BattleLabMode Mode => configuration?.Mode ?? BattleLabMode.RealBattle;
-        public static ulong Seed => configuration?.Seed ?? 0;
-        public static BattleLabConfiguration Snapshot => configuration?.Clone();
+        public static ulong Seed { get; private set; }
+        public static ulong CardSeed { get; private set; }
+        public static BattleState CreateBattle(out EncounterProjection encounter)
+        {
+            Seed = BattleEntropy.CreateSeed();
+            CardSeed = BattleEntropy.CreateSeed();
+            return BattleLabSimulation.Create(configuration, out encounter, Seed, CardSeed);
+        }
         public static void Prepare(BattleLabConfiguration settings) => configuration = settings?.Clone() ?? throw new ArgumentNullException(nameof(settings));
         public static void SetVisual(string fighterId, GameObject prefab, float scale, float yaw, ActorPresentationProfile profile = null) => visuals[fighterId] = new VisualOverride { Prefab = prefab, Scale = scale, Yaw = yaw, Profile = profile };
         public static VisualOverride VisualFor(string fighterId) => visuals.TryGetValue(fighterId, out var value) ? value : null;
         public static void ClearVisuals() => visuals.Clear();
-        public static void Clear() { configuration = null; visuals.Clear(); }
+        public static void Clear() { configuration = null; Seed = CardSeed = 0; visuals.Clear(); }
         public static void Restart()
         {
             if (!IsReady) return;

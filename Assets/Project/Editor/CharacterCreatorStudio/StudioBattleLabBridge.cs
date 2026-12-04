@@ -43,7 +43,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
         public static void Launch(BattleLabConfiguration settings, List<VisualSelection> visuals = null)
         {
             if (EditorApplication.isCompiling || EditorApplication.isPlayingOrWillChangePlaymode && !EditorApplication.isPlaying) throw new InvalidOperationException("Wait for the editor transition to finish.");
-            BattleLabSimulation.Create(settings, out _); // Validate the frozen setup before entering Play Mode.
+            BattleLabSimulation.Validate(settings);
             foreach(var visual in visuals ?? new List<VisualSelection>())
             {
                 var profile=AssetDatabase.LoadAssetAtPath<ActorPresentationProfile>(visual.ProfilePath ?? "");

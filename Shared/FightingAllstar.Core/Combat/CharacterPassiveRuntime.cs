@@ -41,6 +41,8 @@ namespace FightingAllstar.Core.Combat
         public DamageFamily DamageFamily;
         public ElementId DamageElement;
         public ElementalDamageOrigin DamageOrigin;
+        [Newtonsoft.Json.JsonProperty(NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        public List<ReflectionDamageContribution> ReflectionContributions;
         public ElementId ReactionExistingElement;
         public string EntityDefinitionId;
         public long ParentEventId;
@@ -67,6 +69,7 @@ namespace FightingAllstar.Core.Combat
         {
             var copy = (PassiveFact)MemberwiseClone();
             copy.RemovedStatus = RemovedStatus?.Clone(); copy.AppliedStatus = AppliedStatus?.Clone();
+            copy.ReflectionContributions = ReflectionContributions?.ConvertAll(contribution => contribution.Clone());
             return copy;
         }
     }
@@ -211,12 +214,7 @@ namespace FightingAllstar.Core.Combat
             AddEntityAuras(state, fighters, false, null, healthRatios, auraEligibility);
             var lowerLayer = new Dictionary<string, StatBlock>(StringComparer.Ordinal);
             foreach (var fighter in fighters)
-            {
-                var stats = StatusSystem.GetEffectiveStats(fighter);
-                // Include explicit family modifiers in the DOT stat used by dependent auras.
-                stats.DamageOverTimeDealtBp = StatusSystem.GetExplicitFamilyDamageDealtBp(fighter, DamageFamily.DamageOverTime);
-                lowerLayer.Add(fighter.Id, stats);
-            }
+                lowerLayer.Add(fighter.Id, StatusSystem.GetEffectiveStats(fighter));
             foreach (var owner in fighters) AddAuras(state, fighters, owner, true, lowerLayer[owner.Id], healthRatios, auraEligibility);
             AddEntityAuras(state, fighters, true, lowerLayer, healthRatios, auraEligibility);
 
@@ -355,7 +353,7 @@ namespace FightingAllstar.Core.Combat
             (string.IsNullOrEmpty(filter.AttributeId) || target.Definition.AttributeId == filter.AttributeId) &&
             (string.IsNullOrEmpty(filter.SeriesId) || target.Definition.SeriesId == filter.SeriesId) &&
             (string.IsNullOrEmpty(filter.FamilyId) || target.Definition.FamilyId == filter.FamilyId) &&
-            (string.IsNullOrEmpty(filter.TraitId) || target.Definition.TraitIds?.Contains(filter.TraitId) == true);
+            (string.IsNullOrEmpty(filter.TraitId) || target.HasTrait(filter.TraitId));
 
         private static bool Related(FighterState owner, FighterState subject, PassiveRelation relation) =>
             relation == PassiveRelation.Any || subject != null && (relation == PassiveRelation.Self ? subject.Id == owner.Id :
@@ -432,26 +430,60 @@ namespace FightingAllstar.Core.Combat
             }
             if (cardOrigin && damageOrigin == ElementalDamageOrigin.Card)
                 TurnLedger.RecordAttackContact(state, source, target.Id, rootActionId);
-            var fact = new PassiveFact { Kind = PassiveEventKind.DamageResolved, TurnSide = state.ActingSide,
+            PublishDamageResolved(state, new PassiveFact { Kind = PassiveEventKind.DamageResolved,
                 ActorId = source?.Id, TargetId = target.Id, RootActionId = rootActionId, DamageAmount = damageAmount,
                 CardOrigin = cardOrigin, IsUltimate = isUltimate, DamageFamily = family, DamageElement = damageElement, DamageOrigin = damageOrigin, CardCategory = category,
                 CardRank = cardRank, WasCritical = wasCritical, WasBlocked = wasBlocked,
-                HitIndex = hitIndex, HitCount = Math.Max(1, hitCount),
-                ReactionOrigin = state.PassiveSession?.ReactionDepth > 0 };
+                HitIndex = hitIndex, HitCount = Math.Max(1, hitCount) }, deferUntilActionResolved);
+        }
+
+        internal static void NotifyReflectionResolved(BattleState state, FighterState target, List<ReflectionDamageContribution> contributions,
+            int amount, DamageFamily family, ElementId element, string rootActionId,
+            ElementalDamageOrigin origin = ElementalDamageOrigin.Reflection)
+        {
+            if (amount <= 0) return;
+            PublishDamageResolved(state, new PassiveFact { Kind = PassiveEventKind.DamageResolved,
+                ActorId = contributions.Count == 1 ? contributions[0].SourceId : null,
+                TargetId = target.Id, RootActionId = rootActionId, DamageAmount = amount, ReflectionContributions = contributions,
+                DamageFamily = family, DamageElement = element, DamageOrigin = origin,
+                HitIndex = 1, HitCount = 1 }, deferUntilActionResolved: false);
+        }
+
+        private static PassiveFact BindReflectionActor(BattleState state, PassiveFact hit, FighterState owner, PassiveRelation relation)
+        {
+            if (hit.ReflectionContributions == null) return hit;
+            // Outgoing passives see their own share. Other observers see the whole hit
+            // once, with an actor that satisfies their relation filter.
+            var own = hit.ReflectionContributions.Find(contribution =>
+                contribution.Amount > 0 && contribution.SourceId == owner.Id && Related(owner, owner, relation));
+            var matching = own ?? hit.ReflectionContributions.Find(contribution =>
+                contribution.Amount > 0 && Related(owner, Find(state, contribution.SourceId), relation));
+            if (matching == null) return null;
+            var fact = hit.Clone();
+            fact.ActorId = matching.SourceId;
+            if (own != null) fact.DamageAmount = own.Amount;
+            return fact;
+        }
+
+        private static void PublishDamageResolved(BattleState state, PassiveFact fact, bool deferUntilActionResolved)
+        {
+            fact.TurnSide = state.ActingSide;
+            fact.ReactionOrigin = state.PassiveSession?.ReactionDepth > 0;
+            var rootActionId = fact.RootActionId;
             if (!string.IsNullOrEmpty(rootActionId) && ScheduledBindings(state, fact).Exists(s =>
                 s.Binding.Rule.Trigger == PassiveEventKind.DamageResolved && ImpactDamageTiming(s.Binding.Rule) == PassiveDamageTiming.AfterAction))
             {
                 var queued = state.PendingAfterActionDamageFacts.Find(f => f.RootActionId == rootActionId &&
-                    f.ActorId == fact.ActorId && f.TargetId == fact.TargetId && f.DamageFamily == family &&
+                    f.ActorId == fact.ActorId && f.TargetId == fact.TargetId && f.DamageFamily == fact.DamageFamily &&
                     f.ReactionOrigin == fact.ReactionOrigin && f.CardOrigin == fact.CardOrigin &&
-                    f.DamageElement == damageElement && f.DamageOrigin == damageOrigin);
+                    f.DamageElement == fact.DamageElement && f.DamageOrigin == fact.DamageOrigin);
                 if (queued == null) state.PendingAfterActionDamageFacts.Add(fact.Clone());
                 else
                 {
-                    queued.DamageAmount = (int)Math.Min(int.MaxValue, (long)queued.DamageAmount + damageAmount);
-                    queued.WasCritical |= wasCritical; queued.WasBlocked |= wasBlocked;
+                    queued.DamageAmount = (int)Math.Min(int.MaxValue, (long)queued.DamageAmount + fact.DamageAmount);
+                    queued.WasCritical |= fact.WasCritical; queued.WasBlocked |= fact.WasBlocked;
                     queued.HitCount = Math.Max(queued.HitCount, fact.HitCount);
-                    queued.HitIndex = Math.Max(queued.HitIndex, hitIndex);
+                    queued.HitIndex = Math.Max(queued.HitIndex, fact.HitIndex);
                 }
             }
             if (deferUntilActionResolved && !string.IsNullOrEmpty(rootActionId))
@@ -461,15 +493,16 @@ namespace FightingAllstar.Core.Combat
                 Dispatch(state, fact, PassiveDamageTiming.OnContact);
                 fact.ContactTimingDispatched = true;
                 var previous = state.PendingPassiveDamageFacts.Find(f => f.RootActionId == rootActionId &&
-                    f.ActorId == fact.ActorId && f.TargetId == fact.TargetId && f.DamageFamily == family &&
-                    f.ReactionOrigin == fact.ReactionOrigin && f.CardOrigin == fact.CardOrigin && f.DamageElement == damageElement && f.DamageOrigin == damageOrigin);
+                    f.ActorId == fact.ActorId && f.TargetId == fact.TargetId && f.DamageFamily == fact.DamageFamily &&
+                    f.ReactionOrigin == fact.ReactionOrigin && f.CardOrigin == fact.CardOrigin &&
+                    f.DamageElement == fact.DamageElement && f.DamageOrigin == fact.DamageOrigin);
                 if (previous == null) state.PendingPassiveDamageFacts.Add(fact);
                 else
                 {
-                    previous.DamageAmount = (int)Math.Min(int.MaxValue, (long)previous.DamageAmount + damageAmount);
-                    previous.WasCritical |= wasCritical; previous.WasBlocked |= wasBlocked;
+                    previous.DamageAmount = (int)Math.Min(int.MaxValue, (long)previous.DamageAmount + fact.DamageAmount);
+                    previous.WasCritical |= fact.WasCritical; previous.WasBlocked |= fact.WasBlocked;
                     previous.HitCount = Math.Max(previous.HitCount, fact.HitCount);
-                    previous.HitIndex = Math.Max(previous.HitIndex, hitIndex);
+                    previous.HitIndex = Math.Max(previous.HitIndex, fact.HitIndex);
                 }
             }
             else Dispatch(state, fact);
@@ -619,19 +652,25 @@ namespace FightingAllstar.Core.Combat
             }
         }
 
-        private static void ProcessFact(BattleState state, PassiveFact fact, PassiveDamageTiming? timingFilter = null)
+        private static void ProcessFact(BattleState state, PassiveFact incoming, PassiveDamageTiming? timingFilter = null)
         {
             var session = state.PassiveSession;
             session.Fact();
-                fact.Sequence = ++state.PassiveEventSequence;
-                foreach (var scheduled in ScheduledBindings(state, fact))
+                incoming.Sequence = ++state.PassiveEventSequence;
+                foreach (var scheduled in ScheduledBindings(state, incoming))
                 {
                         var owner = scheduled.Owner;
                         var binding = scheduled.Binding;
                         var rule = binding.Rule;
+                        if (rule == null || rule.Trigger != incoming.Kind) continue;
+                        var fact = BindReflectionActor(state, incoming, owner, rule.ActorRelation);
+                        if (fact == null)
+                        {
+                            Trace(state, incoming, owner, rule, false, false, "No reflection source matched the actor relation.", state.Events.Count);
+                            continue;
+                        }
                         var factActor = Find(state, fact.ActorId);
                         var factTarget = Find(state, fact.TargetId);
-                        if (rule == null || rule.Trigger != fact.Kind) continue;
                         var eventStart = state.Events.Count;
                         if (
                             fact.Kind == PassiveEventKind.DamageResolved && !string.IsNullOrEmpty(fact.RootActionId) &&
@@ -892,6 +931,7 @@ namespace FightingAllstar.Core.Combat
             for (var i = 0; i < left.Count; i++)
                 if (left[i].OwnerId != right[i].OwnerId || left[i].RuleId != right[i].RuleId ||
                     left[i].Modifier.ResolvedStat != right[i].Modifier.ResolvedStat || left[i].Modifier.ResolvedOperation != right[i].Modifier.ResolvedOperation ||
+                    left[i].Modifier.ResolvedDotType != right[i].Modifier.ResolvedDotType ||
                     left[i].Modifier.Amount != right[i].Modifier.Amount) return false;
             return true;
         }

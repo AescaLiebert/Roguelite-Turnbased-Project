@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PassiveDefinitionSO
   statusVisuals: []
   definition:
+    BattleTraitGrants: []
     Policies: []
     Support:
       Presence: 1
@@ -30,6 +31,7 @@ MonoBehaviour:
       AfterAttackStatusRecipeId: 
       RequiresElementalTeam: 0
       AttackCadence: 0
+      CadenceTrigger: 0
       CadenceDamageBp: 0
       CadenceDotBp: 0
     Id: fighter.pre-release.billy97.passive
@@ -37,4 +39,4 @@ MonoBehaviour:
     Reactions: []
     Triggers: []
   studioSchema: 1
-  studioDefinitionJson: '{"Policies":[],"Support":null,"Id":"fighter.pre-release.billy97.passive","Auras":[{"Id":"aura.a84d154505ed400c9076380e90212426","Gate":{"MinimumTier":0,"MaximumTier":5,"Modes":3,"Presence":1,"AllowDefeatedOwner":false},"Targets":{"Relation":1,"IncludeOwner":true,"IncludeReserve":false,"AttributeId":null,"TraitId":null,"SeriesId":null,"FamilyId":null},"RequireRoster":false,"RosterRequirement":null,"Scaling":5,"ScalingKey":null,"ScalingRelation":0,"SourceStat":0,"HealthStepBp":100,"WholeHealthSteps":true,"Conditions":[],"MaximumUnits":2147483647,"Modifiers":[{"Target":0,"Stat":7,"Bundle":0,"Family":0,"Operation":2,"Amount":100,"ScaleByStatusPotency":false,"PotencyCoefficientBp":10000,"SerializedTarget":-1,"SerializedStat":-1,"SerializedBundle":-1,"SerializedFamily":-1,"SerializedOperation":-1,"ResolvedTarget":0,"ResolvedStat":7,"ResolvedBundle":0,"ResolvedFamily":0,"ResolvedOperation":2}]}],"Reactions":[],"Triggers":[]}'
+  studioDefinitionJson: '{"BattleTraitGrants":[],"Policies":[],"Support":null,"Id":"fighter.pre-release.billy97.passive","Auras":[{"Id":"aura.a84d154505ed400c9076380e90212426","Gate":{"MinimumTier":0,"MaximumTier":5,"Modes":3,"Presence":1,"AllowDefeatedOwner":false},"Targets":{"Relation":1,"IncludeOwner":true,"IncludeReserve":false,"AttributeId":null,"TraitId":null,"SeriesId":null,"FamilyId":null},"RequireRoster":false,"RosterRequirement":null,"Scaling":5,"ScalingKey":null,"ScalingRelation":0,"SourceStat":0,"HealthStepBp":100,"WholeHealthSteps":true,"Conditions":[],"MaximumUnits":2147483647,"Modifiers":[{"Target":0,"Stat":7,"Bundle":0,"Family":0,"Operation":2,"Amount":100,"MissingHealthStepBp":0,"Element":0,"EntityDefinitionId":null,"AdditiveSourceStat":1,"AdditiveSourceStatCoefficientBp":0,"ScaleByStatusPotency":false,"PotencyCoefficientBp":10000,"SerializedTarget":-1,"SerializedStat":-1,"SerializedBundle":-1,"SerializedFamily":-1,"SerializedOperation":-1,"SerializedElement":-1,"ResolvedTarget":0,"ResolvedStat":7,"ResolvedBundle":0,"ResolvedFamily":0,"ResolvedOperation":2,"ResolvedElement":0}]}],"Reactions":[],"Triggers":[]}'

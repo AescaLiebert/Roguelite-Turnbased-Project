@@ -132,7 +132,9 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 case EffectKind.Damage:
                     if (operation is CounterEffectDefinition) DrawSpreadSettings(parent, operation.Spread, value => operation.Spread = value);
                     if (operation is CounterEffectDefinition) DrawStatusFields(parent, operation, path, "Attack");
-                    DrawStatusFields(parent, operation, path, "Family");
+                    DamageFamilyControl(parent, operation.Family, operation.DotType, (family, type) => {
+                        operation.Family = family; operation.DotType = type;
+                    });
                     EnumControl(parent, "Scale from", operation.Scaling, v => operation.Scaling = (StatScaling)v, true);
                     DrawStatusFields(parent, operation, path, operation.Scaling == StatScaling.Fixed ? "Magnitude" : "CoefficientBp", "KeywordId");
                     break;

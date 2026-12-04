@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PassiveDefinitionSO
   statusVisuals: []
   definition:
+    BattleTraitGrants: []
     Policies: []
     Support:
       Presence: 1
@@ -30,6 +31,7 @@ MonoBehaviour:
       AfterAttackStatusRecipeId: 
       RequiresElementalTeam: 0
       AttackCadence: 0
+      CadenceTrigger: 0
       CadenceDamageBp: 0
       CadenceDotBp: 0
     Id: fighter.joe96.passive.source
@@ -37,4 +39,4 @@ MonoBehaviour:
     Reactions: []
     Triggers: []
   studioSchema: 1
-  studioDefinitionJson: '{"Policies":[],"Support":null,"Id":"fighter.joe96.passive.source","Auras":[{"Id":"blue-def","Gate":{"MinimumTier":0,"MaximumTier":5,"Modes":-1,"Presence":0,"AllowDefeatedOwner":false},"Targets":{"Relation":2,"IncludeOwner":true,"IncludeReserve":true,"AttributeId":"attribute.blue","TraitId":"","SeriesId":""},"Scaling":0,"ScalingKey":"","ScalingRelation":0,"SourceStat":0,"MaximumUnits":0,"Modifiers":[{"Target":0,"Stat":1,"Bundle":0,"Family":0,"Operation":1,"Amount":6000,"ScaleByStatusPotency":false,"PotencyCoefficientBp":0,"SerializedTarget":0,"SerializedStat":-1,"SerializedBundle":0,"SerializedFamily":0,"SerializedOperation":-1,"ResolvedTarget":0,"ResolvedStat":1,"ResolvedBundle":0,"ResolvedFamily":0,"ResolvedOperation":1}]}],"Reactions":[],"Triggers":[]}'
+  studioDefinitionJson: '{"BattleTraitGrants":[],"Policies":[],"Support":null,"Id":"fighter.joe96.passive.source","Auras":[{"Id":"blue-def","Gate":{"MinimumTier":0,"MaximumTier":5,"Modes":-1,"Presence":0,"AllowDefeatedOwner":false},"Targets":{"Relation":2,"IncludeOwner":true,"IncludeReserve":true,"AttributeId":"attribute.blue","TraitId":"","SeriesId":"","FamilyId":null},"RequireRoster":false,"RosterRequirement":null,"Scaling":0,"ScalingKey":"","ScalingRelation":0,"SourceStat":0,"HealthStepBp":100,"WholeHealthSteps":false,"Conditions":[],"MaximumUnits":0,"Modifiers":[{"Target":0,"Stat":1,"Bundle":0,"Family":0,"Operation":1,"Amount":6000,"MissingHealthStepBp":0,"Element":0,"EntityDefinitionId":null,"AdditiveSourceStat":1,"AdditiveSourceStatCoefficientBp":0,"ScaleByStatusPotency":false,"PotencyCoefficientBp":0,"SerializedTarget":0,"SerializedStat":-1,"SerializedBundle":0,"SerializedFamily":0,"SerializedOperation":-1,"SerializedElement":-1,"ResolvedTarget":0,"ResolvedStat":1,"ResolvedBundle":0,"ResolvedFamily":0,"ResolvedOperation":1,"ResolvedElement":0}]}],"Reactions":[],"Triggers":[]}'

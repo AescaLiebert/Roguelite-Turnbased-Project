@@ -181,7 +181,7 @@ namespace FightingAllstar.Core.Combat
                 filter.Relation == PassiveRelation.Allies && owner.Side != target.Side ||
                 filter.Relation == PassiveRelation.Enemies && owner.Side == target.Side) return false;
             return (string.IsNullOrEmpty(filter.AttributeId) || target.Definition.AttributeId == filter.AttributeId) &&
-                (string.IsNullOrEmpty(filter.TraitId) || target.Definition.TraitIds?.Contains(filter.TraitId) == true) &&
+                (string.IsNullOrEmpty(filter.TraitId) || target.HasTrait(filter.TraitId)) &&
                 (string.IsNullOrEmpty(filter.SeriesId) || target.Definition.SeriesId == filter.SeriesId) &&
                 (string.IsNullOrEmpty(filter.FamilyId) || target.Definition.FamilyId == filter.FamilyId);
         }

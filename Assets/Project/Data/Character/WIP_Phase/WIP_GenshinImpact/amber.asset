@@ -35,7 +35,7 @@ MonoBehaviour:
   passiveDefinition: {fileID: 11400000, guid: 70494fcb63a64054ab81661c904ce212, type: 2}
   studioSchema: 1
   studioMetadataJson: '{"CategoryId":1411,"MainPhase":1,"SubPhase":5,"SchemaVersion":1,"RuntimeReady":true,"Id":"fighter.amber","SourceId":"fighter.amber","SourceRecord":0,"DisplayName":"[Genshin
-    Impact] Amber","FamilyId":"family.amber","Role":"","SeriesId":"series.genshin-impact","AttributeId":"attribute.red","RarityId":"rarity.r","TraitIds":["trait.genshin-impact","trait.region.mondstadt","trait.women"],"BaseStats":{"Attack":350,"Defense":150,"MaxHealth":3900,"CombatClass":2700,"HasDerivedCombatClass":false,"CombatClassReferenceValue":0,"CombatClassFlatBonus":0,"CombatClassReferenceScore":0,"CombatClassGrowthScore":0,"PierceBp":3500,"ResistanceBp":1000,"RegenerationBp":500,"CritChanceBp":2000,"CritDamageBp":15000,"CritResistanceBp":500,"CritDefenseBp":1500,"RecoveryBp":11000,"BlockChanceBp":0,"BlockPowerBp":0,"LifeStealBp":1000,"EvadeBp":0,"PerceptionBp":10000,"ControlBp":10000,"AvoidanceBp":10000,"ReflectDamageBp":0,"DamageOverTimeDealtBp":0,"DamageDealtBp":0,"AdditionalDamageDealtBp":0,"ElementalModifiers":[]},"StatGrowth":{"AttackBp":2135,"DefenseBp":2135,"HealthBp":2135,"CombatClassBp":0},"ArtifactLoadout":[],"Skills":[],"PassiveId":"fighter.amber.passive.source","PassiveSource":{"SourceType":"Off-Field","Description":"Increase
+    Impact] Amber","FamilyId":"family.amber","Role":"","SeriesId":"series.genshin-impact","AttributeId":"attribute.red","RarityId":"rarity.r","TraitIds":["trait.genshin-impact","trait.region.mondstadt","trait.women"],"BaseStats":{"Attack":350,"Defense":150,"MaxHealth":3900,"CombatClass":2700,"HasDerivedCombatClass":false,"CombatClassReferenceValue":0,"CombatClassFlatBonus":0,"CombatClassReferenceScore":0,"CombatClassGrowthScore":0,"PierceBp":3500,"ResistanceBp":1000,"RegenerationBp":500,"CritChanceBp":2000,"CritDamageBp":15000,"CritResistanceBp":500,"CritDefenseBp":1500,"RecoveryBp":11000,"BlockChanceBp":0,"BlockPowerBp":0,"LifeStealBp":1000,"EvadeBp":0,"PerceptionBp":10000,"ControlBp":10000,"AvoidanceBp":10000,"ReflectDamageBp":0,"DamageOverTimeDealtBp":0,"DamageDealtBp":0,"AdditionalDamageDealtBp":0,"ShieldEfficiencyBp":0,"ElementalModifiers":[]},"StatGrowth":{"AttackBp":2735,"DefenseBp":2735,"HealthBp":2735,"CombatClassBp":0},"ArtifactLoadout":[],"Skills":[],"PassiveId":"fighter.amber.passive.source","PassiveSource":{"SourceType":"Off-Field","Description":"Increase
     allies Explosive(Explosion, Overload, Spread) Damage by 2 times\n\n[Gnosis Reaction:
     When all formatting team(including SUB) consists of ''Genshin Impact'', Elemental
     Damage applies Elemental Status and can trigger Elemental Reactions].","Restriction":"All","Provenance":"CharacterObject","Wording":{"Text":"Increase
@@ -43,7 +43,7 @@ MonoBehaviour:
     Spread) Damage by 2 times\n\n[Gnosis Reaction: When all formatting team<color=#60A5FA><b>(including
     SUB)</b></color> consists of <color=#60A5FA><b>Genshin Impact</b></color>, Elemental
     Damage applies Elemental Status and can trigger Elemental Reactions]","AutoHighlight":false,"AutomaticKeywords":true,"KeywordNotes":"","Highlights":[]}},"Passive":null,"HolyRelicSource":null,"ReviewNotes":[],"SourceTraits":[],"SourceStats":[],"UltimateTiers":[],"HasUltimateCardSettings":true,"UltimateCategory":0,"UltimateTargetScope":3,"UltimateDamageAnimation":{"HitCount":10,"Range":1,"Reaction":0,"ReactionTiming":0,"ResolvedHitCount":10},"StatsProvenance":0}'
-  studioBundleHash: studio-bundle-v1:42c7d1ef857f6084e79805aeda6c22cda2af545cc525895b5eac27db5cd953e3
+  studioBundleHash: studio-bundle-v1:916a8a7643a3069f9a09ca04e6c2cbd6bc29cef69f87ab3025bf721723620093
   studioAuthoringJson: '{"SchemaVersion":5,"Id":"studio.native.85f06005e947d1746bad48604c7c254e","Name":"[Genshin
     Impact] Amber","SourceCharacterId":"fighter.amber","LegacyCharacter":null,"AuthoredCharacter":null,"OwnsOpeningGauge":false,"ReplacedNativeReactionIds":[],"NativeReactionOrder":[],"CompatibilityReasons":{},"Parameters":[],"Rules":[],"Conditions":[],"Actions":[],"Modules":[],"Resources":[],"Statuses":[],"Policies":[],"AbilityVariants":[],"AbilityOverrides":[],"Description":{"SchemaVersion":1,"Id":"description.default","OwnerId":"studio.native.85f06005e947d1746bad48604c7c254e","DefaultLocale":"en","Locales":[{"Locale":"en","ReviewState":"Draft","ReviewedTextHash":"","ReviewedGameplayHash":"","Blocks":[{"Id":"paragraph.main","Kind":0,"StyleId":"","Source":"Increase
     allies Explosive(Explosion, Overload, Spread) Damage by 2 times\n\n[Gnosis Reaction:
@@ -77,9 +77,9 @@ MonoBehaviour:
   fighterAwakening: 0
   fighterUltimateLevel: 0
   LevelGrowth:
-    AttackBp: 2135
-    DefenseBp: 2135
-    HealthBp: 2135
+    AttackBp: 2735
+    DefenseBp: 2735
+    HealthBp: 2735
   Classpower: 2700
   attack: 350
   defense: 150

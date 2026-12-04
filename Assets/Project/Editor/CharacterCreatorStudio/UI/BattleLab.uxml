@@ -1,0 +1,14 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="True">
+    <ui:VisualElement name="lab-setup">
+        <ui:VisualElement class="studio-lab-header">
+            <ui:Label text="Battle Lab" class="studio-heading"/>
+            <ui:VisualElement class="studio-row studio-lab-modes">
+                <ui:Label text="Normal Battle" class="studio-lab-mode"/>
+                <ui:Button name="lab-challenge-boss" text="Challenge Boss · Unavailable"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="lab-actors" class="studio-lab-team"/>
+        <ui:VisualElement name="lab-enemies" class="studio-lab-team"/>
+        <ui:VisualElement name="lab-actions" class="studio-lab-header studio-lab-actions"/>
+    </ui:VisualElement>
+</ui:UXML>

@@ -17,8 +17,9 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: c0d6c456c3485c44ababbf789ac455a6, type: 3}
   actorVisualEffect: 1
   shieldVisualProfile: {fileID: 0}
-  polarity: 2
+  polarity: 1
   keywords:
   - Pyro RES
   - status.debuff.pyro-res
   description: Increases damage taken from Pyro attacks
+  useRecipeDescription: 0

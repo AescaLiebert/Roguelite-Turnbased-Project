@@ -60,7 +60,17 @@ namespace FightingAllstar.Presentation
             SetImage(root.Q<UiToolkitImage>("rarity-border"), rarity?.frame);
             SetImage(root.Q<UiToolkitImage>("attribute"), character == null || art == null ? null : art.Attribute(character.FighterAttribute));
             SetImage(root.Q<UiToolkitImage>("rarity-label"), rarity?.label);
-            SetImage(root.Q<UiToolkitImage>("series-label"), character == null || art == null ? null : art.Series(character.SeriesId));
+            var series = art?.Series(character?.SeriesId);
+            SetImage(root.Q<UiToolkitImage>("series-label"), series);
+            var seriesText = root.Q<Label>("series-text");
+            if (seriesText != null)
+            {
+                seriesText.text = series != null ? "" : character?.SeriesId switch
+                {
+                    "series.kof" => "KOF", "series.genshin-impact" => "GI", "series.tekken" => "TK", "series.sc" => "SC", _ => ""
+                };
+                seriesText.style.display = string.IsNullOrEmpty(seriesText.text) ? DisplayStyle.None : DisplayStyle.Flex;
+            }
 
             var badgeLabel = root.Q<Label>("slot-label");
             if (badgeLabel != null)

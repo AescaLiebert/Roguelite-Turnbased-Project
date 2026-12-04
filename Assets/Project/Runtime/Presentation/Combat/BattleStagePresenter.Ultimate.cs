@@ -12,21 +12,20 @@ namespace FightingAllstar.Presentation.Combat
         public bool UltimateRevealActive => _ultimateReveal != null;
         public bool UltimateLeadInActive { get; private set; }
 
-        public IEnumerator PrepareUltimate(TeamSide side)
+        private IEnumerator PrepareUltimateCamera(Transform source)
         {
-            yield return RecoverAttacker();
-            EndExecutionContext();
             if (_camera == null) yield break;
+            var area = _execution.Area;
+            var side = _teams.TryGetValue(_execution.SourceId, out var sourceSide) ? sourceSide : TeamSide.Player;
+            var shot = area ? PlanningShot(side) : _execution.WindUpShot;
             PlayCue(3);
             UltimateLeadInActive = true;
             try
             {
-                // The ultimate lead-in deliberately travels even after support cards;
-                // normal support queue cuts must not erase this anticipation movement.
+                // The lead-in travels even after support cards.
                 _cutFromSupport = false;
-                MoveToShot(PlanningShot(side), _arenaCenter, ultimateRestCameraDuration);
+                MoveToShot(shot, area ? _arenaCenter : source.position, ultimateRestCameraDuration);
                 yield return WaitForCameraTransition();
-                // Begin the artwork as soon as the camera arrives; no idle anticipation pause.
             }
             finally { UltimateLeadInActive = false; }
         }

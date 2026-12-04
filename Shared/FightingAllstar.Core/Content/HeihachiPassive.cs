@@ -38,7 +38,7 @@ namespace FightingAllstar.Core.Content
                     new PassiveCommandDefinition { Kind = PassiveCommandKind.ExecuteEffect,
                         Effect = new CardEffectOperationDefinition { Id = TriggerId + ".dot-damage", Kind = CardEffectOperationKind.Damage,
                             Target = EffectTargetScope.TriggerTarget, Damage = new DamageEffectRecipe {
-                                Family = DamageFamily.DamageOverTime, Scaling = StatScaling.Attack, StatSource = DamageStatSource.EffectOwner,
+                                Family = DamageFamily.DamageOverTime, DotType = DotType.Shock, Scaling = StatScaling.Attack, StatSource = DamageStatSource.EffectOwner,
                                 CoefficientBp = 5000, CannotCrit = true, CannotBlock = true } } },
                     new PassiveCommandDefinition { Kind = PassiveCommandKind.ExecuteEffect,
                         Effect = new CardEffectOperationDefinition { Id = TriggerId + ".remove-shock", Kind = CardEffectOperationKind.RemoveStatus,

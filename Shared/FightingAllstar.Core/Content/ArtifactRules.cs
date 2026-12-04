@@ -44,7 +44,7 @@ namespace FightingAllstar.Core.Content
     /// </summary>
     public static class ArtifactRules
     {
-        public const int MaxLevel = 20, CurrentSchema = 2, DustXp = 100;
+        public const int MaxLevel = 20, CurrentSchema = 3, DustXp = 100;
         public const int MinimumQualityBp = 7000, MaximumQualityBp = 10000;
         private static readonly string[] SetIds = { "striker", "bulwark", "lifebloom" };
         private static readonly string[] SlotIds = { "flower", "feather", "sandclock", "goblet", "crown" };
@@ -53,11 +53,11 @@ namespace FightingAllstar.Core.Content
         private static readonly (StatId Stat, int Minimum, int Maximum)[] MainPool =
         {
             (StatId.MaxHealth, 700, 4660), (StatId.Defense, 870, 5830), (StatId.Attack, 700, 4660),
-            (StatId.Pierce, 870, 5830), (StatId.Resistance, 470, 3110), (StatId.Regeneration, 470, 3110),
-            (StatId.CritChance, 470, 3110), (StatId.CritDamage, 930, 6220), (StatId.CritResistance, 470, 3110),
-            (StatId.CritDefense, 930, 6220), (StatId.Recovery, 470, 3110), (StatId.LifeSteal, 470, 3110),
-            (StatId.BlockChance, 470, 3110), (StatId.BlockPower, 930, 6220),
-            (StatId.DamageOverTimeDealt, 700, 4660), (StatId.DamageDealt, 700, 4660)
+            (StatId.Pierce, 435, 2915), (StatId.Resistance, 235, 1555), (StatId.Regeneration, 235, 1555),
+            (StatId.CritChance, 235, 1555), (StatId.CritDamage, 465, 3110), (StatId.CritResistance, 235, 1555),
+            (StatId.CritDefense, 465, 3110), (StatId.Recovery, 235, 1555), (StatId.LifeSteal, 235, 1555),
+            (StatId.BlockChance, 235, 1555), (StatId.BlockPower, 465, 3110),
+            (StatId.DamageOverTimeDealt, 350, 2330), (StatId.DamageDealt, 350, 2330)
         };
         private static readonly (StatId Stat, bool Percent, int Maximum)[] SubstatPool =
         {
@@ -108,17 +108,35 @@ namespace FightingAllstar.Core.Content
             set = default; slot = default; return false;
         }
 
-        /// <summary>Flower/Feather draw basic percentages; Sand Clock/Goblet/Crown also draw the authored secondary rates.</summary>
+        /// <summary>Generates an artifact with a main stat from its slot's pool.</summary>
         public static ArtifactInstance Generate(string instanceId, ArtifactRarity rarity, int seed = 0)
         {
-            var artifact = new ArtifactInstance { InstanceId = instanceId, Rarity = ClampRarity(rarity), Seed = seed == 0 ? Hash(instanceId ?? "artifact") : seed };
+            var artifact = NewInstance(instanceId, rarity, seed);
             artifact.Set = (ArtifactSet)Roll(artifact.Seed, "set", 3);
             artifact.Slot = (ArtifactSlot)Roll(artifact.Seed, "slot", 5);
             artifact.ItemId = ItemId(artifact.Set, artifact.Slot);
             GenerateLines(artifact);
-            artifact.SchemaVersion = CurrentSchema;
             return artifact;
         }
+
+        public static ArtifactInstance Generate(string instanceId, ArtifactRarity rarity, ArtifactSet set, ArtifactSlot slot,
+            StatId mainStat, int seed)
+        {
+            if (!Enum.IsDefined(typeof(ArtifactSet), set)) throw new ArgumentOutOfRangeException(nameof(set));
+            if (!TryMainStatRange(slot, mainStat, out _, out _)) throw new ArgumentOutOfRangeException(nameof(mainStat));
+            var artifact = NewInstance(instanceId, rarity, seed);
+            artifact.Set = set;
+            artifact.Slot = slot;
+            artifact.ItemId = ItemId(set, slot);
+            GenerateLines(artifact, mainStat);
+            return artifact;
+        }
+
+        private static ArtifactInstance NewInstance(string instanceId, ArtifactRarity rarity, int seed) => new ArtifactInstance
+        {
+            InstanceId = instanceId, Rarity = ClampRarity(rarity),
+            Seed = seed == 0 ? Hash(instanceId ?? "artifact") : seed, SchemaVersion = CurrentSchema
+        };
 
         /// <summary>Migrates old rarity-only instances without changing their unique receipt identity.</summary>
         public static void Normalize(ArtifactInstance artifact)
@@ -155,11 +173,20 @@ namespace FightingAllstar.Core.Content
         public static bool TryMainStatRange(ArtifactSlot slot, StatId stat, out int minimum, out int maximum)
         {
             minimum = maximum = 0;
-            if (!Enum.IsDefined(typeof(ArtifactSlot), slot)) return false;
-            foreach (var rule in MainPool.Take(slot == ArtifactSlot.Flower || slot == ArtifactSlot.Feather ? 3 : MainPool.Length))
+            if (!AllowsMainStat(slot, stat)) return false;
+            foreach (var rule in MainPool)
                 if (rule.Stat == stat) { minimum = rule.Minimum; maximum = rule.Maximum; return true; }
             return false;
         }
+
+        private static bool AllowsMainStat(ArtifactSlot slot, StatId stat) => slot switch
+        {
+            ArtifactSlot.Flower => stat == StatId.MaxHealth,
+            ArtifactSlot.Feather => stat == StatId.Attack,
+            ArtifactSlot.SandClock => stat == StatId.Defense,
+            ArtifactSlot.Goblet or ArtifactSlot.Crown => !IsBasic(stat),
+            _ => false
+        };
 
         /// <summary>Authored SSR base for one substat roll; zero means the exact identity is outside the pool.</summary>
         public static int SubstatBaseValue(ArtifactStatLine line)
@@ -173,7 +200,7 @@ namespace FightingAllstar.Core.Content
         /// <summary>Applies the supplied quality (70% to 100%) and rarity (one to five stars) to one authored roll.</summary>
         public static int SubstatRollValue(ArtifactStatLine line, ArtifactRarity rarity, int qualityBp) =>
             (int)((long)SubstatBaseValue(line) * Math.Max(MinimumQualityBp, Math.Min(MaximumQualityBp, qualityBp)) *
-                (int)ClampRarity(rarity) / (MaximumQualityBp * 5));
+                (int)ClampRarity(rarity) / (MaximumQualityBp * 10));
 
         public static long RequiredXp(ArtifactInstance artifact, int level) => RequiredXp(artifact?.Rarity ?? ArtifactRarity.Common, level);
         public static long RequiredXp(ArtifactRarity rarity, int level) => Math.Max(1, (int)ClampRarity(rarity)) * (100L + 30L * Math.Max(0, Math.Min(MaxLevel - 1, level)));
@@ -381,17 +408,17 @@ namespace FightingAllstar.Core.Content
             (equipped ?? Enumerable.Empty<ArtifactInstance>()).Where(a => a != null).GroupBy(a => a.Slot).Select(g => g.First()).ToList();
         private static ArtifactRarity ClampRarity(ArtifactRarity rarity) => (ArtifactRarity)Math.Max(1, Math.Min(5, (int)rarity));
         private static string Identity(ArtifactStatLine line) => line.Stat + ":" + line.Percent;
-        private static void GenerateLines(ArtifactInstance artifact)
+        private static void GenerateLines(ArtifactInstance artifact, StatId? mainStat = null)
         {
-            artifact.MainStat = GenerateMainLine(artifact);
+            artifact.MainStat = mainStat.HasValue ? new ArtifactStatLine { Stat = mainStat.Value, Percent = true } : GenerateMainLine(artifact);
             artifact.MainStat.Value = MainValue(artifact);
             artifact.Substats = new List<ArtifactStatLine>();
             RepairLines(artifact, true);
         }
         private static ArtifactStatLine GenerateMainLine(ArtifactInstance artifact)
         {
-            var count = artifact.Slot == ArtifactSlot.Flower || artifact.Slot == ArtifactSlot.Feather ? 3 : MainPool.Length;
-            return new ArtifactStatLine { Stat = MainPool[Roll(artifact.Seed, "main", count)].Stat, Percent = true };
+            var pool = MainPool.Where(rule => AllowsMainStat(artifact.Slot, rule.Stat)).ToArray();
+            return new ArtifactStatLine { Stat = pool[Roll(artifact.Seed, "main", pool.Length)].Stat, Percent = true };
         }
         private static int QualityValue(ArtifactInstance artifact, ArtifactStatLine line, string purpose)
         {
@@ -404,7 +431,7 @@ namespace FightingAllstar.Core.Content
         /// <summary>Migrates authored balance once, then repairs imported data without rerolling valid current-schema lines.</summary>
         private static void RepairLines(ArtifactInstance artifact, bool migrate)
         {
-            // Old flat basic mains keep their stat identity and adopt the percentage form in the new table.
+            // Legacy flat basic mains adopt percentage form before slot validation.
             if (artifact.MainStat != null && IsBasic(artifact.MainStat.Stat)) artifact.MainStat.Percent = true;
             if (artifact.MainStat == null || !artifact.MainStat.Percent ||
                 !TryMainStatRange(artifact.Slot, artifact.MainStat.Stat, out _, out _)) artifact.MainStat = GenerateMainLine(artifact);

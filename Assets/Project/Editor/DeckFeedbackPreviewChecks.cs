@@ -20,7 +20,9 @@ namespace FightingAllstar.EditorTools
     {
         private const string Running = "DeckFeedbackChecks.Running";
         private const string DetailScope = "DeckFeedbackChecks.DetailScope";
+        private const string EnemyRealignScope = "DeckFeedbackChecks.EnemyRealignScope";
         private static bool DetailsOnly => SessionState.GetBool(DetailScope, false);
+        private static bool EnemyRealignOnly => SessionState.GetBool(EnemyRealignScope, false);
         private const BindingFlags Private = BindingFlags.Instance | BindingFlags.NonPublic;
         private static int _step;
         private static double _at;
@@ -38,6 +40,10 @@ namespace FightingAllstar.EditorTools
         private static BattleState _fixture;
         private static BattleEvent _draw;
         private static List<BattleEvent> _enemyEvents;
+        private static bool _enemyActionFinished;
+        private static bool _enemyMergeStaged;
+        private static bool _enemyRankTwoCollision;
+        private static bool _enemyRankThreeCollision;
         private static bool _background;
         private static bool _backgroundCaptured;
         private static int _assertions;
@@ -47,13 +53,25 @@ namespace FightingAllstar.EditorTools
         [MenuItem("Fighting Allstar/Validation/Deck Feedback")]
         public static void Run()
         {
-            SessionState.SetBool(DetailScope, false); Begin();
+            SessionState.SetBool(DetailScope, false);
+            SessionState.SetBool(EnemyRealignScope, false);
+            Begin();
         }
 
         [MenuItem("Fighting Allstar/Validation/Skill Details and First Hold")]
         public static void RunDetails()
         {
-            SessionState.SetBool(DetailScope, true); Begin();
+            SessionState.SetBool(DetailScope, true);
+            SessionState.SetBool(EnemyRealignScope, false);
+            Begin();
+        }
+
+        [MenuItem("Fighting Allstar/Validation/Enemy Deck Realign")]
+        public static void RunEnemyRealign()
+        {
+            SessionState.SetBool(DetailScope, false);
+            SessionState.SetBool(EnemyRealignScope, true);
+            Begin();
         }
 
         private static void Begin()
@@ -118,6 +136,23 @@ namespace FightingAllstar.EditorTools
             }
         }
 
+        private static IEnumerator PlayFirstEnemyAction(CoreBattleSceneController c)
+        {
+            var views = (Dictionary<string, VisualElement>)Get(c, "_enemyHandCardViews");
+            foreach (var item in _enemyEvents.Skip(1))
+            {
+                yield return (IEnumerator)Call(c, "PresentEvent", item);
+                if (item.Kind == BattleEventKind.CardsMerged && item.HandRealignActionId == "enemy-spacer")
+                {
+                    var display = (BattleState)Get(c, "_displayState");
+                    _enemyMergeStaged |= !display.Opponent.Hand.Any(card => card.Id == item.ConsumedCardId) &&
+                        views.ContainsKey(item.ConsumedCardId);
+                }
+                if (item.Kind == BattleEventKind.ActionCompleted) break;
+            }
+            _enemyActionFinished = true;
+        }
+
         private static void Tick()
         {
             if (!SessionState.GetBool(Running, false)) return;
@@ -143,6 +178,7 @@ namespace FightingAllstar.EditorTools
                         Application.runInBackground = true;
                         if (c.PresentationPhase != BattlePresentationPhase.Planning) return;
                         _fixture = ((IBattleSession)Get(c, "_session")).GetSnapshot();
+                        if (EnemyRealignOnly) { Next(15); break; }
                         var owner = _fixture.Player.Fighters[0];
                         _fixture.Player.Hand = new List<CardState> { Card("fixture-a", owner, 1),
                             Card("fixture-spacer", owner, 2), Card("fixture-b", owner, 1) };
@@ -328,12 +364,19 @@ namespace FightingAllstar.EditorTools
                         Set(c, "_isAnimatingCards", false); Call(c, "RefreshView");
                         var enemy = _fixture.Clone(); enemy.ActingSide = TeamSide.Opponent;
                         enemy.ActionBudget = 3; enemy.Opponent.Hand.Clear();
-                        for (var i = 0; i < 3; i++) enemy.Opponent.Hand.Add(Card("enemy-fixture-" + i, enemy.Opponent.Fighters[i], 1));
+                        var mergeOwner = enemy.Opponent.Fighters[0];
+                        var spacerOwner = enemy.Opponent.Fighters[1];
+                        var rankTwo = Card("enemy-rank-two", mergeOwner, 1);
+                        rankTwo.Rank = 2;
+                        enemy.Opponent.Hand.AddRange(new[] { rankTwo, Card("enemy-left", mergeOwner, 1),
+                            Card("enemy-spacer", spacerOwner, 1), Card("enemy-right", mergeOwner, 1),
+                            Card("enemy-tail", enemy.Opponent.Fighters[2], 1) });
                         var enemyDraft = new PlanDraft(enemy);
-                        foreach (var card in enemy.Opponent.Hand)
-                            Check(enemyDraft.QueuePlay(card.Id, enemy.Player.Fighters[0].Id, out var reason), reason);
+                        foreach (var cardId in new[] { "enemy-spacer", "enemy-rank-two", "enemy-tail" })
+                            Check(enemyDraft.QueuePlay(cardId, enemy.Player.Fighters[0].Id, out var reason), reason);
                         Check(BattleEngine.TryResolvePlan(enemy, enemyDraft.BuildPlan("visual-enemy-plan"), out var resolved, out var error), error);
                         _enemyEvents = resolved.Events.Skip(enemy.Events.Count).ToList();
+                        Set(c, "_session", new LocalBattleSession(resolved));
                         Set(c, "_snapshot", enemy); Set(c, "_displayState", enemy.Clone()); Set(c, "_isPlayingEvents", true);
                         Call(c, "RenderEnemyHand");
                         c.StartCoroutine((IEnumerator)Call(c, "PresentCommittedPlan", _enemyEvents[0]));
@@ -341,37 +384,53 @@ namespace FightingAllstar.EditorTools
                     case 11:
                         Check(c.PresentationPhase == BattlePresentationPhase.EnemyPlanning, "Enemy did not enter a draft presentation state.");
                         Check(root.Q("enemy-plan-row").childCount == 3, "Enemy draft did not display the full committed queue.");
-                        Check(((BattleState)Get(c, "_displayState")).Opponent.Hand.Count == 3, "Draft visuals consumed live enemy cards early.");
+                        Check(((BattleState)Get(c, "_displayState")).Opponent.Hand.Count == 5, "Draft visuals consumed live enemy cards early.");
                         var enemyViews = (Dictionary<string, VisualElement>)Get(c, "_enemyHandCardViews");
                         Check(root.Q("enemy-deck-field").worldBound.xMax < root.worldBound.width * .4f &&
                             root.Q("enemy-plan-field").worldBound.xMax < root.worldBound.width * .4f,
                             "Enemy hand and action queue did not move to the left side.");
-                        Check(enemyViews["enemy-fixture-0"].resolvedStyle.width <= 52.1f &&
-                            enemyViews["enemy-fixture-0"].resolvedStyle.height <= 80.1f,
+                        Check(enemyViews["enemy-rank-two"].resolvedStyle.width <= 52.1f &&
+                            enemyViews["enemy-rank-two"].resolvedStyle.height <= 80.1f,
                             "Enemy deck cards did not shrink.");
-                        Check(Mathf.Abs(enemyViews["enemy-fixture-0"].resolvedStyle.left - enemyViews["enemy-fixture-1"].resolvedStyle.left) <=
-                            enemyViews["enemy-fixture-0"].resolvedStyle.width + .1f, "Enemy cards leave empty gaps.");
+                        _initialSpacing = enemyViews["enemy-rank-two"].resolvedStyle.left - enemyViews["enemy-left"].resolvedStyle.left;
+                        Check(_initialSpacing <= enemyViews["enemy-rank-two"].resolvedStyle.width + .1f, "Enemy cards leave empty gaps.");
                         Capture("06-enemy-plan-locked"); Next(16); break;
                     case 16:
-                        var played = _enemyEvents.First(item => item.Kind == BattleEventKind.CardPlayed);
-                        Call(c, "AdvanceExecution", played);
-                        c.StartCoroutine((IEnumerator)Call(c, "AnimateEnemyCardUse", played));
-                        Next(12, .6); break;
+                        _enemyActionFinished = _enemyMergeStaged = _enemyRankTwoCollision = _enemyRankThreeCollision = false;
+                        c.StartCoroutine(PlayFirstEnemyAction(c));
+                        Next(12, 0); break;
                     case 12:
-                        Check(((BattleState)Get(c, "_displayState")).Opponent.Hand.Count == 2, "Enemy card use failed to consume its selected live card.");
-                        var skipped = new BattleEvent { Kind = BattleEventKind.ActionFizzled, CardId = "enemy-fixture-1",
-                            SourceId = _fixture.Opponent.Fighters[1].Id, Message = "Fixture interruption" };
+                        var realignViews = (Dictionary<string, VisualElement>)Get(c, "_enemyHandCardViews");
+                        if (c.PresentationPhase == BattlePresentationPhase.DeckRealign &&
+                            realignViews.TryGetValue("enemy-left", out var left) && left.ClassListContains("merge-colliding"))
+                        {
+                            _enemyRankTwoCollision |= realignViews.TryGetValue("enemy-right", out var right) && right.ClassListContains("merge-colliding");
+                            _enemyRankThreeCollision |= realignViews.TryGetValue("enemy-rank-two", out var original) && original.ClassListContains("merge-colliding");
+                        }
+                        if (!_enemyActionFinished) return;
+                        Check(_enemyMergeStaged && _enemyRankTwoCollision && _enemyRankThreeCollision,
+                            "Enemy deck did not stage and then visibly play both authoritative merges.");
+                        Check(realignViews.Count == 2 && realignViews["enemy-rank-two"].ClassListContains("rank-three") &&
+                            realignViews.ContainsKey("enemy-tail"), "The enemy row must settle with the stable R3 survivor and tail only.");
+                        Check(Mathf.Abs(realignViews["enemy-rank-two"].resolvedStyle.left -
+                            realignViews["enemy-tail"].resolvedStyle.left - _initialSpacing) < .2f,
+                            "Enemy realignment changed card spacing.");
+                        Capture("07-enemy-deck-realignment");
+                        var skipped = new BattleEvent { Kind = BattleEventKind.ActionFizzled, CardId = "enemy-rank-two",
+                            SourceId = _fixture.Opponent.Fighters[0].Id, Message = "Fixture interruption" };
                         Call(c, "AdvanceExecution", skipped);
                         Check(root.Q("enemy-plan-row")[1].ClassListContains("fizzled"), "Interrupted enemy action did not mark its queue slot as skipped.");
-                        Capture("07-enemy-plan-skipped"); Next(13); break;
+                        Capture("08-enemy-plan-skipped"); Next(13); break;
                     case 13:
                         var authority = SnapshotJson.Serialize(((IBattleSession)Get(c, "_session")).GetSnapshot());
                         Call(c, "SkipAnimations");
                         Check(authority == SnapshotJson.Serialize(((IBattleSession)Get(c, "_session")).GetSnapshot()), "Skip changed authority state.");
+                        Check(authority == SnapshotJson.Serialize((BattleState)Get(c, "_displayState")), "Skip did not snap playback to the authority snapshot.");
                         Check(root.Q("enemy-plan-field").resolvedStyle.display == DisplayStyle.None, "Skip left the enemy queue visible.");
                         SessionState.SetBool(Running, false);
                         Application.runInBackground = _background;
                         Debug.Log("DECK FEEDBACK VISUAL PASS: " + _assertions + " assertions; evidence in Logs/DeckFeedbackEvidence.");
+                        if (EnemyRealignOnly && Application.isBatchMode) EditorApplication.Exit(0);
                         break;
                 }
             }
@@ -380,6 +439,7 @@ namespace FightingAllstar.EditorTools
                 SessionState.SetBool(Running, false);
                 Application.runInBackground = _background;
                 Debug.LogError("DECK FEEDBACK VISUAL FAIL: step " + _step + " " + error);
+                if (EnemyRealignOnly && Application.isBatchMode) EditorApplication.Exit(1);
             }
         }
     }

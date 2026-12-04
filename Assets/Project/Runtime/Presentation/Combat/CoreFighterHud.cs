@@ -59,9 +59,9 @@ namespace FightingAllstar.Presentation.Combat
             public GameObject Root;
             public RectTransform Rect;
             public Image FillImage;
+            public Image DraftImage;
             public Coroutine Routine;
-            public bool IsTrue;
-            public bool IsDraft;
+            public float SolidFill;
         }
 
         private sealed class StatusViewEntry
@@ -86,8 +86,7 @@ namespace FightingAllstar.Presentation.Combat
         }
 
         private readonly PGSegment[] _pgSegments = new PGSegment[5];
-        private int _currentTruePG;
-        private int _currentPreviewPG;
+        private int _currentGaugeBp;
         private bool _pgInitialized;
         private Color _pgBaseColor = new Color(1f, 0.59f, 0f, 1f);
         private readonly Color _pgFlashColor = Color.white;
@@ -253,160 +252,95 @@ namespace FightingAllstar.Presentation.Combat
 
         public void SetPowerGauge(int powerGauge) => SetPowerGauge(powerGauge, -1);
 
-        public void SetPowerGaugeRemainder(int remainderBp)
-        {
-            EnsureSegments();
-            foreach (var segment in _pgSegments)
-                if (segment?.FillImage != null) { segment.FillImage.type = Image.Type.Filled; segment.FillImage.fillMethod = Image.FillMethod.Horizontal; segment.FillImage.fillAmount = 1; }
-            if (remainderBp <= 0 || _currentPreviewPG >= 5) return;
-            var partial = _pgSegments[_currentPreviewPG];
-            if (partial == null) return;
-            if (partial.Routine != null) StopCoroutine(partial.Routine);
-            partial.Routine = null;
-            partial.Root.SetActive(true);
-            partial.Rect.localScale = Vector3.one;
-            partial.FillImage.fillAmount = Mathf.Clamp01(remainderBp / 10000f);
-            partial.FillImage.color = _pgBaseColor;
-        }
+        public void SetPowerGauge(int truePowerGauge, int previewPowerGauge, int remainderBp = 0) =>
+            SetPowerGaugePreview(truePowerGauge, remainderBp,
+                previewPowerGauge < 0 ? -1 : Mathf.Clamp(previewPowerGauge, 0, 5) * 10000 + remainderBp);
 
-        public void SetPowerGauge(int truePowerGauge, int previewPowerGauge)
+        public void SetPowerGaugePreview(int powerGauge, int remainderBp, int projectedBp)
         {
-            truePowerGauge = Mathf.Clamp(truePowerGauge, 0, 5);
-            var effectivePreview = previewPowerGauge >= 0 ? Mathf.Clamp(previewPowerGauge, 0, 5) : truePowerGauge;
-
+            var gaugeBp = Mathf.Clamp(Mathf.Clamp(powerGauge, 0, 5) * 10000 + Mathf.Clamp(remainderBp, 0, 9999), 0, 50000);
+            var previewBp = projectedBp < 0 ? gaugeBp : Mathf.Clamp(projectedBp, 0, 50000);
             if (powerGaugeSlider != null)
             {
                 powerGaugeSlider.minValue = 0;
                 powerGaugeSlider.maxValue = 5;
-                powerGaugeSlider.wholeNumbers = true;
-                powerGaugeSlider.SetValueWithoutNotify(0);
-                powerGaugeSlider.SetValueWithoutNotify(effectivePreview);
+                powerGaugeSlider.wholeNumbers = false;
+                powerGaugeSlider.SetValueWithoutNotify(gaugeBp / 10000f);
             }
 
             EnsureSegments();
-
-            // Opening/cinematic HUDs can be hidden while playback updates their gauge.
-            if (!_pgInitialized || !isActiveAndEnabled)
+            var animate = _pgInitialized && isActiveAndEnabled;
+            for (var i = 0; i < _pgSegments.Length; i++)
             {
-                _pgInitialized = true;
-                _currentTruePG = truePowerGauge;
-                _currentPreviewPG = effectivePreview;
-                ApplyImmediateVisuals(truePowerGauge, effectivePreview);
-                return;
-            }
-
-            var oldTrue = _currentTruePG;
-            _currentTruePG = truePowerGauge;
-            _currentPreviewPG = effectivePreview;
-
-            // Handle True PG gains (Enter animation: flash white, scale down a bit)
-            if (truePowerGauge > oldTrue)
-            {
-                for (var i = oldTrue; i < truePowerGauge; i++)
+                var segment = _pgSegments[i];
+                if (segment == null) continue;
+                var actualFill = GaugeSegmentFill(gaugeBp, i);
+                var previewFill = GaugeSegmentFill(previewBp, i);
+                var solidFill = Mathf.Min(actualFill, previewFill);
+                var draftEnd = Mathf.Max(actualFill, previewFill);
+                var previousFill = GaugeSegmentFill(_currentGaugeBp, i);
+                var playEnter = animate && previousFill < 1 && actualFill >= 1 && solidFill > 0;
+                var playExit = animate && previousFill > 0 && actualFill == 0;
+                if (!animate || playEnter || playExit || segment.SolidFill != solidFill)
                 {
-                    var seg = _pgSegments[i];
-                    if (seg == null) continue;
-                    if (seg.Routine != null) StopCoroutine(seg.Routine);
-                    seg.Routine = StartCoroutine(AnimateEnter(seg));
-                }
-            }
-            // Handle True PG losses (Exit animation: slowly scale up a bit, flash white, remove)
-            else if (truePowerGauge < oldTrue)
-            {
-                for (var i = truePowerGauge; i < oldTrue; i++)
-                {
-                    var seg = _pgSegments[i];
-                    if (seg == null) continue;
-                    if (seg.Routine != null) StopCoroutine(seg.Routine);
-                    seg.Routine = StartCoroutine(AnimateExit(seg));
-                }
-            }
-
-            // Existing True PG segments below min(oldTrue, truePowerGauge) that aren't animating
-            for (var i = 0; i < Mathf.Min(oldTrue, truePowerGauge); i++)
-            {
-                var seg = _pgSegments[i];
-                if (seg == null || seg.Routine != null) continue;
-                seg.IsTrue = true;
-                seg.IsDraft = false;
-                seg.Root.SetActive(true);
-                seg.Rect.localScale = Vector3.one;
-                seg.FillImage.color = _pgBaseColor;
-            }
-
-            // Handle draft preview segments (slowly flicker in draft state)
-            if (effectivePreview > truePowerGauge)
-            {
-                for (var i = truePowerGauge; i < effectivePreview; i++)
-                {
-                    var seg = _pgSegments[i];
-                    if (seg == null) continue;
-                    if (seg.Routine != null)
+                    if (segment.Routine != null) StopCoroutine(segment.Routine);
+                    segment.Routine = null;
+                    segment.SolidFill = solidFill;
+                    if (playExit)
                     {
-                        StopCoroutine(seg.Routine);
-                        seg.Routine = null;
+                        // The queued spend may already be shown as a flickering preview.
+                        // Animate the actual points leaving even when their solid fill was hidden.
+                        SetGaugeSegmentRange(segment.Rect, i, 0, previousFill);
+                        segment.FillImage.color = _pgBaseColor;
+                        segment.Routine = StartCoroutine(AnimateExit(segment));
                     }
-                    seg.IsTrue = false;
-                    seg.IsDraft = true;
-                    seg.Root.SetActive(true);
-                    seg.Rect.localScale = Vector3.one;
+                    else
+                    {
+                        SetGaugeSegmentRange(segment.Rect, i, 0, solidFill);
+                        segment.Rect.localScale = Vector3.one;
+                        segment.FillImage.color = _pgBaseColor;
+                        segment.Root.SetActive(solidFill > 0);
+                        if (playEnter) segment.Routine = StartCoroutine(AnimateEnter(segment));
+                    }
                 }
-            }
-            else if (effectivePreview < truePowerGauge)
-            {
-                for (var i = effectivePreview; i < truePowerGauge; i++)
-                {
-                    var seg = _pgSegments[i];
-                    if (seg == null || seg.Routine != null) continue;
-                    seg.IsDraft = true;
-                }
-            }
 
-            // Inactive segments (above max of true and preview, not currently animating exit)
-            var highestActive = Mathf.Max(truePowerGauge, effectivePreview);
-            for (var i = highestActive; i < 5; i++)
-            {
-                var seg = _pgSegments[i];
-                if (seg == null || seg.Routine != null) continue;
-                seg.IsTrue = false;
-                seg.IsDraft = false;
-                seg.Root.SetActive(false);
+                SetGaugeSegmentRange(segment.DraftImage.rectTransform, i, solidFill, draftEnd);
+                segment.DraftImage.enabled = draftEnd > solidFill;
             }
+            _currentGaugeBp = gaugeBp;
+            _pgInitialized = true;
+            UpdateDraftFlicker();
+        }
+
+        internal IEnumerator WaitForPowerGaugeDepletion()
+        {
+            while (isActiveAndEnabled && Array.Exists(_pgSegments, segment => segment?.Routine != null && segment.SolidFill == 0))
+                yield return null;
+        }
+
+        private static float GaugeSegmentFill(int gaugeBp, int index) =>
+            Mathf.Clamp01((gaugeBp - index * 10000) / 10000f);
+
+        private static void SetGaugeSegmentRange(RectTransform rect, int index, float start, float end)
+        {
+            // The HUD uses a sprite-free image. Size its rectangle to show the solid and flickering portions independently.
+            rect.anchorMin = new Vector2((index + start) / 5f, 0f);
+            rect.anchorMax = new Vector2((index + end) / 5f, 1f);
+            rect.offsetMin = new Vector2(Mathf.Lerp(1.5f, -1.5f, start), .5f);
+            rect.offsetMax = new Vector2(Mathf.Lerp(1.5f, -1.5f, end), -.5f);
         }
 
         private void UpdateDraftFlicker()
         {
-            var hasDraft = false;
-            for (var i = 0; i < 5; i++)
-            {
-                var s = _pgSegments[i];
-                if (s != null && s.IsDraft)
-                {
-                    hasDraft = true;
-                    break;
-                }
-            }
-            if (!hasDraft) return;
-
-            var wave = (Mathf.Sin(Time.unscaledTime * 4.0f) + 1f) * 0.5f;
-            var alpha = Mathf.Lerp(0.05f, 0.95f, wave);
-            var tint = Color.Lerp(_pgBaseColor, new Color(1f, 0.95f, 0.8f, 1f), 0.25f);
-            var draftColor = new Color(tint.r, tint.g, tint.b, alpha);
-
-            for (var i = 0; i < 5; i++)
-            {
-                var s = _pgSegments[i];
-                if (s != null && s.IsDraft && s.FillImage != null && s.Routine == null)
-                {
-                    s.FillImage.color = draftColor;
-                }
-            }
+            var wave = (Mathf.Sin(Time.unscaledTime * 4f) + 1f) * .5f;
+            var tint = Color.Lerp(_pgBaseColor, new Color(1f, .95f, .8f), .25f);
+            tint.a = Mathf.Lerp(.05f, .95f, wave);
+            foreach (var segment in _pgSegments)
+                if (segment?.DraftImage.enabled == true) segment.DraftImage.color = tint;
         }
 
         private IEnumerator AnimateEnter(PGSegment seg)
         {
-            seg.IsTrue = true;
-            seg.IsDraft = false;
             seg.Root.SetActive(true);
             seg.Root.transform.SetAsLastSibling();
             seg.Rect.localScale = Vector3.one * 1.35f;
@@ -446,8 +380,6 @@ namespace FightingAllstar.Presentation.Combat
 
         private IEnumerator AnimateExit(PGSegment seg)
         {
-            seg.IsTrue = false;
-            seg.IsDraft = false;
             seg.Root.SetActive(true);
             seg.Root.transform.SetAsLastSibling();
 
@@ -481,41 +413,6 @@ namespace FightingAllstar.Presentation.Combat
             seg.Rect.localScale = Vector3.one;
             seg.Root.SetActive(false);
             seg.Routine = null;
-        }
-
-        private void ApplyImmediateVisuals(int truePG, int previewPG)
-        {
-            for (var i = 0; i < 5; i++)
-            {
-                var seg = _pgSegments[i];
-                if (seg == null) continue;
-                if (seg.Routine != null)
-                {
-                    StopCoroutine(seg.Routine);
-                    seg.Routine = null;
-                }
-                seg.Rect.localScale = Vector3.one;
-                if (i < truePG)
-                {
-                    seg.IsTrue = true;
-                    seg.IsDraft = false;
-                    seg.Root.SetActive(true);
-                    seg.FillImage.color = _pgBaseColor;
-                }
-                else if (i < previewPG)
-                {
-                    seg.IsTrue = false;
-                    seg.IsDraft = true;
-                    seg.Root.SetActive(true);
-                    seg.FillImage.color = _pgBaseColor;
-                }
-                else
-                {
-                    seg.IsTrue = false;
-                    seg.IsDraft = false;
-                    seg.Root.SetActive(false);
-                }
-            }
         }
 
         private void EnsureSegments()
@@ -565,13 +462,20 @@ namespace FightingAllstar.Presentation.Combat
                 img.color = _pgBaseColor;
                 img.raycastTarget = false;
 
+                var draftObject = new GameObject(segName + "_Draft", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+                draftObject.transform.SetParent(parent, false);
+                var draft = draftObject.GetComponent<Image>();
+                draft.sprite = img.sprite;
+                draft.material = img.material;
+                draft.raycastTarget = false;
+                draft.enabled = false;
+
                 _pgSegments[i] = new PGSegment
                 {
                     Root = segGo,
                     Rect = rect,
                     FillImage = img,
-                    IsTrue = false,
-                    IsDraft = false
+                    DraftImage = draft
                 };
                 segGo.SetActive(false);
             }

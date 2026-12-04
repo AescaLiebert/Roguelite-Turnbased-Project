@@ -31,7 +31,11 @@ namespace FightingAllstar.Core.Combat.AI
         public int MaxCandidates   = 30;
         public int BeamWidth       = 6;
         public int SimulationDepth = 5;     // Top N candidates to validate
-        public int OutcomeEvaluationDepth = 8; // Starting bound for independent elemental outcome sampling.
+        public int OutcomeEvaluationDepth = 4;
+        public int SearchNodeBudget = 72;
+        public int OutcomeSamples = 2;
+        public int ReplyNodeBudget;
+        public float ReplyWeight;
         public float NoisePercent  = 0.03f; // ±3% randomness to avoid robotic play
 
         /// <summary>
@@ -179,6 +183,19 @@ namespace FightingAllstar.Core.Combat.AI
                 profile.SurvivePenalty *= 1.1f;
             }
 
+            return profile;
+        }
+
+        internal static AiPersonalityProfile ForExpert(BattleTeamState team)
+        {
+            var profile = DeriveFromTeam(team);
+            profile.BeamWidth = 32;
+            profile.SearchNodeBudget = 144;
+            profile.OutcomeEvaluationDepth = 4;
+            profile.OutcomeSamples = 3;
+            profile.ReplyNodeBudget = 9;
+            profile.ReplyWeight = .35f;
+            profile.NoisePercent *= .5f;
             return profile;
         }
     }

@@ -15,7 +15,7 @@ MonoBehaviour:
   definitionId: fighter.pre-release.rugal94
   runtimeReady: 1
   familyId: family.rugal94
-  seriesId: series.kof
+  seriesId: series.kof94
   role: 
   mainPhase: 2
   subPhase: 2
@@ -30,7 +30,7 @@ MonoBehaviour:
   passiveRestriction: 1
   passiveDefinition: {fileID: 11400000, guid: 3c2af157cf05aa14a870d4f7dde6372b, type: 2}
   studioSchema: 1
-  studioMetadataJson: "{\"CategoryId\":2109,\"MainPhase\":2,\"SubPhase\":2,\"SchemaVersion\":1,\"RuntimeReady\":true,\"Id\":\"fighter.pre-release.rugal94\",\"SourceId\":\"pre-release-character.csv#row-9\",\"SourceRecord\":9,\"DisplayName\":\"Rugal94\",\"FamilyId\":\"family.rugal94\",\"Role\":\"\",\"SeriesId\":\"series.kof\",\"AttributeId\":\"attribute.blue\",\"RarityId\":\"rarity.sr\",\"TraitIds\":[\"trait.boss-syndrome\",\"trait.series-kof\",\"trait.male\",\"trait.orochi-blood\"],\"BaseStats\":{\"Attack\":300,\"Defense\":150,\"MaxHealth\":4500,\"CombatClass\":3100,\"HasDerivedCombatClass\":false,\"CombatClassReferenceValue\":0,\"CombatClassFlatBonus\":0,\"CombatClassReferenceScore\":0,\"CombatClassGrowthScore\":0,\"PierceBp\":4000,\"ResistanceBp\":0,\"RegenerationBp\":0,\"CritChanceBp\":1000,\"CritDamageBp\":11000,\"CritResistanceBp\":5000,\"CritDefenseBp\":0,\"RecoveryBp\":10000,\"BlockChanceBp\":1000,\"BlockPowerBp\":0,\"LifeStealBp\":2000,\"EvadeBp\":0,\"PerceptionBp\":10000,\"ControlBp\":10000,\"AvoidanceBp\":10000,\"ReflectDamageBp\":0,\"DamageOverTimeDealtBp\":0,\"DamageDealtBp\":0,\"AdditionalDamageDealtBp\":0,\"ElementalModifiers\":[]},\"StatGrowth\":{\"AttackBp\":2135,\"DefenseBp\":2135,\"HealthBp\":2135,\"CombatClassBp\":0},\"ArtifactLoadout\":[],\"Skills\":[],\"PassiveId\":\"fighter.pre-release.rugal94.passive\",\"PassiveSource\":{\"SourceType\":\"On-Field\",\"Description\":\"\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E2D\u0E31\u0E15\u0E23\u0E32\u0E2B\u0E25\u0E35\u0E01\u0E40\u0E25\u0E35\u0E48\u0E22\u0E07\u0E43\u0E2B\u0E49\u0E17\u0E35\u0E21
+  studioMetadataJson: "{\"CategoryId\":2109,\"MainPhase\":2,\"SubPhase\":2,\"SchemaVersion\":1,\"RuntimeReady\":true,\"Id\":\"fighter.pre-release.rugal94\",\"SourceId\":\"pre-release-character.csv#row-9\",\"SourceRecord\":9,\"DisplayName\":\"Rugal94\",\"FamilyId\":\"family.rugal94\",\"Role\":\"\",\"SeriesId\":\"series.kof94\",\"AttributeId\":\"attribute.blue\",\"RarityId\":\"rarity.sr\",\"TraitIds\":[\"trait.boss-syndrome\",\"trait.series-kof\",\"trait.male\",\"trait.orochi-blood\"],\"BaseStats\":{\"Attack\":300,\"Defense\":150,\"MaxHealth\":4500,\"CombatClass\":3100,\"HasDerivedCombatClass\":false,\"CombatClassReferenceValue\":0,\"CombatClassFlatBonus\":0,\"ConstellationCombatClassBonus\":0,\"CombatClassReferenceScore\":0,\"CombatClassGrowthScore\":0,\"PierceBp\":4000,\"ResistanceBp\":0,\"RegenerationBp\":0,\"CritChanceBp\":1000,\"CritDamageBp\":11000,\"CritResistanceBp\":5000,\"CritDefenseBp\":0,\"RecoveryBp\":10000,\"BlockChanceBp\":1000,\"BlockPowerBp\":0,\"LifeStealBp\":2000,\"EvadeBp\":0,\"PerceptionBp\":10000,\"ControlBp\":10000,\"AvoidanceBp\":10000,\"ReflectDamageBp\":0,\"DamageOverTimeDealtBp\":0,\"DamageDealtBp\":0,\"AdditionalDamageDealtBp\":0,\"ShieldEfficiencyBp\":0,\"ElementalModifiers\":[]},\"StatGrowth\":{\"AttackBp\":2635,\"DefenseBp\":2635,\"HealthBp\":2635,\"CombatClassBp\":0},\"ArtifactLoadout\":[],\"Skills\":[],\"PassiveId\":\"fighter.pre-release.rugal94.passive\",\"PassiveSource\":{\"SourceType\":\"On-Field\",\"Description\":\"\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E2D\u0E31\u0E15\u0E23\u0E32\u0E2B\u0E25\u0E35\u0E01\u0E40\u0E25\u0E35\u0E48\u0E22\u0E07\u0E43\u0E2B\u0E49\u0E17\u0E35\u0E21
     30%\",\"Restriction\":\"ALL\",\"Provenance\":\"ArtDirection/Character Database/Pre-Release-Character.csv\",\"Wording\":{\"Text\":\"Increase
     all allies Avoidance Rate by <color=#fbbf24><b>30%</b></color>\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},\"Passive\":null,\"HolyRelicSource\":null,\"ReviewNotes\":[\"Source:
     ArtDirection/Character Database/Pre-Release-Character.csv, CSV row 9; release
@@ -73,7 +73,7 @@ MonoBehaviour:
     neutral default; absent from CSV\",\"Value\":10000.0},{\"StatId\":\"Avoidance\",\"SourceField\":\"Not
     supplied\",\"SourceValue\":100.0,\"Unit\":\"percent\",\"Provenance\":\"Project
     neutral default; absent from CSV\",\"Value\":10000.0}],\"UltimateTiers\":[],\"HasUltimateCardSettings\":true,\"UltimateCategory\":0,\"UltimateTargetScope\":1,\"UltimateDamageAnimation\":{\"HitCount\":8,\"Range\":0,\"Reaction\":2,\"ReactionTiming\":0,\"ResolvedHitCount\":8},\"StatsProvenance\":0}"
-  studioBundleHash: studio-bundle-v1:60b451374d063a4aad4b6364fe30df8a32b305c1e43e25355cd641a2ae88bb6c
+  studioBundleHash: studio-bundle-v1:b2abe21eab6528e4232af4d508620c406352f1d6798f0a019b662cce538f1111
   studioAuthoringJson: "{\"SchemaVersion\":5,\"Id\":\"studio.pre-release.rugal94\",\"Name\":\"Rugal94\",\"SourceCharacterId\":\"fighter.pre-release.rugal94\",\"LegacyCharacter\":null,\"AuthoredCharacter\":null,\"OwnsOpeningGauge\":false,\"ReplacedNativeReactionIds\":[],\"NativeReactionOrder\":[],\"CompatibilityReasons\":{},\"Parameters\":[],\"Rules\":[],\"Conditions\":[],\"Actions\":[],\"Modules\":[],\"Resources\":[],\"Statuses\":[],\"Policies\":[],\"AbilityVariants\":[],\"AbilityOverrides\":[],\"Description\":{\"SchemaVersion\":1,\"Id\":\"description.default\",\"OwnerId\":\"studio.pre-release.rugal94\",\"DefaultLocale\":\"en\",\"Locales\":[{\"Locale\":\"en\",\"ReviewState\":\"Draft\",\"ReviewedTextHash\":\"\",\"ReviewedGameplayHash\":\"\",\"Blocks\":[{\"Id\":\"paragraph.main\",\"Kind\":0,\"StyleId\":\"\",\"Source\":\"\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E2D\u0E31\u0E15\u0E23\u0E32\u0E2B\u0E25\u0E35\u0E01\u0E40\u0E25\u0E35\u0E48\u0E22\u0E07\u0E43\u0E2B\u0E49\u0E17\u0E35\u0E21
     30%\",\"MechanicIds\":[],\"HasFallback\":true,\"Branches\":[],\"DetachedSnippetOrigins\":[]}]}],\"Bindings\":[]},\"Presentation\":{\"Id\":\"presentation.default\",\"ActorAssetGuid\":null,\"ActionClipGuid\":null,\"ReactionClipGuid\":null,\"DurationMilliseconds\":1000}}"
   studioLibraryJson: "{\"SchemaVersion\":1,\"Terms\":[{\"Id\":\"keyword.power-gauge\",\"Revision\":1,\"Category\":\"Resource\",\"GameplayDefinitionId\":\"\",\"StyleId\":\"style.keyword\",\"Names\":[{\"Locale\":\"en\",\"Text\":\"Power
@@ -104,9 +104,9 @@ MonoBehaviour:
   fighterAwakening: 0
   fighterUltimateLevel: 1
   LevelGrowth:
-    AttackBp: 2135
-    DefenseBp: 2135
-    HealthBp: 2135
+    AttackBp: 2635
+    DefenseBp: 2635
+    HealthBp: 2635
   Classpower: 3100
   attack: 300
   defense: 150

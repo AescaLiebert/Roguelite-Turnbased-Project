@@ -12,12 +12,56 @@ namespace FightingAllstar.Presentation.Combat
     {
         private VisualElement _readySidebar;
         private readonly Dictionary<string, VisualElement> _readyTags = new Dictionary<string, VisualElement>();
+        private CardState _pendingGaugeCard;
 
+        private void ShowPowerGauge(CoreFighterHud hud, FighterState fighter)
+        {
+            const int pointsPerOrb = 10000;
+            var cap = CardRules.UltimateGaugeCost * pointsPerOrb;
+            var forecast = Mathf.Clamp(fighter.PowerGauge * pointsPerOrb + fighter.PowerGaugeRemainderBp, 0, cap);
+            void Project(CardState card)
+            {
+                if (card?.OwnerFighterId != fighter.Id) return;
+                if (card.Kind == CardKind.Ultimate && !IsCardDisabledByStatus(card, fighter))
+                {
+                    if (forecast >= cap || _displayState?.Team(fighter.Side)?.TrainingDeck == true) forecast = 0;
+                }
+                else forecast = (int)System.Math.Min(cap, (long)forecast + PowerGaugeRules.GainRateBp(fighter));
+            }
+
+            if (fighter.IsAlive && !fighter.IsReserve && !fighter.PowerGaugeDisabled)
+            {
+                if (!_isPlayingEvents)
+                    _draftCards.ForEach(Project);
+                else if (_executionIndex >= 0)
+                {
+                    Project(_pendingGaugeCard);
+                    var count = _enemyDraftChoiceCount >= 0 ? _enemyDraftChoiceCount : _executionEvents.Count;
+                    for (var i = _executionIndex; i < count; i++)
+                        if (_executionEvents[i].Kind == BattleEventKind.CardPlayed) Project(_executionEvents[i].Card);
+                }
+            }
+            hud.SetPowerGaugePreview(fighter.PowerGauge, fighter.PowerGaugeRemainderBp, forecast);
+        }
+
+        private void RefreshGaugePreviews()
+        {
+            if (_displayState == null) return;
+            foreach (var fighter in _displayState.Player.Fighters.Concat(_displayState.Opponent.Fighters))
+                if (_fighterBillboards.TryGetValue(fighter.Id, out var hud) && hud != null) ShowPowerGauge(hud, fighter);
+        }
+
+        private void SettleCardGaugePreview(BattleEvent item)
+        {
+            if (_pendingGaugeCard != null && item.Kind == BattleEventKind.PowerGaugeChanged &&
+                item.CardId == _pendingGaugeCard.Id && item.TargetId == _pendingGaugeCard.OwnerFighterId)
+                _pendingGaugeCard = null;
+        }
 
         private void SyncUltimateReady()
         {
             if (_stage == null || _effectsLayer == null) return;
-            var state = _isPlayingEvents ? _displayState : _snapshot;
+            var state = _displayState ?? _snapshot;
             if (state == null) return;
             if (_readySidebar == null || _readySidebar.parent == null)
             {
@@ -28,27 +72,33 @@ namespace FightingAllstar.Presentation.Combat
             }
             foreach (var fighter in state.Player.Fighters)
             {
-                // A queued card is reserved, and is only consumed at its CardPlayed event.
                 var hasCard = state.Player.Hand.Any(c => c.OwnerFighterId == fighter.Id && c.Kind == CardKind.Ultimate);
+                if (_draft != null)
+                    hasCard |= _draftCards.Any(c => c?.OwnerFighterId == fighter.Id && c.Kind == CardKind.Ultimate);
                 if (_isPlayingEvents && _executionIndex >= 0)
                     hasCard |= _executionEvents.Skip(_executionIndex).Any(e => e.Kind == BattleEventKind.CardPlayed &&
                         e.SourceId == fighter.Id && e.Card?.Kind == CardKind.Ultimate);
-                var ready = _hudRevealed && state.Phase != BattlePhase.Complete && fighter.IsAlive && !fighter.IsReserve &&
-                    fighter.PowerGauge >= CardRules.UltimateGaugeCost && hasCard;
-                _stage.SetUltimateReady(fighter.Id, ready);
-                if (!ready)
+                var active = _hudRevealed && state.Phase != BattlePhase.Complete && fighter.IsAlive && !fighter.IsReserve;
+                var gaugeFull = fighter.PowerGauge >= CardRules.UltimateGaugeCost;
+                _stage.SetUltimateReady(fighter.Id, active && hasCard);
+                if (!active || !hasCard)
                 {
                     if (_readyTags.TryGetValue(fighter.Id, out var old)) old.RemoveFromHierarchy();
                     _readyTags.Remove(fighter.Id);
                     continue;
                 }
-                if (_readyTags.ContainsKey(fighter.Id)) continue;
+                var caption = gaugeFull ? "Ultimate Ready" : "Ultimate Drawn";
+                if (_readyTags.TryGetValue(fighter.Id, out var existing))
+                {
+                    existing.Q<Label>().text = caption;
+                    continue;
+                }
                 var tag = new VisualElement { pickingMode = PickingMode.Ignore };
                 tag.AddToClassList("ultimate-ready-tag");
                 var icon = new Image { sprite = LoadCharacter(fighter.Definition.Id)?.FighterIcon, pickingMode = PickingMode.Ignore };
                 icon.AddToClassList("ultimate-ready-icon");
                 tag.Add(icon);
-                var title = new Label("Ultimate Ready") { pickingMode = PickingMode.Ignore };
+                var title = new Label(caption) { pickingMode = PickingMode.Ignore };
                 tag.Add(title);
                 _readySidebar.Add(tag);
                 _readyTags[fighter.Id] = tag;
@@ -58,13 +108,12 @@ namespace FightingAllstar.Presentation.Combat
             {
                 foreach (var fighter in state.Opponent.Fighters)
                 {
-                    var hasCard = state.Opponent.Hand != null && state.Opponent.Hand.Any(c => c.OwnerFighterId == fighter.Id && c.Kind == CardKind.Ultimate);
-                    if (_isPlayingEvents && _executionIndex >= 0)
-                        hasCard |= _executionEvents.Skip(_executionIndex).Any(e => e.Kind == BattleEventKind.CardPlayed &&
-                            e.SourceId == fighter.Id && e.Card?.Kind == CardKind.Ultimate);
-                    var ready = _hudRevealed && state.Phase != BattlePhase.Complete && fighter.IsAlive && !fighter.IsReserve &&
-                        fighter.PowerGauge >= CardRules.UltimateGaugeCost && hasCard;
-                    _stage.SetUltimateReady(fighter.Id, ready);
+                    var hasCard = state.Opponent.Hand.Any(c => c.OwnerFighterId == fighter.Id && c.Kind == CardKind.Ultimate);
+                    if (_enemyDraftChoiceCount >= 0)
+                        hasCard |= _executionEvents.Skip(Mathf.Max(0, _executionIndex)).Any(e =>
+                            e.Kind == BattleEventKind.CardPlayed && e.SourceId == fighter.Id && e.Card?.Kind == CardKind.Ultimate);
+                    _stage.SetUltimateReady(fighter.Id,
+                        hasCard && _hudRevealed && state.Phase != BattlePhase.Complete && fighter.IsAlive && !fighter.IsReserve);
                 }
             }
         }
@@ -83,8 +132,6 @@ namespace FightingAllstar.Presentation.Combat
         {
             SetUltimateHud(true);
             var fighter = _displayState.Player.FindFighter(item.SourceId) ?? _displayState.Opponent.FindFighter(item.SourceId);
-            if (_stage != null)
-                yield return _stage.PrepareUltimate(fighter?.Side ?? _displayState.ActingSide);
             if (_effectsLayer == null) yield break;
             var character = fighter == null ? null : LoadCharacter(fighter.Definition.Id);
                         var art = character?.FighterFull != null ? character.FighterFull :

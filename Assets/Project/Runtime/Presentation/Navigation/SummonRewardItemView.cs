@@ -144,14 +144,16 @@ namespace FightingAllstar.Presentation.Navigation
             AddImage(fragment, "fragment-series", art?.Series(fighter.SeriesId), "fragment-series");
             AddImage(fragment, "fragment-rarity", rarity?.label, "fragment-rarity");
             var strip = Box(null, "fragment-memory-strip");
-            var kind = new Label("MEMORY") { name = "fragment-kind", pickingMode = PickingMode.Ignore };
+            var kind = new Label(receipt.EarnedCrest ? "CREST" : "MEMORY") { name = "fragment-kind", pickingMode = PickingMode.Ignore };
             kind.AddToClassList("fragment-kind"); kind.AddToClassList("condensed-heavy"); strip.Add(kind);
-            var value = receipt.FragmentCount > 0 ? receipt.FragmentCount.ToString() : receipt.ConstellationTier >= 0 ? "C" + receipt.ConstellationTier : string.Empty;
+            var value = receipt.FragmentCount > 0 ? receipt.FragmentCount.ToString() : receipt.EarnedCrest ? "+1" :
+                receipt.ConstellationTier >= 0 ? "C" + receipt.ConstellationTier : string.Empty;
             var count = new Label(value) { name = "fragment-count", pickingMode = PickingMode.Ignore };
             count.AddToClassList("fragment-count"); count.AddToClassList("condensed-heavy");
             if (string.IsNullOrEmpty(value)) count.style.display = DisplayStyle.None;
             strip.Add(count); fragment.Add(strip);
-            fragment.tooltip = receipt.FragmentCount > 0 ? "Character token ×" + receipt.FragmentCount : receipt.ConstellationTier >= 0 ? "Constellation advanced to C" + receipt.ConstellationTier : "Duplicate character memory";
+            fragment.tooltip = receipt.FragmentCount > 0 ? "Character token ×" + receipt.FragmentCount :
+                receipt.EarnedCrest ? "Fighter crest ×1. Spend it on the Constellation tab." : "Duplicate character memory";
             return fragment;
         }
 

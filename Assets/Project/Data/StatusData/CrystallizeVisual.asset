@@ -20,5 +20,5 @@ MonoBehaviour:
   polarity: 0
   keywords: []
   description: After the action, grants a Geo shield equal to 30% of the source's
-    final resolved enemy damage from that action. Lasts two turns, accumulating up
-    to 100% Max HP.
+    final resolved enemy damage from that action. Expires at the start of the holder's
+    second turn and accumulates up to 100% Max HP.

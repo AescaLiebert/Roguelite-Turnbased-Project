@@ -23,6 +23,7 @@ namespace FightingAllstar.Core.Economy
         public string Revision;
         public string DisplayName;
         public string SeriesId;
+        public string TraitId;
         public string GuaranteeGroupId;
         public string GuaranteePolicyId;
         public int SinglePullPrice = 160;
@@ -43,6 +44,7 @@ namespace FightingAllstar.Core.Economy
         public List<string> Validate(ContentCatalog catalog, bool requireRuntimeReady = true)
         {
             var errors = new List<string>();
+            var requiredTraitId = string.IsNullOrWhiteSpace(TraitId) ? FranchiseTraits.FromSeriesId(SeriesId) : TraitId;
             if (string.IsNullOrWhiteSpace(Id) || string.IsNullOrWhiteSpace(Revision)) errors.Add("Banner identity is incomplete.");
             if (SinglePullPrice != 160 || TenPullPrice != 1600) errors.Add("KOF prototype prices must be 160/1600 Diamonds.");
             if (SSRRateBp != 400 || SRRateBp != 3600 || RRateBp != 6000) errors.Add("KOF prototype rarity rates must be 4%/36%/60%.");
@@ -60,7 +62,8 @@ namespace FightingAllstar.Core.Economy
                 if (fighter == null) errors.Add("Banner fighter is missing from the catalog: " + entry.CharacterId + ".");
                 else
                 {
-                    if (fighter.SeriesId != SeriesId) errors.Add(entry.CharacterId + " is outside banner series " + SeriesId + ".");
+                    if (!FranchiseTraits.Matches(fighter.TraitIds, requiredTraitId))
+                        errors.Add(entry.CharacterId + " is missing banner trait " + requiredTraitId + ".");
                     if (fighter.RarityId != "rarity." + entry.Rarity.ToString().ToLowerInvariant()) errors.Add(entry.CharacterId + " rarity does not match its disclosed bucket.");
                     if (requireRuntimeReady && !fighter.RuntimeReady) errors.Add(entry.CharacterId + " is draft-only and cannot enter the playable banner.");
                 }
@@ -77,7 +80,7 @@ namespace FightingAllstar.Core.Economy
             return new BannerDefinition
             {
                 Id = "banner.kof.phase-e.local", Revision = "kof-phase-e-local-v1", DisplayName = "KOF Fighters",
-                SeriesId = "series.kof", GuaranteeGroupId = "guarantee.kof", GuaranteePolicyId = "policy.selector-300-proposed-v1",
+                SeriesId = "series.kof", TraitId = "trait.kof", GuaranteeGroupId = "guarantee.kof", GuaranteePolicyId = "policy.selector-300-proposed-v1",
                 Pool = new List<BannerPoolEntry>
                 {
                     Entry("fighter.athena94", SummonRarity.SSR, 400),
@@ -450,7 +453,8 @@ namespace FightingAllstar.Core.Economy
             var owned = FindOwned(characterId);
             if (owned == null) return new CharacterGrantOutcome { CharacterId = characterId, Kind = CharacterGrantKind.NewCharacter,
                 ConstellationTier = 0, CrestCount = 0, CollectionTokens = _state.CollectionTokens };
-            if (owned.ConstellationTier >= 5) return new CharacterGrantOutcome { CharacterId = characterId,
+            if (!CharacterProgression.CanEarnConstellationCrest(owned.ConstellationTier, owned.CrestCount))
+                return new CharacterGrantOutcome { CharacterId = characterId,
                 Kind = CharacterGrantKind.CharacterDupeToken, ConstellationTier = owned.ConstellationTier,
                 CrestCount = owned.CrestCount, DuplicateTokenCount = owned.DuplicateTokenCount == int.MaxValue ? int.MaxValue : owned.DuplicateTokenCount + 1,
                 CollectionTokens = _state.CollectionTokens };

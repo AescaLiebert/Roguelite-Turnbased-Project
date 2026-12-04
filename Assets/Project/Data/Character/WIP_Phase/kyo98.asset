@@ -15,8 +15,10 @@ MonoBehaviour:
   definitionId: fighter.kyo98
   runtimeReady: 1
   familyId: family.kyo
-  seriesId: series.kof
+  seriesId: series.kof98
   role: Tanky Attacker
+  mainPhase: 1
+  subPhase: 2
   traitIds:
   - trait.japan
   - trait.fire-elements
@@ -24,11 +26,25 @@ MonoBehaviour:
   - trait.series-kof
   - trait.male
   - trait.kyo
-  passiveSourceDescription: For each Ignites effect on enemy, Decrease allies's Damage
-    Received by 5% (Maximum 50%)
+  passiveSourceDescription: For each Ignite effect on enemy, Decreases allies' damage
+    taken by 5% (Maximum 50%).
   passiveSourceType: 1
   passiveRestriction: 1
   passiveDefinition: {fileID: 11400000, guid: b7e45759a7b6431b94912a6f9f79dbcd, type: 2}
+  studioSchema: 1
+  studioMetadataJson: '{"CategoryId":1106,"MainPhase":1,"SubPhase":2,"SchemaVersion":1,"RuntimeReady":true,"Id":"fighter.kyo98","SourceId":"fighter.kyo98","SourceRecord":0,"DisplayName":"Kusanagi
+    Kyo 98","FamilyId":"family.kyo","Role":"Tanky Attacker","SeriesId":"series.kof98","AttributeId":"attribute.red","RarityId":"rarity.ssr","TraitIds":["trait.japan","trait.fire-elements","trait.sacred-treasure","trait.series-kof","trait.male","trait.kyo"],"BaseStats":{"Attack":540,"Defense":320,"MaxHealth":6600,"CombatClass":3840,"HasDerivedCombatClass":false,"CombatClassReferenceValue":0,"CombatClassFlatBonus":0,"ConstellationCombatClassBonus":0,"CombatClassReferenceScore":0,"CombatClassGrowthScore":0,"PierceBp":3000,"ResistanceBp":1500,"RegenerationBp":500,"CritChanceBp":4000,"CritDamageBp":14000,"CritResistanceBp":1500,"CritDefenseBp":3000,"RecoveryBp":11000,"BlockChanceBp":700,"BlockPowerBp":2000,"LifeStealBp":700,"EvadeBp":0,"PerceptionBp":10000,"ControlBp":10000,"AvoidanceBp":10000,"ReflectDamageBp":0,"DamageOverTimeDealtBp":0,"DamageDealtBp":0,"AdditionalDamageDealtBp":0,"ShieldEfficiencyBp":0,"ElementalModifiers":[]},"StatGrowth":{"AttackBp":2135,"DefenseBp":2135,"HealthBp":2135,"CombatClassBp":0},"ArtifactLoadout":[],"Skills":[],"PassiveId":"fighter.kyo98.passive.source","PassiveSource":{"SourceType":"On-Field","Description":"For
+    each Ignite effect on enemy, Decreases allies'' damage taken by 5% (Maximum 50%).","Restriction":"All","Provenance":"CharacterObject","Wording":null},"Passive":null,"HolyRelicSource":null,"ReviewNotes":[],"SourceTraits":[],"SourceStats":[],"UltimateTiers":[],"HasUltimateCardSettings":true,"UltimateCategory":0,"UltimateTargetScope":1,"UltimateDamageAnimation":{"HitCount":2,"Range":0,"Reaction":4,"ReactionTiming":0,"ResolvedHitCount":2},"StatsProvenance":0}'
+  studioBundleHash: studio-bundle-v1:d06cd5992398856798f41e609f8891ddb8811466a05d153b68c12183eaaf464d
+  studioAuthoringJson: '{"SchemaVersion":5,"Id":"studio.native.eb28f9719a79450dac0683257c551565","Name":"Kusanagi
+    Kyo 98","SourceCharacterId":"fighter.kyo98","LegacyCharacter":null,"AuthoredCharacter":null,"OwnsOpeningGauge":false,"ReplacedNativeReactionIds":[],"NativeReactionOrder":[],"CompatibilityReasons":{},"Parameters":[],"Rules":[],"Conditions":[],"Actions":[],"Modules":[],"Resources":[],"Statuses":[],"Policies":[],"AbilityVariants":[],"AbilityOverrides":[],"Description":{"SchemaVersion":1,"Id":"description.default","OwnerId":"studio.native.eb28f9719a79450dac0683257c551565","DefaultLocale":"en","Locales":[{"Locale":"en","ReviewState":"Draft","ReviewedTextHash":"","ReviewedGameplayHash":"","Blocks":[{"Id":"paragraph.main","Kind":0,"StyleId":"","Source":"For
+    each Ignite effect on enemy, Decreases allies'' damage taken by 5% (Maximum 50%).","MechanicIds":[],"HasFallback":true,"Branches":[],"DetachedSnippetOrigins":[]}]}],"Bindings":[]},"Presentation":{"Id":"presentation.default","ActorAssetGuid":null,"ActionClipGuid":null,"ReactionClipGuid":null,"DurationMilliseconds":1000}}'
+  studioLibraryJson: "{\"SchemaVersion\":1,\"Terms\":[{\"Id\":\"keyword.power-gauge\",\"Revision\":1,\"Category\":\"Resource\",\"GameplayDefinitionId\":\"\",\"StyleId\":\"style.keyword\",\"Names\":[{\"Locale\":\"en\",\"Text\":\"Power
+    Gauge\"},{\"Locale\":\"th\",\"Text\":\"\u0E40\u0E01\u0E08\u0E1E\u0E25\u0E31\u0E07\"}],\"Definitions\":[{\"Locale\":\"en\",\"Text\":\"Resource
+    used to activate an ultimate.\"},{\"Locale\":\"th\",\"Text\":\"\u0E17\u0E23\u0E31\u0E1E\u0E22\u0E32\u0E01\u0E23\u0E17\u0E35\u0E48\u0E43\u0E0A\u0E49\u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E2D\u0E2D\u0E01\u0E17\u0E48\u0E32\u0E44\u0E21\u0E49\u0E15\u0E32\u0E22\"}],\"Aliases\":[],\"Deprecated\":false,\"Tooltip\":null}],\"Styles\":[{\"Id\":\"style.keyword\",\"Revision\":1,\"Name\":\"Keyword\",\"Color\":\"#70D6FF\",\"Bold\":true,\"Italic\":false},{\"Id\":\"style.value\",\"Revision\":1,\"Name\":\"Bound
+    value\",\"Color\":\"#FFD580\",\"Bold\":true,\"Italic\":false}],\"Snippets\":[{\"Id\":\"snippet.opening-gauge\",\"Name\":\"\",\"Category\":\"Wording\",\"UsageNotes\":\"\",\"Revision\":1,\"Inputs\":[{\"Id\":\"amount\",\"Kind\":0},{\"Id\":\"resource\",\"Kind\":1}],\"Templates\":[{\"Locale\":\"en\",\"Text\":\"At
+    battle start, active allies gain {{value:$amount|integer}} {{term:$resource}}.\"},{\"Locale\":\"th\",\"Text\":\"\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E40\u0E23\u0E34\u0E48\u0E21\u0E15\u0E48\u0E2D\u0E2A\u0E39\u0E49
+    \u0E40\u0E1E\u0E34\u0E48\u0E21{{term:$resource}} {{value:$amount|integer}} \u0E08\u0E38\u0E14\u0E43\u0E2B\u0E49\u0E1E\u0E31\u0E19\u0E18\u0E21\u0E34\u0E15\u0E23\u0E17\u0E35\u0E48\u0E2D\u0E22\u0E39\u0E48\u0E43\u0E19\u0E2A\u0E19\u0E32\u0E21\u0E41\u0E25\u0E30\u0E22\u0E31\u0E07\u0E21\u0E35\u0E0A\u0E35\u0E27\u0E34\u0E15\"}]}]}"
   id: 1106
   fighterName: Kusanagi Kyo 98
   fighterPic: {fileID: 21300000, guid: f6b70631dc56410478b4c786935568c9, type: 3}
@@ -56,7 +72,7 @@ MonoBehaviour:
     HealthBp: 2135
   Classpower: 3840
   attack: 540
-  defense: 290
+  defense: 320
   health: 6600
   SecondaryStats:
     PierceRate: 30

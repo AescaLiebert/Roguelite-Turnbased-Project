@@ -14,33 +14,29 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PassiveDefinitionSO
   statusVisuals: []
   definition:
+    BattleTraitGrants: []
+    Policies: []
+    Support:
+      Presence: 1
+      ExplosionMultiplierBp: 10000
+      SwirlStrengthBp: 0
+      SwirlPresence: 2
+      OpeningTeamGauge: 0
+      DamageHealLowestAllyBp: 0
+      BonusAgainstRecipeId: 
+      BonusCritChanceBp: 0
+      BonusDamageBp: 0
+      AttackerGaugeAgainstRecipeId: 
+      AttackerGaugeGainBp: 0
+      AfterAttackStatusRecipeId: 
+      RequiresElementalTeam: 0
+      AttackCadence: 0
+      CadenceTrigger: 0
+      CadenceDamageBp: 0
+      CadenceDotBp: 0
     Id: fighter.ryo94.passive.source
-    Auras:
-    - Id: reflect-damage
-      Gate:
-        MinimumTier: 0
-        MaximumTier: 5
-        Modes: 3
-        Presence: 1
-        AllowDefeatedOwner: 0
-      Targets:
-        Relation: 1
-        IncludeOwner: 1
-        IncludeReserve: 0
-        AttributeId: 
-        TraitId: 
-        SeriesId: 
-      Scaling: 0
-      ScalingKey: 
-      SourceStat: 0
-      MaximumUnits: 2147483647
-      Modifiers:
-      - Target: 0
-        Stat: 19
-        Family: 0
-        Operation: 2
-        Amount: 1500
-        ScaleByStatusPotency: 0
-        PotencyCoefficientBp: 10000
+    Auras: []
     Reactions: []
     Triggers: []
+  studioSchema: 1
+  studioDefinitionJson: '{"BattleTraitGrants":[],"Policies":[],"Support":null,"Id":"fighter.ryo94.passive.source","Auras":[{"Id":"reflect-damage","Gate":{"MinimumTier":0,"MaximumTier":5,"Modes":3,"Presence":1,"AllowDefeatedOwner":false},"Targets":{"Relation":1,"IncludeOwner":true,"IncludeReserve":false,"AttributeId":"","TraitId":"","SeriesId":"","FamilyId":""},"RequireRoster":false,"RosterRequirement":{"Kind":0,"RecipeId":"","Tag":"","StringValue":"","Threshold":0,"Negate":false,"Logic":0,"Subject":0,"RosterFilter":{"Relation":2,"IncludeOwner":true,"IncludeReserve":true,"AttributeId":"","TraitId":"","SeriesId":"","FamilyId":""},"InitialRoster":false,"Children":[]},"Scaling":0,"ScalingKey":"","ScalingRelation":0,"SourceStat":0,"HealthStepBp":100,"WholeHealthSteps":false,"Conditions":[],"MaximumUnits":2147483647,"Modifiers":[{"Target":0,"Stat":19,"Bundle":0,"Family":0,"Operation":2,"Amount":1500,"MissingHealthStepBp":0,"Element":0,"EntityDefinitionId":"","AdditiveSourceStat":1,"AdditiveSourceStatCoefficientBp":0,"ScaleByStatusPotency":false,"PotencyCoefficientBp":10000,"SerializedTarget":-1,"SerializedStat":-1,"SerializedBundle":-1,"SerializedFamily":-1,"SerializedOperation":-1,"SerializedElement":-1,"ResolvedTarget":0,"ResolvedStat":19,"ResolvedBundle":0,"ResolvedFamily":0,"ResolvedOperation":2,"ResolvedElement":0}]}],"Reactions":[],"Triggers":[]}'

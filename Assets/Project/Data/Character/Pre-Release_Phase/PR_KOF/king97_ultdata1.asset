@@ -26,6 +26,7 @@ MonoBehaviour:
       DamageProfile:
         Id: 
         ExplicitTrueDamage: 0
+        GuaranteedCritical: 0
         TrueDamageBonusBp: 2000
         BypassDefense: 0
         BypassResistance: 0
@@ -70,10 +71,13 @@ MonoBehaviour:
       KeywordId: 
       Conditions: []
       StatusRecipe:
+        DamageInfusionElement: 0
         StructuralEntityMarker: 0
         PowerGaugeGainBp: 0
         EndTurnPowerGaugeLoss: 0
         PhysicalDamageReceivedBp: 0
+        PhysicalDamageDealtBp: 0
+        CardDisableImmunityMask: 0
         SourceOnlyDamageReductionBp: 0
         SkipApplyingTurnEnd: 0
         NaturalExpiryAttack:
@@ -151,6 +155,7 @@ MonoBehaviour:
           FixedAmount: 0
         DebuffImmunity: 0
         AdditionalDamageImmunity: 0
+        DamageImmunity: 0
         Taunt: 0
         EvadeAttacks: 0
         StanceChildren: []
@@ -196,10 +201,13 @@ MonoBehaviour:
         CoefficientBp: 5000
         Stats: 0000000001000000
         SourceStatus:
+          DamageInfusionElement: 0
           StructuralEntityMarker: 0
           PowerGaugeGainBp: 0
           EndTurnPowerGaugeLoss: 0
           PhysicalDamageReceivedBp: 0
+          PhysicalDamageDealtBp: 0
+          CardDisableImmunityMask: 0
           SourceOnlyDamageReductionBp: 0
           SkipApplyingTurnEnd: 0
           NaturalExpiryAttack:
@@ -277,6 +285,7 @@ MonoBehaviour:
             FixedAmount: 0
           DebuffImmunity: 0
           AdditionalDamageImmunity: 0
+          DamageImmunity: 0
           Taunt: 0
           EvadeAttacks: 0
           StanceChildren: []
@@ -319,10 +328,13 @@ MonoBehaviour:
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
         TargetStatus:
+          DamageInfusionElement: 0
           StructuralEntityMarker: 0
           PowerGaugeGainBp: 0
           EndTurnPowerGaugeLoss: 0
           PhysicalDamageReceivedBp: 0
+          PhysicalDamageDealtBp: 0
+          CardDisableImmunityMask: 0
           SourceOnlyDamageReductionBp: 0
           SkipApplyingTurnEnd: 0
           NaturalExpiryAttack:
@@ -400,6 +412,7 @@ MonoBehaviour:
             FixedAmount: 0
           DebuffImmunity: 0
           AdditionalDamageImmunity: 0
+          DamageImmunity: 0
           Taunt: 0
           EvadeAttacks: 0
           StanceChildren: []
@@ -451,11 +464,14 @@ MonoBehaviour:
         Source: 0
         FixedAmount: 0
         CoefficientBp: 10000
+        AdditiveSourceStat: 1
+        AdditiveSourceStatCoefficientBp: 0
         MaximumAmount: 2147483647
       HealScalingStat: 0
       HealCoefficientBp: 0
       PowerGaugeAmount: 0
       Target: 1
+      TargetingRules: []
       AttributeAdvantageDamageBonusBp: 0
       Batches: []
       Sequence: []
@@ -469,6 +485,7 @@ MonoBehaviour:
       DamageProfile:
         Id: 
         ExplicitTrueDamage: 0
+        GuaranteedCritical: 0
         TrueDamageBonusBp: 2000
         BypassDefense: 0
         BypassResistance: 0
@@ -513,10 +530,13 @@ MonoBehaviour:
       KeywordId: 
       Conditions: []
       StatusRecipe:
+        DamageInfusionElement: 0
         StructuralEntityMarker: 0
         PowerGaugeGainBp: 0
         EndTurnPowerGaugeLoss: 0
         PhysicalDamageReceivedBp: 0
+        PhysicalDamageDealtBp: 0
+        CardDisableImmunityMask: 0
         SourceOnlyDamageReductionBp: 0
         SkipApplyingTurnEnd: 0
         NaturalExpiryAttack:
@@ -594,6 +614,7 @@ MonoBehaviour:
           FixedAmount: 0
         DebuffImmunity: 0
         AdditionalDamageImmunity: 0
+        DamageImmunity: 0
         Taunt: 0
         EvadeAttacks: 0
         StanceChildren: []
@@ -639,10 +660,13 @@ MonoBehaviour:
         CoefficientBp: 5000
         Stats: 0000000001000000
         SourceStatus:
+          DamageInfusionElement: 0
           StructuralEntityMarker: 0
           PowerGaugeGainBp: 0
           EndTurnPowerGaugeLoss: 0
           PhysicalDamageReceivedBp: 0
+          PhysicalDamageDealtBp: 0
+          CardDisableImmunityMask: 0
           SourceOnlyDamageReductionBp: 0
           SkipApplyingTurnEnd: 0
           NaturalExpiryAttack:
@@ -720,6 +744,7 @@ MonoBehaviour:
             FixedAmount: 0
           DebuffImmunity: 0
           AdditionalDamageImmunity: 0
+          DamageImmunity: 0
           Taunt: 0
           EvadeAttacks: 0
           StanceChildren: []
@@ -762,10 +787,13 @@ MonoBehaviour:
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
         TargetStatus:
+          DamageInfusionElement: 0
           StructuralEntityMarker: 0
           PowerGaugeGainBp: 0
           EndTurnPowerGaugeLoss: 0
           PhysicalDamageReceivedBp: 0
+          PhysicalDamageDealtBp: 0
+          CardDisableImmunityMask: 0
           SourceOnlyDamageReductionBp: 0
           SkipApplyingTurnEnd: 0
           NaturalExpiryAttack:
@@ -843,6 +871,7 @@ MonoBehaviour:
             FixedAmount: 0
           DebuffImmunity: 0
           AdditionalDamageImmunity: 0
+          DamageImmunity: 0
           Taunt: 0
           EvadeAttacks: 0
           StanceChildren: []
@@ -894,11 +923,14 @@ MonoBehaviour:
         Source: 0
         FixedAmount: 0
         CoefficientBp: 10000
+        AdditiveSourceStat: 1
+        AdditiveSourceStatCoefficientBp: 0
         MaximumAmount: 2147483647
       HealScalingStat: 0
       HealCoefficientBp: 0
       PowerGaugeAmount: 0
       Target: 1
+      TargetingRules: []
       AttributeAdvantageDamageBonusBp: 0
       Batches: []
       Sequence: []
@@ -912,6 +944,7 @@ MonoBehaviour:
       DamageProfile:
         Id: 
         ExplicitTrueDamage: 0
+        GuaranteedCritical: 0
         TrueDamageBonusBp: 2000
         BypassDefense: 0
         BypassResistance: 0
@@ -956,10 +989,13 @@ MonoBehaviour:
       KeywordId: 
       Conditions: []
       StatusRecipe:
+        DamageInfusionElement: 0
         StructuralEntityMarker: 0
         PowerGaugeGainBp: 0
         EndTurnPowerGaugeLoss: 0
         PhysicalDamageReceivedBp: 0
+        PhysicalDamageDealtBp: 0
+        CardDisableImmunityMask: 0
         SourceOnlyDamageReductionBp: 0
         SkipApplyingTurnEnd: 0
         NaturalExpiryAttack:
@@ -1037,6 +1073,7 @@ MonoBehaviour:
           FixedAmount: 0
         DebuffImmunity: 0
         AdditionalDamageImmunity: 0
+        DamageImmunity: 0
         Taunt: 0
         EvadeAttacks: 0
         StanceChildren: []
@@ -1082,10 +1119,13 @@ MonoBehaviour:
         CoefficientBp: 5000
         Stats: 0000000001000000
         SourceStatus:
+          DamageInfusionElement: 0
           StructuralEntityMarker: 0
           PowerGaugeGainBp: 0
           EndTurnPowerGaugeLoss: 0
           PhysicalDamageReceivedBp: 0
+          PhysicalDamageDealtBp: 0
+          CardDisableImmunityMask: 0
           SourceOnlyDamageReductionBp: 0
           SkipApplyingTurnEnd: 0
           NaturalExpiryAttack:
@@ -1163,6 +1203,7 @@ MonoBehaviour:
             FixedAmount: 0
           DebuffImmunity: 0
           AdditionalDamageImmunity: 0
+          DamageImmunity: 0
           Taunt: 0
           EvadeAttacks: 0
           StanceChildren: []
@@ -1205,10 +1246,13 @@ MonoBehaviour:
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
         TargetStatus:
+          DamageInfusionElement: 0
           StructuralEntityMarker: 0
           PowerGaugeGainBp: 0
           EndTurnPowerGaugeLoss: 0
           PhysicalDamageReceivedBp: 0
+          PhysicalDamageDealtBp: 0
+          CardDisableImmunityMask: 0
           SourceOnlyDamageReductionBp: 0
           SkipApplyingTurnEnd: 0
           NaturalExpiryAttack:
@@ -1286,6 +1330,7 @@ MonoBehaviour:
             FixedAmount: 0
           DebuffImmunity: 0
           AdditionalDamageImmunity: 0
+          DamageImmunity: 0
           Taunt: 0
           EvadeAttacks: 0
           StanceChildren: []
@@ -1337,11 +1382,14 @@ MonoBehaviour:
         Source: 0
         FixedAmount: 0
         CoefficientBp: 10000
+        AdditiveSourceStat: 1
+        AdditiveSourceStatCoefficientBp: 0
         MaximumAmount: 2147483647
       HealScalingStat: 0
       HealCoefficientBp: 0
       PowerGaugeAmount: 0
       Target: 1
+      TargetingRules: []
       AttributeAdvantageDamageBonusBp: 0
       Batches: []
       Sequence: []
@@ -1355,6 +1403,7 @@ MonoBehaviour:
       DamageProfile:
         Id: 
         ExplicitTrueDamage: 0
+        GuaranteedCritical: 0
         TrueDamageBonusBp: 2000
         BypassDefense: 0
         BypassResistance: 0
@@ -1399,10 +1448,13 @@ MonoBehaviour:
       KeywordId: 
       Conditions: []
       StatusRecipe:
+        DamageInfusionElement: 0
         StructuralEntityMarker: 0
         PowerGaugeGainBp: 0
         EndTurnPowerGaugeLoss: 0
         PhysicalDamageReceivedBp: 0
+        PhysicalDamageDealtBp: 0
+        CardDisableImmunityMask: 0
         SourceOnlyDamageReductionBp: 0
         SkipApplyingTurnEnd: 0
         NaturalExpiryAttack:
@@ -1480,6 +1532,7 @@ MonoBehaviour:
           FixedAmount: 0
         DebuffImmunity: 0
         AdditionalDamageImmunity: 0
+        DamageImmunity: 0
         Taunt: 0
         EvadeAttacks: 0
         StanceChildren: []
@@ -1525,10 +1578,13 @@ MonoBehaviour:
         CoefficientBp: 5000
         Stats: 0000000001000000
         SourceStatus:
+          DamageInfusionElement: 0
           StructuralEntityMarker: 0
           PowerGaugeGainBp: 0
           EndTurnPowerGaugeLoss: 0
           PhysicalDamageReceivedBp: 0
+          PhysicalDamageDealtBp: 0
+          CardDisableImmunityMask: 0
           SourceOnlyDamageReductionBp: 0
           SkipApplyingTurnEnd: 0
           NaturalExpiryAttack:
@@ -1606,6 +1662,7 @@ MonoBehaviour:
             FixedAmount: 0
           DebuffImmunity: 0
           AdditionalDamageImmunity: 0
+          DamageImmunity: 0
           Taunt: 0
           EvadeAttacks: 0
           StanceChildren: []
@@ -1648,10 +1705,13 @@ MonoBehaviour:
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
         TargetStatus:
+          DamageInfusionElement: 0
           StructuralEntityMarker: 0
           PowerGaugeGainBp: 0
           EndTurnPowerGaugeLoss: 0
           PhysicalDamageReceivedBp: 0
+          PhysicalDamageDealtBp: 0
+          CardDisableImmunityMask: 0
           SourceOnlyDamageReductionBp: 0
           SkipApplyingTurnEnd: 0
           NaturalExpiryAttack:
@@ -1729,6 +1789,7 @@ MonoBehaviour:
             FixedAmount: 0
           DebuffImmunity: 0
           AdditionalDamageImmunity: 0
+          DamageImmunity: 0
           Taunt: 0
           EvadeAttacks: 0
           StanceChildren: []
@@ -1780,11 +1841,14 @@ MonoBehaviour:
         Source: 0
         FixedAmount: 0
         CoefficientBp: 10000
+        AdditiveSourceStat: 1
+        AdditiveSourceStatCoefficientBp: 0
         MaximumAmount: 2147483647
       HealScalingStat: 0
       HealCoefficientBp: 0
       PowerGaugeAmount: 0
       Target: 1
+      TargetingRules: []
       AttributeAdvantageDamageBonusBp: 0
       Batches: []
       Sequence: []
@@ -1798,6 +1862,7 @@ MonoBehaviour:
       DamageProfile:
         Id: 
         ExplicitTrueDamage: 0
+        GuaranteedCritical: 0
         TrueDamageBonusBp: 2000
         BypassDefense: 0
         BypassResistance: 0
@@ -1842,10 +1907,13 @@ MonoBehaviour:
       KeywordId: 
       Conditions: []
       StatusRecipe:
+        DamageInfusionElement: 0
         StructuralEntityMarker: 0
         PowerGaugeGainBp: 0
         EndTurnPowerGaugeLoss: 0
         PhysicalDamageReceivedBp: 0
+        PhysicalDamageDealtBp: 0
+        CardDisableImmunityMask: 0
         SourceOnlyDamageReductionBp: 0
         SkipApplyingTurnEnd: 0
         NaturalExpiryAttack:
@@ -1923,6 +1991,7 @@ MonoBehaviour:
           FixedAmount: 0
         DebuffImmunity: 0
         AdditionalDamageImmunity: 0
+        DamageImmunity: 0
         Taunt: 0
         EvadeAttacks: 0
         StanceChildren: []
@@ -1968,10 +2037,13 @@ MonoBehaviour:
         CoefficientBp: 5000
         Stats: 0000000001000000
         SourceStatus:
+          DamageInfusionElement: 0
           StructuralEntityMarker: 0
           PowerGaugeGainBp: 0
           EndTurnPowerGaugeLoss: 0
           PhysicalDamageReceivedBp: 0
+          PhysicalDamageDealtBp: 0
+          CardDisableImmunityMask: 0
           SourceOnlyDamageReductionBp: 0
           SkipApplyingTurnEnd: 0
           NaturalExpiryAttack:
@@ -2049,6 +2121,7 @@ MonoBehaviour:
             FixedAmount: 0
           DebuffImmunity: 0
           AdditionalDamageImmunity: 0
+          DamageImmunity: 0
           Taunt: 0
           EvadeAttacks: 0
           StanceChildren: []
@@ -2091,10 +2164,13 @@ MonoBehaviour:
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
         TargetStatus:
+          DamageInfusionElement: 0
           StructuralEntityMarker: 0
           PowerGaugeGainBp: 0
           EndTurnPowerGaugeLoss: 0
           PhysicalDamageReceivedBp: 0
+          PhysicalDamageDealtBp: 0
+          CardDisableImmunityMask: 0
           SourceOnlyDamageReductionBp: 0
           SkipApplyingTurnEnd: 0
           NaturalExpiryAttack:
@@ -2172,6 +2248,7 @@ MonoBehaviour:
             FixedAmount: 0
           DebuffImmunity: 0
           AdditionalDamageImmunity: 0
+          DamageImmunity: 0
           Taunt: 0
           EvadeAttacks: 0
           StanceChildren: []
@@ -2223,11 +2300,14 @@ MonoBehaviour:
         Source: 0
         FixedAmount: 0
         CoefficientBp: 10000
+        AdditiveSourceStat: 1
+        AdditiveSourceStatCoefficientBp: 0
         MaximumAmount: 2147483647
       HealScalingStat: 0
       HealCoefficientBp: 0
       PowerGaugeAmount: 0
       Target: 1
+      TargetingRules: []
       AttributeAdvantageDamageBonusBp: 0
       Batches: []
       Sequence: []
@@ -2241,6 +2321,7 @@ MonoBehaviour:
       DamageProfile:
         Id: 
         ExplicitTrueDamage: 0
+        GuaranteedCritical: 0
         TrueDamageBonusBp: 2000
         BypassDefense: 0
         BypassResistance: 0
@@ -2285,10 +2366,13 @@ MonoBehaviour:
       KeywordId: 
       Conditions: []
       StatusRecipe:
+        DamageInfusionElement: 0
         StructuralEntityMarker: 0
         PowerGaugeGainBp: 0
         EndTurnPowerGaugeLoss: 0
         PhysicalDamageReceivedBp: 0
+        PhysicalDamageDealtBp: 0
+        CardDisableImmunityMask: 0
         SourceOnlyDamageReductionBp: 0
         SkipApplyingTurnEnd: 0
         NaturalExpiryAttack:
@@ -2366,6 +2450,7 @@ MonoBehaviour:
           FixedAmount: 0
         DebuffImmunity: 0
         AdditionalDamageImmunity: 0
+        DamageImmunity: 0
         Taunt: 0
         EvadeAttacks: 0
         StanceChildren: []
@@ -2411,10 +2496,13 @@ MonoBehaviour:
         CoefficientBp: 5000
         Stats: 0000000001000000
         SourceStatus:
+          DamageInfusionElement: 0
           StructuralEntityMarker: 0
           PowerGaugeGainBp: 0
           EndTurnPowerGaugeLoss: 0
           PhysicalDamageReceivedBp: 0
+          PhysicalDamageDealtBp: 0
+          CardDisableImmunityMask: 0
           SourceOnlyDamageReductionBp: 0
           SkipApplyingTurnEnd: 0
           NaturalExpiryAttack:
@@ -2492,6 +2580,7 @@ MonoBehaviour:
             FixedAmount: 0
           DebuffImmunity: 0
           AdditionalDamageImmunity: 0
+          DamageImmunity: 0
           Taunt: 0
           EvadeAttacks: 0
           StanceChildren: []
@@ -2534,10 +2623,13 @@ MonoBehaviour:
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
         TargetStatus:
+          DamageInfusionElement: 0
           StructuralEntityMarker: 0
           PowerGaugeGainBp: 0
           EndTurnPowerGaugeLoss: 0
           PhysicalDamageReceivedBp: 0
+          PhysicalDamageDealtBp: 0
+          CardDisableImmunityMask: 0
           SourceOnlyDamageReductionBp: 0
           SkipApplyingTurnEnd: 0
           NaturalExpiryAttack:
@@ -2615,6 +2707,7 @@ MonoBehaviour:
             FixedAmount: 0
           DebuffImmunity: 0
           AdditionalDamageImmunity: 0
+          DamageImmunity: 0
           Taunt: 0
           EvadeAttacks: 0
           StanceChildren: []
@@ -2666,11 +2759,14 @@ MonoBehaviour:
         Source: 0
         FixedAmount: 0
         CoefficientBp: 10000
+        AdditiveSourceStat: 1
+        AdditiveSourceStatCoefficientBp: 0
         MaximumAmount: 2147483647
       HealScalingStat: 0
       HealCoefficientBp: 0
       PowerGaugeAmount: 0
       Target: 1
+      TargetingRules: []
       AttributeAdvantageDamageBonusBp: 0
       Batches: []
       Sequence: []

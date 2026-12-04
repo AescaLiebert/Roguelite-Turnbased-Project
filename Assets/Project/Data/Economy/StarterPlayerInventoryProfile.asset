@@ -15,32 +15,47 @@ MonoBehaviour:
   profile:
     schemaVersion: 1
     subjectId: guest:local-development
-    diamonds: 1600
-    featuredGuaranteeProgress: 0
+    diamonds: 1000000
+    featuredGuaranteeProgress: 10
     selectorEntitlements: 0
     duplicateTokens: 0
     characterDupeTokens: []
     artifactAutoSelectRarity: 1
     characters:
-    - instanceId: c7054f6821e242c1a26f3494c7995031
+    - instanceId: b4c9f5b45d274fe99f0cff5d44f2de01
       definitionId: fighter.kyo94
-      constellationTier: 0
+      constellationTier: 1
       level: 1
       levelCap: 10
-    - instanceId: c0615b4bb5a04e0d912baf4420020134
+    - instanceId: fcdf082db642460391dbdd657bb46fdb
+      definitionId: fighter.chin94
+      constellationTier: 2
+      level: 1
+      levelCap: 10
+    - instanceId: 9cdc6ea66a4d4075a07f52e67da81f84
+      definitionId: fighter.kensou94
+      constellationTier: 2
+      level: 1
+      levelCap: 10
+    - instanceId: 1b1ec804b0934e20a56f4342ce8e2b45
+      definitionId: fighter.king94
+      constellationTier: 1
+      level: 1
+      levelCap: 10
+    - instanceId: fd208188fac14cf1907ea6d594a69f2d
       definitionId: fighter.benimaru94
-      constellationTier: 0
+      constellationTier: 1
       level: 1
       levelCap: 10
-    - instanceId: 27dcfa49aaa944a4a8a195e798e9b40d
-      definitionId: fighter.goro94
-      constellationTier: 0
+    - instanceId: 59b9a5d8f16f4e7589b24c4a906cd983
+      definitionId: fighter.mai94
+      constellationTier: 1
       level: 1
       levelCap: 10
     formation:
-    - c7054f6821e242c1a26f3494c7995031
-    - c0615b4bb5a04e0d912baf4420020134
-    - 27dcfa49aaa944a4a8a195e798e9b40d
+    - 
+    - 
+    - 
     - 
     dungeonFormations: []
     claimedRunRewards: []

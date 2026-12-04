@@ -47,13 +47,25 @@ namespace FightingAllstar.Presentation
             return tile;
         }
 
-        internal static VisualElement CreateFrame(ArtifactInstance display, bool showOwner = true)
+        public static VisualElement CreateFrame(ArtifactInstance display, bool showOwner = true, float iconSize = 0)
         {
             var frame = ItemRewardView.CreateFrame((int)display.Rarity);
             var image = new VisualElement { pickingMode = PickingMode.Ignore }; image.AddToClassList("artifact-item-icon"); image.AddToClassList("item-reward-icon");
             ItemRewardView.FullTileIcon(image); var sprite = Icon(display); if (sprite != null) image.style.backgroundImage = new StyleBackground(sprite); frame.Add(image);
-            ItemRewardView.AddQuantityFooter(frame, "+" + display.Level);
             var stars = Label(RarityStars(display), "artifact-rarity-stars"); stars.AddToClassList(RarityClass(display)); stars.pickingMode = PickingMode.Ignore; frame.Add(stars);
+            if (iconSize > 0)
+            {
+                frame.style.width = frame.style.height = iconSize;
+                image.style.height = iconSize - 3;
+                stars.style.bottom = 1;
+                stars.style.height = 12;
+                stars.style.fontSize = 9;
+            }
+            else
+            {
+                ItemRewardView.AddQuantityFooter(frame, "+" + display.Level);
+                stars.BringToFront();
+            }
             if (display.Favourite) frame.Add(FavouriteLock());
             if (showOwner && !string.IsNullOrEmpty(display.EquippedCharacterId)) frame.Add(Avatar(EquippedCharacter(display), "artifact-owner-avatar"));
             return frame;

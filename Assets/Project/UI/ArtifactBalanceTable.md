@@ -2,72 +2,69 @@
 
 This is the authored artifact balance table used by `ArtifactRules`. “Leather” in the supplied slot list is interpreted as the existing **Feather** slot; Sand and Circlet use the existing **Sand Clock** and **Crown** slots. The minimum main value is the value at **+0** and the maximum is the value at **+20**, with linear growth between those levels. Main stats have no quality or rarity multiplier.
 
-## Main stats: Flower and Feather
+## Fixed main stats
 
-Every main stat is a percentage. Both slots draw from these three identities only.
+Every main stat is a percentage.
 
-| Main stat | +0 | +20 |
-|---|---:|---:|
-| HP% | 7.0% | 46.6% |
-| DEF% | 8.7% | 58.3% |
-| ATK% | 7.0% | 46.6% |
+| Slot | Main stat | +0 | +20 |
+|---|---|---:|---:|
+| Flower | Max HP% | 7.0% | 46.6% |
+| Feather | ATK% | 7.0% | 46.6% |
+| Sand Clock | DEF% | 8.7% | 58.3% |
 
-## Main stats: Sand Clock, Goblet and Crown
+## Goblet and Crown main stats
 
-Each of these slots draws from the same full pool below.
+Both slots draw from the same pool below.
 
 | Main stat | +0 | +20 | Combat stat |
 |---|---:|---:|---|
-| HP% | 7.0% | 46.6% | Max Health percentage |
-| DEF% | 8.7% | 58.3% | Defense percentage |
-| ATK% | 7.0% | 46.6% | Attack percentage |
-| Pierce | 8.7% | 58.3% | Pierce |
-| Resistance | 4.7% | 31.1% | Resistance |
-| Regenerate | 4.7% | 31.1% | Regeneration |
-| Crit Rate | 4.7% | 31.1% | Critical Chance |
-| Crit Damage | 9.3% | 62.2% | Critical Damage |
-| Crit Resistance | 4.7% | 31.1% | Critical Resistance |
-| Crit Defense | 9.3% | 62.2% | Critical Defense |
-| Recovery Rate | 4.7% | 31.1% | Recovery |
-| Lifesteal | 4.7% | 31.1% | Life Steal |
-| Block Chance | 4.7% | 31.1% | Block Chance |
-| Block Power | 9.3% | 62.2% | Block Power |
-| DOT Dealt | 7.0% | 46.6% | Damage Over Time Dealt |
-| Damage Dealt | 7.0% | 46.6% | Global Damage Dealt |
+| Pierce | 4.35% | 29.15% | Pierce |
+| Resistance | 2.35% | 15.55% | Resistance |
+| Regenerate | 2.35% | 15.55% | Regeneration |
+| Crit Rate | 2.35% | 15.55% | Critical Chance |
+| Crit Damage | 4.65% | 31.10% | Critical Damage |
+| Crit Resistance | 2.35% | 15.55% | Critical Resistance |
+| Crit Defense | 4.65% | 31.10% | Critical Defense |
+| Recovery Rate | 2.35% | 15.55% | Recovery |
+| Lifesteal | 2.35% | 15.55% | Life Steal |
+| Block Chance | 2.35% | 15.55% | Block Chance |
+| Block Power | 4.65% | 31.10% | Block Power |
+| DOT Dealt | 3.50% | 23.30% | Damage Over Time Dealt |
+| Damage Dealt | 3.50% | 23.30% | Global Damage Dealt |
 
 ## Shared substat pool: all five slots
 
-The listed base is the maximum value of **one** SSR quality roll. Initial lines and each earned milestone use this same table. Resistance is absent from the substat pool. Additional Damage Dealt is a substat only.
+The listed base is the maximum value of **one** SSR quality roll after halving. Initial lines and each earned milestone use this same table. Resistance is absent from the substat pool. Additional Damage Dealt is a substat only.
 
 | Substat | Base value per roll | Stored base |
 |---|---:|---:|
-| HP flat | 298 | 298 |
-| ATK flat | 20 | 20 |
-| DEF flat | 23 | 23 |
-| HP% | 5.83% | 583 bp |
-| ATK% | 5.83% | 583 bp |
-| DEF% | 7.29% | 729 bp |
-| Pierce | 5.12% | 512 bp |
-| Regenerate | 3.89% | 389 bp |
-| Crit Rate | 3.89% | 389 bp |
-| Crit Damage | 7.77% | 777 bp |
-| Crit Resistance | 3.89% | 389 bp |
-| Crit Defense | 7.77% | 777 bp |
-| Recovery Rate | 3.89% | 389 bp |
-| Lifesteal | 3.89% | 389 bp |
-| Block Chance | 3.89% | 389 bp |
-| Block Power | 7.77% | 777 bp |
-| DOT Dealt | 5.12% | 512 bp |
-| Damage Dealt | 5.12% | 512 bp |
-| Additional Damage Dealt | 5.12% | 512 bp |
+| HP flat | 149 | 149 |
+| ATK flat | 10 | 10 |
+| DEF flat | 11.5 | 11.5 |
+| HP% | 2.915% | 291.5 bp |
+| ATK% | 2.915% | 291.5 bp |
+| DEF% | 3.645% | 364.5 bp |
+| Pierce | 2.56% | 256 bp |
+| Regenerate | 1.945% | 194.5 bp |
+| Crit Rate | 1.945% | 194.5 bp |
+| Crit Damage | 3.885% | 388.5 bp |
+| Crit Resistance | 1.945% | 194.5 bp |
+| Crit Defense | 3.885% | 388.5 bp |
+| Recovery Rate | 1.945% | 194.5 bp |
+| Lifesteal | 1.945% | 194.5 bp |
+| Block Chance | 1.945% | 194.5 bp |
+| Block Power | 3.885% | 388.5 bp |
+| DOT Dealt | 2.56% | 256 bp |
+| Damage Dealt | 2.56% | 256 bp |
+| Additional Damage Dealt | 2.56% | 256 bp |
 
 One percent is stored as 100 basis points. Basic percentage lines add a percentage of the unequipped basic stat. Secondary rates add percentage points to the corresponding combat rate.
 
 ## Quality and rarity
 
-Each initial line and milestone gain rolls quality independently from **0.7 through 1.0**, inclusive. Quality uses a 0.0001 step so the stored calculation remains deterministic. Multiply the authored base, the quality roll and the rarity multiplier, then floor once to the integer storage unit:
+Each initial line and milestone gain rolls quality independently from **0.7 through 1.0**, inclusive. Quality uses a 0.0001 step so the stored calculation remains deterministic. The basic percentage main stats keep their original values. Other main stats, every substat base, and each substat upgrade gain are halved. Substat storage keeps half-basis-point precision through the integer roll calculation, then floors once to the stored whole unit:
 
-`substat roll = floor(base × quality × rarity multiplier)`
+`substat roll = floor(original base × quality × rarity multiplier / 2)`
 
 | Rarity | Stars | Rarity multiplier | Initial substat count |
 |---|---:|---:|---:|
@@ -77,7 +74,7 @@ Each initial line and milestone gain rolls quality independently from **0.7 thro
 | SR | 4 | 0.8 | 3 |
 | SSR | 5 | 1.0 | 4 |
 
-For example, one SSR ATK% roll is `floor(583 × quality)`, producing 408–583 bp (4.08%–5.83%). One Uncommon flat ATK roll is `floor(20 × quality × 0.4)`, producing 5–8 ATK. Rarity scaling applies to substat rolls only; the listed main-stat endpoints are the same across rarities.
+For example, one SSR ATK% roll is `floor(583 × quality / 2)`, producing 204–291 bp (2.04%–2.91%). One Uncommon flat ATK roll is `floor(20 × quality × 0.4 / 2)`, producing 2–4 ATK. Rarity scaling applies to substat rolls only; the listed main-stat endpoints are the same across rarities.
 
 ## Identity and enhancement rules
 
@@ -92,7 +89,7 @@ DOT Dealt affects Damage Over Time and the existing DOT-to-elemental-reaction bo
 
 ## Existing saved artifacts
 
-Schema 2 updates saved artifacts to this table once. The migration retains instance/source identity, set, slot, seed, level, EXP, equipped owner and Favourite protection. Existing flat basic mains convert to their corresponding basic percentage track. Eligible main and substat identities remain; removed identities (including Combat Class, Reflect Damage, and Resistance substats), duplicates and exact main/substat overlaps are deterministically replaced from the allowed pool. Substat values are rebuilt using the persisted seed, authored quality and rarity formula, and every earned +6/+12/+18 gain. Normalizing a current-schema artifact preserves its valid rolls.
+Schema 3 updates saved artifacts to this table once. The migration retains instance/source identity, set, slot, seed, level, EXP, equipped owner and Favourite protection. Existing flat basic mains convert to their corresponding basic percentage track. Eligible main and substat identities remain; removed identities, duplicates and exact main/substat overlaps are deterministically replaced from the allowed pool. Substat values are rebuilt using the persisted seed, authored quality and rarity formula, and every earned +6/+12/+18 gain. Normalizing a current-schema artifact preserves its valid rolls.
 
 Combat Class and Reflect Damage still exist for other game systems; they are excluded from the artifact roll table. Existing active dungeon snapshots remain frozen; new account equipment snapshots use the updated table.
 

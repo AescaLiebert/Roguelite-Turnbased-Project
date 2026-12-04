@@ -86,12 +86,11 @@ namespace FightingAllstar.Presentation
         public static void Cancel(VisualElement element)
         { if (element != null && Motions.TryGetValue(element, out var motion) && motion.Active) Restore(element, motion); }
         public static void Show(VisualElement panel) => Enter(panel);
-        public static void Reveal(VisualElement panel, int delayMs = 0) => Enter(panel, delayMs, false);
-        public static void Enter(VisualElement panel, int delayMs = 0, bool sparkle = true)
+        public static void Reveal(VisualElement panel, int delayMs = 0) => Enter(panel, delayMs);
+        public static void Enter(VisualElement panel, int delayMs = 0)
         {
             if (panel == null) return;
             var motion = Prepare(panel);
-            if (sparkle) Sparkle(panel);
             panel.style.display = DisplayStyle.Flex; panel.style.opacity = 0;
             panel.style.translate = new Translate(motion.Translation.x, motion.Translation.y + EnterTravel);
             panel.style.scale = new Scale(new Vector3(motion.Scaling.x * .985f, motion.Scaling.y * .985f, motion.Scaling.z));
@@ -110,7 +109,7 @@ namespace FightingAllstar.Presentation
             if (content == null)
                 foreach (var child in overlay.Children())
                     if (child.name != "screen-motion-sparkle") { content = child; break; }
-            Enter(overlay, 0, content == null || content == overlay);
+            Enter(overlay);
             if (content == null || content == overlay) return;
             Enter(content, 35);
         }

@@ -15,16 +15,32 @@ MonoBehaviour:
   definitionId: fighter.robert94
   runtimeReady: 1
   familyId: family.robert
-  seriesId: series.kof
+  seriesId: series.kof94
   role: Glass Attacker
+  mainPhase: 1
+  subPhase: 3
   traitIds:
   - trait.art-of-fighting
   - trait.series-kof
   - trait.male
-  passiveSourceDescription: Increases Critical Chance equal to his own critical Resistance
+  passiveSourceDescription: Increases Crit Chance equal to his the hero's Crit Resistance.
   passiveSourceType: 1
   passiveRestriction: 2
   passiveDefinition: {fileID: 11400000, guid: c1bac338dcbf16f4a9353d090c6f9288, type: 2}
+  studioSchema: 1
+  studioMetadataJson: '{"CategoryId":1224,"MainPhase":1,"SubPhase":3,"SchemaVersion":1,"RuntimeReady":true,"Id":"fighter.robert94","SourceId":"fighter.robert94","SourceRecord":0,"DisplayName":"Robert
+    Garcia 94","FamilyId":"family.robert","Role":"Glass Attacker","SeriesId":"series.kof94","AttributeId":"attribute.blue","RarityId":"rarity.ssr","TraitIds":["trait.art-of-fighting","trait.series-kof","trait.male"],"BaseStats":{"Attack":550,"Defense":310,"MaxHealth":5900,"CombatClass":4130,"HasDerivedCombatClass":false,"CombatClassReferenceValue":0,"CombatClassFlatBonus":0,"ConstellationCombatClassBonus":0,"CombatClassReferenceScore":0,"CombatClassGrowthScore":0,"PierceBp":3500,"ResistanceBp":500,"RegenerationBp":1000,"CritChanceBp":2000,"CritDamageBp":19000,"CritResistanceBp":4000,"CritDefenseBp":1500,"RecoveryBp":12000,"BlockChanceBp":1000,"BlockPowerBp":1000,"LifeStealBp":600,"EvadeBp":0,"PerceptionBp":10000,"ControlBp":10000,"AvoidanceBp":10000,"ReflectDamageBp":0,"DamageOverTimeDealtBp":0,"DamageDealtBp":0,"AdditionalDamageDealtBp":0,"ShieldEfficiencyBp":0,"ElementalModifiers":[]},"StatGrowth":{"AttackBp":2135,"DefenseBp":2135,"HealthBp":2135,"CombatClassBp":0},"ArtifactLoadout":[],"Skills":[],"PassiveId":"fighter.robert94.passive.source","PassiveSource":{"SourceType":"On-Field","Description":"Increases
+    Crit Chance equal to his the hero''s Crit Resistance.","Restriction":"Own","Provenance":"CharacterObject","Wording":null},"Passive":null,"HolyRelicSource":null,"ReviewNotes":[],"SourceTraits":[],"SourceStats":[],"UltimateTiers":[],"HasUltimateCardSettings":true,"UltimateCategory":0,"UltimateTargetScope":3,"UltimateDamageAnimation":{"HitCount":4,"Range":1,"Reaction":4,"ReactionTiming":0,"ResolvedHitCount":4},"StatsProvenance":0}'
+  studioBundleHash: studio-bundle-v1:447d4871e95ea4e2d066bd983f811122eeff316146276e99eccd2bb3be984ac3
+  studioAuthoringJson: '{"SchemaVersion":5,"Id":"studio.native.6c989db59cc1abf47b7b172bd11bf78a","Name":"Robert
+    Garcia 94","SourceCharacterId":"fighter.robert94","LegacyCharacter":null,"AuthoredCharacter":null,"OwnsOpeningGauge":false,"ReplacedNativeReactionIds":[],"NativeReactionOrder":[],"CompatibilityReasons":{},"Parameters":[],"Rules":[],"Conditions":[],"Actions":[],"Modules":[],"Resources":[],"Statuses":[],"Policies":[],"AbilityVariants":[],"AbilityOverrides":[],"Description":{"SchemaVersion":1,"Id":"description.default","OwnerId":"studio.native.6c989db59cc1abf47b7b172bd11bf78a","DefaultLocale":"en","Locales":[{"Locale":"en","ReviewState":"Draft","ReviewedTextHash":"","ReviewedGameplayHash":"","Blocks":[{"Id":"paragraph.main","Kind":0,"StyleId":"","Source":"Increases
+    Crit Chance equal to his the hero''s Crit Resistance.","MechanicIds":[],"HasFallback":true,"Branches":[],"DetachedSnippetOrigins":[]}]}],"Bindings":[]},"Presentation":{"Id":"presentation.default","ActorAssetGuid":null,"ActionClipGuid":null,"ReactionClipGuid":null,"DurationMilliseconds":1000}}'
+  studioLibraryJson: "{\"SchemaVersion\":1,\"Terms\":[{\"Id\":\"keyword.power-gauge\",\"Revision\":1,\"Category\":\"Resource\",\"GameplayDefinitionId\":\"\",\"StyleId\":\"style.keyword\",\"Names\":[{\"Locale\":\"en\",\"Text\":\"Power
+    Gauge\"},{\"Locale\":\"th\",\"Text\":\"\u0E40\u0E01\u0E08\u0E1E\u0E25\u0E31\u0E07\"}],\"Definitions\":[{\"Locale\":\"en\",\"Text\":\"Resource
+    used to activate an ultimate.\"},{\"Locale\":\"th\",\"Text\":\"\u0E17\u0E23\u0E31\u0E1E\u0E22\u0E32\u0E01\u0E23\u0E17\u0E35\u0E48\u0E43\u0E0A\u0E49\u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E2D\u0E2D\u0E01\u0E17\u0E48\u0E32\u0E44\u0E21\u0E49\u0E15\u0E32\u0E22\"}],\"Aliases\":[],\"Deprecated\":false,\"Tooltip\":null}],\"Styles\":[{\"Id\":\"style.keyword\",\"Revision\":1,\"Name\":\"Keyword\",\"Color\":\"#70D6FF\",\"Bold\":true,\"Italic\":false},{\"Id\":\"style.value\",\"Revision\":1,\"Name\":\"Bound
+    value\",\"Color\":\"#FFD580\",\"Bold\":true,\"Italic\":false}],\"Snippets\":[{\"Id\":\"snippet.opening-gauge\",\"Name\":\"\",\"Category\":\"Wording\",\"UsageNotes\":\"\",\"Revision\":1,\"Inputs\":[{\"Id\":\"amount\",\"Kind\":0},{\"Id\":\"resource\",\"Kind\":1}],\"Templates\":[{\"Locale\":\"en\",\"Text\":\"At
+    battle start, active allies gain {{value:$amount|integer}} {{term:$resource}}.\"},{\"Locale\":\"th\",\"Text\":\"\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E40\u0E23\u0E34\u0E48\u0E21\u0E15\u0E48\u0E2D\u0E2A\u0E39\u0E49
+    \u0E40\u0E1E\u0E34\u0E48\u0E21{{term:$resource}} {{value:$amount|integer}} \u0E08\u0E38\u0E14\u0E43\u0E2B\u0E49\u0E1E\u0E31\u0E19\u0E18\u0E21\u0E34\u0E15\u0E23\u0E17\u0E35\u0E48\u0E2D\u0E22\u0E39\u0E48\u0E43\u0E19\u0E2A\u0E19\u0E32\u0E21\u0E41\u0E25\u0E30\u0E22\u0E31\u0E07\u0E21\u0E35\u0E0A\u0E35\u0E27\u0E34\u0E15\"}]}]}"
   id: 1224
   fighterName: Robert Garcia 94
   fighterPic: {fileID: 21300000, guid: 8e7450c4e7512974c807420f6d446189, type: 3}
@@ -51,8 +67,8 @@ MonoBehaviour:
     DefenseBp: 2135
     HealthBp: 2135
   Classpower: 4130
-  attack: 620
-  defense: 250
+  attack: 550
+  defense: 310
   health: 5900
   SecondaryStats:
     PierceRate: 35

@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CharacterObject
   definitionId: fighter.pre-release.yamazaki97
   runtimeReady: 1
-  familyId: family.yamazaki97
-  seriesId: series.kof
+  familyId: family.yamazaki
+  seriesId: series.kof97
   role: 
   mainPhase: 2
   subPhase: 4
@@ -32,7 +32,7 @@ MonoBehaviour:
   passiveDefinition: {fileID: 11400000, guid: 398271e83be09794098b09fe05943af3, type: 2}
   studioSchema: 1
   studioMetadataJson: "{\"CategoryId\":2324,\"MainPhase\":2,\"SubPhase\":4,\"SchemaVersion\":1,\"RuntimeReady\":true,\"Id\":\"fighter.pre-release.yamazaki97\",\"SourceId\":\"pre-release-character.csv#row-24\",\"SourceRecord\":24,\"DisplayName\":\"Ryuji
-    Yamazaki97\",\"FamilyId\":\"family.yamazaki97\",\"Role\":\"\",\"SeriesId\":\"series.kof\",\"AttributeId\":\"attribute.green\",\"RarityId\":\"rarity.ssr\",\"TraitIds\":[\"trait.fatal-fury\",\"trait.japan\",\"trait.series-kof\",\"trait.male\",\"trait.orochi-blood\",\"trait.south-town\"],\"BaseStats\":{\"Attack\":470,\"Defense\":210,\"MaxHealth\":7000,\"CombatClass\":4050,\"HasDerivedCombatClass\":false,\"CombatClassReferenceValue\":0,\"CombatClassFlatBonus\":0,\"CombatClassReferenceScore\":0,\"CombatClassGrowthScore\":0,\"PierceBp\":7000,\"ResistanceBp\":1000,\"RegenerationBp\":4000,\"CritChanceBp\":500,\"CritDamageBp\":13000,\"CritResistanceBp\":0,\"CritDefenseBp\":6500,\"RecoveryBp\":10000,\"BlockChanceBp\":3000,\"BlockPowerBp\":1000,\"LifeStealBp\":1500,\"EvadeBp\":0,\"PerceptionBp\":10000,\"ControlBp\":10000,\"AvoidanceBp\":10000,\"ReflectDamageBp\":0,\"DamageOverTimeDealtBp\":0,\"DamageDealtBp\":0,\"AdditionalDamageDealtBp\":0,\"ShieldEfficiencyBp\":0,\"ElementalModifiers\":[]},\"StatGrowth\":{\"AttackBp\":2135,\"DefenseBp\":2135,\"HealthBp\":2135,\"CombatClassBp\":0},\"ArtifactLoadout\":[],\"Skills\":[],\"PassiveId\":\"fighter.pre-release.yamazaki97.passive\",\"PassiveSource\":{\"SourceType\":\"On-Field\",\"Description\":\"\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E2D\u0E31\u0E15\u0E23\u0E32\u0E14\u0E39\u0E14\u0E40\u0E25\u0E37\u0E2D\u0E14\u0E15\u0E32\u0E21\u0E2A\u0E31\u0E14\u0E2A\u0E48\u0E27\u0E19\u0E1E\u0E25\u0E31\u0E07\u0E0A\u0E35\u0E27\u0E34\u0E15\u0E17\u0E35\u0E48\u0E25\u0E14\u0E25\u0E07\",\"Restriction\":\"ALL\",\"Provenance\":\"ArtDirection/Character
+    Yamazaki97\",\"FamilyId\":\"family.yamazaki\",\"Role\":\"\",\"SeriesId\":\"series.kof97\",\"AttributeId\":\"attribute.green\",\"RarityId\":\"rarity.ssr\",\"TraitIds\":[\"trait.fatal-fury\",\"trait.japan\",\"trait.series-kof\",\"trait.male\",\"trait.orochi-blood\",\"trait.south-town\"],\"BaseStats\":{\"Attack\":430,\"Defense\":310,\"MaxHealth\":7000,\"CombatClass\":4050,\"HasDerivedCombatClass\":false,\"CombatClassReferenceValue\":0,\"CombatClassFlatBonus\":0,\"ConstellationCombatClassBonus\":0,\"CombatClassReferenceScore\":0,\"CombatClassGrowthScore\":0,\"PierceBp\":7000,\"ResistanceBp\":1000,\"RegenerationBp\":4000,\"CritChanceBp\":500,\"CritDamageBp\":13000,\"CritResistanceBp\":0,\"CritDefenseBp\":6500,\"RecoveryBp\":10000,\"BlockChanceBp\":3000,\"BlockPowerBp\":1000,\"LifeStealBp\":1500,\"EvadeBp\":0,\"PerceptionBp\":10000,\"ControlBp\":10000,\"AvoidanceBp\":10000,\"ReflectDamageBp\":0,\"DamageOverTimeDealtBp\":0,\"DamageDealtBp\":0,\"AdditionalDamageDealtBp\":0,\"ShieldEfficiencyBp\":0,\"ElementalModifiers\":[]},\"StatGrowth\":{\"AttackBp\":2135,\"DefenseBp\":2135,\"HealthBp\":2135,\"CombatClassBp\":0},\"ArtifactLoadout\":[],\"Skills\":[],\"PassiveId\":\"fighter.pre-release.yamazaki97.passive\",\"PassiveSource\":{\"SourceType\":\"On-Field\",\"Description\":\"\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E2D\u0E31\u0E15\u0E23\u0E32\u0E14\u0E39\u0E14\u0E40\u0E25\u0E37\u0E2D\u0E14\u0E15\u0E32\u0E21\u0E2A\u0E31\u0E14\u0E2A\u0E48\u0E27\u0E19\u0E1E\u0E25\u0E31\u0E07\u0E0A\u0E35\u0E27\u0E34\u0E15\u0E17\u0E35\u0E48\u0E25\u0E14\u0E25\u0E07\",\"Restriction\":\"ALL\",\"Provenance\":\"ArtDirection/Character
     Database/Pre-Release-Character.csv\",\"Wording\":{\"Text\":\"Increase own Lifesteal
     <color=#FBBF24><b>1%</b></color> based on <color=#FBBF24><b>1%</b></color> Dimisnished
     HP\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},\"Passive\":null,\"HolyRelicSource\":null,\"ReviewNotes\":[\"Source:
@@ -78,7 +78,7 @@ MonoBehaviour:
     neutral default; absent from CSV\",\"Value\":10000.0},{\"StatId\":\"Avoidance\",\"SourceField\":\"Not
     supplied\",\"SourceValue\":100.0,\"Unit\":\"percent\",\"Provenance\":\"Project
     neutral default; absent from CSV\",\"Value\":10000.0}],\"UltimateTiers\":[],\"HasUltimateCardSettings\":true,\"UltimateCategory\":0,\"UltimateTargetScope\":1,\"UltimateDamageAnimation\":{\"HitCount\":10,\"Range\":0,\"Reaction\":4,\"ReactionTiming\":0,\"ResolvedHitCount\":10},\"StatsProvenance\":0}"
-  studioBundleHash: studio-bundle-v1:739d17b6eeb1a5635760c48197e595d7e1ca9d17fd9b487dc0300caf38df7114
+  studioBundleHash: studio-bundle-v1:b245e92212789c286bc51d9376e2d39f8b67a8677cd7c88947d069c090945732
   studioAuthoringJson: "{\"SchemaVersion\":5,\"Id\":\"studio.pre-release.yamazaki97\",\"Name\":\"Ryuji
     Yamazaki97\",\"SourceCharacterId\":\"fighter.pre-release.yamazaki97\",\"LegacyCharacter\":null,\"AuthoredCharacter\":null,\"OwnsOpeningGauge\":false,\"ReplacedNativeReactionIds\":[],\"NativeReactionOrder\":[],\"CompatibilityReasons\":{},\"Parameters\":[],\"Rules\":[],\"Conditions\":[],\"Actions\":[],\"Modules\":[],\"Resources\":[],\"Statuses\":[],\"Policies\":[],\"AbilityVariants\":[],\"AbilityOverrides\":[],\"Description\":{\"SchemaVersion\":1,\"Id\":\"description.default\",\"OwnerId\":\"studio.pre-release.yamazaki97\",\"DefaultLocale\":\"en\",\"Locales\":[{\"Locale\":\"en\",\"ReviewState\":\"Draft\",\"ReviewedTextHash\":\"\",\"ReviewedGameplayHash\":\"\",\"Blocks\":[{\"Id\":\"paragraph.main\",\"Kind\":0,\"StyleId\":\"\",\"Source\":\"\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E2D\u0E31\u0E15\u0E23\u0E32\u0E14\u0E39\u0E14\u0E40\u0E25\u0E37\u0E2D\u0E14\u0E15\u0E32\u0E21\u0E2A\u0E31\u0E14\u0E2A\u0E48\u0E27\u0E19\u0E1E\u0E25\u0E31\u0E07\u0E0A\u0E35\u0E27\u0E34\u0E15\u0E17\u0E35\u0E48\u0E25\u0E14\u0E25\u0E07\",\"MechanicIds\":[],\"HasFallback\":true,\"Branches\":[],\"DetachedSnippetOrigins\":[]}]}],\"Bindings\":[]},\"Presentation\":{\"Id\":\"presentation.default\",\"ActorAssetGuid\":null,\"ActionClipGuid\":null,\"ReactionClipGuid\":null,\"DurationMilliseconds\":1000}}"
   studioLibraryJson: "{\"SchemaVersion\":1,\"Terms\":[{\"Id\":\"keyword.power-gauge\",\"Revision\":1,\"Category\":\"Resource\",\"GameplayDefinitionId\":\"\",\"StyleId\":\"style.keyword\",\"Names\":[{\"Locale\":\"en\",\"Text\":\"Power
@@ -113,8 +113,8 @@ MonoBehaviour:
     DefenseBp: 2135
     HealthBp: 2135
   Classpower: 4050
-  attack: 470
-  defense: 210
+  attack: 430
+  defense: 310
   health: 7000
   SecondaryStats:
     PierceRate: 70

@@ -50,7 +50,9 @@ internal static partial class BattlePlaybackChecks
         var before = SnapshotJson.Serialize(state);
         var best = EnemyAiPlanner.CreatePlan(state, profile);
         Check(best != null && best.Actions.Count == 2 && best.Actions[0].CardId == setup.Id && best.Actions[1].CardId == pyro.Id &&
-            best.Actions[0].TargetFighterId == best.Actions[1].TargetFighterId, "Enemy failed to choose the controlled setup/amplification combo.");
+            best.Actions[0].TargetFighterId == best.Actions[1].TargetFighterId,
+            "Enemy failed to choose the controlled setup/amplification combo. Selected " + string.Join(", ",
+                best?.Actions.Select(action => action.CardId + " -> " + action.TargetFighterId) ?? Array.Empty<string>()));
         Check(SnapshotJson.Serialize(state) == before, "Planning mutated live state, hand, events or entropy.");
         var hidden = state.Clone(); hidden.RngState = 17; hidden.RngDrawCount = 923; hidden.CardRngState = 881; hidden.CardRngDrawCount = 482;
         hidden.Player.Hand.Clear(); hidden.Player.Hand.Add(new CardState { Id = "hidden-injected-card", SkillId = "invalid-private-content" });

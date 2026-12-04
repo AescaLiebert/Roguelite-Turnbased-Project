@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using FightingAllstar.Core.Combat;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -12,6 +13,8 @@ namespace FightingAllstar.Presentation.Combat
         private VisualElement _enemyPlanRow;
         private Label _enemyPlanTitle;
         private readonly List<VisualElement> _enemyPlanSlots = new List<VisualElement>();
+        private int _enemyDraftChoiceCount = -1;
+        private bool _presentedEnemyDraft;
 
         private void BindEnemyPlan(VisualElement root)
         {
@@ -41,6 +44,7 @@ namespace FightingAllstar.Presentation.Combat
             if (plan.Side == TeamSide.Player)
             {
                 PopulatePlayerExecutionSlots();
+                RefreshGaugePreviews();
                 yield break;
             }
 
@@ -48,6 +52,15 @@ namespace FightingAllstar.Presentation.Combat
             SetPhase(BattlePresentationPhase.EnemyPlanning);
             _enemyPlanField.style.display = DisplayStyle.Flex;
             _enemyPlanTitle.text = plan.Actions.Count == 0 ? "ENEMY PLAN · PASS" : "ENEMY PLAN · SELECTING";
+            // The draft is a hand preview. Real execution still validates against the live hand.
+            var hasDraft = plan.Actions.Count > 0 && plan.Actions.All(action => action.DraftEvents?.Count > 0);
+            var executionHand = _displayState.Opponent.Hand;
+            if (hasDraft)
+            {
+                _displayState.Opponent.Hand = executionHand.ConvertAll(card => card.Clone());
+                _displayState.Execution = null;
+                _enemyDraftChoiceCount = 0;
+            }
             foreach (var queued in plan.Actions)
             {
                 var slot = new VisualElement { pickingMode = PickingMode.Ignore };
@@ -80,6 +93,7 @@ namespace FightingAllstar.Presentation.Combat
                     if (_enemyHandCardViews.TryGetValue(queued.Action.CardId, out var source))
                     {
                         source.AddToClassList("enemy-card-selected");
+                        if (hasDraft) source.style.opacity = 0;
                         var ghost = CreateEnemyCardBack(queued.Card);
                         ghost.style.opacity = 1;
                         _effectsLayer?.Add(ghost);
@@ -96,8 +110,29 @@ namespace FightingAllstar.Presentation.Combat
                     }
                     back.style.opacity = 1;
                 }
+                if (hasDraft)
+                {
+                    _enemyDraftChoiceCount = i + 1;
+                    RefreshGaugePreviews();
+                    yield return PresentDraftEvents(queued.DraftEvents);
+                    foreach (var fact in queued.DraftEvents)
+                    {
+                        if (fact.Kind == BattleEventKind.CardsMerged && fact.Id == 0)
+                            _enemyDraftMerges.Add((fact.CardId, fact.ConsumedCardId, fact.Amount));
+                        if (fact.Kind == BattleEventKind.CardRemoved)
+                            executionHand.RemoveAll(card => card.Id == fact.CardId);
+                    }
+                }
                 _enemyPlanTitle.text = "ENEMY PLAN · " + (i + 1) + " / " + plan.Actions.Count;
                 yield return new WaitForSecondsRealtime(.1f);
+            }
+            if (hasDraft)
+            {
+                _enemyDraftHand = _displayState.Opponent.Hand;
+                _displayState.Opponent.Hand = executionHand;
+                BattlePlaybackState.Apply(_displayState, item);
+                _presentedEnemyDraft = true;
+                _enemyDraftChoiceCount = -1;
             }
             _enemyPlanTitle.text = "ENEMY PLAN · LOCKED";
             yield return new WaitForSecondsRealtime(.25f);
@@ -146,6 +181,10 @@ namespace FightingAllstar.Presentation.Combat
             _enemyPlanRow?.Clear();
             if (_enemyPlanField != null) _enemyPlanField.style.display = DisplayStyle.None;
             foreach (var view in _enemyHandCardViews.Values) view.RemoveFromClassList("enemy-card-selected");
+            _enemyDraftChoiceCount = -1;
+            _presentedEnemyDraft = false;
+            _pendingGaugeCard = null;
+            ClearEnemyDraftHand();
         }
     }
 }

@@ -22,29 +22,30 @@ MonoBehaviour:
   traitIds:
   - trait.genshin-impact
   - trait.women
-  passiveSourceDescription: "Increase Swirl Reaction Damage by 40%\n\nWhen hero attacked
-    3rd times, next Attack will Increase DOT Damage Dealt / Increase Damage Dealt
-    by 20% \n\n[Gnosis Reaction: When all formatting team(including SUB) consists
-    of 'Genshin Impact', Elemental Damage applies Elemental Status and can trigger
-    Elemental Reactions]."
+  passiveSourceDescription: "Counts as every Genshin region trait in battle.\n\nIncrease
+    Swirl Reaction Damage by 40%\n\nWhen hero attacked 3rd times, next Attack will
+    Increase DOT Damage Dealt / Increase Damage Dealt by 20% \n\n[Gnosis Reaction:
+    When all formatting team(including SUB) consists of 'Genshin Impact', Elemental
+    Damage applies Elemental Status and can trigger Elemental Reactions]."
   passiveSourceType: 2
   passiveRestriction: 1
   passiveDefinition: {fileID: 11400000, guid: e6c68ecf43cbb384fbea2074dd9eb29f, type: 2}
   studioSchema: 1
   studioMetadataJson: '{"CategoryId":1415,"MainPhase":1,"SubPhase":5,"SchemaVersion":1,"RuntimeReady":true,"Id":"fighter.lumine-anemo","SourceId":"fighter.lumine-anemo","SourceRecord":0,"DisplayName":"[Genshin
-    Impact] Anemo Lumine","FamilyId":"family.lumine-anemo","Role":"","SeriesId":"series.genshin-impact","AttributeId":"attribute.green","RarityId":"rarity.ssr","TraitIds":["trait.genshin-impact","trait.women"],"BaseStats":{"Attack":520,"Defense":310,"MaxHealth":6000,"CombatClass":3740,"HasDerivedCombatClass":false,"CombatClassReferenceValue":0,"CombatClassFlatBonus":0,"CombatClassReferenceScore":0,"CombatClassGrowthScore":0,"PierceBp":2500,"ResistanceBp":1500,"RegenerationBp":1500,"CritChanceBp":4500,"CritDamageBp":15000,"CritResistanceBp":1500,"CritDefenseBp":3500,"RecoveryBp":11000,"BlockChanceBp":1000,"BlockPowerBp":2500,"LifeStealBp":700,"EvadeBp":0,"PerceptionBp":10000,"ControlBp":10000,"AvoidanceBp":10000,"ReflectDamageBp":0,"DamageOverTimeDealtBp":0,"DamageDealtBp":0,"AdditionalDamageDealtBp":0,"ShieldEfficiencyBp":0,"ElementalModifiers":[]},"StatGrowth":{"AttackBp":2135,"DefenseBp":2135,"HealthBp":2135,"CombatClassBp":0},"ArtifactLoadout":[],"Skills":[],"PassiveId":"fighter.lumine-anemo.passive.source","PassiveSource":{"SourceType":"Off-Field","Description":"Increase
-    Swirl Reaction Damage by 40%\n\nWhen hero attacked 3rd times, next Attack will
-    Increase DOT Damage Dealt / Increase Damage Dealt by 20% \n\n[Gnosis Reaction:
-    When all formatting team(including SUB) consists of ''Genshin Impact'', Elemental
-    Damage applies Elemental Status and can trigger Elemental Reactions].","Restriction":"All","Provenance":"CharacterObject","Wording":{"Text":"Increase
-    <color=#38bdf8><b>Swirl</b></color> Reaction Damage by <color=#fbbf24><b>40%</b></color>\n\nWhen
-    hero attacked 3rd times, next <color=#60a5fa><b>Attack</b></color> will Increase
-    DOT <color=#60a5fa><b>Damage Dealt</b></color> / Increase <color=#60a5fa><b>Damage
-    Dealt</b></color> by <color=#fbbf24><b>20%</b></color> \n\n[Gnosis Reaction:
-    When all formatting team<color=#60A5FA><b>(including SUB)</b></color> consists
-    of <color=#60A5FA><b>Genshin Impact</b></color>, Elemental Damage applies Elemental
-    Status and can trigger Elemental Reactions]","AutoHighlight":false,"AutomaticKeywords":true,"KeywordNotes":"","Highlights":[]}},"Passive":null,"HolyRelicSource":null,"ReviewNotes":[],"SourceTraits":[],"SourceStats":[],"UltimateTiers":[],"HasUltimateCardSettings":true,"UltimateCategory":0,"UltimateTargetScope":3,"UltimateDamageAnimation":{"HitCount":8,"Range":1,"Reaction":4,"ReactionTiming":0,"ResolvedHitCount":8},"StatsProvenance":0}'
-  studioBundleHash: studio-bundle-v1:85d344e8f296f6a8a4debd6d2377e818203efc23a5947a08c42ad5f7d5d6edbc
+    Impact] Anemo Lumine","FamilyId":"family.lumine-anemo","Role":"","SeriesId":"series.genshin-impact","AttributeId":"attribute.green","RarityId":"rarity.ssr","TraitIds":["trait.genshin-impact","trait.women"],"BaseStats":{"Attack":520,"Defense":440,"MaxHealth":6000,"CombatClass":3740,"HasDerivedCombatClass":false,"CombatClassReferenceValue":0,"CombatClassFlatBonus":0,"ConstellationCombatClassBonus":0,"CombatClassReferenceScore":0,"CombatClassGrowthScore":0,"PierceBp":2500,"ResistanceBp":1500,"RegenerationBp":1500,"CritChanceBp":4500,"CritDamageBp":15000,"CritResistanceBp":1500,"CritDefenseBp":3500,"RecoveryBp":11000,"BlockChanceBp":1000,"BlockPowerBp":2500,"LifeStealBp":700,"EvadeBp":0,"PerceptionBp":10000,"ControlBp":10000,"AvoidanceBp":10000,"ReflectDamageBp":0,"DamageOverTimeDealtBp":0,"DamageDealtBp":0,"AdditionalDamageDealtBp":0,"ShieldEfficiencyBp":0,"ElementalModifiers":[]},"StatGrowth":{"AttackBp":2135,"DefenseBp":2135,"HealthBp":2135,"CombatClassBp":0},"ArtifactLoadout":[],"Skills":[],"PassiveId":"fighter.lumine-anemo.passive.source","PassiveSource":{"SourceType":"Off-Field","Description":"Counts
+    as every Genshin region trait in battle.\n\nIncrease Swirl Reaction Damage by
+    40%\n\nWhen hero attacked 3rd times, next Attack will Increase DOT Damage Dealt
+    / Increase Damage Dealt by 20% \n\n[Gnosis Reaction: When all formatting team(including
+    SUB) consists of ''Genshin Impact'', Elemental Damage applies Elemental Status
+    and can trigger Elemental Reactions].","Restriction":"All","Provenance":"CharacterObject","Wording":{"Text":"Increase
+    <color=#38bdf8><b>Swirl</b></color> Reaction Damage by <color=#fbbf24><b>40%</b></color>\n\nCounts
+    as every Genshin region trait in battle.\n\nWhen hero attacked 3rd times, next
+    <color=#60a5fa><b>Attack</b></color> will Increase DOT <color=#60a5fa><b>Damage
+    Dealt</b></color> / Increase <color=#60a5fa><b>Damage Dealt</b></color> by <color=#fbbf24><b>20%</b></color>
+    \n\n[Gnosis Reaction: When all formatting team<color=#60A5FA><b>(including SUB)</b></color>
+    consists of <color=#60A5FA><b>Genshin Impact</b></color>, Elemental Damage applies
+    Elemental Status and can trigger Elemental Reactions]","AutoHighlight":false,"AutomaticKeywords":true,"KeywordNotes":"","Highlights":[]}},"Passive":null,"HolyRelicSource":null,"ReviewNotes":[],"SourceTraits":[],"SourceStats":[],"UltimateTiers":[],"HasUltimateCardSettings":true,"UltimateCategory":0,"UltimateTargetScope":3,"UltimateDamageAnimation":{"HitCount":8,"Range":1,"Reaction":4,"ReactionTiming":0,"ResolvedHitCount":8},"StatsProvenance":0}'
+  studioBundleHash: studio-bundle-v1:f708febc39a62d463c220b35d473dbace6a699ec11f83a4bbe38409d7f94f638
   studioAuthoringJson: '{"SchemaVersion":5,"Id":"studio.native.b3c306eeb53b1194fb34d38502791cde","Name":"[Genshin
     Impact] Anemo Lumine","SourceCharacterId":"fighter.lumine-anemo","LegacyCharacter":null,"AuthoredCharacter":null,"OwnsOpeningGauge":false,"ReplacedNativeReactionIds":[],"NativeReactionOrder":[],"CompatibilityReasons":{},"Parameters":[],"Rules":[],"Conditions":[],"Actions":[],"Modules":[],"Resources":[],"Statuses":[],"Policies":[],"AbilityVariants":[],"AbilityOverrides":[],"Description":{"SchemaVersion":1,"Id":"description.default","OwnerId":"studio.native.b3c306eeb53b1194fb34d38502791cde","DefaultLocale":"en","Locales":[{"Locale":"en","ReviewState":"Draft","ReviewedTextHash":"","ReviewedGameplayHash":"","Blocks":[{"Id":"paragraph.main","Kind":0,"StyleId":"","Source":"Increase
     Swirl Reaction Damage by 40%\n\nWhen hero attacked 3rd times, next Attack will
@@ -84,7 +85,7 @@ MonoBehaviour:
     HealthBp: 2135
   Classpower: 3740
   attack: 520
-  defense: 310
+  defense: 440
   health: 6000
   SecondaryStats:
     PierceRate: 25

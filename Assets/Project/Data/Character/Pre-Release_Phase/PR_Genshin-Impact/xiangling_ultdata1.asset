@@ -17,7 +17,7 @@ MonoBehaviour:
   statusVisuals: []
   levels:
   - Wording:
-      rid: 1000
+      rid: 1001
     level: 0
     description: "\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 Pyro 200% \u0E40\u0E40\u0E25\u0E30\u0E21\u0E2D\u0E1A
       Pyronardo \u0E43\u0E2B\u0E49\u0E15\u0E19\u0E40\u0E2D\u0E07 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19(3
@@ -478,7 +478,7 @@ MonoBehaviour:
       Batches: []
       Sequence: []
   - Wording:
-      rid: 1007
+      rid: 1002
     level: 1
     description: "\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 Pyro 200% \u0E40\u0E40\u0E25\u0E30\u0E21\u0E2D\u0E1A
       Pyronardo \u0E43\u0E2B\u0E49\u0E15\u0E19\u0E40\u0E2D\u0E07 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19(3
@@ -939,7 +939,7 @@ MonoBehaviour:
       Batches: []
       Sequence: []
   - Wording:
-      rid: 1008
+      rid: 1003
     level: 2
     description: "\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 Pyro 200% \u0E40\u0E40\u0E25\u0E30\u0E21\u0E2D\u0E1A
       Pyronardo \u0E43\u0E2B\u0E49\u0E15\u0E19\u0E40\u0E2D\u0E07 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19(3
@@ -1400,7 +1400,7 @@ MonoBehaviour:
       Batches: []
       Sequence: []
   - Wording:
-      rid: 1009
+      rid: 1004
     level: 3
     description: "\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 Pyro 200% \u0E40\u0E40\u0E25\u0E30\u0E21\u0E2D\u0E1A
       Pyronardo \u0E43\u0E2B\u0E49\u0E15\u0E19\u0E40\u0E2D\u0E07 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19(3
@@ -1861,7 +1861,7 @@ MonoBehaviour:
       Batches: []
       Sequence: []
   - Wording:
-      rid: 1010
+      rid: 1005
     level: 4
     description: "\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 Pyro 200% \u0E40\u0E40\u0E25\u0E30\u0E21\u0E2D\u0E1A
       Pyronardo \u0E43\u0E2B\u0E49\u0E15\u0E19\u0E40\u0E2D\u0E07 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19(3
@@ -2322,7 +2322,7 @@ MonoBehaviour:
       Batches: []
       Sequence: []
   - Wording:
-      rid: 1011
+      rid: 1006
     level: 5
     description: "\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 Pyro 200% \u0E40\u0E40\u0E25\u0E30\u0E21\u0E2D\u0E1A
       Pyronardo \u0E43\u0E2B\u0E49\u0E15\u0E19\u0E40\u0E2D\u0E07 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19(3
@@ -2830,9 +2830,9 @@ MonoBehaviour:
     Pyronardo: \u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 Pyro 150%(250%LV.MAX) \u0E17\u0E38\u0E01\u0E04\u0E23\u0E31\u0E49\u0E07\u0E17\u0E35\u0E48\u0E08\u0E1A\u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E40\u0E40\u0E25\u0E30\u0E08\u0E1A\u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\u0E28\u0E31\u0E15\u0E23\u0E39\",\"SourceDescription\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08
     Pyro 200% \u0E40\u0E40\u0E25\u0E30\u0E21\u0E2D\u0E1A Pyronardo \u0E43\u0E2B\u0E49\u0E15\u0E19\u0E40\u0E2D\u0E07
     2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19(3 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19LV.MAX)\\n\u203B
-    Pyronardo: \u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 Pyro 150%(250%LV.MAX) \u0E17\u0E38\u0E01\u0E04\u0E23\u0E31\u0E49\u0E07\u0E17\u0E35\u0E48\u0E08\u0E1A\u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E40\u0E40\u0E25\u0E30\u0E08\u0E1A\u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\u0E28\u0E31\u0E15\u0E23\u0E39\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":3,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.xiangling.ultimate.c0.pyronado\",\"Kind\":10,\"Family\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":0,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":{\"SchemaVersion\":1,\"Id\":\"status.pyronardo\",\"NameKey\":\"Pyronado\",\"PresentationKey\":\"summon.pyronado\",\"Category\":0,\"Placement\":0,\"Duration\":2,\"MarkerRecipe\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SourceOnlyDamageReductionBp\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"summon.pyronado.marker\",\"NameKey\":\"Pyronado\",\"Polarity\":0,\"Color\":1,\"Behavior\":16,\"Stacking\":4,\"Identity\":0,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[\"summon.pyronado\"],\"Modifiers\":[],\"PeriodicDamage\":null,\"PeriodicHealing\":null,\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":null,\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"HasTaunt\":false,\"Reactions\":[]},\"TurnEndAttack\":{\"Spread\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Element\":1,\"DamageBonusBp\":0,\"AttackCoefficientBp\":30000,\"ReceivedDamageCoefficientBp\":0,\"Explosion\":false,\"StatusRecipeId\":null,\"StatusDuration\":0,\"StatusStackCount\":1,\"SelfHealDamageBp\":0,\"IsConfigured\":true},\"ActionTarget\":3,\"ActOnBothSidesTurnEnd\":true,\"AttackCoefficientPerDotDealtBp\":0,\"OnHitStatuses\":[],\"Auras\":[],\"CapacityCoefficientBp\":0,\"CapacityIsShield\":false,\"CapacitySourceStat\":2,\"ProtectionPriority\":0,\"DepletedStatus\":null,\"RewardRemovalCauses\":[1],\"DepletedTargets\":{\"Relation\":2,\"IncludeOwner\":true,\"IncludeReserve\":false,\"AttributeId\":null,\"TraitId\":null,\"SeriesId\":null,\"FamilyId\":null},\"ReactionFollowUp\":null}}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":1,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.xiangling.ultimate.c0\",\"Kind\":0,\"Family\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":20000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":1,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null},\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict
+    Pyronardo: \u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 Pyro 150%(250%LV.MAX) \u0E17\u0E38\u0E01\u0E04\u0E23\u0E31\u0E49\u0E07\u0E17\u0E35\u0E48\u0E08\u0E1A\u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E40\u0E40\u0E25\u0E30\u0E08\u0E1A\u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\u0E28\u0E31\u0E15\u0E23\u0E39\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":3,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.xiangling.ultimate.c0.pyronado\",\"Kind\":10,\"Family\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":0,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":{\"SchemaVersion\":1,\"Id\":\"status.pyronardo\",\"NameKey\":\"Pyronado\",\"PresentationKey\":\"summon.pyronado\",\"Category\":0,\"Placement\":0,\"Duration\":3,\"MarkerRecipe\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SourceOnlyDamageReductionBp\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"summon.pyronado.marker\",\"NameKey\":\"Pyronado\",\"Polarity\":0,\"Color\":1,\"Behavior\":16,\"Stacking\":4,\"Identity\":0,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[\"summon.pyronado\"],\"Modifiers\":[],\"PeriodicDamage\":null,\"PeriodicHealing\":null,\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":null,\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"HasTaunt\":false,\"Reactions\":[]},\"TurnEndAttack\":{\"Spread\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Element\":1,\"DamageBonusBp\":0,\"AttackCoefficientBp\":30000,\"ReceivedDamageCoefficientBp\":0,\"Explosion\":false,\"StatusRecipeId\":null,\"StatusDuration\":0,\"StatusStackCount\":1,\"SelfHealDamageBp\":0,\"IsConfigured\":true},\"ActionTarget\":3,\"ActOnBothSidesTurnEnd\":true,\"AttackCoefficientPerDotDealtBp\":0,\"OnHitStatuses\":[],\"Auras\":[],\"CapacityCoefficientBp\":0,\"CapacityIsShield\":false,\"CapacitySourceStat\":2,\"ProtectionPriority\":0,\"DepletedStatus\":null,\"RewardRemovalCauses\":[1],\"DepletedTargets\":{\"Relation\":2,\"IncludeOwner\":true,\"IncludeReserve\":false,\"AttributeId\":null,\"TraitId\":null,\"SeriesId\":null,\"FamilyId\":null},\"ReactionFollowUp\":null}}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":1,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.xiangling.ultimate.c0\",\"Kind\":0,\"Family\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":20000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":1,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null},\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict
     <color=#FF9D00>Pyro</color> Damage equal to <color=#FBBF24><b>320%</b></color>
-    of hero ATK, <color=#60A5FA><b>Summon Pyronardo</b></color> for <color=#FBBF24><b>2
+    of hero ATK, <color=#60A5FA><b>Summon Pyronardo</b></color> for <color=#FBBF24><b>3
     turns</b></color>\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Category\":0,\"Tier\":5,\"SourceLabel\":\"Xiangling
     \xB7 Ultimate\",\"Description\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08
     Pyro 200% \u0E40\u0E40\u0E25\u0E30\u0E21\u0E2D\u0E1A Pyronardo \u0E43\u0E2B\u0E49\u0E15\u0E19\u0E40\u0E2D\u0E07
@@ -2857,7 +2857,7 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 1000
+    - rid: 1001
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
         Text: Inflict <color=#FF9D00>Pyro</color> Damage equal to <color=#FBBF24><b>200%</b></color>
@@ -2867,7 +2867,7 @@ MonoBehaviour:
         AutomaticKeywords: 1
         KeywordNotes: 
         Highlights: []
-    - rid: 1007
+    - rid: 1002
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
         Text: Inflict <color=#FF9D00>Pyro</color> Damage equal to <color=#FBBF24><b>230%</b></color>
@@ -2877,7 +2877,7 @@ MonoBehaviour:
         AutomaticKeywords: 1
         KeywordNotes: 
         Highlights: []
-    - rid: 1008
+    - rid: 1003
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
         Text: Inflict <color=#FF9D00>Pyro</color> Damage equal to <color=#FBBF24><b>260%</b></color>
@@ -2887,7 +2887,7 @@ MonoBehaviour:
         AutomaticKeywords: 1
         KeywordNotes: 
         Highlights: []
-    - rid: 1009
+    - rid: 1004
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
         Text: Inflict <color=#FF9D00>Pyro</color> Damage equal to <color=#FBBF24><b>290%</b></color>
@@ -2897,17 +2897,17 @@ MonoBehaviour:
         AutomaticKeywords: 1
         KeywordNotes: 
         Highlights: []
-    - rid: 1010
+    - rid: 1005
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
         Text: Inflict <color=#FF9D00>Pyro</color> Damage equal to <color=#FBBF24><b>320%</b></color>
-          of hero ATK, <color=#60A5FA><b>Summon Pyronardo</b></color> for <color=#FBBF24><b>2
+          of hero ATK, <color=#60A5FA><b>Summon Pyronardo</b></color> for <color=#FBBF24><b>3
           turns</b></color>
         AutoHighlight: 0
         AutomaticKeywords: 1
         KeywordNotes: 
         Highlights: []
-    - rid: 1011
+    - rid: 1006
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
         Text: Inflict <color=#FF9D00>Pyro</color> Damage equal to <color=#FBBF24><b>350%</b></color>

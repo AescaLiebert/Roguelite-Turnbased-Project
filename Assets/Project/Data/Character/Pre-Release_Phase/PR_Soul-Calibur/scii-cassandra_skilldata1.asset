@@ -477,7 +477,7 @@ MonoBehaviour:
       Batches: []
       Sequence: []
   - Wording:
-      rid: 1001
+      rid: 1000
     description: Inflict damage equal to 190% of the hero's Attack on one enemy,
       then apply Shock on one enemy for 2 turns, then increase damage taken by one
       enemy by 40% for 2 turns.
@@ -1417,7 +1417,7 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 1001
+    - rid: 1000
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
         Text: Inflict damage equal to <color=#fbbf24><b>200%</b></color> of the hero's

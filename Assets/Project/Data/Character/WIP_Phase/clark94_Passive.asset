@@ -14,40 +14,29 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PassiveDefinitionSO
   statusVisuals: []
   definition:
+    BattleTraitGrants: []
+    Policies: []
+    Support:
+      Presence: 1
+      ExplosionMultiplierBp: 10000
+      SwirlStrengthBp: 0
+      SwirlPresence: 2
+      OpeningTeamGauge: 0
+      DamageHealLowestAllyBp: 0
+      BonusAgainstRecipeId: 
+      BonusCritChanceBp: 0
+      BonusDamageBp: 0
+      AttackerGaugeAgainstRecipeId: 
+      AttackerGaugeGainBp: 0
+      AfterAttackStatusRecipeId: 
+      RequiresElementalTeam: 0
+      AttackCadence: 0
+      CadenceTrigger: 0
+      CadenceDamageBp: 0
+      CadenceDotBp: 0
     Id: fighter.clark94.passive.source
-    Auras:
-    - Id: blue.attribute.atk-related
-      Gate:
-        MinimumTier: 0
-        MaximumTier: 5
-        Modes: -1
-        Presence: 0
-        AllowDefeatedOwner: 0
-      Targets:
-        Relation: 2
-        IncludeOwner: 1
-        IncludeReserve: 1
-        AttributeId: attribute.blue
-        TraitId: 
-        SeriesId: 
-      Scaling: 0
-      ScalingKey: 
-      ScalingRelation: 0
-      SourceStat: 0
-      MaximumUnits: 0
-      Modifiers:
-      - Target: 0
-        Stat: 0
-        Bundle: 0
-        Family: 0
-        Operation: 0
-        Amount: 1000
-        ScaleByStatusPotency: 0
-        PotencyCoefficientBp: 0
-        SerializedTarget: 7
-        SerializedStat: 0
-        SerializedBundle: 1
-        SerializedFamily: 0
-        SerializedOperation: 2
+    Auras: []
     Reactions: []
     Triggers: []
+  studioSchema: 1
+  studioDefinitionJson: '{"BattleTraitGrants":[],"Policies":[],"Support":null,"Id":"fighter.clark94.passive.source","Auras":[{"Id":"blue.attribute.atk-related","Gate":{"MinimumTier":0,"MaximumTier":5,"Modes":-1,"Presence":0,"AllowDefeatedOwner":false},"Targets":{"Relation":2,"IncludeOwner":true,"IncludeReserve":true,"AttributeId":"attribute.blue","TraitId":"","SeriesId":"","FamilyId":""},"RequireRoster":false,"RosterRequirement":{"Kind":0,"RecipeId":"","Tag":"","StringValue":"","Threshold":0,"Negate":false,"Logic":0,"Subject":0,"RosterFilter":{"Relation":2,"IncludeOwner":true,"IncludeReserve":true,"AttributeId":"","TraitId":"","SeriesId":"","FamilyId":""},"InitialRoster":false,"Children":[]},"Scaling":0,"ScalingKey":"","ScalingRelation":0,"SourceStat":0,"HealthStepBp":100,"WholeHealthSteps":false,"Conditions":[],"MaximumUnits":0,"Modifiers":[{"Target":0,"Stat":0,"Bundle":0,"Family":0,"Operation":0,"Amount":1000,"MissingHealthStepBp":0,"Element":0,"EntityDefinitionId":"","AdditiveSourceStat":1,"AdditiveSourceStatCoefficientBp":0,"ScaleByStatusPotency":false,"PotencyCoefficientBp":0,"SerializedTarget":7,"SerializedStat":0,"SerializedBundle":1,"SerializedFamily":0,"SerializedOperation":2,"SerializedElement":-1,"ResolvedTarget":7,"ResolvedStat":0,"ResolvedBundle":1,"ResolvedFamily":0,"ResolvedOperation":2,"ResolvedElement":0}]}],"Reactions":[],"Triggers":[]}'

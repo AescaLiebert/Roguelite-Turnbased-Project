@@ -20,7 +20,7 @@ namespace FightingAllstar.Core.Combat
         {
             if (team?.Fighters == null || team.Fighters.Count == 0) return false;
             foreach (var fighter in team.Fighters)
-                if (fighter?.Definition?.TraitIds?.Contains(ElementalRuleSet.GenshinTrait) != true) return false;
+                if (fighter?.HasTrait(ElementalRuleSet.GenshinTrait) != true) return false;
             return true;
         }
 
@@ -89,7 +89,13 @@ namespace FightingAllstar.Core.Combat
         public static void ApplyOwnReactionBonus(DamagePolicy policy, FighterState source, int extraDotBp = 0)
         {
             var dot = StatusSystem.GetExplicitFamilyDamageDealtBp(source, DamageFamily.DamageOverTime);
-            policy.DotBridgeFactorBp = (int)Math.Max(0L, Math.Min(int.MaxValue, 10000L + dot + extraDotBp));
+            ApplyReactionDotSnapshot(policy, (long)dot + extraDotBp);
+        }
+
+        public static void ApplyReactionDotSnapshot(DamagePolicy policy, long dotDamageDealtBp)
+        {
+            if (policy == null) return;
+            policy.DotBridgeFactorBp = (int)Math.Max(0L, Math.Min(int.MaxValue, 10000L + dotDamageDealtBp));
         }
 
         private static long Modifier(FighterState fighter, ElementId element, bool resistance)

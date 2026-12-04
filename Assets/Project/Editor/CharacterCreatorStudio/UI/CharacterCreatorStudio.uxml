@@ -11,8 +11,11 @@
             <ui:Button name="studio-run" text="Battle Lab" class="studio-primary"/>
             <ui:Button name="studio-collapse-evidence" text="Console (Execution Evidence) ▾" tooltip="Collapse or restore the execution evidence panel"/>
         </ui:VisualElement>
-        <ui:VisualElement name="studio-document-bar" class="studio-toolbar"/>
+        <ui:VisualElement name="studio-document-bar" class="studio-toolbar">
+            <ui:Button name="studio-tab-stats" text="Stat Table" tooltip="Compare and edit base stats across the roster"/>
+        </ui:VisualElement>
         <ui:TwoPaneSplitView name="studio-vertical-split" orientation="Vertical" fixed-pane-index="1" fixed-pane-initial-dimension="200" view-data-key="studio-evidence-height" class="studio-grow">
+        <ui:VisualElement class="studio-workspace-frame">
         <ui:TwoPaneSplitView name="studio-navigation-split" fixed-pane-index="0" fixed-pane-initial-dimension="215" view-data-key="studio-navigation-width" class="studio-workspace">
             <ui:ScrollView name="studio-outline" class="studio-outline"/>
             <ui:TwoPaneSplitView name="studio-inspector-split" fixed-pane-index="1" fixed-pane-initial-dimension="340" view-data-key="studio-inspector-width" class="studio-grow">
@@ -30,6 +33,8 @@
             <ui:ScrollView name="studio-inspector" class="studio-inspector"/>
             </ui:TwoPaneSplitView>
         </ui:TwoPaneSplitView>
+        <ui:VisualElement name="studio-stat-table-host" class="studio-stat-table-host"/>
+        </ui:VisualElement>
         <ui:VisualElement class="studio-evidence">
             <ui:VisualElement class="studio-row">
                 <ui:Button name="studio-evidence-trace" text="Trace"/>

@@ -12,55 +12,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2dff930a7384ce2a32f7c75b849d0c4, type: 3}
   m_Name: benimaru94_Passive
   m_EditorClassIdentifier: Assembly-CSharp::PassiveDefinitionSO
+  statusVisuals: []
   definition:
+    BattleTraitGrants: []
+    Policies: []
+    Support:
+      Presence: 1
+      ExplosionMultiplierBp: 10000
+      SwirlStrengthBp: 0
+      SwirlPresence: 2
+      OpeningTeamGauge: 0
+      DamageHealLowestAllyBp: 0
+      BonusAgainstRecipeId: 
+      BonusCritChanceBp: 0
+      BonusDamageBp: 0
+      AttackerGaugeAgainstRecipeId: 
+      AttackerGaugeGainBp: 0
+      AfterAttackStatusRecipeId: 
+      RequiresElementalTeam: 0
+      AttackCadence: 0
+      CadenceTrigger: 0
+      CadenceDamageBp: 0
+      CadenceDotBp: 0
     Id: fighter.benimaru94.passive.source
-    Auras:
-    - Id: red-attack
-      Gate:
-        MinimumTier: 0
-        MaximumTier: 5
-        Modes: 3
-        Presence: 0
-        AllowDefeatedOwner: 0
-      Targets:
-        Relation: 2
-        IncludeOwner: 1
-        IncludeReserve: 1
-        AttributeId: attribute.red
-        TraitId: 
-        SeriesId: 
-      Scaling: 0
-      ScalingKey: 
-      SourceStat: 0
-      MaximumUnits: 2147483647
-      Modifiers:
-      - Target: 0
-        Stat: 0
-        Family: 0
-        Operation: 1
-        Amount: 1000
-        ScaleByStatusPotency: 0
-        PotencyCoefficientBp: 10000
-      - Target: 0
-        Stat: 4
-        Family: 0
-        Operation: 2
-        Amount: 1000
-        ScaleByStatusPotency: 0
-        PotencyCoefficientBp: 10000
-      - Target: 0
-        Stat: 7
-        Family: 0
-        Operation: 2
-        Amount: 1000
-        ScaleByStatusPotency: 0
-        PotencyCoefficientBp: 10000
-      - Target: 0
-        Stat: 8
-        Family: 0
-        Operation: 2
-        Amount: 1000
-        ScaleByStatusPotency: 0
-        PotencyCoefficientBp: 10000
+    Auras: []
     Reactions: []
     Triggers: []
+  studioSchema: 1
+  studioDefinitionJson: '{"BattleTraitGrants":[],"Policies":[],"Support":null,"Id":"fighter.benimaru94.passive.source","Auras":[{"Id":"red-attack","Gate":{"MinimumTier":0,"MaximumTier":5,"Modes":3,"Presence":0,"AllowDefeatedOwner":false},"Targets":{"Relation":2,"IncludeOwner":true,"IncludeReserve":true,"AttributeId":"attribute.red","TraitId":"","SeriesId":"","FamilyId":""},"RequireRoster":false,"RosterRequirement":{"Kind":0,"RecipeId":"","Tag":"","StringValue":"","Threshold":0,"Negate":false,"Logic":0,"Subject":0,"RosterFilter":{"Relation":2,"IncludeOwner":true,"IncludeReserve":true,"AttributeId":"","TraitId":"","SeriesId":"","FamilyId":""},"InitialRoster":false,"Children":[]},"Scaling":0,"ScalingKey":"","ScalingRelation":0,"SourceStat":0,"HealthStepBp":100,"WholeHealthSteps":false,"Conditions":[],"MaximumUnits":2147483647,"Modifiers":[{"Target":0,"Stat":0,"Bundle":0,"Family":0,"Operation":1,"Amount":1000,"MissingHealthStepBp":0,"Element":0,"EntityDefinitionId":"","AdditiveSourceStat":1,"AdditiveSourceStatCoefficientBp":0,"ScaleByStatusPotency":false,"PotencyCoefficientBp":10000,"SerializedTarget":-1,"SerializedStat":-1,"SerializedBundle":-1,"SerializedFamily":-1,"SerializedOperation":-1,"SerializedElement":-1,"ResolvedTarget":0,"ResolvedStat":0,"ResolvedBundle":0,"ResolvedFamily":0,"ResolvedOperation":1,"ResolvedElement":0},{"Target":0,"Stat":4,"Bundle":0,"Family":0,"Operation":2,"Amount":1000,"MissingHealthStepBp":0,"Element":0,"EntityDefinitionId":"","AdditiveSourceStat":1,"AdditiveSourceStatCoefficientBp":0,"ScaleByStatusPotency":false,"PotencyCoefficientBp":10000,"SerializedTarget":-1,"SerializedStat":-1,"SerializedBundle":-1,"SerializedFamily":-1,"SerializedOperation":-1,"SerializedElement":-1,"ResolvedTarget":0,"ResolvedStat":4,"ResolvedBundle":0,"ResolvedFamily":0,"ResolvedOperation":2,"ResolvedElement":0},{"Target":0,"Stat":7,"Bundle":0,"Family":0,"Operation":2,"Amount":1000,"MissingHealthStepBp":0,"Element":0,"EntityDefinitionId":"","AdditiveSourceStat":1,"AdditiveSourceStatCoefficientBp":0,"ScaleByStatusPotency":false,"PotencyCoefficientBp":10000,"SerializedTarget":-1,"SerializedStat":-1,"SerializedBundle":-1,"SerializedFamily":-1,"SerializedOperation":-1,"SerializedElement":-1,"ResolvedTarget":0,"ResolvedStat":7,"ResolvedBundle":0,"ResolvedFamily":0,"ResolvedOperation":2,"ResolvedElement":0},{"Target":0,"Stat":8,"Bundle":0,"Family":0,"Operation":2,"Amount":1000,"MissingHealthStepBp":0,"Element":0,"EntityDefinitionId":"","AdditiveSourceStat":1,"AdditiveSourceStatCoefficientBp":0,"ScaleByStatusPotency":false,"PotencyCoefficientBp":10000,"SerializedTarget":-1,"SerializedStat":-1,"SerializedBundle":-1,"SerializedFamily":-1,"SerializedOperation":-1,"SerializedElement":-1,"ResolvedTarget":0,"ResolvedStat":8,"ResolvedBundle":0,"ResolvedFamily":0,"ResolvedOperation":2,"ResolvedElement":0}]}],"Reactions":[],"Triggers":[]}'

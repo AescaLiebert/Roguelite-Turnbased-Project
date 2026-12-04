@@ -21,6 +21,7 @@ namespace FightingAllstar.Presentation.Combat
             public float ActorGroundOffset;
             public CardCategory Category;
             public bool Portrait;
+            public bool CameraPrepared;
             public Bounds TargetBounds;
             public Vector3 Direction;
             public CameraShot WindUpShot;
@@ -31,7 +32,6 @@ namespace FightingAllstar.Presentation.Combat
 
         private CardExecution _execution;
         private bool _cutFromSupport;
-        private bool _windUpComplete = true;
         private readonly Dictionary<string, TeamSide> _teams = new Dictionary<string, TeamSide>();
         private readonly HashSet<string> _formationMembers = new HashSet<string>();
         private readonly Dictionary<string, Bounds> _formationBounds = new Dictionary<string, Bounds>();
@@ -88,11 +88,10 @@ namespace FightingAllstar.Presentation.Combat
 
         public IEnumerator BeginExecution(string sourceId, string targetId, int rank, bool ultimate,
             CardCategory category = CardCategory.Attack, IReadOnlyList<string> targetIds = null, bool area = false, bool? selfTarget = null,
-            bool overlapBeforeAction = false)
+            bool prepareBeforeAction = false)
         {
             yield return RecoverAttacker();
             EndExecutionContext();
-            _windUpComplete = true;
             if (!TryView(sourceId, out var source) || !source.gameObject.activeInHierarchy) yield break;
             var actor = source.GetComponent<ActorCardPresentation>() ?? source.gameObject.AddComponent<ActorCardPresentation>();
             _execution = new CardExecution { SourceId = sourceId, Actor = actor, Rank = Mathf.Clamp(rank, 1, 3),
@@ -103,11 +102,15 @@ namespace FightingAllstar.Presentation.Combat
             _execution.ActorHeight = actorBounds.size.y;
             _execution.ActorRadius = FighterRadius(source);
             _execution.ActorGroundOffset = actorBounds.min.y - source.position.y;
-            _execution.TargetBounds = SnapshotTargets(sourceId, targetIds ?? new[] { targetId }, area,
+            var preparedTargets = targetIds ?? new[] { targetId };
+            var singleTargetUltimate = prepareBeforeAction && ultimate && !area && !_execution.SelfTarget;
+            var actionBounds = SnapshotTargets(sourceId, preparedTargets, area,
                 _execution.Support && !_execution.SelfTarget);
+            _execution.TargetBounds = singleTargetUltimate && _execution.Support
+                ? SnapshotTargets(sourceId, preparedTargets, false, false) : actionBounds;
             if (_execution.Support && _execution.SelfTarget)
                 _execution.TargetBounds = SnapshotOpposingFormation(sourceId);
-            _execution.Direction = _execution.Support || _execution.SelfTarget ? Facing(source) :
+            _execution.Direction = _execution.SelfTarget || _execution.Support && !singleTargetUltimate ? Facing(source) :
                 GroundDirection(_execution.TargetBounds.center - source.position, Facing(source));
             _attacker = sourceId;
             _animationTiming = null;
@@ -115,10 +118,11 @@ namespace FightingAllstar.Presentation.Combat
             _templateTargets.Clear();
             actor.PhaseChanged += OnActorPhaseChanged;
 
+            if (!_execution.SelfTarget && (!_execution.Support || singleTargetUltimate))
+                source.rotation = Quaternion.LookRotation(_execution.Direction);
             if (!_execution.Support && !_execution.SelfTarget)
             {
-                source.rotation = Quaternion.LookRotation(_execution.Direction);
-                foreach (var target in ResolveViews(targetIds ?? new[] { targetId }))
+                foreach (var target in ResolveViews(preparedTargets))
                 {
                     if (target == source) continue;
                     _execution.TargetRotations[target] = target.rotation;
@@ -133,43 +137,47 @@ namespace FightingAllstar.Presentation.Combat
             {
                 _execution.SupportShot = _execution.SelfTarget
                     ? _execution.Portrait && _execution.Rank != 2 ? PortraitShot(source, _execution.Rank >= 3 || ultimate) : _execution.WindUpShot
-                    : FrameBounds(_execution.TargetBounds, -Facing(source) + Vector3.up * .45f, 48f, 0f, 1.4f);
+                    : FrameBounds(actionBounds, -Facing(source) + Vector3.up * .45f, 48f, 0f, 1.4f);
             }
 
-            _windUpComplete = false;
-            if (overlapBeforeAction)
+            if (prepareBeforeAction)
             {
-                StartCoroutine(PlayWindUp(rank, ultimate));
+                _execution.CameraPrepared = true;
+                if (ultimate)
+                {
+                    yield return PrepareUltimateCamera(source);
+                    yield break;
+                }
+                // Use the existing rear-camera travel for Rank 1 attacks. The other
+                // preparations already use cuts, so they need no extra camera travel.
+                if (_execution.Portrait || _execution.Support || _cutFromSupport)
+                    CutToShot(_execution.WindUpShot);
+                else
+                    MoveToShot(_execution.WindUpShot, source.position, windUpCameraDuration);
+                yield return WaitForCameraTransition();
                 yield break;
             }
-            yield return PlayWindUp(rank, ultimate);
+            yield return PlayWindUp();
         }
 
-        public IEnumerator WaitForWindUp()
+        internal IEnumerator PlayWindUp()
         {
-            while (_execution != null && !_windUpComplete) yield return null;
-        }
-
-        private IEnumerator PlayWindUp(int rank, bool ultimate)
-        {
-            if (_execution == null || !TryView(_execution.SourceId, out var source))
-            {
-                _windUpComplete = true;
-                yield break;
-            }
+            if (_execution == null || !TryView(_execution.SourceId, out var source)) yield break;
             var actor = _execution.Actor;
             var sourceId = _execution.SourceId;
+            var rank = _execution.Rank;
+            var ultimate = _execution.Ultimate;
 
-            // Support cuts are immediate. Rank 1 skips the actor's WindUp phase too.
+            // Rank 1 support uses an immediate camera cut and skips actor anticipation.
             if (_execution.Support && _execution.Rank == 1 && !ultimate)
             {
                 _cutFromSupport = true;
-                CutToShot(_execution.SupportShot);
-                _windUpComplete = true;
+                if (!_execution.CameraPrepared) CutToShot(_execution.WindUpShot);
                 yield break;
             }
+            var cameraPrepared = _execution.CameraPrepared;
             var authored = actor.Enter(ActorCardPhase.WindUp);
-            yield return WaitForCameraTransition();
+            if (!cameraPrepared) yield return WaitForCameraTransition();
             if (!authored) TriggerIfPresent(source, ultimate ? "Ultimate" : "Charge");
             PlayCue(ultimate ? 4 : 3);
             if (_execution.Portrait) Pulse(sourceId, ultimate ? new Color(1f, .55f, .08f) : new Color(.6f, .8f, 1f));
@@ -191,10 +199,29 @@ namespace FightingAllstar.Presentation.Combat
             {
                 yield return UltimateReveal(source);
             }
-            _windUpComplete = true;
         }
 
         private void OnActorPhaseChanged(ActorCardPhase phase)
+        {
+            if (_execution?.CameraPrepared == true && (phase == ActorCardPhase.WindUp || phase == ActorCardPhase.Action))
+            {
+                var execution = _execution;
+                execution.CameraPrepared = false;
+                // Let the prepared shot show the effects on the frame the animation starts.
+                // Only the next camera shot is deferred.
+                StartCoroutine(ShowNextActorShot(execution, phase));
+                return;
+            }
+            ApplyActorPhaseCamera(phase);
+        }
+
+        private IEnumerator ShowNextActorShot(CardExecution execution, ActorCardPhase phase)
+        {
+            yield return null;
+            if (_execution == execution && execution.Actor.Phase == phase) ApplyActorPhaseCamera(phase);
+        }
+
+        private void ApplyActorPhaseCamera(ActorCardPhase phase)
         {
             if (_execution == null || !TryView(_execution.SourceId, out var source)) return;
             if (_execution.Support)

@@ -194,7 +194,9 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             if (effect.Kind != EffectKind.Damage) return;
             EnumControl(parent, "Scaling", effect.Scaling, value => effect.Scaling = (StatScaling)value);
             if (effect.Scaling == StatScaling.SpecificStat) EnumControl(parent, "Scaling stat", effect.ScalingStat, value => effect.ScalingStat = (StatId)value);
-            EnumControl(parent, "Family", effect.Family, value => effect.Family = (DamageFamily)value);
+            DamageFamilyControl(parent, effect.Family, effect.DotType, (family, type) => {
+                effect.Family = family; effect.DotType = type;
+            });
             IntControl(parent, "Coefficient (bp)", effect.CoefficientBp, value => effect.CoefficientBp = value);
             IntControl(parent, "Magnitude", effect.Magnitude, value => effect.Magnitude = value);
             var attack = effect.Attack ?? new DamageAttackDefinition();

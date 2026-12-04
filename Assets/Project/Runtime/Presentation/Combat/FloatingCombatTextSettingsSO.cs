@@ -1,4 +1,5 @@
 using System;
+using FightingAllstar.Core.Content;
 using UnityEngine;
 
 namespace FightingAllstar.Presentation.Combat
@@ -36,6 +37,23 @@ namespace FightingAllstar.Presentation.Combat
         [SerializeField] private Color statusColor = new Color32(244, 199, 255, 255);
         [SerializeField] private Color kickerColor = new Color32(255, 233, 132, 255);
         [SerializeField] private Color kickerOutlineColor = new Color32(50, 26, 10, 255);
+
+        [Header("DOT Damage Colors")]
+        [SerializeField] private Color bleedColor = new Color32(255, 78, 90, 255);
+        [SerializeField] private Color shockColor = new Color32(78, 143, 255, 255);
+        [SerializeField] private Color poisonColor = new Color32(104, 227, 97, 255);
+        [SerializeField] private Color frostBiteColor = new Color32(160, 232, 255, 255);
+        [SerializeField] private Color corrosionColor = Color.white;
+
+        public Color? DotDamageColor(DotType type) => type switch
+        {
+            DotType.Bleed => bleedColor,
+            DotType.Shock => shockColor,
+            DotType.Poison => poisonColor,
+            DotType.FrostBite => frostBiteColor,
+            DotType.Corrosion => corrosionColor,
+            _ => null
+        };
 
         [Header("Attribute Affinity Arrows")]
         [Tooltip("Optional override sprite for Advantage (Red Up Arrow). If null, loads default sprite.")]

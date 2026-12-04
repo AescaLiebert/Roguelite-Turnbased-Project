@@ -68,10 +68,11 @@ namespace FightingAllstar.Core.Content
         public const int PreviousReactionDamagePerLevel = 150;
         public const int LegacyReactionDamagePerLevel = 500;
         public const string PreviousContentVersion = "elemental-auras-v9-reaction-scale";
+        public const string PreviousShieldClockContentVersion = "elemental-auras-v10-reaction-scale-100";
         public const int ShatterCoefficientBp = 30000;
         public const int CurrentSchemaVersion = 2;
         public int SchemaVersion = CurrentSchemaVersion;
-        public const string CurrentContentVersion = "elemental-auras-v10-reaction-scale-100";
+        public const string CurrentContentVersion = "elemental-auras-v11-shield-turn-start";
         public string ContentVersion = CurrentContentVersion;
         // Starting reaction base damage is character level * 100 before reaction multipliers.
         public int ReactionDamagePerLevel = DefaultReactionDamagePerLevel;
@@ -85,7 +86,8 @@ namespace FightingAllstar.Core.Content
             return copy;
         }
 
-        public bool NeedsDefaultUpgrade() => ContentVersion == PreviousContentVersion || ContentVersion == "elemental-auras-v8-action-shields" || ContentVersion == "elemental-auras-v7-final-impact" || ContentVersion == "elemental-auras-v6" || ContentVersion == "elemental-auras-v5" ||
+        public bool NeedsDefaultUpgrade() => ContentVersion == PreviousShieldClockContentVersion || ContentVersion == PreviousContentVersion ||
+            ContentVersion == "elemental-auras-v8-action-shields" || ContentVersion == "elemental-auras-v7-final-impact" || ContentVersion == "elemental-auras-v6" || ContentVersion == "elemental-auras-v5" ||
             ContentVersion == "elemental-auras-v4" ||
             ContentVersion == "elemental-auras-v3" ||
             ContentVersion == "elemental-auras-v2";
@@ -94,10 +96,9 @@ namespace FightingAllstar.Core.Content
         public void UpgradeLegacyDefaults()
         {
             if (!NeedsDefaultUpgrade()) return;
-            ReactionDamagePerLevel = DefaultReactionDamagePerLevel;
-            if (ContentVersion == PreviousContentVersion)
-            { ContentVersion = CurrentContentVersion; return; }
-            if (ContentVersion == "elemental-auras-v8-action-shields" || ContentVersion == "elemental-auras-v7-final-impact" || ContentVersion == "elemental-auras-v6")
+            if (ContentVersion != PreviousShieldClockContentVersion) ReactionDamagePerLevel = DefaultReactionDamagePerLevel;
+            if (ContentVersion == PreviousShieldClockContentVersion || ContentVersion == PreviousContentVersion ||
+                ContentVersion == "elemental-auras-v8-action-shields" || ContentVersion == "elemental-auras-v7-final-impact" || ContentVersion == "elemental-auras-v6")
             { UpgradeActionBarriers(); ContentVersion = CurrentContentVersion; return; }
             if (Reactions != null)
             {
@@ -122,8 +123,13 @@ namespace FightingAllstar.Core.Content
         private void UpgradeActionBarriers()
         {
             foreach (var reaction in Reactions ?? new List<ElementalReactionDefinition>())
-                if (reaction?.Id == ElementalReactionId.Crystallize && reaction.AfterActionBarrier == null)
-                    reaction.AfterActionBarrier = GenshinStatusRecipes.CreateOutputs().Find(r => r.Id == "status.reaction.crystallize");
+            {
+                if (reaction?.Id != ElementalReactionId.Crystallize) continue;
+                reaction.AfterActionBarrier ??= GenshinStatusRecipes.CreateOutputs().Find(r => r.Id == GenshinStatusRecipes.CrystallizeRecipeId);
+                if (reaction.AfterActionBarrier?.Id == GenshinStatusRecipes.CrystallizeRecipeId &&
+                    reaction.AfterActionBarrier.DurationClock == StatusDurationClock.TargetTurnEnd)
+                    reaction.AfterActionBarrier.DurationClock = StatusDurationClock.TargetTurnStart;
+            }
         }
 
         public static ElementalRuleSet CreateSliceAC() => new ElementalRuleSet {
@@ -154,7 +160,7 @@ namespace FightingAllstar.Core.Content
                     AttackCoefficientBp = 10000, OutputElement = aura, PreserveFuel = true });
                 rules.Reactions.Add(new ElementalReactionDefinition { Id = ElementalReactionId.Crystallize,
                     ExistingElement = aura, IncomingElement = ElementId.Geo, Priority = 110, PreserveFuel = true,
-                    AfterActionBarrier = GenshinStatusRecipes.CreateOutputs().Find(r => r.Id == "status.reaction.crystallize") });
+                    AfterActionBarrier = GenshinStatusRecipes.CreateOutputs().Find(r => r.Id == GenshinStatusRecipes.CrystallizeRecipeId) });
             }
             Pair(rules, ElementalReactionId.Superconduct, ElementId.Cryo, ElementId.Electro, 60, ElementId.Cryo, 15000);
             Pair(rules, ElementalReactionId.ElectroCharged, ElementId.Hydro, ElementId.Electro, 70, ElementId.Electro);

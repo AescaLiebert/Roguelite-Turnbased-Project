@@ -76,7 +76,7 @@ namespace FightingAllstar.Presentation.Combat
             switch (target)
             {
                 case ModifierTarget.Stat: label = CombatTextCatalog.StatName(modifier.ResolvedStat); break;
-                case ModifierTarget.StatBundle: label = "Stats"; break;
+                case ModifierTarget.StatBundle: label = BundleName(modifier.ResolvedBundle); break;
                 case ModifierTarget.AnyDamageDealt: label = "Damage dealt"; break;
                 case ModifierTarget.AttributeAdvantageDamageDealt: label = "Damage dealt with attribute advantage"; break;
                 case ModifierTarget.AnyDamageReceived: label = "Damage taken"; break;
@@ -92,7 +92,40 @@ namespace FightingAllstar.Presentation.Combat
                 target != ModifierTarget.FlatDamageReduction && target != ModifierTarget.FinalDamageReduction
                 ? amount.ToString("+0;-0;0")
                 : (amount / 100d).ToString("+0.##;-0.##;0") + "%";
+            if (modifier.AdditiveSourceStatCoefficientBp != 0)
+            {
+                var coefficient = modifier.AdditiveSourceStatCoefficientBp / 100d;
+                var sourceTerm = coefficient.ToString("+0.##;-0.##;0") + "% of the caster's " +
+                    CombatTextCatalog.StatName(modifier.AdditiveSourceStat);
+                return label + " " + (amount == 0 ? sourceTerm : value + " " + sourceTerm);
+            }
             return label + " " + value;
+        }
+
+        public static IEnumerable<string> DescribeStatusModifiers(StatusRecipeDefinition recipe, int? potencyBp = null, int stacks = 1)
+        {
+            foreach (var modifier in recipe.Modifiers ?? Enumerable.Empty<StatModifierDefinition>())
+            {
+                if (modifier == null) continue;
+                var amount = modifier.ScaleByStatusPotency ? (long)(potencyBp ?? recipe.DefaultPotencyBp) * modifier.PotencyCoefficientBp / 10000 : modifier.Amount;
+                if (recipe.Stacking == StatusStackingPolicy.AddStacks && modifier.ResolvedOperation != ModifierOperation.Multiplier)
+                    amount *= Math.Max(1, stacks);
+                yield return DescribeModifier(modifier, amount) + ".";
+            }
+            foreach (var modifier in recipe.ElementalModifiers ?? Enumerable.Empty<ElementalModifierDefinition>())
+            {
+                if (modifier == null) continue;
+                if (modifier.DamageDealtBp != 0)
+                    yield return modifier.Element + " damage dealt " + (modifier.DamageDealtBp / 100d).ToString("+0.##;-0.##;0") + "%.";
+                if (modifier.ResistanceBp != 0)
+                    yield return modifier.Element + " damage taken " + (-(long)modifier.ResistanceBp / 100d).ToString("+0.##;-0.##;0") + "%.";
+            }
+            if (recipe.DamageInfusionElement != ElementId.None)
+                yield return "Infuses damage with " + recipe.DamageInfusionElement + ".";
+            if (recipe.CardDisableImmunityMask != CardCategoryMask.None)
+                yield return (recipe.CardDisableImmunityMask & CardCategoryMask.AllCards) == CardCategoryMask.AllCards
+                    ? "Immune to card-use disables."
+                    : "Immune to disables affecting " + DisplayLabel(recipe.CardDisableImmunityMask.ToString()) + ".";
         }
 
         public static bool IsModifierBeneficial(StatModifierDefinition modifier, long amount)
@@ -117,9 +150,10 @@ namespace FightingAllstar.Presentation.Combat
         {
             var text = (desc ?? string.Empty) + " " + CombatTextCatalog.CanonicalKeyword(damageKeyword);
             if (statuses != null) text += " " + string.Join(" ", statuses.Select(s => s.Name));
-            var terms = CombatTextCatalog.FindTerms(text).ToArray();
-            var lines = terms.Select(term => "\u203b" + term.Name + ": " + term.Explanation)
-                .Concat(StatusKeywordLines(statuses));
+            var seen = KeywordNoteNames(desc);
+            var statusLines = StatusKeywordLines(statuses, seen).ToArray();
+            var lines = CombatTextCatalog.FindTerms(text).Where(term => seen.Add(term.Name))
+                .Select(term => "\u203b" + term.Name + ": " + term.Explanation).Concat(statusLines);
             return FormatKeywordLines(lines);
         }
 
@@ -147,18 +181,40 @@ namespace FightingAllstar.Presentation.Combat
 
                 var recipe = operation.StatusRecipe;
                 var visual = StatusVisualData.Get(recipe.Id, recipe.Polarity) ?? StatusVisualData.Get(recipe.NameKey, recipe.Polarity);
-                if (visual == null || string.IsNullOrWhiteSpace(visual.Description)) continue;
+                if (visual == null) continue;
+                var description = StatusKeywordDescription(visual, recipe, operation.StatusPotencyBp);
+                if (string.IsNullOrWhiteSpace(description)) continue;
                 var key = string.IsNullOrWhiteSpace(visual.Id) ? visual.DisplayName : visual.Id;
-                if (seen.Add(key)) statuses.Add(new CombatStatusBadgeData(visual.DisplayName, visual.Icon, recipe.Polarity, visual.Description));
+                if (seen.Add(key)) statuses.Add(new CombatStatusBadgeData(visual.DisplayName, visual.Icon, recipe.Polarity, description));
             }
             return FormatKeywordLines(StatusKeywordLines(statuses));
         }
 
-        private static IEnumerable<string> StatusKeywordLines(IEnumerable<CombatStatusBadgeData> statuses) =>
-            statuses?.Where(status => !string.IsNullOrWhiteSpace(status.Description))
-                .GroupBy(status => status.Name, StringComparer.OrdinalIgnoreCase)
-                .Select(group => "\u203b" + group.First().Name + ": " + group.First().Description)
+        private static HashSet<string> KeywordNoteNames(string text)
+        {
+            var names = Regex.Matches(Regex.Replace(text ?? string.Empty, "<[^>]+>", ""),
+                @"(?:^|※)[^\S\r\n]*[※*]?[^\S\r\n]*([^:\r\n：]{1,80})[:：]", RegexOptions.Multiline)
+                .Cast<Match>().Select(match => CombatTextCatalog.CanonicalKeyword(match.Groups[1].Value.Trim()));
+            return new HashSet<string>(names, StringComparer.OrdinalIgnoreCase);
+        }
+
+        private static IEnumerable<string> StatusKeywordLines(IEnumerable<CombatStatusBadgeData> statuses, HashSet<string> seen = null)
+        {
+            seen ??= new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            return statuses?.Where(status => !string.IsNullOrWhiteSpace(status.Description) &&
+                    seen.Add(CombatTextCatalog.CanonicalKeyword(status.Name)))
+                .Select(status => "\u203b" + status.Name + ": " + status.Description)
             ?? Enumerable.Empty<string>();
+        }
+
+        private static string StatusKeywordDescription(StatusVisualData visual, StatusRecipeDefinition recipe, int? potencyBp = null)
+        {
+            if (visual?.UseRecipeDescription == true && recipe != null)
+                return string.Join(" ", DescribeStatusModifiers(recipe, potencyBp == 0 ? null : potencyBp)
+                    .Concat(StatusReactionText.Describe(recipe)));
+            var parts = StatusReactionText.DescribeAttackFollowUps(recipe).Prepend(visual?.Description);
+            return string.Join(" ", parts.Where(part => !string.IsNullOrWhiteSpace(part)));
+        }
 
         private static string FormatKeywordLines(IEnumerable<string> lines)
         {
@@ -166,9 +222,11 @@ namespace FightingAllstar.Presentation.Combat
             return text.Length == 0 ? string.Empty : "<color=" + CombatColors.KeywordCyan + ">" + ColorElementNames(text) + "</color>";
         }
 
-        private static string AppendStatusKeywordDescriptions(string keywordNotes, IEnumerable<CombatStatusBadgeData> statuses)
+        private static string AppendStatusKeywordDescriptions(string description, string keywordNotes, IEnumerable<CombatStatusBadgeData> statuses)
         {
-            var statusLines = FormatKeywordLines(StatusKeywordLines(statuses));
+            var seen = KeywordNoteNames(description);
+            seen.UnionWith(KeywordNoteNames(keywordNotes));
+            var statusLines = FormatKeywordLines(StatusKeywordLines(statuses, seen));
             if (string.IsNullOrEmpty(statusLines)) return keywordNotes ?? string.Empty;
             return string.IsNullOrWhiteSpace(keywordNotes) ? statusLines : keywordNotes.TrimEnd() + "\n" + statusLines;
         }
@@ -202,7 +260,7 @@ namespace FightingAllstar.Presentation.Combat
             var statuses = new List<CombatStatusBadgeData>();
             var seenStatuses = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
-            void AddBadge(string name, StatusPolarity polarity, string iconKey = null)
+            void AddBadge(string name, StatusPolarity polarity, string iconKey, StatusRecipeDefinition recipe)
             {
                 if (string.IsNullOrWhiteSpace(name)) return;
                 var isBuff = polarity != StatusPolarity.Debuff;
@@ -215,7 +273,7 @@ namespace FightingAllstar.Presentation.Combat
                 if (seenStatuses.Add(badgeKey))
                 {
                     var sprite = visual?.Icon ?? (statusSpriteResolver != null ? statusSpriteResolver(iconKey ?? name, polarity) : StatusVisualData.GetSprite(iconKey ?? name, polarity));
-                    statuses.Add(new CombatStatusBadgeData(cleanName, sprite, polarity, visual?.Description));
+                    statuses.Add(new CombatStatusBadgeData(cleanName, sprite, polarity, StatusKeywordDescription(visual, recipe)));
                 }
             }
 
@@ -225,7 +283,7 @@ namespace FightingAllstar.Presentation.Combat
 
             var highlightedDesc = wording == null ? HighlightKeywords(rawDesc) : rawDesc;
             var keywordsExplanation = wording?.AutomaticKeywords == false
-                ? AppendStatusKeywordDescriptions(wording.KeywordNotes, statuses)
+                ? AppendStatusKeywordDescriptions(rawDesc, wording.KeywordNotes, statuses)
                 : BuildKeywordsExplanation(rawDesc, damageKeyword, statuses);
 
             return (highlightedDesc, keywordsExplanation, statuses);
@@ -264,7 +322,7 @@ namespace FightingAllstar.Presentation.Combat
             var statuses = new List<CombatStatusBadgeData>();
             var seenStatuses = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
-            void AddBadge(string name, StatusPolarity polarity, string iconKey = null)
+            void AddBadge(string name, StatusPolarity polarity, string iconKey, StatusRecipeDefinition recipe)
             {
                 if (string.IsNullOrWhiteSpace(name)) return;
                 var isBuff = polarity != StatusPolarity.Debuff;
@@ -340,7 +398,7 @@ namespace FightingAllstar.Presentation.Combat
             return skillRank?.Description ?? string.Empty;
         }
 
-        private static void AddEffectBadges(EffectDefinition root, Action<string, StatusPolarity, string> addBadge)
+        private static void AddEffectBadges(EffectDefinition root, Action<string, StatusPolarity, string, StatusRecipeDefinition> addBadge)
         {
             if (root == null || addBadge == null) return;
             var steps = root.Sequence ?? new List<CardEffectStep>();
@@ -354,7 +412,7 @@ namespace FightingAllstar.Presentation.Combat
                 AddEffectBadge(step.Effect, addBadge);
         }
 
-        private static void AddEffectBadge(EffectOperationDefinition effect, Action<string, StatusPolarity, string> addBadge)
+        private static void AddEffectBadge(EffectOperationDefinition effect, Action<string, StatusPolarity, string, StatusRecipeDefinition> addBadge)
         {
             if (effect == null) return;
             // Description badges represent direct skill applications. Conditional outputs stay in the action editor.
@@ -370,7 +428,8 @@ namespace FightingAllstar.Presentation.Combat
             }
         }
 
-        private static void AddPassiveCommandsBadges(List<PassiveCommandDefinition> commands, Action<string, StatusPolarity, string> addBadge, bool hideStatChanges = false)
+        private static void AddPassiveCommandsBadges(List<PassiveCommandDefinition> commands,
+            Action<string, StatusPolarity, string, StatusRecipeDefinition> addBadge, bool hideStatChanges = false)
         {
             if (commands == null) return;
             foreach (var command in commands)
@@ -395,7 +454,8 @@ namespace FightingAllstar.Presentation.Combat
             }
         }
 
-        public static void AddStatusRecipeBadges(StatusRecipeDefinition recipe, Action<string, StatusPolarity, string> addBadge, int? potencyBp = null)
+        private static void AddStatusRecipeBadges(StatusRecipeDefinition recipe,
+            Action<string, StatusPolarity, string, StatusRecipeDefinition> addBadge, int? potencyBp = null)
         {
             if (string.IsNullOrWhiteSpace(recipe?.Id)) return;
             AddStatusRecipeBadge(recipe, addBadge, potencyBp);
@@ -404,7 +464,8 @@ namespace FightingAllstar.Presentation.Combat
                 if (child != null) AddStatusRecipeBadge(child.ToRecipe(), addBadge);
         }
 
-        private static void AddStatusRecipeBadge(StatusRecipeDefinition recipe, Action<string, StatusPolarity, string> addBadge, int? potencyBp = null)
+        private static void AddStatusRecipeBadge(StatusRecipeDefinition recipe,
+            Action<string, StatusPolarity, string, StatusRecipeDefinition> addBadge, int? potencyBp = null)
         {
             if (recipe == null || addBadge == null) return;
             var polarity = recipe.Polarity;
@@ -413,9 +474,9 @@ namespace FightingAllstar.Presentation.Combat
             var lowerId = recipeId.ToLowerInvariant();
             var authoredVisual = StatusVisualData.Get(recipeId, polarity) ?? StatusVisualData.Get(recipe.NameKey, polarity);
 
-            if (authoredVisual != null && !string.IsNullOrWhiteSpace(authoredVisual.Description))
+            if (authoredVisual != null && (authoredVisual.UseRecipeDescription || !string.IsNullOrWhiteSpace(authoredVisual.Description)))
             {
-                addBadge(authoredVisual.DisplayName, polarity, recipeId);
+                addBadge(authoredVisual.DisplayName, polarity, recipeId, recipe);
                 return;
             }
 
@@ -437,7 +498,7 @@ namespace FightingAllstar.Presentation.Combat
                         name = amount >= 0 ? "Reduce Damage Taken" : "Increase Damage Taken";
                     var iconId = ModifierIconId(modifier, amount) ??
                         (polarity == StatusPolarity.Buff ? "stat_up" : polarity == StatusPolarity.Debuff ? "stat_down" : "neutral_default");
-                    addBadge(name, polarity, iconId);
+                    addBadge(name, polarity, iconId, recipe);
                 }
                 return;
             }
@@ -445,7 +506,7 @@ namespace FightingAllstar.Presentation.Combat
             var visual = authoredVisual;
             if (visual != null)
             {
-                addBadge(visual.DisplayName, polarity, recipeId);
+                addBadge(visual.DisplayName, polarity, recipeId, recipe);
                 return;
             }
 
@@ -518,7 +579,7 @@ namespace FightingAllstar.Presentation.Combat
                 displayName = !string.IsNullOrWhiteSpace(recipe.NameKey) ? recipe.NameKey : StatusLibrary.GetDisplayName(recipeId, polarity);
             }
 
-            addBadge(displayName, polarity, iconKey);
+            addBadge(displayName, polarity, iconKey, recipe);
         }
 
         private static bool IsPlainStatRecipe(StatusRecipeDefinition recipe) => recipe != null &&
@@ -550,7 +611,7 @@ namespace FightingAllstar.Presentation.Combat
             var recipe = status?.Recipe;
             if (!IsPlainStatRecipe(recipe) || !recipe.Modifiers.Any(m => m?.ResolvedTarget == ModifierTarget.StatBundle &&
                 m.ResolvedBundle == StatBundleKind.BasicStats)) return result;
-            AddStatusRecipeBadge(recipe, (name, polarity, iconId) => result.Add(new CombatStatusBadgeData(name,
+            AddStatusRecipeBadge(recipe, (name, polarity, iconId, _) => result.Add(new CombatStatusBadgeData(name,
                 StatusVisualData.GetSprite(iconId, polarity), polarity)), status.PotencyBp);
             return result;
         }

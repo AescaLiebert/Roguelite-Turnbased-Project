@@ -127,12 +127,24 @@ namespace FightingAllstar.Contracts.Projections
     }
 
     [Serializable]
+    public sealed class ReflectionDamageContributionView
+    {
+        public string SourceId;
+        public int Amount;
+        public int FormulaDamage;
+        public int HealthLost;
+        public int ShieldLost;
+        public int ConstructAbsorbed;
+    }
+
+    [Serializable]
     public sealed class BattleEventView
     {
         public long ImpactBatchId;
         public string ImpactOriginId;
         public long SpreadBasisAmount;
         public string DamageFamily;
+        public string DotType;
         public BattleEntityView Entity;
         public string EntityId;
         public string EntityOwnerFighterId;
@@ -150,6 +162,7 @@ namespace FightingAllstar.Contracts.Projections
         public bool ElementalReactionStatusAlreadyActive;
         public string ElementalReaction;
         public string DamageOrigin;
+        public List<ReflectionDamageContributionView> ReflectionContributions;
         public string EffectOrigin;
         public string EffectId;
         public string GrantingAbilityId;

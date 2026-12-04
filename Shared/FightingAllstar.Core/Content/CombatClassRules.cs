@@ -20,7 +20,24 @@ namespace FightingAllstar.Core.Content
             stats.CombatClassReferenceValue = Math.Max(0, levelOne.CombatClass);
             stats.CombatClassReferenceScore = Score(levelOne);
             stats.CombatClassGrowthScore = Score(levelNinety) - stats.CombatClassReferenceScore;
-            stats.CombatClassFlatBonus = 0; Recalculate(stats);
+            stats.CombatClassFlatBonus = 0;
+            stats.ConstellationCombatClassBonus = 0;
+            Recalculate(stats);
+        }
+
+        public static void ApplyConstellationBonus(StatBlock stats, int tier)
+        {
+            var bonus = CharacterProgression.ConstellationBonus(tier);
+            var delta = (long)bonus - stats.ConstellationCombatClassBonus;
+            if (delta == 0) return;
+            stats.ConstellationCombatClassBonus = bonus;
+            if (stats.HasDerivedCombatClass)
+            {
+                stats.CombatClassFlatBonus = (int)Math.Max(int.MinValue, Math.Min(int.MaxValue, stats.CombatClassFlatBonus + delta));
+                Recalculate(stats);
+            }
+            else
+                stats.CombatClass = (int)Math.Max(0, Math.Min(int.MaxValue, stats.CombatClass + delta));
         }
         public static void Recalculate(StatBlock stats)
         {

@@ -9,6 +9,7 @@ namespace FightingAllstar.Presentation.Combat
     public sealed partial class CoreBattleSceneController
     {
         private VisualElement _damageTotalElement;
+        private Label _damageTotalTitle;
         private Label _damageTotalLabel;
         private bool _damageTotalActionOpen;
         private float _damageTotalLastImpact;
@@ -66,9 +67,9 @@ namespace FightingAllstar.Presentation.Combat
             var burst = new ImpactBurst { pickingMode = PickingMode.Ignore };
             burst.AddToClassList("damage-total-burst");
             _damageTotalElement.Add(burst);
-            var title = new Label("TOTAL DAMAGE") { pickingMode = PickingMode.Ignore };
-            title.AddToClassList("damage-total-title");
-            _damageTotalElement.Add(title);
+            _damageTotalTitle = new Label { pickingMode = PickingMode.Ignore };
+            _damageTotalTitle.AddToClassList("damage-total-title");
+            _damageTotalElement.Add(_damageTotalTitle);
             _damageTotalLabel = new Label { name = "damage-total-value", pickingMode = PickingMode.Ignore };
             _damageTotalLabel.AddToClassList("damage-total-value");
             _damageTotalElement.Add(_damageTotalLabel);

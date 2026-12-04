@@ -1,6 +1,7 @@
 using System.Linq;
 using System.Collections;
 using System.Collections.Generic;
+using FightingAllstar.Core.Economy;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
@@ -159,8 +160,7 @@ namespace FightingAllstar.Presentation.Navigation
             var keepBusy = false;
             List<CharacterObject> committedCharacters = null;
             List<SummonDrawPresentation> committedDraws = null;
-            var ownedBefore = System.Array.Empty<string>();
-            Dictionary<string, int> constellationBefore = null;
+            List<CharacterGrantOutcome> committedGrants = null;
             try
             {
                 var inventory = PlayerInventoryService.Instance;
@@ -170,13 +170,7 @@ namespace FightingAllstar.Presentation.Navigation
                     Debug.LogError("Inventory is unavailable.", this);
                     return;
                 }
-                // Materialize ownership before TrySummon grants every draw and raises InventoryChanged.
-                ownedBefore = inventory.GetOwnedDefinitions().Where(character => character != null)
-                    .Select(character => character.DefinitionId).Where(id => !string.IsNullOrWhiteSpace(id))
-                    .Distinct(System.StringComparer.Ordinal).ToArray();
-                constellationBefore = ownedBefore.ToDictionary(id => id,
-                    id => inventory.FindOwnedByDefinition(id)?.constellationTier ?? 0, System.StringComparer.Ordinal);
-                if (!inventory.TrySummon(count, bannerConfiguration, out var draws, out var error))
+                if (!inventory.TrySummon(count, bannerConfiguration, out var draws, out var grants, out var error))
                 {
                     SetNotice(error);
                     Debug.LogWarning("Summon failed: " + error, this);
@@ -184,8 +178,9 @@ namespace FightingAllstar.Presentation.Navigation
                 }
                 // The purchase and rewards are already saved. Everything below only presents this receipt.
                 committedCharacters = draws;
-                committedDraws = SummonDrawPresentation.Classify(draws, ownedBefore, constellationBefore);
-                SetNotice("Fighters added to your collection. Duplicates advance constellation up to C5, then grant tokens.");
+                committedGrants = grants;
+                committedDraws = draws.Select((character, index) => SummonDrawPresentation.FromGrant(character, grants[index])).ToList();
+                SetNotice("Summon rewards added. Spend fighter crests on the Constellation tab.");
                 Debug.Log("Summon completed successfully: " + draws.Count + " fighter(s).", this);
                 Refresh();
                 keepBusy = true;
@@ -210,7 +205,8 @@ namespace FightingAllstar.Presentation.Navigation
                 {
                     // A presentation failure must still expose the committed rewards without another purchase.
                     if (committedDraws == null)
-                        committedDraws = SummonDrawPresentation.Classify(committedCharacters, ownedBefore, constellationBefore);
+                        committedDraws = committedCharacters.Select((character, index) =>
+                            SummonDrawPresentation.FromGrant(character, committedGrants[index])).ToList();
                     try
                     {
                         var version = ++_summonPresentationVersion;
@@ -325,14 +321,9 @@ namespace FightingAllstar.Presentation.Navigation
             List<SummonDrawPresentation> committed = null;
             try
             {
-                // Capture ownership before the selector grants/advances this fighter.
-                var previous = inventory.FindOwnedByDefinition(selected.DefinitionId);
-                var owned = previous == null ? System.Array.Empty<string>() : new[] { selected.DefinitionId };
-                var tiers = new Dictionary<string, int>(System.StringComparer.Ordinal);
-                if (previous != null) tiers[selected.DefinitionId] = previous.constellationTier;
-                if (!inventory.TryClaimSelector(selected, out var error))
+                if (!inventory.TryClaimSelector(selected, out var grant, out var error))
                 { SetNotice(error); ReleaseSummonInput(); return; }
-                committed = SummonDrawPresentation.Classify(new[] { selected }, owned, tiers);
+                committed = new List<SummonDrawPresentation> { SummonDrawPresentation.FromGrant(selected, grant) };
                 SetNotice("Selector reward added to your collection."); Refresh();
                 GachaBannerView.CloseDetails(_root);
                 var details = _root.Q("details-panel");

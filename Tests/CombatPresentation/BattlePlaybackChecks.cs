@@ -29,6 +29,8 @@ internal static partial class BattlePlaybackChecks
         if (args.Contains("--damage-stages")) { DamageReductionStageChecks(); return; }
         if (args.Contains("--current-damage")) { CurrentDamageReductionChecks(); return; }
         if (args.Contains("--skill-effects")) { SkillEffectOwnershipChecks(); return; }
+        if (args.Contains("--tactical-ai")) { EnemyAiPlannerTacticalChecks(); TacticalEnemyAiChecks(); Console.WriteLine("PASS: " + _assertions + " tactical AI assertions."); return; }
+        if (args.Contains("--deck-feedback")) { DeckFeedbackQueueChecks(); Console.WriteLine("PASS: " + _assertions + " deck feedback assertions."); return; }
         if (args.Contains("--elemental-ai")) { ElementalAiChecks(); ElementalAcceptanceChecks(); EnemyAiPlannerTacticalChecks(); Console.WriteLine("PASS: " + _assertions + " total G–H and existing tactical AI assertions."); return; }
         if (args.Contains("--elemental")) { ElementalSliceChecks(); ElementalExpansionChecks(); GenshinKitChecks(); return; }
         if (args.Contains("--standard-dot")) { YuriUltShockTriggeringDamageChecks(); ElementalExpansionChecks(); Console.WriteLine("PASS: centralized DOT regression checks."); return; }
@@ -110,7 +112,6 @@ internal static partial class BattlePlaybackChecks
         }
         AdditionalDamageChecks();
         DeckFeedbackQueueChecks();
-        if (args.Contains("--deck-feedback")) { Console.WriteLine("PASS: " + _assertions + " deck feedback assertions."); return; }
         if (args.Contains("--stat-transfer")) { Console.WriteLine("PASS: " + _assertions + " stat transfer assertions."); return; }
         TrainingChecks();
         if (args.Contains("--training")) { Console.WriteLine("PASS: " + _assertions + " training assertions."); return; }
@@ -119,6 +120,7 @@ internal static partial class BattlePlaybackChecks
         InspectorPassiveChecks();
         ConditionalEffectAndCounterChecks();
         EnemyAiPlannerTacticalChecks();
+        TacticalEnemyAiChecks();
         CardKindAndStanceChecks();
         NeutralStatusChecks();
         ActionTimingChecks();
@@ -2157,7 +2159,7 @@ internal static partial class BattlePlaybackChecks
             Id = "status.buff.atk_up",
             Polarity = StatusPolarity.Buff,
             DefaultDuration = 2,
-            Modifiers = new List<StatModifierDefinition> { new StatModifierDefinition { Stat = StatId.Attack, Amount = 50 } }
+            Modifiers = new List<StatModifierDefinition> { new StatModifierDefinition { Stat = StatId.Attack, Amount = 150 } }
         };
         bufferDef.Skills[0].Ranks[0].Effect = new EffectDefinition
         {
@@ -2196,13 +2198,16 @@ internal static partial class BattlePlaybackChecks
             Category = CardCategory.Attack,
             TargetScope = EffectTargetScope.SelectedEnemy
         };
-        buffBattle.Opponent.Hand.Insert(0, buffCard);
-        buffBattle.Opponent.Hand.Insert(1, dpsAtkCard);
+        buffBattle.Opponent.Hand.Clear();
+        buffBattle.Opponent.Hand.Add(buffCard);
+        buffBattle.Opponent.Hand.Add(dpsAtkCard);
+        buffBattle.ActionBudget = 2;
 
         var buffPlan = EnemyAiPlanner.CreatePlan(buffBattle);
         Check(buffPlan != null && buffPlan.Actions.Count > 0, "AI must produce plan with buff available.");
-        var playedBuff = buffPlan.Actions.Find(a => !a.IsMove && a.CardId == buffCard.Id);
-        Check(playedBuff != null, "AI should include buff card in plan.");
+        Check(buffPlan.Actions.Count == 2 && buffPlan.Actions[0].CardId == buffCard.Id &&
+            buffPlan.Actions[1].CardId == dpsAtkCard.Id, "AI should use the offensive buff before the carry's attack.");
+        var playedBuff = buffPlan.Actions[0];
         Check(playedBuff.TargetFighterId == buffDps.Id,
             $"AI offensive buff card MUST target DPS carry ({buffDps.Id}), but targeted {playedBuff.TargetFighterId}.");
     }

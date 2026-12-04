@@ -16,6 +16,12 @@ namespace FightingAllstar.Presentation.Combat
         private VisualElement _enemyHandRow;
         private readonly Dictionary<string, VisualElement> _enemyHandCardViews =
             new Dictionary<string, VisualElement>();
+        private List<CardState> _enemyRealigningHand;
+        private List<CardState> _enemyDraftHand;
+        private readonly HashSet<(string Survivor, string Consumed, int Rank)> _enemyDraftMerges =
+            new HashSet<(string Survivor, string Consumed, int Rank)>();
+        private readonly List<(BattleEvent Fact, List<CardState> HandAfter)> _enemyHandRealignSteps =
+            new List<(BattleEvent Fact, List<CardState> HandAfter)>();
 
         private void BindEnemyHand(VisualElement root)
         {
@@ -42,18 +48,18 @@ namespace FightingAllstar.Presentation.Combat
                 return;
             }
 
-            var team = _isPlayingEvents || _isAnimatingCards || !_openingSequenceComplete
-                ? _displayState?.Opponent : _snapshot.Opponent;
+            var team = _displayState?.Opponent ?? _snapshot.Opponent;
             if (team == null)
             {
                 ClearEnemyHandViews();
                 return;
             }
 
+            var hand = _enemyRealigningHand ?? _enemyDraftHand ?? team.Hand;
             var presentIds = new HashSet<string>();
-            for (var index = team.Hand.Count - 1; index >= 0; index--)
+            for (var index = hand.Count - 1; index >= 0; index--)
             {
-                var card = team.Hand[index];
+                var card = hand[index];
                 if (card == null || string.IsNullOrEmpty(card.Id)) continue;
                 var owner = team.FindFighter(card.OwnerFighterId);
                 presentIds.Add(card.Id);
@@ -71,6 +77,7 @@ namespace FightingAllstar.Presentation.Combat
                     view.style.rotate = new Rotate(new Angle(0, AngleUnit.Degree));
                     view.style.scale = new Scale(Vector3.one);
                     view.style.opacity = 1f;
+                    view.RemoveFromClassList("merge-colliding");
                     view.RemoveFromClassList("rank-up");
                     view.RemoveFromClassList("rank-down");
                 }
@@ -82,10 +89,10 @@ namespace FightingAllstar.Presentation.Combat
                 _enemyHandCardViews.Remove(id);
             }
 
-            for (var visualIndex = 0; visualIndex < team.Hand.Count; visualIndex++)
+            for (var visualIndex = 0; visualIndex < hand.Count; visualIndex++)
             {
-                var logicalIndex = team.Hand.Count - 1 - visualIndex;
-                var card = team.Hand[logicalIndex];
+                var logicalIndex = hand.Count - 1 - visualIndex;
+                var card = hand[logicalIndex];
                 if (card == null || !_enemyHandCardViews.TryGetValue(card.Id, out var view)) continue;
                 if (view.parent != _enemyHandRow || _enemyHandRow.IndexOf(view) != visualIndex)
                     _enemyHandRow.Insert(visualIndex, view);
@@ -276,6 +283,91 @@ namespace FightingAllstar.Presentation.Combat
             BattlePlaybackState.Apply(_displayState, item);
             RenderEnemyHand();
             yield return ReflowHand(before, null, TeamSide.Opponent);
+        }
+
+        private bool TryStageEnemyHandChange(BattleEvent item)
+        {
+            if (_enemyRealigningHand == null && (item.Kind != BattleEventKind.CardsMerged ||
+                string.IsNullOrEmpty(item.HandRealignActionId))) return false;
+            if (item.Kind != BattleEventKind.CardsMerged && item.Kind != BattleEventKind.CardRemoved &&
+                item.Kind != BattleEventKind.CardRankChanged && item.Kind != BattleEventKind.CardDrawn) return false;
+
+            var ownerId = item.Card?.OwnerFighterId ??
+                (item.Kind == BattleEventKind.CardRemoved || item.Kind == BattleEventKind.CardRankChanged
+                    ? item.TargetId ?? item.SourceId : item.SourceId);
+            var team = _displayState.Opponent;
+            if (team.FindFighter(ownerId) == null) return false;
+
+            // Later combat facts can refresh the HUD while the card row waits for its own safe cue.
+            _enemyRealigningHand ??= team.Hand.ConvertAll(card => card.Clone());
+            BattlePlaybackState.Apply(_displayState, item);
+            _enemyHandRealignSteps.Add((item, team.Hand.ConvertAll(card => card.Clone())));
+            return true;
+        }
+
+        private bool ApplyAlreadyPresentedEnemyHandEvent(BattleEvent item)
+        {
+            if (_enemyDraftHand == null) return false;
+            switch (item.Kind)
+            {
+                case BattleEventKind.CardMoved:
+                case BattleEventKind.CardsMerged:
+                case BattleEventKind.CardRemoved:
+                case BattleEventKind.CardRankChanged:
+                case BattleEventKind.CardDrawn:
+                case BattleEventKind.ActionFizzled:
+                    break;
+                default:
+                    return false;
+            }
+            var ownerId = item.Card?.OwnerFighterId ?? (item.Kind == BattleEventKind.CardRemoved ||
+                item.Kind == BattleEventKind.CardRankChanged ? item.TargetId ?? item.SourceId : item.SourceId);
+            if (_displayState.Opponent.FindFighter(ownerId) == null &&
+                !(item.Kind == BattleEventKind.ActionFizzled && _displayState.ActingSide == TeamSide.Opponent)) return false;
+            if (item.Kind == BattleEventKind.CardMoved ||
+                item.Kind == BattleEventKind.CardsMerged && _enemyDraftMerges.Remove((item.CardId, item.ConsumedCardId, item.Amount)))
+            {
+                if (item.Kind == BattleEventKind.CardMoved) AdvanceExecution(item);
+                BattlePlaybackState.Apply(_displayState, item);
+                UpdateDisplayedHud(ownerId);
+                return true;
+            }
+
+            // An execution-side effect diverged from the draft. Restore the live hand before showing it.
+            ClearEnemyDraftHand();
+            return false;
+        }
+
+        private void ClearEnemyDraftHand()
+        {
+            _enemyDraftMerges.Clear();
+            if (_enemyDraftHand == null) return;
+            _enemyDraftHand = null;
+            RenderEnemyHand();
+        }
+
+        private void ApplyHandPresentationEvent(BattleEvent item, List<CardState> enemyHandAfter)
+        {
+            if (enemyHandAfter != null) _enemyRealigningHand = enemyHandAfter;
+            else BattlePlaybackState.Apply(_displayState, item);
+        }
+
+        private IEnumerator SettleEnemyHand()
+        {
+            if (_enemyHandRealignSteps.Count == 0) yield break;
+            var previousPhase = PresentationPhase;
+            SetPhase(BattlePresentationPhase.DeckRealign);
+            foreach (var step in _enemyHandRealignSteps)
+                yield return PresentEventCore(step.Fact, step.HandAfter);
+            ClearEnemyHandRealignment();
+            RenderEnemyHand();
+            SetPhase(previousPhase);
+        }
+
+        private void ClearEnemyHandRealignment()
+        {
+            _enemyRealigningHand = null;
+            _enemyHandRealignSteps.Clear();
         }
     }
 }

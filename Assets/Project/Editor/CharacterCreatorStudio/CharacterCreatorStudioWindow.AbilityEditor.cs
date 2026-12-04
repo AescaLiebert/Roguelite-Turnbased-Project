@@ -375,7 +375,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 if (effect.DamageRecipe == null)
                 {
                     Button(parent, "Configure follow-up packet", () => Edit("Configure follow-up packet", () => effect.DamageRecipe = new DamageEffectRecipe {
-                        Family = effect.Family, Scaling = effect.Scaling, ScalingStat = effect.ScalingStat, DamageElement = effect.DamageElement,
+                        Family = effect.Family, DotType = effect.DotType, Scaling = effect.Scaling, ScalingStat = effect.ScalingStat, DamageElement = effect.DamageElement,
                         CoefficientBp = effect.CoefficientBp, FixedAmount = effect.Magnitude, Profile = effect.DamageProfile?.Clone() }, true));
                     DrawAbilityConditions(parent, effect.Conditions, path + ".conditions");
                     return;
@@ -405,7 +405,9 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 ChoiceControl(parent, "Keyword", keywords, string.IsNullOrEmpty(effect.KeywordId) ? "None" : CombatTextCatalog.CanonicalKeyword(effect.KeywordId), v =>
                     effect.KeywordId = v == "None" ? null : keywordRecipes.FirstOrDefault(r => CombatTextCatalog.CanonicalKeyword(r.Id) == v)?.Id ?? v);
                 KitFold(parent, "Damage rules & conditions", path + ".damage", p => {
-                    EnumControl(p, "Damage family", effect.Family, v => effect.Family = (DamageFamily)v);
+                    DamageFamilyControl(p, effect.Family, effect.DotType, (family, type) => {
+                        effect.Family = family; effect.DotType = type;
+                    });
                     ToggleControl(p, "Custom damage profile", effect.DamageProfile != null, v => effect.DamageProfile = v ? new DamageProfileDefinition { Id = effect.Id + ".profile" } : null, true);
                     if (effect.DamageProfile != null) DrawDamageProfile(p, effect.DamageProfile);
                     DrawAbilityConditions(p, effect.Conditions, path + ".conditions");

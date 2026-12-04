@@ -69,7 +69,7 @@
                 </ui:VisualElement>
                 <ui:VisualElement name="hub-page-constellation" class="hub-tab-page" style="display: none;">
                     <ui:Label text="CONSTELLATION" class="hub-page-title heavy"/>
-                    <ui:Label text="Choose a state to inspect its authored ultimate. Your current state stays unchanged." class="hub-note condensed"/>
+                    <ui:Label text="Select a tier to preview its ultimate. Spend one fighter crest to unlock the next tier." class="hub-note condensed"/>
                     <ui:VisualElement name="hub-constellation-track" class="hub-constellation-track">
                         <ui:VisualElement class="hub-node">
                             <ui:Button name="hub-constellation-0" text="C0" class="hub-node-button unlocked selected"/>
@@ -97,6 +97,11 @@
                         </ui:VisualElement>
                     </ui:VisualElement>
                     <ui:VisualElement class="hub-card hub-column">
+                        <ui:Label name="hub-constellation-cost" class="hub-note condensed"/>
+                        <ui:Button name="hub-constellation-upgrade" text="UNLOCK CONSTELLATION" class="action-button primary-action"/>
+                        <ui:Label name="hub-constellation-result" class="hub-note condensed" style="display: none;"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="hub-card hub-column">
                         <ui:Label name="hub-current-constellation" class="hub-eyebrow condensed"/>
                         <ui:Label name="hub-current-ultimate" class="hub-rules"/>
                         <ui:Label name="hub-current-ultimate-keywords" class="hub-tooltip-keywords"/>
@@ -106,7 +111,6 @@
                         <ui:Label name="hub-preview-ultimate" class="hub-rules"/>
                         <ui:Label name="hub-preview-ultimate-keywords" class="hub-tooltip-keywords"/>
                     </ui:VisualElement>
-                    <ui:Button text="UNLOCK CONSTELLATION · PREVIEW ONLY" enabled="false" class="action-button primary-action hub-deferred"/>
                 </ui:VisualElement>
                 <ui:VisualElement name="hub-page-artifacts" class="hub-tab-page" style="display: none;">
                     <ui:Instance template="ArtifactLoadout"/>

@@ -43,7 +43,7 @@ namespace FightingAllstar.Core.Run
                     definition.ArtifactLoadout.Add(artifact);
                 }
             }
-            var stats = CharacterProgression.StatsAtLevel(definition.BaseStats, definition.StatGrowth, level);
+            var stats = CharacterProgression.StatsAtLevel(definition.BaseStats, definition.StatGrowth, level, constellation);
             stats = ArtifactRules.ApplyStats(stats, definition.ArtifactLoadout);
             return new EncounterFighterSnapshot { FighterId = id, DefinitionId = source.Id, Definition = definition,
                 Stats = stats, CurrentHealth = stats.MaxHealth, Level = level, EnemyKind = kind,

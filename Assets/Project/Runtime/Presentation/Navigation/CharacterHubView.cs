@@ -48,6 +48,7 @@ namespace FightingAllstar.Presentation.Navigation
                     if (card != null) card.clicked += () => CharacterDetailPopup.Card(_panel, _character, selected, selected == 0 ? Tier : 1, Tier);
                 }
                 Click("hub-upgrade-action", () => Upgrade(Level == Cap && Cap < CharacterProgression.MaxLevel));
+                Click("hub-constellation-upgrade", UpgradeConstellation);
                 for (var tier = 0; tier <= 5; tier++)
                 {
                     var selected = tier; Click("hub-constellation-" + tier, () => PreviewTier(selected));
@@ -71,6 +72,7 @@ namespace FightingAllstar.Presentation.Navigation
                 ScreenMotion.Hide(_inventory);
                 var section = _root.Q<Label>("section-title"); if (section != null) section.text = "FIGHTER DETAILS";
                 Text("hub-upgrade-result", ""); var result = _panel.Q("hub-upgrade-result"); if (result != null) result.style.display = DisplayStyle.None;
+                KeywordText("hub-constellation-result", "");
                 AccountHeaderView.OverrideBack(_root, this, Back, "Back to characters");
                 Refresh(); ScreenMotion.Show(_panel); SelectTab("kit");
             }
@@ -189,7 +191,7 @@ namespace FightingAllstar.Presentation.Navigation
                 if (!atMax && !limitBreak)
                 {
                     var basis = FightingAllstar.Presentation.Content.CharacterObjectCatalogBuilder.CreateDefinition(_character).BaseStats;
-                    next = ArtifactRules.ApplyStats(CharacterProgression.StatsAtLevel(basis, _character.LevelGrowth, Level + 1), PlayerInventoryService.Instance.GetEquippedArtifacts(Owned.instanceId));
+                    next = ArtifactRules.ApplyStats(CharacterProgression.StatsAtLevel(basis, _character.LevelGrowth, Level + 1, Tier), PlayerInventoryService.Instance.GetEquippedArtifacts(Owned.instanceId));
                 }
                 Text("hub-upgrade-title", atMax ? "MAX LEVEL" : limitBreak ? "LIMIT BREAK" : "LEVEL UP");
                 Text("hub-upgrade-fighter", _character.FighterName);
@@ -246,7 +248,16 @@ namespace FightingAllstar.Presentation.Navigation
             private void BuildConstellation()
             {
                 for (var tier = 0; tier <= 5; tier++) { _panel.Q("hub-constellation-" + tier)?.EnableInClassList("unlocked", tier <= Tier); Text("hub-node-state-" + tier, tier == Tier ? "CURRENT" : tier < Tier ? "UNLOCKED" : "LOCKED"); }
-                Text("hub-current-constellation", "CURRENT · C" + Tier + "/5");
+                Text("hub-current-constellation", "CURRENT · C" + Tier + "/5 · +" + CharacterProgression.ConstellationBonus(Tier).ToString("N0") + " CC");
+                var maxed = Tier >= CharacterProgression.MaxConstellationTier;
+                var crests = Owned?.constellationCrests ?? 0;
+                Text("hub-constellation-cost", maxed ? "Maximum constellation reached." : "Fighter crests  " + crests + " / 1");
+                var action = _panel.Q<Button>("hub-constellation-upgrade");
+                if (action != null)
+                {
+                    action.text = maxed ? "MAX CONSTELLATION" : "UNLOCK C" + (Tier + 1) + "  ·  +" + CharacterProgression.CombatClassPerConstellation + " CC";
+                    action.SetEnabled(!maxed && crests > 0 && !_upgrading);
+                }
                 var current = UltimateDetails(Tier);
                 Text("hub-current-ultimate", current.description);
                 KeywordText("hub-current-ultimate-keywords", current.keywords);
@@ -256,10 +267,25 @@ namespace FightingAllstar.Presentation.Navigation
             {
                 _previewTier = Mathf.Clamp(tier, 0, 5);
                 for (var i = 0; i <= 5; i++) _panel.Q("hub-constellation-" + i)?.EnableInClassList("selected", i == _previewTier);
-                Text("hub-preview-constellation", "PREVIEW · C" + _previewTier + "/5");
+                Text("hub-preview-constellation", "PREVIEW · C" + _previewTier + "/5 · +" + CharacterProgression.ConstellationBonus(_previewTier).ToString("N0") + " CC");
                 var preview = UltimateDetails(_previewTier);
                 Text("hub-preview-ultimate", preview.description);
                 KeywordText("hub-preview-ultimate-keywords", preview.keywords);
+            }
+            private void UpgradeConstellation()
+            {
+                if (_upgrading || Owned == null) return;
+                _upgrading = true;
+                try
+                {
+                    if (PlayerInventoryService.Instance.TryUpgradeConstellation(Owned.instanceId, out var error))
+                    {
+                        _previewTier = Tier;
+                        KeywordText("hub-constellation-result", "C" + Tier + " unlocked.");
+                    }
+                    else KeywordText("hub-constellation-result", error);
+                }
+                finally { _upgrading = false; Refresh(); }
             }
             private (string description, string keywords) UltimateDetails(int tier)
             {

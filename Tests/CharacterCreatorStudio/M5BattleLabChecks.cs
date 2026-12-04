@@ -20,7 +20,7 @@ namespace CharacterCreatorStudio.Checks
                 Targets = new List<BattleLabFighter> { new BattleLabFighter { Definition = enemy } } };
             var bytes = SnapshotJson.Serialize(config);
             var real = BattleLabSimulation.Create(config, out var encounter);
-            Check(!real.IsTraining && !real.Player.TrainingDeck && !real.Player.Fighters[0].CannotDie && !real.Opponent.Fighters[0].CannotDie, "Real Battle keeps normal defeat/deck rules.");
+            Check(real.Mode == BattleModeMask.PvP && !real.IsTraining && !real.Player.TrainingDeck && !real.Player.Fighters[0].CannotDie && !real.Opponent.Fighters[0].CannotDie, "Normal Battle uses PvP passives and normal defeat/deck rules.");
             Check(real.CapturePassiveTrace && real.PassiveTrace.Count > 0, "Opening passive facts are captured through the production engine.");
             Check(real.ActionBudget == 2 && real.Player.Hand.Count > 0, "Real 1v1 uses the normal action budget and dealt hand.");
             Check(encounter.PlayerTeam[0].FighterId == real.Player.Fighters[0].Id && encounter.EnemyTeam[0].FighterId == real.Opponent.Fighters[0].Id, "3D encounter identities match authoritative state.");
@@ -29,6 +29,11 @@ namespace CharacterCreatorStudio.Checks
             Check(StudioSimulation.StateHash(reset) == StudioSimulation.StateHash(real) && reset.RngState == real.RngState && reset.CardRngState == real.CardRngState, "Restart with the same setup/seed reproduces state and both streams.");
             var cloned = config.Clone(); cloned.Actors[0].Definition.BaseStats.Attack++;
             Check(SnapshotJson.Serialize(config) == bytes, "Frozen launch clone isolates subsequent source edits.");
+            var alternateCombat = BattleLabSimulation.Create(config, out _, config.Seed + 1, config.Seed);
+            var alternateCards = BattleLabSimulation.Create(config, out _, config.Seed, config.Seed + 2);
+            Check(alternateCombat.RngState != real.RngState && alternateCombat.CardRngState == real.CardRngState &&
+                alternateCards.RngState == real.RngState && alternateCards.CardRngState != real.CardRngState,
+                "Stage entry can supply independent combat and card seeds.");
             var session = new LocalBattleSession(real);
             var initial = session.GetSnapshot(); var draft = new PlanDraft(initial);
             var card = initial.Player.Hand.First(c => c.Kind == CardKind.Skill);
@@ -64,6 +69,24 @@ namespace CharacterCreatorStudio.Checks
             Check(fighter.Level == 50 && fighter.Definition.BaseStats.MaxHealth == configuredEncounter.PlayerTeam[0].Stats.MaxHealth, "Selected level reaches opening rules and progression stats.");
             Check(configuredEncounter.PlayerTeam[0].CurrentHealth == configuredEncounter.PlayerTeam[0].Stats.MaxHealth * 40L / 100 && fighter.Health >= configuredEncounter.PlayerTeam[0].CurrentHealth, "HP override enters creation before normal opening/turn-start recovery.");
             Check(fighter.PowerGauge == 4 && fighter.Shield >= 123, "Gauge and shield setup overrides remain local.");
+            var loadouts = config.Clone();
+            var equipped = ArtifactRules.Generate("lab-actor-flower", ArtifactRarity.SSR, ArtifactSet.Bulwark, ArtifactSlot.Flower, StatId.Defense, 100);
+            var enemyPiece = ArtifactRules.Generate("lab-enemy-feather", ArtifactRarity.R, ArtifactSet.Lifebloom, ArtifactSlot.Feather, StatId.MaxHealth, 200);
+            loadouts.Actors[0].Definition.ArtifactLoadout.Add(equipped);
+            loadouts.Targets[0].Definition.ArtifactLoadout.Add(enemyPiece);
+            var savedPiece = SnapshotJson.Serialize(equipped);
+            var equippedBattle = BattleLabSimulation.Create(loadouts.Clone(), out var equippedEncounter, 101, 102);
+            var actorStats = BattleLabSimulation.ResolveStats(loadouts.Actors[0]);
+            Check(equipped.MainStat.Stat == StatId.Defense && equipped.Substats.Count == 4 &&
+                equipped.Substats.All(line => line.Stat != StatId.Defense || !line.Percent), "Creation honors the main stat and rolls legal, rarity-sized substats.");
+            Check(equippedEncounter.PlayerTeam[0].Stats.CombatClass == actorStats.CombatClass &&
+                equippedBattle.Player.Fighters[0].Definition.BaseStats.Defense == actorStats.Defense &&
+                equippedBattle.Opponent.Fighters[0].Definition.BaseStats.MaxHealth > configured.Opponent.Fighters[0].Definition.BaseStats.MaxHealth,
+                "Actor and enemy artifacts affect the same resolved stats in preview and combat.");
+            var reentered = BattleLabSimulation.Create(loadouts.Clone(), out _, 103, 104);
+            Check(SnapshotJson.Serialize(reentered.Player.Fighters[0].Definition.ArtifactLoadout.Single()) == savedPiece &&
+                SnapshotJson.Serialize(equippedBattle.Player.Fighters[0].Definition.ArtifactLoadout.Single()) == savedPiece,
+                "Artifact rolls survive the setup handoff and fresh battle seeds.");
             var raw = SnapshotJson.Serialize(config); var changedSeed = config.Clone(); changedSeed.Seed++;
             Check(BattleLabSimulation.Create(changedSeed, out _).RngState != configured.RngState && SnapshotJson.Serialize(config) == raw, "New seed changes RNG without rewriting the frozen setup.");
             config.FirstTurn = BattleLabFirstTurn.Opponent; var enemyFirst = BattleLabSimulation.Create(config, out _); var enemyFirstSession = new LocalBattleSession(enemyFirst);
@@ -79,6 +102,40 @@ namespace CharacterCreatorStudio.Checks
             invalid = config.Clone(); invalid.Targets[0].StatusRecipeId = "absent"; Check(Reject(() => BattleLabSimulation.Create(invalid, out _)), "Missing setup status rejected.");
             invalid = config.Clone(); invalid.Actors[0].Gauge = 6; Check(Reject(() => BattleLabSimulation.Create(invalid, out _)), "Invalid gauge rejected.");
             invalid = config.Clone(); invalid.Targets.Clear(); Check(Reject(() => BattleLabSimulation.Create(invalid, out _)), "Empty targets rejected before launch.");
+            var sparse = team.Clone();
+            sparse.Mode = BattleLabMode.RealBattle;
+            sparse.Actors.RemoveRange(1, 2);
+            sparse.Actors[0].Position = 2;
+            sparse.Actors[1].Position = 3;
+            sparse.Targets.RemoveRange(1, 3);
+            sparse.Targets[0].Position = 1;
+            var placed = BattleLabSimulation.Create(sparse.Clone(), out var sparseEncounter);
+            Check(placed.Player.LivingActive().Single().FormationSlot == 2 && placed.Opponent.LivingActive().Single().FormationSlot == 1 &&
+                sparseEncounter.PlayerTeam[0].FormationSlot == 2 && sparseEncounter.EnemyTeam[0].FormationSlot == 1,
+                "Explicit formation preserves gaps in the battle and scene projection after serialization.");
+            var reserve = placed.Player.Fighters.Single(f => f.IsReserve);
+            Check(sparseEncounter.PlayerTeam[1].IsReserve && placed.Player.Hand.All(card => card.OwnerFighterId != reserve.Id) &&
+                !placed.Events.Any(e => e.Kind == BattleEventKind.ReserveEntered), "A reserve stays off field and out of the opening hand when a gap is intentional.");
+            sparse.FirstTurn = BattleLabFirstTurn.Opponent;
+            var pendingReplacement = BattleLabSimulation.Create(sparse, out _);
+            var defeated = pendingReplacement.Player.LivingActive().Single();
+            defeated.Health = 0;
+            defeated.IsAlive = false;
+            var replaced = new LocalBattleSession(pendingReplacement, passiveOpponent: true).GetSnapshot();
+            Check(replaced.Player.LivingActive().Single().Id == reserve.Id && replaced.Player.LivingActive().Single().FormationSlot == 2 &&
+                replaced.Events.Any(e => e.Kind == BattleEventKind.ReserveEntered && e.DestinationIndex == 2),
+                "Reserve entry replaces the defeated position and preserves intentional gaps through session cloning.");
+            invalid = sparse.Clone(); invalid.Actors.RemoveAt(0);
+            Check(Reject(() => BattleLabSimulation.Validate(invalid)), "A reserve-only team cannot launch.");
+            invalid = sparse.Clone(); invalid.Actors[1].Position = invalid.Actors[0].Position;
+            Check(Reject(() => BattleLabSimulation.Validate(invalid)), "Two fighters cannot share a position.");
+            var totals = new BattleLabStatistics();
+            var damage = new BattleEvent { Id = 1, Kind = BattleEventKind.DamageApplied, SourceId = "actor", TargetId = "enemy", Amount = 800, HealthLost = 20, ShieldLost = 30 };
+            var heal = new BattleEvent { Id = 2, Kind = BattleEventKind.HealApplied, SourceId = "enemy", TargetId = "enemy", Amount = 300, HealthRestored = 15 };
+            totals.Record(damage); totals.Record(heal); totals.Record(damage);
+            Check(totals.Get("actor", BattleLabMetric.DamageDealt) == 20 && totals.Get("enemy", BattleLabMetric.DamageReceived) == 20 &&
+                totals.Get("enemy", BattleLabMetric.ShieldAbsorbed) == 30 && totals.Get("enemy", BattleLabMetric.Recovery) == 15 &&
+                totals.Get("reserve", BattleLabMetric.DamageDealt) == 0, "Statistics count committed HP, shield, and recovery once per event and default unused reserves to zero.");
             Console.WriteLine("PASS: " + checks + " M5 Battle Lab state, real AI, training, status, seed and isolation assertions."); return checks;
         }
     }

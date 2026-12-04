@@ -39,7 +39,7 @@ MonoBehaviour:
   passiveDefinition: {fileID: 11400000, guid: 0bd85b0b961d3e049ac206022b9b5a9c, type: 2}
   studioSchema: 1
   studioMetadataJson: '{"CategoryId":1414,"MainPhase":1,"SubPhase":5,"SchemaVersion":1,"RuntimeReady":true,"Id":"fighter.lisa","SourceId":"fighter.lisa","SourceRecord":0,"DisplayName":"[Genshin
-    Impact] Lisa","FamilyId":"family.lisa","Role":"","SeriesId":"series.genshin-impact","AttributeId":"attribute.purple","RarityId":"rarity.sr","TraitIds":["trait.genshin-impact","trait.region.mondstadt","trait.women"],"BaseStats":{"Attack":450,"Defense":180,"MaxHealth":4200,"CombatClass":3410,"HasDerivedCombatClass":false,"CombatClassReferenceValue":0,"CombatClassFlatBonus":0,"CombatClassReferenceScore":0,"CombatClassGrowthScore":0,"PierceBp":3700,"ResistanceBp":500,"RegenerationBp":500,"CritChanceBp":3000,"CritDamageBp":15000,"CritResistanceBp":0,"CritDefenseBp":700,"RecoveryBp":11000,"BlockChanceBp":0,"BlockPowerBp":0,"LifeStealBp":1200,"EvadeBp":0,"PerceptionBp":10000,"ControlBp":10000,"AvoidanceBp":10000,"ReflectDamageBp":0,"DamageOverTimeDealtBp":0,"DamageDealtBp":0,"AdditionalDamageDealtBp":0,"ShieldEfficiencyBp":0,"ElementalModifiers":[]},"StatGrowth":{"AttackBp":2135,"DefenseBp":2135,"HealthBp":2135,"CombatClassBp":0},"ArtifactLoadout":[],"Skills":[],"PassiveId":"fighter.lisa.passive.source","PassiveSource":{"SourceType":"Off-Field","Description":"Increase
+    Impact] Lisa","FamilyId":"family.lisa","Role":"","SeriesId":"series.genshin-impact","AttributeId":"attribute.purple","RarityId":"rarity.sr","TraitIds":["trait.genshin-impact","trait.region.mondstadt","trait.women"],"BaseStats":{"Attack":450,"Defense":180,"MaxHealth":4200,"CombatClass":3410,"HasDerivedCombatClass":false,"CombatClassReferenceValue":0,"CombatClassFlatBonus":0,"CombatClassReferenceScore":0,"CombatClassGrowthScore":0,"PierceBp":3700,"ResistanceBp":500,"RegenerationBp":500,"CritChanceBp":3000,"CritDamageBp":15000,"CritResistanceBp":0,"CritDefenseBp":700,"RecoveryBp":11000,"BlockChanceBp":0,"BlockPowerBp":0,"LifeStealBp":1200,"EvadeBp":0,"PerceptionBp":10000,"ControlBp":10000,"AvoidanceBp":10000,"ReflectDamageBp":0,"DamageOverTimeDealtBp":0,"DamageDealtBp":0,"AdditionalDamageDealtBp":0,"ShieldEfficiencyBp":0,"ElementalModifiers":[]},"StatGrowth":{"AttackBp":2635,"DefenseBp":2635,"HealthBp":2635,"CombatClassBp":0},"ArtifactLoadout":[],"Skills":[],"PassiveId":"fighter.lisa.passive.source","PassiveSource":{"SourceType":"Off-Field","Description":"Increase
     Purple allies Attack-Related and Damage Dealt by 10%\n\nWhen format a full Genshin
     Impact(Include SUB), Everytime the hero Attack will apply 1 stack of Conductive
     to target(s)(Maximum 3 Stacks)\n\n[Gnosis Reaction: When all formatting team(including
@@ -52,7 +52,7 @@ MonoBehaviour:
     3 Stacks)</color>\n\n[Gnosis Reaction: When all formatting team<color=#60A5FA><b>(including
     SUB)</b></color> consists of <color=#60A5FA><b>Genshin Impact</b></color>, Elemental
     Damage applies Elemental Status and can trigger Elemental Reactions]","AutoHighlight":false,"AutomaticKeywords":true,"KeywordNotes":"","Highlights":[]}},"Passive":null,"HolyRelicSource":null,"ReviewNotes":[],"SourceTraits":[],"SourceStats":[],"UltimateTiers":[],"HasUltimateCardSettings":true,"UltimateCategory":0,"UltimateTargetScope":3,"UltimateDamageAnimation":{"HitCount":3,"Range":1,"Reaction":2,"ReactionTiming":0,"ResolvedHitCount":3},"StatsProvenance":0}'
-  studioBundleHash: studio-bundle-v1:a1c4fba152f23a93353d1ab5c2d05335f647ea3d3e48c5c969515b297622ca1b
+  studioBundleHash: studio-bundle-v1:1f2a5d982f9d116d79c431218c9d225478b54d9f7d3a0744dd912034a4630af8
   studioAuthoringJson: '{"SchemaVersion":5,"Id":"studio.native.7587407f325a00f4295d148f95ca660d","Name":"[Genshin
     Impact] Lisa","SourceCharacterId":"fighter.lisa","LegacyCharacter":null,"AuthoredCharacter":null,"OwnsOpeningGauge":false,"ReplacedNativeReactionIds":[],"NativeReactionOrder":[],"CompatibilityReasons":{},"Parameters":[],"Rules":[],"Conditions":[],"Actions":[],"Modules":[],"Resources":[],"Statuses":[],"Policies":[],"AbilityVariants":[],"AbilityOverrides":[],"Description":{"SchemaVersion":1,"Id":"description.default","OwnerId":"studio.native.7587407f325a00f4295d148f95ca660d","DefaultLocale":"en","Locales":[{"Locale":"en","ReviewState":"Draft","ReviewedTextHash":"","ReviewedGameplayHash":"","Blocks":[{"Id":"paragraph.main","Kind":0,"StyleId":"","Source":"Increase
     Purple allies Attack-Related and Damage Dealt by 10%\n\nWhen format a full Genshin
@@ -88,9 +88,9 @@ MonoBehaviour:
   fighterAwakening: 0
   fighterUltimateLevel: 0
   LevelGrowth:
-    AttackBp: 2135
-    DefenseBp: 2135
-    HealthBp: 2135
+    AttackBp: 2635
+    DefenseBp: 2635
+    HealthBp: 2635
   Classpower: 3410
   attack: 450
   defense: 180

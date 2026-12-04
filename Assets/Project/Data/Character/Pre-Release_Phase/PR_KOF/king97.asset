@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CharacterObject
   definitionId: fighter.pre-release.king97
   runtimeReady: 1
-  familyId: family.king97
-  seriesId: series.kof
+  familyId: family.king
+  seriesId: series.kof97
   role: 
   mainPhase: 2
   subPhase: 2
@@ -30,7 +30,7 @@ MonoBehaviour:
   passiveRestriction: 1
   passiveDefinition: {fileID: 11400000, guid: d242a93d41295e04f91061c7968c35a4, type: 2}
   studioSchema: 1
-  studioMetadataJson: "{\"CategoryId\":2111,\"MainPhase\":2,\"SubPhase\":2,\"SchemaVersion\":1,\"RuntimeReady\":true,\"Id\":\"fighter.pre-release.king97\",\"SourceId\":\"pre-release-character.csv#row-11\",\"SourceRecord\":11,\"DisplayName\":\"King97\",\"FamilyId\":\"family.king97\",\"Role\":\"\",\"SeriesId\":\"series.kof\",\"AttributeId\":\"attribute.blue\",\"RarityId\":\"rarity.ssr\",\"TraitIds\":[\"trait.fatal-fury\",\"trait.women\",\"trait.series-kof\",\"trait.women-fighter-team\"],\"BaseStats\":{\"Attack\":520,\"Defense\":300,\"MaxHealth\":5500,\"CombatClass\":3980,\"HasDerivedCombatClass\":false,\"CombatClassReferenceValue\":0,\"CombatClassFlatBonus\":0,\"CombatClassReferenceScore\":0,\"CombatClassGrowthScore\":0,\"PierceBp\":5000,\"ResistanceBp\":4000,\"RegenerationBp\":1000,\"CritChanceBp\":1000,\"CritDamageBp\":14000,\"CritResistanceBp\":0,\"CritDefenseBp\":6000,\"RecoveryBp\":21000,\"BlockChanceBp\":1000,\"BlockPowerBp\":1500,\"LifeStealBp\":500,\"EvadeBp\":0,\"PerceptionBp\":10000,\"ControlBp\":10000,\"AvoidanceBp\":10000,\"ReflectDamageBp\":0,\"DamageOverTimeDealtBp\":0,\"DamageDealtBp\":0,\"AdditionalDamageDealtBp\":0,\"ElementalModifiers\":[]},\"StatGrowth\":{\"AttackBp\":2135,\"DefenseBp\":2135,\"HealthBp\":2135,\"CombatClassBp\":0},\"ArtifactLoadout\":[],\"Skills\":[],\"PassiveId\":\"fighter.pre-release.king97.passive\",\"PassiveSource\":{\"SourceType\":\"On-Field\",\"Description\":\"\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E40\u0E08\u0E32\u0E30\u0E40\u0E01\u0E23\u0E32\u0E30\u0E43\u0E2B\u0E49\u0E17\u0E35\u0E21\u0E04\u0E23\u0E36\u0E48\u0E07\u0E2B\u0E19\u0E36\u0E48\u0E07\u0E02\u0E2D\u0E07\u0E40\u0E08\u0E32\u0E30\u0E40\u0E01\u0E23\u0E32\u0E30\u0E15\u0E19\u0E40\u0E2D\u0E07
+  studioMetadataJson: "{\"CategoryId\":2111,\"MainPhase\":2,\"SubPhase\":2,\"SchemaVersion\":1,\"RuntimeReady\":true,\"Id\":\"fighter.pre-release.king97\",\"SourceId\":\"pre-release-character.csv#row-11\",\"SourceRecord\":11,\"DisplayName\":\"King97\",\"FamilyId\":\"family.king\",\"Role\":\"\",\"SeriesId\":\"series.kof97\",\"AttributeId\":\"attribute.blue\",\"RarityId\":\"rarity.ssr\",\"TraitIds\":[\"trait.fatal-fury\",\"trait.women\",\"trait.series-kof\",\"trait.women-fighter-team\"],\"BaseStats\":{\"Attack\":520,\"Defense\":330,\"MaxHealth\":5500,\"CombatClass\":3780,\"HasDerivedCombatClass\":false,\"CombatClassReferenceValue\":0,\"CombatClassFlatBonus\":0,\"ConstellationCombatClassBonus\":0,\"CombatClassReferenceScore\":0,\"CombatClassGrowthScore\":0,\"PierceBp\":5000,\"ResistanceBp\":4000,\"RegenerationBp\":1000,\"CritChanceBp\":1000,\"CritDamageBp\":14000,\"CritResistanceBp\":0,\"CritDefenseBp\":6000,\"RecoveryBp\":21000,\"BlockChanceBp\":1000,\"BlockPowerBp\":1500,\"LifeStealBp\":500,\"EvadeBp\":0,\"PerceptionBp\":10000,\"ControlBp\":10000,\"AvoidanceBp\":10000,\"ReflectDamageBp\":0,\"DamageOverTimeDealtBp\":0,\"DamageDealtBp\":0,\"AdditionalDamageDealtBp\":0,\"ShieldEfficiencyBp\":0,\"ElementalModifiers\":[]},\"StatGrowth\":{\"AttackBp\":2135,\"DefenseBp\":2135,\"HealthBp\":2135,\"CombatClassBp\":0},\"ArtifactLoadout\":[],\"Skills\":[],\"PassiveId\":\"fighter.pre-release.king97.passive\",\"PassiveSource\":{\"SourceType\":\"On-Field\",\"Description\":\"\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E40\u0E08\u0E32\u0E30\u0E40\u0E01\u0E23\u0E32\u0E30\u0E43\u0E2B\u0E49\u0E17\u0E35\u0E21\u0E04\u0E23\u0E36\u0E48\u0E07\u0E2B\u0E19\u0E36\u0E48\u0E07\u0E02\u0E2D\u0E07\u0E40\u0E08\u0E32\u0E30\u0E40\u0E01\u0E23\u0E32\u0E30\u0E15\u0E19\u0E40\u0E2D\u0E07
     (\u0E43\u0E0A\u0E49\u0E07\u0E32\u0E19\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E40\u0E02\u0E49\u0E32\u0E23\u0E48\u0E27\u0E21\u0E15\u0E48\u0E2D\u0E2A\u0E39\u0E49)\",\"Restriction\":\"ALL\",\"Provenance\":\"ArtDirection/Character
     Database/Pre-Release-Character.csv\",\"Wording\":{\"Text\":\"Increase all allies
     Pierce Rate based on the hero <color=#60A5FA><b>Half Pierce Rate </b></color><color=#A3A3A3>(Only
@@ -76,7 +76,7 @@ MonoBehaviour:
     neutral default; absent from CSV\",\"Value\":10000.0},{\"StatId\":\"Avoidance\",\"SourceField\":\"Not
     supplied\",\"SourceValue\":100.0,\"Unit\":\"percent\",\"Provenance\":\"Project
     neutral default; absent from CSV\",\"Value\":10000.0}],\"UltimateTiers\":[],\"HasUltimateCardSettings\":true,\"UltimateCategory\":0,\"UltimateTargetScope\":1,\"UltimateDamageAnimation\":{\"HitCount\":10,\"Range\":0,\"Reaction\":4,\"ReactionTiming\":0,\"ResolvedHitCount\":10},\"StatsProvenance\":0}"
-  studioBundleHash: studio-bundle-v1:a514c627eb7d3acee5b1ef9d14f226b74e9eb885c41290be0ac1fe281b698a85
+  studioBundleHash: studio-bundle-v1:cbbb9f768e9a6dd192ee59e45b2b71db238bd826bb92eb9857108911fbb6d00f
   studioAuthoringJson: "{\"SchemaVersion\":5,\"Id\":\"studio.pre-release.king97\",\"Name\":\"King97\",\"SourceCharacterId\":\"fighter.pre-release.king97\",\"LegacyCharacter\":null,\"AuthoredCharacter\":null,\"OwnsOpeningGauge\":false,\"ReplacedNativeReactionIds\":[],\"NativeReactionOrder\":[],\"CompatibilityReasons\":{},\"Parameters\":[],\"Rules\":[],\"Conditions\":[],\"Actions\":[],\"Modules\":[],\"Resources\":[],\"Statuses\":[],\"Policies\":[],\"AbilityVariants\":[],\"AbilityOverrides\":[],\"Description\":{\"SchemaVersion\":1,\"Id\":\"description.default\",\"OwnerId\":\"studio.pre-release.king97\",\"DefaultLocale\":\"en\",\"Locales\":[{\"Locale\":\"en\",\"ReviewState\":\"Draft\",\"ReviewedTextHash\":\"\",\"ReviewedGameplayHash\":\"\",\"Blocks\":[{\"Id\":\"paragraph.main\",\"Kind\":0,\"StyleId\":\"\",\"Source\":\"\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E40\u0E08\u0E32\u0E30\u0E40\u0E01\u0E23\u0E32\u0E30\u0E43\u0E2B\u0E49\u0E17\u0E35\u0E21\u0E04\u0E23\u0E36\u0E48\u0E07\u0E2B\u0E19\u0E36\u0E48\u0E07\u0E02\u0E2D\u0E07\u0E40\u0E08\u0E32\u0E30\u0E40\u0E01\u0E23\u0E32\u0E30\u0E15\u0E19\u0E40\u0E2D\u0E07
     (\u0E43\u0E0A\u0E49\u0E07\u0E32\u0E19\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E40\u0E02\u0E49\u0E32\u0E23\u0E48\u0E27\u0E21\u0E15\u0E48\u0E2D\u0E2A\u0E39\u0E49)\",\"MechanicIds\":[],\"HasFallback\":true,\"Branches\":[],\"DetachedSnippetOrigins\":[]}]}],\"Bindings\":[]},\"Presentation\":{\"Id\":\"presentation.default\",\"ActorAssetGuid\":null,\"ActionClipGuid\":null,\"ReactionClipGuid\":null,\"DurationMilliseconds\":1000}}"
   studioLibraryJson: "{\"SchemaVersion\":1,\"Terms\":[{\"Id\":\"keyword.power-gauge\",\"Revision\":1,\"Category\":\"Resource\",\"GameplayDefinitionId\":\"\",\"StyleId\":\"style.keyword\",\"Names\":[{\"Locale\":\"en\",\"Text\":\"Power
@@ -110,9 +110,9 @@ MonoBehaviour:
     AttackBp: 2135
     DefenseBp: 2135
     HealthBp: 2135
-  Classpower: 3980
+  Classpower: 3780
   attack: 520
-  defense: 300
+  defense: 330
   health: 5500
   SecondaryStats:
     PierceRate: 50

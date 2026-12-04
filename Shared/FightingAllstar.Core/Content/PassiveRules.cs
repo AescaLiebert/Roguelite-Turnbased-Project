@@ -157,6 +157,14 @@ namespace FightingAllstar.Core.Content
             var errors = new List<string>();
             if (passive == null) return errors;
             if (string.IsNullOrWhiteSpace(passive.Id)) errors.Add("Passive requires a stable id.");
+            foreach (var grant in passive.BattleTraitGrants ?? new List<string>())
+            {
+                var id = grant?.Trim();
+                var wildcard = id?.IndexOf('*') ?? -1;
+                if (string.IsNullOrEmpty(id) || !id.StartsWith("trait.", StringComparison.OrdinalIgnoreCase) || id.Length <= 6 ||
+                    wildcard >= 0 && (wildcard != id.Length - 1 || wildcard <= 6 || id[wildcard - 1] != '.'))
+                    errors.Add(passive.Id + ": battle trait grants require a trait ID or a trait namespace ending in .*.");
+            }
             var support = passive.Support;
             if (support?.IsConfigured == true && (!Enum.IsDefined(typeof(PassivePresence), support.Presence) ||
                 !Enum.IsDefined(typeof(PassivePresence), support.SwirlPresence) ||
@@ -274,8 +282,11 @@ namespace FightingAllstar.Core.Content
                         modifier.ResolvedOperation == ModifierOperation.PercentagePoints;
                     var entityModifier = modifier?.ResolvedTarget == ModifierTarget.EntityDamageDealt &&
                         !string.IsNullOrWhiteSpace(modifier.EntityDefinitionId) && modifier.ResolvedOperation == ModifierOperation.PercentagePoints;
+                    var dotTypeModifier = modifier?.ResolvedTarget == ModifierTarget.DotTypeDamageDealt &&
+                        modifier.ResolvedDotType != DotType.None && Enum.IsDefined(typeof(DotType), modifier.ResolvedDotType) &&
+                        modifier.ResolvedOperation == ModifierOperation.PercentagePoints;
                     if (modifier == null || modifier.ScaleByStatusPotency ||
-                        (!statModifier && !bundleModifier && !damageModifier && !finalReduction && !elementalModifier && !entityModifier))
+                        (!statModifier && !bundleModifier && !damageModifier && !finalReduction && !elementalModifier && !entityModifier && !dotTypeModifier))
                         errors.Add(rule.Id + ": aura modifier target or operation is unsupported.");
                 }
             }

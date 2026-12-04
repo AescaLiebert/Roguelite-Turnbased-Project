@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using FightingAllstar.Core.Economy;
 
 namespace FightingAllstar.Presentation.Navigation
 {
@@ -13,14 +14,22 @@ namespace FightingAllstar.Presentation.Navigation
         public int FragmentCount { get; }
         /// <summary>The resulting constellation tier, or -1 when the caller supplied no progression context.</summary>
         public int ConstellationTier { get; }
+        public bool EarnedCrest { get; }
 
-        public SummonDrawPresentation(CharacterObject character, bool isNew, int fragmentCount = 1, int constellationTier = -1)
+        public SummonDrawPresentation(CharacterObject character, bool isNew, int fragmentCount = 1,
+            int constellationTier = -1, bool earnedCrest = false)
         {
             Character = character != null ? character : throw new ArgumentNullException(nameof(character));
             IsNew = isNew;
             FragmentCount = isNew ? 0 : Math.Max(0, fragmentCount);
             ConstellationTier = constellationTier < 0 ? -1 : Math.Min(5, constellationTier);
+            EarnedCrest = earnedCrest;
         }
+
+        public static SummonDrawPresentation FromGrant(CharacterObject character, CharacterGrantOutcome grant) =>
+            new SummonDrawPresentation(character, grant.Kind == CharacterGrantKind.NewCharacter,
+                grant.Kind == CharacterGrantKind.CharacterDupeToken ? 1 : 0, grant.ConstellationTier,
+                grant.Kind == CharacterGrantKind.DuplicateCrest);
 
         /// <summary>Classifies identities only. Duplicate payout is left unknown rather than inventing tokens.</summary>
         public static List<SummonDrawPresentation> Classify(IReadOnlyList<CharacterObject> draws, IEnumerable<string> ownedDefinitionIds)

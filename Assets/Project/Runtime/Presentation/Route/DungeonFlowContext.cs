@@ -116,7 +116,11 @@ namespace FightingAllstar.Presentation.Route
         public static bool IsCharacterEligible(DungeonProfile profile, CharacterObject character)
         {
             if (profile == null || character == null) return true;
-            if (!profile.Accepts(new CharacterDefinition { Id = character.DefinitionId, CategoryId = character.ID, SeriesId = character.SeriesId })) return false;
+            if (!profile.Accepts(new CharacterDefinition
+            {
+                Id = character.DefinitionId, CategoryId = character.ID, MainPhase = character.MainPhase,
+                SubPhase = character.SubPhase, TraitIds = new List<string>(character.TraitIds ?? Array.Empty<string>())
+            })) return false;
 
             // 1. Explicit ID whitelist filter
             if (profile.EligibleCharacterIds != null && profile.EligibleCharacterIds.Count > 0)

@@ -15,26 +15,42 @@ MonoBehaviour:
   definitionId: fighter.benimaru94
   runtimeReady: 1
   familyId: family.benimaru
-  seriesId: series.kof
+  seriesId: series.kof94
   role: 4th Slot Support (Sub)
+  mainPhase: 1
+  subPhase: 1
   traitIds:
   - trait.japan
   - trait.chinese
   - trait.series-kof
   - trait.male
   passiveSourceDescription: Increase Red attribute allies Attack-related stats by
-    10%
+    10%.
   passiveSourceType: 2
   passiveRestriction: 4
   passiveDefinition: {fileID: 11400000, guid: d591c73cbea3d2348a38fdd110d53ec1, type: 2}
+  studioSchema: 1
+  studioMetadataJson: '{"CategoryId":1002,"MainPhase":1,"SubPhase":1,"SchemaVersion":1,"RuntimeReady":true,"Id":"fighter.benimaru94","SourceId":"fighter.benimaru94","SourceRecord":0,"DisplayName":"Benimaru
+    94","FamilyId":"family.benimaru","Role":"4th Slot Support (Sub)","SeriesId":"series.kof94","AttributeId":"attribute.red","RarityId":"rarity.r","TraitIds":["trait.japan","trait.chinese","trait.series-kof","trait.male"],"BaseStats":{"Attack":320,"Defense":110,"MaxHealth":2910,"CombatClass":2368,"HasDerivedCombatClass":false,"CombatClassReferenceValue":0,"CombatClassFlatBonus":0,"ConstellationCombatClassBonus":0,"CombatClassReferenceScore":0,"CombatClassGrowthScore":0,"PierceBp":500,"ResistanceBp":1500,"RegenerationBp":2000,"CritChanceBp":0,"CritDamageBp":11000,"CritResistanceBp":0,"CritDefenseBp":1500,"RecoveryBp":11000,"BlockChanceBp":1200,"BlockPowerBp":2500,"LifeStealBp":600,"EvadeBp":0,"PerceptionBp":10000,"ControlBp":10000,"AvoidanceBp":10000,"ReflectDamageBp":0,"DamageOverTimeDealtBp":0,"DamageDealtBp":0,"AdditionalDamageDealtBp":0,"ShieldEfficiencyBp":0,"ElementalModifiers":[]},"StatGrowth":{"AttackBp":2135,"DefenseBp":2135,"HealthBp":2135,"CombatClassBp":0},"ArtifactLoadout":[],"Skills":[],"PassiveId":"fighter.benimaru94.passive.source","PassiveSource":{"SourceType":"Off-Field","Description":"Increase
+    Red attribute allies Attack-related stats by 10%.","Restriction":"Red attribute","Provenance":"CharacterObject","Wording":null},"Passive":null,"HolyRelicSource":null,"ReviewNotes":[],"SourceTraits":[],"SourceStats":[],"UltimateTiers":[],"HasUltimateCardSettings":true,"UltimateCategory":0,"UltimateTargetScope":1,"UltimateDamageAnimation":{"HitCount":5,"Range":0,"Reaction":4,"ReactionTiming":0,"ResolvedHitCount":5},"StatsProvenance":0}'
+  studioBundleHash: studio-bundle-v1:0e2bad0b6340b9f8016688bcf66e10786c6503be170b30f657e90dad94955d14
+  studioAuthoringJson: '{"SchemaVersion":5,"Id":"studio.native.e795cdb4eddf4304f9c2384b9d2d53c9","Name":"Benimaru
+    94","SourceCharacterId":"fighter.benimaru94","LegacyCharacter":null,"AuthoredCharacter":null,"OwnsOpeningGauge":false,"ReplacedNativeReactionIds":[],"NativeReactionOrder":[],"CompatibilityReasons":{},"Parameters":[],"Rules":[],"Conditions":[],"Actions":[],"Modules":[],"Resources":[],"Statuses":[],"Policies":[],"AbilityVariants":[],"AbilityOverrides":[],"Description":{"SchemaVersion":1,"Id":"description.default","OwnerId":"studio.native.e795cdb4eddf4304f9c2384b9d2d53c9","DefaultLocale":"en","Locales":[{"Locale":"en","ReviewState":"Draft","ReviewedTextHash":"","ReviewedGameplayHash":"","Blocks":[{"Id":"paragraph.main","Kind":0,"StyleId":"","Source":"Increase
+    Red attribute allies Attack-related stats by 10%.","MechanicIds":[],"HasFallback":true,"Branches":[],"DetachedSnippetOrigins":[]}]}],"Bindings":[]},"Presentation":{"Id":"presentation.default","ActorAssetGuid":null,"ActionClipGuid":null,"ReactionClipGuid":null,"DurationMilliseconds":1000}}'
+  studioLibraryJson: "{\"SchemaVersion\":1,\"Terms\":[{\"Id\":\"keyword.power-gauge\",\"Revision\":1,\"Category\":\"Resource\",\"GameplayDefinitionId\":\"\",\"StyleId\":\"style.keyword\",\"Names\":[{\"Locale\":\"en\",\"Text\":\"Power
+    Gauge\"},{\"Locale\":\"th\",\"Text\":\"\u0E40\u0E01\u0E08\u0E1E\u0E25\u0E31\u0E07\"}],\"Definitions\":[{\"Locale\":\"en\",\"Text\":\"Resource
+    used to activate an ultimate.\"},{\"Locale\":\"th\",\"Text\":\"\u0E17\u0E23\u0E31\u0E1E\u0E22\u0E32\u0E01\u0E23\u0E17\u0E35\u0E48\u0E43\u0E0A\u0E49\u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E2D\u0E2D\u0E01\u0E17\u0E48\u0E32\u0E44\u0E21\u0E49\u0E15\u0E32\u0E22\"}],\"Aliases\":[],\"Deprecated\":false,\"Tooltip\":null}],\"Styles\":[{\"Id\":\"style.keyword\",\"Revision\":1,\"Name\":\"Keyword\",\"Color\":\"#70D6FF\",\"Bold\":true,\"Italic\":false},{\"Id\":\"style.value\",\"Revision\":1,\"Name\":\"Bound
+    value\",\"Color\":\"#FFD580\",\"Bold\":true,\"Italic\":false}],\"Snippets\":[{\"Id\":\"snippet.opening-gauge\",\"Name\":\"\",\"Category\":\"Wording\",\"UsageNotes\":\"\",\"Revision\":1,\"Inputs\":[{\"Id\":\"amount\",\"Kind\":0},{\"Id\":\"resource\",\"Kind\":1}],\"Templates\":[{\"Locale\":\"en\",\"Text\":\"At
+    battle start, active allies gain {{value:$amount|integer}} {{term:$resource}}.\"},{\"Locale\":\"th\",\"Text\":\"\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E40\u0E23\u0E34\u0E48\u0E21\u0E15\u0E48\u0E2D\u0E2A\u0E39\u0E49
+    \u0E40\u0E1E\u0E34\u0E48\u0E21{{term:$resource}} {{value:$amount|integer}} \u0E08\u0E38\u0E14\u0E43\u0E2B\u0E49\u0E1E\u0E31\u0E19\u0E18\u0E21\u0E34\u0E15\u0E23\u0E17\u0E35\u0E48\u0E2D\u0E22\u0E39\u0E48\u0E43\u0E19\u0E2A\u0E19\u0E32\u0E21\u0E41\u0E25\u0E30\u0E22\u0E31\u0E07\u0E21\u0E35\u0E0A\u0E35\u0E27\u0E34\u0E15\"}]}]}"
   id: 1002
   fighterName: Benimaru 94
   fighterPic: {fileID: 21300000, guid: f347c4bb4e97887419e11e959350c2a9, type: 3}
   fighterIcon: {fileID: 21300000, guid: 3634a0d27c4f87746a5eca6bc2b3cc28, type: 3}
   fighterFull: {fileID: 21300000, guid: f347c4bb4e97887419e11e959350c2a9, type: 3}
   fighterPassive: {fileID: 0}
-  fighterCard1: {fileID: 21300000, guid: 383ef5a8ff5a8e0418c6c1915f6164f0, type: 3}
-  fighterCard2: {fileID: 21300000, guid: ed0379e6b6f729243b3fb75b7444a4fb, type: 3}
+  fighterCard1: {fileID: 0}
+  fighterCard2: {fileID: 0}
   fighterUltimate: {fileID: 0}
   fighter3DPrefab: {fileID: 413966902510188558, guid: e90363883aa40f44caa193cce3ffdb5b, type: 3}
   fighter3DMesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}

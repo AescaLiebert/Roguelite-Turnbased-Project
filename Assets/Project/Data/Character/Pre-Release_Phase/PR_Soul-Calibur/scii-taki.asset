@@ -33,11 +33,11 @@ MonoBehaviour:
   passiveDefinition: {fileID: 11400000, guid: bc1ee21fd0be79f44b4a2c848faaf51e, type: 2}
   studioSchema: 1
   studioMetadataJson: '{"CategoryId":2303,"MainPhase":2,"SubPhase":4,"SchemaVersion":1,"RuntimeReady":true,"Id":"fighter.scii-taki","SourceId":"fighter.scii-taki","SourceRecord":0,"DisplayName":"[Soul
-    Calibur II] Taki","FamilyId":"family.taki","Role":"Assassin","SeriesId":"series.sc","AttributeId":"attribute.blue","RarityId":"rarity.ssr","TraitIds":["trait.women","trait.soul-calibur"],"BaseStats":{"Attack":400,"Defense":300,"MaxHealth":6050,"CombatClass":3680,"HasDerivedCombatClass":false,"CombatClassReferenceValue":0,"CombatClassFlatBonus":0,"CombatClassReferenceScore":0,"CombatClassGrowthScore":0,"PierceBp":2000,"ResistanceBp":700,"RegenerationBp":1000,"CritChanceBp":2500,"CritDamageBp":15000,"CritResistanceBp":2700,"CritDefenseBp":1500,"RecoveryBp":11000,"BlockChanceBp":0,"BlockPowerBp":0,"LifeStealBp":1000,"EvadeBp":0,"PerceptionBp":10000,"ControlBp":10000,"AvoidanceBp":10000,"ReflectDamageBp":0,"DamageOverTimeDealtBp":0,"DamageDealtBp":0,"AdditionalDamageDealtBp":0,"ShieldEfficiencyBp":0,"ElementalModifiers":[]},"StatGrowth":{"AttackBp":2135,"DefenseBp":2135,"HealthBp":2135,"CombatClassBp":0},"ArtifactLoadout":[],"Skills":[],"PassiveId":"fighter.scii-taki.passive.source","PassiveSource":{"SourceType":"SUB,
+    Calibur II] Taki","FamilyId":"family.taki","Role":"Assassin","SeriesId":"series.sc","AttributeId":"attribute.blue","RarityId":"rarity.ssr","TraitIds":["trait.women","trait.soul-calibur"],"BaseStats":{"Attack":450,"Defense":330,"MaxHealth":6050,"CombatClass":3680,"HasDerivedCombatClass":false,"CombatClassReferenceValue":0,"CombatClassFlatBonus":0,"ConstellationCombatClassBonus":0,"CombatClassReferenceScore":0,"CombatClassGrowthScore":0,"PierceBp":2000,"ResistanceBp":700,"RegenerationBp":1000,"CritChanceBp":2500,"CritDamageBp":15000,"CritResistanceBp":2700,"CritDefenseBp":1500,"RecoveryBp":11000,"BlockChanceBp":0,"BlockPowerBp":0,"LifeStealBp":1000,"EvadeBp":0,"PerceptionBp":10000,"ControlBp":10000,"AvoidanceBp":10000,"ReflectDamageBp":0,"DamageOverTimeDealtBp":0,"DamageDealtBp":0,"AdditionalDamageDealtBp":0,"ShieldEfficiencyBp":0,"ElementalModifiers":[]},"StatGrowth":{"AttackBp":2135,"DefenseBp":2135,"HealthBp":2135,"CombatClassBp":0},"ArtifactLoadout":[],"Skills":[],"PassiveId":"fighter.scii-taki.passive.source","PassiveSource":{"SourceType":"SUB,
     PVP-Only","Description":"In PvP, decreases all enemies'' Attack by 16%.\n\n[Soul
     Calibur: increases the hero''s Max HP and Crit Defense by 10%. When attacking,
     increases the hero''s Attack by 12%.].","Restriction":"All","Provenance":"CharacterObject","Wording":null},"Passive":null,"HolyRelicSource":null,"ReviewNotes":[],"SourceTraits":[],"SourceStats":[],"UltimateTiers":[],"HasUltimateCardSettings":true,"UltimateCategory":0,"UltimateTargetScope":1,"UltimateDamageAnimation":{"HitCount":4,"Range":0,"Reaction":3,"ReactionTiming":0,"ResolvedHitCount":4},"StatsProvenance":0}'
-  studioBundleHash: studio-bundle-v1:45514a728519f667dda839b5bbd0f688e2d0b281dbe55a6dae54866ae0f2334f
+  studioBundleHash: studio-bundle-v1:25f71736637edda6ad03c55bc415d2975f633a765c2ac3baf5b6c29769328fc3
   studioAuthoringJson: "{\"SchemaVersion\":5,\"Id\":\"studio.native.3752d9dc5a08ada42a400869b6fca8aa\",\"Name\":\"[Soul
     Calibur II] Taki\",\"SourceCharacterId\":\"fighter.scii-taki\",\"LegacyCharacter\":null,\"AuthoredCharacter\":null,\"OwnsOpeningGauge\":false,\"ReplacedNativeReactionIds\":[\"soul-calibur-attack-bonus\"],\"NativeReactionOrder\":[\"soul-calibur-attack-bonus\",\"skill-2-target-max-health-damage\"],\"CompatibilityReasons\":{\"skill-2-target-max-health-damage\":\"A
     selector needs a supported scope/filter/sort, limit 1\u201332, and sample count
@@ -77,8 +77,8 @@ MonoBehaviour:
     DefenseBp: 2135
     HealthBp: 2135
   Classpower: 3680
-  attack: 400
-  defense: 300
+  attack: 450
+  defense: 330
   health: 6050
   SecondaryStats:
     PierceRate: 20

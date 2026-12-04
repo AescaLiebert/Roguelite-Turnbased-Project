@@ -15,8 +15,10 @@ MonoBehaviour:
   definitionId: fighter.benimaru99
   runtimeReady: 1
   familyId: family.benimaru
-  seriesId: series.kof
+  seriesId: series.kof99
   role: Crowd Control
+  mainPhase: 1
+  subPhase: 2
   traitIds:
   - trait.japan
   - trait.chinese
@@ -27,10 +29,10 @@ MonoBehaviour:
   passiveRestriction: 5
   passiveDefinition: {fileID: 11400000, guid: 19f6b1f390e14b44a1dbfb064005419b, type: 2}
   studioSchema: 1
-  studioMetadataJson: '{"CategoryId":1102,"SchemaVersion":1,"RuntimeReady":true,"Id":"fighter.benimaru99","SourceId":"fighter.benimaru99","SourceRecord":0,"DisplayName":"Benimaru
-    99","FamilyId":"family.benimaru","Role":"Crowd Control","SeriesId":"series.kof","AttributeId":"attribute.green","RarityId":"rarity.ssr","TraitIds":["trait.japan","trait.chinese","trait.series-kof","trait.male"],"BaseStats":{"Attack":420,"Defense":240,"MaxHealth":5800,"CombatClass":3668,"HasDerivedCombatClass":false,"CombatClassReferenceValue":0,"CombatClassFlatBonus":0,"CombatClassReferenceScore":0,"CombatClassGrowthScore":0,"PierceBp":500,"ResistanceBp":4000,"RegenerationBp":3000,"CritChanceBp":500,"CritDamageBp":15000,"CritResistanceBp":0,"CritDefenseBp":4000,"RecoveryBp":15000,"BlockChanceBp":2000,"BlockPowerBp":2500,"LifeStealBp":600,"EvadeBp":0,"PerceptionBp":10000,"ControlBp":10000,"AvoidanceBp":10000,"ReflectDamageBp":0,"DamageOverTimeDealtBp":0,"DamageDealtBp":0,"AdditionalDamageDealtBp":0,"ElementalModifiers":[]},"StatGrowth":{"AttackBp":2135,"DefenseBp":2135,"HealthBp":2135,"CombatClassBp":0},"ArtifactLoadout":[],"Skills":[],"PassiveId":"fighter.benimaru99.passive.source","PassiveSource":{"SourceType":"On-Field","Description":"Decreases
-    all Women enemies'' Avoidance by 20%.","Restriction":"Women","Provenance":"CharacterObject","Wording":null},"Passive":null,"HolyRelicSource":null,"ReviewNotes":[],"SourceTraits":[],"SourceStats":[],"UltimateTiers":[],"HasUltimateCardSettings":false,"UltimateCategory":0,"UltimateTargetScope":3,"UltimateDamageAnimation":{"HitCount":10,"Range":1,"Reaction":4,"ReactionTiming":0,"ResolvedHitCount":10},"StatsProvenance":0}'
-  studioBundleHash: studio-bundle-v1:fd30c036828164762db433414e40715971c6b34dbd06b9d07b71ff4f645b7f64
+  studioMetadataJson: '{"CategoryId":1102,"MainPhase":1,"SubPhase":2,"SchemaVersion":1,"RuntimeReady":true,"Id":"fighter.benimaru99","SourceId":"fighter.benimaru99","SourceRecord":0,"DisplayName":"Benimaru
+    99","FamilyId":"family.benimaru","Role":"Crowd Control","SeriesId":"series.kof99","AttributeId":"attribute.green","RarityId":"rarity.ssr","TraitIds":["trait.japan","trait.chinese","trait.series-kof","trait.male"],"BaseStats":{"Attack":430,"Defense":340,"MaxHealth":5800,"CombatClass":3668,"HasDerivedCombatClass":false,"CombatClassReferenceValue":0,"CombatClassFlatBonus":0,"ConstellationCombatClassBonus":0,"CombatClassReferenceScore":0,"CombatClassGrowthScore":0,"PierceBp":500,"ResistanceBp":4000,"RegenerationBp":3000,"CritChanceBp":500,"CritDamageBp":15000,"CritResistanceBp":0,"CritDefenseBp":4000,"RecoveryBp":15000,"BlockChanceBp":2000,"BlockPowerBp":2500,"LifeStealBp":600,"EvadeBp":0,"PerceptionBp":10000,"ControlBp":10000,"AvoidanceBp":10000,"ReflectDamageBp":0,"DamageOverTimeDealtBp":0,"DamageDealtBp":0,"AdditionalDamageDealtBp":0,"ShieldEfficiencyBp":0,"ElementalModifiers":[]},"StatGrowth":{"AttackBp":2135,"DefenseBp":2135,"HealthBp":2135,"CombatClassBp":0},"ArtifactLoadout":[],"Skills":[],"PassiveId":"fighter.benimaru99.passive.source","PassiveSource":{"SourceType":"On-Field","Description":"Decreases
+    all Women enemies'' Avoidance by 20%.","Restriction":"Women","Provenance":"CharacterObject","Wording":null},"Passive":null,"HolyRelicSource":null,"ReviewNotes":[],"SourceTraits":[],"SourceStats":[],"UltimateTiers":[],"HasUltimateCardSettings":false,"UltimateCategory":0,"UltimateTargetScope":3,"UltimateDamageAnimation":null,"StatsProvenance":0}'
+  studioBundleHash: studio-bundle-v1:4eecc7ee56bc6a6ed69bb0282bf24a6a22962f8e3799fdd7d4c9b73b2ab04165
   studioAuthoringJson: "{\"SchemaVersion\":5,\"Id\":\"studio.native.5827e85f33cb4a029dc7983bbcd4b3a4\",\"Name\":\"Benimaru
     99\",\"SourceCharacterId\":\"fighter.benimaru99\",\"LegacyCharacter\":null,\"AuthoredCharacter\":null,\"OwnsOpeningGauge\":false,\"ReplacedNativeReactionIds\":[],\"NativeReactionOrder\":[\"apply-debuff-women-defense-down\"],\"CompatibilityReasons\":{\"apply-debuff-women-defense-down\":\"Use
     a living owner, tier 0\u20135, and a supported presence/mode.\"},\"Parameters\":[],\"Rules\":[],\"Conditions\":[],\"Actions\":[],\"Modules\":[],\"Resources\":[],\"Statuses\":[],\"Policies\":[],\"AbilityVariants\":[],\"AbilityOverrides\":[],\"Description\":{\"SchemaVersion\":1,\"Id\":\"description.default\",\"OwnerId\":\"studio.native.5827e85f33cb4a029dc7983bbcd4b3a4\",\"DefaultLocale\":\"en\",\"Locales\":[{\"Locale\":\"en\",\"ReviewState\":\"Draft\",\"ReviewedTextHash\":\"\",\"ReviewedGameplayHash\":\"\",\"Blocks\":[{\"Id\":\"paragraph.main\",\"Kind\":0,\"StyleId\":\"\",\"Source\":\"Decreases
@@ -67,8 +69,8 @@ MonoBehaviour:
     DefenseBp: 2135
     HealthBp: 2135
   Classpower: 3668
-  attack: 420
-  defense: 240
+  attack: 430
+  defense: 340
   health: 5800
   SecondaryStats:
     PierceRate: 5

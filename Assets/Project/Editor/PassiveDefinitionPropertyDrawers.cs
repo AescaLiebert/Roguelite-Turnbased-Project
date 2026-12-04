@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using FightingAllstar.Core.Content;
 using UnityEditor;
 using UnityEngine;
@@ -65,7 +66,8 @@ public sealed class StatModifierDefinitionPropertyDrawer : PropertyDrawer
         if (!property.isExpanded) return EditorGUIUtility.singleLineHeight;
         var lines = 5; // Target, Stat, Bundle, Family, Operation.
         var target = PassiveDrawerFields.EnumValue<ModifierTarget>(property, "Target");
-        if (target == ModifierTarget.ElementalDamageDealt || target == ModifierTarget.ElementalResistance || target == ModifierTarget.EntityDamageDealt) lines++;
+        if (target == ModifierTarget.ElementalDamageDealt || target == ModifierTarget.ElementalResistance ||
+            target == ModifierTarget.EntityDamageDealt || target == ModifierTarget.DotTypeDamageDealt) lines++;
         foreach (var name in ScalarFields)
         {
             if (name == "PotencyCoefficientBp" && !PassiveDrawerFields.BoolValue(property, "ScaleByStatusPotency")) continue;
@@ -85,6 +87,14 @@ public sealed class StatModifierDefinitionPropertyDrawer : PropertyDrawer
         if (property.isExpanded)
         {
             EditorGUI.indentLevel++;
+            if (PassiveDrawerFields.EnumValue<ModifierTarget>(property, "Target") == ModifierTarget.FamilyDamageDealt &&
+                PassiveDrawerFields.EnumValue<DamageFamily>(property, "Family") == DamageFamily.DamageOverTime)
+            {
+                WriteEnum(property, "Target", "SerializedTarget", (int)ModifierTarget.Stat);
+                WriteEnum(property, "Stat", "SerializedStat", (int)StatId.DamageOverTimeDealt);
+                WriteEnum(property, "Operation", "SerializedOperation", (int)ModifierOperation.PercentagePoints);
+                WriteEnum(property, "Family", "SerializedFamily", (int)DamageFamily.Normal);
+            }
             DrawEnum<ModifierTarget>(position, ref y, property, "Target", "SerializedTarget", "Target");
             DrawEnum<StatId>(position, ref y, property, "Stat", "SerializedStat", "Stat");
             DrawEnum<StatBundleKind>(position, ref y, property, "Bundle", "SerializedBundle", "Stat Bundle");
@@ -93,6 +103,8 @@ public sealed class StatModifierDefinitionPropertyDrawer : PropertyDrawer
             var target = PassiveDrawerFields.EnumValue<ModifierTarget>(property, "Target");
             if (target == ModifierTarget.ElementalDamageDealt || target == ModifierTarget.ElementalResistance)
                 DrawEnum<ElementId>(position, ref y, property, "Element", "SerializedElement", "Element");
+            if (target == ModifierTarget.DotTypeDamageDealt)
+                DrawEnum<DotType>(position, ref y, property, "DotType", "SerializedDotType", "DOT Type");
             if (target == ModifierTarget.EntityDamageDealt)
             {
                 y += Spacing;
@@ -140,14 +152,42 @@ public sealed class StatModifierDefinitionPropertyDrawer : PropertyDrawer
             var index = System.Array.IndexOf(targets, (ModifierTarget)value);
             selected = targets[EditorGUI.Popup(rect, displayName, System.Math.Max(0, index), labels)];
         }
+        else if (typeof(T) == typeof(StatId))
+        {
+            var stats = (StatId[])System.Enum.GetValues(typeof(StatId));
+            var labels = System.Array.ConvertAll(stats, stat => stat == StatId.DamageOverTimeDealt
+                ? "DOT Dealt" : ObjectNames.NicifyVariableName(stat.ToString()));
+            var index = System.Array.IndexOf(stats, (StatId)value);
+            selected = stats[EditorGUI.Popup(rect, displayName, System.Math.Max(0, index), labels)];
+        }
+        else if (typeof(T) == typeof(DamageFamily) &&
+                 PassiveDrawerFields.EnumValue<ModifierTarget>(property, "Target") == ModifierTarget.FamilyDamageDealt)
+        {
+            var families = ((DamageFamily[])System.Enum.GetValues(typeof(DamageFamily)))
+                .Where(family => family != DamageFamily.DamageOverTime).ToArray();
+            var labels = System.Array.ConvertAll(families, family => ObjectNames.NicifyVariableName(family.ToString()));
+            var index = System.Array.IndexOf(families, (DamageFamily)value);
+            selected = families[EditorGUI.Popup(rect, displayName, System.Math.Max(0, index), labels)];
+        }
+        else if (typeof(T) == typeof(DotType))
+        {
+            var types = (DotType[])System.Enum.GetValues(typeof(DotType));
+            var labels = System.Array.ConvertAll(types, StandardDotRules.Name);
+            var index = System.Array.IndexOf(types, (DotType)value);
+            selected = types[EditorGUI.Popup(rect, displayName, System.Math.Max(0, index), labels)];
+        }
         else selected = EditorGUI.EnumPopup(rect, displayName, (T)System.Enum.ToObject(typeof(T), value));
         if (EditorGUI.EndChangeCheck())
-        {
-            var selectedValue = System.Convert.ToInt32(selected);
-            if (fallbackProperty != null) fallbackProperty.intValue = selectedValue;
-            else if (enumProperty != null) enumProperty.intValue = selectedValue;
-        }
+            WriteEnum(property, enumName, fallbackName, System.Convert.ToInt32(selected));
         y += EditorGUIUtility.singleLineHeight;
+    }
+
+    private static void WriteEnum(SerializedProperty property, string name, string mirrorName, int value)
+    {
+        var mirror = property.FindPropertyRelative(mirrorName);
+        var field = property.FindPropertyRelative(name);
+        if (mirror != null) mirror.intValue = value;
+        if (field != null) field.intValue = value;
     }
 }
 
@@ -330,6 +370,17 @@ internal static class EffectDrawerFields
         }
         return fields.ToArray();
     }
+}
+
+[CustomPropertyDrawer(typeof(PeriodicDamageDefinition))]
+public sealed class PeriodicDamageDefinitionPropertyDrawer : PropertyDrawer
+{
+    private static readonly string[] Fields = { "Family", "Element", "Timing", "Scaling", "CoefficientBp", "FixedAmount", "ConsumeOnTrigger" };
+    public override float GetPropertyHeight(SerializedProperty property, GUIContent label) =>
+        PassiveDrawerFields.Height(property, label, Fields);
+
+    public override void OnGUI(Rect position, SerializedProperty property, GUIContent label) =>
+        PassiveDrawerFields.Draw(position, property, label, Fields);
 }
 
 [CustomPropertyDrawer(typeof(DamageEffectRecipe))]
@@ -689,6 +740,26 @@ internal static class PassiveDrawerFields
 {
     private const float Spacing = 2f;
 
+    private static void DrawDamageFamily(Rect position, SerializedProperty family, SerializedProperty dotType)
+    {
+        var options = System.Enum.GetValues(typeof(DamageFamily)).Cast<DamageFamily>()
+            .Where(value => value != DamageFamily.DamageOverTime)
+            .Select(value => (Family: value, Type: DotType.None)).ToList();
+        options.AddRange(System.Enum.GetValues(typeof(DotType)).Cast<DotType>().Where(type => type != DotType.None)
+            .Select(type => (Family: DamageFamily.DamageOverTime, Type: type)));
+        var currentFamily = (DamageFamily)family.intValue;
+        var current = (currentFamily, currentFamily == DamageFamily.DamageOverTime ? (DotType)dotType.intValue : DotType.None);
+        if (!options.Contains(current)) options.Add(current);
+        var labels = options.Select(value => value.Family == DamageFamily.DamageOverTime
+            ? value.Type == DotType.None ? "DOT (choose a type)" : "DOT · " + StandardDotRules.Name(value.Type)
+            : ObjectNames.NicifyVariableName(value.Family.ToString())).ToArray();
+        var index = options.IndexOf(current);
+        var selected = options[EditorGUI.Popup(position, "Damage Family", index, labels)];
+        if (selected == current || selected.Family == DamageFamily.DamageOverTime && selected.Type == DotType.None) return;
+        family.intValue = (int)selected.Family;
+        dotType.intValue = (int)selected.Type;
+    }
+
     public static T EnumValue<T>(SerializedProperty property, string name) where T : struct
     {
         var mirror = property?.FindPropertyRelative("Serialized" + name);
@@ -739,7 +810,9 @@ internal static class PassiveDrawerFields
                 y += Spacing;
                 var childHeight = EditorGUI.GetPropertyHeight(child, true);
                 var childRect = new Rect(position.x, y, position.width, childHeight);
-                if (name == "StatusApplyChanceBp" || name == "ProcChanceBp" || name == "ApplyChanceBp")
+                if (name == "Family" && property.FindPropertyRelative("DotType") is SerializedProperty dotType)
+                    DrawDamageFamily(childRect, child, dotType);
+                else if (name == "StatusApplyChanceBp" || name == "ProcChanceBp" || name == "ApplyChanceBp")
                 {
                     var percent = child.intValue / 100f;
                     EditorGUI.BeginChangeCheck();

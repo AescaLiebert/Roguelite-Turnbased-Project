@@ -40,9 +40,11 @@ namespace FightingAllstar.Core.Combat
         public List<AbilityVariantState> AbilityVariants = new List<AbilityVariantState>();
         public List<PassiveStatContribution> PassiveContributions = new List<PassiveStatContribution>();
 
-        public FighterState Clone()
+        public FighterState Clone() => Clone(shareDefinition: false);
+
+        internal FighterState Clone(bool shareDefinition)
         {
-            var copy = new FighterState { Id = Id, Side = Side, Definition = Definition?.Clone(), TeamIndex = TeamIndex,
+            var copy = new FighterState { Id = Id, Side = Side, Definition = shareDefinition ? Definition : Definition?.Clone(), TeamIndex = TeamIndex,
             FormationSlot = FormationSlot, IsReserve = IsReserve, IsAlive = IsAlive, Health = Health, Shield = Shield,
             PowerGauge = PowerGauge, PowerGaugeRemainderBp = PowerGaugeRemainderBp,
             PowerGaugeDisabled = PowerGaugeDisabled, CannotDie = CannotDie,
@@ -56,6 +58,26 @@ namespace FightingAllstar.Core.Combat
             return copy;
         }
         public StatBlock Stats => Definition.BaseStats;
+
+        public bool HasTrait(string traitId)
+        {
+            if (Definition == null || string.IsNullOrWhiteSpace(traitId)) return false;
+            var id = traitId.Trim();
+            if (!id.StartsWith("trait.", StringComparison.OrdinalIgnoreCase)) id = "trait." + id;
+            if (Definition.TraitIds?.Exists(trait => string.Equals(trait, id, StringComparison.OrdinalIgnoreCase)) == true)
+                return true;
+            if (Definition.Passive?.BattleTraitGrants == null) return false;
+            foreach (var grant in Definition.Passive.BattleTraitGrants)
+            {
+                if (string.IsNullOrWhiteSpace(grant)) continue;
+                var rule = grant.Trim();
+                if (string.Equals(rule, id, StringComparison.OrdinalIgnoreCase)) return true;
+                if (rule.EndsWith(".*", StringComparison.Ordinal) && id.Length >= rule.Length &&
+                    string.Compare(id, 0, rule, 0, rule.Length - 1, StringComparison.OrdinalIgnoreCase) == 0)
+                    return true;
+            }
+            return false;
+        }
     }
 
     [Serializable]
@@ -83,14 +105,17 @@ namespace FightingAllstar.Core.Combat
         public long NextCardSequence;
         public int HandCapacity;
         public bool TrainingDeck;
+        public bool DeployReserveAfterDefeat;
         public List<FighterState> Fighters = new List<FighterState>();
         public List<CardState> Hand = new List<CardState>();
 
-        public BattleTeamState Clone()
+        public BattleTeamState Clone() => Clone(shareDefinitions: false);
+
+        internal BattleTeamState Clone(bool shareDefinitions)
         {
             var copy = new BattleTeamState { Side = Side, NextCardSequence = NextCardSequence, HandCapacity = HandCapacity, TrainingDeck = TrainingDeck,
-                ElementalReactionsEnabled = ElementalReactionsEnabled };
-            foreach (var f in Fighters) copy.Fighters.Add(f.Clone());
+                ElementalReactionsEnabled = ElementalReactionsEnabled, DeployReserveAfterDefeat = DeployReserveAfterDefeat };
+            foreach (var f in Fighters) copy.Fighters.Add(f.Clone(shareDefinitions));
             foreach (var c in Hand) copy.Hand.Add(c.Clone());
             return copy;
         }
@@ -124,6 +149,8 @@ namespace FightingAllstar.Core.Combat
         public bool IsTraining;
         public BattleModeMask Mode = BattleModeMask.PvE;
         public long PassiveEventSequence;
+        [NonSerialized, Newtonsoft.Json.JsonIgnore]
+        internal string ForecastStatusPrefix;
         public bool CapturePassiveTrace;
         public List<PassiveRuleTrace> PassiveTrace = new List<PassiveRuleTrace>();
         public BattleTeamState Player = new BattleTeamState { Side = TeamSide.Player };
@@ -145,13 +172,17 @@ namespace FightingAllstar.Core.Combat
         public List<string> ReactionBarrierReceipts = new List<string>();
         public List<string> PassiveDamageReactionReceipts = new List<string>();
 
-        public BattleState Clone()
+        public BattleState Clone() => Clone(shareDefinitions: false);
+
+        // Simulations own a detached observation and reuse its authored definitions.
+        internal BattleState Clone(bool shareDefinitions)
         {
             var copy = new BattleState { ElementalSchemaVersion = ElementalSchemaVersion, ElementalRules = ElementalRules?.Clone(),
                 MatchId = MatchId, Revision = Revision, TurnNumber = TurnNumber, CompletedTurnCount = CompletedTurnCount,
                 ActingSide = ActingSide, Phase = Phase, ActionBudget = ActionBudget, Execution = Execution?.Clone(), Winner = Winner, IsDraw = IsDraw,
                 Mode = Mode, IsTraining = IsTraining, PassiveEventSequence = PassiveEventSequence, CapturePassiveTrace = CapturePassiveTrace,
-                Player = Player.Clone(), Opponent = Opponent.Clone(), RngState = RngState, RngDrawCount = RngDrawCount,
+                ForecastStatusPrefix = ForecastStatusPrefix,
+                Player = Player.Clone(shareDefinitions), Opponent = Opponent.Clone(shareDefinitions), RngState = RngState, RngDrawCount = RngDrawCount,
                 CardRngState = CardRngState, CardRngDrawCount = CardRngDrawCount,
                 EntitySequence = EntitySequence, EntityTurnOccurrence = EntityTurnOccurrence };
             if (Entities != null) foreach (var entity in Entities) if (entity != null) copy.Entities.Add(entity.Clone());
@@ -214,8 +245,24 @@ namespace FightingAllstar.Core.Combat
     public enum EffectOrigin { Unspecified, Skill, SkillGrantedStatus, CharacterPassive }
 
     [Serializable]
+    public sealed class ReflectionDamageContribution
+    {
+        public string SourceId;
+        public int Amount;
+        public int FormulaDamage;
+        public int HealthLost;
+        public int ShieldLost;
+        public int ConstructAbsorbed;
+
+        public ReflectionDamageContribution Clone() => (ReflectionDamageContribution)MemberwiseClone();
+    }
+
+    [Serializable]
     public sealed class BattleEvent
     {
+        public bool ResolvedInDraft;
+        // Set on adjacency merges caused by consuming the played card.
+        public string HandRealignActionId;
         public bool WasDamageImmune;
         // Stable contact identity; final-impact packets share the last HitStarted event ID.
         public long ImpactBatchId;
@@ -238,12 +285,15 @@ namespace FightingAllstar.Core.Combat
         public int EntityAbsorbedAmount;
         public int EntityRemainingDuration;
         public ElementId DamageElement;
+        public DotType DotType;
         public ElementId TriggerElement;
         public bool ReactionOutputBlocked;
         public bool ElementalReactionStatusApplied;
         public bool ElementalReactionStatusAlreadyActive;
         public ElementalReactionId ElementalReaction;
         public ElementalDamageOrigin DamageOrigin;
+        [Newtonsoft.Json.JsonProperty(NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        public List<ReflectionDamageContribution> ReflectionContributions;
         public long ParentEventId;
         public List<string> ConsumedStatusInstanceIds = new List<string>();
         public int HitIndex;
@@ -288,12 +338,14 @@ namespace FightingAllstar.Core.Combat
         public AttributeAffinity Affinity;
         public int ShieldLost;
         public int HealthLost;
+        public int HealthRestored;
         public int EffectiveMaxHealth;
         public List<PassiveStatContribution> PassiveContributions = new List<PassiveStatContribution>();
         public BattleEvent Clone()
         {
             var copy = (BattleEvent)MemberwiseClone();
             copy.Entity = Entity?.Clone();
+            copy.ReflectionContributions = ReflectionContributions?.ConvertAll(contribution => contribution.Clone());
             copy.ConsumedStatusInstanceIds = ConsumedStatusInstanceIds == null ? new List<string>() : new List<string>(ConsumedStatusInstanceIds);
             copy.StatusesAfter = StatusesAfter?.ConvertAll(status => status.Clone());
             copy.ElementStatusesAfter = ElementStatusesAfter?.ConvertAll(status => status.Clone());

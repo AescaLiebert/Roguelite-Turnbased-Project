@@ -4,6 +4,9 @@ namespace FightingAllstar.Core.Content
 {
     public static class GenshinStatusRecipes
     {
+        public const string CrystallizeRecipeId = "status.reaction.crystallize";
+        public const string GlacialWaltzRecipeId = "status.buff.glacial-waltz";
+
         public static List<StatusRecipeDefinition> CreateKitStatuses() => new List<StatusRecipeDefinition> {
             new StatusRecipeDefinition { Id = "status.debuff.conductive", NameKey = "Conductive", Polarity = StatusPolarity.Debuff,
                 Color = StatusColor.Grey, Behavior = StatusBehavior.Stat, DurationClock = StatusDurationClock.Permanent,
@@ -14,7 +17,7 @@ namespace FightingAllstar.Core.Content
                 Behavior = StatusBehavior.Triggered, DefaultDuration = 1, Stacking = StatusStackingPolicy.ReplaceAlways,
                 NaturalExpiryAttack = new TriggeredElementalAttackDefinition { Element = ElementId.Pyro, AttackCoefficientBp = 15000,
                     Explosion = true, StatusRecipeId = "status.debuff.ignite", StatusDuration = 4 } },
-            new StatusRecipeDefinition { Id = "status.buff.glacial-waltz", NameKey = "Glacial Waltz", Polarity = StatusPolarity.Buff,
+            new StatusRecipeDefinition { Id = GlacialWaltzRecipeId, NameKey = "Glacial Waltz", Polarity = StatusPolarity.Buff,
                 Behavior = StatusBehavior.Triggered, DefaultDuration = 2, Stacking = StatusStackingPolicy.RefreshDuration,
                 SourceOnlyDamageReductionBp = 3000, SkipApplyingTurnEnd = true,
                 Retaliation = new TriggeredElementalAttackDefinition { Element = ElementId.Cryo, ReceivedDamageCoefficientBp = 1500,
@@ -33,9 +36,10 @@ namespace FightingAllstar.Core.Content
             new StatusRecipeDefinition { Id = "status.debuff.freeze", NameKey = "Freeze", Polarity = StatusPolarity.Debuff,
                 Behavior = StatusBehavior.Disable | StatusBehavior.PreventsRecovery, DisableMask = CardCategoryMask.AllCards, DefaultDuration = 1,
                 Stacking = StatusStackingPolicy.RefreshDuration, Tags = new List<string> { "status.freeze", "status.disable" } },
-            new StatusRecipeDefinition { Id = "status.reaction.crystallize", NameKey = "Crystallize", Polarity = StatusPolarity.Neutral,
+            new StatusRecipeDefinition { Id = CrystallizeRecipeId, NameKey = "Crystallize", Polarity = StatusPolarity.Neutral,
                 Color = StatusColor.Grey,
-                Behavior = StatusBehavior.Barrier, DefaultDuration = 2, Stacking = StatusStackingPolicy.RefreshDuration,
+                Behavior = StatusBehavior.Barrier, DurationClock = StatusDurationClock.TargetTurnStart,
+                DefaultDuration = 2, Stacking = StatusStackingPolicy.RefreshDuration,
                 BarrierCoefficientBp = 3000, BarrierSourceStat = BarrierSourceStat.ResolvedDamage,
                 BarrierMaxHealthCapBp = 10000, BarrierAmountPolicy = BarrierAmountPolicy.Accumulate,
                 BarrierDurationPolicy = BarrierDurationPolicy.Refresh }
