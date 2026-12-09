@@ -31,6 +31,7 @@ internal static partial class BattlePlaybackChecks
         if (args.Contains("--skill-effects")) { SkillEffectOwnershipChecks(); return; }
         if (args.Contains("--tactical-ai")) { EnemyAiPlannerTacticalChecks(); TacticalEnemyAiChecks(); Console.WriteLine("PASS: " + _assertions + " tactical AI assertions."); return; }
         if (args.Contains("--deck-feedback")) { DeckFeedbackQueueChecks(); Console.WriteLine("PASS: " + _assertions + " deck feedback assertions."); return; }
+        if (args.Contains("--fizzle-bypass")) { FizzledGaugeAndCleanseBypassChecks(); Console.WriteLine("PASS: " + _assertions + " fizzle & cleanse bypass assertions."); return; }
         if (args.Contains("--elemental-ai")) { ElementalAiChecks(); ElementalAcceptanceChecks(); EnemyAiPlannerTacticalChecks(); Console.WriteLine("PASS: " + _assertions + " total G–H and existing tactical AI assertions."); return; }
         if (args.Contains("--elemental")) { ElementalSliceChecks(); ElementalExpansionChecks(); GenshinKitChecks(); return; }
         if (args.Contains("--standard-dot")) { YuriUltShockTriggeringDamageChecks(); ElementalExpansionChecks(); Console.WriteLine("PASS: centralized DOT regression checks."); return; }

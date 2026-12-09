@@ -1,0 +1,29 @@
+{
+    "FightingAllstarTeamPolicy": {
+        "checkpoints": [
+            {
+                "steps": 16908,
+                "file_path": "results\\fa_wip_launch_20261209_143419\\FightingAllstarTeamPolicy\\FightingAllstarTeamPolicy-16908.onnx",
+                "reward": -0.043400008231401443,
+                "creation_time": 1796802036.9648354,
+                "auxillary_file_paths": [
+                    "results\\fa_wip_launch_20261209_143419\\FightingAllstarTeamPolicy\\FightingAllstarTeamPolicy-16908.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 16908,
+            "file_path": "results\\fa_wip_launch_20261209_143419\\FightingAllstarTeamPolicy.onnx",
+            "reward": -0.043400008231401443,
+            "creation_time": 1796802036.9648354,
+            "auxillary_file_paths": [
+                "results\\fa_wip_launch_20261209_143419\\FightingAllstarTeamPolicy\\FightingAllstarTeamPolicy-16908.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "1.2.0.dev0",
+        "torch_version": "2.2.2+cu121"
+    }
+}

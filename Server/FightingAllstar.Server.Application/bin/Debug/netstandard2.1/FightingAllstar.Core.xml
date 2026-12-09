@@ -4,6 +4,12 @@
         <name>FightingAllstar.Core</name>
     </assembly>
     <members>
+        <member name="T:FightingAllstar.Core.Combat.AbilityVariantSystem">
+            <summary>Variant readiness changes presentation metadata, never a card's stable identity or rank.</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Combat.AbilityVariantSystem.ResolveAuthored(FightingAllstar.Core.Content.SkillDefinition,System.Int32,System.Int32,System.Int32,System.String)">
+            <summary>Pure authored-configuration preview. Readiness/resources are battle state and deliberately excluded.</summary>
+        </member>
         <member name="T:FightingAllstar.Core.Combat.AI.BattleSituation">
             <summary>Immutable snapshot of the battlefield from the AI's perspective.</summary>
         </member>
@@ -38,6 +44,16 @@
             a blended set of weights that reflect the team's natural playstyle.
             </summary>
         </member>
+        <member name="M:FightingAllstar.Core.Combat.AI.AiPersonalityProfile.ForFastTraining(FightingAllstar.Core.Combat.BattleTeamState)">
+            <summary>
+            Real Dungeon / Training Lab EnemyAiPlanner with a tight search budget for fast ML-Agents sparring
+            and symmetric both-side team benchmarking. Preserves full team-derived weights, elemental combos,
+            stance cancels, cleanse/heal ordering, and card merge evaluation.
+            </summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Combat.AI.AiPlanningObservation">
+            <summary>Detached planning inputs and public facts from resolved actions.</summary>
+        </member>
         <member name="T:FightingAllstar.Core.Combat.AI.AllyTargetEvaluator">
             <summary>
             Specialized tactical decision evaluator for single-target ally buffs and heals.
@@ -68,13 +84,8 @@
             with iterative beam search to populate full action budgets.
             </summary>
         </member>
-        <member name="T:FightingAllstar.Core.Combat.AI.EnemyAiPlanner">
-            <summary>
-            Master Enemy AI Planner.
-            Orchestrates situation assessment, strategic candidate generation, utility scoring,
-            simulation validation, and optimal plan selection.
-            Replaces the naive 1-card LegalAi with full tactical team play.
-            </summary>
+        <member name="T:FightingAllstar.Core.Combat.AI.ElementalPlanEvaluator">
+            <summary>Expected public outcomes, not prediction of the encounter's future rolls.</summary>
         </member>
         <member name="T:FightingAllstar.Core.Combat.AI.MergeScanner">
             <summary>
@@ -95,17 +106,47 @@
             taunts/statuses are respected, and hand updates match simulation.
             </summary>
         </member>
+        <member name="T:FightingAllstar.Core.Combat.AI.TacticalAdaptation">
+            <summary>Battle-local corrections from comparable resolved contacts.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Combat.AI.TacticalOutcomeEvaluator">
+            <summary>Measures resolved outcomes from a single side's observation, in fighter-health units.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Combat.AI.TacticalKitInference">
+            <summary>Recognizes offensive, support, control and elemental capabilities from typed skills and passives.</summary>
+        </member>
         <member name="T:FightingAllstar.Core.Combat.AI.UtilityScorer">
             <summary>
             Phase 3: Evaluates candidate turn plans across 11 utility dimensions using
             the team's personality profile weights.
             </summary>
         </member>
+        <member name="T:FightingAllstar.Core.Combat.AttackCommandSystem">
+            <summary>Changes only a local hit calculation. No statuses, persistent stats, extra packets or passive activations.</summary>
+        </member>
         <member name="T:FightingAllstar.Core.Combat.AttackEffectSystem">
             <summary>Builds a local damage-calculation view for source-backed attack keywords.</summary>
         </member>
         <member name="M:FightingAllstar.Core.Combat.BattleEngine.ExecutePassiveOperation(FightingAllstar.Core.Combat.BattleState,FightingAllstar.Core.Combat.FighterState,FightingAllstar.Core.Combat.CardEffectContext,FightingAllstar.Core.Content.CardEffectOperationDefinition,System.String,System.String)">
             <summary>Resolves supported effect operations emitted by passive reactions against their authored targets.</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Combat.BattleEngine.SourceStackCoefficient(FightingAllstar.Core.Combat.FighterState,FightingAllstar.Core.Content.EffectDefinition,FightingAllstar.Core.Combat.BattleEngine.ActionResolutionContext)">
+            <summary>Generic owner-layer damage scaling; no character identity is required by the engine.</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Combat.BattleEngine.ResolveActionReactionBarriers(FightingAllstar.Core.Combat.BattleState,System.String)">
+            <summary>Commit one reaction barrier per source and action after every owned damage packet has resolved.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Combat.BattleEntitySystem">
+            <summary>Owns entity identity and lifetime links; damage allocation is a separate capability.</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Combat.BattleEntitySystem.Absorb(FightingAllstar.Core.Combat.BattleState,FightingAllstar.Core.Combat.FighterState,FightingAllstar.Core.Combat.FighterState,System.Int32,System.String,System.Nullable{System.Int32})">
+            <summary>Consumes shared pools once, after formula resolution and before personal barriers.</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Combat.BattleEntitySystem.ValidateSnapshot(FightingAllstar.Core.Combat.BattleState)">
+            <summary>Reject malformed persisted links without inventing objects from historical status names.</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Combat.BattleEntitySystem.SuppressUnavailableAuras(FightingAllstar.Core.Combat.BattleState)">
+            <summary>Pending zero-HP owners stop supplying entity auras without finalizing their defeat.</summary>
         </member>
         <member name="T:FightingAllstar.Core.Combat.BattleEntropy">
             <summary>Creates unpredictable seeds for battle-local random streams.</summary>
@@ -119,32 +160,101 @@
         <member name="T:FightingAllstar.Core.Combat.CardEffectContext">
             <summary>Facts available to card and passive conditions. It contains IDs and resolved outcomes, never presentation state.</summary>
         </member>
+        <member name="F:FightingAllstar.Core.Combat.CardEffectContext.ActionTarget">
+            <summary>Original attack target, retained when a sequence operation applies to another recipient.</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Combat.CardEffectContext.ActionCritChanceBp">
+            <summary>Owner Crit Chance used for the critical hit that unlocked this sequence, before target resistance.</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Combat.CardEffectContext.ActionHitAttributeAdvantage">
+            <summary>The primary attack landed positive damage against an advantage target in this action.</summary>
+        </member>
         <member name="T:FightingAllstar.Core.Combat.CardEffectSystem">
             <summary>Resolves ordered recipe operations and ownership-aware conditions without mutating battle state.</summary>
         </member>
-        <member name="T:FightingAllstar.Core.Combat.PassiveFact">
-            <summary>Committed facts, not presentation/animation callbacks. Only supported facts are exposed.</summary>
+        <member name="M:FightingAllstar.Core.Combat.CardRules.ApplySharedSkillSettings(FightingAllstar.Core.Content.SkillDefinition)">
+            <summary>Normalizes every rank to the skill-root target and damage animation.</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Combat.CardRules.ApplySharedDamageSettings(FightingAllstar.Core.Content.EffectDefinition,FightingAllstar.Core.Content.EffectTargetScope,FightingAllstar.Core.Content.DamageAttackDefinition)">
+            <summary>Applies card-root targeting and optional shared choreography to each top-level damage action.</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Combat.CardTargetingSystem.GetActiveTaunter(FightingAllstar.Core.Combat.BattleTeamState)">
+            <summary>The most recently applied living, active taunt wins until it is removed.</summary>
         </member>
         <member name="M:FightingAllstar.Core.Combat.CharacterPassiveRuntime.ApplyBeforeDamageReactions(FightingAllstar.Core.Combat.BattleState,FightingAllstar.Core.Combat.FighterState,FightingAllstar.Core.Combat.FighterState,FightingAllstar.Core.Content.DamageFamily,FightingAllstar.Core.Combat.CardState,FightingAllstar.Core.Combat.AttackEffectCalculation)">
             <summary>Applies Before Damage reaction commands to the local hit calculation.</summary>
         </member>
         <member name="M:FightingAllstar.Core.Combat.CharacterPassiveRuntime.Refresh(FightingAllstar.Core.Combat.BattleState,System.Collections.Generic.ISet{System.String},System.Collections.Generic.IReadOnlyDictionary{System.String,System.Int32})">
-            <summary>Rebuild derived contributions after authoritative mutations. Never adds/removes real statuses.</summary>
+            <summary>Reconcile stance links, then rebuild derived contributions after authoritative mutations.</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Combat.CharacterPassiveRuntime.ResolveActionDamageReactions(FightingAllstar.Core.Combat.BattleState,System.String)">
+            <summary>Evaluate attack facts against the statuses left by this action, with any-hit crit/block facts.</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Combat.CharacterPassiveRuntime.ResolveAfterActionDamageReactions(FightingAllstar.Core.Combat.BattleState,System.String)">
+            <summary>Resolve completed-action damage totals. RootActionTarget limits count each qualifying enemy once.</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Combat.CharacterPassiveRuntime.ResolveFinalHitDamageReactions(FightingAllstar.Core.Combat.BattleState,System.String)">
+            <summary>Resolve final-hit reactions while the attack is still in its damage presentation window.</summary>
         </member>
         <member name="M:FightingAllstar.Core.Combat.CharacterPassiveRuntime.ChangePowerGauge(FightingAllstar.Core.Combat.BattleState,FightingAllstar.Core.Combat.FighterState,FightingAllstar.Core.Combat.FighterState,System.Int32,System.String,System.Boolean,System.Boolean)">
             <summary>Single gateway for effect-driven gauge changes. Positive passive refunds cannot be mistaken for card drains.</summary>
         </member>
+        <member name="M:FightingAllstar.Core.Combat.CharacterPassiveRuntime.NotifyPowerGaugeChanged(FightingAllstar.Core.Combat.BattleState,FightingAllstar.Core.Combat.FighterState,FightingAllstar.Core.Combat.FighterState,System.Int32,System.Int32,System.String,System.Boolean,System.Boolean,System.String)">
+            <summary>Publishes a gauge change that was already applied by the card/gauge rules layer.</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Combat.CharacterPassiveRuntime.EmitInterceptFact(FightingAllstar.Core.Combat.BattleState,FightingAllstar.Core.Combat.PassiveFact)">
+            <summary>Interception is synchronous; facts emitted by its commands retain the root queue and budget.</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Combat.CharacterPassiveRuntime.BeginRootResolution(FightingAllstar.Core.Combat.BattleState,System.String)">
+            <summary>All effects and nested facts inside the lease share one deterministic budget.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Combat.PassiveFact">
+            <summary>Committed facts, not presentation/animation callbacks. Only supported facts are exposed.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Combat.CombatPolicySystem">
+            <summary>One interception pipeline for card, generated, periodic and reflected contacts.</summary>
+        </member>
         <member name="M:FightingAllstar.Core.Combat.DamageResolver.Resolve(FightingAllstar.Core.Content.DamagePacket,FightingAllstar.Core.Content.StatBlock,FightingAllstar.Core.Content.StatBlock,System.Int32,System.Int32,System.Int32,System.Int32,System.Boolean)">
             <summary>Uses exact basis-point fractions and floors once, after all calculation stages.</summary>
         </member>
+        <member name="M:FightingAllstar.Core.Combat.DamageResolver.Allocate(FightingAllstar.Core.Content.DamageResult,FightingAllstar.Core.Content.DamagePolicy,System.Int32,System.Int32)">
+            <summary>Allocates the already rounded contact; never repeats formula stages or random rolls.</summary>
+        </member>
         <member name="T:FightingAllstar.Core.Combat.DeterministicRandom">
             <summary>Versioned xorshift64* stream. A stream is copied with state and draw count for replay.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Combat.ElementalForecast">
+            <summary>Bounded symbolic preview. Inputs contain public fighters and the recipient's known cards only; no RNG or authority snapshot.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Combat.ElementalReactionRules">
+            <summary>Pure selection shared with future public forecasts; never mutates statuses or consumes RNG.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Combat.ElementStatusContainer">
+            <summary>Neutral reaction auras. Unique per element; repeated contacts never refresh the clock.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Combat.HitReactionRules">
+            <summary>Authoritative visual facts, independent of the presentation's current stance aura.</summary>
         </member>
         <member name="T:FightingAllstar.Core.Combat.IBattleSession">
             <summary>Transport boundary shared by disposable local practice and future remote sessions.</summary>
         </member>
         <member name="T:FightingAllstar.Core.Combat.LocalBattleSession">
             <summary>Development-only authority host. It is intentionally not an economy or run-reward service.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Combat.ImpactPresentationRules">
+            <summary>Presentation grouping only; authoritative event order stays intact.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Combat.PassiveExecutionException">
+            <summary>A bounded root failed. The caller must discard its working snapshot.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Combat.StatusContainer">
+            <summary>Owns all mutable status instances for one fighter.</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Combat.StatusContainer.ConsumeLayers(System.String,System.Int32,System.String,System.Boolean,FightingAllstar.Core.Content.StatusRemovalReason)">
+            <summary>Consume oldest matching layers. Insufficient exact requests never mutate any instance.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Combat.PassiveRuleTrace">
+            <summary>Optional observer record captured by the production dispatcher without RNG draws or battle events.</summary>
         </member>
         <member name="T:FightingAllstar.Core.Combat.TriggeredPassiveEffect">
             <summary>A passive effect queued from an explicit trigger; callers resolve it in returned order.</summary>
@@ -153,10 +263,98 @@
             <summary>Deterministic trigger matching shared by cards, statuses, turn windows, and passives.</summary>
         </member>
         <member name="T:FightingAllstar.Core.Combat.PlanDraft">
-            <summary>A disposable preview. Reset rebuilds from the captured authority snapshot and never advances RNG.</summary>
+            <summary>A disposable draft. Reset restores the captured battle and its random stream.</summary>
         </member>
-        <member name="T:FightingAllstar.Core.Combat.StatusContainer">
-            <summary>Owns all mutable status instances for one fighter.</summary>
+        <member name="M:FightingAllstar.Core.Combat.PowerGaugeRules.HighestActiveGauge(FightingAllstar.Core.Combat.BattleState)">
+            <summary>Current whole gauge points across both living, on-field teams; reserves do not contribute.</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Combat.StatusSnapshot.ResolvedDamage">
+            <summary>Final resolved damage summed by the granting operation, independently of HP/shield allocation.</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Combat.StatusSystem.RescaleCurrentHealthForMaxHealthChange(FightingAllstar.Core.Combat.FighterState,System.Int32)">
+            <summary>Keep a living fighter's current-HP percentage when effective MaxHP changes.</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Combat.StatusSystem.ClampCurrentHealthToEffectiveMax(FightingAllstar.Core.Combat.FighterState)">
+            <summary>Clamp current HP when damage or another non-MaxHP operation exceeds the effective maximum.</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Combat.StatusSystem.AccumulateCleansedFighters(FightingAllstar.Core.Combat.BattleTeamState,FightingAllstar.Core.Combat.CardState,System.String,System.Collections.Generic.HashSet{System.String})">
+            <summary>
+            Updates <paramref name="cleansedFighterIds"/> with allies cleansed by <paramref name="card"/>
+            if the card is executable (either unblocked now or unlocked by an earlier cleanse in the set).
+            </summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Combat.StatusSystem.WillCleanseUnlockCard(FightingAllstar.Core.Combat.CardState,FightingAllstar.Core.Combat.FighterState,System.Collections.Generic.ISet{System.String})">
+            <summary>
+            Returns true when <paramref name="card"/> is currently blocked by a disable status on
+            <paramref name="owner"/>, but cleansing <paramref name="owner"/> via an earlier queued action
+            in <paramref name="cleansedFighterIds"/> will unblock it before execution.
+            </summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Combat.StatusSystem.GetExplicitFamilyDamageDealtBp(FightingAllstar.Core.Combat.FighterState,FightingAllstar.Core.Content.DamageFamily)">
+            <summary>Explicit family bonuses only; global bonuses already present on Normal must not cross a second time.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Combat.TurnExecutionState">
+            <summary>A frozen turn queue shared by both sides. Card availability is checked at execution.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Combat.TurnLedger">
+            <summary>Queries authoritative committed inputs. Moving/merging a card is not using it; a fizzled card is not a play.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Content.CardTargetingRuleDefinition">
+            <summary>Ability-owned selection policy, evaluated before choosing a target and again at execution.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Content.AbilityVariantDefinition">
+            <summary>Alternate skill ranks selected from authoritative readiness at card resolution.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Content.ArtifactRules">
+            <summary>
+            Artifact identity, deterministic rolls, equipment and guaranteed enhancement.
+            Main and substat tables follow the authored artifact balance table; economy values remain starting values.
+            </summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Content.ArtifactRules.Generate(System.String,FightingAllstar.Core.Content.ArtifactRarity,System.Int32)">
+            <summary>Generates an artifact with a main stat from its slot's pool.</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Content.ArtifactRules.Normalize(FightingAllstar.Core.Run.ArtifactInstance)">
+            <summary>Migrates old rarity-only instances without changing their unique receipt identity.</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Content.ArtifactRules.TryMainStatRange(FightingAllstar.Core.Content.ArtifactSlot,FightingAllstar.Core.Content.StatId,System.Int32@,System.Int32@)">
+            <summary>Authored percentage endpoints in basis points; main stats have no quality or rarity multiplier.</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Content.ArtifactRules.SubstatBaseValue(FightingAllstar.Core.Content.ArtifactStatLine)">
+            <summary>Authored SSR base for one substat roll; zero means the exact identity is outside the pool.</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Content.ArtifactRules.SubstatRollValue(FightingAllstar.Core.Content.ArtifactStatLine,FightingAllstar.Core.Content.ArtifactRarity,System.Int32)">
+            <summary>Applies the supplied quality (70% to 100%) and rarity (one to five stars) to one authored roll.</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Content.ArtifactRules.TryEnhance(FightingAllstar.Core.Run.ItemInventory,FightingAllstar.Core.Content.ArtifactEnhancementPreview,FightingAllstar.Core.Run.ItemInventory@,FightingAllstar.Core.Content.ArtifactEnhancementPreview@,System.String@)">
+            <summary>Revalidates the reviewed roll and costs before consuming anything; previews cannot reroll an artifact.</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Content.ArtifactRules.ApplyStats(FightingAllstar.Core.Content.StatBlock,System.Collections.Generic.IEnumerable{FightingAllstar.Core.Run.ArtifactInstance})">
+            <summary>Percentage basic lines and both set thresholds add against the unequipped base stat.</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Content.ArtifactRules.ApplyConditionalStats(FightingAllstar.Core.Combat.FighterState,FightingAllstar.Core.Content.StatBlock)">
+            <summary>Evaluated after ordinary status modifiers so the threshold follows live max HP.</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Content.ArtifactRules.RepairLines(FightingAllstar.Core.Run.ArtifactInstance,System.Boolean)">
+            <summary>Migrates authored balance once, then repairs imported data without rerolling valid current-schema lines.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Content.AuthoredDescription">
+            <summary>Optional designer-owned text. Null retains the existing combat text generator.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Content.BattleEntityDefinition">
+            <summary>Authoritative battle-local object content. Presentation never supplies combat behavior.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Content.CharacterMainPhase">
+            <summary>Release stage assigned to a fighter. Numeric values align with legacy category IDs.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Content.CharacterSubPhase">
+            <summary>Sub-stage within a fighter's main release phase.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Content.CharacterStatGrowth">
+            <summary>Linear growth as a fraction of level-one stats, in basis points per level.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Content.CombatClassRules">
+            <summary>Starting weights: HP .2, ATK 1, DEF 1.5, secondary percentage points 100. Integer score units are tenths.</summary>
         </member>
         <member name="T:FightingAllstar.Core.Content.CombatTags">
             <summary>Stable vocabulary for status tags and effect keywords; values are content IDs, not display text.</summary>
@@ -164,41 +362,374 @@
         <member name="T:FightingAllstar.Core.Content.StatBlock">
             <summary>All ratios are stored as basis points. 10,000 basis points equals 100%.</summary>
         </member>
+        <member name="F:FightingAllstar.Core.Content.DamagePolicy.DamageReductionBp">
+            <summary>Normal-formula percentage reduction after variance, before elemental multipliers. 100 bp = 1%.</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Content.DamagePolicy.FinalReductionBp">
+            <summary>Normal-formula percentage reduction after all multipliers, before the final floor and damage cap.</summary>
+        </member>
         <member name="T:FightingAllstar.Core.Content.EffectOperationDefinition">
             <summary>Non-recursive effect payload shared by root effects and sequence steps.</summary>
+        </member>
+        <member name="P:FightingAllstar.Core.Content.EffectOperationDefinition.Command">
+            <summary>Ability-owned calculation command. Valid only in a BeforeDamage sequence step.</summary>
+        </member>
+        <member name="P:FightingAllstar.Core.Content.EffectOperationDefinition.DamageRecipe">
+            <summary>Optional packet payload for sequence damage; primary attacks keep their legacy fields.</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Content.EffectOperationDefinition.SourceStackRecipeId">
+            <summary>Snapshot the owner's layers at the first hit, after BeforeAction effects.</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Content.EffectOperationDefinition.SourceStackDamageBp">
+            <summary>Source-layer contribution to the coefficient multiplier, in basis points per layer.</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Content.EffectOperationDefinition.SourceStackDotScaleBp">
+            <summary>Zero leaves the per-stack coefficient unscaled; otherwise multiplies by explicit DOT Dealt.</summary>
+            <summary>Scales explicit DOT Dealt as an increase to the stack multiplier's 1.0 baseline.</summary>
         </member>
         <member name="F:FightingAllstar.Core.Content.EffectOperationDefinition.StatusApplyChanceBp">
             <summary>Authored status proc chance in basis points; 10000 is 100% and zero is 0%.</summary>
         </member>
+        <member name="F:FightingAllstar.Core.Content.EffectOperationDefinition.StatusApplyChanceBonusStat">
+            <summary>Adds a fraction of the effect owner's current stat to the authored status proc chance.</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Content.EffectDefinition.AttributeAdvantageDamageBonusBp">
+            <summary>Extra damage dealt when this card hits a target with attribute advantage, in basis points.</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Content.StatModifierDefinition.MissingHealthStepBp">
+            <summary>Zero is constant; otherwise Amount applies per this many basis points of the status owner's missing HP.</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Content.StatModifierDefinition.AdditiveSourceStat">
+            <summary>Optional flat amount derived from the status applier's stat snapshot.</summary>
+        </member>
         <member name="T:FightingAllstar.Core.Content.StatBundleRules">
             <summary>Defines which stats a bundle modifier affects and the operation used for each member.</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Content.SkillDefinition.DamageAnimation">
+            <summary>Shared hit choreography and damage target for every rank and damage step in this skill.</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Content.CharacterDefinition.HasUltimateCardSettings">
+            <summary>Shared card settings for the Ultimate C0–C5 progression.</summary>
         </member>
         <member name="T:FightingAllstar.Core.Content.ContentAuthoringValidator">
             <summary>Checks WIP authoring completeness without pretending that source prose is executable gameplay.</summary>
         </member>
+        <member name="T:FightingAllstar.Core.Content.CombatPolicyDefinition">
+            <summary>Declarative interception owned by a passive. Caps limit HP-directed loss per committed contact.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Content.DamageProfileDefinition">
+            <summary>Explicit damage semantics. A null profile preserves the legacy family behavior.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Content.CombatSupportDefinition">
+            <summary>Reusable combat capabilities; the resolver never switches on character identity.</summary>
+        </member>
         <member name="T:FightingAllstar.Core.Content.DamageAnimationTemplate">
             <summary>Reusable choreography presets. Hit count remains editable from 1 through 10.</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Content.StatusRecipeDefinition.BarrierCoefficientBp">
+            <summary>Shield granted when this Barrier status is applied, as a fraction of its selected source stat.</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Content.StatusRecipeDefinition.NormalizePolarity">
+            <summary>Preserves authored Neutral statuses and migrates legacy stance/healing buffs.</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Content.DamageEffectRecipe.AfterActionFollowUp">
+            <summary>Explicit delayed follow-up; excluded from the triggering action's Final Spread.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Content.ElementalApplicationDefinition">
+            <summary>Legacy serialized contact metadata. Only Element is used as a fallback; new content uses DamageElement.</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Content.ElementalReactionDefinition.AfterActionBarrier">
+            <summary>One barrier output after the action, scaled from its source's final resolved enemy damage.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Content.GenshinGeoKits">
+            <summary>Explicit authoring migration. Runtime combat executes the saved generic definitions.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Content.GenshinRazorKit">
+            <summary>Explicit authoring migration; combat executes the saved generic kit.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Content.GenshinStarterRoster">
+            <summary>Source kits plus explicitly generated level-one stats and lower-rank starting values.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Content.GenshinSummonKits">
+            <summary>Source-backed upgrades for the three pre-release summon kits; safe to apply repeatedly.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Content.HeihachiPassive">
+            <summary>Authoring migration; combat executes the saved generic passive.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Content.JinPassive">
+            <summary>Explicit authoring upgrade for Jin's once-per-battle turn-start gauge copy.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Content.KazuyaPassive">
+            <summary>Authoring migration; runtime behavior is owned by the generic saved passive.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Content.PassiveActionDefinition">
+            <summary>Compiled execution tree. Editor storage remains a flat stable-ID node table.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Content.PaulPhoenixKit">
+            <summary>Authoring migration. The saved generic passive owns all combat behavior.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Content.SkillEffectOwnershipMigration">
+            <summary>Explicit authoring migration. Never called by battle loading.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Content.SkillEffectValidator">
+            <summary>Context validation for canonical native skill/ultimate payloads.</summary>
         </member>
         <member name="T:FightingAllstar.Core.Content.SnapshotJson">
             <summary>Serializes plain combat snapshots, including recursive effect-condition trees.</summary>
         </member>
+        <member name="T:FightingAllstar.Core.Content.SpreadDefinition">
+            <summary>Local formation splash. Overlapping origins use the largest contribution per recipient.</summary>
+        </member>
         <member name="T:FightingAllstar.Core.Content.StandardCharacterPassives">
             <summary>Source-authored starter passives. Content mapping only; the resolver has no fighter-id branches.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Content.StandardDotRules">
+            <summary>Database-owned DOT coefficients shared by authored content, live statuses and old snapshots.</summary>
         </member>
         <member name="T:FightingAllstar.Core.Content.StandardEffectDatabase">
             <summary>Stable recipe IDs and source-backed defaults from the combat database.</summary>
         </member>
+        <member name="T:FightingAllstar.Core.Content.TargetQueryDefinition">
+            <summary>Bounded selection over logical battle slots. Bindings contain frozen IDs, never live object references.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Content.YamazakiUltimate">
+            <summary>Authoring helper; the ultimate's saved status owns both bonuses.</summary>
+        </member>
         <member name="T:FightingAllstar.Core.Economy.LocalEconomyService">
             <summary>Disposable offline economy simulation. It grants no online entitlement or trusted currency.</summary>
         </member>
+        <member name="T:FightingAllstar.Core.Meta.Rl.BattleEpisodeMetrics">
+            <summary>Final battle telemetry used to distinguish strong teams &amp; 4th-slot variants beyond binary W/L.</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Meta.Rl.BattleEpisodeMetrics.PlayerRemainingHpBp">
+            <summary>Player team remaining HP% in basis points (0..10000).</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Meta.Rl.BattleEpisodeMetrics.OpponentRemainingHpBp">
+            <summary>Opponent team remaining HP% in basis points (0..10000).</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Meta.Rl.BattleEpisodeMetrics.PlayerCleanWin">
+            <summary>True when Player won with all 4 fighters alive (0 ally KOs).</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Meta.Rl.BattleEpisodeMetrics.OpponentCleanWin">
+            <summary>True when Opponent won with all 4 fighters alive (0 ally KOs).</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Meta.Rl.BattleRlEnvironment">
+            <summary>
+            Pure headless step-by-step RL gym environment over FightingAllstar.Core.BattleEngine.
+            Every observation and legal action mask is derived exclusively from AiPlanningObservation,
+            guaranteeing zero leakage of opponent private hands or live RNG.
+            </summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Meta.Rl.BattleRlEnvironment.EncodeObservation">
+            <summary>Encodes the current detached AiPlanningObservation into a fixed-length normalized float vector.</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Meta.Rl.BattleRlEnvironment.GetActionMask">
+            <summary>Computes an exact legality mask over all 92 discrete actions using PlanDraft rules.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Meta.Rl.FastHeuristicBattlePolicy">
+            <summary>
+            High-speed (&lt; 1 ms/turn) tactical policy using the real BoardAnalyzer (stance cancels,
+            cleanse-before-heal, 5-PG ultimate denial, elemental contacts, ready ultimates, threat priority,
+            and rank-up play ordering) without heavy multi-branch battle-state cloning.
+            Designed for Unity ML-Agents main-thread sparring so 16+ parallel arenas never stall or time out.
+            </summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Meta.Rl.DungeonFastPlannerPolicy">
+            <summary>Full Dungeon EnemyAiPlanner with tight ForFastTraining budget (use in multi-core CLI / offline evaluation).</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Meta.Rl.RlActionBattlePolicy">
+            <summary>Adapts any discrete RL/ONNX policy (observation + legal mask -> flat action 0..91) into IBattlePolicy.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Meta.Rl.PairedTeamEvaluator">
+            <summary>
+            Runs mirrored paired-side headless matches over FightingAllstar.Core to compute
+            unbiased Win Rates and Elo ratings for a Phase/Sub-Phase candidate team pool.
+            </summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Meta.TeamCandidateGenerationConfig.TopActivePoolSize">
+            <summary>Number of top-power active fighters used to enumerate ceiling/SSR cores.</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Meta.TeamCandidateGenerationConfig.FourthSlotVariantsPerTopCore">
+            <summary>Number of top reserve specialists tested per top 3-active core for 4th-slot playoffs.</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Meta.TeamCandidateGenerationConfig.TopCoresForFourthSlotPlayoff">
+            <summary>How many top 3-active cores receive automatic 4th-slot playoff expansion.</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Meta.TeamCandidateGenerationConfig.PowerAndSynergyBudgetRatio">
+            <summary>Budget fraction reserved for power-ceiling + synergy + challenger cores before random coverage fill.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Meta.TeamCandidateGenerator">
+            <summary>
+            Rarity-, stat-, role-, passive-, and synergy-aware candidate team generator for META tierlist evaluation.
+            Guarantees high-rarity/power-ceiling teams (e.g., Full SSR with proper 4th-slot Reserve specialist),
+            pairs newly-unlocked phase characters with strong teammates, and supports 4th-slot playoff expansion.
+            </summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Meta.TeamCandidateGenerator.GenerateFourthSlotPlayoffVariants(System.String[],System.Collections.Generic.IReadOnlyList{FightingAllstar.Core.Content.CharacterDefinition},System.Collections.Generic.ISet{System.String},System.Int32)">
+            <summary>
+            Given a strong 3-active core, generates the highest-suitability 4th-slot Reserve variants
+            not already present in existingTeamKeys so top cores get tested with their optimal sub.
+            </summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Meta.TeamCandidateGenerator.TryMutateTeam(System.String[],System.Collections.Generic.IReadOnlyList{FightingAllstar.Core.Content.CharacterDefinition},System.Collections.Generic.ISet{System.String},System.Random)">
+            <summary>
+            Mutates one slot of a high-performing team with a strong compatible fighter to discover
+            upgraded meta compositions during iterative evolution.
+            </summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Meta.TeamMetaKeyRules">
+            <summary>Builds phase-isolated bucket keys and canonical 3-active + 1-reserve team keys.</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Meta.TeamMetaKeyRules.TryGetPreviousSubPhase(System.Int32,System.Int32,System.Int32@,System.Int32@)">
+            <summary>
+            Resolves the immediately preceding progression sub-phase:
+            (phase, sub > 0) -> (phase, sub - 1); (phase > 1, 0) -> (phase - 1, 4).
+            </summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Meta.TeamMetaKeyRules.ToSafeFileName(System.String)">
+            <summary>Converts a bucket key into a deterministic Windows/Android-safe filename (without extension).</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Meta.TeamMetaKeyRules.TryCanonicalizeTeam(System.Collections.Generic.IReadOnlyList{System.String},System.String@,System.String[]@)">
+            <summary>
+            Canonicalizes a complete 4-fighter team ([active0, active1, active2, reserve]).
+            Active order is sorted canonically while reserve remains distinct. Partial or duplicate teams return false.
+            </summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Meta.TeamMetaKeyRules.TryBuildActiveCoreKey(System.Collections.Generic.IReadOnlyList{System.String},System.String@)">
+            <summary>
+            Builds the canonical 3-active core key ("act:a,b,c"), ignoring the 4th Reserve slot.
+            Used to group sibling 4th-slot variants for playoffs and best-sub consolidation.
+            </summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Meta.TeamMetaRankingConfig.DrawCredit">
+            <summary>Weight given to draws in win-rate calculation (&lt; 0.5 discourages 40-turn stall comps).</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Meta.TeamMetaRankingConfig.EloLogisticScale">
+            <summary>Logistic Elo scale dividing (Elo - 1500) when normalizing Strength-of-Schedule into 0..1.</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Meta.TeamMetaRankingConfig.AiEloWeightBp">
+            <summary>AI strength blend weights (when dominance telemetry is recorded): Elo + WinRate + Dominance = 10000 bp.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Meta.TeamMetaRankingEngine">
+            <summary>
+            Computes strict Phase/Sub-Phase-isolated Team META Tierlist snapshots from
+            player usage samples and ML-Agents paired-side win-rate evaluations.
+            </summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Meta.TeamMetaRankingEngine.CreateSoftResetCarryover(FightingAllstar.Contracts.Meta.AiBucketEvaluationBatch,System.String,System.Int32,System.Double,System.Int32)">
+            <summary>
+            Soft-resets Top-K reigning champion teams from a previous sub-phase into the next sub-phase:
+            pulls Elo toward 1500 by eloRetention and caps prior match volume to maxSeedMatches so old teams
+            start as defending benchmarks yet naturally fall off if new-phase teams beat them.
+            Player Use Rate is NEVER carried over.
+            </summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Meta.TeamSuggestionQuery.SlottedFighterIds">
+            <summary>Length 0..4 array representing slots [Active0, Active1, Active2, Reserve]. Null/empty entries are ignored.</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Meta.TeamSuggestionQuery.DeduplicateSameFourRoster">
+            <summary>When true, keeps only the highest-ranked variant of any identical 4-character set (filtering out 4th-sub-slot swaps without deleting raw data).</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Meta.TeamSuggestionQuery.MaxVariantsPerActiveCore">
+            <summary>Maximum variants shown per unique 3-active core in unfiltered AllMeta view (0 = unlimited, 1 = show only the strongest 4th slot per 3-man core).</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Meta.TeamSuggestionQuery.MaxTeamsPerCharacter">
+            <summary>Maximum times any single character may appear in unfiltered AllMeta view (0 = unlimited). Filters out weaker redundant filler teams without deleting raw data.</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Meta.TeamSuggestionQuery.MaxFilteredResults">
+            <summary>Maximum matched teams returned when filtering by slotted characters (0 = unlimited). Eliminates low-tier clutter and UI lag.</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Meta.TeamSuggestionQuery.MaxAllMetaResults">
+            <summary>Maximum cards returned in unfiltered AllMeta view (0 = unlimited) to keep UI rendering instant.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Meta.TeamSuggestionFilter">
+            <summary>
+            Live in-memory filter over a Phase/Sub-Phase TeamMetaSnapshot.
+            Zero slotted characters (or AllMeta mode) yields the unfiltered Team META Tierlist.
+            Slotted characters filter the dataset while preserving the exact bucket rank order.
+            </summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Run.DungeonEnemyFactory">
+            <summary>Starting balance values. Enemy equipment and levels are frozen with the route.</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Run.DungeonEnemyFactory.RecommendedCombatClass(FightingAllstar.Core.Run.DungeonProfile,System.Collections.Generic.IReadOnlyList{FightingAllstar.Core.Content.CharacterDefinition},System.Int32)">
+            <summary>Conservative recommendation across several deterministic route samples, including bosses.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Run.DungeonDifficulty">
+            <summary>Five player-facing levels; percentages remain an internal, legacy-compatible enemy scaling value.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Run.DungeonRewards">
+            <summary>Starting reward values. Kept separate from route and combat RNG; inspections never roll rewards.</summary>
+        </member>
         <member name="T:FightingAllstar.Core.Run.DungeonRunEngine">
-            <summary>Deterministic local run state machine. A trusted service must own this state for online rewards.</summary>
+            <summary>Run progression and fighter history, independent of seeded route generation and battle entropy.</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Run.DungeonRunEngine.InspectNode(FightingAllstar.Core.Run.RunState,System.String)">
+            <summary>Read-only inspection of any platform, including locked, bypassed and completed nodes.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Run.DungeonStatBoost">
+            <summary>A generated, run-only stat reward. Never supplies randomness to a battle.</summary>
         </member>
         <member name="T:FightingAllstar.Core.Run.RunBattleBridge">
             <summary>Maps a frozen route encounter to the disposable shared battle engine and back to run HP.</summary>
         </member>
+        <member name="M:FightingAllstar.Core.Run.RunBattleBridge.CreateLocalBattle(FightingAllstar.Core.Run.EncounterProjection,FightingAllstar.Core.Combat.TeamSide,FightingAllstar.Core.Content.ElementalRuleSet)">
+            <summary>Production entry: fresh combat and card streams, with no dungeon seed input.</summary>
+        </member>
         <member name="T:FightingAllstar.Core.Run.EnemyFormationTemplate">
             <summary>A complete, authored enemy formation owned by one dungeon policy.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Studio.BattleLabSimulation">
+            <summary>Disposable in-memory setup over the production engine. No scenario persistence or economy writes.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Studio.BattleLabStatistics">
+            <summary>Totals from the battle's ordered event stream, keyed by runtime fighter ID.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Studio.PresentationTimeline">
+            <summary>Pure presentation clock. Committed event order and contact identities are immutable.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Studio.StudioAuthoringCatalog">
+            <summary>One allow-list for picker choices and compiler acceptance.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Studio.StudioBindingAnalysis">
+            <summary>Definite assignment over ordered actions. A loop or one branch cannot promise a value to later siblings.</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Studio.StudioDocumentService.Duplicate(FightingAllstar.Core.Studio.StudioDocument)">
+            <summary>Copies local identities while retaining external keyword, snippet, style, and imported source IDs.</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Studio.StudioDocumentService.TryMigrate(FightingAllstar.Core.Studio.StudioDocument,FightingAllstar.Core.Studio.StudioDocument@,System.Collections.Generic.List{FightingAllstar.Core.Studio.StudioDiagnostic}@)">
+            <summary>Version one upgrades add empty M3 tables while retaining its exact version-zero gameplay.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Studio.StudioActionNode">
+            <summary>Flat action storage. Modules are expanded only after references and budgets pass validation.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Studio.StudioCapabilities">
+            <summary>Authoring capabilities share the compiler's allow-list; imported legacy behavior remains frozen.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Studio.StudioPassiveEditing">
+            <summary>Semantic import and ownership operations, independent of Unity and view controls.</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Studio.StudioPassiveEditing.UpgradeFischlOzReaction(FightingAllstar.Core.Studio.StudioDocument)">
+            <summary>Repair the shipped Oz rule in old editor buffers as well as embedded authoring.</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Studio.StudioPassiveEditing.UpgradeClarkRalfAttack(FightingAllstar.Core.Studio.StudioDocument)">
+            <summary>Replace Clark's timed Attack Up workaround with a family-gated continuous modifier.</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Studio.StudioPassiveEditing.CanUpgradeLegacyLifecycleRule(FightingAllstar.Core.Studio.StudioRule)">
+            <summary>
+            Runtime version is an implementation compatibility marker, not an authoring choice.
+            Legacy event rules can opt into the current production lifecycle dispatcher when their
+            trigger and editable action graph are supported.
+            </summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Studio.StudioPassiveEditing.UpgradeChizuruBlockReduction(FightingAllstar.Core.Studio.StudioDocument)">
+            <summary>Upgrades the shipped Chizuru block-status workaround in the editable rule graph.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Studio.StudioPassiveView">
+            <summary>Pure presentation projections. The same projection drives initial and live summaries.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Studio.StudioRunSnapshot">
+            <summary>Frozen source/run data. Every state/list returned is a copy, so editing a draft cannot rewrite a prior run.</summary>
         </member>
     </members>
 </doc>

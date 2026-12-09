@@ -1,0 +1,777 @@
+{
+  "SchemaVersion": 1,
+  "BucketKey": "meta:open-circuit:1:0:route:scriptable-object-cards-v1",
+  "ContentVersion": "scriptable-object-cards-v1",
+  "ModelVersion": "local-mlagent-v1",
+  "EvaluatedAtUnixSeconds": 1796779291,
+  "Results": [
+    {
+      "BucketKey": "meta:open-circuit:1:0:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.mai95",
+        "fighter.kyo94",
+        "fighter.yuri94",
+        "fighter.athena94"
+      ],
+      "DisplayArchetype": "Mai Shiranui 95 · Kusanagi Kyo 94 Challenger",
+      "Wins": 14,
+      "Losses": 1,
+      "Draws": 16,
+      "EloRating": 1595,
+      "ModelVersion": "local-mlagent-v1",
+      "TotalMatches": 31
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:0:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.mai95",
+        "fighter.kyo94",
+        "fighter.athena94",
+        "fighter.benimaru94"
+      ],
+      "DisplayArchetype": "Mai Shiranui 95 · Kusanagi Kyo 94 Core",
+      "Wins": 14,
+      "Losses": 2,
+      "Draws": 13,
+      "EloRating": 1600,
+      "ModelVersion": "local-mlagent-v1",
+      "TotalMatches": 29
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:0:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.yuri94",
+        "fighter.mai95",
+        "fighter.athena94",
+        "fighter.shingo97"
+      ],
+      "DisplayArchetype": "Yuri Sakazaki 94 · Mai Shiranui 95 Challenger",
+      "Wins": 14,
+      "Losses": 1,
+      "Draws": 16,
+      "EloRating": 1609,
+      "ModelVersion": "local-mlagent-v1",
+      "TotalMatches": 31
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:0:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.shingo97",
+        "fighter.yuri94",
+        "fighter.athena94",
+        "fighter.mai95"
+      ],
+      "DisplayArchetype": "Ibuki Shingo 97 · Yuri Sakazaki 94 Core",
+      "Wins": 10,
+      "Losses": 2,
+      "Draws": 17,
+      "EloRating": 1563,
+      "ModelVersion": "local-mlagent-v1",
+      "TotalMatches": 29
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:0:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.mai95",
+        "fighter.shingo97",
+        "fighter.kyo94",
+        "fighter.ryo94"
+      ],
+      "DisplayArchetype": "Mai Shiranui 95 · Ibuki Shingo 97 Challenger",
+      "Wins": 8,
+      "Losses": 2,
+      "Draws": 21,
+      "EloRating": 1534,
+      "ModelVersion": "local-mlagent-v1",
+      "TotalMatches": 31
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:0:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.goro94",
+        "fighter.mai95",
+        "fighter.ryo94",
+        "fighter.athena94"
+      ],
+      "DisplayArchetype": "Goro Daimon 94 · Mai Shiranui 95 Core",
+      "Wins": 11,
+      "Losses": 0,
+      "Draws": 18,
+      "EloRating": 1586,
+      "ModelVersion": "local-mlagent-v1",
+      "TotalMatches": 29
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:0:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.athena94",
+        "fighter.mai95",
+        "fighter.goro94",
+        "fighter.benimaru94"
+      ],
+      "DisplayArchetype": "Asumiya Athena 94 · Mai Shiranui 95 Challenger",
+      "Wins": 12,
+      "Losses": 5,
+      "Draws": 14,
+      "EloRating": 1560,
+      "ModelVersion": "local-mlagent-v1",
+      "TotalMatches": 31
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:0:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.benimaru94",
+        "fighter.kyo94",
+        "fighter.yuri94",
+        "fighter.athena94"
+      ],
+      "DisplayArchetype": "Benimaru 94 · Kusanagi Kyo 94 Challenger",
+      "Wins": 6,
+      "Losses": 10,
+      "Draws": 15,
+      "EloRating": 1480,
+      "ModelVersion": "local-mlagent-v1",
+      "TotalMatches": 31
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:0:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.benimaru94",
+        "fighter.kyo94",
+        "fighter.mai95",
+        "fighter.athena94"
+      ],
+      "DisplayArchetype": "Benimaru 94 · Kusanagi Kyo 94 Core",
+      "Wins": 12,
+      "Losses": 4,
+      "Draws": 13,
+      "EloRating": 1573,
+      "ModelVersion": "local-mlagent-v1",
+      "TotalMatches": 29
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:0:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.goro94",
+        "fighter.shingo97",
+        "fighter.yuri94",
+        "fighter.mai95"
+      ],
+      "DisplayArchetype": "Goro Daimon 94 · Ibuki Shingo 97 Core",
+      "Wins": 3,
+      "Losses": 9,
+      "Draws": 17,
+      "EloRating": 1457,
+      "ModelVersion": "local-mlagent-v1",
+      "TotalMatches": 29
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:0:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.shingo97",
+        "fighter.mai95",
+        "fighter.kyo94",
+        "fighter.goro94"
+      ],
+      "DisplayArchetype": "Ibuki Shingo 97 · Mai Shiranui 95 Challenger",
+      "Wins": 8,
+      "Losses": 7,
+      "Draws": 16,
+      "EloRating": 1515,
+      "ModelVersion": "local-mlagent-v1",
+      "TotalMatches": 31
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:0:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.mai95",
+        "fighter.shingo97",
+        "fighter.ryo94",
+        "fighter.athena94"
+      ],
+      "DisplayArchetype": "Mai Shiranui 95 · Ibuki Shingo 97 Core",
+      "Wins": 5,
+      "Losses": 3,
+      "Draws": 22,
+      "EloRating": 1531,
+      "ModelVersion": "local-mlagent-v1",
+      "TotalMatches": 30
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:0:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.yuri94",
+        "fighter.athena94",
+        "fighter.benimaru94",
+        "fighter.shingo97"
+      ],
+      "DisplayArchetype": "Yuri Sakazaki 94 · Asumiya Athena 94 Core",
+      "Wins": 5,
+      "Losses": 6,
+      "Draws": 19,
+      "EloRating": 1493,
+      "ModelVersion": "local-mlagent-v1",
+      "TotalMatches": 30
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:0:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.mai95",
+        "fighter.goro94",
+        "fighter.ryo94",
+        "fighter.yuri94"
+      ],
+      "DisplayArchetype": "Mai Shiranui 95 · Goro Daimon 94 Core",
+      "Wins": 4,
+      "Losses": 6,
+      "Draws": 20,
+      "EloRating": 1478,
+      "ModelVersion": "local-mlagent-v1",
+      "TotalMatches": 30
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:0:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.goro94",
+        "fighter.kyo94",
+        "fighter.yuri94",
+        "fighter.ryo94"
+      ],
+      "DisplayArchetype": "Goro Daimon 94 · Kusanagi Kyo 94 Challenger",
+      "Wins": 5,
+      "Losses": 5,
+      "Draws": 21,
+      "EloRating": 1496,
+      "ModelVersion": "local-mlagent-v1",
+      "TotalMatches": 31
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:0:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.kyo94",
+        "fighter.yuri94",
+        "fighter.goro94",
+        "fighter.benimaru94"
+      ],
+      "DisplayArchetype": "kof94 · Kusanagi Kyo 94 / Yuri Sakazaki 94",
+      "Wins": 5,
+      "Losses": 11,
+      "Draws": 15,
+      "EloRating": 1449,
+      "ModelVersion": "local-mlagent-v1",
+      "TotalMatches": 31
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:0:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.kyo94",
+        "fighter.ryo94",
+        "fighter.goro94",
+        "fighter.benimaru94"
+      ],
+      "DisplayArchetype": "kof94 · Kusanagi Kyo 94 / Ryo Sakazaki 94",
+      "Wins": 1,
+      "Losses": 10,
+      "Draws": 19,
+      "EloRating": 1425,
+      "ModelVersion": "local-mlagent-v1",
+      "TotalMatches": 30
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:0:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.ryo94",
+        "fighter.benimaru94",
+        "fighter.athena94",
+        "fighter.yuri94"
+      ],
+      "DisplayArchetype": "kof94 · Ryo Sakazaki 94 / Benimaru 94",
+      "Wins": 2,
+      "Losses": 3,
+      "Draws": 26,
+      "EloRating": 1488,
+      "ModelVersion": "local-mlagent-v1",
+      "TotalMatches": 31
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:0:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.mai95",
+        "fighter.kyo94",
+        "fighter.yuri94",
+        "fighter.benimaru94"
+      ],
+      "DisplayArchetype": "Mai Shiranui 95 · Kusanagi Kyo 94 Core",
+      "Wins": 11,
+      "Losses": 12,
+      "Draws": 6,
+      "EloRating": 1492,
+      "ModelVersion": "local-mlagent-v1",
+      "TotalMatches": 29
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:0:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.yuri94",
+        "fighter.goro94",
+        "fighter.athena94",
+        "fighter.kyo94"
+      ],
+      "DisplayArchetype": "kof94 · Yuri Sakazaki 94 / Goro Daimon 94",
+      "Wins": 6,
+      "Losses": 3,
+      "Draws": 20,
+      "EloRating": 1536,
+      "ModelVersion": "local-mlagent-v1",
+      "TotalMatches": 29
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:0:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.athena94",
+        "fighter.goro94",
+        "fighter.ryo94",
+        "fighter.kyo94"
+      ],
+      "DisplayArchetype": "kof94 · Asumiya Athena 94 / Goro Daimon 94",
+      "Wins": 0,
+      "Losses": 3,
+      "Draws": 26,
+      "EloRating": 1472,
+      "ModelVersion": "local-mlagent-v1",
+      "TotalMatches": 29
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:0:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.mai95",
+        "fighter.shingo97",
+        "fighter.yuri94",
+        "fighter.ryo94"
+      ],
+      "DisplayArchetype": "Mai Shiranui 95 · Ibuki Shingo 97 Core",
+      "Wins": 6,
+      "Losses": 2,
+      "Draws": 22,
+      "EloRating": 1527,
+      "ModelVersion": "local-mlagent-v1",
+      "TotalMatches": 30
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:0:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.shingo97",
+        "fighter.mai95",
+        "fighter.yuri94",
+        "fighter.athena94"
+      ],
+      "DisplayArchetype": "Ibuki Shingo 97 · Mai Shiranui 95 Core",
+      "Wins": 8,
+      "Losses": 2,
+      "Draws": 19,
+      "EloRating": 1549,
+      "ModelVersion": "local-mlagent-v1",
+      "TotalMatches": 29
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:0:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.yuri94",
+        "fighter.benimaru94",
+        "fighter.ryo94",
+        "fighter.mai95"
+      ],
+      "DisplayArchetype": "Yuri Sakazaki 94 · Benimaru 94 Core",
+      "Wins": 2,
+      "Losses": 5,
+      "Draws": 22,
+      "EloRating": 1473,
+      "ModelVersion": "local-mlagent-v1",
+      "TotalMatches": 29
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:0:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.kyo94",
+        "fighter.goro94",
+        "fighter.benimaru94",
+        "fighter.shingo97"
+      ],
+      "DisplayArchetype": "Kusanagi Kyo 94 · Goro Daimon 94 Core",
+      "Wins": 1,
+      "Losses": 6,
+      "Draws": 22,
+      "EloRating": 1455,
+      "ModelVersion": "local-mlagent-v1",
+      "TotalMatches": 29
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:0:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.athena94",
+        "fighter.kyo94",
+        "fighter.ryo94",
+        "fighter.yuri94"
+      ],
+      "DisplayArchetype": "Asumiya Athena 94 · Kusanagi Kyo 94 Core",
+      "Wins": 1,
+      "Losses": 2,
+      "Draws": 26,
+      "EloRating": 1485,
+      "ModelVersion": "local-mlagent-v1",
+      "TotalMatches": 29
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:0:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.ryo94",
+        "fighter.shingo97",
+        "fighter.mai95",
+        "fighter.goro94"
+      ],
+      "DisplayArchetype": "Ryo Sakazaki 94 · Ibuki Shingo 97 Core",
+      "Wins": 5,
+      "Losses": 3,
+      "Draws": 21,
+      "EloRating": 1506,
+      "ModelVersion": "local-mlagent-v1",
+      "TotalMatches": 29
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:0:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.athena94",
+        "fighter.ryo94",
+        "fighter.benimaru94",
+        "fighter.shingo97"
+      ],
+      "DisplayArchetype": "Asumiya Athena 94 · Ryo Sakazaki 94 Challenger",
+      "Wins": 1,
+      "Losses": 2,
+      "Draws": 26,
+      "EloRating": 1488,
+      "ModelVersion": "local-mlagent-v1",
+      "TotalMatches": 29
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:0:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.shingo97",
+        "fighter.athena94",
+        "fighter.goro94",
+        "fighter.mai95"
+      ],
+      "DisplayArchetype": "Ibuki Shingo 97 · Asumiya Athena 94 Challenger",
+      "Wins": 1,
+      "Losses": 2,
+      "Draws": 28,
+      "EloRating": 1487,
+      "ModelVersion": "local-mlagent-v1",
+      "TotalMatches": 31
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:0:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.mai95",
+        "fighter.benimaru94",
+        "fighter.shingo97",
+        "fighter.goro94"
+      ],
+      "DisplayArchetype": "Mai Shiranui 95 · Benimaru 94 Core",
+      "Wins": 7,
+      "Losses": 4,
+      "Draws": 17,
+      "EloRating": 1524,
+      "ModelVersion": "local-mlagent-v1",
+      "TotalMatches": 28
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:0:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.kyo94",
+        "fighter.ryo94",
+        "fighter.mai95",
+        "fighter.shingo97"
+      ],
+      "DisplayArchetype": "Kusanagi Kyo 94 · Ryo Sakazaki 94 Core",
+      "Wins": 4,
+      "Losses": 4,
+      "Draws": 20,
+      "EloRating": 1495,
+      "ModelVersion": "local-mlagent-v1",
+      "TotalMatches": 28
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:0:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.ryo94",
+        "fighter.benimaru94",
+        "fighter.mai95",
+        "fighter.shingo97"
+      ],
+      "DisplayArchetype": "Ryo Sakazaki 94 · Benimaru 94 Challenger",
+      "Wins": 3,
+      "Losses": 4,
+      "Draws": 23,
+      "EloRating": 1487,
+      "ModelVersion": "local-mlagent-v1",
+      "TotalMatches": 30
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:0:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.benimaru94",
+        "fighter.goro94",
+        "fighter.yuri94",
+        "fighter.mai95"
+      ],
+      "DisplayArchetype": "Benimaru 94 · Goro Daimon 94 Challenger",
+      "Wins": 1,
+      "Losses": 8,
+      "Draws": 21,
+      "EloRating": 1450,
+      "ModelVersion": "local-mlagent-v1",
+      "TotalMatches": 30
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:0:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.goro94",
+        "fighter.benimaru94",
+        "fighter.athena94",
+        "fighter.yuri94"
+      ],
+      "DisplayArchetype": "kof94 · Goro Daimon 94 / Benimaru 94",
+      "Wins": 3,
+      "Losses": 1,
+      "Draws": 26,
+      "EloRating": 1508,
+      "ModelVersion": "local-mlagent-v1",
+      "TotalMatches": 30
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:0:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.ryo94",
+        "fighter.kyo94",
+        "fighter.benimaru94",
+        "fighter.athena94"
+      ],
+      "DisplayArchetype": "kof94 · Ryo Sakazaki 94 / Kusanagi Kyo 94",
+      "Wins": 0,
+      "Losses": 4,
+      "Draws": 24,
+      "EloRating": 1462,
+      "ModelVersion": "local-mlagent-v1",
+      "TotalMatches": 28
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:0:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.yuri94",
+        "fighter.benimaru94",
+        "fighter.kyo94",
+        "fighter.goro94"
+      ],
+      "DisplayArchetype": "kof94 · Yuri Sakazaki 94 / Benimaru 94",
+      "Wins": 4,
+      "Losses": 10,
+      "Draws": 14,
+      "EloRating": 1442,
+      "ModelVersion": "local-mlagent-v1",
+      "TotalMatches": 28
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:0:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.athena94",
+        "fighter.goro94",
+        "fighter.benimaru94",
+        "fighter.kyo94"
+      ],
+      "DisplayArchetype": "Asumiya Athena 94 · Goro Daimon 94 Core",
+      "Wins": 0,
+      "Losses": 2,
+      "Draws": 26,
+      "EloRating": 1479,
+      "ModelVersion": "local-mlagent-v1",
+      "TotalMatches": 28
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:0:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.kyo94",
+        "fighter.yuri94",
+        "fighter.athena94",
+        "fighter.benimaru94"
+      ],
+      "DisplayArchetype": "Kusanagi Kyo 94 · Yuri Sakazaki 94 Core",
+      "Wins": 5,
+      "Losses": 3,
+      "Draws": 20,
+      "EloRating": 1514,
+      "ModelVersion": "local-mlagent-v1",
+      "TotalMatches": 28
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:0:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.kyo94",
+        "fighter.shingo97",
+        "fighter.ryo94",
+        "fighter.athena94"
+      ],
+      "DisplayArchetype": "Kusanagi Kyo 94 · Ibuki Shingo 97 Challenger",
+      "Wins": 0,
+      "Losses": 3,
+      "Draws": 27,
+      "EloRating": 1478,
+      "ModelVersion": "local-mlagent-v1",
+      "TotalMatches": 30
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:0:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.yuri94",
+        "fighter.athena94",
+        "fighter.goro94",
+        "fighter.ryo94"
+      ],
+      "DisplayArchetype": "Yuri Sakazaki 94 · Asumiya Athena 94 Challenger",
+      "Wins": 6,
+      "Losses": 3,
+      "Draws": 21,
+      "EloRating": 1531,
+      "ModelVersion": "local-mlagent-v1",
+      "TotalMatches": 30
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:0:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.shingo97",
+        "fighter.ryo94",
+        "fighter.yuri94",
+        "fighter.goro94"
+      ],
+      "DisplayArchetype": "Ibuki Shingo 97 · Ryo Sakazaki 94 Core",
+      "Wins": 2,
+      "Losses": 3,
+      "Draws": 23,
+      "EloRating": 1490,
+      "ModelVersion": "local-mlagent-v1",
+      "TotalMatches": 28
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:0:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.mai95",
+        "fighter.shingo97",
+        "fighter.benimaru94",
+        "fighter.ryo94"
+      ],
+      "DisplayArchetype": "Mai Shiranui 95 · Ibuki Shingo 97 Core",
+      "Wins": 3,
+      "Losses": 4,
+      "Draws": 21,
+      "EloRating": 1498,
+      "ModelVersion": "local-mlagent-v1",
+      "TotalMatches": 28
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:0:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.kyo94",
+        "fighter.athena94",
+        "fighter.goro94",
+        "fighter.shingo97"
+      ],
+      "DisplayArchetype": "Kusanagi Kyo 94 · Asumiya Athena 94 Core",
+      "Wins": 1,
+      "Losses": 2,
+      "Draws": 25,
+      "EloRating": 1497,
+      "ModelVersion": "local-mlagent-v1",
+      "TotalMatches": 28
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:0:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.kyo94",
+        "fighter.shingo97",
+        "fighter.ryo94",
+        "fighter.yuri94"
+      ],
+      "DisplayArchetype": "Kusanagi Kyo 94 · Ibuki Shingo 97 Challenger",
+      "Wins": 1,
+      "Losses": 8,
+      "Draws": 21,
+      "EloRating": 1449,
+      "ModelVersion": "local-mlagent-v1",
+      "TotalMatches": 30
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:0:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.ryo94",
+        "fighter.shingo97",
+        "fighter.kyo94",
+        "fighter.mai95"
+      ],
+      "DisplayArchetype": "Ryo Sakazaki 94 · Ibuki Shingo 97 Core",
+      "Wins": 0,
+      "Losses": 2,
+      "Draws": 26,
+      "EloRating": 1494,
+      "ModelVersion": "local-mlagent-v1",
+      "TotalMatches": 28
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:0:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.goro94",
+        "fighter.yuri94",
+        "fighter.shingo97",
+        "fighter.benimaru94"
+      ],
+      "DisplayArchetype": "Goro Daimon 94 · Yuri Sakazaki 94 Challenger",
+      "Wins": 1,
+      "Losses": 11,
+      "Draws": 18,
+      "EloRating": 1424,
+      "ModelVersion": "local-mlagent-v1",
+      "TotalMatches": 30
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:0:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.ryo94",
+        "fighter.benimaru94",
+        "fighter.goro94",
+        "fighter.kyo94"
+      ],
+      "DisplayArchetype": "Ryo Sakazaki 94 · Benimaru 94 Challenger",
+      "Wins": 0,
+      "Losses": 7,
+      "Draws": 23,
+      "EloRating": 1451,
+      "ModelVersion": "local-mlagent-v1",
+      "TotalMatches": 30
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:0:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.benimaru94",
+        "fighter.goro94",
+        "fighter.shingo97",
+        "fighter.ryo94"
+      ],
+      "DisplayArchetype": "Benimaru 94 · Goro Daimon 94 Core",
+      "Wins": 0,
+      "Losses": 10,
+      "Draws": 18,
+      "EloRating": 1428,
+      "ModelVersion": "local-mlagent-v1",
+      "TotalMatches": 28
+    }
+  ]
+}

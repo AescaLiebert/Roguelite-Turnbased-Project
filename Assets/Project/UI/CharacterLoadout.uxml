@@ -8,26 +8,60 @@
         <ui:VisualElement class="screen-body">
             <ui:VisualElement class="loadout-heading">
                 <ui:Label text="PREPARE YOUR TEAM" class="loadout-title heavy"/>
+                <ui:Button name="toggle-team-suggestions" text="TEAM SUGGESTIONS" class="action-button suggestion-toggle-button"/>
                 <ui:Button name="loadout-play" text="ENTER BATTLE  ›" class="action-button primary-action"/>
             </ui:VisualElement>
-            <ui:VisualElement class="loadout-content">
-                <ui:VisualElement class="formation-panel surface-panel">
-                    <ui:VisualElement class="formation-toolbar">
-                        <ui:Label text="FORMATION" class="section-heading"/>
-                        <ui:Label name="formation-stats" class="body-copy formation-stats"/>
-                        <ui:Button name="clear-position" text="CLEAR POSITION" class="action-button"/>
+            <ui:VisualElement name="loadout-workspace" class="loadout-workspace">
+                <ui:VisualElement class="loadout-content">
+                    <ui:VisualElement class="formation-panel surface-panel">
+                        <ui:VisualElement class="formation-toolbar">
+                            <ui:Label text="FORMATION" class="section-heading"/>
+                            <ui:Label name="formation-stats" class="body-copy formation-stats"/>
+                            <ui:Button name="clear-position" text="CLEAR POSITION" class="action-button"/>
+                        </ui:VisualElement>
+                        <ui:VisualElement name="formation-slots" class="formation-slots"/>
                     </ui:VisualElement>
-                    <ui:VisualElement name="formation-slots" class="formation-slots"/>
+                    <ui:VisualElement class="collection-panel surface-panel">
+                        <ui:VisualElement class="collection-toolbar">
+                            <ui:Label text="OWNED FIGHTERS" class="section-heading"/>
+                            <ui:Label name="collection-count" class="body-copy collection-count"/>
+                            <ui:TextField name="fighter-search" label="Search"/>
+                        </ui:VisualElement>
+                        <ui:ScrollView name="collection-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" class="collection-scroll">
+                            <ui:VisualElement name="collection-grid" class="character-grid"/>
+                        </ui:ScrollView>
+                    </ui:VisualElement>
                 </ui:VisualElement>
-                <ui:VisualElement class="collection-panel surface-panel">
-                    <ui:VisualElement class="collection-toolbar">
-                        <ui:Label text="OWNED FIGHTERS" class="section-heading"/>
-                        <ui:Label name="collection-count" class="body-copy collection-count"/>
-                        <ui:TextField name="fighter-search" label="Search"/>
+                <ui:VisualElement name="meta-suggestion-drawer" class="meta-suggestion-drawer" style="display: none;">
+                    <ui:VisualElement class="meta-drawer-inner">
+                        <ui:VisualElement class="meta-drawer-header">
+                            <ui:VisualElement class="meta-drawer-title-row">
+                                <ui:Label text="TEAM SUGGESTIONS" class="meta-drawer-title heavy"/>
+                                <ui:Button name="meta-drawer-close" text="×" tooltip="Close Team Suggestions" class="meta-drawer-close"/>
+                            </ui:VisualElement>
+                            <ui:Label name="meta-drawer-context" text="OPEN CIRCUIT" class="meta-drawer-context"/>
+                            <ui:Label name="meta-drawer-provenance" text="Data sourced from active players &amp; AI evaluation · Phase isolated" class="meta-drawer-provenance"/>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="meta-filter-section">
+                            <ui:VisualElement name="meta-filter-chips" class="meta-filter-chips"/>
+                            <ui:VisualElement class="meta-controls-row">
+                                <ui:Button name="meta-mode-match" text="MATCH SLOTS" class="meta-pill-button active"/>
+                                <ui:Button name="meta-mode-all" text="ALL META" class="meta-pill-button"/>
+                                <ui:Button name="meta-owned-only" text="OWNED ONLY" class="meta-pill-button"/>
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:VisualElement name="meta-loading-state" class="meta-empty-state" style="display: none;">
+                            <ui:Label text="LOADING TIERLIST..." class="meta-empty-title"/>
+                        </ui:VisualElement>
+                        <ui:VisualElement name="meta-empty-state" class="meta-empty-state" style="display: none;">
+                            <ui:Label text="Not Enough Data" class="meta-empty-title heavy"/>
+                            <ui:Label name="meta-empty-copy" text="No recorded META teams for this phase yet." class="meta-empty-copy"/>
+                            <ui:Button name="meta-show-all-button" text="VIEW FULL PHASE TIERLIST" class="action-button meta-empty-action" style="display: none;"/>
+                        </ui:VisualElement>
+                        <ui:ScrollView name="meta-list-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" class="meta-list-scroll">
+                            <ui:VisualElement name="meta-list-container" class="meta-list-container"/>
+                        </ui:ScrollView>
                     </ui:VisualElement>
-                    <ui:ScrollView name="collection-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" class="collection-scroll">
-                        <ui:VisualElement name="collection-grid" class="character-grid"/>
-                    </ui:ScrollView>
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>

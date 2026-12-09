@@ -141,6 +141,7 @@ namespace FightingAllstar.Presentation.Combat
         private void PopulatePlayerExecutionSlots()
         {
             ClearExecution();
+            var cleansedSoFar = new HashSet<string>(System.StringComparer.Ordinal);
             for (var i = 0; i < _executionEvents.Count && i < _actionSlots.Count; i++)
             {
                 var slot = _actionSlots.Count - 1 - i;
@@ -150,8 +151,19 @@ namespace FightingAllstar.Presentation.Combat
                 if (item.Card != null && item.Kind == BattleEventKind.CardPlayed)
                 {
                     var owner = _displayState.Player.FindFighter(item.SourceId) ?? _displayState.Opponent.FindFighter(item.SourceId);
-                    AddCardButton(_actionContents[slot], item.Card, owner, null, null, null);
+                    var bypassed = StatusSystem.WillCleanseUnlockCard(item.Card, owner, cleansedSoFar);
+                    var view = AddCardButton(_actionContents[slot], item.Card, owner, null, null, null,
+                        disableBypassed: bypassed);
+                    if (view != null)
+                        _actionSlotCardEntries.Add(new ActionSlotCardEntry
+                        {
+                            View = view,
+                            Card = item.Card,
+                            TargetId = item.TargetId,
+                            ActionIndex = i
+                        });
                     _actionMarkers[slot].style.display = DisplayStyle.None;
+                    StatusSystem.AccumulateCleansedFighters(_displayState.Player, item.Card, item.TargetId, cleansedSoFar);
                 }
             }
         }

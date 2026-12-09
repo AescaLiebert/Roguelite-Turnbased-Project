@@ -75,8 +75,12 @@
     background-color: rgba(0, 0, 0, 0.58);
 }
 
-.hand-card.card-disabled-by-status .card-disabled-overlay {
+.card-disabled-by-status .card-disabled-overlay {
     display: flex;
+}
+
+.card-disabled-by-status.card-disable-bypassed .card-disabled-overlay {
+    background-color: rgba(8, 10, 16, 0.44);
 }
 
 /* 7DSGC-style Holographic / Golden Aura on Ultimate Cards */

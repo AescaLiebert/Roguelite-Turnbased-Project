@@ -11,6 +11,7 @@ internal static partial class BattlePlaybackChecks
 
     private static void DeckFeedbackQueueChecks()
     {
+        FizzledGaugeAndCleanseBypassChecks();
         DisabledCardCheckpointChecks();
         EnemyPlayRealignmentChecks();
         foreach (var side in new[] { TeamSide.Player, TeamSide.Opponent })
@@ -277,5 +278,150 @@ internal static partial class BattlePlaybackChecks
                 EqualDisplay(replay, next);
             }
         }
+    }
+
+    private static void FizzledGaugeAndCleanseBypassChecks()
+    {
+        // 1. Fizzled card whose planned card disappeared (merged/removed while owner alive) grants +1 PG.
+        {
+            var state = Create(3120, TeamSide.Player);
+            var team = state.Player;
+            var owner = team.Fighters[0];
+            var target = state.Opponent.Fighters[0];
+            owner.PowerGauge = 0;
+            owner.PowerGaugeRemainderBp = 0;
+            team.Hand.Clear();
+            team.Hand.Add(QueueCardFixture("fizzle-trigger", owner, 2));
+            team.Hand.Add(QueueCardFixture("fizzle-survivor", owner, 1, 1));
+            team.Hand.Add(QueueCardFixture("fizzle-deleted", owner, 1, 2));
+            state.ActionBudget = 2;
+            owner.Definition.Skills[1].Ranks[0].Effect.Sequence.Add(new CardEffectStep {
+                Timing = CardEffectTiming.Damaging, Effect = new EffectStepDefinition {
+                    Kind = EffectKind.ModifyCardRank, Target = EffectTargetScope.Self, Magnitude = -1 } });
+            var draft = new PlanDraft(state);
+            Check(draft.QueuePlay("fizzle-trigger", target.Id, out var error), error);
+            Check(draft.QueuePlay("fizzle-deleted", target.Id, out error), error);
+            var start = state.Events.Count;
+            Check(BattleEngine.TryResolvePlan(state, draft.BuildPlan("fizzle-deleted-pg"), out var next, out error), error);
+            var events = next.Events.Skip(start).ToList();
+            Check(next.Execution.Actions[1].State == PlannedActionState.Fizzled,
+                "Deleted queued card must still fizzle.");
+            // +1 PG from fizzle-trigger, +1 PG from fizzled fizzle-deleted (merge during execution has grantGauge:false or +1 from rank merge).
+            var fizzleGaugeEvents = events.Where(e => e.Kind == BattleEventKind.PowerGaugeChanged &&
+                e.TargetId == owner.Id && e.RootActionId == "fizzle-deleted").ToList();
+            Check(fizzleGaugeEvents.Count == 1 && fizzleGaugeEvents[0].Amount == 1,
+                "Fizzled card whose owner is alive must grant +1 PG even when card was already removed.");
+            var replay = state.Clone();
+            foreach (var item in events) BattlePlaybackState.Apply(replay, item);
+            EqualDisplay(replay, next);
+        }
+
+        // 2. Ultimate that loses readiness before resolution discards and grants +1 PG.
+        {
+            var state = Create(3121, TeamSide.Player);
+            var team = state.Player;
+            var drainer = team.Fighters[1];
+            var owner = team.Fighters[0];
+            var target = state.Opponent.Fighters[0];
+            owner.PowerGauge = CardRules.UltimateGaugeCost;
+            owner.PowerGaugeRemainderBp = 0;
+            drainer.Definition.Skills[0].Ranks[0].Effect = new EffectDefinition {
+                Kind = EffectKind.ChangePowerGauge, Target = EffectTargetScope.SelectedAlly, PowerGaugeAmount = -2 };
+            var drainCard = QueueCardFixture("drain-self-ally", drainer, 1);
+            drainCard.Category = drainCard.EffectCategory = CardCategory.Buff;
+            drainCard.TargetScope = EffectTargetScope.SelectedAlly;
+            var ultCard = new CardState { Id = "unready-ult", OwnerFighterId = owner.Id,
+                Kind = CardKind.Ultimate, Category = CardCategory.Ultimate, EffectCategory = CardCategory.Attack,
+                TargetScope = EffectTargetScope.SelectedEnemy };
+            team.Hand.Clear();
+            team.Hand.Add(drainCard);
+            team.Hand.Add(ultCard);
+            state.ActionBudget = 2;
+            var draft = new PlanDraft(state);
+            Check(draft.QueuePlay(drainCard.Id, owner.Id, out var error), error);
+            Check(draft.QueuePlay(ultCard.Id, target.Id, out error), error);
+            var start = state.Events.Count;
+            Check(BattleEngine.TryResolvePlan(state, draft.BuildPlan("fizzle-unready-ult"), out var next, out error), error);
+            var events = next.Events.Skip(start).ToList();
+            Check(next.Execution.Actions[1].State == PlannedActionState.Fizzled,
+                "Unready ultimate must fizzle.");
+            // Owner started at 5, drained -2 to 3 (CommitGauge removes ult card), then fizzled action grants +1 -> 4 PG.
+            Check(next.Player.FindFighter(owner.Id).PowerGauge == 4,
+                "Fizzled unready ultimate must grant +1 PG to its living owner (expected 4, got " + next.Player.FindFighter(owner.Id).PowerGauge + ").");
+            var replay = state.Clone();
+            foreach (var item in events) BattlePlaybackState.Apply(replay, item);
+            EqualDisplay(replay, next);
+        }
+
+        // 3. Queued-cleanse unlock detection for Hand and CardActionSlot light-leak feedback.
+        {
+            var state = Create(3122, TeamSide.Player);
+            var team = state.Player;
+            var disabledOwner = team.Fighters[0];
+            var cleanser = team.Fighters[1];
+            var thirdAlly = team.Fighters[2];
+            var enemy = state.Opponent.Fighters[0];
+
+            var attackDisable = new StatusRecipeDefinition {
+                Id = "bypass.disable-attack", Polarity = StatusPolarity.Debuff,
+                Behavior = StatusBehavior.Disable, DisableMask = CardCategoryMask.Attack, DefaultDuration = 2 };
+            Check(StatusSystem.Apply(disabledOwner, enemy.Id, TeamSide.Opponent, attackDisable, "d1", null, 1).Accepted,
+                "Disable debuff must apply.");
+
+            cleanser.Definition.Skills[1].Ranks[0].Effect = new EffectDefinition {
+                Kind = EffectKind.Cleanse, Target = EffectTargetScope.SelectedAlly };
+            var singleCleanse = QueueCardFixture("single-cleanse", cleanser, 2);
+            singleCleanse.Category = singleCleanse.EffectCategory = CardCategory.Buff;
+            singleCleanse.TargetScope = EffectTargetScope.SelectedAlly;
+
+            thirdAlly.Definition.Skills[1].Ranks[0].Effect = new EffectDefinition {
+                Kind = EffectKind.Heal, Target = EffectTargetScope.AllAllies,
+                Sequence = new System.Collections.Generic.List<CardEffectStep> {
+                    new CardEffectStep { Timing = CardEffectTiming.BeforeAction,
+                        Effect = new EffectStepDefinition { Kind = EffectKind.Cleanse, Target = EffectTargetScope.AllAllies } } } };
+            var allAlliesCleanse = QueueCardFixture("team-cleanse", thirdAlly, 2);
+            allAlliesCleanse.Category = allAlliesCleanse.EffectCategory = CardCategory.Recovery;
+            allAlliesCleanse.TargetScope = EffectTargetScope.AllAllies;
+
+            var attack = QueueCardFixture("disabled-attack", disabledOwner, 1);
+
+            Check(!StatusSystem.WillPriorCleanseUnlockCard(team, attack, disabledOwner,
+                System.Array.Empty<(CardState, string)>()),
+                "Without a prior cleanse, a disabled card must not report cleanse bypass.");
+            Check(!StatusSystem.WillPriorCleanseUnlockCard(team, attack, disabledOwner,
+                new[] { (singleCleanse, thirdAlly.Id) }),
+                "Single-ally cleanse targeting another ally must not unlock disabledOwner.");
+            Check(StatusSystem.WillPriorCleanseUnlockCard(team, attack, disabledOwner,
+                new[] { (singleCleanse, disabledOwner.Id) }),
+                "Single-ally cleanse targeting disabledOwner must unlock its disabled card.");
+            Check(StatusSystem.WillPriorCleanseUnlockCard(team, attack, disabledOwner,
+                new[] { (allAlliesCleanse, thirdAlly.Id) }),
+                "All-allies BeforeAction cleanse step must unlock disabledOwner's disabled card.");
+
+            // If the cleanser itself is stunned and not cleansed first, it cannot unlock later cards.
+            var stun = new StatusRecipeDefinition {
+                Id = "bypass.stun", Polarity = StatusPolarity.Debuff,
+                Behavior = StatusBehavior.Disable, DisableMask = CardCategoryMask.AllCards, DefaultDuration = 2 };
+            Check(StatusSystem.Apply(thirdAlly, enemy.Id, TeamSide.Opponent, stun, "stun-third", null, 2).Accepted,
+                "Stun must apply to thirdAlly.");
+            Check(!StatusSystem.WillPriorCleanseUnlockCard(team, attack, disabledOwner,
+                new[] { (allAlliesCleanse, thirdAlly.Id) }),
+                "A stunned cleanser with no prior cleanse must not falsely unlock later cards.");
+            // Chain cleanse: Slot 1 cleanses thirdAlly, Slot 2 thirdAlly cleanses AllAllies -> unlocks disabledOwner!
+            Check(StatusSystem.WillPriorCleanseUnlockCard(team, attack, disabledOwner,
+                new[] { (singleCleanse, thirdAlly.Id), (allAlliesCleanse, thirdAlly.Id) }),
+                "Chained cleanse must unlock both the stunned cleanser and downstream disabled cards.");
+
+            // Grey uncleansable disable must NOT report cleanse bypass.
+            var greyDisable = new StatusRecipeDefinition {
+                Id = "bypass.grey-disable", Polarity = StatusPolarity.Debuff, Color = StatusColor.Grey,
+                Behavior = StatusBehavior.Disable, DisableMask = CardCategoryMask.Attack, DefaultDuration = 2 };
+            Check(StatusSystem.Apply(disabledOwner, enemy.Id, TeamSide.Opponent, greyDisable, "d-grey", null, 3).Accepted,
+                "Grey disable must apply.");
+            Check(!StatusSystem.WillPriorCleanseUnlockCard(team, attack, disabledOwner,
+                new[] { (singleCleanse, disabledOwner.Id) }),
+                "An uncleansable grey disable must not falsely report cleanse bypass.");
+        }
+        Console.WriteLine("PASS: fizzled card PG gain and queued-cleanse unlock detection.");
     }
 }

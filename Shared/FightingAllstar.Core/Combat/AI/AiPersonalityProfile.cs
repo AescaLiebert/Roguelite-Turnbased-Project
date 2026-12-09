@@ -198,5 +198,25 @@ namespace FightingAllstar.Core.Combat.AI
             profile.NoisePercent *= .5f;
             return profile;
         }
+
+        /// <summary>
+        /// Real Dungeon / Training Lab EnemyAiPlanner with a tight search budget for fast ML-Agents sparring
+        /// and symmetric both-side team benchmarking. Preserves full team-derived weights, elemental combos,
+        /// stance cancels, cleanse/heal ordering, and card merge evaluation.
+        /// </summary>
+        public static AiPersonalityProfile ForFastTraining(BattleTeamState team)
+        {
+            var profile = DeriveFromTeam(team);
+            profile.MaxCandidates = 12;
+            profile.BeamWidth = 3;
+            profile.SimulationDepth = 2;
+            profile.SearchNodeBudget = 18;
+            profile.OutcomeEvaluationDepth = 2;
+            profile.OutcomeSamples = 1;
+            profile.ReplyNodeBudget = 0;
+            profile.ReplyWeight = 0f;
+            profile.NoisePercent = 0f;
+            return profile;
+        }
     }
 }

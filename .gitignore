@@ -91,3 +91,8 @@ crashlytics-build.properties
 # Temporary auto-generated Android Assets
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# Local ML-Agents Python environment, caches, and training runs
+/Tools/MlAgentsTraining/.venv/
+/Tools/MlAgentsTraining/.cache/
+/Tools/MlAgentsTraining/results/

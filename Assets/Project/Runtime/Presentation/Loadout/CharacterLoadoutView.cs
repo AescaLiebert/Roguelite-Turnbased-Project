@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using FightingAllstar.Presentation.Route;
 using UnityEngine;
@@ -12,6 +13,7 @@ namespace FightingAllstar.Presentation.Loadout
     {
         private VisualElement _root;
         private CharacterSelectionManager _manager;
+        private TeamMetaDrawerView _metaDrawer;
         private int _selected;
         private bool _initialized;
         private Vector2 _pointerStart;
@@ -20,6 +22,11 @@ namespace FightingAllstar.Presentation.Loadout
             _root = GetComponent<UIDocument>().rootVisualElement;
             _initialized = false;
             _root.schedule.Execute(InitializeUI).ExecuteLater(1);
+        }
+        private void OnDisable()
+        {
+            _metaDrawer?.Dispose();
+            _metaDrawer = null;
         }
         private void InitializeUI()
         {
@@ -35,7 +42,40 @@ namespace FightingAllstar.Presentation.Loadout
                 _manager.OnPlayButtonClicked();
                 if (SceneManager.GetActiveScene().name == scene) SetOptionalLabelText("loadout-status", _manager.TeamStatus);
             };
+            _metaDrawer = new TeamMetaDrawerView(_root, ApplySuggestedTeam);
+            _root.RegisterCallback<KeyDownEvent>(evt =>
+            {
+                if (evt.keyCode != KeyCode.Escape || _metaDrawer == null || !_metaDrawer.IsOpen) return;
+                _metaDrawer.Close();
+                evt.StopPropagation();
+            });
             Refresh();
+        }
+        private void ApplySuggestedTeam(IReadOnlyList<string> recommendedSlots)
+        {
+            if (recommendedSlots == null || recommendedSlots.Count == 0) return;
+            var owned = PlayerInventoryService.Instance?.GetOwnedDefinitions();
+            if (owned == null) return;
+            var byId = new Dictionary<string, CharacterObject>(StringComparer.Ordinal);
+            foreach (var c in owned)
+                if (c != null && !string.IsNullOrEmpty(c.DefinitionId) && !byId.ContainsKey(c.DefinitionId))
+                    byId.Add(c.DefinitionId, c);
+
+            var applied = 0;
+            for (var i = 0; i < 4 && i < recommendedSlots.Count; i++)
+            {
+                var defId = recommendedSlots[i];
+                if (string.IsNullOrEmpty(defId) || !byId.TryGetValue(defId, out var character)) continue;
+                if (_manager.TryAssignToSlot(i, character, out _)) applied++;
+            }
+
+            if (applied > 0)
+            {
+                Refresh();
+                SetOptionalLabelText("loadout-status", applied == 4
+                    ? "Applied suggested META team."
+                    : "Applied " + applied + " available fighter(s) from suggested META team.");
+            }
         }
         private void Assign(CharacterObject character)
         {
@@ -106,6 +146,8 @@ namespace FightingAllstar.Presentation.Loadout
             ccLabel.EnableInClassList("cc-second", assigned.Count == 0 || teamCC < enemyCC);
             ccLabel.tooltip = teamCC >= enemyCC && assigned.Count > 0 ? "Your team acts first." : "The enemy team acts first.";
             SetOptionalLabelText("loadout-status", "Selected " + (_selected == 3 ? "reserve" : "active position " + (_selected + 1)) + ". Choose a fighter to assign.");
+            var currentSlots = Enumerable.Range(0, 4).Select(i => _manager.GetSlot(i)?.AssignedCharacter).ToArray();
+            _metaDrawer?.UpdateFromFormation(profile, currentSlots);
             RefreshCollection();
         }
         private void SetOptionalLabelText(string name, string value)

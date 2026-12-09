@@ -200,10 +200,7 @@ namespace FightingAllstar.Presentation.Combat
         private static bool IsCardDisabledByStatus(CardState card, FighterState owner)
         {
             if (card == null || owner == null) return false;
-            EffectDefinition effect;
-            var hasEffect = card.Kind == CardKind.Skill
-                ? CardRules.TryGetSkill(owner.Definition, card.SkillId, card.Rank, out effect)
-                : CardRules.TryGetUltimate(owner.Definition, card.UltimateTier, out effect);
+            var hasEffect = AbilityVariantSystem.TryResolve(owner, card, out var effect);
             return StatusSystem.IsCardUseBlocked(owner, CardRules.GetEffectCategory(card), card.Rank,
                 card.Kind == CardKind.Ultimate, hasEffect && effect.Sequence != null && effect.Sequence.Count > 0);
         }
@@ -214,6 +211,7 @@ namespace FightingAllstar.Presentation.Combat
             var fighter = _displayState.Player.FindFighter(fighterId) ?? _displayState.Opponent.FindFighter(fighterId);
             if (fighter == null) return;
             RenderHand(fighter.Side);
+            if (fighter.Side == TeamSide.Player) RefreshPlayerActionSlotAvailability();
         }
 
         private void RenderHand(TeamSide side)

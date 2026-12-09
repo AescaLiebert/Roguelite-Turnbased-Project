@@ -57,6 +57,14 @@ namespace FightingAllstar.Presentation.Combat
         private readonly List<VisualElement> _actionContents = new List<VisualElement>();
         private readonly List<Label> _actionMarkers = new List<Label>();
         private readonly List<Label> _actionTargetBadges = new List<Label>();
+        private sealed class ActionSlotCardEntry
+        {
+            public VisualElement View;
+            public CardState Card;
+            public string TargetId;
+            public int ActionIndex;
+        }
+        private readonly List<ActionSlotCardEntry> _actionSlotCardEntries = new List<ActionSlotCardEntry>();
         private readonly Dictionary<string, VisualElement> _handCardViews = new Dictionary<string, VisualElement>();
         private string _tooltipCardId;
         private string _preferredTargetId;
@@ -392,6 +400,7 @@ namespace FightingAllstar.Presentation.Combat
 
             var team = _isPlayingEvents || _isAnimatingCards || !_openingSequenceComplete
                 ? _displayState.Player : _draft == null ? _snapshot.Player : _draft.Preview;
+            var cleansedForHand = ComputeCleansedFightersForPlayerHand(team);
             var presentIds = new HashSet<string>();
             for (var index = team.Hand.Count - 1; index >= 0; index--)
             {
@@ -399,15 +408,16 @@ namespace FightingAllstar.Presentation.Combat
                 var capturedId = card.Id;
                 presentIds.Add(capturedId);
                 var owner = team.FindFighter(card.OwnerFighterId);
+                var bypassed = StatusSystem.WillCleanseUnlockCard(card, owner, cleansedForHand);
                 if (_handCardViews.TryGetValue(capturedId, out var view) && view != null)
                 {
-                    UpdateCardButton(view, card, owner);
+                    UpdateCardButton(view, card, owner, bypassed);
                 }
                 else
                 {
                     view = AddCardButton(_handRow, card, owner,
                         () => QueueCard(capturedId), () => ShowTooltip(capturedId), HideTooltip,
-                        destination => QueueMoveTo(capturedId, destination));
+                        destination => QueueMoveTo(capturedId, destination), bypassed);
                     if (view != null) _handCardViews[capturedId] = view;
                 }
             }
@@ -468,12 +478,23 @@ namespace FightingAllstar.Presentation.Combat
             if (_actionRow == null) return;
             if (_isPlayingEvents) return;
             _actionRow.style.flexDirection = FlexDirection.RowReverse;
+            _actionSlotCardEntries.Clear();
             foreach (var contents in _actionContents) contents.Clear();
             foreach (var marker in _actionMarkers) marker.style.display = DisplayStyle.Flex;
             foreach (var badge in _actionTargetBadges) badge.style.display = DisplayStyle.None;
             if (_snapshot == null) return;
 
             var actions = _draft == null ? new List<PlannedAction>() : _draft.Actions.ToList();
+            var cleansedBeforeSlot = new HashSet<string>[actions.Count];
+            var cleansedSoFar = new HashSet<string>(StringComparer.Ordinal);
+            for (var a = 0; a < actions.Count; a++)
+            {
+                cleansedBeforeSlot[a] = new HashSet<string>(cleansedSoFar, StringComparer.Ordinal);
+                if (actions[a].IsMove) continue;
+                var queuedCard = a < _draftCards.Count ? _draftCards[a] :
+                    _snapshot.Player.Hand.Find(item => item.Id == actions[a].CardId);
+                StatusSystem.AccumulateCleansedFighters(_snapshot.Player, queuedCard, actions[a].TargetFighterId, cleansedSoFar);
+            }
             var visibleSlotCount = _snapshot.ActingSide == TeamSide.Player && _snapshot.ActionBudget > 0
                 ? _snapshot.ActionBudget
                 : (_snapshot.Player.LivingActive().Count > 2 ? 3 : 2);
@@ -512,7 +533,17 @@ namespace FightingAllstar.Presentation.Combat
                 var owner = card == null ? null : _snapshot.Player.FindFighter(card.OwnerFighterId);
                 if (card != null)
                 {
-                    AddCardButton(_actionContents[index], card, owner, null, null, null);
+                    var bypassed = StatusSystem.WillCleanseUnlockCard(card, owner, cleansedBeforeSlot[actionIndex]);
+                    var view = AddCardButton(_actionContents[index], card, owner, null, null, null,
+                        disableBypassed: bypassed);
+                    if (view != null)
+                        _actionSlotCardEntries.Add(new ActionSlotCardEntry
+                        {
+                            View = view,
+                            Card = card,
+                            TargetId = actions[actionIndex].TargetFighterId,
+                            ActionIndex = actionIndex
+                        });
                     _actionMarkers[index].style.display = DisplayStyle.None;
 
                     if (index < _actionTargetBadges.Count && !string.IsNullOrEmpty(actions[actionIndex].TargetFighterId))
@@ -989,13 +1020,13 @@ namespace FightingAllstar.Presentation.Combat
 
         private VisualElement AddCardButton(VisualElement parent, CardState card, FighterState owner,
             System.Action onTap, System.Action onHoldStarted, System.Action onHoldEnded,
-            System.Action<int> onDrop = null)
+            System.Action<int> onDrop = null, bool disableBypassed = false)
         {
             if (cardTemplate == null || parent == null) return null;
             var cardTree = cardTemplate.CloneTree();
             cardTree.name = "Card " + card.Id;
             var isHandCard = parent == _handRow;
-            if (isHandCard) cardTree.AddToClassList("hand-card");
+            cardTree.AddToClassList(isHandCard ? "hand-card" : "action-slot-card");
             if (isHandCard)
             {
                 cardTree.style.position = Position.Absolute;
@@ -1021,6 +1052,7 @@ namespace FightingAllstar.Presentation.Combat
 
             var energy = new CardEnergyElement();
             button.Insert(0, energy);
+            button.Add(new CardEnergyElement { name = "card-disable-bypass" });
             if (isHandCard)
             {
                 button.Add(new CardEnergyElement { name = "card-merge-hint", Foreground = true });
@@ -1029,7 +1061,7 @@ namespace FightingAllstar.Presentation.Combat
                 mergeBadge.style.display = DisplayStyle.None;
                 button.Add(mergeBadge);
             }
-            UpdateCardButton(cardTree, card, owner);
+            UpdateCardButton(cardTree, card, owner, disableBypassed);
             button.SetEnabled(onTap != null);
             if (onTap != null)
             {
@@ -1157,18 +1189,19 @@ namespace FightingAllstar.Presentation.Combat
             return cardTree;
         }
 
-        private void UpdateCardButton(VisualElement cardTree, CardState card, FighterState owner)
+        private void UpdateCardButton(VisualElement cardTree, CardState card, FighterState owner, bool disableBypassed = false)
         {
             var button = cardTree.Q<Button>("card-button");
             var artwork = cardTree.Q<Image>("artwork");
             var rankFrame = cardTree.Q<Image>("card-rank-frame");
             var skillSlotLabel = cardTree.Q<Label>("card-skill-slot");
             if (button == null || artwork == null || rankFrame == null || skillSlotLabel == null) return;
-            if (cardTree.ClassListContains("hand-card"))
-            {
+            var isHandCard = cardTree.ClassListContains("hand-card");
+            var isActionSlotCard = cardTree.ClassListContains("action-slot-card");
+            if (isHandCard)
                 cardTree.EnableInClassList("card-unavailable", IsHandCardUnavailable(card, owner));
-                cardTree.EnableInClassList("card-disabled-by-status", IsCardDisabledByStatus(card, owner));
-            }
+            if (isHandCard || isActionSlotCard)
+                ApplyCardDisableState(cardTree, card, owner, disableBypassed);
             var icon = GetCardIcon(card, owner);
             artwork.sprite = icon;
             button.style.backgroundColor = icon == null ? SlotColor(owner) : new Color(0.09f, 0.10f, 0.12f, 1f);
@@ -1208,6 +1241,80 @@ namespace FightingAllstar.Presentation.Combat
                     skillTypeImage.sprite = typeSprite;
                     skillTypeImage.style.display = typeSprite != null ? DisplayStyle.Flex : DisplayStyle.None;
                 }
+            }
+        }
+
+        private static void ApplyCardDisableState(VisualElement cardTree, CardState card, FighterState owner, bool disableBypassed)
+        {
+            var disabledByStatus = IsCardDisabledByStatus(card, owner);
+            var bypassed = disabledByStatus && disableBypassed;
+            cardTree.EnableInClassList("card-disabled-by-status", disabledByStatus);
+            cardTree.EnableInClassList("card-disable-bypassed", bypassed);
+            var bypassOverlay = cardTree.Q<CardEnergyElement>("card-disable-bypass");
+            if (bypassOverlay != null)
+            {
+                bypassOverlay.DisableBypass = bypassed;
+                bypassOverlay.MarkDirtyRepaint();
+            }
+        }
+
+        private HashSet<string> ComputeCleansedFightersForPlayerHand(BattleTeamState team)
+        {
+            var cleansed = new HashSet<string>(StringComparer.Ordinal);
+            if (team == null) return cleansed;
+            if (!_isPlayingEvents)
+            {
+                if (_draft == null || _snapshot == null) return cleansed;
+                var actions = _draft.Actions;
+                for (var i = 0; i < actions.Count; i++)
+                {
+                    if (actions[i].IsMove) continue;
+                    var card = i < _draftCards.Count ? _draftCards[i] :
+                        _snapshot.Player.Hand.Find(item => item.Id == actions[i].CardId);
+                    StatusSystem.AccumulateCleansedFighters(_snapshot.Player, card, actions[i].TargetFighterId, cleansed);
+                }
+                return cleansed;
+            }
+            if (_displayState?.ActingSide == TeamSide.Player && _executionIndex >= 0)
+            {
+                var queuedStates = _displayState.Execution?.Actions;
+                for (var i = 0; i < _executionEvents.Count; i++)
+                {
+                    if (!IsExecutionActionStillActive(i, queuedStates)) continue;
+                    var queued = _executionEvents[i];
+                    if (queued.Kind != BattleEventKind.CardPlayed || queued.Card == null) continue;
+                    StatusSystem.AccumulateCleansedFighters(team, queued.Card, queued.TargetId, cleansed);
+                }
+            }
+            return cleansed;
+        }
+
+        private bool IsExecutionActionStillActive(int actionIndex, List<QueuedBattleAction> queuedStates)
+        {
+            if (queuedStates != null && actionIndex >= 0 && actionIndex < queuedStates.Count)
+            {
+                var state = queuedStates[actionIndex].State;
+                return state == PlannedActionState.Pending || state == PlannedActionState.Executing;
+            }
+            return actionIndex >= Math.Max(0, _executionIndex);
+        }
+
+        private void RefreshPlayerActionSlotAvailability()
+        {
+            if (_actionSlotCardEntries.Count == 0) return;
+            var team = _isPlayingEvents ? _displayState?.Player : _snapshot?.Player;
+            if (team == null) return;
+            var queuedStates = _isPlayingEvents ? _displayState?.Execution?.Actions : null;
+            var ordered = _actionSlotCardEntries.OrderBy(entry => entry.ActionIndex).ToList();
+            var cleansedSoFar = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var entry in ordered)
+            {
+                if (entry?.View == null || entry.Card == null) continue;
+                if (_isPlayingEvents && !IsExecutionActionStillActive(entry.ActionIndex, queuedStates)) continue;
+                var owner = team.FindFighter(entry.Card.OwnerFighterId);
+                var bypassed = StatusSystem.WillCleanseUnlockCard(entry.Card, owner, cleansedSoFar);
+                ApplyCardDisableState(entry.View, entry.Card, owner, bypassed);
+                StatusSystem.AccumulateCleansedFighters(team, entry.Card, entry.TargetId, cleansedSoFar);
             }
         }
 

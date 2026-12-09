@@ -276,7 +276,7 @@ namespace FightingAllstar.Core.Combat
                 queued.State = PlannedActionState.Executing;
                 var action = queued.Action;
                 var eventStart = work.Events.Count;
-                if (!ApplyAction(work, team, action, rng, plannedOwners, out error)) return false;
+                if (!ApplyAction(work, team, action, queued.Card, rng, plannedOwners, out error)) return false;
                 queued.State = PlannedActionState.Completed;
                 for (var eventIndex = eventStart; eventIndex < work.Events.Count; eventIndex++)
                     if (work.Events[eventIndex].Kind == BattleEventKind.ActionFizzled && work.Events[eventIndex].CardId == action.CardId)
@@ -313,20 +313,23 @@ namespace FightingAllstar.Core.Combat
             ResolveCompletedActionOutputs(state, root);
         }
 
-        private static bool ApplyAction(BattleState state, BattleTeamState team, PlannedAction action, DeterministicRandom rng,
-            Dictionary<string, string> plannedOwners, out string error)
+        private static bool ApplyAction(BattleState state, BattleTeamState team, PlannedAction action, CardState plannedCard,
+            DeterministicRandom rng, Dictionary<string, string> plannedOwners, out string error)
         {
             error = null;
             var index = team.Hand.FindIndex(c => c.Id == action.CardId);
             if (index < 0)
             {
                 var plannedOwnerId = plannedOwners != null && plannedOwners.TryGetValue(action.CardId ?? string.Empty, out var ownerId)
-                    ? ownerId : null;
+                    ? ownerId : plannedCard?.OwnerFighterId;
                 var plannedOwner = FindFighter(state, plannedOwnerId);
                 var reason = plannedOwner != null && !plannedOwner.IsAlive
                     ? "The card owner was defeated before this action."
                     : "The planned card is no longer available.";
                 Fizzle(state, action, plannedOwnerId, reason);
+                if (!action.IsMove && plannedOwner != null && plannedOwner.IsAlive && !plannedOwner.IsReserve)
+                    GrantFizzledCardGauge(state, plannedOwner, action.CardId, plannedCard?.Kind == CardKind.Ultimate,
+                        "Fizzled card action gauge gain.");
                 return true;
             }
             var card = team.Hand[index];
@@ -344,32 +347,38 @@ namespace FightingAllstar.Core.Combat
 
             EffectDefinition effect;
             var found = AbilityVariantSystem.TryResolve(owner, card, out effect);
-            if (!found) { Fizzle(state, action, owner.Id, "The planned card has no runtime effect definition."); return true; }
+            if (!found)
+            {
+                FizzleAndDiscardCard(state, team, action, owner, index, card,
+                    "The planned card has no runtime effect definition.", "Card discarded.",
+                    "Discarding a fizzled card.");
+                return true;
+            }
             var category = CardRules.GetEffectCategory(card);
             var disabled = StatusSystem.IsCardUseBlocked(owner, category, card.Rank, card.Kind == CardKind.Ultimate,
                 effect.Sequence != null && effect.Sequence.Count > 0);
             if (disabled)
             {
-                Fizzle(state, action, owner.Id, "Disabled card discarded; gained 1 PG.");
-                team.Hand.RemoveAt(index);
-                AddEvent(state, BattleEventKind.CardRemoved, owner.Id, owner.Id, card.Id, 0,
-                    "Disabled card discarded.");
-                state.Events[state.Events.Count - 1].Card = card.Clone();
-                var previousGauge = owner.PowerGauge;
-                var previousRemainderBp = owner.PowerGaugeRemainderBp;
-                PowerGaugeRules.GainForAction(owner);
-                CharacterPassiveRuntime.NotifyPowerGaugeChanged(state, owner, owner, previousGauge,
-                    previousRemainderBp, cardOrigin: true, isUltimate: card.Kind == CardKind.Ultimate,
-                    message: "Discarding a disabled card.");
-                var mergedAfterDiscard = new List<BattleEvent>();
-                CardRules.MergeAdjacent(team, null, mergedAfterDiscard, grantGauge: false);
-                AppendTimeline(state, mergedAfterDiscard);
+                FizzleAndDiscardCard(state, team, action, owner, index, card,
+                    "Disabled card discarded; gained 1 PG.", "Disabled card discarded.",
+                    "Discarding a disabled card.");
                 return true;
             }
             if (card.Kind == CardKind.Ultimate && owner.PowerGauge < CardRules.UltimateGaugeCost && !state.Team(owner.Side).TrainingDeck)
-            { Fizzle(state, action, owner.Id, "Ultimate lost readiness before it resolved."); return true; }
+            {
+                FizzleAndDiscardCard(state, team, action, owner, index, card,
+                    "Ultimate lost readiness before it resolved.", "Fizzled card discarded.",
+                    "Discarding a fizzled card.");
+                return true;
+            }
             var targets = ResolveActionTargets(state, owner, card, action.TargetFighterId, rng);
-            if (targets.Count == 0) { Fizzle(state, action, owner.Id, "No living active target remained."); return true; }
+            if (targets.Count == 0)
+            {
+                FizzleAndDiscardCard(state, team, action, owner, index, card,
+                    "No living active target remained.", "Fizzled card discarded.",
+                    "Discarding a fizzled card.");
+                return true;
+            }
             var target = targets[0];
             var resolution = new ActionResolutionContext {
                 EventStart = state.Events.Count, Card = card, AbilityEffect = effect,
@@ -386,7 +395,9 @@ namespace FightingAllstar.Core.Combat
             if (!AbilityVariantSystem.CommitUse(state, owner, card))
             {
                 state.Events.RemoveRange(resolution.EventStart, state.Events.Count - resolution.EventStart);
-                Fizzle(state, action, owner.Id, "The selected ability variant lost its resource readiness.");
+                FizzleAndDiscardCard(state, team, action, owner, index, card,
+                    "The selected ability variant lost its resource readiness.", "Fizzled card discarded.",
+                    "Discarding a fizzled card.");
                 return true;
             }
             using var impactScope = resolution.RequiresSuccessfulHit ? OpenImpact(state, resolution, owner, card, effect) : null;
@@ -2108,6 +2119,33 @@ namespace FightingAllstar.Core.Combat
             state.Events[state.Events.Count - 1].HealthRestored = Math.Max(0, restored);
             CharacterPassiveRuntime.NotifyHealed(state, source, target, restored, cardId, cardOrigin);
             return true;
+        }
+
+        private static void FizzleAndDiscardCard(BattleState state, BattleTeamState team, PlannedAction action,
+            FighterState owner, int handIndex, CardState card, string fizzleReason, string removeMessage, string gaugeMessage)
+        {
+            Fizzle(state, action, owner.Id, fizzleReason);
+            if (handIndex >= 0 && handIndex < team.Hand.Count && team.Hand[handIndex] == card)
+            {
+                team.Hand.RemoveAt(handIndex);
+                AddEvent(state, BattleEventKind.CardRemoved, owner.Id, owner.Id, card.Id, 0, removeMessage);
+                state.Events[state.Events.Count - 1].Card = card.Clone();
+            }
+            GrantFizzledCardGauge(state, owner, card.Id, card.Kind == CardKind.Ultimate, gaugeMessage);
+            var mergedAfterDiscard = new List<BattleEvent>();
+            CardRules.MergeAdjacent(team, null, mergedAfterDiscard, grantGauge: false);
+            AppendTimeline(state, mergedAfterDiscard);
+        }
+
+        private static void GrantFizzledCardGauge(BattleState state, FighterState owner, string cardId,
+            bool isUltimate, string message)
+        {
+            if (owner == null || !owner.IsAlive || owner.IsReserve || owner.PowerGaugeDisabled) return;
+            var previousGauge = owner.PowerGauge;
+            var previousRemainderBp = owner.PowerGaugeRemainderBp;
+            PowerGaugeRules.GainForAction(owner);
+            CharacterPassiveRuntime.NotifyPowerGaugeChanged(state, owner, owner, previousGauge,
+                previousRemainderBp, cardId, cardOrigin: true, isUltimate: isUltimate, message: message);
         }
 
         private static void Fizzle(BattleState state, PlannedAction action, string sourceId, string reason) =>

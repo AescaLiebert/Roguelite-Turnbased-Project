@@ -1,0 +1,203 @@
+{
+  "SchemaVersion": 1,
+  "BucketKey": "meta:series.genshin-impact:2:0:route:scriptable-object-cards-v1",
+  "SeriesId": "series.genshin-impact",
+  "Phase": 2,
+  "SubPhase": 0,
+  "Mode": "route",
+  "ContentVersion": "scriptable-object-cards-v1",
+  "GeneratedAtUnixSeconds": 1796757495,
+  "Status": 1,
+  "TotalPlayerRuns": 0,
+  "TotalAiMatches": 74,
+  "Teams": [
+    {
+      "TeamKey": "act:fighter.amber,fighter.barbara,fighter.lisa|sub:fighter.kaeya",
+      "RecommendedSlots": [
+        "fighter.amber",
+        "fighter.barbara",
+        "fighter.lisa",
+        "fighter.kaeya"
+      ],
+      "DisplayArchetype": "Amber · Barbara Core",
+      "Rank": 1,
+      "Tier": 5,
+      "CompositeScoreBp": 6154,
+      "UseRateBp": 0,
+      "AiWinRateBp": 6154,
+      "RawAiWinRateBp": 10000,
+      "PlayerRunCount": 0,
+      "AiMatchCount": 6,
+      "EloRating": 1561,
+      "Badges": [
+        "TOP_WINRATE",
+        "META_PICK"
+      ]
+    },
+    {
+      "TeamKey": "act:fighter.barbara,fighter.lisa,fighter.lumine-anemo|sub:fighter.amber",
+      "RecommendedSlots": [
+        "fighter.barbara",
+        "fighter.lisa",
+        "fighter.lumine-anemo",
+        "fighter.amber"
+      ],
+      "DisplayArchetype": "Barbara · Lisa Core",
+      "Rank": 2,
+      "Tier": 4,
+      "CompositeScoreBp": 5938,
+      "UseRateBp": 0,
+      "AiWinRateBp": 5938,
+      "RawAiWinRateBp": 7500,
+      "PlayerRunCount": 0,
+      "AiMatchCount": 12,
+      "EloRating": 1546,
+      "Badges": [
+        "TOP_WINRATE",
+        "META_PICK"
+      ]
+    },
+    {
+      "TeamKey": "act:fighter.amber,fighter.lisa,fighter.lumine-anemo|sub:fighter.barbara",
+      "RecommendedSlots": [
+        "fighter.amber",
+        "fighter.lisa",
+        "fighter.lumine-anemo",
+        "fighter.barbara"
+      ],
+      "DisplayArchetype": "Amber · Lisa Core",
+      "Rank": 3,
+      "Tier": 4,
+      "CompositeScoreBp": 5862,
+      "UseRateBp": 0,
+      "AiWinRateBp": 5862,
+      "RawAiWinRateBp": 7778,
+      "PlayerRunCount": 0,
+      "AiMatchCount": 9,
+      "EloRating": 1549,
+      "Badges": [
+        "META_PICK"
+      ]
+    },
+    {
+      "TeamKey": "act:fighter.amber,fighter.barbara,fighter.kaeya|sub:fighter.lisa",
+      "RecommendedSlots": [
+        "fighter.amber",
+        "fighter.barbara",
+        "fighter.kaeya",
+        "fighter.lisa"
+      ],
+      "DisplayArchetype": "Amber · Barbara Core",
+      "Rank": 4,
+      "Tier": 3,
+      "CompositeScoreBp": 5652,
+      "UseRateBp": 0,
+      "AiWinRateBp": 5652,
+      "RawAiWinRateBp": 10000,
+      "PlayerRunCount": 0,
+      "AiMatchCount": 3,
+      "EloRating": 1535,
+      "Badges": []
+    },
+    {
+      "TeamKey": "act:fighter.barbara,fighter.kaeya,fighter.lisa|sub:fighter.amber",
+      "RecommendedSlots": [
+        "fighter.barbara",
+        "fighter.kaeya",
+        "fighter.lisa",
+        "fighter.amber"
+      ],
+      "DisplayArchetype": "Barbara · Kaeya Core",
+      "Rank": 5,
+      "Tier": 3,
+      "CompositeScoreBp": 5200,
+      "UseRateBp": 0,
+      "AiWinRateBp": 5200,
+      "RawAiWinRateBp": 6000,
+      "PlayerRunCount": 0,
+      "AiMatchCount": 5,
+      "EloRating": 1513,
+      "Badges": []
+    },
+    {
+      "TeamKey": "act:fighter.kaeya,fighter.lisa,fighter.lumine-anemo|sub:fighter.amber",
+      "RecommendedSlots": [
+        "fighter.kaeya",
+        "fighter.lisa",
+        "fighter.lumine-anemo",
+        "fighter.amber"
+      ],
+      "DisplayArchetype": "Kaeya · Lisa Core",
+      "Rank": 6,
+      "Tier": 2,
+      "CompositeScoreBp": 4839,
+      "UseRateBp": 0,
+      "AiWinRateBp": 4839,
+      "RawAiWinRateBp": 4545,
+      "PlayerRunCount": 0,
+      "AiMatchCount": 11,
+      "EloRating": 1486,
+      "Badges": []
+    },
+    {
+      "TeamKey": "act:fighter.amber,fighter.kaeya,fighter.lumine-anemo|sub:fighter.barbara",
+      "RecommendedSlots": [
+        "fighter.amber",
+        "fighter.kaeya",
+        "fighter.lumine-anemo",
+        "fighter.barbara"
+      ],
+      "DisplayArchetype": "Amber · Kaeya Core",
+      "Rank": 7,
+      "Tier": 2,
+      "CompositeScoreBp": 4286,
+      "UseRateBp": 0,
+      "AiWinRateBp": 4286,
+      "RawAiWinRateBp": 2500,
+      "PlayerRunCount": 0,
+      "AiMatchCount": 8,
+      "EloRating": 1463,
+      "Badges": []
+    },
+    {
+      "TeamKey": "act:fighter.barbara,fighter.kaeya,fighter.lumine-anemo|sub:fighter.amber",
+      "RecommendedSlots": [
+        "fighter.barbara",
+        "fighter.kaeya",
+        "fighter.lumine-anemo",
+        "fighter.amber"
+      ],
+      "DisplayArchetype": "Barbara · Kaeya Core",
+      "Rank": 8,
+      "Tier": 2,
+      "CompositeScoreBp": 3571,
+      "UseRateBp": 0,
+      "AiWinRateBp": 3571,
+      "RawAiWinRateBp": 0,
+      "PlayerRunCount": 0,
+      "AiMatchCount": 8,
+      "EloRating": 1422,
+      "Badges": []
+    },
+    {
+      "TeamKey": "act:fighter.amber,fighter.barbara,fighter.lumine-anemo|sub:fighter.kaeya",
+      "RecommendedSlots": [
+        "fighter.amber",
+        "fighter.barbara",
+        "fighter.lumine-anemo",
+        "fighter.kaeya"
+      ],
+      "DisplayArchetype": "Amber · Barbara Core",
+      "Rank": 9,
+      "Tier": 1,
+      "CompositeScoreBp": 3548,
+      "UseRateBp": 0,
+      "AiWinRateBp": 3548,
+      "RawAiWinRateBp": 909,
+      "PlayerRunCount": 0,
+      "AiMatchCount": 11,
+      "EloRating": 1412,
+      "Badges": []
+    }
+  ]
+}

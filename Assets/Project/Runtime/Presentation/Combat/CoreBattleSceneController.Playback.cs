@@ -1092,12 +1092,8 @@ namespace FightingAllstar.Presentation.Combat
                     AdvanceExecution(item);
                     if (_isExecutionOverlayVisible) yield return AnimateExecutionExit();
                     if (_executionLabel != null) _executionLabel.text = "SKIPPED · " + item.Message;
-                    if (item.Message == "Disabled card discarded; gained 1 PG.")
-                        FloatText(item.SourceId, "DISABLED · +1 PG", "status");
-                    else if (item.Message == HealingCardBlockedMessage)
+                    if (item.Message == HealingCardBlockedMessage)
                         FloatText(item.SourceId, HealingCardBlockedMessage, "status");
-                    else if (item.Message != RecoveryBlockedMessage)
-                        FloatText(item.SourceId, "SKIPPED", "status");
                     _stage.FlinchIfDisabled(item.SourceId);
                     yield return new WaitForSecondsRealtime(.45f);
                     if (_executionEvents.Count > 0 && _executionIndex >= _executionEvents.Count)
@@ -1275,10 +1271,6 @@ namespace FightingAllstar.Presentation.Combat
         {
             if (shieldLost <= 0) return;
             var broken = shieldAfter <= 0;
-            var message = broken
-                ? "SHIELD BREAK\n−" + shieldLost.ToString("N0")
-                : "SHIELD −" + shieldLost.ToString("N0");
-            FloatText(targetId, message, "status", hitCount, durationScale);
             _stage?.ShieldImpact(targetId, broken);
         }
 
@@ -1311,6 +1303,7 @@ namespace FightingAllstar.Presentation.Combat
             }
             _executionIndex++;
             RefreshGaugePreviews();
+            RefreshPlayerActionSlotAvailability();
 
             if (item.Kind == BattleEventKind.CardPlayed && item.Card != null)
             {
@@ -1468,6 +1461,7 @@ namespace FightingAllstar.Presentation.Combat
         private void ClearExecution()
         {
             DismissExecutionOverlayImmediate();
+            _actionSlotCardEntries.Clear();
             foreach (var content in _actionContents) { content.Clear(); content.style.opacity = 1; }
             foreach (var slot in _actionSlots)
             { slot.RemoveFromClassList("executing"); slot.style.opacity = 1; slot.style.display = DisplayStyle.None; }

@@ -1,0 +1,263 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model — Fighting Allstar (Phase F + Team META Tierlist)
+// ===============================================================
+//
+// Authority Architecture:
+//   All game mutations (profiles, economy, battles, runs, receipts, grants,
+//   desktop login sessions, META usage harvesting, ML-Agents AI evaluations,
+//   and published META tierlists) are performed EXCLUSIVELY by the trusted
+//   ASP.NET Core backend / CI pipeline using the Firebase Admin SDK (IAM
+//   bypasses Firestore Security Rules).
+//   Clients MUST NEVER write directly to ANY Firestore collection.
+//   Private game state and PII are served strictly through authenticated
+//   backend HTTP APIs (/v1/bootstrap, /v1/profile, /v1/matches/{id}, etc.)
+//   with recipient-specific privacy projections.
+//
+// ---------------------------------------------------------------
+// Collection: meta_tierlists
+// Document ID: {bucketKey}
+//   Canonical format from TeamMetaKeyRules.BuildBucketKey:
+//     meta:<seriesKey>:<phase>:<subPhase>:<mode>:<contentVersion>
+//   Examples:
+//     meta:series.genshin-impact:2:0:route:v1
+//     meta:open-circuit:0:0:route:v1
+//     meta:series.kof:3:2:series-boss:v1
+// Access Policy:
+//   - Authenticated single-document `get` ONLY with strict bucketKey validation.
+//   - `list` DENIED (prevents scraping/enumerating all phases, buckets, or
+//     unreleased content versions in one query).
+//   - `create`, `update`, `delete` DENIED (server-only via Admin SDK).
+//   - Contains ZERO PII (pre-aggregated team rankings & basis-point metrics only).
+// Fields (TeamMetaSnapshot):
+//   - schemaVersion / SchemaVersion: int (required, >= 1)
+//   - bucketKey / BucketKey: string (required, matches document ID)
+//   - seriesId / SeriesId: string (required, normalized series key)
+//   - phase / Phase: int (required, >= 0)
+//   - subPhase / SubPhase: int (required, >= 0)
+//   - mode / Mode: string (required, 'route' | 'series-boss')
+//   - contentVersion / ContentVersion: string (required, e.g. 'v1')
+//   - generatedAtUnixSeconds / GeneratedAtUnixSeconds: int (required, unix sec)
+//   - status / Status: int (required, 0=NotEnoughData | 1=AiSeededOnly | 2=Ready)
+//   - totalPlayerRuns / TotalPlayerRuns: int (required, >= 0)
+//   - totalAiMatches / TotalAiMatches: int (required, >= 0)
+//   - teams / Teams: list<map> (ranked 3-active + 1-reserve TeamMetaEntry items)
+//
+// ---------------------------------------------------------------
+// Collection: meta_usage_events
+// Document ID: {eventId} (dedupeKey: usage:<bucketKey>:<teamKey>:<subjectHash>:<dayBucket>)
+// Access Policy: Strictly server-only (`allow read, write: if false;`).
+// Fields (TeamUsageEventRecord):
+//   - eventId: string (immutable dedupe key)
+//   - bucketKey: string (phase/sub-phase bucket)
+//   - teamKey: string (canonical 3-active + 1-reserve key)
+//   - slots: list<string> (4 fighter definition IDs)
+//   - subjectHash: string (salted truncated SHA-256 of verified UID)
+//   - runId: string (authoritative online run ID)
+//   - difficultyBonusPercent: int (0..100)
+//   - dayBucket: int (UTC day index for per-player daily anti-spam dedupe)
+//   - createdAtUnixSeconds: int (server clock timestamp)
+//
+// ---------------------------------------------------------------
+// Collection: meta_ai_evaluations
+// Document ID: {bucketKey}
+// Access Policy: Strictly server/CI-only (`allow read, write: if false;`).
+// Fields (AiBucketEvaluationBatch):
+//   - schemaVersion: int
+//   - bucketKey: string
+//   - contentVersion: string
+//   - modelVersion: string (ML-Agents policy checkpoint version)
+//   - evaluatedAtUnixSeconds: int
+//   - results: list<map> (AiTeamEvaluationRecord: wins, losses, draws, eloRating)
+//
+// ---------------------------------------------------------------
+// Collection: profiles
+// Document ID: {uid} (Firebase Auth UID)
+// Access Policy: Strictly server-only (`allow read, write: if false;`).
+//   Client profile reads go through authenticated backend GET /v1/profile and
+//   GET /v1/bootstrap so PII, economy revision control, and entitlement rules
+//   remain strictly server-governed.
+// Fields:
+//   - uid: string (immutable), wallet balances, owned roster & constellationTier
+//     (0..6), saved formations, guarantee counters, first-clear markers,
+//     profile revision.
+//
+// ---------------------------------------------------------------
+// Collection: matches
+// Document ID: {matchId}
+// Subcollections: receipts, event batches, turn logs (all server-only)
+// Access Policy: Strictly server-only (`allow read, write: if false;`).
+//   Contains both players' private hands, authoritative BattleState, RNG keys
+//   and counters, absolute turn deadlines, and full unredacted event logs.
+//
+// ---------------------------------------------------------------
+// Collection: runs
+// Document ID: {runId}
+// Subcollections: encounters, stage snapshots (all server-only)
+// Access Policy: Strictly server-only (`allow read, write: if false;`).
+//   Contains private dungeon RNG seeds, unrevealed future-stage enemy teams,
+//   route graph/chosenPath, runHP ledger, boons, and settlement status.
+//
+// ---------------------------------------------------------------
+// Collection: receipts
+// Document ID: {receiptId} (scoped by operation/match/uid + requestId)
+// Access Policy: Strictly server-only (`allow read, write: if false;`).
+//   Stores idempotency fingerprints and cached authoritative command results.
+//
+// ---------------------------------------------------------------
+// Collection: grants
+// Document ID: {grantId} (e.g. dungeonVictory:{runId}:{uid}, firstClear:{uid}:{profileId})
+// Access Policy: Strictly server-only (`allow read, write: if false;`).
+//   Authoritative reward and selector entitlement ledger preventing double-spend
+//   or duplicate victory claims.
+//
+// ---------------------------------------------------------------
+// Collection: desktop_sessions
+// Document ID: {sessionId}
+// Access Policy: Strictly server-only (`allow read, write: if false;`).
+//   Windows OAuth login broker state containing PKCE verifier hashes, bound
+//   UIDs, short-lived one-use redemption codes, and expiration timestamps.
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions & Domain Validators
+    // ===============================================================
+
+    // Verify the caller has a valid Firebase Authentication token with a non-empty UID.
+    // Supports Android native provider sign-in and Windows custom-token exchange.
+    function isAuthenticated() {
+      return request.auth != null &&
+             request.auth.uid is string &&
+             request.auth.uid.size() > 0;
+    }
+
+    // Domain validator for Team META Tierlist bucket document IDs.
+    // Enforces exact TeamMetaKeyRules.BuildBucketKey format:
+    //   meta:<seriesKey>:<phase>:<subPhase>:<mode>:<contentVersion>
+    // - Length bounded (15..128) to prevent oversized ID probing.
+    // - Rejects dot-dot segments as defense-in-depth against path traversal patterns.
+    // - Restricts mode strictly to 'route' or 'series-boss'.
+    // - Restricts phase and subPhase to 1-2 ASCII digits (0..99).
+    function isValidMetaBucketKey(bucketKey) {
+      return bucketKey is string &&
+             bucketKey.size() >= 15 &&
+             bucketKey.size() <= 128 &&
+             !bucketKey.matches('.*\\.\\..*') &&
+             bucketKey.matches('^meta:[a-z0-9][a-z0-9._-]{0,63}:[0-9]{1,2}:[0-9]{1,2}:(route|series-boss):[a-z0-9][a-z0-9._-]{0,31}$');
+    }
+
+    // ===============================================================
+    // Team META Tierlist Collections
+    // ===============================================================
+
+    // Pre-aggregated, Phase/Sub-Phase-isolated read-only Team META Tierlist snapshots.
+    // Published exclusively by TeamMetaAggregationService via Firebase Admin SDK.
+    match /meta_tierlists/{bucketKey} {
+      // Allow authenticated single-document lookup for well-formed bucket keys only.
+      allow get: if isAuthenticated() && isValidMetaBucketKey(bucketKey);
+
+      // Deny collection listing / scraping across phases, series, or unreleased buckets.
+      allow list: if false;
+
+      // All snapshot writes are strictly server-only via Firebase Admin SDK.
+      allow create, update, delete: if false;
+
+      // Explicitly lock down any subcollections beneath a tierlist document.
+      match /{subpath=**} {
+        allow read, write: if false;
+      }
+    }
+
+    // Server-only player formation usage harvesting telemetry (anti-spam deduped).
+    match /meta_usage_events/{eventId} {
+      allow read, write: if false;
+
+      match /{subpath=**} {
+        allow read, write: if false;
+      }
+    }
+
+    // Server/CI-only offline ML-Agents evaluation batches.
+    match /meta_ai_evaluations/{bucketKey} {
+      allow read, write: if false;
+
+      match /{subpath=**} {
+        allow read, write: if false;
+      }
+    }
+
+    // ===============================================================
+    // Phase F Server-Authoritative Game State Collections
+    // ===============================================================
+    // All collections below are strictly server-only via Firebase Admin SDK.
+    // Clients interact exclusively through authenticated backend HTTP endpoints.
+
+    // Player profiles, wallet balances, owned roster, constellations, and entitlements.
+    // Server-only enforcement: client reads use authenticated GET /v1/profile & /v1/bootstrap.
+    match /profiles/{uid} {
+      allow read, write: if false;
+
+      match /{subpath=**} {
+        allow read, write: if false;
+      }
+    }
+
+    // Authoritative battle state, private hands, RNG keys/counters, and event batches.
+    match /matches/{matchId} {
+      allow read, write: if false;
+
+      match /{subpath=**} {
+        allow read, write: if false;
+      }
+    }
+
+    // Authoritative dungeon run graphs, private seeds, unrevealed enemies, and runHP.
+    match /runs/{runId} {
+      allow read, write: if false;
+
+      match /{subpath=**} {
+        allow read, write: if false;
+      }
+    }
+
+    // Idempotency receipts and request fingerprints for commands, summons, and claims.
+    match /receipts/{receiptId} {
+      allow read, write: if false;
+
+      match /{subpath=**} {
+        allow read, write: if false;
+      }
+    }
+
+    // Authoritative reward grant and first-clear selector entitlement ledgers.
+    match /grants/{grantId} {
+      allow read, write: if false;
+
+      match /{subpath=**} {
+        allow read, write: if false;
+      }
+    }
+
+    // Windows desktop browser OAuth login broker sessions and one-use redemption codes.
+    match /desktop_sessions/{sessionId} {
+      allow read, write: if false;
+
+      match /{subpath=**} {
+        allow read, write: if false;
+      }
+    }
+
+    // ===============================================================
+    // Explicit Default Deny-All Catch-All
+    // ===============================================================
+    // Deny direct client access to any unspecified collection or subcollection.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

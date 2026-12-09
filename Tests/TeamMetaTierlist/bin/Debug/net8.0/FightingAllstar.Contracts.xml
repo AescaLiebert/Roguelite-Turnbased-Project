@@ -1,0 +1,65 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>FightingAllstar.Contracts</name>
+    </assembly>
+    <members>
+        <member name="T:FightingAllstar.Contracts.Meta.TeamMetaSnapshot">
+            <summary>Aggregated, read-only META tierlist snapshot isolated to one Series/Phase/Sub-Phase/Mode bucket.</summary>
+        </member>
+        <member name="T:FightingAllstar.Contracts.Meta.TeamMetaEntry">
+            <summary>One ranked 3-active + 1-reserve team entry inside a Phase/Sub-Phase bucket.</summary>
+        </member>
+        <member name="T:FightingAllstar.Contracts.Meta.TeamUsageSample">
+            <summary>Server-harvested online player usage rollup input for one bucket and slot layout.</summary>
+        </member>
+        <member name="T:FightingAllstar.Contracts.Meta.AiTeamEvaluationRecord">
+            <summary>Offline ML-Agents paired-side evaluation summary for one team in one bucket.</summary>
+        </member>
+        <member name="F:FightingAllstar.Contracts.Meta.AiTeamEvaluationRecord.AvgRemainingHpBp">
+            <summary>Average surviving team HP% across all AI matches in basis points (0..10000). 0 = not recorded.</summary>
+        </member>
+        <member name="F:FightingAllstar.Contracts.Meta.AiTeamEvaluationRecord.AvgWinTurnsX10">
+            <summary>Average turns needed to win multiplied by 10 (e.g., 85 = 8.5 turns). 0 = no wins / not recorded.</summary>
+        </member>
+        <member name="F:FightingAllstar.Contracts.Meta.AiTeamEvaluationRecord.CleanWinCount">
+            <summary>Number of decisive wins achieved with all 4 team members still alive (zero ally KOs).</summary>
+        </member>
+        <member name="F:FightingAllstar.Contracts.Meta.AiTeamEvaluationRecord.IsManualTeam">
+            <summary>True when registered via the user's Manual Meta Team Registry or Coordinator list.</summary>
+        </member>
+        <member name="T:FightingAllstar.Contracts.Meta.AiBucketEvaluationBatch">
+            <summary>Export bundle produced by the ML-Agents evaluation runner for one bucket.</summary>
+        </member>
+        <member name="F:FightingAllstar.Contracts.Meta.AiBucketEvaluationBatch.EvalEpoch">
+            <summary>Rules/reward/arena evaluation epoch. Mismatched epochs prevent stale pre-change stats from leaking.</summary>
+        </member>
+        <member name="T:FightingAllstar.Contracts.Persistence.DocumentSnapshot">
+            <summary>Opaque document data keeps provider SDK types outside Core, Contracts, and the Unity client.</summary>
+        </member>
+        <member name="T:FightingAllstar.Contracts.Persistence.ITransactionalDocumentStore">
+            <summary>
+            Provider adapter must atomically compare all expected versions and apply all writes. It must not call remote
+            services from inside a transaction callback; callers prepare deterministic outcomes before committing.
+            </summary>
+        </member>
+        <member name="T:FightingAllstar.Contracts.Projections.BattleView">
+            <summary>Recipient-specific battle view. Opponent cards and private RNG state have no fields in this contract.</summary>
+        </member>
+        <member name="T:FightingAllstar.Contracts.Protocol.CommandFingerprint">
+            <summary>Canonical request binding used by durable idempotency records.</summary>
+        </member>
+        <member name="T:FightingAllstar.Contracts.Protocol.CommandEnvelope`1">
+            <summary>Transport metadata. Subject identity is deliberately supplied by verified authentication, never the body.</summary>
+        </member>
+        <member name="T:FightingAllstar.Contracts.Protocol.CommandReceipt`1">
+            <summary>Stored with a successful command so a retry returns the original result without applying it again.</summary>
+        </member>
+        <member name="T:FightingAllstar.Contracts.Security.ITokenIdentityValidator">
+            <summary>Server adapter validates issuer, audience, signature, and lifetime; invalid tokens return null.</summary>
+        </member>
+        <member name="T:FightingAllstar.Contracts.Security.VerifiedIdentity">
+            <summary>Identity output produced only after a trusted server adapter validates a provider token.</summary>
+        </member>
+    </members>
+</doc>

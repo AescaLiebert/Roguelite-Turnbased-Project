@@ -15,41 +15,77 @@ MonoBehaviour:
   profile:
     schemaVersion: 1
     subjectId: guest:local-development
-    diamonds: 1000000
+    diamonds: 9999999
     featuredGuaranteeProgress: 10
     selectorEntitlements: 0
     duplicateTokens: 0
     characterDupeTokens: []
     artifactAutoSelectRarity: 1
     characters:
-    - instanceId: b4c9f5b45d274fe99f0cff5d44f2de01
+    - instanceId: c7054f6821e242c1a26f3494c7995031
       definitionId: fighter.kyo94
-      constellationTier: 1
+      constellationTier: 0
+      constellationCrests: 0
       level: 1
       levelCap: 10
-    - instanceId: fcdf082db642460391dbdd657bb46fdb
-      definitionId: fighter.chin94
-      constellationTier: 2
-      level: 1
-      levelCap: 10
-    - instanceId: 9cdc6ea66a4d4075a07f52e67da81f84
-      definitionId: fighter.kensou94
-      constellationTier: 2
-      level: 1
-      levelCap: 10
-    - instanceId: 1b1ec804b0934e20a56f4342ce8e2b45
-      definitionId: fighter.king94
-      constellationTier: 1
-      level: 1
-      levelCap: 10
-    - instanceId: fd208188fac14cf1907ea6d594a69f2d
+    - instanceId: c0615b4bb5a04e0d912baf4420020134
       definitionId: fighter.benimaru94
-      constellationTier: 1
+      constellationTier: 0
+      constellationCrests: 0
       level: 1
       levelCap: 10
-    - instanceId: 59b9a5d8f16f4e7589b24c4a906cd983
-      definitionId: fighter.mai94
+    - instanceId: 27dcfa49aaa944a4a8a195e798e9b40d
+      definitionId: fighter.goro94
+      constellationTier: 0
+      constellationCrests: 0
+      level: 1
+      levelCap: 10
+    - instanceId: ff27ce9d0b3a4783996f0121958c96af
+      definitionId: fighter.lucky94
+      constellationTier: 0
+      constellationCrests: 0
+      level: 1
+      levelCap: 10
+    - instanceId: a204243dca4a49ea99bea1fd277b32d5
+      definitionId: fighter.heavyd94
+      constellationTier: 0
+      constellationCrests: 0
+      level: 1
+      levelCap: 10
+    - instanceId: 1dc2962bd458467bb30a72f500931d29
+      definitionId: fighter.lisa
+      constellationTier: 0
+      constellationCrests: 0
+      level: 1
+      levelCap: 10
+    - instanceId: d14285962d124767a1e94a76f821da0a
+      definitionId: fighter.lumine-anemo
+      constellationTier: 0
+      constellationCrests: 0
+      level: 1
+      levelCap: 10
+    - instanceId: f57d7b83825c45ffa8569911860303b3
+      definitionId: fighter.ryo94
       constellationTier: 1
+      constellationCrests: 0
+      level: 1
+      levelCap: 10
+    - instanceId: 01701109a0fb452a9e8cf027d10fd40a
+      definitionId: fighter.amber
+      constellationTier: 1
+      constellationCrests: 0
+      level: 1
+      levelCap: 10
+    - instanceId: 77eb134f19b14354b356a7e2d735c1cf
+      definitionId: fighter.yuri94
+      constellationTier: 0
+      constellationCrests: 0
+      level: 1
+      levelCap: 10
+    - instanceId: f60e9ca25f884b0ab3642d49099d4fb2
+      definitionId: fighter.brian94
+      constellationTier: 0
+      constellationCrests: 0
       level: 1
       levelCap: 10
     formation:
@@ -60,7 +96,34 @@ MonoBehaviour:
     dungeonFormations: []
     claimedRunRewards: []
     items:
-      Coins: 0
-      Materials: []
-      Artifacts: []
-      ClaimedReceiptIds: []
+      Coins: 600
+      Materials:
+      - ItemId: material.phase.1
+        Amount: 2
+      - ItemId: material.subphase.4
+        Amount: 1
+      - ItemId: material.artifact-dust
+        Amount: 2
+      - ItemId: material.series.series.kof
+        Amount: 1
+      Artifacts:
+      - InstanceId: 63078798b5a34c75890f2aa4f31a8aa7:reward:r1n1:artifact:0
+        ItemId: artifact.striker.goblet
+        SourceRunId: 63078798b5a34c75890f2aa4f31a8aa7
+        SourceNodeId: r1n1
+        Rarity: 1
+        SchemaVersion: 3
+        Seed: -767055187
+        Level: 0
+        Experience: 0
+        Set: 0
+        Slot: 3
+        Favourite: 0
+        EquippedCharacterId: 
+        MainStat:
+          Stat: 13
+          Percent: 1
+          Value: 465
+        Substats: []
+      ClaimedReceiptIds:
+      - 63078798b5a34c75890f2aa4f31a8aa7:reward:r1n1

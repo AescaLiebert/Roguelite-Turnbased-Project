@@ -19,5 +19,41 @@
         <member name="T:FightingAllstar.Server.Application.IServerClock">
             <summary>Injectable UTC clock used to enforce verified identity expiry at the application boundary.</summary>
         </member>
+        <member name="T:FightingAllstar.Server.Application.Meta.TeamMetaAggregationService">
+            <summary>
+            Server-authoritative Team META harvesting, AI win-rate ingestion, and bucket publishing service.
+            Enforces strict Phase/Sub-Phase isolation, verified identity, and per-player daily anti-spam deduplication.
+            </summary>
+        </member>
+        <member name="M:FightingAllstar.Server.Application.Meta.TeamMetaAggregationService.RecordAuthoritativeRunUsageAsync(FightingAllstar.Contracts.Security.VerifiedIdentity,FightingAllstar.Core.Run.DungeonProfile,System.String,System.Collections.Generic.IReadOnlyList{System.String},System.String,System.Int32,System.Threading.CancellationToken)">
+            <summary>
+            Called exclusively by trusted server RunService when a player commits a legal online dungeon run.
+            Deduplicates by (bucketKey, canonicalTeamKey, subjectHash, utcDay) so no player/bot can spam use rate.
+            </summary>
+        </member>
+        <member name="M:FightingAllstar.Server.Application.Meta.TeamMetaAggregationService.IngestAiEvaluationBatchAsync(FightingAllstar.Contracts.Meta.AiBucketEvaluationBatch,System.Threading.CancellationToken)">
+            <summary>Ingests a signed/trusted offline ML-Agents evaluation batch strictly for its declared bucket.</summary>
+        </member>
+        <member name="M:FightingAllstar.Server.Application.Meta.TeamMetaAggregationService.RebuildAndPublishBucketAsync(FightingAllstar.Core.Run.DungeonProfile,System.String,System.Nullable{System.TimeSpan},FightingAllstar.Core.Meta.TeamMetaRankingConfig,System.Threading.CancellationToken)">
+            <summary>
+            Rolls up rolling-window online player usage + latest AI evaluations for ONE isolated bucket
+            and atomically publishes the read-only TeamMetaSnapshot.
+            </summary>
+        </member>
+        <member name="M:FightingAllstar.Server.Application.Meta.TeamMetaAggregationService.GetPublishedTierlistAsync(System.String,System.String,System.Threading.CancellationToken)">
+            <summary>Authenticated read endpoint backing GET /v1/meta/tierlists/{bucketKey}.</summary>
+        </member>
+        <member name="T:FightingAllstar.Server.Application.Meta.TeamUsageEventRecord">
+            <summary>Server-only immutable record of one qualifying online player formation entry.</summary>
+        </member>
+        <member name="T:FightingAllstar.Server.Application.Meta.ITeamMetaRepository">
+            <summary>
+            Provider-neutral persistence seam for Team META Tierlists (Firestore Admin SDK adapter in Phase F).
+            All writes are server-only; clients only ever read published snapshots.
+            </summary>
+        </member>
+        <member name="T:FightingAllstar.Server.Application.Meta.InMemoryTeamMetaRepository">
+            <summary>Thread-safe in-memory implementation for headless tests and local development servers.</summary>
+        </member>
     </members>
 </doc>

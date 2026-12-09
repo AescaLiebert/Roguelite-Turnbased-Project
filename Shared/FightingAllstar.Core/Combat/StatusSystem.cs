@@ -696,7 +696,11 @@ namespace FightingAllstar.Core.Combat
         }
 
         public static bool IsCardUseBlocked(FighterState fighter, CardCategory category, int rank, bool isUltimate,
-            bool includesCardEffect = false)
+            bool includesCardEffect = false) =>
+            IsCardUseBlockedCore(fighter, category, rank, isUltimate, includesCardEffect, assumeCleansed: false);
+
+        private static bool IsCardUseBlockedCore(FighterState fighter, CardCategory category, int rank, bool isUltimate,
+            bool includesCardEffect, bool assumeCleansed)
         {
             var statuses = fighter?.Statuses?.Instances;
             if (statuses == null) return false;
@@ -714,8 +718,92 @@ namespace FightingAllstar.Core.Combat
             if (!isUltimate && rank >= 2) requested |= CardCategoryMask.RankTwoOrThree;
             if (includesCardEffect) requested |= CardCategoryMask.CardEffects;
             foreach (var status in statuses)
-                if (status?.Recipe != null && (status.Recipe.DisableMask & requested) != 0) return true;
+            {
+                if (status?.Recipe == null || (status.Recipe.DisableMask & requested) == 0) continue;
+                if (assumeCleansed && IsCleansableDebuff(status)) continue;
+                return true;
+            }
             return false;
+        }
+
+        private static bool IsCleansableDebuff(StatusInstance status) =>
+            status?.Recipe != null &&
+            !status.Recipe.StructuralEntityMarker &&
+            status.Recipe.Color != StatusColor.Grey &&
+            status.Recipe.Polarity == StatusPolarity.Debuff;
+
+        /// <summary>
+        /// Updates <paramref name="cleansedFighterIds"/> with allies cleansed by <paramref name="card"/>
+        /// if the card is executable (either unblocked now or unlocked by an earlier cleanse in the set).
+        /// </summary>
+        public static void AccumulateCleansedFighters(BattleTeamState team, CardState card, string targetFighterId,
+            HashSet<string> cleansedFighterIds)
+        {
+            if (team == null || card == null || cleansedFighterIds == null) return;
+            var owner = team.FindFighter(card.OwnerFighterId);
+            if (owner == null || !owner.IsAlive || owner.IsReserve) return;
+            if (!AbilityVariantSystem.TryResolve(owner, card, out var effect) || effect == null) return;
+            var category = CardRules.GetEffectCategory(card);
+            var includesCardEffect = effect.Sequence != null && effect.Sequence.Count > 0;
+            var alreadyCleansed = cleansedFighterIds.Contains(owner.Id);
+            if (IsCardUseBlockedCore(owner, category, card.Rank, card.Kind == CardKind.Ultimate,
+                includesCardEffect, assumeCleansed: alreadyCleansed)) return;
+
+            CollectCleanseOperationTargets(effect, card, owner, targetFighterId, team, cleansedFighterIds);
+            if (effect.Sequence == null) return;
+            foreach (var step in effect.Sequence)
+                if (step?.Effect != null)
+                    CollectCleanseOperationTargets(step.Effect, card, owner, targetFighterId, team, cleansedFighterIds);
+        }
+
+        private static void CollectCleanseOperationTargets(EffectOperationDefinition operation, CardState card,
+            FighterState owner, string targetFighterId, BattleTeamState team, HashSet<string> cleansedFighterIds)
+        {
+            if (operation == null || (operation.Kind != EffectKind.Cleanse && operation.Kind != EffectKind.RemoveDebuffs))
+                return;
+            var scope = operation.Target == EffectTargetScope.SelectedEnemy && card != null
+                ? card.TargetScope : operation.Target;
+            switch (scope)
+            {
+                case EffectTargetScope.Self:
+                    cleansedFighterIds.Add(owner.Id);
+                    break;
+                case EffectTargetScope.SelectedAlly:
+                    cleansedFighterIds.Add(string.IsNullOrEmpty(targetFighterId) ? owner.Id : targetFighterId);
+                    break;
+                case EffectTargetScope.AllAllies:
+                    foreach (var ally in team.LivingActive())
+                        cleansedFighterIds.Add(ally.Id);
+                    break;
+            }
+        }
+
+        /// <summary>
+        /// Returns true when <paramref name="card"/> is currently blocked by a disable status on
+        /// <paramref name="owner"/>, but cleansing <paramref name="owner"/> via an earlier queued action
+        /// in <paramref name="cleansedFighterIds"/> will unblock it before execution.
+        /// </summary>
+        public static bool WillCleanseUnlockCard(CardState card, FighterState owner, ISet<string> cleansedFighterIds)
+        {
+            if (card == null || owner == null || cleansedFighterIds == null || !cleansedFighterIds.Contains(owner.Id))
+                return false;
+            if (!AbilityVariantSystem.TryResolve(owner, card, out var effect) || effect == null) return false;
+            var category = CardRules.GetEffectCategory(card);
+            var includesCardEffect = effect.Sequence != null && effect.Sequence.Count > 0;
+            var isUltimate = card.Kind == CardKind.Ultimate;
+            return IsCardUseBlockedCore(owner, category, card.Rank, isUltimate, includesCardEffect, assumeCleansed: false) &&
+                !IsCardUseBlockedCore(owner, category, card.Rank, isUltimate, includesCardEffect, assumeCleansed: true);
+        }
+
+        public static bool WillPriorCleanseUnlockCard(BattleTeamState team, CardState card, FighterState owner,
+            IReadOnlyList<(CardState Card, string TargetFighterId)> priorActions)
+        {
+            if (team == null || card == null || owner == null || priorActions == null || priorActions.Count == 0)
+                return false;
+            var cleansed = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var prior in priorActions)
+                AccumulateCleansedFighters(team, prior.Card, prior.TargetFighterId, cleansed);
+            return WillCleanseUnlockCard(card, owner, cleansed);
         }
 
     public const string RecoveryBlockedMessage = "Can't Recovery";

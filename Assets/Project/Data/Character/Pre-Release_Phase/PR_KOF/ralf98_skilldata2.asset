@@ -17,7 +17,7 @@ MonoBehaviour:
   statusVisuals: []
   ranks:
   - Wording:
-      rid: 1001
+      rid: 1000
     description: "\u0E15\u0E31\u0E49\u0E07\u0E17\u0E48\u0E32\u0E22\u0E31\u0E48\u0E27\u0E22\u0E38
       \u0E40\u0E1E\u0E34\u0E48\u0E21\u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48\u0E17\u0E33\u0E44\u0E14\u0E49
       75% 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19"
@@ -483,7 +483,7 @@ MonoBehaviour:
       Batches: []
       Sequence: []
   - Wording:
-      rid: 1002
+      rid: 1004
     description: "\u0E15\u0E31\u0E49\u0E07\u0E17\u0E48\u0E32\u0E22\u0E31\u0E48\u0E27\u0E22\u0E38
       \u0E40\u0E1E\u0E34\u0E48\u0E21\u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48\u0E17\u0E33\u0E44\u0E14\u0E49
       75% 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19"
@@ -949,7 +949,7 @@ MonoBehaviour:
       Batches: []
       Sequence: []
   - Wording:
-      rid: 1003
+      rid: 1005
     description: "\u0E15\u0E31\u0E49\u0E07\u0E17\u0E48\u0E32\u0E22\u0E31\u0E48\u0E27\u0E22\u0E38
       \u0E40\u0E1E\u0E34\u0E48\u0E21\u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48\u0E17\u0E33\u0E44\u0E14\u0E49
       75% 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19"
@@ -1443,7 +1443,7 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 1001
+    - rid: 1000
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
         Text: Assume a Stance which Taunt, Increase own Damage Dealt by <color=#FBBF24><b>30%</b></color>
@@ -1452,7 +1452,7 @@ MonoBehaviour:
         AutomaticKeywords: 1
         KeywordNotes: 
         Highlights: []
-    - rid: 1002
+    - rid: 1004
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
         Text: Assume a Stance which Taunt, Increase own Damage Dealt by <color=#FBBF24><b>50%</b></color>
@@ -1461,7 +1461,7 @@ MonoBehaviour:
         AutomaticKeywords: 1
         KeywordNotes: 
         Highlights: []
-    - rid: 1003
+    - rid: 1005
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
         Text: Assume a Stance which Taunt, Increase own Damage Dealt by <color=#FBBF24><b>85%</b></color>

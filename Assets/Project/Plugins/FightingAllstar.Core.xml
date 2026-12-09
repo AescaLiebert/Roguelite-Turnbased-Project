@@ -44,6 +44,13 @@
             a blended set of weights that reflect the team's natural playstyle.
             </summary>
         </member>
+        <member name="M:FightingAllstar.Core.Combat.AI.AiPersonalityProfile.ForFastTraining(FightingAllstar.Core.Combat.BattleTeamState)">
+            <summary>
+            Real Dungeon / Training Lab EnemyAiPlanner with a tight search budget for fast ML-Agents sparring
+            and symmetric both-side team benchmarking. Preserves full team-derived weights, elemental combos,
+            stance cancels, cleanse/heal ordering, and card merge evaluation.
+            </summary>
+        </member>
         <member name="T:FightingAllstar.Core.Combat.AI.AiPlanningObservation">
             <summary>Detached planning inputs and public facts from resolved actions.</summary>
         </member>
@@ -270,6 +277,19 @@
         <member name="M:FightingAllstar.Core.Combat.StatusSystem.ClampCurrentHealthToEffectiveMax(FightingAllstar.Core.Combat.FighterState)">
             <summary>Clamp current HP when damage or another non-MaxHP operation exceeds the effective maximum.</summary>
         </member>
+        <member name="M:FightingAllstar.Core.Combat.StatusSystem.AccumulateCleansedFighters(FightingAllstar.Core.Combat.BattleTeamState,FightingAllstar.Core.Combat.CardState,System.String,System.Collections.Generic.HashSet{System.String})">
+            <summary>
+            Updates <paramref name="cleansedFighterIds"/> with allies cleansed by <paramref name="card"/>
+            if the card is executable (either unblocked now or unlocked by an earlier cleanse in the set).
+            </summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Combat.StatusSystem.WillCleanseUnlockCard(FightingAllstar.Core.Combat.CardState,FightingAllstar.Core.Combat.FighterState,System.Collections.Generic.ISet{System.String})">
+            <summary>
+            Returns true when <paramref name="card"/> is currently blocked by a disable status on
+            <paramref name="owner"/>, but cleansing <paramref name="owner"/> via an earlier queued action
+            in <paramref name="cleansedFighterIds"/> will unblock it before execution.
+            </summary>
+        </member>
         <member name="M:FightingAllstar.Core.Combat.StatusSystem.GetExplicitFamilyDamageDealtBp(FightingAllstar.Core.Combat.FighterState,FightingAllstar.Core.Content.DamageFamily)">
             <summary>Explicit family bonuses only; global bonuses already present on Normal must not cross a second time.</summary>
         </member>
@@ -477,6 +497,157 @@
         </member>
         <member name="T:FightingAllstar.Core.Economy.LocalEconomyService">
             <summary>Disposable offline economy simulation. It grants no online entitlement or trusted currency.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Meta.Rl.BattleEpisodeMetrics">
+            <summary>Final battle telemetry used to distinguish strong teams &amp; 4th-slot variants beyond binary W/L.</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Meta.Rl.BattleEpisodeMetrics.PlayerRemainingHpBp">
+            <summary>Player team remaining HP% in basis points (0..10000).</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Meta.Rl.BattleEpisodeMetrics.OpponentRemainingHpBp">
+            <summary>Opponent team remaining HP% in basis points (0..10000).</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Meta.Rl.BattleEpisodeMetrics.PlayerCleanWin">
+            <summary>True when Player won with all 4 fighters alive (0 ally KOs).</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Meta.Rl.BattleEpisodeMetrics.OpponentCleanWin">
+            <summary>True when Opponent won with all 4 fighters alive (0 ally KOs).</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Meta.Rl.BattleRlEnvironment">
+            <summary>
+            Pure headless step-by-step RL gym environment over FightingAllstar.Core.BattleEngine.
+            Every observation and legal action mask is derived exclusively from AiPlanningObservation,
+            guaranteeing zero leakage of opponent private hands or live RNG.
+            </summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Meta.Rl.BattleRlEnvironment.EncodeObservation">
+            <summary>Encodes the current detached AiPlanningObservation into a fixed-length normalized float vector.</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Meta.Rl.BattleRlEnvironment.GetActionMask">
+            <summary>Computes an exact legality mask over all 92 discrete actions using PlanDraft rules.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Meta.Rl.FastHeuristicBattlePolicy">
+            <summary>
+            High-speed (&lt; 1 ms/turn) tactical policy using the real BoardAnalyzer (stance cancels,
+            cleanse-before-heal, 5-PG ultimate denial, elemental contacts, ready ultimates, threat priority,
+            and rank-up play ordering) without heavy multi-branch battle-state cloning.
+            Designed for Unity ML-Agents main-thread sparring so 16+ parallel arenas never stall or time out.
+            </summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Meta.Rl.DungeonFastPlannerPolicy">
+            <summary>Full Dungeon EnemyAiPlanner with tight ForFastTraining budget (use in multi-core CLI / offline evaluation).</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Meta.Rl.RlActionBattlePolicy">
+            <summary>Adapts any discrete RL/ONNX policy (observation + legal mask -> flat action 0..91) into IBattlePolicy.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Meta.Rl.PairedTeamEvaluator">
+            <summary>
+            Runs mirrored paired-side headless matches over FightingAllstar.Core to compute
+            unbiased Win Rates and Elo ratings for a Phase/Sub-Phase candidate team pool.
+            </summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Meta.TeamCandidateGenerationConfig.TopActivePoolSize">
+            <summary>Number of top-power active fighters used to enumerate ceiling/SSR cores.</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Meta.TeamCandidateGenerationConfig.FourthSlotVariantsPerTopCore">
+            <summary>Number of top reserve specialists tested per top 3-active core for 4th-slot playoffs.</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Meta.TeamCandidateGenerationConfig.TopCoresForFourthSlotPlayoff">
+            <summary>How many top 3-active cores receive automatic 4th-slot playoff expansion.</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Meta.TeamCandidateGenerationConfig.PowerAndSynergyBudgetRatio">
+            <summary>Budget fraction reserved for power-ceiling + synergy + challenger cores before random coverage fill.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Meta.TeamCandidateGenerator">
+            <summary>
+            Rarity-, stat-, role-, passive-, and synergy-aware candidate team generator for META tierlist evaluation.
+            Guarantees high-rarity/power-ceiling teams (e.g., Full SSR with proper 4th-slot Reserve specialist),
+            pairs newly-unlocked phase characters with strong teammates, and supports 4th-slot playoff expansion.
+            </summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Meta.TeamCandidateGenerator.GenerateFourthSlotPlayoffVariants(System.String[],System.Collections.Generic.IReadOnlyList{FightingAllstar.Core.Content.CharacterDefinition},System.Collections.Generic.ISet{System.String},System.Int32)">
+            <summary>
+            Given a strong 3-active core, generates the highest-suitability 4th-slot Reserve variants
+            not already present in existingTeamKeys so top cores get tested with their optimal sub.
+            </summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Meta.TeamCandidateGenerator.TryMutateTeam(System.String[],System.Collections.Generic.IReadOnlyList{FightingAllstar.Core.Content.CharacterDefinition},System.Collections.Generic.ISet{System.String},System.Random)">
+            <summary>
+            Mutates one slot of a high-performing team with a strong compatible fighter to discover
+            upgraded meta compositions during iterative evolution.
+            </summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Meta.TeamMetaKeyRules">
+            <summary>Builds phase-isolated bucket keys and canonical 3-active + 1-reserve team keys.</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Meta.TeamMetaKeyRules.TryGetPreviousSubPhase(System.Int32,System.Int32,System.Int32@,System.Int32@)">
+            <summary>
+            Resolves the immediately preceding progression sub-phase:
+            (phase, sub > 0) -> (phase, sub - 1); (phase > 1, 0) -> (phase - 1, 4).
+            </summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Meta.TeamMetaKeyRules.ToSafeFileName(System.String)">
+            <summary>Converts a bucket key into a deterministic Windows/Android-safe filename (without extension).</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Meta.TeamMetaKeyRules.TryCanonicalizeTeam(System.Collections.Generic.IReadOnlyList{System.String},System.String@,System.String[]@)">
+            <summary>
+            Canonicalizes a complete 4-fighter team ([active0, active1, active2, reserve]).
+            Active order is sorted canonically while reserve remains distinct. Partial or duplicate teams return false.
+            </summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Meta.TeamMetaKeyRules.TryBuildActiveCoreKey(System.Collections.Generic.IReadOnlyList{System.String},System.String@)">
+            <summary>
+            Builds the canonical 3-active core key ("act:a,b,c"), ignoring the 4th Reserve slot.
+            Used to group sibling 4th-slot variants for playoffs and best-sub consolidation.
+            </summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Meta.TeamMetaRankingConfig.DrawCredit">
+            <summary>Weight given to draws in win-rate calculation (&lt; 0.5 discourages 40-turn stall comps).</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Meta.TeamMetaRankingConfig.EloLogisticScale">
+            <summary>Logistic Elo scale dividing (Elo - 1500) when normalizing Strength-of-Schedule into 0..1.</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Meta.TeamMetaRankingConfig.AiEloWeightBp">
+            <summary>AI strength blend weights (when dominance telemetry is recorded): Elo + WinRate + Dominance = 10000 bp.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Meta.TeamMetaRankingEngine">
+            <summary>
+            Computes strict Phase/Sub-Phase-isolated Team META Tierlist snapshots from
+            player usage samples and ML-Agents paired-side win-rate evaluations.
+            </summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Meta.TeamMetaRankingEngine.CreateSoftResetCarryover(FightingAllstar.Contracts.Meta.AiBucketEvaluationBatch,System.String,System.Int32,System.Double,System.Int32)">
+            <summary>
+            Soft-resets Top-K reigning champion teams from a previous sub-phase into the next sub-phase:
+            pulls Elo toward 1500 by eloRetention and caps prior match volume to maxSeedMatches so old teams
+            start as defending benchmarks yet naturally fall off if new-phase teams beat them.
+            Player Use Rate is NEVER carried over.
+            </summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Meta.TeamSuggestionQuery.SlottedFighterIds">
+            <summary>Length 0..4 array representing slots [Active0, Active1, Active2, Reserve]. Null/empty entries are ignored.</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Meta.TeamSuggestionQuery.DeduplicateSameFourRoster">
+            <summary>When true, keeps only the highest-ranked variant of any identical 4-character set (filtering out 4th-sub-slot swaps without deleting raw data).</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Meta.TeamSuggestionQuery.MaxVariantsPerActiveCore">
+            <summary>Maximum variants shown per unique 3-active core in unfiltered AllMeta view (0 = unlimited, 1 = show only the strongest 4th slot per 3-man core).</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Meta.TeamSuggestionQuery.MaxTeamsPerCharacter">
+            <summary>Maximum times any single character may appear in unfiltered AllMeta view (0 = unlimited). Filters out weaker redundant filler teams without deleting raw data.</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Meta.TeamSuggestionQuery.MaxFilteredResults">
+            <summary>Maximum matched teams returned when filtering by slotted characters (0 = unlimited). Eliminates low-tier clutter and UI lag.</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Meta.TeamSuggestionQuery.MaxAllMetaResults">
+            <summary>Maximum cards returned in unfiltered AllMeta view (0 = unlimited) to keep UI rendering instant.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Meta.TeamSuggestionFilter">
+            <summary>
+            Live in-memory filter over a Phase/Sub-Phase TeamMetaSnapshot.
+            Zero slotted characters (or AllMeta mode) yields the unfiltered Team META Tierlist.
+            Slotted characters filter the dataset while preserving the exact bucket rank order.
+            </summary>
         </member>
         <member name="T:FightingAllstar.Core.Run.DungeonEnemyFactory">
             <summary>Starting balance values. Enemy equipment and levels are frozen with the route.</summary>

@@ -26,5 +26,6 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Project/Scenes/BattleTeyvat.unity
     guid: 5473fc8307885174487fc69af0f321c0
-  m_configObjects: {}
+  m_configObjects:
+    com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
   m_UseUCBPForAssetBundles: 0
