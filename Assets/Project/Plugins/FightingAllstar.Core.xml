@@ -546,6 +546,9 @@
             unbiased Win Rates and Elo ratings for a Phase/Sub-Phase candidate team pool.
             </summary>
         </member>
+        <member name="F:FightingAllstar.Core.Meta.TeamCandidateGenerationConfig.PassiveMode">
+            <summary>Battle mode used to evaluate passive mode gates (PvE vs PvP).</summary>
+        </member>
         <member name="F:FightingAllstar.Core.Meta.TeamCandidateGenerationConfig.TopActivePoolSize">
             <summary>Number of top-power active fighters used to enumerate ceiling/SSR cores.</summary>
         </member>
@@ -555,26 +558,33 @@
         <member name="F:FightingAllstar.Core.Meta.TeamCandidateGenerationConfig.TopCoresForFourthSlotPlayoff">
             <summary>How many top 3-active cores receive automatic 4th-slot playoff expansion.</summary>
         </member>
+        <member name="F:FightingAllstar.Core.Meta.TeamCandidateGenerationConfig.MaxInitialVariantsPerActiveCore">
+            <summary>Maximum variants of the exact same 3-active core seeded during initial generation (relaxed only for tiny rosters).</summary>
+        </member>
         <member name="F:FightingAllstar.Core.Meta.TeamCandidateGenerationConfig.PowerAndSynergyBudgetRatio">
-            <summary>Budget fraction reserved for power-ceiling + synergy + challenger cores before random coverage fill.</summary>
+            <summary>Budget fraction reserved for structured archetypes before synergy-guided coverage fill.</summary>
         </member>
         <member name="T:FightingAllstar.Core.Meta.TeamCandidateGenerator">
             <summary>
-            Rarity-, stat-, role-, passive-, and synergy-aware candidate team generator for META tierlist evaluation.
-            Guarantees high-rarity/power-ceiling teams (e.g., Full SSR with proper 4th-slot Reserve specialist),
-            pairs newly-unlocked phase characters with strong teammates, and supports 4th-slot playoff expansion.
+            Attribute-, Passive-Restriction-, Trait-, Roster-Dependency-, Stat/CC-, and Rarity-aware
+            candidate team formatter for META tierlist evaluation.
+            Allocates explicit budgets across distinct playstyles (High-CC OTK Nuke, Stall/Tank/Sustain,
+            Attribute Synergy, Trait/Pair Synergy, DOT/Elemental Reaction, Top-Rarity Ceiling, and Phase Challengers)
+            so the arena evaluates genuinely distinct archetypes instead of random or single-core filler.
             </summary>
         </member>
-        <member name="M:FightingAllstar.Core.Meta.TeamCandidateGenerator.GenerateFourthSlotPlayoffVariants(System.String[],System.Collections.Generic.IReadOnlyList{FightingAllstar.Core.Content.CharacterDefinition},System.Collections.Generic.ISet{System.String},System.Int32)">
+        <member name="M:FightingAllstar.Core.Meta.TeamCandidateGenerator.GenerateFourthSlotPlayoffVariants(System.String[],System.Collections.Generic.IReadOnlyList{FightingAllstar.Core.Content.CharacterDefinition},System.Collections.Generic.ISet{System.String},System.Int32,FightingAllstar.Core.Content.BattleModeMask)">
             <summary>
-            Given a strong 3-active core, generates the highest-suitability 4th-slot Reserve variants
-            not already present in existingTeamKeys so top cores get tested with their optimal sub.
+            Given a strong 3-active core, generates the highest SYNERGY-COMPATIBLE 4th-slot Reserve variants
+            (checking Attributes, Passive Restrictions, Traits, Roster Requirements, and Mode)
+            not already present in existingTeamKeys so top cores get tested with their true optimal sub.
             </summary>
         </member>
-        <member name="M:FightingAllstar.Core.Meta.TeamCandidateGenerator.TryMutateTeam(System.String[],System.Collections.Generic.IReadOnlyList{FightingAllstar.Core.Content.CharacterDefinition},System.Collections.Generic.ISet{System.String},System.Random)">
+        <member name="M:FightingAllstar.Core.Meta.TeamCandidateGenerator.TryMutateTeam(System.String[],System.Collections.Generic.IReadOnlyList{FightingAllstar.Core.Content.CharacterDefinition},System.Collections.Generic.ISet{System.String},System.Random,FightingAllstar.Core.Content.BattleModeMask)">
             <summary>
-            Mutates one slot of a high-performing team with a strong compatible fighter to discover
-            upgraded meta compositions during iterative evolution.
+            Mutates one slot of a high-performing team with a synergy-compatible fighter (evaluated against
+            the retained 3 teammates' Attributes, Passive Restrictions, Traits, and Playstyle) to discover
+            upgraded meta compositions during iterative evolution without collapsing into generic SSR piles.
             </summary>
         </member>
         <member name="T:FightingAllstar.Core.Meta.TeamMetaKeyRules">
@@ -647,6 +657,20 @@
             Live in-memory filter over a Phase/Sub-Phase TeamMetaSnapshot.
             Zero slotted characters (or AllMeta mode) yields the unfiltered Team META Tierlist.
             Slotted characters filter the dataset while preserving the exact bucket rank order.
+            </summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Meta.UnitCombatProfile">
+            <summary>
+            Executable-data profile for a fighter, derived primarily from Attributes, Passive Restrictions,
+            Passive Auras/Reactions/Support, Traits, Stats/CombatClass, Skills, and Rarity.
+            Textual Role is intentionally treated only as a weak fallback tiebreaker.
+            </summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Meta.TeamSynergyEvaluator">
+            <summary>
+            Scores how well a 4th-slot Reserve fits a 3-active core, and how cohesive a full 4-fighter
+            team is under a given playstyle archetype, based on actual Attributes, Passive Restrictions,
+            Traits, Roster Requirements, DOT/Elemental chains, Combat Class, and Rarity.
             </summary>
         </member>
         <member name="T:FightingAllstar.Core.Run.DungeonEnemyFactory">

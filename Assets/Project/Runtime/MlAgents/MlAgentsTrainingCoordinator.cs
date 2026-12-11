@@ -78,7 +78,7 @@ namespace FightingAllstar.Runtime.MlAgents
 
         [Header("Evaluation Epoch & Leak Guard")]
         [Tooltip("Bump this whenever battle rules, rewards, or arena setup change so stale pre-change W/L stats cannot leak into the tierlist.")]
-        [SerializeField] private string evalEpoch = "selfplay-v2";
+        [SerializeField] private string evalEpoch = "selfplay-v3";
         [Tooltip("When true, ignores stale W/L/Elo records from older EvalEpoch or ModelVersion JSON files.")]
         [SerializeField] private bool resetStatsOnEpochMismatch = true;
 
@@ -93,7 +93,7 @@ namespace FightingAllstar.Runtime.MlAgents
         [SerializeField] private int benchmarkLevel = 90;
         [SerializeField, Range(0, 5)] private int benchmarkConstellation = 0;
         [SerializeField] private BattleModeMask passiveMode = BattleModeMask.PvE;
-        [SerializeField, Range(4, 150)] private int maxCandidateTeams = 64;
+        [SerializeField, Range(4, 150)] private int maxCandidateTeams = 96;
         [SerializeField] private string modelVersion = "local-mlagent-v2";
 
         [Header("Local Snapshot Export")]
@@ -543,7 +543,7 @@ namespace FightingAllstar.Runtime.MlAgents
                 if (seenCores.Count >= 5) break;
                 if (string.IsNullOrEmpty(top.ActiveCoreKey) || !seenCores.Add(top.ActiveCoreKey)) continue;
                 var variants = TeamCandidateGenerator.GenerateFourthSlotPlayoffVariants(
-                    top.Slots, _eligibleRoster, existingKeys, maxVariants: 2);
+                    top.Slots, _eligibleRoster, existingKeys, maxVariants: 2, passiveMode: passiveMode);
                 foreach (var v in variants)
                 {
                     if (TeamMetaKeyRules.TryCanonicalizeTeam(v.Slots, out var k, out _) && existingKeys.Add(k))
@@ -551,12 +551,19 @@ namespace FightingAllstar.Runtime.MlAgents
                 }
             }
 
-            // 2. Mutate 1 slot on top 3 performers to discover upgraded meta combinations
-            for (var i = 0; i < Math.Min(3, ranked.Count); i++)
+            // 2. Mutate 1 slot on top 3 distinct-core performers to discover upgraded meta combinations
+            var mutatedCores = new HashSet<string>(StringComparer.Ordinal);
+            var mutationCount = 0;
+            foreach (var top in ranked)
             {
-                var mutated = TeamCandidateGenerator.TryMutateTeam(ranked[i].Slots, _eligibleRoster, existingKeys, _rng);
+                if (mutationCount >= 3) break;
+                if (!string.IsNullOrEmpty(top.ActiveCoreKey) && !mutatedCores.Add(top.ActiveCoreKey)) continue;
+                var mutated = TeamCandidateGenerator.TryMutateTeam(top.Slots, _eligibleRoster, existingKeys, _rng, passiveMode);
                 if (mutated != null && TeamMetaKeyRules.TryCanonicalizeTeam(mutated.Slots, out var k, out _) && existingKeys.Add(k))
+                {
                     additions.Add(mutated);
+                    mutationCount++;
+                }
             }
 
             if (additions.Count == 0) return;
@@ -698,12 +705,13 @@ namespace FightingAllstar.Runtime.MlAgents
                 }
             }
 
-            // 3. Role- & Rarity-Aware Smart Candidate Generation (guarantees Full-SSR, proper Reserve subs, synergy cores, 4th-slot playoffs)
+            // 3. Attribute-, Passive-Restriction-, Trait-, CC-, and Rarity-Aware Smart Candidate Generation
             var targetPoolSize = Math.Max(4, maxCandidateTeams);
             if (_allTeams.Count < targetPoolSize)
             {
                 var genCfg = TeamCandidateGenerationConfig.Default;
                 genCfg.MaxTeams = targetPoolSize - _allTeams.Count;
+                genCfg.PassiveMode = passiveMode;
                 var generated = TeamCandidateGenerator.GenerateCandidates(
                     eligible, _profile, new HashSet<string>(_teamsByKey.Keys, StringComparer.Ordinal), genCfg, _rng);
 
@@ -720,7 +728,7 @@ namespace FightingAllstar.Runtime.MlAgents
             {
                 if (_allTeams.Count >= targetPoolSize) break;
                 var variants = TeamCandidateGenerator.GenerateFourthSlotPlayoffVariants(
-                    manual.Slots, eligible, new HashSet<string>(_teamsByKey.Keys, StringComparer.Ordinal), maxVariants: 2);
+                    manual.Slots, eligible, new HashSet<string>(_teamsByKey.Keys, StringComparer.Ordinal), maxVariants: 2, passiveMode: passiveMode);
                 foreach (var v in variants)
                 {
                     if (_allTeams.Count >= targetPoolSize) break;

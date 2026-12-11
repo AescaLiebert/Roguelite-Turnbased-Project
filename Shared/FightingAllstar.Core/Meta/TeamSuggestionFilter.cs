@@ -193,11 +193,6 @@ namespace FightingAllstar.Core.Meta
 
                 // Non-destructive Top-K pruning: in unfiltered AllMeta view, if any fighter on this lower-ranked
                 // team has already appeared in MaxTeamsPerCharacter higher-ranked teams, filter it out of display.
-                if (activeCoreCounts != null && !string.IsNullOrEmpty(activeCoreKey))
-                {
-                    activeCoreCounts[activeCoreKey] = activeCoreCounts.TryGetValue(activeCoreKey, out var cc) ? cc + 1 : 1;
-                }
-
                 if (perCharacterCounts != null)
                 {
                     var saturated = false;

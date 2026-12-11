@@ -73,7 +73,7 @@ namespace FightingAllstar.Editor.MlAgents
                 CharacterMainPhase.PreRelease,
                 CharacterSubPhase.Launch,
                 DungeonMode.Route,
-                candidateLimit: 64);
+                candidateLimit: 96);
 
             const int arenaCount = 16;
             for (var i = 0; i < arenaCount; i++)

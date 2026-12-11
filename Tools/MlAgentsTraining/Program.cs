@@ -41,7 +41,13 @@ namespace MlAgentsTrainingRunner
             }
 
             var genCfg = TeamCandidateGenerationConfig.Default;
-            genCfg.MaxTeams = int.Parse(GetArg(args, "--teams", "24"));
+            genCfg.MaxTeams = int.Parse(GetArg(args, "--teams", "48"));
+            var modeArg = GetArg(args, "--mode", "pve");
+            genCfg.PassiveMode = string.Equals(modeArg, "pvp", StringComparison.OrdinalIgnoreCase)
+                ? BattleModeMask.PvP
+                : string.Equals(modeArg, "all", StringComparison.OrdinalIgnoreCase)
+                    ? BattleModeMask.All
+                    : BattleModeMask.PvE;
             var candidates = TeamCandidateGenerator.GenerateCandidates(eligible, profile, null, genCfg)
                 .Select(c => c.Slots)
                 .ToList();

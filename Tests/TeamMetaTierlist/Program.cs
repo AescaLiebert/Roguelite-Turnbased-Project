@@ -41,6 +41,8 @@ namespace TeamMetaTierlistChecks
             TestTeamCandidateFamilyUniqueness();
             TestEloAndDominanceSeparatesEqualWinRateFourthSlots();
             TestActiveCoreDeduplicationKeepsStrongestFourthSlot();
+            TestAttributePassiveAndArchetypeAwareGeneration();
+            TestActiveCoreFilterDoesNotBurnCoreWhenPerCharCapRejectsFirstVariant();
 
             Console.WriteLine($"ALL {_passed} TEAM META TIERLIST CHECKS PASSED.");
             return 0;
@@ -946,6 +948,282 @@ namespace TeamMetaTierlistChecks
             Assert(choiFilter.Matches.Count == 1 && choiFilter.Matches[0].Entry.TeamKey == "ssr_sub_choi",
                 "Filtering for a specific 4th-slot character must still return its matching team.");
             Pass("ActiveCoreDeduplicationKeepsStrongestFourthSlot");
+        }
+
+        private static void TestAttributePassiveAndArchetypeAwareGeneration()
+        {
+            CharacterDefinition MakeUnit(
+                string id, string name, string family, string rarity, string attr, string series, string role,
+                int atk, int def, int hp, int cc, string[] traits = null, PassiveDefinition passive = null,
+                PassiveSourceDefinition passiveSource = null, CharacterSubPhase sub = CharacterSubPhase.Launch)
+            {
+                var c = new CharacterDefinition
+                {
+                    Id = id,
+                    DisplayName = name,
+                    FamilyId = family,
+                    RarityId = rarity,
+                    AttributeId = attr,
+                    SeriesId = series,
+                    Role = role,
+                    MainPhase = CharacterMainPhase.WIP,
+                    SubPhase = sub,
+                    RuntimeReady = true,
+                    BaseStats = new StatBlock { Attack = atk, Defense = def, MaxHealth = hp, CombatClass = cc },
+                    Passive = passive,
+                    PassiveSource = passiveSource
+                };
+                if (traits != null) c.TraitIds.AddRange(traits);
+                return c;
+            }
+
+            PassiveDefinition MakeAuraPassive(string id, PassivePresence presence, PassiveRelation rel,
+                BattleModeMask modes, string attr, string trait, StatId stat, int amount,
+                ModifierTarget target = ModifierTarget.Stat, StatBundleKind bundle = StatBundleKind.None,
+                EffectConditionDefinition rosterReq = null)
+            {
+                return new PassiveDefinition
+                {
+                    Id = id,
+                    Auras = new List<PassiveAuraDefinition>
+                    {
+                        new PassiveAuraDefinition
+                        {
+                            Id = id + ".aura",
+                            Gate = new PassiveGate { Presence = presence, Modes = modes },
+                            Targets = new PassiveTargetFilter { Relation = rel, AttributeId = attr, TraitId = trait },
+                            RequireRoster = rosterReq != null,
+                            RosterRequirement = rosterReq,
+                            Modifiers = new List<StatModifierDefinition>
+                            {
+                                new StatModifierDefinition { Target = target, Stat = stat, Bundle = bundle, Amount = amount }
+                            }
+                        }
+                    }
+                };
+            }
+
+            var roster = new List<CharacterDefinition>
+            {
+                // Robert 94 (Blue SSR Glass Attacker, 100% self-crit)
+                MakeUnit("fighter.robert94", "Robert Garcia 94", "family.robert", "rarity.ssr", "attribute.blue", "series.kof94", "Glass Attacker",
+                    550, 310, 4200, 44000, new[] { "trait.art-of-fighting", "trait.male" },
+                    MakeAuraPassive("robert.p", PassivePresence.LivingActive, PassiveRelation.Self, BattleModeMask.All, null, null, StatId.CritChance, 10000)),
+
+                // Terry 96 (Blue SSR Crowd Control / Heavy Tank, enemy ATK/Pierce down)
+                MakeUnit("fighter.terry96", "Terry 96", "family.terry", "rarity.ssr", "attribute.blue", "series.kof96", "Crowd Control, Heavy Tank",
+                    430, 450, 5600, 43500, new[] { "trait.fatal-fury", "trait.american", "trait.male" },
+                    MakeAuraPassive("terry.p", PassivePresence.LivingRoster, PassiveRelation.Enemies, BattleModeMask.All, null, null, StatId.Attack, -2400)),
+
+                // Kaeya (Blue SR, BLANK Role!, Mondstadt, Opening team gauge + Crit support)
+                MakeUnit("fighter.kaeya", "Kaeya", "family.kaeya", "rarity.sr", "attribute.blue", "series.genshin-impact", "",
+                    390, 260, 4100, 34000, new[] { "trait.region.mondstadt", "trait.genshin-impact" },
+                    new PassiveDefinition
+                    {
+                        Id = "kaeya.p",
+                        Support = new CombatSupportDefinition { Presence = PassivePresence.LivingActive, OpeningTeamGauge = 1, BonusCritChanceBp = 1500 }
+                    }),
+
+                // Barbara (Blue SR, BLANK Role!, Mondstadt +30% HP aura + 30% damage heal)
+                MakeUnit("fighter.barbara", "Barbara", "family.barbara", "rarity.sr", "attribute.blue", "series.genshin-impact", "",
+                    310, 300, 5200, 33000, new[] { "trait.region.mondstadt", "trait.women", "trait.genshin-impact" },
+                    new PassiveDefinition
+                    {
+                        Id = "barbara.p",
+                        Auras = new List<PassiveAuraDefinition>
+                        {
+                            new PassiveAuraDefinition
+                            {
+                                Id = "mondstadt-hp",
+                                Gate = new PassiveGate { Presence = PassivePresence.LivingRoster, Modes = BattleModeMask.All },
+                                Targets = new PassiveTargetFilter { Relation = PassiveRelation.Allies, TraitId = "trait.region.mondstadt" },
+                                Modifiers = new List<StatModifierDefinition> { new StatModifierDefinition { Stat = StatId.MaxHealth, Amount = 3000 } }
+                            }
+                        },
+                        Support = new CombatSupportDefinition { Presence = PassivePresence.LivingActive, DamageHealLowestAllyBp = 3000 }
+                    }),
+
+                // Joe 96 (Blue SR, 4th Slot Blue +60% DEF)
+                MakeUnit("fighter.joe96", "Joe 96", "family.joe", "rarity.sr", "attribute.blue", "series.kof96", "4th Slot Support (Sub)",
+                    250, 200, 3200, 28000, new[] { "trait.fatal-fury" },
+                    MakeAuraPassive("joe96.p", PassivePresence.LivingRoster, PassiveRelation.Allies, BattleModeMask.All, "attribute.blue", null, StatId.Defense, 6000),
+                    new PassiveSourceDefinition { SourceType = "Off-Field" }),
+
+                // Brian 94 (Blue SR, 4th Slot Team +40% Block Chance)
+                MakeUnit("fighter.brian94", "Brian 94", "family.brian", "rarity.sr", "attribute.blue", "series.kof94", "4th Slot Support (Sub)",
+                    260, 250, 3400, 28500, new[] { "trait.american" },
+                    MakeAuraPassive("brian94.p", PassivePresence.LivingRoster, PassiveRelation.Allies, BattleModeMask.All, null, null, StatId.BlockChance, 4000),
+                    new PassiveSourceDefinition { SourceType = "Off-Field" }),
+
+                // Yuri 98 (Blue SSR, high CC, PG drain)
+                MakeUnit("fighter.yuri98", "Yuri 98", "family.yuri", "rarity.ssr", "attribute.blue", "series.kof98", "4th Slot Support (Sub)",
+                    460, 350, 4400, 45000, new[] { "trait.art-of-fighting", "trait.women" },
+                    new PassiveDefinition
+                    {
+                        Id = "yuri98.p",
+                        Reactions = new List<PassiveReactionDefinition>
+                        {
+                            new PassiveReactionDefinition
+                            {
+                                Id = "drain-enemy-pg-at-team-turn-end",
+                                Gate = new PassiveGate { Presence = PassivePresence.LivingRoster, Modes = BattleModeMask.All },
+                                Trigger = PassiveEventKind.TeamTurnEnded
+                            }
+                        }
+                    }),
+
+                // Leona 96 (Green SSR, High-CC Burst Nuke)
+                MakeUnit("fighter.leona96", "Leona 96", "family.leona", "rarity.ssr", "attribute.green", "series.kof96", "Glass Attacker",
+                    560, 300, 4100, 46000, new[] { "trait.ikari", "trait.women" },
+                    MakeAuraPassive("leona96.p", PassivePresence.LivingRoster, PassiveRelation.Self, BattleModeMask.All, null, null, StatId.Attack, 2500)),
+
+                // Yuri 94 (Green R, 4th Slot Green +10% ATK-related)
+                MakeUnit("fighter.yuri94", "Yuri 94", "family.yuri", "rarity.r", "attribute.green", "series.kof94", "4th Slot Support (Sub)",
+                    250, 130, 2600, 22000, new[] { "trait.art-of-fighting", "trait.women" },
+                    MakeAuraPassive("yuri94.p", PassivePresence.LivingRoster, PassiveRelation.Allies, BattleModeMask.All, "attribute.green", null, StatId.Attack, 1000, ModifierTarget.StatBundle, StatBundleKind.AttackRelated),
+                    new PassiveSourceDefinition { SourceType = "Off-Field", Restriction = "Green attribute" }),
+
+                // Clark 94 (Blue SR, 4th Slot Blue +10% ATK-related)
+                MakeUnit("fighter.clark94", "Clark 94", "family.clark", "rarity.sr", "attribute.blue", "series.kof94", "4th Slot Support (Sub)",
+                    270, 220, 3200, 29000, new[] { "trait.ikari" },
+                    MakeAuraPassive("clark94.p", PassivePresence.LivingRoster, PassiveRelation.Allies, BattleModeMask.All, "attribute.blue", null, StatId.Attack, 1000, ModifierTarget.StatBundle, StatBundleKind.AttackRelated),
+                    new PassiveSourceDefinition { SourceType = "Off-Field" }),
+
+                // Joe 94 (Red R, 4th Slot Universal +15% Damage Dealt)
+                MakeUnit("fighter.joe94", "Joe 94", "family.joe", "rarity.r", "attribute.red", "series.kof94", "4th Slot Support (Sub)",
+                    250, 200, 2700, 23000, new[] { "trait.fatal-fury" },
+                    MakeAuraPassive("joe94.p", PassivePresence.LivingRoster, PassiveRelation.Allies, BattleModeMask.All, null, null, StatId.DamageDealt, 1500, ModifierTarget.AnyDamageDealt),
+                    new PassiveSourceDefinition { SourceType = "Off-Field" }),
+
+                // Clark 98 + Ralf 98 (RosterRequirement pair, BLANK Role!)
+                MakeUnit("fighter.clark98", "Clark 98", "family.clark", "rarity.ssr", "attribute.purple", "series.kof98", "",
+                    520, 350, 4500, 44500, new[] { "trait.ikari-team", "trait.male" },
+                    MakeAuraPassive("clark98.p", PassivePresence.LivingActive, PassiveRelation.Self, BattleModeMask.All, null, null, StatId.Attack, 3000,
+                        rosterReq: new EffectConditionDefinition
+                        {
+                            Kind = EffectConditionKind.RosterCountAtLeast,
+                            Threshold = 1,
+                            RosterFilter = new PassiveTargetFilter { Relation = PassiveRelation.Allies, FamilyId = "family.ralf" }
+                        })),
+                MakeUnit("fighter.ralf98", "Ralf 98", "family.ralf", "rarity.ssr", "attribute.purple", "series.kof98", "",
+                    500, 370, 4700, 44200, new[] { "trait.ikari-team", "trait.male" },
+                    MakeAuraPassive("ralf98.p", PassivePresence.LivingActive, PassiveRelation.Allies, BattleModeMask.All, null, null, StatId.Attack, 2000, ModifierTarget.UltimateDamageDealt,
+                        rosterReq: new EffectConditionDefinition
+                        {
+                            Kind = EffectConditionKind.RosterCountAtLeast,
+                            Threshold = 1,
+                            RosterFilter = new PassiveTargetFilter { Relation = PassiveRelation.Allies, FamilyId = "family.clark" }
+                        })),
+
+                // Andy 96 (Green SR, PvP-ONLY passive!)
+                MakeUnit("fighter.andy96", "Andy 96", "family.andy", "rarity.sr", "attribute.green", "series.kof96", "",
+                    310, 290, 3900, 31000, new[] { "trait.fatal-fury" },
+                    MakeAuraPassive("andy96.p", PassivePresence.LivingRoster, PassiveRelation.Allies, BattleModeMask.PvP, null, null, StatId.Defense, 2000, ModifierTarget.StatBundle, StatBundleKind.DefenseRelated),
+                    new PassiveSourceDefinition { SourceType = "Off-Field", Restriction = "PVP" }),
+
+                // Benimaru 99 (Green SSR CC), Mai 95 (Red SSR Attacker), Athena 94 (Yellow SSR Women ATK Sub)
+                MakeUnit("fighter.benimaru99", "Benimaru 99", "family.benimaru", "rarity.ssr", "attribute.green", "series.kof99", "Crowd Control",
+                    430, 340, 4300, 43000, new[] { "trait.japan", "trait.male" },
+                    MakeAuraPassive("beni99.p", PassivePresence.LivingRoster, PassiveRelation.Enemies, BattleModeMask.All, null, "trait.women", StatId.Avoidance, -3500)),
+                MakeUnit("fighter.mai95", "Mai 95", "family.mai", "rarity.ssr", "attribute.red", "series.kof95", "Glass Attacker",
+                    530, 375, 4200, 44800, new[] { "trait.women" }),
+                MakeUnit("fighter.athena94", "Athena 94", "family.athena", "rarity.ssr", "attribute.yellow", "series.kof94", "4th Slot Support (Sub)",
+                    320, 290, 3900, 41000, new[] { "trait.women" },
+                    MakeAuraPassive("athena94.p", PassivePresence.LivingRoster, PassiveRelation.Allies, BattleModeMask.All, null, "trait.women", StatId.Attack, 1500, ModifierTarget.StatBundle, StatBundleKind.AttackRelated),
+                    new PassiveSourceDefinition { SourceType = "Off-Field", Restriction = "Women" })
+            };
+
+            var profile = DungeonProfile.Filtered(null, 1, 4);
+            var cfg = TeamCandidateGenerationConfig.Default;
+            cfg.MaxTeams = 64;
+            cfg.PassiveMode = BattleModeMask.PvE;
+
+            var generated = TeamCandidateGenerator.GenerateCandidates(roster, profile, null, cfg, new System.Random(2026));
+            Assert(generated.Count >= 40, "Expected rich multi-archetype pool, got " + generated.Count);
+
+            // 1. Diversity check: multiple distinct archetypes must exist (OTK, Stall, Blue/Green Attribute, Pair/Trait)
+            Assert(generated.Any(g => g.Archetype.IndexOf("OTK", StringComparison.OrdinalIgnoreCase) >= 0),
+                "Pool must explicitly contain OTK High-CC teams.");
+            Assert(generated.Any(g => g.Archetype.IndexOf("Stall", StringComparison.OrdinalIgnoreCase) >= 0),
+                "Pool must explicitly contain Stall / Sustain teams.");
+            Assert(generated.Any(g => g.Archetype.IndexOf("Pair", StringComparison.OrdinalIgnoreCase) >= 0 &&
+                                      g.Slots.Contains("fighter.clark98") && g.Slots.Contains("fighter.ralf98")),
+                "Pool must automatically pair RosterRequirement units (clark98 + ralf98).");
+
+            // 2. Robert Stall / Blue Stall presence (even though Kaeya & Barbara have BLANK Role!)
+            var hasRobertStall = generated.Any(g =>
+                g.Slots.Take(3).Contains("fighter.robert94") &&
+                (g.Slots.Contains("fighter.terry96") || g.Slots.Contains("fighter.barbara") || g.Slots.Contains("fighter.kaeya")) &&
+                (g.Slots[3] == "fighter.joe96" || g.Slots[3] == "fighter.brian94" || g.Slots.Contains("fighter.barbara")));
+            Assert(hasRobertStall, "Generator must discover Robert Stall / Blue defensive synergy teams.");
+
+            // 3. Anti-flooding check: no 3-active core may hog > MaxInitialVariantsPerActiveCore slots
+            var maxPerCore = generated
+                .GroupBy(g => { TeamMetaKeyRules.TryBuildActiveCoreKey(g.Slots, out var ck); return ck; })
+                .Max(grp => grp.Count());
+            Assert(maxPerCore <= cfg.MaxInitialVariantsPerActiveCore,
+                "Initial candidate pool must not flood one 3-active core, maxPerCore=" + maxPerCore);
+
+            // 4. Synergy-aware 4th-slot playoff check:
+            //    For a 3-Blue core [robert94, terry96, kaeya], Blue-compatible subs (joe96/brian94/clark94/yuri98)
+            //    must outrank Green-only yuri94 and PvP-only andy96 in PvE mode!
+            var blueCore = new[] { "fighter.robert94", "fighter.terry96", "fighter.kaeya" };
+            var bluePlayoffs = TeamCandidateGenerator.GenerateFourthSlotPlayoffVariants(blueCore, roster, null, maxVariants: 4, passiveMode: BattleModeMask.PvE);
+            var blueSubs = bluePlayoffs.Select(p => p.Slots[3]).ToList();
+            Assert(blueSubs.Contains("fighter.joe96") || blueSubs.Contains("fighter.brian94"),
+                "Blue Stall core 4th-slot playoff must pick Blue-compatible subs (joe96/brian94), got: " + string.Join(", ", blueSubs));
+            Assert(!blueSubs.Contains("fighter.yuri94"),
+                "Blue core must NOT select Green-only yuri94 in top 4th-slot playoffs, got: " + string.Join(", ", blueSubs));
+            Assert(!blueSubs.Contains("fighter.andy96"),
+                "PvE mode must NOT select PvP-only andy96 in top 4th-slot playoffs, got: " + string.Join(", ", blueSubs));
+
+            // 5. Green core [leona96, benimaru99, mai95] (2 Green) must rank Green-ATK yuri94 above Blue-only joe96!
+            var profilesPve = UnitCombatProfile.AnalyzeRoster(roster, BattleModeMask.PvE);
+            var greenCoreProfiles = new[] { profilesPve["fighter.leona96"], profilesPve["fighter.benimaru99"], profilesPve["fighter.mai95"] };
+            var yuri94FitOnGreen = TeamSynergyEvaluator.ScoreReserveFit(greenCoreProfiles, profilesPve["fighter.yuri94"], TeamPlaystyleArchetype.OtkHighCc);
+            var joe96FitOnGreen = TeamSynergyEvaluator.ScoreReserveFit(greenCoreProfiles, profilesPve["fighter.joe96"], TeamPlaystyleArchetype.OtkHighCc);
+            Assert(yuri94FitOnGreen > joe96FitOnGreen + 100.0,
+                $"Green-ATK yuri94 ({yuri94FitOnGreen:F1}) must decisively outscore Blue-only joe96 ({joe96FitOnGreen:F1}) on a Green OTK core.");
+
+            // 6. PvP vs PvE passive mode check for andy96 (PvP-only passive)
+            var profilesPvp = UnitCombatProfile.AnalyzeRoster(roster, BattleModeMask.PvP);
+            var andyPveFit = TeamSynergyEvaluator.ScoreReserveFit(greenCoreProfiles, profilesPve["fighter.andy96"], TeamPlaystyleArchetype.StallSustain);
+            var andyPvpFit = TeamSynergyEvaluator.ScoreReserveFit(
+                new[] { profilesPvp["fighter.leona96"], profilesPvp["fighter.benimaru99"], profilesPvp["fighter.mai95"] },
+                profilesPvp["fighter.andy96"], TeamPlaystyleArchetype.StallSustain);
+            Assert(andyPvpFit > andyPveFit + 150.0,
+                $"PvP-only andy96 must score much higher in PvP ({andyPvpFit:F1}) than PvE ({andyPveFit:F1}).");
+
+            Pass("AttributePassiveAndArchetypeAwareGeneration");
+        }
+
+        private static void TestActiveCoreFilterDoesNotBurnCoreWhenPerCharCapRejectsFirstVariant()
+        {
+            // Suppose fighter.a already appeared in 1 team (MaxTeamsPerCharacter = 1).
+            // Next two entries share core (b, c, d): variant 1 uses sub 'a' (rejected by per-char cap),
+            // variant 2 uses sub 'e' (valid). Variant 2 MUST survive instead of having core (b,c,d) burned by variant 1!
+            var snap = new TeamMetaSnapshot
+            {
+                BucketKey = "meta:open-circuit:1:1:route:v1",
+                Status = MetaBucketStatus.AiSeededOnly,
+                Teams = new List<TeamMetaEntry>
+                {
+                    new TeamMetaEntry { TeamKey = "t1", Rank = 1, CompositeScoreBp = 9000, RecommendedSlots = new[] { "f.a", "f.x", "f.y", "f.z" } },
+                    new TeamMetaEntry { TeamKey = "core_sub_a", Rank = 2, CompositeScoreBp = 8500, RecommendedSlots = new[] { "f.b", "f.c", "f.d", "f.a" } },
+                    new TeamMetaEntry { TeamKey = "core_sub_e", Rank = 3, CompositeScoreBp = 8200, RecommendedSlots = new[] { "f.b", "f.c", "f.d", "f.e" } }
+                }
+            };
+
+            var res = TeamSuggestionFilter.Filter(snap, new TeamSuggestionQuery
+            {
+                Mode = TeamSuggestionFilterMode.AllMeta,
+                MaxVariantsPerActiveCore = 1,
+                MaxTeamsPerCharacter = 1
+            });
+
+            Assert(res.Matches.Count == 2 && res.Matches[1].Entry.TeamKey == "core_sub_e",
+                "Rejecting core_sub_a by per-character cap must NOT burn core (b,c,d) and hide core_sub_e.");
+            Pass("ActiveCoreFilterDoesNotBurnCoreWhenPerCharCapRejectsFirstVariant");
         }
     }
 }
