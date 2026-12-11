@@ -190,6 +190,12 @@ namespace FightingAllstar.Presentation.Combat
             if (_actorEffects.TryGetValue(id, out var effect) && effect != null) effect.ClearAll(preserveImpact: true);
             SetShieldAura(id, false);
             SetStance(id, false);
+            if (HasHandledLethalReaction(id))
+            {
+                if (TryView(id, out var handledView))
+                    foreach (var collider in handledView.GetComponentsInChildren<Collider>()) collider.enabled = false;
+                return;
+            }
             _defeatAnimations.Add(StartCoroutine(Defeat(id)));
         }
 
@@ -276,11 +282,14 @@ namespace FightingAllstar.Presentation.Combat
 
         public void Restore()
         {
+            EndKoSequenceImmediate();
             CancelCameraTransition();
             _followAttackerCamera = false;
             _cutFromSupport = false;
             StopAllCoroutines();
             RestoreTargetReactions();
+            _lethalReactionHandled.Clear();
+            _lethalDeadTransforms.Clear();
             ClearActorVisualEffects(true);
             ClearUltimateReveal();
             UltimateLeadInActive = false;

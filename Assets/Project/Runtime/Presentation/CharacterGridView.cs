@@ -13,7 +13,7 @@ namespace FightingAllstar.Presentation
             Action<CharacterObject> select = null, Func<CharacterObject, bool> enabled = null,
             Func<CharacterObject, string> badge = null, string emptyMessage = "No fighters available.",
             Func<CharacterObject, string> unavailableReason = null, bool fit = false, float iconSize = 128,
-            Func<CharacterObject, bool> defeated = null, bool showNames = true)
+            Func<CharacterObject, bool> defeated = null, bool showNames = true, bool allowUnavailablePreview = false)
         {
             if (grid == null) return;
             grid.Clear(); grid.AddToClassList("character-grid");
@@ -39,7 +39,7 @@ namespace FightingAllstar.Presentation
                         var cross = new Label("×") { name = "defeated-cross", pickingMode = PickingMode.Ignore };
                         cross.AddToClassList("character-defeated-cross"); overlay.Add(cross);
                     }
-                    if (select != null) card.SetEnabled(false);
+                    if (select != null && !allowUnavailablePreview) card.SetEnabled(false);
                 }
                 if (showNames)
                 {

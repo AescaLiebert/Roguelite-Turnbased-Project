@@ -137,11 +137,12 @@ namespace FightingAllstar.Presentation.Navigation
             private void SizeSlot(VisualElement tile)
             {
                 var compact = _root.ClassListContains("compact-layout");
-                var side = compact ? 124f : 156f; var footer = compact ? 26f : 32f;
+                var narrow = _root.ClassListContains("narrow-layout");
+                var side = narrow ? 108f : compact ? 124f : 156f; var footer = compact ? 26f : 32f;
                 tile.style.width = tile.style.minWidth = side + 4; tile.style.height = tile.style.minHeight = side + footer + 4;
                 var frame = tile.Q(className: "item-reward-frame"); frame.style.width = side; frame.style.height = side + footer;
                 var icon = frame.Q(className: "artifact-item-icon"); if (icon != null) icon.style.height = side - 4;
-                var amount = frame.Q<Label>(className: "item-reward-amount"); amount.style.height = footer; amount.style.fontSize = compact ? 16 : 19;
+                var amount = frame.Q<Label>(className: "item-reward-amount"); amount.style.height = footer; amount.style.fontSize = narrow ? 13 : compact ? 16 : 19;
                 var stars = frame.Q<Label>(className: "artifact-rarity-stars"); if (stars != null) { stars.style.bottom = footer; stars.style.fontSize = compact ? 14 : 17; }
             }
             private void SelectSlot(int index)
@@ -244,7 +245,6 @@ namespace FightingAllstar.Presentation.Navigation
                     { loadout._selected = piece.InstanceId; loadout._slot = piece.Slot; loadout.SetMessage(""); loadout.Refresh(); },
                         loadout._slots[(int)loadout._slot], dock: pickerHost, restore: Close, keepOpen: true, initialSlot: (int)loadout._slot,
                         isSelected: piece => piece.InstanceId == loadout._selected);
-                    ScreenMotion.Enter(_panel);
                     AccountHeaderView.OverrideBack(loadout._root, this, Close, "Back to artifacts");
                     _panel.RegisterCallback<KeyDownEvent>(evt => { if (evt.keyCode == KeyCode.Escape) { Close(); evt.StopPropagation(); } });
                     _panel.RegisterCallback<DetachFromPanelEvent>(_ => { AccountHeaderView.ClearBackOverride(loadout._root, this); });
@@ -286,14 +286,13 @@ namespace FightingAllstar.Presentation.Navigation
                 {
                     if (_closed) return; _closed = true;
                     AccountHeaderView.ClearBackOverride(_loadout._root, this); _picker.Close();
-                    ScreenMotion.Exit(_panel, () =>
-                    {
-                        var artifactsActive = _loadout._root.Q<Button>("hub-tab-artifacts")?.ClassListContains("selected") == true;
-                        _hero.RemoveFromClassList("artifact-inventory-open"); _portrait.style.display = _portraitDisplay;
-                        _loadout._stage.style.display = artifactsActive ? _stageDisplay : DisplayStyle.None;
-                        _loadout._equipment = null;
-                        if (artifactsActive) { ScreenMotion.Enter(_loadout._stage); _loadout._slots[(int)_loadout._slot].Focus(); }
-                    });
+                    _panel.RemoveFromHierarchy();
+                    var artifactsActive = _loadout._root.Q<Button>("hub-tab-artifacts")?.ClassListContains("selected") == true;
+                    _hero.RemoveFromClassList("artifact-inventory-open");
+                    _portrait.style.display = _portraitDisplay;
+                    _loadout._stage.style.display = artifactsActive ? _stageDisplay : DisplayStyle.None;
+                    _loadout._equipment = null;
+                    if (artifactsActive) _loadout._slots[(int)_loadout._slot].Focus();
                 }
             }
         }
@@ -309,6 +308,12 @@ namespace FightingAllstar.Presentation.Navigation
             public void Close()
             {
                 if (_closed) return; _closed = true; ItemRewardView.CloseTooltip(_root);
+                if (_panel.parent?.ClassListContains("artifact-equipment-picker-host") == true)
+                {
+                    _panel.RemoveFromHierarchy();
+                    _restore?.Invoke();
+                    return;
+                }
                 _panel.name += "-closing";
                 ScreenMotion.Exit(_panel, () =>
                 {

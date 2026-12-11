@@ -31,9 +31,9 @@ MonoBehaviour:
   passiveDefinition: {fileID: 11400000, guid: d591c73cbea3d2348a38fdd110d53ec1, type: 2}
   studioSchema: 1
   studioMetadataJson: '{"CategoryId":1002,"MainPhase":1,"SubPhase":1,"SchemaVersion":1,"RuntimeReady":true,"Id":"fighter.benimaru94","SourceId":"fighter.benimaru94","SourceRecord":0,"DisplayName":"Benimaru
-    94","FamilyId":"family.benimaru","Role":"4th Slot Support (Sub)","SeriesId":"series.kof94","AttributeId":"attribute.red","RarityId":"rarity.r","TraitIds":["trait.japan","trait.chinese","trait.series-kof","trait.male"],"BaseStats":{"Attack":320,"Defense":110,"MaxHealth":2910,"CombatClass":2368,"HasDerivedCombatClass":false,"CombatClassReferenceValue":0,"CombatClassFlatBonus":0,"ConstellationCombatClassBonus":0,"CombatClassReferenceScore":0,"CombatClassGrowthScore":0,"PierceBp":500,"ResistanceBp":1500,"RegenerationBp":2000,"CritChanceBp":0,"CritDamageBp":11000,"CritResistanceBp":0,"CritDefenseBp":1500,"RecoveryBp":11000,"BlockChanceBp":1200,"BlockPowerBp":2500,"LifeStealBp":600,"EvadeBp":0,"PerceptionBp":10000,"ControlBp":10000,"AvoidanceBp":10000,"ReflectDamageBp":0,"DamageOverTimeDealtBp":0,"DamageDealtBp":0,"AdditionalDamageDealtBp":0,"ShieldEfficiencyBp":0,"ElementalModifiers":[]},"StatGrowth":{"AttackBp":2135,"DefenseBp":2135,"HealthBp":2135,"CombatClassBp":0},"ArtifactLoadout":[],"Skills":[],"PassiveId":"fighter.benimaru94.passive.source","PassiveSource":{"SourceType":"Off-Field","Description":"Increase
+    94","FamilyId":"family.benimaru","Role":"4th Slot Support (Sub)","SeriesId":"series.kof94","AttributeId":"attribute.red","RarityId":"rarity.r","TraitIds":["trait.japan","trait.chinese","trait.series-kof","trait.male"],"BaseStats":{"Attack":320,"Defense":110,"MaxHealth":2910,"CombatClass":2368,"HasDerivedCombatClass":false,"CombatClassReferenceValue":0,"CombatClassFlatBonus":0,"ConstellationCombatClassBonus":0,"CombatClassReferenceScore":0,"CombatClassGrowthScore":0,"PierceBp":500,"ResistanceBp":1500,"RegenerationBp":2000,"CritChanceBp":0,"CritDamageBp":11000,"CritResistanceBp":0,"CritDefenseBp":1500,"RecoveryBp":11000,"BlockChanceBp":1200,"BlockPowerBp":2500,"LifeStealBp":600,"EvadeBp":0,"PerceptionBp":10000,"ControlBp":10000,"AvoidanceBp":10000,"ReflectDamageBp":0,"DamageOverTimeDealtBp":0,"DamageDealtBp":0,"AdditionalDamageDealtBp":0,"ShieldEfficiencyBp":0,"ElementalModifiers":[]},"StatGrowth":{"AttackBp":2735,"DefenseBp":2735,"HealthBp":2735,"CombatClassBp":0},"ArtifactLoadout":[],"Skills":[],"PassiveId":"fighter.benimaru94.passive.source","PassiveSource":{"SourceType":"Off-Field","Description":"Increase
     Red attribute allies Attack-related stats by 10%.","Restriction":"Red attribute","Provenance":"CharacterObject","Wording":null},"Passive":null,"HolyRelicSource":null,"ReviewNotes":[],"SourceTraits":[],"SourceStats":[],"UltimateTiers":[],"HasUltimateCardSettings":true,"UltimateCategory":0,"UltimateTargetScope":1,"UltimateDamageAnimation":{"HitCount":5,"Range":0,"Reaction":4,"ReactionTiming":0,"ResolvedHitCount":5},"StatsProvenance":0}'
-  studioBundleHash: studio-bundle-v1:0e2bad0b6340b9f8016688bcf66e10786c6503be170b30f657e90dad94955d14
+  studioBundleHash: studio-bundle-v1:1b9707a9edfa3aed1d33109cf9542674015c4ce3ed5397bf69d7b6abe6e936ba
   studioAuthoringJson: '{"SchemaVersion":5,"Id":"studio.native.e795cdb4eddf4304f9c2384b9d2d53c9","Name":"Benimaru
     94","SourceCharacterId":"fighter.benimaru94","LegacyCharacter":null,"AuthoredCharacter":null,"OwnsOpeningGauge":false,"ReplacedNativeReactionIds":[],"NativeReactionOrder":[],"CompatibilityReasons":{},"Parameters":[],"Rules":[],"Conditions":[],"Actions":[],"Modules":[],"Resources":[],"Statuses":[],"Policies":[],"AbilityVariants":[],"AbilityOverrides":[],"Description":{"SchemaVersion":1,"Id":"description.default","OwnerId":"studio.native.e795cdb4eddf4304f9c2384b9d2d53c9","DefaultLocale":"en","Locales":[{"Locale":"en","ReviewState":"Draft","ReviewedTextHash":"","ReviewedGameplayHash":"","Blocks":[{"Id":"paragraph.main","Kind":0,"StyleId":"","Source":"Increase
     Red attribute allies Attack-related stats by 10%.","MechanicIds":[],"HasFallback":true,"Branches":[],"DetachedSnippetOrigins":[]}]}],"Bindings":[]},"Presentation":{"Id":"presentation.default","ActorAssetGuid":null,"ActionClipGuid":null,"ReactionClipGuid":null,"DurationMilliseconds":1000}}'
@@ -65,9 +65,9 @@ MonoBehaviour:
   fighterAwakening: 0
   fighterUltimateLevel: 0
   LevelGrowth:
-    AttackBp: 2135
-    DefenseBp: 2135
-    HealthBp: 2135
+    AttackBp: 2735
+    DefenseBp: 2735
+    HealthBp: 2735
   Classpower: 2368
   attack: 320
   defense: 110

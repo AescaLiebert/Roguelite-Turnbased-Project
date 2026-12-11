@@ -24,6 +24,22 @@ public sealed class SummonBannerRarityPool
 [CreateAssetMenu(fileName = "SummonBanner", menuName = "Fighting Allstar/Summon Banner Configuration")]
 public sealed class SummonBannerConfigurationSO : ScriptableObject
 {
+    [SerializeField, HideInInspector] private string bannerId;
+    public string BannerId => bannerId;
+
+#if UNITY_EDITOR
+    // Copying a banner asset must create a separate track, even within one franchise.
+    private void OnValidate()
+    {
+        if (UnityEditor.AssetDatabase.TryGetGUIDAndLocalFileIdentifier(this, out string guid, out long _) &&
+            !string.IsNullOrEmpty(guid) && bannerId != guid)
+        {
+            bannerId = guid;
+            UnityEditor.EditorUtility.SetDirty(this);
+        }
+    }
+#endif
+
     [SerializeField] private string bannerName = "KOF Fighters";
     [FormerlySerializedAs("seriesId")]
     [SerializeField, Tooltip("Franchise trait required for banner-specific characters.")]

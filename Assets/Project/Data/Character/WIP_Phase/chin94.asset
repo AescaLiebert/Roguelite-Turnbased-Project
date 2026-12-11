@@ -31,9 +31,9 @@ MonoBehaviour:
   passiveDefinition: {fileID: 11400000, guid: 78c5045f1f7a7bb40ad125db776cd99d, type: 2}
   studioSchema: 1
   studioMetadataJson: '{"CategoryId":1113,"MainPhase":1,"SubPhase":2,"SchemaVersion":1,"RuntimeReady":true,"Id":"fighter.chin94","SourceId":"fighter.chin94","SourceRecord":0,"DisplayName":"Chin
-    Gentsai 94","FamilyId":"family.chin","Role":"4th Slot Support (Sub)","SeriesId":"series.kof94","AttributeId":"attribute.green","RarityId":"rarity.r","TraitIds":["trait.psycho-soldier","trait.chinese","trait.series-kof","trait.male"],"BaseStats":{"Attack":320,"Defense":120,"MaxHealth":4400,"CombatClass":2630,"HasDerivedCombatClass":false,"CombatClassReferenceValue":0,"CombatClassFlatBonus":0,"ConstellationCombatClassBonus":0,"CombatClassReferenceScore":0,"CombatClassGrowthScore":0,"PierceBp":1000,"ResistanceBp":1000,"RegenerationBp":500,"CritChanceBp":1000,"CritDamageBp":15000,"CritResistanceBp":2000,"CritDefenseBp":1000,"RecoveryBp":10000,"BlockChanceBp":0,"BlockPowerBp":0,"LifeStealBp":1500,"EvadeBp":0,"PerceptionBp":10000,"ControlBp":10000,"AvoidanceBp":10000,"ReflectDamageBp":0,"DamageOverTimeDealtBp":0,"DamageDealtBp":0,"AdditionalDamageDealtBp":0,"ShieldEfficiencyBp":0,"ElementalModifiers":[]},"StatGrowth":{"AttackBp":3035,"DefenseBp":3035,"HealthBp":3035,"CombatClassBp":0},"ArtifactLoadout":[],"Skills":[],"PassiveId":"fighter.chin94.passive.source","PassiveSource":{"SourceType":"Off-Field","Description":"Increases
+    Gentsai 94","FamilyId":"family.chin","Role":"4th Slot Support (Sub)","SeriesId":"series.kof94","AttributeId":"attribute.green","RarityId":"rarity.r","TraitIds":["trait.psycho-soldier","trait.chinese","trait.series-kof","trait.male"],"BaseStats":{"Attack":320,"Defense":120,"MaxHealth":4400,"CombatClass":2630,"HasDerivedCombatClass":false,"CombatClassReferenceValue":0,"CombatClassFlatBonus":0,"ConstellationCombatClassBonus":0,"CombatClassReferenceScore":0,"CombatClassGrowthScore":0,"PierceBp":1000,"ResistanceBp":1000,"RegenerationBp":500,"CritChanceBp":1000,"CritDamageBp":15000,"CritResistanceBp":2000,"CritDefenseBp":1000,"RecoveryBp":10000,"BlockChanceBp":0,"BlockPowerBp":0,"LifeStealBp":1500,"EvadeBp":0,"PerceptionBp":10000,"ControlBp":10000,"AvoidanceBp":10000,"ReflectDamageBp":0,"DamageOverTimeDealtBp":0,"DamageDealtBp":0,"AdditionalDamageDealtBp":0,"ShieldEfficiencyBp":0,"ElementalModifiers":[]},"StatGrowth":{"AttackBp":2735,"DefenseBp":2735,"HealthBp":2735,"CombatClassBp":0},"ArtifactLoadout":[],"Skills":[],"PassiveId":"fighter.chin94.passive.source","PassiveSource":{"SourceType":"Off-Field","Description":"Increases
     Green Attribute Team''s HP-related stats by 20%.","Restriction":"Green attribute","Provenance":"CharacterObject","Wording":null},"Passive":null,"HolyRelicSource":null,"ReviewNotes":[],"SourceTraits":[],"SourceStats":[],"UltimateTiers":[],"HasUltimateCardSettings":true,"UltimateCategory":0,"UltimateTargetScope":3,"UltimateDamageAnimation":{"HitCount":1,"Range":1,"Reaction":4,"ReactionTiming":0,"ResolvedHitCount":1},"StatsProvenance":0}'
-  studioBundleHash: studio-bundle-v1:289dc351f8f71024d437c8206b2f261e65a1fa3dd6ddac0e46a005843eba8b7e
+  studioBundleHash: studio-bundle-v1:dd82b316435be551239289c526385c3f0e9caf06799afd6db5511da2df5195e7
   studioAuthoringJson: '{"SchemaVersion":5,"Id":"studio.native.821e496976796e7458983dfdc7d93d90","Name":"Chin
     Gentsai 94","SourceCharacterId":"fighter.chin94","LegacyCharacter":null,"AuthoredCharacter":null,"OwnsOpeningGauge":false,"ReplacedNativeReactionIds":[],"NativeReactionOrder":[],"CompatibilityReasons":{},"Parameters":[],"Rules":[],"Conditions":[],"Actions":[],"Modules":[],"Resources":[],"Statuses":[],"Policies":[],"AbilityVariants":[],"AbilityOverrides":[],"Description":{"SchemaVersion":1,"Id":"description.default","OwnerId":"studio.native.821e496976796e7458983dfdc7d93d90","DefaultLocale":"en","Locales":[{"Locale":"en","ReviewState":"Draft","ReviewedTextHash":"","ReviewedGameplayHash":"","Blocks":[{"Id":"paragraph.main","Kind":0,"StyleId":"","Source":"Increases
     Green Attribute Team''s HP-related stats by 20%.","MechanicIds":[],"HasFallback":true,"Branches":[],"DetachedSnippetOrigins":[]}]}],"Bindings":[]},"Presentation":{"Id":"presentation.default","ActorAssetGuid":null,"ActionClipGuid":null,"ReactionClipGuid":null,"DurationMilliseconds":1000}}'
@@ -65,9 +65,9 @@ MonoBehaviour:
   fighterAwakening: 0
   fighterUltimateLevel: 0
   LevelGrowth:
-    AttackBp: 3035
-    DefenseBp: 3035
-    HealthBp: 3035
+    AttackBp: 2735
+    DefenseBp: 2735
+    HealthBp: 2735
   Classpower: 2630
   attack: 320
   defense: 120

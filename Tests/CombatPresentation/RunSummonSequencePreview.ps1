@@ -10,7 +10,10 @@ $summonEvidence = Join-Path $summonRepo 'Artifacts/SummonSequence'
 New-Item -ItemType Directory -Force "$summonProject/Assets/Project", "$summonProject/Assets/Editor", "$summonProject/Assets/Plugins", "$summonProject/ProjectSettings", "$summonProject/Packages" | Out-Null
 
 # Preserve script GUIDs so the copied, authored character registry/assets deserialize normally.
-Copy-Item -LiteralPath "$summonRepo/Assets/Project/Runtime" -Destination "$summonProject/Assets/Project" -Recurse -Force
+foreach ($runtimeFolder in (Get-ChildItem -LiteralPath "$summonRepo/Assets/Project/Runtime" -Directory | Where-Object Name -ne 'MlAgents')) {
+    New-Item -ItemType Directory -Force "$summonProject/Assets/Project/Runtime" | Out-Null
+    Copy-Item -LiteralPath $runtimeFolder.FullName -Destination "$summonProject/Assets/Project/Runtime" -Recurse -Force
+}
 foreach ($summonEditorFile in @('SummonSequencePreview.cs', 'SummonSequencePreviewWindow.cs')) {
     Copy-Item -LiteralPath "$summonRepo/Assets/Project/Editor/$summonEditorFile" -Destination "$summonProject/Assets/Editor"
 }
@@ -20,18 +23,16 @@ Copy-Item -LiteralPath "$summonRepo/ProjectSettings/ProjectVersion.txt" -Destina
 $summonSourceManifest = Get-Content -LiteralPath "$summonRepo/Packages/manifest.json" -Raw | ConvertFrom-Json
 $summonBuiltins = @{}
 foreach ($summonModule in $summonSourceManifest.dependencies.PSObject.Properties) {
-    if ($summonModule.Name.StartsWith('com.unity.modules.')) { $summonBuiltins[$summonModule.Name] = $summonModule.Value }
+    if ($summonModule.Name.StartsWith('com.unity.modules.') -or $summonModule.Name -in @(
+        'com.unity.render-pipelines.universal', 'com.unity.ugui', 'com.unity.inputsystem', 'com.unity.nuget.newtonsoft-json')) { $summonBuiltins[$summonModule.Name] = $summonModule.Value }
 }
 @{ dependencies = $summonBuiltins } | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath "$summonProject/Packages/manifest.json" -Encoding utf8
 foreach ($summonPlugin in @('FightingAllstar.Core.dll', 'FightingAllstar.Contracts.dll')) {
     Copy-Item -LiteralPath "$summonRepo/Assets/Project/Plugins/$summonPlugin" -Destination "$summonProject/Assets/Plugins"
 }
-foreach ($summonDependency in @('UnityEngine.UI.dll', 'Unity.TextMeshPro.dll', 'Unity.InputSystem.dll', 'UnityEditor.UI.dll', 'UnityEditor.UI.Analytics.dll', 'Unity.InternalAPIEngineBridge.004.dll')) {
-    Copy-Item -LiteralPath "$summonRepo/Library/ScriptAssemblies/$summonDependency" -Destination "$summonProject/Assets/Plugins"
+foreach ($source in @('Lighting', 'Shared')) {
+    Copy-Item "$summonRepo/Assets/Project/Art/Environment/TeyvatGrassland/$source/Runtime/*.cs" -Destination "$summonProject/Assets/Project/Runtime" -Force
 }
-$summonNewtonsoft = Get-ChildItem -LiteralPath "$summonRepo/Library/PackageCache" -Recurse -Filter Newtonsoft.Json.dll | Where-Object { $_.FullName -match 'Runtime' } | Select-Object -First 1
-if ($null -eq $summonNewtonsoft) { throw 'The cached Newtonsoft runtime dependency was not found.' }
-Copy-Item -LiteralPath $summonNewtonsoft.FullName -Destination "$summonProject/Assets/Plugins/Newtonsoft.Json.dll"
 
 # Follow the real UI/portrait dependency graph, while excluding unrelated battle cards and 3D models.
 $summonGuids = @{}
@@ -43,6 +44,9 @@ foreach ($summonMetaAbsolute in (& rg --files (Join-Path $summonRepo 'Assets') -
 }
 $summonQueue = New-Object 'System.Collections.Generic.Queue[string]'
 foreach ($summonSeed in @('Assets/Resources/CharacterObjectRegistry.asset', 'Assets/Project/Resources/CharacterIconArt.asset', 'Assets/Project/Resources/UI/ItemIconArt.asset', 'Assets/Project/Resources/UI/ArtifactArt.asset', 'Assets/Project/Resources/UI/ItemRewards.uss', 'Assets/Project/Resources/UI/SummonSequence.uss', 'Assets/Project/Resources/UI/CharacterIcon.uxml', 'Assets/Project/UI/GachaBanner.uxml', 'Assets/Project/Scenes/Fixed1920PanelSettings.asset')) { $summonQueue.Enqueue($summonSeed) }
+foreach ($banner in (Get-ChildItem -LiteralPath "$summonRepo/Assets/Project/Data/Economy" -Filter '*BannerConfiguration.asset')) {
+    $summonQueue.Enqueue("Assets/Project/Data/Economy/" + $banner.Name)
+}
 $summonCopied = New-Object 'System.Collections.Generic.HashSet[string]' ([StringComparer]::OrdinalIgnoreCase)
 $summonVisualExtensions = @('.png', '.jpg', '.jpeg', '.webp', '.ttf', '.otf', '.uss', '.uxml', '.tss')
 function Add-SummonDependency([string]$summonRelative) {

@@ -41,6 +41,9 @@ namespace FightingAllstar.Presentation.Navigation
         public SummonDrawPresentation Receipt { get; }
         private readonly SummonItemLightGraphic _light;
         private readonly SummonNewAuraGraphic _aura;
+        private readonly VisualElement _memory, _coin;
+        // Finish within the last card's arrival + final hold, including on a single draw.
+        private const float ConversionStart = RiseDuration + GlintDuration, CoinPopDuration = .30f;
         private IVisualElementScheduledItem _auraTick;
 
         private SummonRewardItemView(SummonDrawPresentation receipt, int index)
@@ -69,7 +72,21 @@ namespace FightingAllstar.Presentation.Navigation
                 var fresh = new Label("NEW") { name = "summon-new-label", pickingMode = PickingMode.Ignore };
                 fresh.AddToClassList("summon-new-label"); face.Add(fresh);
             }
-            else face.Add(CreateFragment(receipt));
+            else
+            {
+                _memory = CreateFragment(receipt);
+                face.Add(_memory);
+                if (receipt.Coins > 0)
+                {
+                    _coin = Box("summon-coin", "summon-coin");
+                    AddImage(_coin, "coin-icon", Resources.Load<ItemIconArtSO>("UI/ItemIconArt")?.coin, "summon-coin-icon");
+                    var amount = new Label("×" + receipt.Coins.ToString("N0")) { name = "coin-amount", pickingMode = PickingMode.Ignore };
+                    amount.AddToClassList("summon-coin-amount"); amount.AddToClassList("condensed-heavy");
+                    _coin.Add(amount);
+                    face.Add(_coin);
+                    tooltip += " converted to " + receipt.Coins.ToString("N0") + " Coins";
+                }
+            }
             _light = new SummonItemLightGraphic(receipt.IsDuplicate) { name = "summon-item-light" };
             face.Add(_light); Add(face);
             var caption = new Label(fighter.FighterName) { pickingMode = PickingMode.Ignore };
@@ -116,6 +133,20 @@ namespace FightingAllstar.Presentation.Navigation
             _light.WhiteFlash = age >= 0 && age < .12f ? (1 - age / .12f) * .92f : 0;
             _light.SettleGlint = Mathf.Clamp01((age - RiseDuration) / GlintDuration);
             _light.GlintVisible = age >= RiseDuration && age < RiseDuration + GlintDuration;
+            if (_coin != null)
+            {
+                // Sample the same timeline for playback, preview and Reveal All. No delayed callbacks or grants.
+                var t = Mathf.Clamp01((age - ConversionStart) / CoinPopDuration);
+                var reveal = Mathf.SmoothStep(0, 1, t * 4);
+                _memory.style.opacity = 1 - reveal;
+                _coin.style.opacity = reveal;
+                var pop = t < .6f ? Mathf.SmoothStep(.55f, 1.12f, t / .6f) :
+                    Mathf.SmoothStep(1.12f, 1, (t - .6f) / .4f);
+                _coin.style.scale = new Scale(Vector3.one * pop);
+                _coin.style.translate = new Translate(0, -6 * (1 - t));
+                var flash = Mathf.Clamp01(1 - Mathf.Abs(age - ConversionStart - .04f) / .10f);
+                _light.WhiteFlash = Mathf.Max(_light.WhiteFlash, flash);
+            }
             _light.MarkDirtyRepaint();
         }
 
@@ -146,7 +177,7 @@ namespace FightingAllstar.Presentation.Navigation
             var strip = Box(null, "fragment-memory-strip");
             var kind = new Label(receipt.EarnedCrest ? "CREST" : "MEMORY") { name = "fragment-kind", pickingMode = PickingMode.Ignore };
             kind.AddToClassList("fragment-kind"); kind.AddToClassList("condensed-heavy"); strip.Add(kind);
-            var value = receipt.FragmentCount > 0 ? receipt.FragmentCount.ToString() : receipt.EarnedCrest ? "+1" :
+            var value = receipt.Coins > 0 ? string.Empty : receipt.FragmentCount > 0 ? receipt.FragmentCount.ToString() : receipt.EarnedCrest ? "+1" :
                 receipt.ConstellationTier >= 0 ? "C" + receipt.ConstellationTier : string.Empty;
             var count = new Label(value) { name = "fragment-count", pickingMode = PickingMode.Ignore };
             count.AddToClassList("fragment-count"); count.AddToClassList("condensed-heavy");

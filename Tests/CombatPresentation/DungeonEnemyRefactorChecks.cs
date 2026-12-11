@@ -15,6 +15,7 @@ internal static partial class BattlePlaybackChecks
             var fighter = Fighter("enemy-refactor-" + i, 10000, 100);
             fighter.RuntimeReady = true; fighter.SourceId = "source." + i;
             fighter.PassiveId = "passive." + i; fighter.SeriesId = "series.soulcalibur";
+            fighter.TraitIds.Add("trait.soul-calibur");
             fighter.CategoryId = 2300 + i; fighter.BaseStats.Defense = 80; fighter.BaseStats.CombatClass = 1000;
             for (var tier = 1; tier < 6; tier++)
                 fighter.UltimateTiers.Add(new UltimateTierDefinition { Tier = tier, Effect = fighter.UltimateTiers[0].Effect.Clone() });
@@ -49,7 +50,7 @@ internal static partial class BattlePlaybackChecks
                     Check(enemy.EnemyKind == DungeonEnemyKind.Fighter && enemy.Level == 1,
                         "Easy encounters must use level-one fighters, including elites and bosses.");
                     Check(enemy.Definition.ArtifactLoadout.Count == 0 &&
-                        SnapshotJson.Serialize(enemy.Stats) == SnapshotJson.Serialize(CharacterProgression.StatsAtLevel(source.BaseStats, source.StatGrowth, 1)),
+                        SnapshotJson.Serialize(enemy.Stats) == SnapshotJson.Serialize(CharacterProgression.StatsAtLevel(source.BaseStats, source.StatGrowth, 1, enemy.ConstellationTier)),
                         "Easy fighters must use full level-one stats without artifacts.");
                     Check(enemy.Definition.Passive?.Id == source.Passive?.Id &&
                         SnapshotJson.Serialize(enemy.Definition.Skills) == SnapshotJson.Serialize(source.Skills) &&
@@ -59,7 +60,7 @@ internal static partial class BattlePlaybackChecks
                 else
                 {
                     Check(enemy.EnemyKind == DungeonEnemyKind.Fighter, "Boss/higher difficulty must use actual fighters.");
-                    var levelStats = CharacterProgression.StatsAtLevel(source.BaseStats, source.StatGrowth, enemy.Level);
+                    var levelStats = CharacterProgression.StatsAtLevel(source.BaseStats, source.StatGrowth, enemy.Level, enemy.ConstellationTier);
                     Check(SnapshotJson.Serialize(ArtifactRules.ApplyStats(levelStats, enemy.Definition.ArtifactLoadout)) == SnapshotJson.Serialize(enemy.Stats), "Enemy stats must match the same upgrades as players.");
                 }
                 if (tier == 5)
@@ -81,6 +82,59 @@ internal static partial class BattlePlaybackChecks
         Check(RouteGenerator.Generate(profile, catalog, 25, 42).SelectMany(n => n.EnemyTeamSnapshot).All(e => e.ConstellationTier == 5),
             "Non-Nightmare presets must retain their authored constellation tiers.");
         ActionPassiveRegressionChecks();
+    }
+
+    private static void TeamFamilyRuleChecks()
+    {
+        var profile = DungeonProfile.Filtered(null, 2, 0);
+        var catalog = GenshinStarterRoster.Create().Take(5).ToList();
+        foreach (var fighter in catalog)
+        {
+            fighter.MainPhase = CharacterMainPhase.PreRelease;
+            fighter.SubPhase = CharacterSubPhase.Launch;
+            fighter.TraitIds.Remove("trait.women");
+            fighter.AttributeId = "attribute.red";
+        }
+        catalog[0].FamilyId = catalog[1].FamilyId = "family.shared";
+        catalog[0].AttributeId = catalog[2].AttributeId = "attribute.green";
+        catalog[1].TraitIds.Add("trait.women");
+        Check(!DungeonAvailability.HasEnemyRoster(profile, catalog.Take(4).ToList()),
+            "Four definitions from only three identities must not unlock a dungeon.");
+
+        // The configured preset contains both variants and must yield to random generation.
+        profile.EnemyFormationTemplates.Add(new EnemyFormationTemplate { Id = "same-character-preset",
+            Fighters = catalog.Take(4).Select(c => new EnemyFormationMember { FighterId = c.Id }).ToList() });
+        profile.PresetTeamChancePercent = 100;
+        for (ulong seed = 1; seed <= 12; seed++)
+            foreach (var node in RouteGenerator.Generate(profile, catalog, 0, seed).Where(n => n.EnemyTeamSnapshot.Count > 0))
+                Check(node.EnemyTeamSnapshot.Count == 4 && TeamIdentityRules.HasUniqueCharacters(node.EnemyTeamSnapshot.Select(e => e.Definition)),
+                    "An enemy preset or random team reused a family across active and reserve positions.");
+
+        var restricted = profile.Clone();
+        restricted.EnemyFormationTemplates.Clear();
+        restricted.Restrictions.Add(new RosterRestriction { AttributeId = "attribute.green", MinimumCount = 1 });
+        restricted.Restrictions.Add(new RosterRestriction { TraitId = "trait.women", MinimumCount = 1 });
+        foreach (var node in RouteGenerator.Generate(restricted, catalog, 0, 42).Where(n => n.EnemyTeamSnapshot.Count > 0))
+            Check(node.EnemyTeamSnapshot.Any(e => e.DefinitionId == catalog[1].Id) &&
+                node.EnemyTeamSnapshot.Any(e => e.DefinitionId == catalog[2].Id),
+                "Enemy selection must backtrack when the first family variant blocks another roster restriction.");
+
+        RunFighterSeed Seed(int fighter, int slot) => new RunFighterSeed { OwnedFighterId = "owned-" + fighter,
+            Definition = catalog[fighter].Clone(), FormationSlot = slot, IsReserve = slot == 3 };
+        var run = DungeonRunEngine.CreateRun("family-check", "test", "start", profile, 0, 42, "v1", "hash",
+            new[] { Seed(0, 0), Seed(2, 3) }, catalog);
+        var nodeId = run.Nodes.First(n => n.Progress == RouteNodeProgress.Reachable).Id;
+        Check(DungeonRunEngine.TryChooseNode(run, nodeId, run.Revision, "choose", out var pending, out _), "Could not choose a test encounter.");
+        var variant = Seed(1, 3);
+        variant.Definition.FamilyId = null;
+        Check(!DungeonRunEngine.TrySetFormation(pending, new[] { Seed(0, 0), variant }, catalog, profile,
+            pending.Revision, "conflicting-formation", out _, out var error) && error == TeamIdentityRules.FamilyConflictMessage,
+            "Formation validation must use the catalog family and include the reserve.");
+        Check(DungeonRunEngine.TrySetFormation(pending, new[] { Seed(1, 0), Seed(2, 3) }, catalog, profile,
+            pending.Revision, "replace-variant", out var next, out _), "A variant must be selectable when its family is only in run history.");
+        next.Formation[3] = Seed(0, 0).OwnedFighterId;
+        Check(!DungeonRunEngine.TryBuildEncounter(next, catalog, out _, out error) && error == TeamIdentityRules.FamilyConflictMessage,
+            "A legacy conflicting formation must be repaired before entering battle.");
     }
 
     private static void ActionPassiveRegressionChecks()

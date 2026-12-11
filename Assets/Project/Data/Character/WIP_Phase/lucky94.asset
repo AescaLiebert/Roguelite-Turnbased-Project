@@ -28,9 +28,9 @@ MonoBehaviour:
   passiveDefinition: {fileID: 11400000, guid: 95e00d7e0c716d84cb9add9f508b35b0, type: 2}
   studioSchema: 1
   studioMetadataJson: '{"CategoryId":1328,"MainPhase":1,"SubPhase":4,"SchemaVersion":1,"RuntimeReady":true,"Id":"fighter.lucky94","SourceId":"fighter.lucky94","SourceRecord":0,"DisplayName":"Lucky
-    94","FamilyId":"family.lucky","Role":"Crowd Control","SeriesId":"series.kof94","AttributeId":"attribute.green","RarityId":"rarity.r","TraitIds":["trait.american","trait.series-kof"],"BaseStats":{"Attack":300,"Defense":170,"MaxHealth":3900,"CombatClass":2600,"HasDerivedCombatClass":false,"CombatClassReferenceValue":0,"CombatClassFlatBonus":0,"ConstellationCombatClassBonus":0,"CombatClassReferenceScore":0,"CombatClassGrowthScore":0,"PierceBp":5000,"ResistanceBp":1500,"RegenerationBp":1000,"CritChanceBp":1000,"CritDamageBp":12000,"CritResistanceBp":1000,"CritDefenseBp":1500,"RecoveryBp":11500,"BlockChanceBp":1000,"BlockPowerBp":2000,"LifeStealBp":500,"EvadeBp":0,"PerceptionBp":10000,"ControlBp":10000,"AvoidanceBp":10000,"ReflectDamageBp":0,"DamageOverTimeDealtBp":0,"DamageDealtBp":0,"AdditionalDamageDealtBp":0,"ShieldEfficiencyBp":0,"ElementalModifiers":[]},"StatGrowth":{"AttackBp":3035,"DefenseBp":3035,"HealthBp":3035,"CombatClassBp":0},"ArtifactLoadout":[],"Skills":[],"PassiveId":"fighter.lucky94.passive.source","PassiveSource":{"SourceType":"On-Field","Description":"Increases
+    94","FamilyId":"family.lucky","Role":"Crowd Control","SeriesId":"series.kof94","AttributeId":"attribute.green","RarityId":"rarity.r","TraitIds":["trait.american","trait.series-kof"],"BaseStats":{"Attack":300,"Defense":170,"MaxHealth":3900,"CombatClass":2600,"HasDerivedCombatClass":false,"CombatClassReferenceValue":0,"CombatClassFlatBonus":0,"ConstellationCombatClassBonus":0,"CombatClassReferenceScore":0,"CombatClassGrowthScore":0,"PierceBp":5000,"ResistanceBp":1500,"RegenerationBp":1000,"CritChanceBp":1000,"CritDamageBp":12000,"CritResistanceBp":1000,"CritDefenseBp":1500,"RecoveryBp":11500,"BlockChanceBp":1000,"BlockPowerBp":2000,"LifeStealBp":500,"EvadeBp":0,"PerceptionBp":10000,"ControlBp":10000,"AvoidanceBp":10000,"ReflectDamageBp":0,"DamageOverTimeDealtBp":0,"DamageDealtBp":0,"AdditionalDamageDealtBp":0,"ShieldEfficiencyBp":0,"ElementalModifiers":[]},"StatGrowth":{"AttackBp":2735,"DefenseBp":2735,"HealthBp":2735,"CombatClassBp":0},"ArtifactLoadout":[],"Skills":[],"PassiveId":"fighter.lucky94.passive.source","PassiveSource":{"SourceType":"On-Field","Description":"Increases
     own Control by 18%.","Restriction":"Own","Provenance":"CharacterObject","Wording":null},"Passive":null,"HolyRelicSource":null,"ReviewNotes":[],"SourceTraits":[],"SourceStats":[],"UltimateTiers":[],"HasUltimateCardSettings":true,"UltimateCategory":0,"UltimateTargetScope":3,"UltimateDamageAnimation":{"HitCount":1,"Range":0,"Reaction":4,"ReactionTiming":0,"ResolvedHitCount":1},"StatsProvenance":0}'
-  studioBundleHash: studio-bundle-v1:6557ff6a31b7daadbb3eeb03e7b9037ba2f93c161ae94c8ed198fc1723fcee83
+  studioBundleHash: studio-bundle-v1:b7d3e02728d6a74f7e09e637ccfd0f29041c19265081aeb134b7b5d192c18ced
   studioAuthoringJson: '{"SchemaVersion":5,"Id":"studio.native.0c77afcbe811be04dbde836b8a95a97a","Name":"Lucky
     94","SourceCharacterId":"fighter.lucky94","LegacyCharacter":null,"AuthoredCharacter":null,"OwnsOpeningGauge":false,"ReplacedNativeReactionIds":[],"NativeReactionOrder":[],"CompatibilityReasons":{},"Parameters":[],"Rules":[],"Conditions":[],"Actions":[],"Modules":[],"Resources":[],"Statuses":[],"Policies":[],"AbilityVariants":[],"AbilityOverrides":[],"Description":{"SchemaVersion":1,"Id":"description.default","OwnerId":"studio.native.0c77afcbe811be04dbde836b8a95a97a","DefaultLocale":"en","Locales":[{"Locale":"en","ReviewState":"Draft","ReviewedTextHash":"","ReviewedGameplayHash":"","Blocks":[{"Id":"paragraph.main","Kind":0,"StyleId":"","Source":"Increases
     own Control by 18%.","MechanicIds":[],"HasFallback":true,"Branches":[],"DetachedSnippetOrigins":[]}]}],"Bindings":[]},"Presentation":{"Id":"presentation.default","ActorAssetGuid":null,"ActionClipGuid":null,"ReactionClipGuid":null,"DurationMilliseconds":1000}}'
@@ -62,9 +62,9 @@ MonoBehaviour:
   fighterAwakening: 0
   fighterUltimateLevel: 0
   LevelGrowth:
-    AttackBp: 3035
-    DefenseBp: 3035
-    HealthBp: 3035
+    AttackBp: 2735
+    DefenseBp: 2735
+    HealthBp: 2735
   Classpower: 2600
   attack: 300
   defense: 170

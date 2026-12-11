@@ -1,11 +1,12 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
     <ui:Template name="AccountHeader" src="project://database/Assets/Project/Resources/UI/AccountHeader.uxml?fileID=9197481963319205126&amp;guid=48842567732fe4840bdbaeeeaa1ebcf8&amp;type=3#AccountHeader"/>
+    <ui:Template name="CharacterHub" src="project://database/Assets/Project/UI/CharacterHub.uxml?fileID=9197481963319205126&amp;guid=74baf65dec0f45b79b33f97766ac1989&amp;type=3#CharacterHub"/>
     <Style src="project://database/Assets/Project/UI/CharacterLoadout.uss?fileID=7433441132597879392&amp;guid=c1ab6688bf9298146bb70f9bf2fd49fc&amp;type=3#CharacterLoadout"/>
     <ui:VisualElement class="screen-root loadout-root">
         <ui:Instance template="AccountHeader" class="account-header-instance">
             <AttributeOverrides element-name="section-title" text="BATTLE / CHARACTER LOADOUT"/>
         </ui:Instance>
-        <ui:VisualElement class="screen-body">
+        <ui:VisualElement name="formation-screen" class="screen-body">
             <ui:VisualElement class="loadout-heading">
                 <ui:Label text="PREPARE YOUR TEAM" class="loadout-title heavy"/>
                 <ui:Button name="toggle-team-suggestions" text="TEAM SUGGESTIONS" class="action-button suggestion-toggle-button"/>
@@ -17,6 +18,7 @@
                         <ui:VisualElement class="formation-toolbar">
                             <ui:Label text="FORMATION" class="section-heading"/>
                             <ui:Label name="formation-stats" class="body-copy formation-stats"/>
+                            <ui:Button name="active-character-equipment" text="Active Character Equipment" class="action-button"/>
                             <ui:Button name="clear-position" text="CLEAR POSITION" class="action-button"/>
                         </ui:VisualElement>
                         <ui:VisualElement name="formation-slots" class="formation-slots"/>
@@ -65,5 +67,6 @@
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
+        <ui:Instance template="CharacterHub" name="character-hub" style="display: none; flex-grow: 1; min-height: 0;"/>
     </ui:VisualElement>
 </ui:UXML>

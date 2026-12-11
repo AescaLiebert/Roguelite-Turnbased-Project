@@ -1520,3 +1520,47 @@
 .lab-statistics-bar { height: 100%; background-color: rgb(147, 200, 244); }
 .lab-statistics-enemies .lab-statistics-bar { background-color: rgb(243, 171, 133); }
 .lab-statistics-defeated { opacity: .48; }
+
+.ko-exit-flash {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-color: rgb(255, 253, 245);
+}
+
+.ko-banner {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 38%;
+    height: 150px;
+    align-items: center;
+    justify-content: center;
+}
+
+.ko-banner-slash {
+    position: absolute;
+    width: 460px;
+    height: 82px;
+    rotate: -10deg;
+    background-color: rgba(56, 214, 255, 0.42);
+    border-top-width: 3px;
+    border-bottom-width: 3px;
+    border-top-color: rgba(255, 255, 255, 0.92);
+    border-bottom-color: rgba(120, 238, 255, 0.92);
+    border-radius: 6px;
+}
+
+.ko-banner-label {
+    font-size: 96px;
+    color: rgb(255, 255, 255);
+    -unity-font-style: bold-and-italic;
+    -unity-text-align: middle-center;
+    letter-spacing: 8px;
+    rotate: -10deg;
+    -unity-text-outline-width: 4px;
+    -unity-text-outline-color: rgb(24, 132, 198);
+    text-shadow: 0 5px 14px rgba(18, 175, 235, 0.95);
+}

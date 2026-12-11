@@ -1,6 +1,6 @@
 .summon-sequence { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: rgba(0, 0, 0, 0.78); overflow: hidden; }
 .summon-reward-board { position: absolute; left: 0; right: 0; top: 24%; height: 57%; background-color: rgb(239, 247, 252); border-top-width: 3px; border-top-color: rgb(249, 253, 255); border-bottom-width: 3px; border-bottom-color: rgb(191, 206, 222); align-items: center; justify-content: center; }
-.summon-board-title { position: absolute; bottom: 100%; left: 7%; color: rgb(255, 249, 234); -unity-font-style: bold; letter-spacing: 1px; padding: 0 0 12px 0; -unity-text-outline-width: 1px; -unity-text-outline-color: rgba(0,0,0,.8); }
+.summon-board-title { position: absolute; bottom: 100%; left: 7%; color: rgb(255, 249, 234); -unity-font-style: bold; letter-spacing: 1px; padding: 0 0 12px 0; -unity-text-outline-width: 1px; -unity-text-outline-color: #171719; }
 .summon-board-count { position: absolute; right: 7%; bottom: 100%; color: rgb(213, 222, 232); font-size: 20px; padding-bottom: 18px; }
 .summon-board-watermark { position: absolute; left: -2%; right: -10%; top: 8%; color: rgba(111, 147, 177, .09); -unity-font-style: bold; letter-spacing: -5px; white-space: nowrap; }
 .summon-reward-grid { width: 90%; max-width: 1200px; height: 96%; flex-direction: row; flex-wrap: wrap; justify-content: center; align-content: center; align-items: center; }
@@ -19,7 +19,7 @@
 .summon-cinematic { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: rgb(6, 8, 14); overflow: hidden; }
 .summon-hero-stage { position: absolute; left: 5%; right: 5%; top: 2%; bottom: 0; }
 .summon-hero { position: absolute; left: 8%; right: 8%; top: 0; bottom: 0; }
-.summon-hero-echo { position: absolute; left: 13%; right: -10%; top: -9%; bottom: -15%; opacity: .12; -unity-image-tint-color: rgb(255, 91, 62); }
+.summon-hero-echo { position: absolute; left: 13%; right: -10%; top: -9%; bottom: -15%; opacity: .12; }
 .summon-name-bar { position: absolute; left: 0; right: 0; top: 77%; height: 8%; min-height: 64px; flex-direction: row; align-items: center; padding-left: 14%; padding-right: 10%; }
 .summon-rarity { color: rgb(255, 231, 160); -unity-font-style: bold; -unity-text-outline-color: rgb(141, 66, 22); -unity-text-outline-width: 2px; margin-right: 24px; letter-spacing: -2px; }
 .summon-attribute { background-color: rgb(37, 69, 112); border-width: 1px; border-color: rgb(207, 224, 251); padding: 6px 10px; color: white; margin-right: 22px; -unity-font-style: bold; }
@@ -53,3 +53,9 @@
 .fragment-memory-strip { position: absolute; left: -1%; right: -1%; bottom: 0; height: 17%; background-color: rgb(10, 32, 55); flex-direction: row; align-items: center; justify-content: space-between; padding: 0 5px; }
 .fragment-kind { color: rgb(255, 205, 103); font-size: 17px; -unity-font-style: bold; }
 .fragment-count { color: rgb(176, 251, 241); font-size: 19px; -unity-font-style: bold; -unity-text-align: middle-right; }
+.summon-coin { transform-origin: center bottom; position: absolute; top: 0; bottom: 0; left: 0; right: 0; align-items: center; justify-content: flex-end; }
+.summon-coin-icon { position: absolute; top: 0; bottom: 12%; left: 6%; right: 6%; }
+.summon-coin-amount { color: rgb(255, 227, 142); font-size: 20px; padding: 0 9px; background-color: rgb(29, 32, 44); border-width: 1px; border-color: rgb(238, 178, 64); border-radius: 4px; -unity-text-align: middle-center; }
+.summon-victory-banner { position: absolute; left: 6%; right: 6%; top: 7%; -unity-text-align: middle-center; color: rgb(255, 222, 143); font-size: 68px; -unity-font-style: bold; letter-spacing: 5px; -unity-text-outline-width: 3px; -unity-text-outline-color: rgb(97, 56, 16); text-shadow: 0 5px 14px rgba(0, 0, 0, 0.85); }
+.summon-battle-victory.summon-items .summon-reward-board { top: 35%; height: 36%; min-height: 240px; }
+.summon-battle-victory.summon-items.summon-portrait .summon-reward-board { top: 36%; height: 32%; }

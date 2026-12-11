@@ -56,7 +56,7 @@ namespace FightingAllstar.Core.Meta
                 byId.Add(c.Id, c);
                 cleanEligible.Add(c);
             }
-            if (cleanEligible.Count < 4) return results;
+            if (cleanEligible.Select(TeamIdentityRules.Identity).Distinct().Count() < 4) return results;
 
             var seenKeys = new HashSet<string>(StringComparer.Ordinal);
             if (existingTeamKeys != null)
@@ -72,7 +72,7 @@ namespace FightingAllstar.Core.Meta
             {
                 if (results.Count >= maxNew) return false;
                 if (!TeamMetaKeyRules.TryCanonicalizeTeam(rawSlots, out var key, out var norm)) return false;
-                if (!norm.All(id => byId.ContainsKey(id))) return false;
+                if (!TeamIdentityRules.HasUniqueCharacters(norm.Select(id => byId.TryGetValue(id, out var fighter) ? fighter : null))) return false;
                 if (!seenKeys.Add(key)) return false;
 
                 foreach (var id in norm) usage[id]++;
@@ -104,7 +104,7 @@ namespace FightingAllstar.Core.Meta
             // 1. Guaranteed Power-Ceiling & Full-Top-Rarity teams (e.g., Full SSR + best 4th-slot Reserve)
             var topRarity = powerRanked.Max(GetRarityTier);
             var topRarityFighters = powerRanked.Where(c => GetRarityTier(c) == topRarity).ToList();
-            if (topRarityFighters.Count >= 4)
+            if (topRarityFighters.Select(TeamIdentityRules.Identity).Distinct().Count() >= 4)
             {
                 // Best reserve among top-rarity units goes in slot 4; best 3 actives go in front 3.
                 var bestTopReserve = topRarityFighters
@@ -112,9 +112,10 @@ namespace FightingAllstar.Core.Meta
                     .ThenByDescending(GetPowerScore)
                     .First();
                 var topActives = topRarityFighters
-                    .Where(c => !string.Equals(c.Id, bestTopReserve.Id, StringComparison.Ordinal))
+                    .Where(c => TeamIdentityRules.Identity(c) != TeamIdentityRules.Identity(bestTopReserve))
                     .OrderByDescending(GetActiveSuitabilityScore)
                     .ThenByDescending(GetPowerScore)
+                    .GroupBy(TeamIdentityRules.Identity).Select(group => group.First())
                     .ToList();
 
                 // Enumerate top-rarity 3-active cores paired with best top-rarity reserve + top overall reserves
@@ -149,7 +150,8 @@ namespace FightingAllstar.Core.Meta
 
             // 2. Top-Power 3-Active Cores × Best 4th-Slot Specialists (covers mixed SSR + top SR/R cores)
             var powerCap = Math.Max(4, (int)Math.Round(maxNew * Math.Max(0.3, Math.Min(0.9, cfg.PowerAndSynergyBudgetRatio))));
-            var topActPool = activeRanked.Take(Math.Min(Math.Max(4, cfg.TopActivePoolSize), activeRanked.Count)).ToList();
+            var topActPool = activeRanked.GroupBy(TeamIdentityRules.Identity).Select(group => group.First())
+                .Take(Math.Max(4, cfg.TopActivePoolSize)).ToList();
             var expandedCores = 0;
             for (var a = 0; a < topActPool.Count && results.Count < powerCap && expandedCores < cfg.TopCoresForFourthSlotPlayoff * 3; a++)
             {
@@ -195,7 +197,8 @@ namespace FightingAllstar.Core.Meta
                         for (var a = 0; a < Math.Min(5, activeRanked.Count) && tries < 2 && results.Count < powerCap; a++)
                         {
                             var partners = activeRanked
-                                .Where(x => !string.Equals(x.Id, anchor.Id, StringComparison.Ordinal))
+                                .Where(x => TeamIdentityRules.Identity(x) != TeamIdentityRules.Identity(anchor))
+                                .GroupBy(TeamIdentityRules.Identity).Select(group => group.First())
                                 .Skip(a)
                                 .Take(3)
                                 .ToList();
@@ -211,18 +214,18 @@ namespace FightingAllstar.Core.Meta
                     {
                         // Put active challenger in front 3 paired with top active partners + top reserve specialist
                         var bestPartners = activeRanked
-                            .Where(x => !string.Equals(x.Id, anchor.Id, StringComparison.Ordinal))
+                            .Where(x => TeamIdentityRules.Identity(x) != TeamIdentityRules.Identity(anchor))
+                            .GroupBy(TeamIdentityRules.Identity).Select(group => group.First())
                             .Take(6)
                             .ToList();
-                        var bestSub = reserveRanked.FirstOrDefault(x => !string.Equals(x.Id, anchor.Id, StringComparison.Ordinal));
                         for (var i = 0; i < 2 && i + 1 < bestPartners.Count && results.Count < powerCap; i++)
                         {
                             var p1 = bestPartners[i];
                             var p2 = bestPartners[i + 1];
                             var sub = reserveRanked.FirstOrDefault(x =>
-                                !string.Equals(x.Id, anchor.Id, StringComparison.Ordinal) &&
-                                !string.Equals(x.Id, p1.Id, StringComparison.Ordinal) &&
-                                !string.Equals(x.Id, p2.Id, StringComparison.Ordinal)) ?? bestSub;
+                                TeamIdentityRules.Identity(x) != TeamIdentityRules.Identity(anchor) &&
+                                TeamIdentityRules.Identity(x) != TeamIdentityRules.Identity(p1) &&
+                                TeamIdentityRules.Identity(x) != TeamIdentityRules.Identity(p2));
                             if (sub == null) continue;
                             TryAdd(
                                 new[] { anchor.Id, p1.Id, p2.Id, sub.Id },
@@ -316,15 +319,16 @@ namespace FightingAllstar.Core.Meta
                 if (c != null && !string.IsNullOrWhiteSpace(c.Id) && !byId.ContainsKey(c.Id))
                     byId.Add(c.Id, c);
 
-            var actSet = new HashSet<string>(StringComparer.Ordinal);
+            var actSet = new HashSet<(bool HasFamily, string Id)>();
             for (var i = 0; i < 3; i++)
             {
-                if (string.IsNullOrWhiteSpace(activeThreeIds[i]) || !byId.ContainsKey(activeThreeIds[i]) || !actSet.Add(activeThreeIds[i]))
+                if (string.IsNullOrWhiteSpace(activeThreeIds[i]) || !byId.TryGetValue(activeThreeIds[i], out var fighter) ||
+                    !actSet.Add(TeamIdentityRules.Identity(fighter)))
                     return results;
             }
 
-            var candidates = eligible
-                .Where(c => c != null && !string.IsNullOrWhiteSpace(c.Id) && !actSet.Contains(c.Id))
+            var candidates = byId.Values
+                .Where(c => !actSet.Contains(TeamIdentityRules.Identity(c)))
                 .OrderByDescending(GetReserveSuitabilityScore)
                 .ThenByDescending(GetPowerScore)
                 .ThenBy(c => c.Id, StringComparer.Ordinal);
@@ -365,12 +369,15 @@ namespace FightingAllstar.Core.Meta
                 if (c != null && !string.IsNullOrWhiteSpace(c.Id) && !byId.ContainsKey(c.Id))
                     byId.Add(c.Id, c);
 
-            var currentSet = new HashSet<string>(parentSlots, StringComparer.Ordinal);
-            var available = eligible.Where(c => c != null && !string.IsNullOrWhiteSpace(c.Id) && !currentSet.Contains(c.Id)).ToList();
-            if (available.Count == 0) return null;
+            if (!TeamIdentityRules.HasUniqueCharacters(parentSlots.Select(id =>
+                id != null && byId.TryGetValue(id, out var fighter) ? fighter : null))) return null;
 
             // 50% chance to test a new 4th-slot reserve specialist, 50% chance to upgrade one active slot
             var mutateReserve = rand.NextDouble() < 0.5;
+            var slotIdx = mutateReserve ? 3 : rand.Next(3);
+            var retained = new HashSet<(bool HasFamily, string Id)>(parentSlots.Where((id, index) => index != slotIdx)
+                .Select(id => TeamIdentityRules.Identity(byId[id])));
+            var available = byId.Values.Where(c => c.Id != parentSlots[slotIdx] && !retained.Contains(TeamIdentityRules.Identity(c)));
             var ranked = mutateReserve
                 ? available.OrderByDescending(GetReserveSuitabilityScore).ThenByDescending(GetPowerScore).Take(6).ToList()
                 : available.OrderByDescending(GetActiveSuitabilityScore).ThenByDescending(GetPowerScore).Take(8).ToList();
@@ -378,7 +385,6 @@ namespace FightingAllstar.Core.Meta
             if (ranked.Count == 0) return null;
             var replacement = ranked[rand.Next(ranked.Count)];
             var mutated = (string[])parentSlots.Clone();
-            var slotIdx = mutateReserve ? 3 : rand.Next(3);
             mutated[slotIdx] = replacement.Id;
 
             if (!TeamMetaKeyRules.TryCanonicalizeTeam(mutated, out var key, out var norm))
@@ -511,7 +517,7 @@ namespace FightingAllstar.Core.Meta
 
             // Pick 3 distinct Active fighters biased toward active suitability & diversity
             var actives = activeRanked
-                .Where(c => !string.Equals(c.Id, reserve.Id, StringComparison.Ordinal))
+                .Where(c => TeamIdentityRules.Identity(c) != TeamIdentityRules.Identity(reserve))
                 .Select((c, idx) =>
                 {
                     var rankNorm = 1.0 - (double)idx / Math.Max(1, activeRanked.Count);
@@ -520,6 +526,7 @@ namespace FightingAllstar.Core.Meta
                     return (Character: c, Score: score);
                 })
                 .OrderByDescending(x => x.Score)
+                .GroupBy(x => TeamIdentityRules.Identity(x.Character)).Select(group => group.First())
                 .Take(3)
                 .Select(x => x.Character.Id)
                 .ToList();

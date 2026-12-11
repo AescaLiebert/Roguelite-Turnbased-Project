@@ -173,6 +173,8 @@ namespace FightingAllstar.Presentation.Route
         public static bool ValidateFormation(DungeonProfile profile, IReadOnlyList<CharacterObject> formation, out string errorMessage)
         {
             errorMessage = null;
+            if (!HasUniqueFormationCharacters(formation))
+            { errorMessage = TeamIdentityRules.FamilyConflictMessage; return false; }
             if (profile == null) return true;
 
             var livingCount = 0;
@@ -239,6 +241,15 @@ namespace FightingAllstar.Presentation.Route
                 }
             }
 
+            return true;
+        }
+
+        public static bool HasUniqueFormationCharacters(IReadOnlyList<CharacterObject> formation)
+        {
+            var seen = new HashSet<(bool HasFamily, string Id)>();
+            foreach (var character in formation)
+                if (character != null && !seen.Add(TeamIdentityRules.Identity(character.DefinitionId, character.FamilyId)))
+                    return false;
             return true;
         }
     }

@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using FightingAllstar.Contracts.Meta;
+using FightingAllstar.Core.Meta;
 using FightingAllstar.Core.Combat;
 using FightingAllstar.Core.Content;
 
@@ -54,11 +56,12 @@ namespace FightingAllstar.Core.Run
         { long total = 0; if (team != null) foreach (var fighter in team) total += Math.Max(0, fighter?.Stats?.CombatClass ?? 0); return total; }
 
         /// <summary>Conservative recommendation across several deterministic route samples, including bosses.</summary>
-        public static long RecommendedCombatClass(DungeonProfile profile, IReadOnlyList<CharacterDefinition> catalog, int difficulty)
+        public static long RecommendedCombatClass(DungeonProfile profile, IReadOnlyList<CharacterDefinition> catalog, int difficulty,
+            TeamMetaSnapshot meta = null, string contentVersion = TeamMetaKeyRules.DefaultContentVersion)
         {
             long maximum = 0;
             for (ulong seed = 1; seed <= 3; seed++)
-                foreach (var node in RouteGenerator.Generate(profile, catalog, difficulty, seed))
+                foreach (var node in RouteGenerator.Generate(profile, catalog, difficulty, seed, meta, contentVersion))
                     maximum = Math.Max(maximum, TeamCombatClass(node.EnemyTeamSnapshot));
             return maximum;
         }

@@ -139,8 +139,8 @@ namespace FightingAllstar.Core.Run
             var items = new List<ItemDefinition> { ItemCatalog.Find(ItemCatalog.Diamond), ItemCatalog.Find(ItemCatalog.Coin),
                 ItemCatalog.Find(ItemCatalog.PhaseId(Math.Max(1, Math.Min(9, profile.Phase)))),
                 ItemCatalog.Find(ItemCatalog.SubPhaseId(Math.Max(0, Math.Min(4, profile.SubPhase)))) };
-            var series = !string.IsNullOrEmpty(profile.SeriesId) ? new[] { profile.SeriesId } :
-                (seriesIds ?? Enumerable.Empty<string>()).Where(id => !string.IsNullOrEmpty(id)).Distinct().OrderBy(id => id, StringComparer.Ordinal).ToArray();
+            var series = (seriesIds ?? Enumerable.Empty<string>()).Where(id => !string.IsNullOrEmpty(id))
+                .Distinct().OrderBy(id => id, StringComparer.Ordinal).ToArray();
             var badge = series.Length == 1 ? ItemCatalog.Find(ItemCatalog.SeriesId(series[0])) : null;
             items.Add(badge ?? new ItemDefinition { Id = "preview.series-badge", Name = "Series Badge", Kind = ItemKind.SeriesMaterial,
                 Description = "One badge from a defeated enemy series is awarded per victory." +
@@ -159,8 +159,12 @@ namespace FightingAllstar.Core.Run
             if (node == null || !IsBattle(node.Type)) return new List<ItemDefinition>();
             return Preview(new DungeonProfile { Phase = run.RewardPhase, SubPhase = run.RewardSubPhase,
                 Mode = node.Type == RouteNodeType.Boss ? run.Mode : DungeonMode.Route },
-                node.EnemyTeamSnapshot.Select(e => e.Definition?.SeriesId), run.DifficultyBonusPercent);
+                EnemySeries(node), run.DifficultyBonusPercent);
         }
+
+        private static IEnumerable<string> EnemySeries(RouteNodeState node) =>
+            node.EnemyTeamSnapshot.Select(e => FranchiseTraits.MaterialSeriesId(e.Definition?.TraitIds))
+                .Where(id => id != null).Distinct().OrderBy(id => id, StringComparer.Ordinal);
 
         public static DungeonRewardReceipt Victory(RunState run, RouteNodeState node)
         {
@@ -174,8 +178,7 @@ namespace FightingAllstar.Core.Run
             Add(ItemCatalog.PhaseId(Math.Max(1, run.RewardPhase)), Material("phase-amount"));
             Add(ItemCatalog.SubPhaseId(run.RewardSubPhase), Material("subphase-amount"));
             Add(ItemCatalog.ArtifactDust, Material("dust-amount"));
-            var series = node.EnemyTeamSnapshot.Select(e => e.Definition?.SeriesId).Where(s => !string.IsNullOrEmpty(s))
-                .Distinct().OrderBy(s => s, StringComparer.Ordinal).ToList();
+            var series = EnemySeries(node).ToList();
             if (series.Count > 0)
             {
                 var selected = series[Roll(run, node, "series", series.Count)];

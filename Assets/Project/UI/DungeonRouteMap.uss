@@ -98,21 +98,6 @@
 .compact-layout .stage-emblem { width: 36px; height: 36px; margin-right: 10px; }
 .compact-layout .node-actions .stage-formation-heading Label, .compact-layout .node-actions .stage-reward-heading-row Label { font-size: 16px; }
 .compact-layout #stage-reward-grid.dungeon-reward-preview .item-reward-frame { height: 70px; }
-.enemy-info-overlay { top: 84px; background-color: rgba(3, 8, 17, .86); }
-.enemy-info-dialog { width: 720px; max-width: 94%; max-height: 94%; padding: 22px; background-color: rgb(10, 23, 37); border-width: 1px; border-color: rgb(123, 178, 207); border-top-width: 3px; border-top-color: rgb(240, 203, 136); }
-.enemy-popup-header { flex-direction: row; align-items: center; margin-bottom: 18px; flex-shrink: 0; }
-.enemy-popup-identity { flex-grow: 1; min-width: 0; margin-left: 18px; }
-.enemy-popup-identity Label { color: rgb(172, 201, 223); font-size: 18px; white-space: normal; margin-bottom: 6px; }
-.enemy-popup-identity .enemy-popup-name { font-size: 28px; color: rgb(252, 232, 191); }
-.enemy-popup-close { width: 40px; height: 40px; align-self: flex-start; padding: 0; margin-left: 10px; background-color: rgb(35, 55, 73); border-width: 0; font-size: 28px; }
-.enemy-popup-scroll { flex-shrink: 1; min-height: 0; }
-.enemy-popup-scroll Foldout { margin-top: 14px; }
-.enemy-popup-scroll Foldout Label { font-size: 18px; color: rgb(204, 219, 232); white-space: normal; }
-.enemy-popup-scroll Foldout > .unity-foldout__content { padding: 12px; background-color: rgb(18, 35, 51); }
-.enemy-secondary-stat { flex-direction: row; justify-content: space-between; padding: 4px 0; }
-.compact-layout .enemy-info-dialog { padding: 16px; width: 650px; }
-.compact-layout .enemy-popup-identity .enemy-popup-name { font-size: 24px; }
-
 .node-actions .artifact-rarity-stars { font-size: 11px; margin: 0; }
 .node-actions .item-reward-tier { font-size: 11px; margin: 0; }
 

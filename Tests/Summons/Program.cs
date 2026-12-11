@@ -17,6 +17,12 @@ internal static partial class Program
     {
         try
         {
+            if (args.Contains("--field-entry-only"))
+            {
+                FieldEntryChecks();
+                Console.WriteLine("PASS: " + assertions + " field entry assertions.");
+                return;
+            }
             if (args.Contains("--heihachi-only"))
             {
                 HeihachiPassiveChecks();

@@ -19,7 +19,7 @@ namespace FightingAllstar.Presentation.Navigation
         public const float ObtainTileSize = 154f;
         private readonly VisualElement _overlay, _board, _grid, _cinematic, _heroStage, _nameBar, _flash;
         private readonly Image _hero, _echo;
-        private readonly Label _name, _rarity, _attribute, _counter, _hint, _crossWord, _header, _boardWord;
+        private readonly Label _name, _rarity, _attribute, _counter, _hint, _crossWord, _header, _boardWord, _victoryBanner, _closeLabel;
         private readonly Button _skip, _advance, _close;
         private readonly SummonSequenceGraphic _boardGraphic, _boardLight, _effect, _foreground;
         private readonly SummonSequenceBand _band;
@@ -55,7 +55,16 @@ namespace FightingAllstar.Presentation.Navigation
             {
                 if (!IsAwaitingClose) return;
                 for (var target = evt.target as VisualElement; target != null; target = target.parent)
-                    if (_itemMode && target is ObtainRewardCell) return;
+                {
+                    // Clickable invokes Skip on pointer-up, before the same click bubbles here.
+                    if (target == _skip || (_itemMode && target is ObtainRewardCell)) return;
+                    if (target is SummonRewardItemView reward)
+                    {
+                        CharacterLookup.Show(root, reward.Receipt.Character, _close);
+                        evt.StopPropagation();
+                        return;
+                    }
+                }
                 Close();
             });
             _overlay.RegisterCallback<DetachFromPanelEvent>(_ => Cancel());
@@ -101,11 +110,15 @@ namespace FightingAllstar.Presentation.Navigation
             // A footer-sized close target leaves the horizontal reward row free for swipe/inspection.
             _close.style.left = _close.style.right = Length.Percent(10);
             _close.style.top = Length.Percent(86); _close.style.bottom = Length.Percent(4);
-            var closeLabel = new Label("TAP TO CLOSE") { name = "summon-result-close-label", pickingMode = PickingMode.Ignore };
-            closeLabel.AddToClassList("summon-result-close-label"); closeLabel.AddToClassList("condensed");
-            closeLabel.style.top = 0;
-            _close.Add(closeLabel); _overlay.Add(_close); _close.style.display = DisplayStyle.None;
-            _skip = new Button(Skip) { name = "summon-skip", text = "SKIP  »" }; _skip.AddToClassList("summon-skip"); _overlay.Add(_skip);
+            _closeLabel = new Label("TAP TO CLOSE") { name = "summon-result-close-label", pickingMode = PickingMode.Ignore };
+            _closeLabel.AddToClassList("summon-result-close-label"); _closeLabel.AddToClassList("condensed");
+            _closeLabel.style.top = 0;
+            _close.Add(_closeLabel); _overlay.Add(_close); _close.style.display = DisplayStyle.None;
+            _victoryBanner = new Label("YOU WIN") { name = "summon-victory-banner", pickingMode = PickingMode.Ignore };
+            _victoryBanner.AddToClassList("summon-victory-banner"); _victoryBanner.AddToClassList("heavy");
+            _victoryBanner.style.display = DisplayStyle.None;
+            _overlay.Add(_victoryBanner);
+            _skip = new Button(Skip) { name = "summon-skip", text = "REVEAL ALL  »" }; _skip.AddToClassList("summon-skip"); _overlay.Add(_skip);
             root.Add(_overlay); _overlay.style.display = DisplayStyle.None;
         }
 
@@ -122,9 +135,20 @@ namespace FightingAllstar.Presentation.Navigation
 
         /// <summary>The common white obtain panel for committed item/artifact grants. Never grants inventory.</summary>
         public void PlayItems(DungeonRewardReceipt receipt, Action completed)
+            => PlayItems(receipt, completed, victoryBanner: null, headerTitle: null, closeLabel: null);
+
+        /// <summary>Presents committed item/artifact rewards, optionally framed with a Battle You Win banner.</summary>
+        public void PlayItems(DungeonRewardReceipt receipt, Action completed, string victoryBanner, string headerTitle = null, string closeLabel = null)
         {
             if (_disposed) throw new ObjectDisposedException(nameof(SummonSequenceView));
-            Cancel(); BuildItems(receipt); StartPlayback(completed);
+            Cancel(); BuildItems(receipt);
+            var hasBanner = !string.IsNullOrEmpty(victoryBanner);
+            _victoryBanner.text = hasBanner ? victoryBanner : string.Empty;
+            _victoryBanner.style.display = hasBanner ? DisplayStyle.Flex : DisplayStyle.None;
+            _overlay.EnableInClassList("summon-battle-victory", hasBanner);
+            _header.text = string.IsNullOrEmpty(headerTitle) ? "REWARDS ACQUIRED" : headerTitle;
+            _closeLabel.text = string.IsNullOrEmpty(closeLabel) ? "TAP TO CLOSE" : closeLabel;
+            StartPlayback(completed);
         }
 
         public void PlayItems(IEnumerable<ItemAmount> items, IEnumerable<ArtifactInstance> artifacts, Action completed)
@@ -145,6 +169,7 @@ namespace FightingAllstar.Presentation.Navigation
 
         private void StartPlayback(Action completed)
         {
+            _skip.text = _itemMode ? "SKIP  »" : "REVEAL ALL  »";
             _completed = completed; IsPlaying = true;
             _lastArrival = _lastCharge = _lastImpact = -1;
             if (_draws.Count == 0) { Finish(); return; }
@@ -284,6 +309,13 @@ namespace FightingAllstar.Presentation.Navigation
                 if (cardName != null) cardName.style.fontSize = Mathf.Clamp(cardWidth * .13f, 10, 18);
             }
             _header.style.fontSize = Mathf.Clamp(width * .034f, 22, 56);
+            if (_victoryBanner != null && _victoryBanner.style.display == DisplayStyle.Flex)
+            {
+                _victoryBanner.style.fontSize = Mathf.Clamp(width * (portrait ? .075f : .052f), 40, 84);
+                var bannerIn = Ease(elapsed / .28f);
+                _victoryBanner.style.opacity = bannerIn;
+                _victoryBanner.style.scale = new Scale(Vector3.one * Mathf.Lerp(1.22f, 1f, bannerIn));
+            }
             _boardWord.style.fontSize = Mathf.Clamp(width * .09f, 64, 180);
             var maxNameSize = width * .5f / Mathf.Max(8, _name.text.Length * .46f);
             _name.style.fontSize = Mathf.Clamp(Mathf.Min(width * (portrait ? .06f : .038f), maxNameSize), 16, 68);

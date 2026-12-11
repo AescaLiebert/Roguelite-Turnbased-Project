@@ -5,9 +5,14 @@
     <ui:VisualElement class="hub-page">
         <ui:VisualElement picking-mode="Ignore" class="hub-background" style="background-image: none; background-color: rgba(29, 29, 29, 0.88);"/>
         <ui:VisualElement picking-mode="Ignore" class="hub-background-tint"/>
-        <ui:Image name="hub-portrait" picking-mode="Ignore" class="hub-portrait" style="background-image: none; -unity-background-scale-mode: scale-to-fit; position: absolute; height: 994px; width: 1111px; top: 66px; left: -108px;"/>
+        <ui:Image name="hub-portrait" picking-mode="Ignore" class="hub-portrait"/>
         <ui:VisualElement class="hub-hero" style="overflow: visible;"/>
         <ui:VisualElement class="hub-details" style="padding-left: 28px; padding-right: 20px; overflow: visible; background-color: rgba(0, 0, 0, 0);">
+            <ui:VisualElement name="hub-navigation" class="hub-navigation">
+                <ui:Button name="hub-previous" text="&lt;" tooltip="Previous fighter"/>
+                <ui:Label name="hub-position"/>
+                <ui:Button name="hub-next" text="&gt;" tooltip="Next fighter"/>
+            </ui:VisualElement>
             <ui:VisualElement class="hub-tabs">
                 <ui:Button name="hub-tab-kit" text="CHARACTER KIT" class="hub-tab heavy"/>
                 <ui:Button name="hub-tab-upgrade" text="UPGRADE" class="hub-tab heavy"/>
@@ -18,7 +23,10 @@
                 <ui:VisualElement name="hub-page-kit" class="hub-tab-page" style="display: none;">
                     <ui:VisualElement class="hub-identity" style="position: relative; left: auto; right: auto; bottom: auto; margin-bottom: 10px; background-color: rgba(8, 15, 25, 0.2);">
                         <ui:VisualElement class="hub-identity-copy">
-                            <ui:Label name="hub-name" text="FIGHTER" class="hub-name heavy"/>
+                            <ui:VisualElement class="hub-name-row">
+                                <ui:Image name="hub-attribute"/>
+                                <ui:Label name="hub-name" text="FIGHTER" class="hub-name heavy"/>
+                            </ui:VisualElement>
                             <ui:Label name="hub-meta" class="hub-meta condensed"/>
                             <ui:VisualElement name="hub-identity-tags" class="hub-identity-tags"/>
                         </ui:VisualElement>
@@ -42,6 +50,7 @@
                             </ui:Button>
                         </ui:VisualElement>
                     </ui:VisualElement>
+                    <ui:VisualElement name="hub-teams" class="lookup-teams"/>
                 </ui:VisualElement>
                 <ui:VisualElement name="hub-page-upgrade" class="hub-tab-page hub-upgrade-page" style="display: flex; background-color: rgba(7, 19, 34, 0);">
                     <ui:VisualElement class="hub-upgrade-preview">

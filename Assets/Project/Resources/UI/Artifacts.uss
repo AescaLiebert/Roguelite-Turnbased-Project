@@ -1248,7 +1248,6 @@
 .artifact-workshop-footer .artifact-selected-scroll { height: 308px; min-height: 0; max-height: 308px; margin-top: 4px; }
 .artifact-selected-materials { flex-wrap: nowrap; }
 .compact-layout .artifact-workshop-footer .artifact-selected-scroll { height: 180px; max-height: 180px; }
-.narrow-layout .hub-hero.artifact-inventory-open { height: 520px; }
 .narrow-layout .artifact-equipment-inventory { padding: 8px 12px; }
 .narrow-layout .artifact-equipment-inventory .artifact-picker-docked .artifact-picker-dialog { padding: 8px; }
 .narrow-layout .artifact-equipment-inventory .artifact-picker-docked .artifact-filters { height: 84px; min-height: 84px; max-height: 84px; margin: 4px 0; }
@@ -1310,4 +1309,7 @@
 .compact-layout .artifact-workshop-heading { margin-bottom: 12px; }
 .narrow-layout .artifact-workshop-footer .artifact-commit-row { flex-wrap: wrap; }
 .narrow-layout .artifact-comparison-values { min-width: 174px; }
-.narrow-layout .artifact-hub-slots { flex-wrap: wrap; align-content: center; }
+.narrow-layout .artifact-mode .hub-hero { height: auto; min-height: 180px; }
+.narrow-layout .artifact-mode .hub-hero.artifact-inventory-open { height: 520px; }
+.narrow-layout .artifact-hub-slots { position: relative; flex-wrap: wrap; align-content: center; min-height: 180px; }
+.artifact-modal, .artifact-modal * { -unity-font-definition: resource("UI/zh-cn"); }

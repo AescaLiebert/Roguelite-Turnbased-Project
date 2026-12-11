@@ -6,7 +6,6 @@ using System.Security.Cryptography;
 using System.Text;
 using UnityEngine;
 using FightingAllstar.Core.Content;
-using FightingAllstar.Core.Economy;
 using FightingAllstar.Core.Run;
 
 [Serializable]
@@ -49,8 +48,10 @@ public sealed class PlayerInventorySnapshot
     public int schemaVersion = 1;
     public string subjectId;
     public int diamonds = 1600;
-    public int featuredGuaranteeProgress;
-    public int selectorEntitlements;
+    public List<BannerPity> bannerPity = new List<BannerPity>();
+    // Legacy shared progress is moved once to the original default banner.
+    [HideInInspector] public int featuredGuaranteeProgress;
+    [HideInInspector] public int selectorEntitlements;
     // Retained for save compatibility only. New duplicate tokens are character-specific below.
     public int duplicateTokens;
     public List<CharacterDupeTokenStack> characterDupeTokens = new List<CharacterDupeTokenStack>();
@@ -74,10 +75,8 @@ public sealed class PlayerInventoryService : MonoBehaviour
     private const string GuestSubjectId = "guest:local-development";
     private const int SingleSummonCost = 160;
     private const int TenSummonCost = 1600;
-    private const int GuaranteeThreshold = 300;
     public static int SingleSummonPrice => SingleSummonCost;
     public static int TenSummonPrice => TenSummonCost;
-    public static int FeaturedSelectorThreshold => GuaranteeThreshold;
     private static PlayerInventoryService _instance;
 
     [SerializeField] private string currentSubjectId;
@@ -367,7 +366,7 @@ public sealed class PlayerInventoryService : MonoBehaviour
         var character = owned == null ? null : FindDefinition(owned.definitionId);
         if (character == null || !character.RuntimeReady || string.IsNullOrWhiteSpace(_loadedSubjectId))
         { error = "Choose an owned, battle-ready fighter on a loaded account."; return false; }
-        if (!CharacterProgression.TryCosts(character.MainPhase, character.SubPhase, character.SeriesId, owned.level, owned.levelCap,
+        if (!CharacterProgression.TryCosts(character.MainPhase, character.SubPhase, character.MaterialSeriesId, owned.level, owned.levelCap,
             limitBreak, out var costs, out error)) return false;
         if (!snapshot.items.TrySpend(costs, UpgradeResourceUse.CharacterUpgrade, out var next, out error)) return false;
         var previousItems = snapshot.items; var previousLevel = owned.level; var previousCap = owned.levelCap;
@@ -408,8 +407,6 @@ public sealed class PlayerInventoryService : MonoBehaviour
         error = null;
         return true;
     }
-    public int GuaranteeProgress => snapshot == null ? 0 : snapshot.featuredGuaranteeProgress;
-    public int SelectorEntitlements => snapshot == null ? 0 : snapshot.selectorEntitlements;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Bootstrap()
@@ -520,7 +517,7 @@ public sealed class PlayerInventoryService : MonoBehaviour
         var before = JsonUtility.ToJson(snapshot);
         try
         {
-            ApplyCharacterGrant(definition.DefinitionId, out var owned);
+            ApplyCharacterGrant(definition, out var owned);
             SaveCurrent();
             return owned;
         }
@@ -531,28 +528,33 @@ public sealed class PlayerInventoryService : MonoBehaviour
         }
     }
 
-    private CharacterGrantOutcome ApplyCharacterGrant(string definitionId, out OwnedCharacterRecord owned)
+    private FighterGrant ApplyCharacterGrant(CharacterObject definition, out OwnedCharacterRecord owned)
     {
+        var definitionId = definition.DefinitionId;
         owned = snapshot.FindDefinition(definitionId);
-        CharacterGrantKind kind;
+        var grant = new FighterGrant { Character = definition, IsNew = owned == null };
         if (owned == null)
         {
             owned = new OwnedCharacterRecord { instanceId = Guid.NewGuid().ToString("N"), definitionId = definitionId };
             snapshot.characters.Add(owned);
-            kind = CharacterGrantKind.NewCharacter;
         }
         else if (CharacterProgression.CanEarnConstellationCrest(owned.constellationTier, owned.constellationCrests))
         {
             owned.constellationCrests++;
-            kind = CharacterGrantKind.DuplicateCrest;
+            grant.EarnedCrest = true;
         }
         else
         {
-            GrantCharacterDupeToken(definitionId);
-            kind = CharacterGrantKind.CharacterDupeToken;
+            grant.Coins = FighterGrant.OverflowCoins(definition.FighterRarity);
+            if (grant.Coins > 0) snapshot.items.Coins = checked(snapshot.items.Coins + grant.Coins);
+            else
+            {
+                GrantCharacterDupeToken(definitionId);
+                grant.Tokens = 1;
+            }
         }
-        return new CharacterGrantOutcome { CharacterId = definitionId, Kind = kind,
-            ConstellationTier = owned.constellationTier, CrestCount = owned.constellationCrests };
+        grant.ConstellationTier = owned.constellationTier;
+        return grant;
     }
 
     public bool TrySpendForSummon(int count, out string error)
@@ -571,13 +573,13 @@ public sealed class PlayerInventoryService : MonoBehaviour
         => TrySummon(count, banner, out results, out _, out error);
 
     public bool TrySummon(int count, SummonBannerConfigurationSO banner, out List<CharacterObject> results,
-        out List<CharacterGrantOutcome> grants, out string error)
+        out List<FighterGrant> grants, out string error)
     {
         results = new List<CharacterObject>();
-        grants = new List<CharacterGrantOutcome>();
+        grants = new List<FighterGrant>();
         error = null;
         if (count != 1 && count != 10) { error = "Choose one or ten summons."; return false; }
-        if (banner == null || !banner.Validate(out error))
+        if (banner == null || string.IsNullOrEmpty(banner.BannerId) || !banner.Validate(out error))
         {
             if (string.IsNullOrEmpty(error)) error = "Summon banner configuration is missing.";
             return false;
@@ -608,14 +610,9 @@ public sealed class PlayerInventoryService : MonoBehaviour
                     : poolCharacters[UnityEngine.Random.Range(0, poolCharacters.Count)];
                 if (character == null) throw new InvalidOperationException("Banner roll did not resolve to a character.");
                 results.Add(character);
-                grants.Add(ApplyCharacterGrant(character.DefinitionId, out _));
-                snapshot.featuredGuaranteeProgress++;
-                if (snapshot.featuredGuaranteeProgress >= GuaranteeThreshold)
-                {
-                    snapshot.featuredGuaranteeProgress -= GuaranteeThreshold;
-                    snapshot.selectorEntitlements++;
-                }
+                grants.Add(ApplyCharacterGrant(character, out _));
             }
+            Track(banner.BannerId).AddPulls(count);
             snapshot.diamonds -= cost;
             SaveCurrent();
             return true;
@@ -628,48 +625,66 @@ public sealed class PlayerInventoryService : MonoBehaviour
         }
     }
 
-    public int RecordPaidPull()
+    public BannerPity GetPity(SummonBannerConfigurationSO banner) =>
+        banner == null ? null : snapshot?.bannerPity?.Find(p => p?.bannerId == banner.BannerId);
+
+    private BannerPity Track(string id)
+    {
+        var pity = snapshot.bannerPity.Find(p => p != null && p.bannerId == id);
+        if (pity != null) return pity;
+        pity = new BannerPity { bannerId = id };
+        snapshot.bannerPity.Add(pity);
+        return pity;
+    }
+
+    // The legacy GachaManager only offers the original KOF pool.
+    public void RecordPaidPull()
     {
         NormalizeSnapshot();
-        snapshot.featuredGuaranteeProgress++;
-        if (snapshot.featuredGuaranteeProgress >= GuaranteeThreshold)
-        {
-            snapshot.featuredGuaranteeProgress -= GuaranteeThreshold;
-            snapshot.selectorEntitlements++;
-        }
+        Track(BannerPity.DefaultBannerId).AddPulls(1);
         SaveCurrent();
-        return snapshot.featuredGuaranteeProgress;
     }
 
-    public bool TryClaimSelector(string definitionId, out string error)
+    public bool TryClaimPity(SummonBannerConfigurationSO banner, int threshold, CharacterObject choice,
+        out FighterGrant fighter, out DungeonRewardReceipt items, out string error)
     {
-        return TryClaimSelector(FindDefinition(definitionId), out error);
-    }
-
-    public bool TryClaimSelector(CharacterObject definition, out string error)
-        => TryClaimSelector(definition, out _, out error);
-
-    public bool TryClaimSelector(CharacterObject definition, out CharacterGrantOutcome grant, out string error)
-    {
-        grant = null;
+        fighter = null;
+        items = null;
         error = null;
-        if (definition == null || definition.FighterRarity != FighterRarity.SSR)
-        { error = "Choose an available featured SSR character."; return false; }
+        if (banner == null || string.IsNullOrEmpty(banner.BannerId) || !banner.Validate(out error))
+        { error = error ?? "Banner unavailable."; return false; }
         NormalizeSnapshot();
-        if (snapshot.selectorEntitlements < 1) { error = "No featured selector has been earned."; return false; }
+        var pity = GetPity(banner);
+        if (pity == null || pity.Ready(threshold) < 1)
+        { error = "This reward is not ready."; return false; }
+        var pool = banner.RarityPools.FirstOrDefault(p => p.Rarity == FighterRarity.SSR)?.Characters;
+        if (pool == null || pool.Count == 0)
+        { error = "This banner has no SSR pool."; return false; }
+        if (threshold == BannerPity.Cycle && (choice == null || !pool.Contains(choice)))
+        { error = "Choose an SSR from this banner."; return false; }
+
         var before = JsonUtility.ToJson(snapshot);
         try
         {
-            snapshot.selectorEntitlements--;
-            grant = ApplyCharacterGrant(definition.DefinitionId, out _);
+            if (threshold == BannerPity.Cycle) fighter = ApplyCharacterGrant(choice, out _);
+            else if (threshold == 100 || threshold == 200)
+                fighter = ApplyCharacterGrant(pool[UnityEngine.Random.Range(0, pool.Count)], out _);
+            else
+            {
+                items = BannerPity.MaterialReward(threshold, pool);
+                if (!snapshot.items.TryGrant(items, out var next)) throw new InvalidOperationException("Reward was already granted.");
+                snapshot.items = next;
+            }
+            pity.pending[threshold / BannerPity.Step - 1]--;
             SaveCurrent();
             return true;
         }
         catch (Exception exception)
         {
             snapshot = JsonUtility.FromJson<PlayerInventorySnapshot>(before);
-            grant = null;
-            error = "Selector reward could not be saved.";
+            fighter = null;
+            items = null;
+            error = "Pity reward could not be saved.";
             Debug.LogException(exception, this);
             return false;
         }
@@ -678,9 +693,14 @@ public sealed class PlayerInventoryService : MonoBehaviour
     public bool TrySetFormationSlot(int slot, string ownedInstanceId)
     {
         NormalizeSnapshot();
-        if (slot < 0 || slot >= 4 || snapshot.FindOwned(ownedInstanceId) == null) return false;
+        var owned = snapshot.FindOwned(ownedInstanceId);
+        if (slot < 0 || slot >= 4 || owned == null) return false;
+        var identity = FormationIdentity(owned);
         for (var i = 0; i < snapshot.formation.Count; i++)
-            if (i != slot && snapshot.formation[i] == ownedInstanceId) return false;
+        {
+            var existing = i == slot ? null : snapshot.FindOwned(snapshot.formation[i]);
+            if (existing != null && FormationIdentity(existing) == identity) return false;
+        }
         snapshot.formation[slot] = ownedInstanceId;
         SaveCurrent();
         return true;
@@ -690,14 +710,15 @@ public sealed class PlayerInventoryService : MonoBehaviour
     {
         if (instanceIds == null || instanceIds.Count != 4) throw new ArgumentException("Formation must contain four slots.", nameof(instanceIds));
         NormalizeSnapshot();
-        var seen = new HashSet<string>(StringComparer.Ordinal);
-        for (var i = 0; i < instanceIds.Count; i++)
+        var seen = new HashSet<(bool HasFamily, string Id)>();
+        foreach (var id in instanceIds)
         {
-            var id = instanceIds[i];
-            if (string.IsNullOrEmpty(id)) { snapshot.formation[i] = string.Empty; continue; }
-            if (snapshot.FindOwned(id) == null || !seen.Add(id)) throw new InvalidOperationException("Formation entries must be unique owned characters.");
-            snapshot.formation[i] = id;
+            if (string.IsNullOrEmpty(id)) continue;
+            var owned = snapshot.FindOwned(id);
+            if (owned == null) throw new InvalidOperationException("Formation entries must be owned characters.");
+            if (!seen.Add(FormationIdentity(owned))) throw new InvalidOperationException(TeamIdentityRules.FamilyConflictMessage);
         }
+        snapshot.formation = instanceIds.Select(id => id ?? string.Empty).ToList();
         SaveCurrent();
     }
 
@@ -765,20 +786,8 @@ public sealed class PlayerInventoryService : MonoBehaviour
             saved = new DungeonFormationSave { dungeonId = dungeonId };
             snapshot.dungeonFormations.Add(saved);
         }
-        saved.formation = new List<string>(4);
-        var seen = new HashSet<string>(StringComparer.Ordinal);
-        for (var i = 0; i < instanceIds.Count; i++)
-        {
-            var id = instanceIds[i];
-            if (string.IsNullOrEmpty(id)) { saved.formation.Add(string.Empty); continue; }
-            if (snapshot.FindOwned(id) == null || !seen.Add(id))
-            {
-                saved.formation.Add(string.Empty);
-                continue;
-            }
-            saved.formation.Add(id);
-        }
-        while (saved.formation.Count < 4) saved.formation.Add(string.Empty);
+        saved.formation = new List<string>(instanceIds);
+        RemoveInvalidFormationEntries(saved.formation);
         SaveCurrent();
     }
 
@@ -809,7 +818,22 @@ public sealed class PlayerInventoryService : MonoBehaviour
             var owned = snapshot.FindDefinition(def);
             insts.Add(owned == null ? string.Empty : owned.instanceId);
         }
+        RemoveInvalidFormationEntries(insts);
         return insts;
+    }
+
+    private (bool HasFamily, string Id) FormationIdentity(OwnedCharacterRecord owned) =>
+        TeamIdentityRules.Identity(owned.definitionId, FindDefinition(owned.definitionId)?.FamilyId);
+
+    private void RemoveInvalidFormationEntries(List<string> formation)
+    {
+        var seen = new HashSet<(bool HasFamily, string Id)>();
+        for (var i = 0; i < formation.Count; i++)
+        {
+            if (string.IsNullOrEmpty(formation[i])) continue;
+            var owned = snapshot.FindOwned(formation[i]);
+            if (owned == null || !seen.Add(FormationIdentity(owned))) formation[i] = string.Empty;
+        }
     }
 
     public bool GrantRunReward(string runId, int amount)
@@ -903,6 +927,21 @@ public sealed class PlayerInventoryService : MonoBehaviour
     private void NormalizeSnapshot()
     {
         if (snapshot == null) snapshot = new PlayerInventorySnapshot { subjectId = _loadedSubjectId };
+        if (snapshot.bannerPity == null) snapshot.bannerPity = new List<BannerPity>();
+        foreach (var track in snapshot.bannerPity)
+        {
+            if (track == null) continue;
+            if (track.pending?.Length != BannerPity.Cycle / BannerPity.Step)
+                Array.Resize(ref track.pending, BannerPity.Cycle / BannerPity.Step);
+            track.pulls = Mathf.Clamp(track.pulls, 0, BannerPity.Cycle - 1);
+        }
+        if (snapshot.featuredGuaranteeProgress > 0 || snapshot.selectorEntitlements > 0)
+        {
+            var original = Track(BannerPity.DefaultBannerId);
+            original.AddPulls(Mathf.Clamp(snapshot.featuredGuaranteeProgress, 0, BannerPity.Cycle));
+            original.pending[original.pending.Length - 1] += Math.Max(0, snapshot.selectorEntitlements);
+            snapshot.featuredGuaranteeProgress = snapshot.selectorEntitlements = 0;
+        }
         if (snapshot.characters == null) snapshot.characters = new List<OwnedCharacterRecord>();
         if (snapshot.characterDupeTokens == null) snapshot.characterDupeTokens = new List<CharacterDupeTokenStack>();
         if (snapshot.formation == null) snapshot.formation = new List<string>();
@@ -920,12 +959,14 @@ public sealed class PlayerInventoryService : MonoBehaviour
         }
         while (snapshot.formation.Count < 4) snapshot.formation.Add(string.Empty);
         if (snapshot.formation.Count > 4) snapshot.formation.RemoveRange(4, snapshot.formation.Count - 4);
+        RemoveInvalidFormationEntries(snapshot.formation);
         foreach (var df in snapshot.dungeonFormations)
         {
             if (df == null) continue;
             if (df.formation == null) df.formation = new List<string>();
             while (df.formation.Count < 4) df.formation.Add(string.Empty);
             if (df.formation.Count > 4) df.formation.RemoveRange(4, df.formation.Count - 4);
+            RemoveInvalidFormationEntries(df.formation);
         }
         foreach (var owned in snapshot.characters)
             if (owned != null)
@@ -965,14 +1006,36 @@ public sealed class PlayerInventoryService : MonoBehaviour
         { characterDefinitionId = pair.Key, amount = pair.Value }).ToList();
     }
 
+    // Only migrate item IDs already minted by the old release-specific badge lookup.
+    // Current characters always resolve their upgrade materials from franchise traits.
+    private static readonly Dictionary<string, string> LegacyBadgeIds = BuildLegacyBadgeIds();
+
+    private static Dictionary<string, string> BuildLegacyBadgeIds()
+    {
+        var aliases = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var premium in new[] { false, true })
+        {
+            for (int year = 94; year <= 99; year++)
+                aliases[ItemCatalog.SeriesId("series.kof" + year, premium)] = ItemCatalog.SeriesId("series.kof", premium);
+            aliases[ItemCatalog.SeriesId("series.tekken7", premium)] = ItemCatalog.SeriesId("series.tekken", premium);
+            aliases[ItemCatalog.SeriesId("series.sc", premium)] = ItemCatalog.SeriesId("series.soulcalibur", premium);
+            aliases[ItemCatalog.SeriesId("series.scii", premium)] = ItemCatalog.SeriesId("series.soulcalibur", premium);
+        }
+        return aliases;
+    }
+
     private void NormalizeResourceInventory()
     {
         snapshot.items.Coins = Math.Max(0, snapshot.items.Coins);
         var ids = new HashSet<string>(StringComparer.Ordinal);
         var needsRepair = false;
         foreach (var stack in snapshot.items.Materials)
-            if (stack == null || string.IsNullOrWhiteSpace(stack.ItemId) || stack.Amount <= 0 || !ids.Add(stack.ItemId))
-            { needsRepair = true; break; }
+        {
+            if (stack == null || string.IsNullOrWhiteSpace(stack.ItemId) || stack.Amount <= 0)
+            { needsRepair = true; continue; }
+            if (LegacyBadgeIds.TryGetValue(stack.ItemId, out var canonical)) stack.ItemId = canonical;
+            if (!ids.Add(stack.ItemId)) needsRepair = true;
+        }
         if (!needsRepair) return;
         var balances = new Dictionary<string, long>(StringComparer.Ordinal);
         foreach (var stack in snapshot.items.Materials)

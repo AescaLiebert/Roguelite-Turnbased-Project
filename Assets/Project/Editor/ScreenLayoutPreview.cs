@@ -26,7 +26,7 @@ namespace FightingAllstar.EditorTools
     }
     /// <summary>Real UI Toolkit rendering with isolated ownership; never persists account, formation, or run data.</summary>
     [InitializeOnLoad]
-    public static class ScreenLayoutPreview
+    public static partial class ScreenLayoutPreview
     {
         private const string Request = "Temp/preview-screen-layouts.request";
         private const string DungeonRequest = "Temp/preview-dungeon-rewards.request";
@@ -243,7 +243,7 @@ namespace FightingAllstar.EditorTools
                     Check(root.Q("dungeon-reward-grid").Query(className: "item-reward-amount").ToList().Count == 0, "Dungeon preview leaks reward quantities.");
                     Call(entry, "CloseConfiguration");
                 }
-                if (name == "GachaBanner") Check(root.Q("gacha-preview-grid").Q("character-icon") != null, "Banner preview does not use CharacterIcon.");
+                if (name == "GachaBanner") Check(root.Query<Button>(className: "pity-tile").ToList().Count == 6, "Missing pity milestones.");
                 if (name == "DungeonRouteMap")
                 {
                     Check(root.Q("enemy-info-grid")?.Q("character-icon") != null, "Stage detail does not use CharacterIcon.");

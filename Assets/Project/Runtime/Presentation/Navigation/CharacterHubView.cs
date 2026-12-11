@@ -12,12 +12,13 @@ namespace FightingAllstar.Presentation.Navigation
     public static class CharacterHubView
     {
         private static readonly string[] Tabs = { "kit", "upgrade", "constellation", "artifacts" };
-        public static void Show(VisualElement root, CharacterObject character)
+        public static void Show(VisualElement root, CharacterObject character,
+            IReadOnlyList<CharacterObject> roster = null, Action returnToFormation = null)
         {
             var panel = root?.Q("character-hub");
             if (panel == null || character == null || PlayerInventoryService.Instance?.FindOwnedByDefinition(character.DefinitionId) == null) return;
             if (!(panel.userData is Binding)) panel.userData = new Binding(root, panel);
-            ((Binding)panel.userData).Show(character);
+            ((Binding)panel.userData).Show(character, roster ?? PlayerInventoryService.Instance.GetOwnedDefinitions(), returnToFormation);
         }
 
         private sealed class Binding
@@ -25,10 +26,14 @@ namespace FightingAllstar.Presentation.Navigation
             private readonly VisualElement _root, _panel, _inventory;
             private readonly CombatClassFeedback _ccFeedback;
             private CharacterObject _character;
-            private int _previewTier;
+            private int _previewTier, _index;
+            private List<CharacterObject> _roster;
+            private Action _returnToFormation;
+            private string _tab;
+            private CharacterDefinition _definition;
             private bool _open, _subscribed, _upgrading;
             private string _previousSection;
-            private OwnedCharacterRecord Owned => PlayerInventoryService.Instance?.FindOwnedByDefinition(_character.DefinitionId);
+            private OwnedCharacterRecord Owned => PlayerInventoryService.Instance?.Snapshot?.FindDefinition(_character.DefinitionId);
             private int Level => Owned?.level ?? 1;
             private int Cap => Owned?.levelCap ?? 10;
             private int Tier => Mathf.Clamp(Owned?.constellationTier ?? 0, 0, 5);
@@ -37,15 +42,16 @@ namespace FightingAllstar.Presentation.Navigation
             {
                 _root = root; _panel = panel; _inventory = root.Q("character-inventory");
                 _ccFeedback = new CombatClassFeedback(root);
-                Click("hub-close", Close);
+                Click("hub-previous", () => Step(-1));
+                Click("hub-next", () => Step(1));
                 foreach (var tab in Tabs) { var selected = tab; Click("hub-tab-" + tab, () => SelectTab(selected)); }
-                Click("hub-stat-details", () => CharacterDetailPopup.Stats(_panel, _character));
-                Click("hub-passive-button", () => CharacterDetailPopup.Passive(_panel, _character, Tier));
+                Click("hub-stat-details", () => CharacterDetailPopup.Stats(_panel, PlayerInventoryService.Instance.GetCharacterStats(_character)));
+                Click("hub-passive-button", () => CharacterDetailPopup.Passive(_panel, _character, Tier, _definition));
                 for (var slot = 0; slot <= 2; slot++)
                 {
                     var selected = slot;
                     var card = panel.Q("hub-card-" + slot)?.Q<Button>("card-button");
-                    if (card != null) card.clicked += () => CharacterDetailPopup.Card(_panel, _character, selected, selected == 0 ? Tier : 1, Tier);
+                    if (card != null) card.clicked += () => CharacterDetailPopup.Card(_panel, _character, selected, selected == 0 ? Tier : 1, Tier, _definition);
                 }
                 Click("hub-upgrade-action", () => Upgrade(Level == Cap && Cap < CharacterProgression.MaxLevel));
                 Click("hub-constellation-upgrade", UpgradeConstellation);
@@ -63,18 +69,46 @@ namespace FightingAllstar.Presentation.Navigation
                 if (panel.panel != null) Subscribe();
             }
 
-            public void Show(CharacterObject character)
+            public void Show(CharacterObject character, IReadOnlyList<CharacterObject> roster, Action returnToFormation)
             {
                 if (!_open) _previousSection = _root.Q<Label>("section-title")?.text;
-                _open = true; _character = character; _previewTier = Tier;
-                _ccFeedback.Reset(PlayerInventoryService.Instance.SubjectId + ":" + Owned.instanceId, PlayerInventoryService.Instance.GetCharacterStats(character).CombatClass);
-                CharacterDetailPopup.Close(_panel); ItemRewardView.CloseTooltip(_root);
-                ScreenMotion.Hide(_inventory);
-                var section = _root.Q<Label>("section-title"); if (section != null) section.text = "FIGHTER DETAILS";
-                Text("hub-upgrade-result", ""); var result = _panel.Q("hub-upgrade-result"); if (result != null) result.style.display = DisplayStyle.None;
+                _returnToFormation = returnToFormation;
+                _roster = roster.Where(c => c != null && c.RuntimeReady && PlayerInventoryService.Instance.Snapshot.FindDefinition(c.DefinitionId) != null)
+                    .GroupBy(c => c.DefinitionId).Select(g => g.First()).ToList();
+                _index = _roster.FindIndex(c => c.DefinitionId == character.DefinitionId);
+                if (_index < 0) return;
+                _open = true;
+                var previous = _inventory ?? _root.Q("formation-screen");
+                if (previous != null) previous.style.display = DisplayStyle.None;
+                var section = _root.Q<Label>("section-title");
+                if (section != null) section.text = "FIGHTER DETAILS";
+                AccountHeaderView.OverrideBack(_root, this, Back, _inventory != null ? "Back to characters" : "Back to formation");
+                _panel.style.display = DisplayStyle.Flex;
+                BindCharacter(_inventory != null ? "kit" : "artifacts");
+            }
+
+            private void Step(int direction)
+            {
+                if (!_open || _roster.Count < 2) return;
+                _index = (_index + direction + _roster.Count) % _roster.Count;
+                BindCharacter(_tab);
+            }
+
+            private void BindCharacter(string tab)
+            {
+                ArtifactWorkshopView.CloseAll(_root);
+                _character = _roster[_index];
+                if (Owned == null) { Close(); return; }
+                _definition = Content.CharacterObjectCatalogBuilder.CreateDefinition(_character);
+                _previewTier = Tier;
+                Text("hub-position", (_index + 1) + " / " + _roster.Count + "    " + _character.FighterName);
+                _panel.Q<Button>("hub-previous").SetEnabled(_roster.Count > 1);
+                _panel.Q<Button>("hub-next").SetEnabled(_roster.Count > 1);
+                KeywordText("hub-upgrade-result", "");
                 KeywordText("hub-constellation-result", "");
-                AccountHeaderView.OverrideBack(_root, this, Back, "Back to characters");
-                Refresh(); ScreenMotion.Show(_panel); SelectTab("kit");
+                CharacterLookup.BindTeams(_panel.Q("hub-teams"), _character, _inventory == null ? Route.DungeonFlowContext.ActiveProfile : null);
+                Refresh(true);
+                SelectTab(tab);
             }
 
             private void Back()
@@ -87,16 +121,23 @@ namespace FightingAllstar.Presentation.Navigation
             private void Close()
             {
                 if (!_open) return;
-                _open = false; AccountHeaderView.ClearBackOverride(_root, this); ArtifactWorkshopView.CloseAll(_root); CharacterDetailPopup.Close(_panel); ItemRewardView.CloseTooltip(_root); ScreenMotion.Hide(_panel);
+                _open = false; AccountHeaderView.ClearBackOverride(_root, this); ArtifactWorkshopView.CloseAll(_root); CharacterDetailPopup.Close(_panel); ItemRewardView.CloseTooltip(_root); _panel.style.display = DisplayStyle.None;
                 _ccFeedback.Hide();
-                ScreenMotion.Show(_inventory);
+                var previous = _inventory ?? _root.Q("formation-screen");
+                if (previous != null) previous.style.display = DisplayStyle.Flex;
+                CharacterInventoryView.RefreshIfDirty(_inventory);
+                _returnToFormation?.Invoke();
+                _returnToFormation = null;
                 var section = _root.Q<Label>("section-title"); if (section != null) section.text = _previousSection ?? "CHARACTERS";
-                _root.Q("inventory-grid")?.Q<Button>("character-" + _character.DefinitionId)?.Focus();
+                var focus = _inventory == null ? _root.Q<Button>("active-character-equipment") :
+                    _inventory.Q<Button>("character-" + _character.DefinitionId);
+                focus?.Focus();
             }
 
             private void SelectTab(string selected)
             {
                 if (!Tabs.Contains(selected)) return;
+                _tab = selected;
                 ArtifactWorkshopView.CloseAll(_root);
                 _panel.Q(className: "hub-page")?.EnableInClassList("artifact-mode", selected == "artifacts");
                 CharacterDetailPopup.Close(_panel); ItemRewardView.CloseTooltip(_root);
@@ -104,55 +145,39 @@ namespace FightingAllstar.Presentation.Navigation
                 {
                     _panel.Q<Button>("hub-tab-" + tab)?.EnableInClassList("selected", tab == selected);
                     var page = _panel.Q("hub-page-" + tab);
-                    if (page != null) { if (tab == selected) ScreenMotion.Show(page); else ScreenMotion.Hide(page); }
+                    if (page != null) page.style.display = tab == selected ? DisplayStyle.Flex : DisplayStyle.None;
                 }
                 var scroll = _panel.Q<ScrollView>("hub-scroll"); if (scroll != null) { scroll.scrollOffset = Vector2.zero; scroll.contentContainer.EnableInClassList("hub-fitted-content", selected == "upgrade" || selected == "artifacts"); }
                 var slots = _panel.Q("artifact-character-stage");
-                if (slots != null) { if (selected == "artifacts") ScreenMotion.Show(slots); else ScreenMotion.Hide(slots); }
+                if (slots != null) slots.style.display = selected == "artifacts" ? DisplayStyle.Flex : DisplayStyle.None;
                 _panel.Q<Button>("hub-tab-" + selected)?.Focus();
             }
 
-            private void Refresh()
+            private void Refresh(bool resetFeedback = false)
             {
                 Text("hub-name", _character.FighterName);
                 Text("hub-meta", DungeonProfile.SeriesDisplayName(_character.SeriesId));
-                RefreshIdentityTags();
-                Text("hub-progression", "LEVEL " + Level + " / " + Cap + "   ·   C" + Tier + "/5");
-                Text("hub-kit-level", "LEVEL " + Level + " / " + Cap);
+                CharacterLookup.BindAttribute(_panel.Q<Image>("hub-attribute"), _character);
+                CharacterLookup.BindTags(_panel.Q("hub-identity-tags"), _character);
                 var portrait = _panel.Q<Image>("hub-portrait");
                 if (portrait != null) { portrait.sprite = _character.FighterFull != null ? _character.FighterFull : _character.FighterPic != null ? _character.FighterPic : _character.FighterIcon; portrait.scaleMode = ScaleMode.ScaleToFit; }
-                var icon = _panel.Q("hub-character-icon"); if (icon != null) { icon.Clear(); icon.Add(CharacterIconView.Create(_character, 84)); }
-                var stats = PlayerInventoryService.Instance.GetCharacterStats(_character);
-                _ccFeedback.Observe(PlayerInventoryService.Instance.SubjectId + ":" + Owned.instanceId, stats.CombatClass);
-                BasicStatPreview.Render(_panel.Q("hub-stats"), stats);
-                RefreshCards(); RefreshUpgrade(stats); BuildConstellation();
+                RefreshProgression(resetFeedback);
+                RefreshCards();
+                BuildConstellation();
                 ArtifactWorkshopView.Display(_root, _panel.Q("hub-page-artifacts"), _character);
             }
 
-            private void RefreshIdentityTags()
+            private void RefreshProgression(bool resetFeedback = false)
             {
-                var tags = _panel.Q("hub-identity-tags");
-                if (tags == null) return;
-                tags.Clear();
-
-                var mainPhase = CharacterPhaseRules.MainPhaseLabel(_character.MainPhase).ToUpperInvariant();
-                var subPhase = CharacterPhaseRules.SubPhaseLabel(_character.SubPhase).ToUpperInvariant();
-                var phaseTag = new Label(mainPhase + "  ·  " + subPhase) { name = "hub-phase-tag" };
-                phaseTag.AddToClassList("hub-identity-tag");
-                phaseTag.AddToClassList("hub-phase-tag");
-                phaseTag.tooltip = "Main Phase: " + mainPhase + "\nSub Phase: " + subPhase;
-                tags.Add(phaseTag);
-
-                foreach (var trait in _character.TraitIds ?? Array.Empty<string>())
-                {
-                    if (string.IsNullOrWhiteSpace(trait)) continue;
-                    var label = trait.StartsWith("trait.", StringComparison.OrdinalIgnoreCase) ? trait.Substring(6) : trait;
-                    label = label.Replace('.', ' ').Replace('-', ' ').ToUpperInvariant();
-                    var traitTag = new Label(label) { tooltip = trait };
-                    traitTag.AddToClassList("hub-identity-tag");
-                    traitTag.AddToClassList("hub-trait-tag");
-                    tags.Add(traitTag);
-                }
+                var inventory = PlayerInventoryService.Instance;
+                var equipped = inventory.GetEquippedArtifacts(Owned.instanceId);
+                var stats = ArtifactRules.ApplyStats(CharacterProgression.StatsAtLevel(_definition.BaseStats, _definition.StatGrowth, Level, Tier), equipped);
+                var identity = inventory.SubjectId + ":" + Owned.instanceId;
+                if (resetFeedback) _ccFeedback.Reset(identity, stats.CombatClass);
+                else _ccFeedback.Observe(identity, stats.CombatClass);
+                Text("hub-kit-level", "LEVEL " + Level + " / " + Cap);
+                BasicStatPreview.Render(_panel.Q("hub-stats"), stats);
+                RefreshUpgrade(stats, equipped);
             }
 
             private void RefreshCards()
@@ -182,29 +207,29 @@ namespace FightingAllstar.Presentation.Navigation
                 var passive = _panel.Q<Image>("hub-passive-image"); if (passive != null) { passive.sprite = _character.FighterPassive != null ? _character.FighterPassive : _character.FighterIcon; passive.scaleMode = ScaleMode.ScaleToFit; }
             }
 
-            private void RefreshUpgrade(StatBlock current)
+            private void RefreshUpgrade(StatBlock current, IReadOnlyList<ArtifactInstance> equipped)
             {
                 ItemRewardView.AttachStyle(_root);
                 var atMax = Level >= CharacterProgression.MaxLevel;
                 var limitBreak = !atMax && Level == Cap;
-                var next = current.Clone();
+                StatBlock next = null;
                 if (!atMax && !limitBreak)
                 {
-                    var basis = FightingAllstar.Presentation.Content.CharacterObjectCatalogBuilder.CreateDefinition(_character).BaseStats;
-                    next = ArtifactRules.ApplyStats(CharacterProgression.StatsAtLevel(basis, _character.LevelGrowth, Level + 1, Tier), PlayerInventoryService.Instance.GetEquippedArtifacts(Owned.instanceId));
+                    var basis = _definition.BaseStats;
+                    next = ArtifactRules.ApplyStats(CharacterProgression.StatsAtLevel(basis, _definition.StatGrowth, Level + 1, Tier), equipped);
                 }
                 Text("hub-upgrade-title", atMax ? "MAX LEVEL" : limitBreak ? "LIMIT BREAK" : "LEVEL UP");
                 Text("hub-upgrade-fighter", _character.FighterName);
                 Text("hub-current-level", "LEVEL " + Level + " / " + Cap);
                 Text("hub-upgrade-cap-preview", atMax ? "Final level reached" : limitBreak ? "Level cap  " + Cap + " → " + (Cap + 10) : "Next level  " + Level + " → " + (Level + 1));
-                BasicStatPreview.Render(_panel.Q("hub-upgrade-stats"), current, !limitBreak && !atMax ? next : null);
-                var valid = CharacterProgression.TryCosts(_character.MainPhase, _character.SubPhase, _character.SeriesId, Level, Cap, limitBreak, out var costs, out var error);
-                var affordable = valid && Affordable(costs);
+                BasicStatPreview.Render(_panel.Q("hub-upgrade-stats"), current, next);
+                var valid = CharacterProgression.TryCosts(_character.MainPhase, _character.SubPhase, _character.MaterialSeriesId, Level, Cap, limitBreak, out var costs, out var error);
+                var affordable = valid && costs.All(c => PlayerInventoryService.Instance.Snapshot.items.Amount(c.ItemId) >= c.Amount);
                 Materials("hub-upgrade-materials", costs.Where(c => c.ItemId != ItemCatalog.Coin));
                 var materials = _panel.Q("hub-upgrade-material-section");
                 if (materials != null) materials.style.display = limitBreak ? DisplayStyle.Flex : DisplayStyle.None;
                 var coinCost = costs.Where(c => c.ItemId == ItemCatalog.Coin).Sum(c => c.Amount);
-                var coins = PlayerInventoryService.Instance.GetItemAmount(ItemCatalog.Coin);
+                var coins = PlayerInventoryService.Instance.Snapshot.items.Coins;
                 Text("hub-upgrade-coin-cost", atMax ? "—" : "Required  " + coinCost.ToString("N0"));
                 Text("hub-upgrade-coin-owned", "Owned  " + coins.ToString("N0"));
                 var coinIcon = _panel.Q("hub-upgrade-coin-icon"); if (coinIcon != null) coinIcon.style.display = atMax ? DisplayStyle.None : DisplayStyle.Flex;
@@ -216,7 +241,6 @@ namespace FightingAllstar.Presentation.Navigation
                 if (action != null) { action.text = atMax ? "MAX LEVEL" : limitBreak ? "LIMIT BREAK" : "LEVEL UP"; action.SetEnabled(affordable && !_upgrading); }
             }
 
-            private bool Affordable(IEnumerable<ItemAmount> costs) => costs.All(c => PlayerInventoryService.Instance.GetItemAmount(c.ItemId) >= c.Amount);
             private void Materials(string name, IEnumerable<ItemAmount> costs)
             {
                 var grid = _panel.Q(name); if (grid == null) return; grid.Clear();
@@ -240,9 +264,8 @@ namespace FightingAllstar.Presentation.Navigation
                     var success = PlayerInventoryService.Instance.TryUpgradeCharacter(Owned.instanceId, limitBreak, out var error);
                     Text("hub-upgrade-result", success ? limitBreak ? "LIMIT BREAK COMPLETE · Level cap " + previousCap + " → " + Cap : "LEVEL UP · " + previousLevel + " → " + Level : error);
                     var result = _panel.Q("hub-upgrade-result"); if (result != null) result.style.display = DisplayStyle.Flex;
-                    var scroll = _panel.Q<ScrollView>("hub-scroll"); if (scroll != null) scroll.scrollOffset = Vector2.zero;
                 }
-                finally { _upgrading = false; Refresh(); }
+                finally { _upgrading = false; RefreshProgression(); }
             }
 
             private void BuildConstellation()
@@ -285,7 +308,7 @@ namespace FightingAllstar.Presentation.Navigation
                     }
                     else KeywordText("hub-constellation-result", error);
                 }
-                finally { _upgrading = false; Refresh(); }
+                finally { _upgrading = false; RefreshProgression(); BuildConstellation(); RefreshCards(); }
             }
             private (string description, string keywords) UltimateDetails(int tier)
             {
@@ -305,7 +328,8 @@ namespace FightingAllstar.Presentation.Navigation
             }
             private void Subscribe() { if (_subscribed) return; PlayerInventoryService.InventoryChanged += Changed; _subscribed = true; }
             private void Unsubscribe() { _ccFeedback.Hide(); AccountHeaderView.ClearBackOverride(_root, this); if (!_subscribed) return; PlayerInventoryService.InventoryChanged -= Changed; _subscribed = false; }
-            private void Changed() { if (!_open) return; if (Owned == null) { Close(); return; } Refresh(); }
+            // SaveCurrent raises InventoryChanged synchronously. The local command updates its own fields once.
+            private void Changed() { if (!_open || _upgrading) return; if (Owned == null) { Close(); return; } Refresh(); }
         }
     }
 }

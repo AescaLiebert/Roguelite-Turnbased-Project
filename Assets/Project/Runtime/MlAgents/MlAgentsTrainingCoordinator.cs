@@ -188,7 +188,7 @@ namespace FightingAllstar.Runtime.MlAgents
             var catalog = loadedCatalog?.Characters;
             var eligible = catalog?.Where(c => c != null && c.RuntimeReady && c.BaseStats != null && _profile.Accepts(c)).ToList();
 
-            if (eligible == null || eligible.Count < 4)
+            if (eligible == null || eligible.Select(TeamIdentityRules.Identity).Distinct().Count() < 4)
             {
                 var fallback = GenshinStarterRoster.Create();
                 foreach (var c in fallback)
@@ -197,7 +197,7 @@ namespace FightingAllstar.Runtime.MlAgents
                     if (c.SubPhase == CharacterSubPhase.Unassigned) c.SubPhase = CharacterSubPhase.Launch;
                 }
                 eligible = fallback.Where(c => _profile.Accepts(c)).ToList();
-                if (eligible.Count < 4) eligible = fallback;
+                if (eligible.Select(TeamIdentityRules.Identity).Distinct().Count() < 4) eligible = fallback;
             }
 
             _eligibleRoster = eligible;
@@ -215,6 +215,8 @@ namespace FightingAllstar.Runtime.MlAgents
         public BattleState CreateEpisode(out string playerTeamKey, out string opponentTeamKey)
         {
             EnsureInitialized();
+            if (_allTeams.Count == 0)
+                throw new InvalidOperationException("ML-Agents needs a team of four eligible fighters with distinct character identities.");
 
             TeamStats actorTeam;
             TeamStats oppTeam;
@@ -621,7 +623,7 @@ namespace FightingAllstar.Runtime.MlAgents
                 else if (manual.HasAnyFighterAssigned())
                 {
                     Debug.LogWarning("[ML-Agents] Skipped manual team '" + manual.TeamName +
-                        "': requires 4 distinct eligible runtime-ready fighters for " + _profile.DisplayName + ".");
+                        "': requires 4 eligible runtime-ready fighters with distinct character identities for " + _profile.DisplayName + ".");
                 }
             }
             if (registeredManual > 0)
@@ -647,14 +649,15 @@ namespace FightingAllstar.Runtime.MlAgents
                     }
                     else
                     {
-                        loadedCurrent = true;
                         foreach (var rec in existingBatch.Results.OrderByDescending(r => r.EloRating))
                         {
                             var team = RegisterTeamInternal(
                                 rec.Slots, rec.DisplayArchetype, isManual: rec.IsManualTeam,
                                 rec.Wins, rec.Losses, rec.Draws, rec.EloRating,
                                 rec.AvgRemainingHpBp, rec.AvgWinTurnsX10, rec.CleanWinCount);
-                            if (team != null && !_opponentGauntlet.Contains(team))
+                            if (team == null) continue;
+                            loadedCurrent = true;
+                            if (!_opponentGauntlet.Contains(team))
                                 _opponentGauntlet.Add(team);
                         }
                     }
@@ -754,7 +757,7 @@ namespace FightingAllstar.Runtime.MlAgents
             int initCleanWins = 0)
         {
             if (!TeamMetaKeyRules.TryCanonicalizeTeam(rawSlots, out var key, out var norm)) return null;
-            if (!norm.All(id => _byId.ContainsKey(id))) return null;
+            if (!TeamIdentityRules.HasUniqueCharacters(norm.Select(id => _byId.TryGetValue(id, out var fighter) ? fighter : null))) return null;
             TeamMetaKeyRules.TryBuildActiveCoreKey(norm, out var activeCoreKey);
 
             if (_teamsByKey.TryGetValue(key, out var existing))

@@ -331,7 +331,8 @@ namespace FightingAllstar.Presentation.Combat
                 _execution.Actor.Enter(ActorCardPhase.Rest);
             }
             foreach (var target in _execution.TargetRotations)
-                if (target.Key != null && target.Key.gameObject.activeInHierarchy) target.Key.rotation = target.Value;
+                if (target.Key != null && target.Key.gameObject.activeInHierarchy && !_lethalDeadTransforms.Contains(target.Key))
+                    target.Key.rotation = target.Value;
             _execution = null;
         }
     }

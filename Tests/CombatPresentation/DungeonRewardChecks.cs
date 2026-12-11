@@ -12,7 +12,7 @@ internal static partial class BattlePlaybackChecks
         Check(materials.Count == 14 && materials.Select(i => i.Id).Distinct().Count() == 14 &&
             materials.Count(i => i.Kind == ItemKind.PhaseMaterial) == 9 && materials.Count(i => i.Kind == ItemKind.SubPhaseMaterial) == 5,
             "Upgrade catalog must have nine Phase Crests and five Ascension Sigils.");
-        Check(materials.Last().Name.Contains("META") && materials[8].Name.Contains("META"), "Both material progressions must end at META.");
+        Check(materials.Last().Name.Contains("META") && materials[8].Name.Contains("Endgame"), "Material names must match the final sub-phase and phase.");
         Check(ItemCatalog.Find(ItemCatalog.SeriesId("series.kof")).SeriesId == "series.kof" &&
             ItemCatalog.Find(ItemCatalog.SeriesId("series.tekken", true)).Kind == ItemKind.SeriesPremiumMaterial,
             "Series materials must preserve their series and premium identity.");
@@ -20,7 +20,8 @@ internal static partial class BattlePlaybackChecks
         for (var i = 0; i < 8; i++)
         {
             var fighter = Fighter("reward-fighter-" + i); fighter.RuntimeReady = true;
-            fighter.SourceId = "source." + i; fighter.PassiveId = "passive." + i; fighter.SeriesId = "series.kof"; fighter.CategoryId = 1001 + i;
+            fighter.SourceId = "source." + i; fighter.PassiveId = "passive." + i; fighter.SeriesId = "series.kof9" + i; fighter.CategoryId = 1001 + i;
+            fighter.TraitIds.Add("trait.series-kof");
             for (var tier = 1; tier < 6; tier++) fighter.UltimateTiers.Add(new UltimateTierDefinition { Tier = tier, Effect = fighter.UltimateTiers[0].Effect.Clone() });
             catalog.Add(fighter);
         }
@@ -48,6 +49,15 @@ internal static partial class BattlePlaybackChecks
             "win", true, results, out var won, out error), error);
         Check(won.Rewards.Count == 1 && won.Rewards[0].Amount(ItemCatalog.Diamond) == 25 && won.Rewards[0].Amount(ItemCatalog.Coin) == 750,
             "Every battle victory must grant difficulty-scaled currency and materials.");
+        Check(won.Roster.Take(3).All(f => f.CurrentHealth == 122) && won.Roster[3].CurrentHealth == 100,
+            "Only surviving active fighters should recover 5% of their run max HP.");
+        Check(won.Rewards[0].Amount(ItemCatalog.SeriesId("series.kof")) > 0 &&
+            DungeonRewards.Preview(run, first).Single(i => i.Kind == ItemKind.SeriesMaterial).SeriesId == "series.kof",
+            "Visual KOF releases must share one trait-based badge in the preview and receipt.");
+        Check(FranchiseTraits.MaterialSeriesId(new[] { "trait.male", "trait.tekken" }) == "series.tekken" &&
+            FranchiseTraits.MaterialSeriesId(new[] { "trait.soul-calibur" }) == "series.soulcalibur" &&
+            FranchiseTraits.MaterialSeriesId(new[] { "trait.genshin-impact" }) == "series.genshin-impact" &&
+            FranchiseTraits.MaterialSeriesId(new[] { "trait.women" }) == null, "Badge lookup must use franchise traits only.");
         Check(won.Rewards[0].Items.Any(i => i.ItemId == ItemCatalog.PhaseId(1)) && won.Rewards[0].Items.Any(i => i.ItemId == ItemCatalog.SubPhaseId(0)),
             "Victory must grant the selected phase and sub-phase material.");
         Check(DungeonRunEngine.TryApplyBattleResult(won, selected.PendingBattleId, "battle-receipt", selected.Revision,
@@ -57,23 +67,42 @@ internal static partial class BattlePlaybackChecks
             "another-win", true, results, out _, out _), "A reused result receipt must be rejected.");
         Check(DungeonRunEngine.TryApplyBattleResult(selected, selected.PendingBattleId, "loss-receipt", selected.Revision,
             "lose", false, results, out var lost, out error) && lost.Rewards.Count == 0, "Loss or draw must not grant victory rewards.");
+        Check(lost.Roster.All(f => f.CurrentHealth == 100), "Losing a battle must not heal fighters.");
+        var elite = selected.Clone();
+        elite.CurrentNodeId = elite.Nodes.First(n => n.Type == RouteNodeType.Elite).Id;
+        elite.FindNode(elite.CurrentNodeId).Progress = RouteNodeProgress.Selected;
+        Check(DungeonRunEngine.TryBuildEncounter(elite, catalog, out var encounter, out error), error);
+        var battle = RunBattleBridge.CreateLocalBattle(encounter, 12UL);
+        battle.Player.FindFighter("owned-0").Health = 0;
+        battle.Player.FindFighter("owned-1").Health = 449;
+        battle.Player.FindFighter("owned-3").IsReserve = false;
+        battle.Player.FindFighter("owned-3").Health = 100;
+        elite.Roster.Add(new RunFighterState { RunFighterId = "bench", CurrentHealth = 42, Stats = catalog[4].BaseStats.Clone() });
+        var eliteResults = RunBattleBridge.BuildRunResults(elite, battle);
+        Check(DungeonRunEngine.TryApplyBattleResult(elite, elite.PendingBattleId, "elite-receipt", elite.Revision,
+            "elite-win", true, eliteResults, out var eliteWin, out error), error);
+        Check(eliteWin.FindFighter("owned-0").IsDefeated && eliteWin.FindFighter("owned-1").CurrentHealth == 450 &&
+            eliteWin.FindFighter("owned-3").CurrentHealth == 122 && eliteWin.FindFighter("bench").CurrentHealth == 42,
+            "Elite recovery should include promoted reserves, cap HP, and skip defeated and benched fighters.");
+        Check(eliteWin.Rewards.Single().Amount(ItemCatalog.Diamond) == 50 && eliteWin.Rewards.Single().Amount(ItemCatalog.Coin) == 1500 &&
+            eliteWin.Rewards.Single().Items.All(i => i.Amount % 2 == 0), "Elites must retain double currency and material payouts.");
         var clone = won.Clone(); clone.Rewards[0].Items[0].Amount = 0;
         Check(won.Rewards[0].Items[0].Amount > 0, "Run reward snapshots must not alias their original.");
         var loaded = SnapshotJson.Deserialize<RunState>(SnapshotJson.Serialize(won));
         Check(SnapshotJson.Serialize(loaded) == SnapshotJson.Serialize(won), "Reward receipts must survive save/resume.");
 
         var preview = DungeonRewards.Preview(profile, new[] { "series.kof", "series.kof", "series.tekken" });
-        Check(preview.Count(i => i.Kind == ItemKind.SeriesMaterial) == 2 && !preview.Any(i => i.Kind == ItemKind.SeriesPremiumMaterial),
-            "Regular preview must show possible series materials once and exclude premium materials.");
-        Check(preview.Count(i => i.Kind == ItemKind.Artifact) == 1 && preview.Single(i => i.Kind == ItemKind.Artifact).Tier == 1 &&
+        Check(preview.Single(i => i.Kind == ItemKind.SeriesMaterial).Description.Contains("KOF, Tekken") && !preview.Any(i => i.Kind == ItemKind.SeriesPremiumMaterial),
+            "Mixed teams must preview a single badge roll with the possible franchises.");
+        Check(preview.Count(i => i.Kind == ItemKind.Artifact) == 2 && preview.Where(i => i.Kind == ItemKind.Artifact).All(i => i.Tier == 1) &&
             preview.Count(i => i.PremiumFrame) == 2 && ItemCatalog.Find(ItemCatalog.Coin).PremiumFrame,
             "Easy preview must show only its highest artifact tier and give both currencies a Gold frame.");
-        Check(preview.Select(i => i.ValueRank).SequenceEqual(preview.Select(i => i.ValueRank).OrderByDescending(v => v)),
-            "Preview rewards must be sorted from highest value to lowest.");
+        Check(preview.Select(i => i.FrameTier).SequenceEqual(preview.Select(i => i.FrameTier).OrderByDescending(v => v)),
+            "Preview rewards must be sorted by frame quality.");
         foreach (var level in Enumerable.Range(1, 5))
         {
             var levelPreview = DungeonRewards.Preview(profile, new[] { "series.kof" }, DungeonDifficulty.BonusPercent(level));
-            Check(levelPreview.Single(i => i.Kind == ItemKind.Artifact).Tier == level &&
+            Check(levelPreview.Where(i => i.Kind == ItemKind.Artifact).All(i => i.Tier == level) &&
                 DungeonDifficulty.Level(DungeonDifficulty.BonusPercent(level)) == level,
                 "Five difficulty levels must map to Common / Uncommon / R / SR / SSR.");
         }
@@ -91,7 +120,7 @@ internal static partial class BattlePlaybackChecks
             "boss-win", true, results, out var cleared, out error), error);
         Check(cleared.Status == RunStatus.Completed && cleared.Rewards.Count == 1 && !cleared.Rewards[0].CompletionBonus &&
             cleared.RewardQuoteDiamonds == 0 &&
-            cleared.Rewards[0].Items.Any(i => ItemCatalog.Find(i.ItemId)?.Kind == ItemKind.SeriesPremiumMaterial),
+            cleared.Rewards[0].Amount(ItemCatalog.SeriesId("series.kof", true)) > 0 && cleared.Roster.All(f => f.CurrentHealth == 100),
             "Challenge victory must grant battle rewards and its Relic Core, with no dungeon-clear bonus.");
         var normalBoss = DungeonRewards.Victory(run, run.Nodes.First(n => n.Type == RouteNodeType.Boss));
         Check(!normalBoss.Items.Any(i => ItemCatalog.Find(i.ItemId)?.Kind == ItemKind.SeriesPremiumMaterial),

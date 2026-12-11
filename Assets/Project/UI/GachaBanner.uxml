@@ -18,19 +18,16 @@
                     <ui:VisualElement name="banner-promotion" class="banner-promotion">
                         <ui:VisualElement name="banner-artwork" picking-mode="Ignore" class="banner-artwork"/>
                         <ui:Image name="hero-art" picking-mode="Ignore" class="banner-hero"/>
-                        <ui:VisualElement class="gacha-copy">
-                            <ui:Label text="FIGHTER SUMMON" class="banner-eyebrow condensed"/>
-                            <ui:Label name="banner-title" class="banner-title heavy"/>
-                            <ui:Label name="banner-description" class="banner-description condensed" style="display: none;"/>
-                            <ui:Label text="POOL PREVIEW" class="banner-preview-heading condensed"/>
-                            <ui:VisualElement name="gacha-preview-grid" class="character-grid"/>
-                            <ui:Button name="selector" class="action-button gacha-guarantee-button">
-                                <ui:Label name="guarantee" text="SSR SELECTOR" picking-mode="Ignore" class="condensed"/>
-                                <ui:Label name="guarantee-value" picking-mode="Ignore" class="guarantee-value condensed"/>
-                                <ui:VisualElement picking-mode="Ignore" class="gacha-progress-track">
-                                    <ui:VisualElement name="guarantee-fill" class="gacha-progress-fill"/>
+                        <ui:VisualElement name="pity-track" class="pity-track">
+                            <ui:VisualElement class="pity-rail" picking-mode="Ignore">
+                                <ui:VisualElement name="guarantee-fill" class="pity-fill"/>
+                            </ui:VisualElement>
+                            <ui:VisualElement name="pity-row" class="pity-row">
+                                <ui:VisualElement class="pity-slot pity-total">
+                                    <ui:Label text="PITY" class="pity-heading condensed-heavy"/>
+                                    <ui:Label name="guarantee-value" class="pity-value condensed-heavy"/>
                                 </ui:VisualElement>
-                            </ui:Button>
+                            </ui:VisualElement>
                         </ui:VisualElement>
                     </ui:VisualElement>
                     <ui:VisualElement name="banner-actions" class="gacha-toolbar">

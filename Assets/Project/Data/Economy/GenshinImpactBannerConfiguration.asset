@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 42c07d0f2d0b4efb8b559561372540af, type: 3}
   m_Name: GenshinImpactBannerConfiguration
   m_EditorClassIdentifier: Assembly-CSharp::SummonBannerConfigurationSO
+  bannerId: 2c5568165dde443438a93ed342b68088
   bannerName: Genshin Impact
   traitId: trait.genshin-impact
   bannerArtwork: {fileID: 2800000, guid: ade3afc0a60905a408a7bfc5f56884b6, type: 3}

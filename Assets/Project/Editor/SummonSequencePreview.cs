@@ -36,6 +36,10 @@ namespace FightingAllstar.EditorTools
             new Sample("Receipt-White-Flash", 4, .48f),
             new Sample("Receipt-Upward-Fade", 4, .56f),
             new Sample("Receipt-Settle-Glint", 4, .84f),
+            new Sample("Coin-Memory", 4, .95f),
+            new Sample("Coin-Flash", 4, 1.09f),
+            new Sample("Coin-Pop", 4, 1.23f),
+            new Sample("Coin-Complete", 4, 1.5f),
             new Sample("Receipt-Mixed-Complete", 5, 12f),
             new Sample("SSR-Red", 6, 2.7f),
             new Sample("SSR-Yellow", 7, 2.7f),
@@ -110,7 +114,7 @@ namespace FightingAllstar.EditorTools
                 var second = _catalog.Where(c => c.FighterRarity == FighterRarity.SSR && c != _mixed[2])
                     .OrderByDescending(c => c.FighterFull != null).ThenBy(c => c.DefinitionId, StringComparer.Ordinal).FirstOrDefault() ?? _mixed[2];
                 _tenMixed = new[] { _low[0], _low[1], _mixed[2], _low[0], second, _low[1], _low[0], _low[1], _low[0], _low[1] };
-                _lowReceipts = new[] { new SummonDrawPresentation(_low[0], true), new SummonDrawPresentation(_low[1], false, 1, 5) };
+                _lowReceipts = new[] { new SummonDrawPresentation(_low[0], true), new SummonDrawPresentation(_low[1], false, 0, 5, coins: FighterGrant.OverflowCoins(_low[1].FighterRarity)) };
                 var receiptFighters = new[] { _low[0], _low[1], _mixed[2], _low[0], _mixed[2], _low[1], _low[0], _low[1], _low[0], _low[1] };
                 _mixedReceipts = SummonDrawPresentation.Classify(receiptFighters, new[] { _low[1].DefinitionId },
                     new Dictionary<string, int> { { _low[1].DefinitionId, 5 } }).ToArray();
@@ -323,6 +327,21 @@ namespace FightingAllstar.EditorTools
             Check(heroScale.x >= .999f && heroScale.x <= 1.251f && Math.Abs(heroScale.x - heroScale.y) < .001f, "SSR artwork scale is outside its1.25-to1 settle motion.");
             var cinematic = root.Q("summon-cinematic");
             Check(cinematic != null, "Cinematic element is missing.");
+            if (sample.Name.StartsWith("Coin-", StringComparison.Ordinal))
+            {
+                var card = root.Q("summon-card-1");
+                var coin = card.Q("summon-coin");
+                var memory = card.Q("summon-fragment");
+                if (sample.Name == "Coin-Memory")
+                    Check(memory.style.opacity.value == 1 && coin.style.opacity.value == 0, "Coin appeared before memory.");
+                if (sample.Name == "Coin-Flash")
+                    Check(ReadGraphicProperty<float>(card.Q("summon-item-light"), "WhiteFlash") > .9f, "Coin flash is missing.");
+                if (sample.Name == "Coin-Pop")
+                    Check(coin.style.opacity.value == 1 && coin.style.scale.value.value.x > 1, "Coin did not pop in.");
+                if (sample.Name == "Coin-Complete")
+                    Check(memory.style.opacity.value == 0 && coin.style.opacity.value == 1 && coin.style.scale.value.value.x == 1,
+                        "Coin conversion did not settle.");
+            }
             if (sample.Name.StartsWith("Receipt-", StringComparison.Ordinal) && sample.Fixture == 4)
             {
                 var card = root.Q("summon-card-0");
@@ -496,10 +515,15 @@ namespace FightingAllstar.EditorTools
             CheckLayer(fragment, "fragment-series", art.Series(draw.Character.SeriesId));
             Check(fragment.Q("fragment-series-fallback") == null, "Duplicate series must remain empty when no sprite is assigned.");
             CheckLayer(fragment, "fragment-rarity", rarity.label);
-            Check(card.Q<Label>("fragment-kind")?.text == "MEMORY", "Duplicate reward is not identified as MEMORY.");
+            Check(card.Q<Label>("fragment-kind")?.text == "MEMORY", "Duplicate payout label is incorrect.");
+            if (draw.Coins > 0)
+            {
+                Check(card.Q<Image>("coin-icon")?.sprite != null, "Missing conversion coin art.");
+                Check(card.Q<Label>("coin-amount")?.text == "×" + draw.Coins.ToString("N0"), "Incorrect coin conversion amount.");
+            }
             var count = card.Q<Label>("fragment-count");
             Check(count != null, "Memory reward is missing its progression/count label.");
-            var expected = draw.FragmentCount > 0 ? draw.FragmentCount.ToString() : draw.ConstellationTier >= 0 ? "C" + draw.ConstellationTier : string.Empty;
+            var expected = draw.Coins > 0 ? string.Empty : draw.FragmentCount > 0 ? draw.FragmentCount.ToString() : draw.ConstellationTier >= 0 ? "C" + draw.ConstellationTier : string.Empty;
             Check(count.text.Replace(" ", string.Empty) == expected, "Memory reward shows an invented or incorrect payout/progression.");
             Check((count.style.display == DisplayStyle.None) == string.IsNullOrEmpty(expected), "Unknown memory payout should not display a count.");
         }

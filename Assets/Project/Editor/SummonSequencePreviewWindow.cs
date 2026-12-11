@@ -103,7 +103,7 @@ namespace FightingAllstar.EditorTools
                 _themes = null;
                 return;
             }
-            _low = new[] { new SummonDrawPresentation(r, true), new SummonDrawPresentation(sr, false, 1, 5) };
+            _low = new[] { new SummonDrawPresentation(r, true), new SummonDrawPresentation(sr, false, 0, 5, coins: FighterGrant.OverflowCoins(sr.FighterRarity)) };
             _mixed = SummonDrawPresentation.Classify(new[] { r, sr, ssr, r, ssr, sr, r, sr, r, sr }, new[] { sr.DefinitionId },
                 new Dictionary<string, int> { { sr.DefinitionId, 5 } }).ToArray();
             _themes = new[] { FighterAttribute.Red, FighterAttribute.Yellow, FighterAttribute.Green, FighterAttribute.Blue, FighterAttribute.Purple }

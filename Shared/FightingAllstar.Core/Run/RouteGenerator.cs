@@ -1,19 +1,27 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using FightingAllstar.Contracts.Meta;
 using FightingAllstar.Core.Combat;
 using FightingAllstar.Core.Content;
+using FightingAllstar.Core.Meta;
 
 namespace FightingAllstar.Core.Run
 {
     public static class RouteGenerator
     {
-        public const int CurrentGeneratorVersion = 4;
+        public const int CurrentGeneratorVersion = 5;
         private const int RequiredRows = 9;
+        private const int WinRateToleranceBp = 250;
 
         public static List<RouteNodeState> Generate(DungeonProfile profile, IReadOnlyList<CharacterDefinition> catalog,
-            int difficultyBonusPercent, ulong seed)
+            int difficultyBonusPercent, ulong seed, TeamMetaSnapshot meta = null, string contentVersion = TeamMetaKeyRules.DefaultContentVersion)
         {
             ValidateProfile(profile, catalog, difficultyBonusPercent);
+            var pool = EligibleCandidates(profile, catalog);
+            var ranked = RankedTeams(profile, pool, meta, contentVersion);
+            var templates = ValidateFormationTemplates(profile, pool);
             var rng = new DeterministicRandom(seed);
             var nodes = new List<RouteNodeState>();
             foreach (var row in profile.Rows)
@@ -30,7 +38,7 @@ namespace FightingAllstar.Core.Run
                     var node = new RouteNodeState { Id = "r" + row.Row + "n" + column, Row = row.Row, Column = column,
                         Type = choices[column], Progress = RouteNodeProgress.Locked };
                     if (node.Type == RouteNodeType.Battle || node.Type == RouteNodeType.Elite || node.Type == RouteNodeType.Boss)
-                        node.EnemyTeamSnapshot = GenerateEnemyTeam(node, profile, catalog, difficultyBonusPercent, rng);
+                        node.EnemyTeamSnapshot = GenerateEnemyTeam(node, profile, pool, ranked, templates, difficultyBonusPercent, rng);
                     if (node.Type == RouteNodeType.Boon || node.Type == RouteNodeType.Elite)
                         node.StatBoost = DungeonStatBoost.Generate(seed, node.Id);
                     nodes.Add(node);
@@ -129,19 +137,16 @@ namespace FightingAllstar.Core.Run
             });
             if (catalogErrors.Count > 0)
                 throw new InvalidOperationException("Dungeon catalog is not runtime-ready: " + string.Join("; ", catalogErrors));
-            var candidates = EligibleCandidates(profile, catalog);
-            if (candidates.Count < 4) throw new InvalidOperationException("Dungeon profile needs at least four eligible distinct enemy definitions.");
             if (profile.Restrictions == null) throw new InvalidOperationException("Dungeon restrictions must be explicit, even when empty.");
-            foreach (var restriction in profile.Restrictions)
-                if (CountMatching(candidates, restriction) < restriction.MinimumCount)
-                    throw new InvalidOperationException("Enemy catalog cannot satisfy profile restriction: " + restriction.Description);
-            ValidateFormationTemplates(profile, candidates);
+            if (!CanBuildEnemyTeam(profile, EligibleCandidates(profile, catalog)))
+                throw new InvalidOperationException("The dungeon needs four eligible enemy fighters with distinct character identities that satisfy its restrictions.");
         }
 
-        private static void ValidateFormationTemplates(DungeonProfile profile, List<CharacterDefinition> candidates)
+        private static List<EnemyFormationTemplate> ValidateFormationTemplates(DungeonProfile profile, List<CharacterDefinition> candidates)
         {
             if (profile.EnemyFormationTemplates == null) throw new InvalidOperationException("Enemy formation templates must be explicit, even when empty.");
             var templateIds = new HashSet<string>(StringComparer.Ordinal);
+            var usable = new List<EnemyFormationTemplate>();
             foreach (var template in profile.EnemyFormationTemplates)
             {
                 if (template == null || string.IsNullOrWhiteSpace(template.Id) || !templateIds.Add(template.Id))
@@ -165,50 +170,85 @@ namespace FightingAllstar.Core.Run
                 foreach (var restriction in profile.Restrictions)
                     if (CountMatching(selected, restriction) < restriction.MinimumCount)
                         throw new InvalidOperationException("Formation template does not satisfy policy restriction: " + template.Id);
+                if (TeamIdentityRules.HasUniqueCharacters(selected)) usable.Add(template);
             }
+            return usable;
         }
 
-        private static List<CharacterDefinition> EligibleCandidates(DungeonProfile profile, IReadOnlyList<CharacterDefinition> catalog)
+        internal static List<CharacterDefinition> EligibleCandidates(DungeonProfile profile, IReadOnlyList<CharacterDefinition> catalog)
         {
             var candidates = new List<CharacterDefinition>();
             foreach (var character in catalog)
             {
                 if (character == null || !character.RuntimeReady || character.BaseStats == null) continue;
                 if (!profile.Accepts(character)) continue;
-                if (profile.EligibleCharacterIds != null && profile.EligibleCharacterIds.Count > 0 && !profile.EligibleCharacterIds.Contains(character.Id)) continue;
                 candidates.Add(character);
             }
             return candidates;
         }
 
-        private static List<EncounterFighterSnapshot> GenerateEnemyTeam(RouteNodeState node, DungeonProfile profile,
-            IReadOnlyList<CharacterDefinition> catalog, int difficulty, DeterministicRandom rng)
+        private static List<EnemyFormationTemplate> RankedTeams(DungeonProfile profile, List<CharacterDefinition> pool,
+            TeamMetaSnapshot meta, string contentVersion)
         {
-            var pool = EligibleCandidates(profile, catalog);
-            var template = SelectFormationTemplate(node.Type, profile, rng);
-            if (template != null)
-                return BuildTeamFromTemplate(node, template, difficulty, profile, catalog, rng);
+            var ranked = new List<EnemyFormationTemplate>();
+            if (meta?.Teams == null || meta.SchemaVersion != 1 ||
+                (meta.Status != MetaBucketStatus.AiSeededOnly && meta.Status != MetaBucketStatus.Ready) ||
+                meta.BucketKey != TeamMetaKeyRules.BuildBucketKey(profile, contentVersion)) return ranked;
 
-            var selected = new List<CharacterDefinition>();
-            foreach (var restriction in profile.Restrictions)
+            // Training snapshots can outlive a fighter or a roster policy. Skip stale rows independently.
+            var eligible = pool.ToDictionary(c => c.Id, StringComparer.Ordinal);
+            var seen = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var entry in meta.Teams)
             {
-                var matching = new List<CharacterDefinition>();
-                foreach (var candidate in pool) if (Matches(candidate, restriction) && !selected.Contains(candidate)) matching.Add(candidate);
-                while (selected.FindAll(character => Matches(character, restriction)).Count < restriction.MinimumCount)
-                {
-                    var eligible = new List<CharacterDefinition>();
-                    foreach (var candidate in matching) if (!selected.Contains(candidate)) eligible.Add(candidate);
-                    if (eligible.Count == 0) throw new InvalidOperationException("Could not construct a restricted enemy team: " + restriction.Description);
-                    selected.Add(eligible[rng.Next(eligible.Count)]);
-                }
+                if (entry == null || entry.AiMatchCount <= 0 || entry.AiWinRateBp < 0 || entry.AiWinRateBp > 10000 ||
+                    !TeamMetaKeyRules.TryCanonicalizeTeam(entry.RecommendedSlots, out var key, out var slots) ||
+                    (!string.IsNullOrEmpty(entry.TeamKey) && entry.TeamKey != key) || !seen.Add(key)) continue;
+                var team = slots.Select(id => eligible.TryGetValue(id, out var fighter) ? fighter : null).ToList();
+                if (!TeamIdentityRules.HasUniqueCharacters(team) ||
+                    profile.Restrictions.Any(r => CountMatching(team, r) < r.MinimumCount)) continue;
+                ranked.Add(new EnemyFormationTemplate { Id = key, Score = entry.AiWinRateBp,
+                    Fighters = team.Select(c => new EnemyFormationMember { FighterId = c.Id }).ToList() });
             }
-            while (selected.Count < 4)
+            return ranked.OrderBy(t => t.Score).ThenBy(t => t.Id, StringComparer.Ordinal).ToList();
+        }
+
+        private static EnemyFormationTemplate SelectMetaTeam(RouteNodeType type, List<EnemyFormationTemplate> ranked,
+            int difficulty, DeterministicRandom rng)
+        {
+            var targetBp = type == RouteNodeType.Boss ? 7000 : type == RouteNodeType.Elite ? 6000 : 5000;
+            // If the target window is empty, only the closest available win rate qualifies.
+            var closest = ranked.Min(team => Math.Abs(team.Score - targetBp));
+            var tolerance = Math.Max(WinRateToleranceBp, closest);
+            var pool = ranked.FindAll(team => Math.Abs(team.Score - targetBp) <= tolerance);
+
+            // Normal draws uniformly. Easy favors the lower end and harder levels favor
+            // the upper end without moving an encounter into another stage's window.
+            var level = DungeonDifficulty.Level(difficulty);
+            var index = rng.Next(pool.Count);
+            if (level == 1) index = Math.Min(index, rng.Next(pool.Count));
+            for (var draw = 2; draw < level; draw++)
+                index = Math.Max(index, rng.Next(pool.Count));
+            return pool[index];
+        }
+
+        private static List<EncounterFighterSnapshot> GenerateEnemyTeam(RouteNodeState node, DungeonProfile profile,
+            List<CharacterDefinition> pool, List<EnemyFormationTemplate> ranked, List<EnemyFormationTemplate> templates,
+            int difficulty, DeterministicRandom rng)
+        {
+            if (ranked.Count > 0)
             {
-                var available = new List<CharacterDefinition>();
-                foreach (var candidate in pool) if (!selected.Contains(candidate)) available.Add(candidate);
-                if (available.Count == 0) throw new InvalidOperationException("Enemy team cannot contain four distinct definitions.");
-                selected.Add(available[rng.Next(available.Count)]);
+                var team = SelectMetaTeam(node.Type, ranked, difficulty, rng);
+                node.TacticalTag = "META · AI win rate " + (team.Score / 100m).ToString("0.00", CultureInfo.InvariantCulture) + "%";
+                return BuildTeamFromTemplate(node, team, difficulty, profile, pool, rng);
             }
+
+            var template = SelectFormationTemplate(node.Type, profile, templates, rng);
+            if (template != null)
+                return BuildTeamFromTemplate(node, template, difficulty, profile, pool, rng);
+
+            var selected = new List<CharacterDefinition>(4);
+            if (!TryCompleteEnemyTeam(selected, pool, profile.Restrictions, rng))
+                throw new InvalidOperationException("Could not construct a legal enemy team.");
             for (var i = selected.Count - 1; i > 0; i--)
             {
                 var j = rng.Next(i + 1);
@@ -224,10 +264,47 @@ namespace FightingAllstar.Core.Run
             return result;
         }
 
-        private static EnemyFormationTemplate SelectFormationTemplate(RouteNodeType nodeType, DungeonProfile profile, DeterministicRandom rng)
+        internal static bool CanBuildEnemyTeam(DungeonProfile profile, List<CharacterDefinition> candidates) =>
+            profile.Restrictions != null && TryCompleteEnemyTeam(new List<CharacterDefinition>(4), candidates, profile.Restrictions, null);
+
+        private static bool TryCompleteEnemyTeam(List<CharacterDefinition> selected, List<CharacterDefinition> available,
+            List<RosterRestriction> restrictions, DeterministicRandom rng)
+        {
+            var remaining = 4 - selected.Count;
+            if (available.Select(TeamIdentityRules.Identity).Distinct().Count() < remaining) return false;
+
+            RosterRestriction unmet = null;
+            foreach (var restriction in restrictions)
+            {
+                var needed = restriction.MinimumCount - CountMatching(selected, restriction);
+                if (needed <= 0) continue;
+                if (needed > remaining || available.Where(c => Matches(c, restriction))
+                    .Select(TeamIdentityRules.Identity).Distinct().Count() < needed) return false;
+                if (unmet == null) unmet = restriction;
+            }
+            if (remaining == 0) return true;
+
+            // Try alternatives when a variant uses a family needed by another restriction.
+            var choices = unmet == null ? new List<CharacterDefinition>(available) : available.FindAll(c => Matches(c, unmet));
+            while (choices.Count > 0)
+            {
+                var index = rng == null ? 0 : rng.Next(choices.Count);
+                var fighter = choices[index];
+                var identity = TeamIdentityRules.Identity(fighter);
+                selected.Add(fighter);
+                if (TryCompleteEnemyTeam(selected, available.FindAll(c => TeamIdentityRules.Identity(c) != identity), restrictions, rng))
+                    return true;
+                selected.RemoveAt(selected.Count - 1);
+                choices.RemoveAt(index);
+            }
+            return false;
+        }
+
+        private static EnemyFormationTemplate SelectFormationTemplate(RouteNodeType nodeType, DungeonProfile profile,
+            List<EnemyFormationTemplate> templates, DeterministicRandom rng)
         {
             var eligible = new List<EnemyFormationTemplate>();
-            foreach (var template in profile.EnemyFormationTemplates)
+            foreach (var template in templates)
             {
                 if (nodeType == RouteNodeType.Battle && template.UseForBattle ||
                     nodeType == RouteNodeType.Elite && template.UseForElite ||

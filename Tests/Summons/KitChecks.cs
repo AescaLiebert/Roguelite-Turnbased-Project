@@ -13,6 +13,37 @@ internal static partial class Program
         return character;
     }
 
+    private static void FieldEntryChecks()
+    {
+        var screen = GenshinSummonKits.CreateJadeScreen();
+        Check(Start(Kit("ningguang")).Entities.Single().Definition.Id == screen.Id, "Active Ningguang opens with Jade Screen.");
+        var observer = Character("observer");
+        var sub = Kit("ningguang");
+        PassiveReactionDefinition Count(string key, PassiveEventKind trigger, PassivePresence presence) =>
+            new PassiveReactionDefinition { Id = key, ExecutionVersion = 1, Trigger = trigger,
+                Gate = new PassiveGate { Presence = presence }, ActorRelation = PassiveRelation.Any,
+                TargetRelation = PassiveRelation.Any, Commands = new List<PassiveCommandDefinition> {
+                    new PassiveCommandDefinition { Kind = PassiveCommandKind.IncrementCounter, CounterKey = key, Amount = 1 } } };
+        observer.Passive.Reactions.Add(Count("opening", PassiveEventKind.BattleStarted, PassivePresence.LivingActive));
+        sub.Passive.Reactions.Add(Count("off-field", PassiveEventKind.BattleStarted, PassivePresence.LivingRoster));
+        sub.Passive.Reactions.Add(Count("sub-only", PassiveEventKind.ReserveEntered, PassivePresence.LivingActive));
+        var state = BattleEngine.Create("jade-entry", new[] { Character("attacker") }, null,
+            new[] { Character("front"), observer, Character("ally"), sub }, null, 917, TeamSide.Player);
+        var reserve = state.Opponent.Fighters[3];
+        Check(reserve.IsReserve && state.Entities.Count == 0 &&
+            CharacterPassiveRuntime.Counter(reserve, "off-field") == 1 &&
+            CharacterPassiveRuntime.Counter(reserve, "sub-only") == 0, "Only roster-wide grants fire from SUB at opening.");
+        state.Opponent.Fighters[0].Health = 1;
+        state = Play(state, 1);
+        reserve = state.Opponent.Fighters[3];
+        Check(!reserve.IsReserve && state.Entities.Single().Definition.Id == GenshinSummonKits.JadeScreenId &&
+            reserve.Statuses.Instances.Single(s => s.Recipe?.StructuralEntityMarker == true).RemainingDuration == screen.Duration,
+            "Ningguang entering from SUB creates one full-duration Jade Screen.");
+        Check(CharacterPassiveRuntime.Counter(state.Opponent.Fighters[1], "opening") == 1 &&
+            CharacterPassiveRuntime.Counter(reserve, "off-field") == 1 &&
+            CharacterPassiveRuntime.Counter(reserve, "sub-only") == 1, "Entry keeps SUB triggers separate and never repeats opening grants.");
+    }
+
     private static void KitChecks()
     {
         foreach (var name in new[] { "fischl", "xiangling", "ningguang" })
@@ -45,6 +76,7 @@ internal static partial class Program
         Check(GenshinSummonKits.CreateStarJade().MaxStacks == 10 && GenshinSummonKits.CreateStarJade().ElementalModifiers.Any(m =>
             m.Element == ElementId.Geo && m.DamageDealtBp == 800), "Star Jade stores at most ten 8% Geo damage layers.");
 
+        FieldEntryChecks();
         for (var rank = 1; rank <= 3; rank++)
         {
             var fischl = Play(Start(Kit("fischl")), 2, rank);

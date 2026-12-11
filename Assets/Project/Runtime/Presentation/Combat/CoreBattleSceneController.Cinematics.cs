@@ -102,6 +102,7 @@ namespace FightingAllstar.Presentation.Combat
         private void ClearCinematicHud()
         {
             ResetDamageTotal();
+            ClearKoVisualElements();
             _ultimateOverlay?.RemoveFromHierarchy();
             _ultimateOverlay = null;
             if (_executionOverlay != null) _executionOverlay.style.visibility = StyleKeyword.Null;

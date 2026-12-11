@@ -1,9 +1,13 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using FightingAllstar.Contracts.Meta;
 using FightingAllstar.Core.Content;
+using FightingAllstar.Core.Meta;
 using FightingAllstar.Core.Run;
+using FightingAllstar.Services.Meta;
 using FightingAllstar.Presentation;
+using FightingAllstar.Presentation.Navigation;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
@@ -37,6 +41,9 @@ namespace FightingAllstar.Presentation.Route
         private int SelectedSubPhase => Math.Max(0, Array.IndexOf(DungeonProfile.SubPhaseNames, _subPhase.value));
         private string _recommendationKey;
         private long _recommendedCC;
+        private string _metaKey;
+        private TeamMetaSnapshot _meta;
+        private bool _loadingMeta;
         public string SelectedStageId => _selectedStage;
         private DungeonProfile Profile => DungeonFlowContext.CreateEntryProfile(Stages.First(s => s.Card == _selectedStage).Series, SelectedPhase, SelectedSubPhase, seriesBoss: _mode?.index == 1);
 
@@ -87,6 +94,7 @@ namespace FightingAllstar.Presentation.Route
             _userId = userId; _version = contentVersion; _hash = contentHash;
             _catalog = catalog?.Select(c => c.Clone()).ToList(); _unavailable = null;
             _recommendationKey = null;
+            _metaKey = null;
             if (!_initialized) return;
             Refresh();
         }
@@ -106,6 +114,28 @@ namespace FightingAllstar.Presentation.Route
             ScreenMotion.Hide(_modal); _browser.SetEnabled(true); _root.Q<Button>("preview-details").Focus();
         }
         public void ShowUnavailable(string message) { _unavailable = message; Refresh(); }
+        private async void LoadMeta(string key)
+        {
+            _metaKey = key;
+            _meta = null;
+            _loadingMeta = true;
+            TeamMetaSnapshot snapshot = null;
+            bool refreshOnArrival = false;
+            try
+            {
+                var pending = TeamMetaService.Instance.GetByBucketKeyAsync(key);
+                // Cached and absent buckets finish inline during the current refresh.
+                refreshOnArrival = !pending.IsCompleted;
+                snapshot = await pending;
+            }
+            catch (Exception ex) { Debug.LogWarning($"Dungeon META unavailable for {key}. {ex.Message}", this); }
+            if (this == null || _metaKey != key) return;
+            _meta = snapshot;
+            _loadingMeta = false;
+            _recommendationKey = null;
+            if (refreshOnArrival && isActiveAndEnabled) Refresh();
+        }
+
         private void Refresh()
         {
             if (!_initialized) return;
@@ -128,6 +158,12 @@ namespace FightingAllstar.Presentation.Route
             AccountHeaderView.Refresh(_root);
             _root.Q<Label>("stage-route-info").text = profile.Mode == DungeonMode.SeriesChallengeBoss ? "SERIES BOSS · EXCLUSIVE RELIC CORE" : profile.Rows.Count + " ROUTE ROWS · BRANCHING PATHS";
             var difficulty = DungeonDifficulty.BonusPercent(_difficulty.value);
+            var metaKey = TeamMetaKeyRules.BuildBucketKey(profile, _version);
+            if (_catalog != null && metaKey != _metaKey)
+            {
+                _start.SetEnabled(false);
+                LoadMeta(metaKey);
+            }
             var recommendation = _root.Q<Label>("recommended-combat-class");
             if (recommendation != null)
             {
@@ -135,23 +171,23 @@ namespace FightingAllstar.Presentation.Route
                 if (key != _recommendationKey)
                 {
                     _recommendedCC = 0;
-                    if ((profile.Mode != DungeonMode.SeriesChallengeBoss || !string.IsNullOrEmpty(profile.SeriesId)) &&
+                    if (!_loadingMeta && (profile.Mode != DungeonMode.SeriesChallengeBoss || !string.IsNullOrEmpty(profile.SeriesId)) &&
                         DungeonAvailability.HasEnemyRoster(profile, _catalog))
-                        _recommendedCC = DungeonEnemyFactory.RecommendedCombatClass(profile, _catalog, difficulty);
+                        _recommendedCC = DungeonEnemyFactory.RecommendedCombatClass(profile, _catalog, difficulty, _meta, _version);
                     _recommendationKey = key;
                 }
                 recommendation.text = _recommendedCC > 0 ? "RECOMMENDED TEAM CC  " + _recommendedCC.ToString("N0") : "RECOMMENDED TEAM CC  —";
                 recommendation.tooltip = "Based on enemy teams including the boss. Combat Class predicts turn order; team skills and route recovery also affect success.";
             }
             _reward.text = "REWARD PREVIEW";
-            _start.SetEnabled(!_busy && _unavailable == null && enemies.Select(c => c.Id).Distinct().Count() >= 4 && owned.Count >= 1);
+            _start.SetEnabled(!_busy && !_loadingMeta && _unavailable == null && enemies.Select(c => c.Id).Distinct().Count() >= 4 && owned.Count >= 1);
             if (_status != null) _status.text = _unavailable ?? (enemies.Count == 0 ? "No runtime-ready fighters in this dungeon's stage filter yet." :
                 enemies.Select(c => c.Id).Distinct().Count() < 4 ? "This stage filter needs four distinct runtime-ready enemy fighters." :
                 owned.Count < 1 ? "Summon an eligible fighter to enter." :
                 "Choose your route, then prepare your team.");
             if (profile.Mode == DungeonMode.SeriesChallengeBoss && string.IsNullOrEmpty(profile.SeriesId))
             { _start.SetEnabled(false); if (_status != null) _status.text = "Choose a specific series for Series Challenge Boss."; }
-            ItemRewardView.Populate(_root.Q("dungeon-reward-grid"), DungeonRewards.Preview(profile, enemies.Select(c => c.SeriesId), difficulty), _root,
+            ItemRewardView.Populate(_root.Q("dungeon-reward-grid"), DungeonRewards.Preview(profile, enemies.Select(c => FranchiseTraits.MaterialSeriesId(c.TraitIds)), difficulty), _root,
                 rule: item => DungeonRewards.PreviewRule(item, difficulty, profile.Mode == DungeonMode.SeriesChallengeBoss ? RouteNodeType.Boss : RouteNodeType.Battle, profile),
                 previewArtifactRarity: DungeonRewards.HighestArtifact(difficulty), previewOnly: true, previewArtifactSets: DungeonRewards.ArtifactBasket(profile.Phase, profile.SubPhase));
             var assets = PlayerInventoryService.Instance?.GetCatalog() ?? CharacterObjectRegistrySO.LoadAll();
@@ -162,7 +198,9 @@ namespace FightingAllstar.Presentation.Route
             var ownedIds = new HashSet<string>(owned.Select(c => c.DefinitionId));
             Func<CharacterObject, string> unavailable = c => !c.RuntimeReady || !readyIds.Contains(c.DefinitionId) ? "Not runtime ready" :
                 !ownedIds.Contains(c.DefinitionId) ? "Not owned" : null;
-            CharacterGridView.Populate(_root.Q("dungeon-preview-grid"), matching, unavailableReason: unavailable, iconSize: 84,
+            CharacterGridView.Populate(_root.Q("dungeon-preview-grid"), matching,
+                select: c => CharacterLookup.Show(_root, c, profile: profile),
+                unavailableReason: unavailable, allowUnavailablePreview: true, iconSize: 84,
                 emptyMessage: "No characters in this stage filter.");
             if (_description != null) _description.text = profile.DisplayName + " · Through " + _phase.value + " / " + _subPhase.value + " (includes earlier stages)" +
                 " · " + matching.Count + " eligible characters · " + matching.Count(c => unavailable(c) == null) + " usable.";
@@ -191,7 +229,7 @@ namespace FightingAllstar.Presentation.Route
             {
                 var seed = BitConverter.ToUInt64(Guid.NewGuid().ToByteArray(), 0); var profile = Profile;
                 var run = DungeonRunEngine.CreateRun(Guid.NewGuid().ToString("N"), _userId, Guid.NewGuid().ToString("N"),
-                    profile, DungeonDifficulty.BonusPercent(_difficulty.value), seed, _version, _hash, new List<RunFighterSeed>(), _catalog, baseCompletionDiamonds, deferFormation: true);
+                    profile, DungeonDifficulty.BonusPercent(_difficulty.value), seed, _version, _hash, new List<RunFighterSeed>(), _catalog, baseCompletionDiamonds, deferFormation: true, meta: _meta);
                 DungeonFlowContext.BeginDungeonFlow(profile, DungeonDifficulty.BonusPercent(_difficulty.value), _userId, seed, _version, _hash, _catalog, baseCompletionDiamonds);
                 new LocalRunStateStore().Save(run); RunStarted?.Invoke(run);
             }

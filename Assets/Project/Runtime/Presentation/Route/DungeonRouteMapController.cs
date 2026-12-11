@@ -228,6 +228,13 @@ namespace FightingAllstar.Presentation.Route
                 rule: item => DungeonRewards.PreviewRule(item, _run.DifficultyBonusPercent, node.Type,
                     new DungeonProfile { Phase = _run.RewardPhase, SubPhase = _run.RewardSubPhase, Mode = _run.Mode }),
                 previewArtifactRarity: DungeonRewards.HighestArtifact(_run.DifficultyBonusPercent), previewOnly: true);
+            if (node.Type == RouteNodeType.Battle || node.Type == RouteNodeType.Elite)
+            {
+                var bonus = node.Type == RouteNodeType.Elite ? "Double currency and materials. " : "";
+                var recovery = new Label(bonus + $"On victory, active survivors recover {DungeonRunEngine.VictoryHealPercent}% of max HP.");
+                recovery.AddToClassList("stage-tactic");
+                _choicePanel.Add(recovery);
+            }
         }
 
         private void CloseEnemyDetails()
@@ -239,60 +246,10 @@ namespace FightingAllstar.Presentation.Route
         private void RenderEnemyDetails(EncounterFighterSnapshot fighter, VisualElement anchor = null)
         {
             if (fighter == null) return;
-            CloseEnemyDetails(); ItemRewardView.CloseTooltip(_document.rootVisualElement);
-            var root = _document.rootVisualElement;
-            var focus = anchor ?? root.panel?.focusController.focusedElement as VisualElement;
-            var overlay = new VisualElement { name = "enemy-info-overlay", focusable = true }; overlay.AddToClassList("modal-scrim"); overlay.AddToClassList("enemy-info-overlay");
-            var dialog = new VisualElement { name = "enemy-info-dialog" }; dialog.AddToClassList("enemy-info-dialog"); overlay.Add(dialog);
-            Action close = () =>
-            {
-                if (_enemyOverlay == overlay) _enemyOverlay = null;
-                ScreenMotion.Remove(overlay, () => { if (_enemyOverlay == null && focus?.panel != null) focus.Focus(); });
-            };
-            overlay.userData = close; _enemyOverlay = overlay;
-            var d = fighter.Definition; var stats = fighter.Stats;
-            var header = new VisualElement(); header.AddToClassList("enemy-popup-header"); dialog.Add(header);
-            var character = CharacterIconView.FindCharacter(fighter.DefinitionId);
-            header.Add(CharacterIconView.Create(character, 104, fighter.IsReserve ? "SUB" : (fighter.FormationSlot + 1).ToString()));
-            var identity = new VisualElement(); identity.AddToClassList("enemy-popup-identity"); header.Add(identity);
-            var name = new Label(d?.DisplayName ?? fighter.DefinitionId); name.AddToClassList("enemy-popup-name"); identity.Add(name);
-            identity.Add(new Label(DungeonProfile.SeriesDisplayName(d?.SeriesId) + " · Lv. " + fighter.Level + " · C" + fighter.ConstellationTier));
-            identity.Add(new Label("HP  " + fighter.CurrentHealth.ToString("N0") + " / " + (stats?.MaxHealth ?? 0).ToString("N0")));
-            var dismiss = new Button(close) { name = "close-enemy-info", text = "×", tooltip = "Close enemy details" }; dismiss.AddToClassList("enemy-popup-close"); header.Add(dismiss);
-            var scroll = new ScrollView(ScrollViewMode.Vertical) { horizontalScrollerVisibility = ScrollerVisibility.Hidden, verticalScrollerVisibility = ScrollerVisibility.Hidden }; scroll.AddToClassList("enemy-popup-scroll"); dialog.Add(scroll);
-            var basic = new VisualElement(); BasicStatPreview.Render(basic, stats); scroll.Add(basic);
-            if (stats != null)
-            {
-                var all = new Foldout { text = "SECONDARY STATS", value = false }; scroll.Add(all);
-                foreach (var field in typeof(StatBlock).GetFields().Where(f => f.FieldType == typeof(int) && f.Name.EndsWith("Bp")))
-                {
-                    var row = new VisualElement(); row.AddToClassList("enemy-secondary-stat");
-                    row.Add(new Label(System.Text.RegularExpressions.Regex.Replace(field.Name.Substring(0, field.Name.Length - 2), "(?<!^)([A-Z])", " $1")));
-                    row.Add(new Label(((int)field.GetValue(stats) / 100f).ToString("0.##") + "%")); all.Add(row);
-                }
-            }
-            if (d != null)
-            {
-                var passive = new Foldout { text = "PASSIVE", value = false }; scroll.Add(passive);
-                passive.Add(new Label(Combat.PassiveDescriptionText.Format(d.PassiveSource?.Description, d.Passive, d.PassiveSource?.Wording, fighter.ConstellationTier)));
-                foreach (var skill in d.Skills)
-                {
-                    var skillInfo = new Foldout { text = "SKILL " + skill.Slot, value = false }; scroll.Add(skillInfo);
-                    foreach (var rank in skill.Ranks)
-                    {
-                        var effect = CardRules.TryGetSkill(d, skill.Id, rank.Rank, out var sharedEffect) ? sharedEffect : rank.Effect;
-                        skillInfo.Add(new Label("R" + rank.Rank + " · " + rank.Category + "\n" +
-                            Combat.CardDescriptionText.Format(rank.Description ?? rank.SourceDescription, effect, rank.Wording)));
-                    }
-                }
-                var ultimate = d.UltimateTiers.Find(t => t.Tier == fighter.ConstellationTier);
-                var ultimateInfo = new Foldout { text = "ULTIMATE · C" + fighter.ConstellationTier, value = false }; scroll.Add(ultimateInfo);
-                ultimateInfo.Add(new Label(Combat.CardDescriptionText.Format(ultimate?.Description ?? ultimate?.SourceDescription, ultimate?.Effect, ultimate?.Wording, fighter.ConstellationTier)));
-            }
-            root.Add(overlay); ScreenMotion.ShowModal(overlay, dialog);
-            overlay.RegisterCallback<ClickEvent>(evt => { evt.StopPropagation(); if (evt.target == overlay) close(); });
-            overlay.RegisterCallback<KeyDownEvent>(evt => { if (evt.keyCode == KeyCode.Escape) { close(); evt.StopPropagation(); } });
-            overlay.Focus();
+            CloseEnemyDetails();
+            _enemyOverlay = CharacterLookup.Show(_document.rootVisualElement,
+                CharacterIconView.FindCharacter(fighter.DefinitionId), anchor, enemy: fighter,
+                profile: DungeonFlowContext.GetProfileForId(_run.ProfileId), onClose: () => _enemyOverlay = null);
         }
 
         private VisualElement SupportCard(string kind, string title, string value, string copy)

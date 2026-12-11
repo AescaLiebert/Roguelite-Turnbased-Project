@@ -1,4 +1,4 @@
-param([switch]$SpreadOnly, [switch]$TrainingOnly, [switch]$DungeonPolicyOnly, [switch]$NeutralStatusOnly, [switch]$DungeonRewardsOnly, [switch]$DungeonArchitectureOnly, [switch]$DungeonEnemiesOnly, [switch]$ElementalOnly, [switch]$ElementalAiOnly, [switch]$CurrentDamageOnly, [switch]$DamageStagesOnly, [switch]$FamilyPassiveOnly, [switch]$RalfUltimateOnly, [switch]$KasumiGaugeOnly, [switch]$Kensou98PassiveOnly, [switch]$PassiveArchitectureOnly)
+param([switch]$SpreadOnly, [switch]$TrainingOnly, [switch]$DungeonPolicyOnly, [switch]$NeutralStatusOnly, [switch]$DungeonRewardsOnly, [switch]$DungeonArchitectureOnly, [switch]$DungeonEnemiesOnly, [switch]$ElementalOnly, [switch]$ElementalAiOnly, [switch]$CurrentDamageOnly, [switch]$DamageStagesOnly, [switch]$FamilyPassiveOnly, [switch]$RalfUltimateOnly, [switch]$KasumiGaugeOnly, [switch]$Kensou98PassiveOnly, [switch]$PassiveArchitectureOnly, [switch]$TeamFamilyOnly)
 $ErrorActionPreference = 'Stop'
 $battleRepo = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 $battleScratch = Join-Path $battleRepo 'Temp/BattlePlaybackChecks'
@@ -33,6 +33,8 @@ if ($PassiveArchitectureOnly) {
     dotnet run --project (Join-Path $battleScratch 'Checks.csproj') --configuration Release --nologo -- --elemental
 } elseif ($DungeonEnemiesOnly) {
     dotnet run --project (Join-Path $battleScratch 'Checks.csproj') --configuration Release --nologo -- --dungeon-enemies
+} elseif ($TeamFamilyOnly) {
+    dotnet run --project (Join-Path $battleScratch 'Checks.csproj') --configuration Release --nologo -- --team-family
 } elseif ($DungeonArchitectureOnly) {
     dotnet run --project (Join-Path $battleScratch 'Checks.csproj') --configuration Release --nologo -- --dungeon-architecture
 } elseif ($DungeonRewardsOnly) {

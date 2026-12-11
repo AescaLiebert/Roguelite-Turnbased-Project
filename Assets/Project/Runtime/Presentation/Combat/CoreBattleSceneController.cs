@@ -831,6 +831,8 @@ namespace FightingAllstar.Presentation.Combat
             UpdateTargetVisual();
             UpdateTauntVisuals();
             _executionIndex = -1;
+            _koSequenceActive = false;
+            _koSequenceCompleted = false;
             for (var index = 0; index < events.Count; index++)
             {
                 var item = events[index];
@@ -863,8 +865,10 @@ namespace FightingAllstar.Presentation.Combat
                     while (index + 1 < events.Count && ImpactPresentationRules.IsImpactMember(events[index + 1]) &&
                         ImpactPresentationRules.SharesImpactBatch(item, events[index + 1]))
                         batch.Add(events[++index]);
+                    InspectFollowingImpactDefeats(events, index, batch, out var lethalTargetIds, out var isKoFinish);
                     if (_beforeActionWindow) PresentBeforeActionFeedback(batch);
-                    else yield return PresentFeedbackBatch(batch);
+                    else if (isKoFinish) yield return PlayKoSequence(batch, lethalTargetIds);
+                    else yield return PresentFeedbackBatch(batch, lethalTargetIds);
                     foreach (var presented in batch) RecordLabPresented(presented);
                     continue;
                 }
@@ -874,6 +878,7 @@ namespace FightingAllstar.Presentation.Combat
                 RecordLabPresented(item);
             }
             _beforeActionWindow = false;
+            // Let Card Execution and Camera finish their sequence completely before entering the next FSM stage.
             yield return FinishActionVisual();
             yield return _stage.Turn(TeamSide.Player);
             _openingSequenceComplete = true;
@@ -881,10 +886,18 @@ namespace FightingAllstar.Presentation.Combat
             _commitPending = false;
             _suppressDraftCardPlayback = false;
             _executionIndex = -1;
-            SetPhase(BattlePresentationPhase.Planning);
-            RefreshView();
-            UpdateTargetVisual();
-            if (_snapshot.Phase == BattlePhase.Complete) ShowBattleResult();
+            _snapshot = _session.GetSnapshot();
+            if (_snapshot.Phase == BattlePhase.Complete)
+            {
+                _displayState = _snapshot.Clone();
+                ShowBattleResult();
+            }
+            else
+            {
+                SetPhase(BattlePresentationPhase.Planning);
+                RefreshView();
+                UpdateTargetVisual();
+            }
         }
 
         private void FinishBattle()
@@ -892,7 +905,8 @@ namespace FightingAllstar.Presentation.Combat
             if (_battleLab) { BattleLabContext.Exit(); return; }
             if (_trainingMode) { ExitTraining(); return; }
             if (ExitPreview()) return;
-            LocalEncounterContext.StoreResult(_session.GetSnapshot());
+            if (_battleRunResultApplied) LocalEncounterContext.Clear();
+            else LocalEncounterContext.StoreResult(_session.GetSnapshot());
             FightingAllstar.Presentation.ScreenMotion.LoadScene(returnScene);
         }
 

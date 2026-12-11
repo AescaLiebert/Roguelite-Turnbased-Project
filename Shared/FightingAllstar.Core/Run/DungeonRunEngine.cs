@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Security.Cryptography;
 using System.Text;
+using FightingAllstar.Contracts.Meta;
 using FightingAllstar.Core.Combat;
 using FightingAllstar.Core.Content;
 
@@ -10,6 +11,8 @@ namespace FightingAllstar.Core.Run
     /// <summary>Run progression and fighter history, independent of seeded route generation and battle entropy.</summary>
     public static class DungeonRunEngine
     {
+        public const int VictoryHealPercent = 5;
+
         /// <summary>Read-only inspection of any platform, including locked, bypassed and completed nodes.</summary>
         public static RouteNodeState InspectNode(RunState run, string nodeId) => run?.FindNode(nodeId)?.Clone();
 
@@ -23,7 +26,7 @@ namespace FightingAllstar.Core.Run
         public static RunState CreateRun(string runId, string userId, string requestId, DungeonProfile profile,
             int difficultyBonusPercent, ulong seed, string contentVersion, string contentHash,
             IReadOnlyList<RunFighterSeed> roster, IReadOnlyList<CharacterDefinition> catalog,
-            int baseCompletionDiamonds = 320, bool deferFormation = false)
+            int baseCompletionDiamonds = 320, bool deferFormation = false, TeamMetaSnapshot meta = null)
         {
             if (string.IsNullOrWhiteSpace(runId) || string.IsNullOrWhiteSpace(userId) || string.IsNullOrWhiteSpace(requestId))
                 throw new ArgumentException("Run, user, and request ids are required.");
@@ -32,7 +35,7 @@ namespace FightingAllstar.Core.Run
                 throw new ArgumentException("Runs must pin a content version and content hash.");
             if (baseCompletionDiamonds < 0) throw new ArgumentOutOfRangeException(nameof(baseCompletionDiamonds));
             if (!deferFormation || roster == null || roster.Count > 0) ValidateRoster(profile, roster, catalog);
-            var nodes = RouteGenerator.Generate(profile, catalog, difficultyBonusPercent, seed);
+            var nodes = RouteGenerator.Generate(profile, catalog, difficultyBonusPercent, seed, meta, contentVersion);
             var state = new RunState { RunId = runId, UserId = userId, ProfileId = profile.Id,
                 ContentVersion = contentVersion, ContentHash = contentHash, GeneratorVersion = profile.GeneratorVersion,
                 DifficultyBonusPercent = difficultyBonusPercent, BaseCompletionDiamonds = baseCompletionDiamonds,
@@ -182,6 +185,7 @@ namespace FightingAllstar.Core.Run
                 DifficultyBonusPercent = run.DifficultyBonusPercent };
             var living = new List<RunFighterState>();
             var seenSlots = new HashSet<int>();
+            var identities = new HashSet<(bool HasFamily, string Id)>();
             foreach (var fighter in run.Roster)
                 if (fighter != null && !fighter.IsDefeated && fighter.CurrentHealth > 0 && run.Formation.Contains(fighter.RunFighterId)) living.Add(fighter);
             living.Sort((a, b) => a.OriginalFormationIndex.CompareTo(b.OriginalFormationIndex));
@@ -192,6 +196,7 @@ namespace FightingAllstar.Core.Run
                 if (!seenSlots.Add(slot)) { error = "Formation contains a duplicate position."; return false; }
                 var definition = FindCatalogDefinition(catalog, fighter.DefinitionId);
                 if (definition == null) { error = "Character definitions are missing the run fighter: " + fighter.DefinitionId; return false; }
+                if (!identities.Add(TeamIdentityRules.Identity(definition))) { error = TeamIdentityRules.FamilyConflictMessage; return false; }
                 var encounterDefinition = definition.Clone();
                 encounterDefinition.ArtifactLoadout = fighter.ArtifactLoadout?.ConvertAll(a => a?.Clone()) ?? new List<ArtifactInstance>();
                 result.PlayerTeam.Add(new EncounterFighterSnapshot { FighterId = fighter.RunFighterId,
@@ -252,18 +257,25 @@ namespace FightingAllstar.Core.Run
             if (string.IsNullOrWhiteSpace(battleReceiptId)) { error = "A stable battle result receipt id is required."; return false; }
             if (state.CompletedBattleReceiptIds.Contains(battleReceiptId)) { error = "Battle receipt was already applied by another request."; return false; }
             if (!ValidateFighterResults(state, fighters, playerWon, out error)) return false;
+            var node = state.FindNode(state.CurrentNodeId);
+            var heal = playerWon && (node.Type == RouteNodeType.Battle || node.Type == RouteNodeType.Elite);
             foreach (var result in fighters)
             {
                 var fighter = state.FindFighter(result.RunFighterId);
                 fighter.CurrentHealth = result.CurrentHealth;
                 fighter.IsDefeated = result.IsDefeated;
+                var position = state.Formation.IndexOf(fighter.RunFighterId);
+                if (heal && !fighter.IsDefeated && position >= 0 && (position < 3 || result.ReserveDeployed))
+                {
+                    var maxHp = fighter.Stats.MaxHealth;
+                    fighter.CurrentHealth = (int)Math.Min(maxHp, (long)fighter.CurrentHealth + RecoveryAmount(maxHp, VictoryHealPercent));
+                }
                 if (fighter.IsDefeated)
                     for (var slot = 0; slot < state.Formation.Count; slot++)
                         if (state.Formation[slot] == fighter.RunFighterId) state.Formation[slot] = string.Empty;
             }
             state.CompletedBattleReceiptIds.Add(battleReceiptId);
             state.PendingBattleId = null;
-            var node = state.FindNode(state.CurrentNodeId);
             var livingCount = state.Roster.FindAll(f => !f.IsDefeated && f.CurrentHealth > 0).Count;
             if (playerWon && livingCount > 0)
             {
@@ -313,7 +325,7 @@ namespace FightingAllstar.Core.Run
                 foreach (var fighter in state.Roster)
                 {
                     if (fighter.IsDefeated || fighter.CurrentHealth <= 0) continue;
-                    var amount = RestRecoveryAmount(fighter.Stats.MaxHealth, 40);
+                    var amount = RecoveryAmount(fighter.Stats.MaxHealth, 40);
                     if (fighter.CurrentHealth < fighter.Stats.MaxHealth && amount > 0) eligible = true;
                     fighter.CurrentHealth = (int)Math.Min(fighter.Stats.MaxHealth, (long)fighter.CurrentHealth + amount);
                 }
@@ -455,6 +467,7 @@ namespace FightingAllstar.Core.Run
             if (roster == null || roster.Count < 1 || roster.Count > 4) throw new ArgumentException("A run roster must contain one to four fighters.");
             var ids = new HashSet<string>(StringComparer.Ordinal);
             var definitions = new HashSet<string>(StringComparer.Ordinal);
+            var identities = new HashSet<(bool HasFamily, string Id)>();
             var formationSlots = new HashSet<int>();
             var artifactIds = new HashSet<string>(StringComparer.Ordinal);
             var hasActiveFighter = false;
@@ -482,6 +495,8 @@ namespace FightingAllstar.Core.Run
                 var catalogDefinition = FindCatalogDefinition(catalog, fighter.Definition.Id);
                 if (catalogDefinition == null)
                     throw new ArgumentException("Run roster definition is missing from the pinned content catalog: " + fighter.Definition.Id);
+                if (!identities.Add(TeamIdentityRules.Identity(catalogDefinition)))
+                    throw new ArgumentException(TeamIdentityRules.FamilyConflictMessage);
                 if (!catalogDefinition.RuntimeReady)
                     throw new ArgumentException("Pinned catalog contains draft content for roster fighter: " + fighter.Definition.Id);
                 if (!profile.Accepts(catalogDefinition))
@@ -524,6 +539,7 @@ namespace FightingAllstar.Core.Run
             if (results == null || results.Count != state.Roster.Count) { error = "Battle result must include every frozen run fighter."; return false; }
             var seen = new HashSet<string>(StringComparer.Ordinal);
             var living = 0;
+            var active = 0;
             foreach (var result in results)
             {
                 var fighter = result == null ? null : state.FindFighter(result.RunFighterId);
@@ -533,8 +549,16 @@ namespace FightingAllstar.Core.Run
                 if (fighter.IsDefeated && !result.IsDefeated || !state.Formation.Contains(fighter.RunFighterId) &&
                     (result.CurrentHealth != fighter.CurrentHealth || result.IsDefeated != fighter.IsDefeated))
                 { error = "Battle results cannot revive defeated fighters or change benched fighters."; return false; }
-                if (!result.IsDefeated && state.Formation.Contains(fighter.RunFighterId)) living++;
+                var position = state.Formation.IndexOf(fighter.RunFighterId);
+                if (result.ReserveDeployed && position != 3)
+                { error = "Only a reserve can enter from the reserve slot."; return false; }
+                if (!result.IsDefeated && position >= 0)
+                {
+                    living++;
+                    if (position < 3 || result.ReserveDeployed) active++;
+                }
             }
+            if (active > 3) { error = "Only three fighters can be active."; return false; }
             if (playerWon && living == 0) { error = "A victory cannot leave every run fighter defeated."; return false; }
             return true;
         }
@@ -548,7 +572,11 @@ namespace FightingAllstar.Core.Run
                 var ordered = new List<BattleFighterResult>(results);
                 ordered.Sort((a, b) => string.CompareOrdinal(a?.RunFighterId, b?.RunFighterId));
                 foreach (var result in ordered)
-                    text.Append(result?.RunFighterId).Append(':').Append(result?.CurrentHealth).Append(':').Append(result?.IsDefeated).Append('|');
+                {
+                    text.Append(result?.RunFighterId).Append(':').Append(result?.CurrentHealth).Append(':').Append(result?.IsDefeated);
+                    if (result?.ReserveDeployed == true) text.Append(":deployed");
+                    text.Append('|');
+                }
             }
             return Sha256(text.ToString());
         }
@@ -571,6 +599,6 @@ namespace FightingAllstar.Core.Run
 
         private static bool IsEncounter(RouteNodeType type) => type == RouteNodeType.Battle || type == RouteNodeType.Elite || type == RouteNodeType.Boss;
         private static int Scale(int value, int percent) => (int)((long)Math.Max(0, value) * percent / 100);
-        private static int RestRecoveryAmount(int maxHealth, int percent) => maxHealth <= 0 ? 0 : Math.Max(1, Scale(maxHealth, percent));
+        private static int RecoveryAmount(int maxHealth, int percent) => maxHealth <= 0 ? 0 : Math.Max(1, Scale(maxHealth, percent));
     }
 }

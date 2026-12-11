@@ -30,9 +30,9 @@ MonoBehaviour:
   passiveDefinition: {fileID: 11400000, guid: 874047c902d92704faee99ba75b6da73, type: 2}
   studioSchema: 1
   studioMetadataJson: '{"CategoryId":1112,"MainPhase":1,"SubPhase":2,"SchemaVersion":1,"RuntimeReady":true,"Id":"fighter.kensou94","SourceId":"fighter.kensou94","SourceRecord":0,"DisplayName":"Sie
-    Kensou 94","FamilyId":"family.kensou","Role":"4th Slot Support (Sub)","SeriesId":"series.kof94","AttributeId":"attribute.blue","RarityId":"rarity.r","TraitIds":["trait.chinese","trait.psycho-soldier","trait.series-kof","trait.male"],"BaseStats":{"Attack":310,"Defense":120,"MaxHealth":3200,"CombatClass":2761,"HasDerivedCombatClass":false,"CombatClassReferenceValue":0,"CombatClassFlatBonus":0,"ConstellationCombatClassBonus":0,"CombatClassReferenceScore":0,"CombatClassGrowthScore":0,"PierceBp":500,"ResistanceBp":0,"RegenerationBp":3500,"CritChanceBp":4000,"CritDamageBp":13000,"CritResistanceBp":0,"CritDefenseBp":0,"RecoveryBp":15000,"BlockChanceBp":0,"BlockPowerBp":0,"LifeStealBp":2000,"EvadeBp":0,"PerceptionBp":10000,"ControlBp":10000,"AvoidanceBp":10000,"ReflectDamageBp":0,"DamageOverTimeDealtBp":0,"DamageDealtBp":0,"AdditionalDamageDealtBp":0,"ShieldEfficiencyBp":0,"ElementalModifiers":[]},"StatGrowth":{"AttackBp":3035,"DefenseBp":3035,"HealthBp":3035,"CombatClassBp":0},"ArtifactLoadout":[],"Skills":[],"PassiveId":"fighter.kensou94.passive.source","PassiveSource":{"SourceType":"Off-Field","Description":"Increases
+    Kensou 94","FamilyId":"family.kensou","Role":"4th Slot Support (Sub)","SeriesId":"series.kof94","AttributeId":"attribute.blue","RarityId":"rarity.r","TraitIds":["trait.chinese","trait.psycho-soldier","trait.series-kof","trait.male"],"BaseStats":{"Attack":310,"Defense":120,"MaxHealth":3200,"CombatClass":2761,"HasDerivedCombatClass":false,"CombatClassReferenceValue":0,"CombatClassFlatBonus":0,"ConstellationCombatClassBonus":0,"CombatClassReferenceScore":0,"CombatClassGrowthScore":0,"PierceBp":500,"ResistanceBp":0,"RegenerationBp":3500,"CritChanceBp":4000,"CritDamageBp":13000,"CritResistanceBp":0,"CritDefenseBp":0,"RecoveryBp":15000,"BlockChanceBp":0,"BlockPowerBp":0,"LifeStealBp":2000,"EvadeBp":0,"PerceptionBp":10000,"ControlBp":10000,"AvoidanceBp":10000,"ReflectDamageBp":0,"DamageOverTimeDealtBp":0,"DamageDealtBp":0,"AdditionalDamageDealtBp":0,"ShieldEfficiencyBp":0,"ElementalModifiers":[]},"StatGrowth":{"AttackBp":2735,"DefenseBp":2735,"HealthBp":2735,"CombatClassBp":0},"ArtifactLoadout":[],"Skills":[],"PassiveId":"fighter.kensou94.passive.source","PassiveSource":{"SourceType":"Off-Field","Description":"Increases
     allies'' Recovery Rate by 40%.","Restriction":"All","Provenance":"CharacterObject","Wording":null},"Passive":null,"HolyRelicSource":null,"ReviewNotes":[],"SourceTraits":[],"SourceStats":[],"UltimateTiers":[],"HasUltimateCardSettings":true,"UltimateCategory":3,"UltimateTargetScope":2,"UltimateDamageAnimation":null,"StatsProvenance":0}'
-  studioBundleHash: studio-bundle-v1:15c181913e2921b0b39092ace548ac7c6e8513ec1406fec461f2b6245040b14d
+  studioBundleHash: studio-bundle-v1:058c85d970e0b707a07f3ada8efaa0d775a3f116e7fca9951432a4b6e2591447
   studioAuthoringJson: '{"SchemaVersion":5,"Id":"studio.native.3e584b02d179fe24194287b9a88b91c1","Name":"Sie
     Kensou 94","SourceCharacterId":"fighter.kensou94","LegacyCharacter":null,"AuthoredCharacter":null,"OwnsOpeningGauge":false,"ReplacedNativeReactionIds":[],"NativeReactionOrder":[],"CompatibilityReasons":{},"Parameters":[],"Rules":[],"Conditions":[],"Actions":[],"Modules":[],"Resources":[],"Statuses":[],"Policies":[],"AbilityVariants":[],"AbilityOverrides":[],"Description":{"SchemaVersion":1,"Id":"description.default","OwnerId":"studio.native.3e584b02d179fe24194287b9a88b91c1","DefaultLocale":"en","Locales":[{"Locale":"en","ReviewState":"Draft","ReviewedTextHash":"","ReviewedGameplayHash":"","Blocks":[{"Id":"paragraph.main","Kind":0,"StyleId":"","Source":"Increases
     allies'' Recovery Rate by 40%.","MechanicIds":[],"HasFallback":true,"Branches":[],"DetachedSnippetOrigins":[]}]}],"Bindings":[]},"Presentation":{"Id":"presentation.default","ActorAssetGuid":null,"ActionClipGuid":null,"ReactionClipGuid":null,"DurationMilliseconds":1000}}'
@@ -64,9 +64,9 @@ MonoBehaviour:
   fighterAwakening: 0
   fighterUltimateLevel: 0
   LevelGrowth:
-    AttackBp: 3035
-    DefenseBp: 3035
-    HealthBp: 3035
+    AttackBp: 2735
+    DefenseBp: 2735
+    HealthBp: 2735
   Classpower: 2761
   attack: 310
   defense: 120

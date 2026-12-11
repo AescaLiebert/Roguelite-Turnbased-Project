@@ -16,6 +16,7 @@ internal static partial class BattlePlaybackChecks
             fighter.BaseStats.Defense = 100; fighter.RuntimeReady = true;
             fighter.SourceId = "source." + i; fighter.PassiveId = "passive." + i;
             fighter.SeriesId = "series.kof"; fighter.CategoryId = 1001 + i;
+            fighter.TraitIds.Add("trait.series-kof");
             for (var tier = 1; tier < 6; tier++) fighter.UltimateTiers.Add(new UltimateTierDefinition { Tier = tier, Effect = fighter.UltimateTiers[0].Effect.Clone() });
             catalog.Add(fighter);
         }

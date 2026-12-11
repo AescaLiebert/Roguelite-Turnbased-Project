@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using FightingAllstar.Core.Content;
 
@@ -8,11 +7,8 @@ namespace FightingAllstar.Core.Run
     {
         public static bool HasEnemyRoster(DungeonProfile profile, IReadOnlyList<CharacterDefinition> catalog)
         {
-            var ids = new HashSet<string>(StringComparer.Ordinal);
-            if (catalog != null) foreach (var character in catalog)
-                if (character != null && character.RuntimeReady && character.BaseStats != null && profile.Accepts(character))
-                    ids.Add(character.Id);
-            return ids.Count >= 4;
+            return profile != null && catalog != null &&
+                RouteGenerator.CanBuildEnemyTeam(profile, RouteGenerator.EligibleCandidates(profile, catalog));
         }
 
         public static List<int> Phases(string seriesId, IReadOnlyList<CharacterDefinition> catalog)

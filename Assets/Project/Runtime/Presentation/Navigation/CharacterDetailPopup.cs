@@ -17,7 +17,9 @@ namespace FightingAllstar.Presentation.Navigation
             var overlay = panel.Q("hub-detail-overlay");
             if (overlay == null) return false;
             var previous = overlay.userData as VisualElement;
-            ScreenMotion.Remove(overlay, () => { if (panel.Q("hub-detail-overlay") == null && previous?.panel != null) previous.Focus(); }); return true;
+            overlay.RemoveFromHierarchy();
+            if (previous?.panel != null) previous.Focus();
+            return true;
         }
 
         private static VisualElement Open(VisualElement panel, string title, bool reference = false)
@@ -39,35 +41,37 @@ namespace FightingAllstar.Presentation.Navigation
             scroll.contentContainer.style.flexShrink = 0;
             scroll.contentContainer.style.minHeight = Length.Percent(100);
             dialog.Add(scroll);
-            overlay.Add(dialog); panel.Add(overlay); ScreenMotion.ShowModal(overlay, dialog);
+            overlay.Add(dialog); panel.Add(overlay);
             overlay.RegisterCallback<ClickEvent>(evt => { if (evt.target == overlay) Close(panel); evt.StopPropagation(); });
             overlay.Focus(); return scroll.contentContainer;
         }
 
-        public static void Stats(VisualElement panel, CharacterObject character)
+        public static void Stats(VisualElement panel, StatBlock stats)
         {
-            var body = Open(panel, "ADDITIONAL STATS");
-            var stats = PlayerInventoryService.Instance.GetCharacterStats(character);
+            var body = Open(panel, "SECONDARY STATS", true);
+            body.AddToClassList("hub-secondary-stats");
             var visibleStats = new[]
             {
                 StatId.Pierce, StatId.Resistance, StatId.Regeneration, StatId.CritChance, StatId.CritDamage,
                 StatId.CritResistance, StatId.CritDefense, StatId.Recovery, StatId.BlockChance, StatId.BlockPower,
-                StatId.LifeSteal, StatId.DamageOverTimeDealt, StatId.DamageDealt, StatId.AdditionalDamageDealt
+                StatId.LifeSteal, StatId.DamageOverTimeDealt, StatId.DamageDealt, StatId.AdditionalDamageDealt, StatId.ShieldEfficiency
             };
             foreach (var stat in visibleStats)
             {
+                if (stat == StatId.ShieldEfficiency && stats.ShieldEfficiencyBp == 0) continue;
                 var row = new VisualElement { name = "hub-detail-stat-" + stat }; row.AddToClassList("hub-detail-stat");
                 row.Add(new Label(StatName(stat)));
-                row.Add(new Label(stat >= StatId.Pierce ? (stats.Get(stat) / 100d).ToString("0.##") + "%" : stats.Get(stat).ToString("N0")));
+                var value = new Label((stats.Get(stat) / 100d).ToString("0.##") + "%");
+                value.AddToClassList("hub-stat-percent"); row.Add(value);
                 body.Add(row);
             }
         }
 
         public static string StatName(StatId stat) => CombatTextCatalog.StatName(stat);
 
-        public static void Card(VisualElement panel, CharacterObject character, int slot, int rank, int currentTier)
+        public static void Card(VisualElement panel, CharacterObject character, int slot, int rank, int currentTier, CharacterDefinition definition = null)
         {
-            var definition = CharacterObjectCatalogBuilder.CreateDefinition(character);
+            definition ??= CharacterObjectCatalogBuilder.CreateDefinition(character);
             var owner = new FighterState { Definition = definition, ConstellationTier = currentTier };
             var skill = definition.Skills.FirstOrDefault(s => s.Slot == slot);
             var title = slot == 0 ? character.Ultimate?.ultimateName : slot == 1 ? character.Skill1?.cardName : character.Skill2?.cardName;
@@ -110,9 +114,9 @@ namespace FightingAllstar.Presentation.Navigation
             inspect(Mathf.Clamp(rank, slot == 0 ? 0 : 1, slot == 0 ? 5 : 3));
         }
 
-        public static void Passive(VisualElement panel, CharacterObject character, int tier)
+        public static void Passive(VisualElement panel, CharacterObject character, int tier, CharacterDefinition definition = null)
         {
-            var owner = new FighterState { Definition = CharacterObjectCatalogBuilder.CreateDefinition(character), ConstellationTier = tier };
+            var owner = new FighterState { Definition = definition ?? CharacterObjectCatalogBuilder.CreateDefinition(character), ConstellationTier = tier };
             var details = CombatDetailFormatter.ExtractPassiveDetails(owner, character);
             var body = Open(panel, "PASSIVE", true);
             var preview = new VisualElement(); preview.AddToClassList("hub-reference-preview"); body.Add(preview);
@@ -125,7 +129,7 @@ namespace FightingAllstar.Presentation.Navigation
             if (!string.IsNullOrEmpty(details.Keywords)) copy.Add(Label(details.Keywords, "hub-tooltip-keywords", true));
         }
 
-        private static VisualElement CardFace(CharacterObject character, int slot, int rank, CharacterKitArtSO art)
+        internal static VisualElement CardFace(CharacterObject character, int slot, int rank, CharacterKitArtSO art)
         {
             var face = new VisualElement(); face.AddToClassList("hub-detail-card-face");
             var skill = slot == 1 ? character.Skill1 : character.Skill2;

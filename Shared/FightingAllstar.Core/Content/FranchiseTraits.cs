@@ -6,6 +6,24 @@ namespace FightingAllstar.Core.Content
 {
     public static class FranchiseTraits
     {
+        // A fighter's visual series can identify a particular release (e.g. KOF '96).
+        // Inventory stacks are shared across releases of the same franchise.
+        public static string MaterialSeriesId(IEnumerable<string> traitIds)
+        {
+            if (traitIds == null) return null;
+            foreach (var trait in traitIds)
+            {
+                switch (CanonicalId(trait))
+                {
+                    case "trait.kof": return "series.kof";
+                    case "trait.tekken": return "series.tekken";
+                    case "trait.soul-calibur": return "series.soulcalibur";
+                    case "trait.genshin-impact": return "series.genshin-impact";
+                }
+            }
+            return null;
+        }
+
         public static string FromSeriesId(string seriesId)
         {
             var id = seriesId?.Trim().ToLowerInvariant();
@@ -22,7 +40,8 @@ namespace FightingAllstar.Core.Content
         private static string CanonicalId(string traitId)
         {
             var id = traitId?.Trim().ToLowerInvariant();
-            return id == "trait.series-kof" ? "trait.kof" : id;
+            return id?.StartsWith("trait.series-", StringComparison.Ordinal) == true
+                ? "trait." + id.Substring("trait.series-".Length) : id;
         }
     }
 }

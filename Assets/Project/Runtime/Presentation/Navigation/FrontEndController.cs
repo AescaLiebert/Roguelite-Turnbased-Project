@@ -1,7 +1,7 @@
 using System.Linq;
 using System.Collections;
 using System.Collections.Generic;
-using FightingAllstar.Core.Economy;
+using FightingAllstar.Core.Run;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
@@ -16,7 +16,7 @@ namespace FightingAllstar.Presentation.Navigation
         [SerializeField, Tooltip("Banners offered by this screen, in display order. The default banner is included once.")]
         private List<SummonBannerConfigurationSO> availableBanners = new List<SummonBannerConfigurationSO>();
         private VisualElement _root, _banner;
-        private Label _wallet, _notice, _guarantee;
+        private Label _wallet, _notice;
         private bool _busy;
         private bool _uiInitialized;
         private int _summonPresentationVersion;
@@ -55,7 +55,7 @@ namespace FightingAllstar.Presentation.Navigation
             Debug.Log("Summon UI initialized; binding visible controls.", this);
             _wallet = QueryLabel("wallet", "economy-wallet");
             _notice = QueryLabel("notice", "economy-notice");
-            _guarantee = QueryLabel("guarantee", "economy-guarantee");
+
             _banner = _root.Q("banner-screen");
             BindIfPresent("battle", () => Navigate("Combat"));
             BindIfPresent("training", () => TrainingCharacterPicker.Show(_root));
@@ -64,7 +64,7 @@ namespace FightingAllstar.Presentation.Navigation
             BindFirst(new[] { "summon-one", "summon-single" }, () => Summon(1));
             BindIfPresent("summon-ten", () => Summon(10));
             BindIfPresent("details", ShowDetails);
-            BindIfPresent("selector", ShowSelectors);
+
             var banners = new[] { bannerConfiguration }.Concat(availableBanners ?? new List<SummonBannerConfigurationSO>())
                 .Where(b => b != null).Distinct().ToList();
             if (bannerConfiguration == null) bannerConfiguration = banners.FirstOrDefault();
@@ -75,7 +75,7 @@ namespace FightingAllstar.Presentation.Navigation
             }
             MainMenuView.Initialize(_root);
             CharacterInventoryView.Initialize(_root);
-            GachaBannerView.Initialize(_root);
+            GachaBannerView.Initialize(_root, OnMilestone);
             GachaBannerView.PopulateBanners(_root, banners, bannerConfiguration, SelectBanner);
             AccountHeaderView.Bind(_root, _root.Q("gacha-stage") == null ? (System.Action)null : () => Navigate("MainMenu"));
             Refresh();
@@ -149,7 +149,7 @@ namespace FightingAllstar.Presentation.Navigation
                     _wallet.style.fontSize = _wallet.text.Length > 10 ? 17 : 23;
                 }
             }
-            if (_guarantee != null) _guarantee.text = "Featured selector " + (inventory?.GuaranteeProgress ?? 0) + " / 300 · Selectors " + (inventory?.SelectorEntitlements ?? 0);
+
             GachaBannerView.Refresh(_root, bannerConfiguration);
         }
         private void Summon(int count)
@@ -158,9 +158,8 @@ namespace FightingAllstar.Presentation.Navigation
             Debug.Log("Summon button clicked: " + count, this);
             _busy = true;
             var keepBusy = false;
-            List<CharacterObject> committedCharacters = null;
             List<SummonDrawPresentation> committedDraws = null;
-            List<CharacterGrantOutcome> committedGrants = null;
+            List<FighterGrant> committedGrants = null;
             try
             {
                 var inventory = PlayerInventoryService.Instance;
@@ -177,10 +176,9 @@ namespace FightingAllstar.Presentation.Navigation
                     return;
                 }
                 // The purchase and rewards are already saved. Everything below only presents this receipt.
-                committedCharacters = draws;
                 committedGrants = grants;
-                committedDraws = draws.Select((character, index) => SummonDrawPresentation.FromGrant(character, grants[index])).ToList();
-                SetNotice("Summon rewards added. Spend fighter crests on the Constellation tab.");
+                committedDraws = grants.Select(SummonDrawPresentation.FromGrant).ToList();
+                SetNotice(null);
                 Debug.Log("Summon completed successfully: " + draws.Count + " fighter(s).", this);
                 Refresh();
                 keepBusy = true;
@@ -201,12 +199,11 @@ namespace FightingAllstar.Presentation.Navigation
                 _summonPresentationVersion++;
                 _summonSequence?.Dispose();
                 _summonSequence = null;
-                if (committedCharacters != null && isActiveAndEnabled)
+                if (committedGrants != null && isActiveAndEnabled)
                 {
                     // A presentation failure must still expose the committed rewards without another purchase.
                     if (committedDraws == null)
-                        committedDraws = committedCharacters.Select((character, index) =>
-                            SummonDrawPresentation.FromGrant(character, committedGrants[index])).ToList();
+                        committedDraws = committedGrants.Select(SummonDrawPresentation.FromGrant).ToList();
                     try
                     {
                         var version = ++_summonPresentationVersion;
@@ -242,7 +239,8 @@ namespace FightingAllstar.Presentation.Navigation
 
         private static string SummonReceiptText(SummonDrawPresentation draw)
         {
-            var reward = draw.IsNew ? "NEW" : draw.FragmentCount > 0 ? "MEMORY ×" + draw.FragmentCount :
+            var reward = draw.IsNew ? "NEW" : draw.Coins > 0 ? draw.Coins.ToString("N0") + " COINS" :
+                draw.EarnedCrest ? "CREST ×1" : draw.FragmentCount > 0 ? "MEMORY ×" + draw.FragmentCount :
                 draw.ConstellationTier >= 0 ? "MEMORY · C" + draw.ConstellationTier : "MEMORY";
             return draw.Character.FighterRarity + " " + draw.Character.FighterName + " · " + reward;
         }
@@ -272,71 +270,92 @@ namespace FightingAllstar.Presentation.Navigation
             if (_busy) return;
             var panel = _root.Q("details-panel");
             if (panel == null) return;
-            var opening = panel.style.display.value == DisplayStyle.None;
-            panel.style.display = opening ? DisplayStyle.Flex : DisplayStyle.None;
-            if (_root.Q("gacha-stage") != null)
-            {
-                if (opening) GachaBannerView.OpenDetails(_root, "RATES & DETAILS", "details");
-                else GachaBannerView.CloseDetails(_root);
-            }
-            if (!opening) return;
+            panel.style.display = DisplayStyle.Flex;
+            if (_root.Q("gacha-stage") != null) GachaBannerView.OpenDetails(_root, "RATES & DETAILS", "details");
             panel.Clear();
             if (bannerConfiguration == null || !bannerConfiguration.Validate(out _)) return;
             panel.Add(new Label("SSR " + FormatRate(bannerConfiguration.GetRarityRateBasisPoints(FighterRarity.SSR)) +
                 " · SR " + FormatRate(bannerConfiguration.GetRarityRateBasisPoints(FighterRarity.SR)) +
                 " · R " + FormatRate(bannerConfiguration.GetRarityRateBasisPoints(FighterRarity.R)) +
-                ". Independent draws; ten summons have no rarity guarantee.\n300 paid pulls earn an SSR selector."));
+                ". Each draw is independent. Pity rewards repeat every 300 pulls on this banner.\nExtra copies beyond the crest cap give Coins (R 500 / SR 1,500 / SSR 15,000)."));
             foreach (var pool in bannerConfiguration.RarityPools)
             {
                 panel.Add(new Label(pool.Rarity + " · " + FormatRate(bannerConfiguration.GetRarityRateBasisPoints(pool.Rarity))));
                 var grid = new VisualElement(); panel.Add(grid);
-                CharacterGridView.Populate(grid, pool.Characters, badge: c => c.RuntimeReady ? null : "DRAFT");
+                CharacterGridView.Populate(grid, pool.Characters, c => CharacterLookup.Show(_root, c), badge: c => c.RuntimeReady ? null : "DRAFT");
             }
         }
-        private void ShowSelectors()
+        private void OnMilestone(int threshold)
         {
             if (_busy) return;
+            if (threshold == BannerPity.Cycle) ShowSelectors();
+            else ClaimMilestone(threshold, null);
+        }
+
+        private void ShowSelectors()
+        {
             var inventory = PlayerInventoryService.Instance;
-            var panel = _root.Q("details-panel");
-            if (panel == null) return;
-            panel.Clear(); panel.style.display = DisplayStyle.Flex;
-            GachaBannerView.OpenDetails(_root, "FEATURED SELECTORS", "selector");
-            panel.Add(new Label("Choose an SSR using an earned selector."));
-            if (bannerConfiguration == null || !bannerConfiguration.Validate(out _)) return;
-            foreach (var pool in bannerConfiguration.RarityPools.Where(x => x.Rarity == FighterRarity.SSR))
+            var panel = _root.Q<ScrollView>("details-panel");
+            if (panel == null || inventory == null || bannerConfiguration == null || !bannerConfiguration.Validate(out _)) return;
+            panel.Clear();
+            panel.scrollOffset = Vector2.zero;
+            panel.style.display = DisplayStyle.Flex;
+            GachaBannerView.OpenDetails(_root, "PITY SSR", "selector");
+            var ready = inventory.GetPity(bannerConfiguration)?.Ready(BannerPity.Cycle) ?? 0;
+            panel.Add(new Label(ready > 0 ? "Choose one SSR from this banner." : "Choose one SSR at 300 pulls on this banner."));
+            var fighters = bannerConfiguration.RarityPools.Where(p => p.Rarity == FighterRarity.SSR)
+                .SelectMany(p => p.Characters).ToList();
+            var grid = new VisualElement();
+            panel.Add(grid);
+            System.Action<CharacterObject> choose = ready > 0 ? ClaimSelector : (System.Action<CharacterObject>)null;
+            CharacterGridView.Populate(grid, fighters, c => CharacterLookup.Show(_root, c,
+                confirm: choose == null ? null : () => choose(c), confirmText: "CLAIM THIS FIGHTER"));
+            for (int i = 0; i < fighters.Count; i++)
             {
-                var grid = new VisualElement(); panel.Add(grid);
-                CharacterGridView.Populate(grid, pool.Characters,
-                    ClaimSelector,
-                    _ => inventory != null && inventory.SelectorEntitlements > 0);
+                var card = grid[i];
+                bool owned = inventory.Snapshot.FindDefinition(fighters[i].DefinitionId) != null;
+                if (!owned)
+                {
+                    var shade = new VisualElement { pickingMode = PickingMode.Ignore };
+                    shade.AddToClassList("pity-unowned");
+                    card.Q("character-icon").Add(shade);
+                }
             }
         }
 
-        private void ClaimSelector(CharacterObject selected)
+        private void ClaimSelector(CharacterObject selected) => ClaimMilestone(BannerPity.Cycle, selected);
+
+        private void ClaimMilestone(int threshold, CharacterObject selected)
         {
-            if (_busy || selected == null) return;
+            if (_busy) return;
             var inventory = PlayerInventoryService.Instance;
             if (inventory == null) { SetNotice("Inventory is unavailable."); return; }
             _busy = true;
             List<SummonDrawPresentation> committed = null;
+            DungeonRewardReceipt items = null;
             try
             {
-                if (!inventory.TryClaimSelector(selected, out var grant, out var error))
-                { SetNotice(error); ReleaseSummonInput(); return; }
-                committed = new List<SummonDrawPresentation> { SummonDrawPresentation.FromGrant(selected, grant) };
-                SetNotice("Selector reward added to your collection."); Refresh();
-                GachaBannerView.CloseDetails(_root);
-                var details = _root.Q("details-panel");
-                if (details != null) details.style.display = DisplayStyle.None;
-                _summonOpener = _root.Q<Button>("selector");
+                if (!inventory.TryClaimPity(bannerConfiguration, threshold, selected, out var grant, out items, out var error))
+                {
+                    if (selected != null) GachaBannerView.CloseDetails(_root);
+                    SetNotice(error);
+                    ReleaseSummonInput();
+                    return;
+                }
+                if (grant != null) committed = new List<SummonDrawPresentation> { SummonDrawPresentation.FromGrant(grant) };
+                SetNotice(null);
+                Refresh();
+                if (selected != null) GachaBannerView.CloseDetails(_root);
+                _summonOpener = _root.Q<Button>(GachaBannerView.TileName(threshold));
                 _root.Q("gacha-stage")?.SetEnabled(false);
                 var version = ++_summonPresentationVersion;
                 if (_summonSequence == null) _summonSequence = new SummonSequenceView(_root);
-                _summonSequence.Play(committed, () =>
+                void Completed()
                 {
-                    if (!isActiveAndEnabled || version != _summonPresentationVersion) return;
-                    CompleteSummonPresentation();
-                });
+                    if (isActiveAndEnabled && version == _summonPresentationVersion) CompleteSummonPresentation();
+                }
+                if (items != null) _summonSequence.PlayItems(items, Completed);
+                else _summonSequence.Play(committed, Completed);
             }
             catch (System.Exception error)
             {
@@ -344,7 +363,7 @@ namespace FightingAllstar.Presentation.Navigation
                 _summonPresentationVersion++;
                 _summonSequence?.Dispose(); _summonSequence = null;
                 if (committed != null) ShowSummonReceipt(committed);
-                else SetNotice("Selector claim could not be displayed. Check your collection before retrying.");
+                else SetNotice(items != null ? "Pity materials added to your inventory." : "Check your collection before retrying.");
                 ReleaseSummonInput();
             }
         }

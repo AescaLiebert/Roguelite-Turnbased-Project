@@ -1,0 +1,3010 @@
+{
+  "SchemaVersion": 1,
+  "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+  "ContentVersion": "scriptable-object-cards-v1",
+  "ModelVersion": "local-mlagent-v2",
+  "EvalEpoch": "selfplay-v2",
+  "EvaluatedAtUnixSeconds": 1796818850,
+  "Results": [
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.mai95",
+        "fighter.yuri98",
+        "fighter.ryo94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Mai Shiranui 95 Core",
+      "Wins": 21,
+      "Losses": 32,
+      "Draws": 2,
+      "EloRating": 1469,
+      "AvgRemainingHpBp": 2030,
+      "AvgWinTurnsX10": 73,
+      "CleanWinCount": 7,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 55
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.mai95",
+        "fighter.benimaru99",
+        "fighter.athena94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Mai Shiranui 95 Core",
+      "Wins": 20,
+      "Losses": 28,
+      "Draws": 2,
+      "EloRating": 1472,
+      "AvgRemainingHpBp": 2668,
+      "AvgWinTurnsX10": 61,
+      "CleanWinCount": 12,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 50
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.yuri98",
+        "fighter.benimaru99",
+        "fighter.kyo94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Yuri Sakazaki 98 Core",
+      "Wins": 19,
+      "Losses": 29,
+      "Draws": 0,
+      "EloRating": 1465,
+      "AvgRemainingHpBp": 2595,
+      "AvgWinTurnsX10": 85,
+      "CleanWinCount": 12,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 48
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.mai95",
+        "fighter.goro94",
+        "fighter.ryo94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Mai Shiranui 95 Core",
+      "Wins": 20,
+      "Losses": 28,
+      "Draws": 2,
+      "EloRating": 1487,
+      "AvgRemainingHpBp": 2152,
+      "AvgWinTurnsX10": 101,
+      "CleanWinCount": 7,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 50
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.kyo98",
+        "fighter.mai95",
+        "fighter.yuri98"
+      ],
+      "DisplayArchetype": "Top-Rarity · Robert Garcia 94 / Kusanagi Kyo 98",
+      "Wins": 23,
+      "Losses": 27,
+      "Draws": 0,
+      "EloRating": 1470,
+      "AvgRemainingHpBp": 3169,
+      "AvgWinTurnsX10": 62,
+      "CleanWinCount": 20,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 50
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.kyo98",
+        "fighter.mai95",
+        "fighter.athena94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Kusanagi Kyo 98 Core",
+      "Wins": 20,
+      "Losses": 24,
+      "Draws": 3,
+      "EloRating": 1480,
+      "AvgRemainingHpBp": 2551,
+      "AvgWinTurnsX10": 88,
+      "CleanWinCount": 11,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 47
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.mai95",
+        "fighter.terry96",
+        "fighter.yuri98"
+      ],
+      "DisplayArchetype": "Top-Rarity · Robert Garcia 94 / Mai Shiranui 95",
+      "Wins": 22,
+      "Losses": 26,
+      "Draws": 0,
+      "EloRating": 1493,
+      "AvgRemainingHpBp": 3529,
+      "AvgWinTurnsX10": 82,
+      "CleanWinCount": 19,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 48
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.mai95",
+        "fighter.terry96",
+        "fighter.athena94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Mai Shiranui 95 Core",
+      "Wins": 22,
+      "Losses": 26,
+      "Draws": 2,
+      "EloRating": 1487,
+      "AvgRemainingHpBp": 3339,
+      "AvgWinTurnsX10": 91,
+      "CleanWinCount": 16,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 50
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.mai95",
+        "fighter.terry96",
+        "fighter.clark94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Mai Shiranui 95 Core",
+      "Wins": 26,
+      "Losses": 28,
+      "Draws": 0,
+      "EloRating": 1457,
+      "AvgRemainingHpBp": 3066,
+      "AvgWinTurnsX10": 79,
+      "CleanWinCount": 18,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 54
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.kyo98",
+        "fighter.mai95",
+        "fighter.king94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Kusanagi Kyo 98 Core",
+      "Wins": 24,
+      "Losses": 27,
+      "Draws": 0,
+      "EloRating": 1482,
+      "AvgRemainingHpBp": 3106,
+      "AvgWinTurnsX10": 74,
+      "CleanWinCount": 17,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 51
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.kyo98",
+        "fighter.mai95",
+        "fighter.joe96"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Kusanagi Kyo 98 Core",
+      "Wins": 21,
+      "Losses": 26,
+      "Draws": 1,
+      "EloRating": 1472,
+      "AvgRemainingHpBp": 2860,
+      "AvgWinTurnsX10": 72,
+      "CleanWinCount": 12,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 48
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.kyo98",
+        "fighter.terry96",
+        "fighter.king94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Kusanagi Kyo 98 Core",
+      "Wins": 19,
+      "Losses": 26,
+      "Draws": 4,
+      "EloRating": 1469,
+      "AvgRemainingHpBp": 2819,
+      "AvgWinTurnsX10": 89,
+      "CleanWinCount": 15,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 49
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.kyo98",
+        "fighter.terry96",
+        "fighter.brian94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Kusanagi Kyo 98 Core",
+      "Wins": 24,
+      "Losses": 26,
+      "Draws": 4,
+      "EloRating": 1496,
+      "AvgRemainingHpBp": 3160,
+      "AvgWinTurnsX10": 97,
+      "CleanWinCount": 18,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 54
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.kyo98",
+        "fighter.kyo94",
+        "fighter.yuri98"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Kusanagi Kyo 98 Core",
+      "Wins": 24,
+      "Losses": 27,
+      "Draws": 1,
+      "EloRating": 1478,
+      "AvgRemainingHpBp": 2490,
+      "AvgWinTurnsX10": 82,
+      "CleanWinCount": 12,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 52
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.mai95",
+        "fighter.benimaru99",
+        "fighter.brian94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Mai Shiranui 95 Core",
+      "Wins": 22,
+      "Losses": 27,
+      "Draws": 2,
+      "EloRating": 1481,
+      "AvgRemainingHpBp": 3166,
+      "AvgWinTurnsX10": 80,
+      "CleanWinCount": 13,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 51
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.mai95",
+        "fighter.benimaru99",
+        "fighter.kyo98"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Mai Shiranui 95 Core",
+      "Wins": 22,
+      "Losses": 25,
+      "Draws": 2,
+      "EloRating": 1471,
+      "AvgRemainingHpBp": 3175,
+      "AvgWinTurnsX10": 82,
+      "CleanWinCount": 13,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 49
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.mai95",
+        "fighter.benimaru99",
+        "fighter.terry96"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Mai Shiranui 95 Core",
+      "Wins": 26,
+      "Losses": 25,
+      "Draws": 2,
+      "EloRating": 1519,
+      "AvgRemainingHpBp": 3491,
+      "AvgWinTurnsX10": 80,
+      "CleanWinCount": 18,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 53
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.mai95",
+        "fighter.heavyd94",
+        "fighter.yuri98"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Mai Shiranui 95 Core",
+      "Wins": 23,
+      "Losses": 26,
+      "Draws": 0,
+      "EloRating": 1472,
+      "AvgRemainingHpBp": 2865,
+      "AvgWinTurnsX10": 80,
+      "CleanWinCount": 11,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 49
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.benimaru99",
+        "fighter.heavyd94",
+        "fighter.yuri98"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Benimaru 99 Core",
+      "Wins": 21,
+      "Losses": 25,
+      "Draws": 1,
+      "EloRating": 1471,
+      "AvgRemainingHpBp": 3023,
+      "AvgWinTurnsX10": 81,
+      "CleanWinCount": 15,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 47
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.terry96",
+        "fighter.heavyd94",
+        "fighter.yuri98"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Terry Bogard 96 Core",
+      "Wins": 21,
+      "Losses": 26,
+      "Draws": 4,
+      "EloRating": 1473,
+      "AvgRemainingHpBp": 2836,
+      "AvgWinTurnsX10": 84,
+      "CleanWinCount": 13,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 51
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.terry96",
+        "fighter.kyo94",
+        "fighter.yuri98"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Terry Bogard 96 Core",
+      "Wins": 21,
+      "Losses": 26,
+      "Draws": 5,
+      "EloRating": 1482,
+      "AvgRemainingHpBp": 2669,
+      "AvgWinTurnsX10": 109,
+      "CleanWinCount": 11,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 52
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.kyo98",
+        "fighter.mai95",
+        "fighter.terry96",
+        "fighter.yuri98"
+      ],
+      "DisplayArchetype": "Kusanagi Kyo 98 · Mai Shiranui 95 Core",
+      "Wins": 21,
+      "Losses": 24,
+      "Draws": 3,
+      "EloRating": 1483,
+      "AvgRemainingHpBp": 3233,
+      "AvgWinTurnsX10": 94,
+      "CleanWinCount": 16,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 48
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.lucky94",
+        "fighter.robert94",
+        "fighter.kyo98",
+        "fighter.yuri98"
+      ],
+      "DisplayArchetype": "Lucky 94 · Robert Garcia 94 Challenger",
+      "Wins": 22,
+      "Losses": 24,
+      "Draws": 1,
+      "EloRating": 1480,
+      "AvgRemainingHpBp": 3042,
+      "AvgWinTurnsX10": 81,
+      "CleanWinCount": 13,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 47
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.choi94",
+        "fighter.shingo97",
+        "fighter.andy94",
+        "fighter.chang94"
+      ],
+      "DisplayArchetype": "Choi Bouge 94 · Ibuki Shingo 97 Core",
+      "Wins": 20,
+      "Losses": 23,
+      "Draws": 3,
+      "EloRating": 1479,
+      "AvgRemainingHpBp": 2561,
+      "AvgWinTurnsX10": 109,
+      "CleanWinCount": 10,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 46
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.heavyd94",
+        "fighter.king94",
+        "fighter.chin94",
+        "fighter.joe96"
+      ],
+      "DisplayArchetype": "Heavy D! 94 · King 94 Core",
+      "Wins": 20,
+      "Losses": 23,
+      "Draws": 3,
+      "EloRating": 1475,
+      "AvgRemainingHpBp": 3046,
+      "AvgWinTurnsX10": 103,
+      "CleanWinCount": 12,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 46
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.kyo98",
+        "fighter.yuri98",
+        "fighter.athena94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Kusanagi Kyo 98 Core",
+      "Wins": 24,
+      "Losses": 25,
+      "Draws": 2,
+      "EloRating": 1485,
+      "AvgRemainingHpBp": 3052,
+      "AvgWinTurnsX10": 79,
+      "CleanWinCount": 15,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 51
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.kyo98",
+        "fighter.yuri98",
+        "fighter.king94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Kusanagi Kyo 98 Core",
+      "Wins": 23,
+      "Losses": 29,
+      "Draws": 0,
+      "EloRating": 1477,
+      "AvgRemainingHpBp": 2754,
+      "AvgWinTurnsX10": 68,
+      "CleanWinCount": 17,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 52
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.andy94",
+        "fighter.mai95",
+        "fighter.benimaru99",
+        "fighter.athena94"
+      ],
+      "DisplayArchetype": "Andy Bogard 94 · Mai Shiranui 95 Core",
+      "Wins": 21,
+      "Losses": 24,
+      "Draws": 1,
+      "EloRating": 1471,
+      "AvgRemainingHpBp": 3306,
+      "AvgWinTurnsX10": 84,
+      "CleanWinCount": 14,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 46
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.kyo98",
+        "fighter.mai95",
+        "fighter.yuri98",
+        "fighter.king94"
+      ],
+      "DisplayArchetype": "Kusanagi Kyo 98 · Mai Shiranui 95 Core",
+      "Wins": 23,
+      "Losses": 25,
+      "Draws": 0,
+      "EloRating": 1474,
+      "AvgRemainingHpBp": 2867,
+      "AvgWinTurnsX10": 83,
+      "CleanWinCount": 16,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 48
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.kyo98",
+        "fighter.mai95",
+        "fighter.yuri98",
+        "fighter.brian94"
+      ],
+      "DisplayArchetype": "Kusanagi Kyo 98 · Mai Shiranui 95 Core",
+      "Wins": 21,
+      "Losses": 23,
+      "Draws": 3,
+      "EloRating": 1474,
+      "AvgRemainingHpBp": 2544,
+      "AvgWinTurnsX10": 98,
+      "CleanWinCount": 11,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 47
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.kyo98",
+        "fighter.yuri98",
+        "fighter.benimaru99"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Kusanagi Kyo 98 Core",
+      "Wins": 25,
+      "Losses": 26,
+      "Draws": 2,
+      "EloRating": 1493,
+      "AvgRemainingHpBp": 3183,
+      "AvgWinTurnsX10": 87,
+      "CleanWinCount": 14,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 53
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.kyo98",
+        "fighter.yuri98",
+        "fighter.terry96"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Kusanagi Kyo 98 Core",
+      "Wins": 27,
+      "Losses": 22,
+      "Draws": 3,
+      "EloRating": 1558,
+      "AvgRemainingHpBp": 3631,
+      "AvgWinTurnsX10": 86,
+      "CleanWinCount": 19,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 52
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.mai95",
+        "fighter.yuri98",
+        "fighter.terry96"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Mai Shiranui 95 Core",
+      "Wins": 28,
+      "Losses": 25,
+      "Draws": 1,
+      "EloRating": 1519,
+      "AvgRemainingHpBp": 3531,
+      "AvgWinTurnsX10": 81,
+      "CleanWinCount": 17,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 54
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.mai95",
+        "fighter.goro94",
+        "fighter.athena94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Mai Shiranui 95 Core",
+      "Wins": 21,
+      "Losses": 24,
+      "Draws": 1,
+      "EloRating": 1467,
+      "AvgRemainingHpBp": 3733,
+      "AvgWinTurnsX10": 81,
+      "CleanWinCount": 18,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 46
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.mai95",
+        "fighter.yuri98",
+        "fighter.joe94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Mai Shiranui 95 Core",
+      "Wins": 27,
+      "Losses": 27,
+      "Draws": 0,
+      "EloRating": 1481,
+      "AvgRemainingHpBp": 3423,
+      "AvgWinTurnsX10": 60,
+      "CleanWinCount": 18,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 54
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.andy94",
+        "fighter.mai95",
+        "fighter.benimaru99",
+        "fighter.brian94"
+      ],
+      "DisplayArchetype": "Andy Bogard 94 · Mai Shiranui 95 Core",
+      "Wins": 21,
+      "Losses": 24,
+      "Draws": 1,
+      "EloRating": 1467,
+      "AvgRemainingHpBp": 3167,
+      "AvgWinTurnsX10": 98,
+      "CleanWinCount": 16,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 46
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.mai95",
+        "fighter.yuri98",
+        "fighter.benimaru94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Mai Shiranui 95 Core",
+      "Wins": 34,
+      "Losses": 20,
+      "Draws": 0,
+      "EloRating": 1576,
+      "AvgRemainingHpBp": 3479,
+      "AvgWinTurnsX10": 71,
+      "CleanWinCount": 22,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 54
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.andy94",
+        "fighter.mai95",
+        "fighter.benimaru99",
+        "fighter.terry96"
+      ],
+      "DisplayArchetype": "Andy Bogard 94 · Mai Shiranui 95 Core",
+      "Wins": 25,
+      "Losses": 27,
+      "Draws": 0,
+      "EloRating": 1485,
+      "AvgRemainingHpBp": 3246,
+      "AvgWinTurnsX10": 98,
+      "CleanWinCount": 15,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 52
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.mai95",
+        "fighter.yuri98",
+        "fighter.heavyd94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Mai Shiranui 95 Core",
+      "Wins": 37,
+      "Losses": 15,
+      "Draws": 0,
+      "EloRating": 1697,
+      "AvgRemainingHpBp": 4325,
+      "AvgWinTurnsX10": 68,
+      "CleanWinCount": 24,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 52
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.mai95",
+        "fighter.yuri98",
+        "fighter.shingo97"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Mai Shiranui 95 Core",
+      "Wins": 27,
+      "Losses": 27,
+      "Draws": 0,
+      "EloRating": 1485,
+      "AvgRemainingHpBp": 3117,
+      "AvgWinTurnsX10": 78,
+      "CleanWinCount": 18,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 54
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.kyo98",
+        "fighter.terry96",
+        "fighter.benimaru99"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Kusanagi Kyo 98 Core",
+      "Wins": 26,
+      "Losses": 28,
+      "Draws": 0,
+      "EloRating": 1478,
+      "AvgRemainingHpBp": 3313,
+      "AvgWinTurnsX10": 96,
+      "CleanWinCount": 19,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 54
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.kyo98",
+        "fighter.terry96",
+        "fighter.yuri94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Kusanagi Kyo 98 Core",
+      "Wins": 26,
+      "Losses": 26,
+      "Draws": 1,
+      "EloRating": 1511,
+      "AvgRemainingHpBp": 3476,
+      "AvgWinTurnsX10": 84,
+      "CleanWinCount": 19,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 53
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.mai95",
+        "fighter.yuri98",
+        "fighter.andy94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Mai Shiranui 95 Core",
+      "Wins": 28,
+      "Losses": 25,
+      "Draws": 0,
+      "EloRating": 1530,
+      "AvgRemainingHpBp": 3442,
+      "AvgWinTurnsX10": 74,
+      "CleanWinCount": 19,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 53
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.mai95",
+        "fighter.yuri98",
+        "fighter.lucky94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Mai Shiranui 95 Core",
+      "Wins": 23,
+      "Losses": 30,
+      "Draws": 0,
+      "EloRating": 1473,
+      "AvgRemainingHpBp": 2631,
+      "AvgWinTurnsX10": 68,
+      "CleanWinCount": 16,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 53
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.kyo98",
+        "fighter.terry96",
+        "fighter.choi94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Kusanagi Kyo 98 Core",
+      "Wins": 29,
+      "Losses": 22,
+      "Draws": 1,
+      "EloRating": 1548,
+      "AvgRemainingHpBp": 3581,
+      "AvgWinTurnsX10": 94,
+      "CleanWinCount": 22,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 52
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.kyo98",
+        "fighter.terry96",
+        "fighter.kensou94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Kusanagi Kyo 98 Core",
+      "Wins": 32,
+      "Losses": 20,
+      "Draws": 1,
+      "EloRating": 1591,
+      "AvgRemainingHpBp": 4065,
+      "AvgWinTurnsX10": 99,
+      "CleanWinCount": 20,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 53
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.kyo98",
+        "fighter.terry96",
+        "fighter.joe94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Kusanagi Kyo 98 Core",
+      "Wins": 38,
+      "Losses": 15,
+      "Draws": 0,
+      "EloRating": 1678,
+      "AvgRemainingHpBp": 5209,
+      "AvgWinTurnsX10": 79,
+      "CleanWinCount": 29,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 53
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.kyo98",
+        "fighter.terry96",
+        "fighter.chin94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Kusanagi Kyo 98 Core",
+      "Wins": 26,
+      "Losses": 26,
+      "Draws": 1,
+      "EloRating": 1488,
+      "AvgRemainingHpBp": 3204,
+      "AvgWinTurnsX10": 95,
+      "CleanWinCount": 17,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 53
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.andy94",
+        "fighter.mai95",
+        "fighter.benimaru99",
+        "fighter.ralf94"
+      ],
+      "DisplayArchetype": "Andy Bogard 94 · Mai Shiranui 95 Core",
+      "Wins": 26,
+      "Losses": 26,
+      "Draws": 1,
+      "EloRating": 1494,
+      "AvgRemainingHpBp": 3219,
+      "AvgWinTurnsX10": 82,
+      "CleanWinCount": 15,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 53
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.kyo98",
+        "fighter.terry96",
+        "fighter.ralf94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Kusanagi Kyo 98 Core",
+      "Wins": 32,
+      "Losses": 20,
+      "Draws": 1,
+      "EloRating": 1601,
+      "AvgRemainingHpBp": 4840,
+      "AvgWinTurnsX10": 78,
+      "CleanWinCount": 29,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 53
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.kyo98",
+        "fighter.terry96",
+        "fighter.chang94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Kusanagi Kyo 98 Core",
+      "Wins": 29,
+      "Losses": 22,
+      "Draws": 2,
+      "EloRating": 1572,
+      "AvgRemainingHpBp": 3677,
+      "AvgWinTurnsX10": 97,
+      "CleanWinCount": 23,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 53
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.kyo98",
+        "fighter.terry96",
+        "fighter.benimaru94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Kusanagi Kyo 98 Core",
+      "Wins": 25,
+      "Losses": 27,
+      "Draws": 1,
+      "EloRating": 1517,
+      "AvgRemainingHpBp": 2814,
+      "AvgWinTurnsX10": 95,
+      "CleanWinCount": 18,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 53
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.kyo98",
+        "fighter.terry96",
+        "fighter.goro94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Kusanagi Kyo 98 Core",
+      "Wins": 28,
+      "Losses": 22,
+      "Draws": 2,
+      "EloRating": 1548,
+      "AvgRemainingHpBp": 3254,
+      "AvgWinTurnsX10": 108,
+      "CleanWinCount": 16,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 52
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.mai95",
+        "fighter.terry96",
+        "fighter.joe96"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Mai Shiranui 95 Core",
+      "Wins": 24,
+      "Losses": 25,
+      "Draws": 2,
+      "EloRating": 1479,
+      "AvgRemainingHpBp": 3577,
+      "AvgWinTurnsX10": 90,
+      "CleanWinCount": 16,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 51
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.mai95",
+        "fighter.terry96",
+        "fighter.brian94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Mai Shiranui 95 Core",
+      "Wins": 27,
+      "Losses": 24,
+      "Draws": 1,
+      "EloRating": 1518,
+      "AvgRemainingHpBp": 3894,
+      "AvgWinTurnsX10": 82,
+      "CleanWinCount": 20,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 52
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.kyo98",
+        "fighter.terry96",
+        "fighter.mai95"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Kusanagi Kyo 98 Core",
+      "Wins": 28,
+      "Losses": 25,
+      "Draws": 0,
+      "EloRating": 1525,
+      "AvgRemainingHpBp": 3077,
+      "AvgWinTurnsX10": 105,
+      "CleanWinCount": 18,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 53
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.kyo98",
+        "fighter.terry96",
+        "fighter.heavyd94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Kusanagi Kyo 98 Core",
+      "Wins": 31,
+      "Losses": 20,
+      "Draws": 1,
+      "EloRating": 1644,
+      "AvgRemainingHpBp": 4163,
+      "AvgWinTurnsX10": 92,
+      "CleanWinCount": 23,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 52
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.mai95",
+        "fighter.terry96",
+        "fighter.kyo98"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Mai Shiranui 95 Core",
+      "Wins": 22,
+      "Losses": 26,
+      "Draws": 0,
+      "EloRating": 1482,
+      "AvgRemainingHpBp": 3325,
+      "AvgWinTurnsX10": 83,
+      "CleanWinCount": 16,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 48
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.mai95",
+        "fighter.terry96",
+        "fighter.benimaru99"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Mai Shiranui 95 Core",
+      "Wins": 28,
+      "Losses": 22,
+      "Draws": 2,
+      "EloRating": 1557,
+      "AvgRemainingHpBp": 3894,
+      "AvgWinTurnsX10": 95,
+      "CleanWinCount": 21,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 52
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.kyo98",
+        "fighter.terry96",
+        "fighter.shingo97"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Kusanagi Kyo 98 Core",
+      "Wins": 26,
+      "Losses": 23,
+      "Draws": 3,
+      "EloRating": 1556,
+      "AvgRemainingHpBp": 3696,
+      "AvgWinTurnsX10": 88,
+      "CleanWinCount": 20,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 52
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.kyo98",
+        "fighter.terry96",
+        "fighter.kyo94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Kusanagi Kyo 98 Core",
+      "Wins": 28,
+      "Losses": 23,
+      "Draws": 2,
+      "EloRating": 1564,
+      "AvgRemainingHpBp": 3610,
+      "AvgWinTurnsX10": 84,
+      "CleanWinCount": 17,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 53
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.mai95",
+        "fighter.yuri98",
+        "fighter.benimaru99"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Mai Shiranui 95 Core",
+      "Wins": 29,
+      "Losses": 23,
+      "Draws": 1,
+      "EloRating": 1549,
+      "AvgRemainingHpBp": 3430,
+      "AvgWinTurnsX10": 85,
+      "CleanWinCount": 15,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 53
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.mai95",
+        "fighter.terry96",
+        "fighter.yuri94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Mai Shiranui 95 Core",
+      "Wins": 25,
+      "Losses": 23,
+      "Draws": 1,
+      "EloRating": 1543,
+      "AvgRemainingHpBp": 3798,
+      "AvgWinTurnsX10": 86,
+      "CleanWinCount": 20,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 49
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.kyo98",
+        "fighter.terry96",
+        "fighter.mai94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Kusanagi Kyo 98 Core",
+      "Wins": 25,
+      "Losses": 23,
+      "Draws": 4,
+      "EloRating": 1546,
+      "AvgRemainingHpBp": 3509,
+      "AvgWinTurnsX10": 92,
+      "CleanWinCount": 19,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 52
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.kyo98",
+        "fighter.terry96",
+        "fighter.andy94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Kusanagi Kyo 98 Core",
+      "Wins": 28,
+      "Losses": 24,
+      "Draws": 1,
+      "EloRating": 1537,
+      "AvgRemainingHpBp": 3975,
+      "AvgWinTurnsX10": 97,
+      "CleanWinCount": 25,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 53
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.mai95",
+        "fighter.terry96",
+        "fighter.choi94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Mai Shiranui 95 Core",
+      "Wins": 28,
+      "Losses": 23,
+      "Draws": 1,
+      "EloRating": 1542,
+      "AvgRemainingHpBp": 4271,
+      "AvgWinTurnsX10": 80,
+      "CleanWinCount": 23,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 52
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.mai95",
+        "fighter.terry96",
+        "fighter.kensou94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Mai Shiranui 95 Core",
+      "Wins": 23,
+      "Losses": 27,
+      "Draws": 4,
+      "EloRating": 1479,
+      "AvgRemainingHpBp": 3164,
+      "AvgWinTurnsX10": 88,
+      "CleanWinCount": 15,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 54
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.kyo98",
+        "fighter.terry96",
+        "fighter.lucky94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Kusanagi Kyo 98 Core",
+      "Wins": 34,
+      "Losses": 17,
+      "Draws": 1,
+      "EloRating": 1675,
+      "AvgRemainingHpBp": 4582,
+      "AvgWinTurnsX10": 92,
+      "CleanWinCount": 25,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 52
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.kyo98",
+        "fighter.terry96",
+        "fighter.ryo94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Kusanagi Kyo 98 Core",
+      "Wins": 24,
+      "Losses": 27,
+      "Draws": 3,
+      "EloRating": 1488,
+      "AvgRemainingHpBp": 3488,
+      "AvgWinTurnsX10": 89,
+      "CleanWinCount": 18,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 54
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.mai95",
+        "fighter.terry96",
+        "fighter.joe94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Mai Shiranui 95 Core",
+      "Wins": 31,
+      "Losses": 18,
+      "Draws": 2,
+      "EloRating": 1649,
+      "AvgRemainingHpBp": 4859,
+      "AvgWinTurnsX10": 81,
+      "CleanWinCount": 26,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 51
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.mai95",
+        "fighter.terry96",
+        "fighter.chin94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Mai Shiranui 95 Core",
+      "Wins": 29,
+      "Losses": 23,
+      "Draws": 1,
+      "EloRating": 1547,
+      "AvgRemainingHpBp": 4265,
+      "AvgWinTurnsX10": 90,
+      "CleanWinCount": 22,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 53
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.kyo98",
+        "fighter.terry96",
+        "fighter.athena94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Kusanagi Kyo 98 Core",
+      "Wins": 39,
+      "Losses": 8,
+      "Draws": 2,
+      "EloRating": 1752,
+      "AvgRemainingHpBp": 5269,
+      "AvgWinTurnsX10": 104,
+      "CleanWinCount": 22,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 49
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.mai95",
+        "fighter.terry96",
+        "fighter.ralf94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Mai Shiranui 95 Core",
+      "Wins": 27,
+      "Losses": 26,
+      "Draws": 0,
+      "EloRating": 1536,
+      "AvgRemainingHpBp": 3831,
+      "AvgWinTurnsX10": 75,
+      "CleanWinCount": 22,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 53
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.mai95",
+        "fighter.terry96",
+        "fighter.chang94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Mai Shiranui 95 Core",
+      "Wins": 26,
+      "Losses": 25,
+      "Draws": 2,
+      "EloRating": 1529,
+      "AvgRemainingHpBp": 3097,
+      "AvgWinTurnsX10": 86,
+      "CleanWinCount": 14,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 53
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.andy94",
+        "fighter.mai95",
+        "fighter.benimaru99",
+        "fighter.goro94"
+      ],
+      "DisplayArchetype": "Andy Bogard 94 · Mai Shiranui 95 Core",
+      "Wins": 31,
+      "Losses": 23,
+      "Draws": 1,
+      "EloRating": 1582,
+      "AvgRemainingHpBp": 3734,
+      "AvgWinTurnsX10": 111,
+      "CleanWinCount": 17,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 55
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.mai95",
+        "fighter.yuri98",
+        "fighter.ralf94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Mai Shiranui 95 Core",
+      "Wins": 29,
+      "Losses": 23,
+      "Draws": 0,
+      "EloRating": 1570,
+      "AvgRemainingHpBp": 3685,
+      "AvgWinTurnsX10": 68,
+      "CleanWinCount": 18,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 52
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.mai95",
+        "fighter.terry96",
+        "fighter.benimaru94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Mai Shiranui 95 Core",
+      "Wins": 27,
+      "Losses": 26,
+      "Draws": 1,
+      "EloRating": 1507,
+      "AvgRemainingHpBp": 3517,
+      "AvgWinTurnsX10": 83,
+      "CleanWinCount": 22,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 54
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.mai95",
+        "fighter.terry96",
+        "fighter.goro94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Mai Shiranui 95 Core",
+      "Wins": 24,
+      "Losses": 27,
+      "Draws": 2,
+      "EloRating": 1520,
+      "AvgRemainingHpBp": 3210,
+      "AvgWinTurnsX10": 83,
+      "CleanWinCount": 16,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 53
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.andy94",
+        "fighter.mai95",
+        "fighter.benimaru99",
+        "fighter.heavyd94"
+      ],
+      "DisplayArchetype": "Andy Bogard 94 · Mai Shiranui 95 Core",
+      "Wins": 34,
+      "Losses": 18,
+      "Draws": 2,
+      "EloRating": 1635,
+      "AvgRemainingHpBp": 4074,
+      "AvgWinTurnsX10": 102,
+      "CleanWinCount": 19,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 54
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.mai95",
+        "fighter.terry96",
+        "fighter.heavyd94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Mai Shiranui 95 Core",
+      "Wins": 35,
+      "Losses": 17,
+      "Draws": 0,
+      "EloRating": 1677,
+      "AvgRemainingHpBp": 5057,
+      "AvgWinTurnsX10": 85,
+      "CleanWinCount": 27,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 52
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.mai95",
+        "fighter.terry96",
+        "fighter.shingo97"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Mai Shiranui 95 Core",
+      "Wins": 28,
+      "Losses": 25,
+      "Draws": 0,
+      "EloRating": 1531,
+      "AvgRemainingHpBp": 3804,
+      "AvgWinTurnsX10": 95,
+      "CleanWinCount": 21,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 53
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.andy94",
+        "fighter.mai95",
+        "fighter.benimaru99",
+        "fighter.clark94"
+      ],
+      "DisplayArchetype": "Andy Bogard 94 · Mai Shiranui 95 Core",
+      "Wins": 21,
+      "Losses": 26,
+      "Draws": 0,
+      "EloRating": 1465,
+      "AvgRemainingHpBp": 3041,
+      "AvgWinTurnsX10": 89,
+      "CleanWinCount": 12,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 47
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.andy94",
+        "fighter.mai95",
+        "fighter.benimaru99",
+        "fighter.king94"
+      ],
+      "DisplayArchetype": "Andy Bogard 94 · Mai Shiranui 95 Core",
+      "Wins": 34,
+      "Losses": 18,
+      "Draws": 2,
+      "EloRating": 1635,
+      "AvgRemainingHpBp": 4181,
+      "AvgWinTurnsX10": 96,
+      "CleanWinCount": 23,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 54
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.mai95",
+        "fighter.terry96",
+        "fighter.king94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Mai Shiranui 95 Core",
+      "Wins": 36,
+      "Losses": 15,
+      "Draws": 1,
+      "EloRating": 1669,
+      "AvgRemainingHpBp": 5127,
+      "AvgWinTurnsX10": 79,
+      "CleanWinCount": 29,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 52
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.mai95",
+        "fighter.terry96",
+        "fighter.kyo94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Mai Shiranui 95 Core",
+      "Wins": 33,
+      "Losses": 17,
+      "Draws": 0,
+      "EloRating": 1701,
+      "AvgRemainingHpBp": 4249,
+      "AvgWinTurnsX10": 85,
+      "CleanWinCount": 22,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 50
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.andy94",
+        "fighter.mai95",
+        "fighter.benimaru99",
+        "fighter.shingo97"
+      ],
+      "DisplayArchetype": "Andy Bogard 94 · Mai Shiranui 95 Core",
+      "Wins": 28,
+      "Losses": 22,
+      "Draws": 1,
+      "EloRating": 1544,
+      "AvgRemainingHpBp": 3664,
+      "AvgWinTurnsX10": 110,
+      "CleanWinCount": 15,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 51
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.mai95",
+        "fighter.terry96",
+        "fighter.mai94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Mai Shiranui 95 Core",
+      "Wins": 36,
+      "Losses": 20,
+      "Draws": 1,
+      "EloRating": 1609,
+      "AvgRemainingHpBp": 4557,
+      "AvgWinTurnsX10": 88,
+      "CleanWinCount": 28,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 57
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.mai95",
+        "fighter.terry96",
+        "fighter.andy94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Mai Shiranui 95 Core",
+      "Wins": 33,
+      "Losses": 16,
+      "Draws": 1,
+      "EloRating": 1659,
+      "AvgRemainingHpBp": 4623,
+      "AvgWinTurnsX10": 86,
+      "CleanWinCount": 24,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 50
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.andy94",
+        "fighter.mai95",
+        "fighter.benimaru99",
+        "fighter.mai94"
+      ],
+      "DisplayArchetype": "Andy Bogard 94 · Mai Shiranui 95 Core",
+      "Wins": 27,
+      "Losses": 19,
+      "Draws": 4,
+      "EloRating": 1601,
+      "AvgRemainingHpBp": 3699,
+      "AvgWinTurnsX10": 93,
+      "CleanWinCount": 14,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 50
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.andy94",
+        "fighter.mai95",
+        "fighter.benimaru99",
+        "fighter.lucky94"
+      ],
+      "DisplayArchetype": "Andy Bogard 94 · Mai Shiranui 95 Core",
+      "Wins": 25,
+      "Losses": 23,
+      "Draws": 5,
+      "EloRating": 1510,
+      "AvgRemainingHpBp": 2752,
+      "AvgWinTurnsX10": 116,
+      "CleanWinCount": 7,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 53
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.mai95",
+        "fighter.terry96",
+        "fighter.lucky94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Mai Shiranui 95 Core",
+      "Wins": 33,
+      "Losses": 21,
+      "Draws": 2,
+      "EloRating": 1610,
+      "AvgRemainingHpBp": 4227,
+      "AvgWinTurnsX10": 92,
+      "CleanWinCount": 24,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 56
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.mai95",
+        "fighter.terry96",
+        "fighter.ryo94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Mai Shiranui 95 Core",
+      "Wins": 34,
+      "Losses": 9,
+      "Draws": 4,
+      "EloRating": 1769,
+      "AvgRemainingHpBp": 5861,
+      "AvgWinTurnsX10": 83,
+      "CleanWinCount": 28,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 47
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.andy94",
+        "fighter.mai95",
+        "fighter.benimaru99",
+        "fighter.kensou94"
+      ],
+      "DisplayArchetype": "Andy Bogard 94 · Mai Shiranui 95 Core",
+      "Wins": 26,
+      "Losses": 23,
+      "Draws": 5,
+      "EloRating": 1515,
+      "AvgRemainingHpBp": 3772,
+      "AvgWinTurnsX10": 93,
+      "CleanWinCount": 14,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 54
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.andy94",
+        "fighter.mai95",
+        "fighter.benimaru99",
+        "fighter.ryo94"
+      ],
+      "DisplayArchetype": "Andy Bogard 94 · Mai Shiranui 95 Core",
+      "Wins": 24,
+      "Losses": 22,
+      "Draws": 6,
+      "EloRating": 1537,
+      "AvgRemainingHpBp": 3576,
+      "AvgWinTurnsX10": 103,
+      "CleanWinCount": 15,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 52
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.mai95",
+        "fighter.yuri98",
+        "fighter.brian94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Mai Shiranui 95 Core",
+      "Wins": 42,
+      "Losses": 10,
+      "Draws": 0,
+      "EloRating": 1771,
+      "AvgRemainingHpBp": 4895,
+      "AvgWinTurnsX10": 75,
+      "CleanWinCount": 29,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 52
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.andy94",
+        "fighter.mai95",
+        "fighter.benimaru99",
+        "fighter.joe94"
+      ],
+      "DisplayArchetype": "Andy Bogard 94 · Mai Shiranui 95 Core",
+      "Wins": 24,
+      "Losses": 27,
+      "Draws": 0,
+      "EloRating": 1472,
+      "AvgRemainingHpBp": 3600,
+      "AvgWinTurnsX10": 91,
+      "CleanWinCount": 17,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 51
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.andy94",
+        "fighter.mai95",
+        "fighter.benimaru99",
+        "fighter.chin94"
+      ],
+      "DisplayArchetype": "Andy Bogard 94 · Mai Shiranui 95 Core",
+      "Wins": 28,
+      "Losses": 24,
+      "Draws": 1,
+      "EloRating": 1516,
+      "AvgRemainingHpBp": 4252,
+      "AvgWinTurnsX10": 90,
+      "CleanWinCount": 13,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 53
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.kyo98",
+        "fighter.yuri98",
+        "fighter.yuri94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Kusanagi Kyo 98 Core",
+      "Wins": 26,
+      "Losses": 28,
+      "Draws": 0,
+      "EloRating": 1493,
+      "AvgRemainingHpBp": 3127,
+      "AvgWinTurnsX10": 76,
+      "CleanWinCount": 16,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 54
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.mai95",
+        "fighter.yuri98",
+        "fighter.joe96"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Mai Shiranui 95 Core",
+      "Wins": 33,
+      "Losses": 20,
+      "Draws": 0,
+      "EloRating": 1605,
+      "AvgRemainingHpBp": 4158,
+      "AvgWinTurnsX10": 78,
+      "CleanWinCount": 22,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 53
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.mai95",
+        "fighter.yuri98",
+        "fighter.mai94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Mai Shiranui 95 Core",
+      "Wins": 40,
+      "Losses": 12,
+      "Draws": 1,
+      "EloRating": 1753,
+      "AvgRemainingHpBp": 5463,
+      "AvgWinTurnsX10": 70,
+      "CleanWinCount": 33,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 53
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.kyo98",
+        "fighter.yuri98",
+        "fighter.kensou94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Kusanagi Kyo 98 Core",
+      "Wins": 30,
+      "Losses": 22,
+      "Draws": 2,
+      "EloRating": 1597,
+      "AvgRemainingHpBp": 3371,
+      "AvgWinTurnsX10": 82,
+      "CleanWinCount": 16,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 54
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.kyo98",
+        "fighter.yuri98",
+        "fighter.joe94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Kusanagi Kyo 98 Core",
+      "Wins": 34,
+      "Losses": 19,
+      "Draws": 0,
+      "EloRating": 1648,
+      "AvgRemainingHpBp": 4148,
+      "AvgWinTurnsX10": 68,
+      "CleanWinCount": 25,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 53
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.kyo98",
+        "fighter.terry96",
+        "fighter.yuri98"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Kusanagi Kyo 98 Core",
+      "Wins": 38,
+      "Losses": 9,
+      "Draws": 1,
+      "EloRating": 1757,
+      "AvgRemainingHpBp": 4960,
+      "AvgWinTurnsX10": 99,
+      "CleanWinCount": 23,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 48
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.andy94",
+        "fighter.mai95",
+        "fighter.benimaru99",
+        "fighter.joe96"
+      ],
+      "DisplayArchetype": "Andy Bogard 94 · Mai Shiranui 95 Core",
+      "Wins": 28,
+      "Losses": 23,
+      "Draws": 2,
+      "EloRating": 1554,
+      "AvgRemainingHpBp": 3592,
+      "AvgWinTurnsX10": 106,
+      "CleanWinCount": 16,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 53
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.kyo98",
+        "fighter.yuri98",
+        "fighter.choi94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Kusanagi Kyo 98 Core",
+      "Wins": 36,
+      "Losses": 16,
+      "Draws": 1,
+      "EloRating": 1716,
+      "AvgRemainingHpBp": 4055,
+      "AvgWinTurnsX10": 86,
+      "CleanWinCount": 22,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 53
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.kyo98",
+        "fighter.yuri98",
+        "fighter.chin94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Kusanagi Kyo 98 Core",
+      "Wins": 32,
+      "Losses": 22,
+      "Draws": 0,
+      "EloRating": 1575,
+      "AvgRemainingHpBp": 3771,
+      "AvgWinTurnsX10": 76,
+      "CleanWinCount": 17,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 54
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.kyo98",
+        "fighter.yuri98",
+        "fighter.ralf94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Kusanagi Kyo 98 Core",
+      "Wins": 35,
+      "Losses": 19,
+      "Draws": 0,
+      "EloRating": 1584,
+      "AvgRemainingHpBp": 4181,
+      "AvgWinTurnsX10": 74,
+      "CleanWinCount": 25,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 54
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.kyo98",
+        "fighter.yuri98",
+        "fighter.chang94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Kusanagi Kyo 98 Core",
+      "Wins": 34,
+      "Losses": 17,
+      "Draws": 1,
+      "EloRating": 1700,
+      "AvgRemainingHpBp": 3686,
+      "AvgWinTurnsX10": 86,
+      "CleanWinCount": 19,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 52
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.andy94",
+        "fighter.mai95",
+        "fighter.benimaru99",
+        "fighter.choi94"
+      ],
+      "DisplayArchetype": "Andy Bogard 94 · Mai Shiranui 95 Core",
+      "Wins": 30,
+      "Losses": 22,
+      "Draws": 2,
+      "EloRating": 1572,
+      "AvgRemainingHpBp": 3371,
+      "AvgWinTurnsX10": 97,
+      "CleanWinCount": 13,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 54
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.benimaru99",
+        "fighter.terry96",
+        "fighter.ryo94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Benimaru 99 Core",
+      "Wins": 36,
+      "Losses": 17,
+      "Draws": 4,
+      "EloRating": 1597,
+      "AvgRemainingHpBp": 4587,
+      "AvgWinTurnsX10": 104,
+      "CleanWinCount": 25,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 57
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.benimaru99",
+        "fighter.terry96",
+        "fighter.athena94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Benimaru 99 Core",
+      "Wins": 25,
+      "Losses": 28,
+      "Draws": 2,
+      "EloRating": 1544,
+      "AvgRemainingHpBp": 3261,
+      "AvgWinTurnsX10": 98,
+      "CleanWinCount": 19,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 55
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.benimaru99",
+        "fighter.terry96",
+        "fighter.clark94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Benimaru 99 Core",
+      "Wins": 42,
+      "Losses": 12,
+      "Draws": 3,
+      "EloRating": 1737,
+      "AvgRemainingHpBp": 5412,
+      "AvgWinTurnsX10": 84,
+      "CleanWinCount": 33,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 57
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.kyo98",
+        "fighter.yuri98",
+        "fighter.joe96"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Kusanagi Kyo 98 Core",
+      "Wins": 32,
+      "Losses": 21,
+      "Draws": 0,
+      "EloRating": 1594,
+      "AvgRemainingHpBp": 3552,
+      "AvgWinTurnsX10": 89,
+      "CleanWinCount": 16,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 53
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.kyo98",
+        "fighter.yuri98",
+        "fighter.benimaru94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Kusanagi Kyo 98 Core",
+      "Wins": 24,
+      "Losses": 29,
+      "Draws": 1,
+      "EloRating": 1490,
+      "AvgRemainingHpBp": 3013,
+      "AvgWinTurnsX10": 72,
+      "CleanWinCount": 19,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 54
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.benimaru99",
+        "fighter.terry96",
+        "fighter.yuri98"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Benimaru 99 Core",
+      "Wins": 38,
+      "Losses": 19,
+      "Draws": 0,
+      "EloRating": 1632,
+      "AvgRemainingHpBp": 4861,
+      "AvgWinTurnsX10": 102,
+      "CleanWinCount": 29,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 57
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.benimaru99",
+        "fighter.terry96",
+        "fighter.king94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Benimaru 99 Core",
+      "Wins": 36,
+      "Losses": 19,
+      "Draws": 0,
+      "EloRating": 1667,
+      "AvgRemainingHpBp": 3979,
+      "AvgWinTurnsX10": 99,
+      "CleanWinCount": 20,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 55
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.kyo98",
+        "fighter.yuri98",
+        "fighter.goro94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Kusanagi Kyo 98 Core",
+      "Wins": 32,
+      "Losses": 23,
+      "Draws": 0,
+      "EloRating": 1619,
+      "AvgRemainingHpBp": 3210,
+      "AvgWinTurnsX10": 84,
+      "CleanWinCount": 19,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 55
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.kyo98",
+        "fighter.yuri98",
+        "fighter.mai95"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Kusanagi Kyo 98 Core",
+      "Wins": 33,
+      "Losses": 20,
+      "Draws": 0,
+      "EloRating": 1639,
+      "AvgRemainingHpBp": 3179,
+      "AvgWinTurnsX10": 92,
+      "CleanWinCount": 18,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 53
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.benimaru99",
+        "fighter.terry96",
+        "fighter.joe96"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Benimaru 99 Core",
+      "Wins": 32,
+      "Losses": 22,
+      "Draws": 2,
+      "EloRating": 1628,
+      "AvgRemainingHpBp": 4422,
+      "AvgWinTurnsX10": 113,
+      "CleanWinCount": 24,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 56
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.benimaru99",
+        "fighter.terry96",
+        "fighter.brian94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Benimaru 99 Core",
+      "Wins": 35,
+      "Losses": 18,
+      "Draws": 2,
+      "EloRating": 1665,
+      "AvgRemainingHpBp": 4367,
+      "AvgWinTurnsX10": 111,
+      "CleanWinCount": 26,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 55
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.kyo98",
+        "fighter.yuri98",
+        "fighter.heavyd94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Kusanagi Kyo 98 Core",
+      "Wins": 36,
+      "Losses": 16,
+      "Draws": 1,
+      "EloRating": 1714,
+      "AvgRemainingHpBp": 3966,
+      "AvgWinTurnsX10": 92,
+      "CleanWinCount": 23,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 53
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.kyo98",
+        "fighter.yuri98",
+        "fighter.shingo97"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Kusanagi Kyo 98 Core",
+      "Wins": 26,
+      "Losses": 28,
+      "Draws": 1,
+      "EloRating": 1473,
+      "AvgRemainingHpBp": 2673,
+      "AvgWinTurnsX10": 84,
+      "CleanWinCount": 13,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 55
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.benimaru99",
+        "fighter.terry96",
+        "fighter.kyo98"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Benimaru 99 Core",
+      "Wins": 32,
+      "Losses": 23,
+      "Draws": 1,
+      "EloRating": 1580,
+      "AvgRemainingHpBp": 4235,
+      "AvgWinTurnsX10": 96,
+      "CleanWinCount": 25,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 56
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.benimaru99",
+        "fighter.terry96",
+        "fighter.yuri94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Benimaru 99 Core",
+      "Wins": 34,
+      "Losses": 19,
+      "Draws": 2,
+      "EloRating": 1642,
+      "AvgRemainingHpBp": 4532,
+      "AvgWinTurnsX10": 95,
+      "CleanWinCount": 25,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 55
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.mai95",
+        "fighter.yuri98",
+        "fighter.kyo98"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Mai Shiranui 95 Core",
+      "Wins": 29,
+      "Losses": 25,
+      "Draws": 0,
+      "EloRating": 1523,
+      "AvgRemainingHpBp": 3643,
+      "AvgWinTurnsX10": 66,
+      "CleanWinCount": 15,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 54
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.kyo98",
+        "fighter.yuri98",
+        "fighter.kyo94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Kusanagi Kyo 98 Core",
+      "Wins": 38,
+      "Losses": 16,
+      "Draws": 0,
+      "EloRating": 1719,
+      "AvgRemainingHpBp": 4168,
+      "AvgWinTurnsX10": 90,
+      "CleanWinCount": 25,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 54
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.benimaru99",
+        "fighter.terry96",
+        "fighter.choi94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Benimaru 99 Core",
+      "Wins": 45,
+      "Losses": 9,
+      "Draws": 2,
+      "EloRating": 1755,
+      "AvgRemainingHpBp": 5869,
+      "AvgWinTurnsX10": 100,
+      "CleanWinCount": 33,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 56
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.benimaru99",
+        "fighter.terry96",
+        "fighter.kensou94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Benimaru 99 Core",
+      "Wins": 26,
+      "Losses": 24,
+      "Draws": 5,
+      "EloRating": 1585,
+      "AvgRemainingHpBp": 3954,
+      "AvgWinTurnsX10": 92,
+      "CleanWinCount": 20,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 55
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.kyo98",
+        "fighter.yuri98",
+        "fighter.clark94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Kusanagi Kyo 98 Core",
+      "Wins": 34,
+      "Losses": 21,
+      "Draws": 0,
+      "EloRating": 1677,
+      "AvgRemainingHpBp": 4084,
+      "AvgWinTurnsX10": 71,
+      "CleanWinCount": 26,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 55
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.kyo98",
+        "fighter.yuri98",
+        "fighter.mai94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Kusanagi Kyo 98 Core",
+      "Wins": 31,
+      "Losses": 22,
+      "Draws": 2,
+      "EloRating": 1613,
+      "AvgRemainingHpBp": 3918,
+      "AvgWinTurnsX10": 69,
+      "CleanWinCount": 24,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 55
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.benimaru99",
+        "fighter.terry96",
+        "fighter.joe94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Benimaru 99 Core",
+      "Wins": 30,
+      "Losses": 24,
+      "Draws": 1,
+      "EloRating": 1591,
+      "AvgRemainingHpBp": 4284,
+      "AvgWinTurnsX10": 91,
+      "CleanWinCount": 27,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 55
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.benimaru99",
+        "fighter.terry96",
+        "fighter.chin94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Benimaru 99 Core",
+      "Wins": 49,
+      "Losses": 9,
+      "Draws": 0,
+      "EloRating": 1829,
+      "AvgRemainingHpBp": 6895,
+      "AvgWinTurnsX10": 101,
+      "CleanWinCount": 36,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 58
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.kyo98",
+        "fighter.terry96",
+        "fighter.clark94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Kusanagi Kyo 98 Core",
+      "Wins": 33,
+      "Losses": 21,
+      "Draws": 0,
+      "EloRating": 1665,
+      "AvgRemainingHpBp": 4164,
+      "AvgWinTurnsX10": 75,
+      "CleanWinCount": 23,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 54
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.mai95",
+        "fighter.yuri98",
+        "fighter.athena94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Mai Shiranui 95 Core",
+      "Wins": 37,
+      "Losses": 16,
+      "Draws": 0,
+      "EloRating": 1698,
+      "AvgRemainingHpBp": 4743,
+      "AvgWinTurnsX10": 68,
+      "CleanWinCount": 25,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 53
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.benimaru99",
+        "fighter.terry96",
+        "fighter.ralf94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Benimaru 99 Core",
+      "Wins": 46,
+      "Losses": 8,
+      "Draws": 2,
+      "EloRating": 1856,
+      "AvgRemainingHpBp": 6418,
+      "AvgWinTurnsX10": 83,
+      "CleanWinCount": 40,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 56
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.benimaru99",
+        "fighter.terry96",
+        "fighter.chang94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Benimaru 99 Core",
+      "Wins": 33,
+      "Losses": 22,
+      "Draws": 2,
+      "EloRating": 1651,
+      "AvgRemainingHpBp": 4437,
+      "AvgWinTurnsX10": 92,
+      "CleanWinCount": 25,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 57
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.mai95",
+        "fighter.yuri98",
+        "fighter.king94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Mai Shiranui 95 Core",
+      "Wins": 34,
+      "Losses": 19,
+      "Draws": 0,
+      "EloRating": 1620,
+      "AvgRemainingHpBp": 3921,
+      "AvgWinTurnsX10": 71,
+      "CleanWinCount": 22,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 53
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.mai95",
+        "fighter.yuri98",
+        "fighter.chang94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Mai Shiranui 95 Core",
+      "Wins": 30,
+      "Losses": 24,
+      "Draws": 2,
+      "EloRating": 1603,
+      "AvgRemainingHpBp": 3541,
+      "AvgWinTurnsX10": 77,
+      "CleanWinCount": 20,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 56
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.benimaru99",
+        "fighter.terry96",
+        "fighter.benimaru94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Benimaru 99 Core",
+      "Wins": 35,
+      "Losses": 20,
+      "Draws": 0,
+      "EloRating": 1646,
+      "AvgRemainingHpBp": 4669,
+      "AvgWinTurnsX10": 97,
+      "CleanWinCount": 27,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 55
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.benimaru99",
+        "fighter.terry96",
+        "fighter.goro94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Benimaru 99 Core",
+      "Wins": 42,
+      "Losses": 12,
+      "Draws": 1,
+      "EloRating": 1754,
+      "AvgRemainingHpBp": 5796,
+      "AvgWinTurnsX10": 93,
+      "CleanWinCount": 40,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 55
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.mai95",
+        "fighter.yuri98",
+        "fighter.yuri94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Mai Shiranui 95 Core",
+      "Wins": 28,
+      "Losses": 26,
+      "Draws": 0,
+      "EloRating": 1553,
+      "AvgRemainingHpBp": 3458,
+      "AvgWinTurnsX10": 74,
+      "CleanWinCount": 21,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 54
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.mai95",
+        "fighter.yuri98",
+        "fighter.kyo94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Mai Shiranui 95 Core",
+      "Wins": 27,
+      "Losses": 24,
+      "Draws": 1,
+      "EloRating": 1554,
+      "AvgRemainingHpBp": 3276,
+      "AvgWinTurnsX10": 77,
+      "CleanWinCount": 14,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 52
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.benimaru99",
+        "fighter.terry96",
+        "fighter.mai95"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Benimaru 99 Core",
+      "Wins": 37,
+      "Losses": 18,
+      "Draws": 0,
+      "EloRating": 1743,
+      "AvgRemainingHpBp": 4709,
+      "AvgWinTurnsX10": 99,
+      "CleanWinCount": 26,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 55
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.benimaru99",
+        "fighter.terry96",
+        "fighter.heavyd94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Benimaru 99 Core",
+      "Wins": 49,
+      "Losses": 6,
+      "Draws": 0,
+      "EloRating": 1865,
+      "AvgRemainingHpBp": 6446,
+      "AvgWinTurnsX10": 102,
+      "CleanWinCount": 43,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 55
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.mai95",
+        "fighter.yuri98",
+        "fighter.choi94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Mai Shiranui 95 Core",
+      "Wins": 36,
+      "Losses": 13,
+      "Draws": 0,
+      "EloRating": 1707,
+      "AvgRemainingHpBp": 4623,
+      "AvgWinTurnsX10": 72,
+      "CleanWinCount": 25,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 49
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.mai95",
+        "fighter.yuri98",
+        "fighter.chin94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Mai Shiranui 95 Core",
+      "Wins": 25,
+      "Losses": 27,
+      "Draws": 0,
+      "EloRating": 1545,
+      "AvgRemainingHpBp": 3223,
+      "AvgWinTurnsX10": 80,
+      "CleanWinCount": 13,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 52
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.benimaru99",
+        "fighter.terry96",
+        "fighter.shingo97"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Benimaru 99 Core",
+      "Wins": 29,
+      "Losses": 13,
+      "Draws": 2,
+      "EloRating": 1724,
+      "AvgRemainingHpBp": 5128,
+      "AvgWinTurnsX10": 90,
+      "CleanWinCount": 24,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 44
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.benimaru99",
+        "fighter.terry96",
+        "fighter.kyo94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Benimaru 99 Core",
+      "Wins": 29,
+      "Losses": 8,
+      "Draws": 1,
+      "EloRating": 1730,
+      "AvgRemainingHpBp": 5697,
+      "AvgWinTurnsX10": 99,
+      "CleanWinCount": 23,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 38
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.mai95",
+        "fighter.yuri98",
+        "fighter.kensou94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Mai Shiranui 95 Core",
+      "Wins": 28,
+      "Losses": 12,
+      "Draws": 1,
+      "EloRating": 1703,
+      "AvgRemainingHpBp": 4556,
+      "AvgWinTurnsX10": 75,
+      "CleanWinCount": 18,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 41
+    },
+    {
+      "BucketKey": "meta:open-circuit:1:3:route:scriptable-object-cards-v1",
+      "Slots": [
+        "fighter.robert94",
+        "fighter.mai95",
+        "fighter.yuri98",
+        "fighter.goro94"
+      ],
+      "DisplayArchetype": "Robert Garcia 94 · Mai Shiranui 95 Core",
+      "Wins": 22,
+      "Losses": 13,
+      "Draws": 0,
+      "EloRating": 1589,
+      "AvgRemainingHpBp": 4533,
+      "AvgWinTurnsX10": 70,
+      "CleanWinCount": 17,
+      "IsManualTeam": false,
+      "ModelVersion": "local-mlagent-v2",
+      "TotalMatches": 35
+    }
+  ]
+}

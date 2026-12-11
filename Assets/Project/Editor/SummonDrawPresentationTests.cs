@@ -44,25 +44,25 @@ namespace FightingAllstar.EditorTools
         }
 
         [Test]
-        public void KnownConstellation_CrossingC5GrantsTokensOnlyOnLaterDuplicates()
+        public void KnownConstellation_CrossingC5GrantsCoinsOnlyOnLaterDuplicates()
         {
             var character = Fighter("fighter.c4");
             var tiers = new Dictionary<string, int> { [character.DefinitionId] = 4 };
             var receipt = SummonDrawPresentation.Classify(new[] { character, character, character }, tiers.Keys, tiers);
             CollectionAssert.AreEqual(new[] { 5, 5, 5 }, receipt.Select(draw => draw.ConstellationTier));
-            CollectionAssert.AreEqual(new[] { 0, 1, 1 }, receipt.Select(draw => draw.FragmentCount));
+            CollectionAssert.AreEqual(new[] { 0, 500, 500 }, receipt.Select(draw => draw.Coins));
             Assert.That(receipt.All(draw => draw.IsDuplicate));
             Assert.AreEqual(4, tiers[character.DefinitionId], "Presentation must not mutate its pre-purchase snapshot.");
         }
 
         [Test]
-        public void NewRepeatedFighter_UnlocksThenAdvancesC1ThroughC5BeforeTokens()
+        public void NewRepeatedFighter_UnlocksThenAdvancesC1ThroughC5BeforeCoins()
         {
             var character = Fighter("fighter.new");
             var receipt = SummonDrawPresentation.Classify(Enumerable.Repeat(character, 7).ToArray(), new string[0],
                 new Dictionary<string, int>());
             CollectionAssert.AreEqual(new[] { 0, 1, 2, 3, 4, 5, 5 }, receipt.Select(draw => draw.ConstellationTier));
-            CollectionAssert.AreEqual(new[] { 0, 0, 0, 0, 0, 0, 1 }, receipt.Select(draw => draw.FragmentCount));
+            CollectionAssert.AreEqual(new[] { 0, 0, 0, 0, 0, 0, 500 }, receipt.Select(draw => draw.Coins));
             Assert.IsTrue(receipt[0].IsNew);
             Assert.That(receipt.Skip(1).All(draw => draw.IsDuplicate));
         }
@@ -101,6 +101,7 @@ namespace FightingAllstar.EditorTools
         private CharacterObject Fighter(string definitionId)
         {
             var character = ScriptableObject.CreateInstance<CharacterObject>();
+            character.FighterRarity = FighterRarity.R;
             _fighters.Add(character);
             var serialized = new SerializedObject(character);
             serialized.FindProperty("definitionId").stringValue = definitionId;

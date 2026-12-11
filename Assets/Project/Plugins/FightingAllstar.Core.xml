@@ -652,7 +652,7 @@
         <member name="T:FightingAllstar.Core.Run.DungeonEnemyFactory">
             <summary>Starting balance values. Enemy equipment and levels are frozen with the route.</summary>
         </member>
-        <member name="M:FightingAllstar.Core.Run.DungeonEnemyFactory.RecommendedCombatClass(FightingAllstar.Core.Run.DungeonProfile,System.Collections.Generic.IReadOnlyList{FightingAllstar.Core.Content.CharacterDefinition},System.Int32)">
+        <member name="M:FightingAllstar.Core.Run.DungeonEnemyFactory.RecommendedCombatClass(FightingAllstar.Core.Run.DungeonProfile,System.Collections.Generic.IReadOnlyList{FightingAllstar.Core.Content.CharacterDefinition},System.Int32,FightingAllstar.Contracts.Meta.TeamMetaSnapshot,System.String)">
             <summary>Conservative recommendation across several deterministic route samples, including bosses.</summary>
         </member>
         <member name="T:FightingAllstar.Core.Run.DungeonDifficulty">

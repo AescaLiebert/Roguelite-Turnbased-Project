@@ -23,13 +23,20 @@ namespace FightingAllstar.Presentation.Navigation
             if (root.Q("character-inventory")?.userData is Binding binding) binding.Show();
         }
 
+        internal static void RefreshIfDirty(VisualElement panel)
+        {
+            if (panel?.userData is Binding binding) binding.RefreshIfDirty();
+        }
+
         private sealed class Binding
         {
             private readonly VisualElement _root, _panel, _grid, _home;
             private readonly TextField _search;
             private readonly DropdownField _rarity, _attribute, _sort;
             private readonly ScrollView _scroll;
-            private string _selectedId, _previousSection;
+            private string _previousSection;
+            private List<CharacterObject> _visible;
+            private bool _dirty;
             private bool _subscribed, _resetting, _open;
 
             public Binding(VisualElement root, VisualElement panel)
@@ -67,17 +74,17 @@ namespace FightingAllstar.Presentation.Navigation
                 var section = _root.Q<Label>("section-title");
                 _previousSection = section?.text;
                 if (section != null) section.text = "CHARACTERS";
-                ScreenMotion.Hide(_home);
+                if (_home != null) _home.style.display = DisplayStyle.None;
                 AccountHeaderView.OverrideBack(_root, this, Close, "Back to Home");
-                ScreenMotion.Show(_panel); Refresh(); _search.Focus();
+                _panel.style.display = DisplayStyle.Flex; Refresh(); _search.Focus();
             }
 
             private void Close()
             {
                 if (!_open) return;
                 _open = false; AccountHeaderView.ClearBackOverride(_root, this);
-                ScreenMotion.Hide(_panel);
-                ScreenMotion.Show(_home);
+                _panel.style.display = DisplayStyle.None;
+                if (_home != null) _home.style.display = DisplayStyle.Flex;
                 SetText(_root, "section-title", _previousSection ?? "HOME");
                 _root.Q<Button>("character-inventory-open")?.Focus();
             }
@@ -95,8 +102,12 @@ namespace FightingAllstar.Presentation.Navigation
             }
             private void Changed()
             {
-                if (_open) Refresh();
+                if (!_open) return;
+                if (_panel.style.display == DisplayStyle.None) _dirty = true;
+                else Refresh();
             }
+            public void RefreshIfDirty() { if (_dirty) Refresh(); }
+
             private void FilterChanged()
             {
                 if (_resetting) return;
@@ -112,6 +123,7 @@ namespace FightingAllstar.Presentation.Navigation
 
             private void Refresh()
             {
+                _dirty = false;
                 var inventory = PlayerInventoryService.Instance;
                 var owned = inventory?.GetOwnedDefinitions().Where(c => c != null).GroupBy(c => c.DefinitionId)
                     .Select(g => g.First()).ToList() ?? new List<CharacterObject>();
@@ -120,24 +132,23 @@ namespace FightingAllstar.Presentation.Navigation
                     (_rarity.index == 0 || c.FighterRarity.ToString() == _rarity.value) &&
                     (_attribute.index == 0 || c.FighterAttribute.ToString() == _attribute.value));
                 var ordered = _sort.index == 1 ? filtered.OrderBy(c => c.FighterName, StringComparer.OrdinalIgnoreCase) :
-                    _sort.index == 2 ? filtered.OrderByDescending(c => inventory.FindOwnedByDefinition(c.DefinitionId)?.level ?? 1) :
-                    _sort.index == 3 ? filtered.OrderByDescending(c => inventory.FindOwnedByDefinition(c.DefinitionId)?.constellationTier ?? 0) :
+                    _sort.index == 2 ? filtered.OrderByDescending(c => inventory.Snapshot.FindDefinition(c.DefinitionId)?.level ?? 1) :
+                    _sort.index == 3 ? filtered.OrderByDescending(c => inventory.Snapshot.FindDefinition(c.DefinitionId)?.constellationTier ?? 0) :
                     filtered.OrderByDescending(c => c.FighterRarity);
-                var visible = ordered.ThenBy(c => c.FighterName, StringComparer.OrdinalIgnoreCase).ThenBy(c => c.DefinitionId, StringComparer.Ordinal).ToList();
-                SetText(_panel, "inventory-count", visible.Count + " / " + owned.Count + " OWNED FIGHTERS");
-                CharacterGridView.Populate(_grid, visible, Select, badge: c =>
+                _visible = ordered.ThenBy(c => c.FighterName, StringComparer.OrdinalIgnoreCase).ThenBy(c => c.DefinitionId, StringComparer.Ordinal).ToList();
+                SetText(_panel, "inventory-count", _visible.Count + " / " + owned.Count + " OWNED FIGHTERS");
+                CharacterGridView.Populate(_grid, _visible, Select, badge: c =>
                 {
-                    var record = inventory.FindOwnedByDefinition(c.DefinitionId);
-                    return "Lv. " + (record?.level ?? 1) + " · C" + (record?.constellationTier ?? 0);
-                }, emptyMessage: owned.Count == 0 ? "Your collection is empty. Summon fighters to add them here." : "No owned fighters match these filters.");
+                    var record = inventory.Snapshot.FindDefinition(c.DefinitionId);
+                    return "Lv " + (record?.level ?? 1) + "\nC" + (record?.constellationTier ?? 0);
+                }, showNames: false, emptyMessage: owned.Count == 0 ? "Your collection is empty. Summon fighters to add them here." : "No owned fighters match these filters.");
 
             }
 
             private void Select(CharacterObject character)
             {
                 if (character == null) return;
-                _selectedId = character.DefinitionId;
-                CharacterHubView.Show(_root, character);
+                CharacterHubView.Show(_root, character, _visible);
             }
 
             private static void SetText(VisualElement root, string name, string value)

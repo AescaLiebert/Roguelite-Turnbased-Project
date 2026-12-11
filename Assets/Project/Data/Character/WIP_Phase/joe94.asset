@@ -25,13 +25,14 @@ MonoBehaviour:
   - trait.male
   passiveSourceDescription: Increases allies' Damage Dealt in PvP by 15%.
   passiveSourceType: 3
-  passiveRestriction: 1
+  passiveRestriction: 6
   passiveDefinition: {fileID: 11400000, guid: f338b077b599406bb1cd6055d252b186, type: 2}
   studioSchema: 1
   studioMetadataJson: '{"CategoryId":1115,"MainPhase":1,"SubPhase":2,"SchemaVersion":1,"RuntimeReady":true,"Id":"fighter.joe94","SourceId":"fighter.joe94","SourceRecord":0,"DisplayName":"Joe
-    Higashi 94","FamilyId":"family.joe","Role":"4th Slot Support (Sub)","SeriesId":"series.kof94","AttributeId":"attribute.red","RarityId":"rarity.r","TraitIds":["trait.fatal-fury","trait.series-kof","trait.male"],"BaseStats":{"Attack":250,"Defense":200,"MaxHealth":4500,"CombatClass":2750,"HasDerivedCombatClass":false,"CombatClassReferenceValue":0,"CombatClassFlatBonus":0,"ConstellationCombatClassBonus":0,"CombatClassReferenceScore":0,"CombatClassGrowthScore":0,"PierceBp":500,"ResistanceBp":0,"RegenerationBp":1000,"CritChanceBp":1500,"CritDamageBp":12000,"CritResistanceBp":0,"CritDefenseBp":3000,"RecoveryBp":13000,"BlockChanceBp":3000,"BlockPowerBp":2000,"LifeStealBp":300,"EvadeBp":0,"PerceptionBp":10000,"ControlBp":10000,"AvoidanceBp":10000,"ReflectDamageBp":0,"DamageOverTimeDealtBp":0,"DamageDealtBp":0,"AdditionalDamageDealtBp":0,"ShieldEfficiencyBp":0,"ElementalModifiers":[]},"StatGrowth":{"AttackBp":3035,"DefenseBp":3035,"HealthBp":3035,"CombatClassBp":0},"ArtifactLoadout":[],"Skills":[],"PassiveId":"fighter.joe94.passive.source","PassiveSource":{"SourceType":"SUB,
-    PVP-Only","Description":"Increases allies'' Damage Dealt in PvP by 15%.","Restriction":"All","Provenance":"CharacterObject","Wording":null},"Passive":null,"HolyRelicSource":null,"ReviewNotes":[],"SourceTraits":[],"SourceStats":[],"UltimateTiers":[],"HasUltimateCardSettings":true,"UltimateCategory":0,"UltimateTargetScope":1,"UltimateDamageAnimation":{"HitCount":1,"Range":0,"Reaction":4,"ReactionTiming":0,"ResolvedHitCount":1},"StatsProvenance":0}'
-  studioBundleHash: studio-bundle-v1:74d6b2f6c1a8900d8af5436ecdfb17f1c8a3696ec838bb0d59b1f3a8db3ba9f1
+    Higashi 94","FamilyId":"family.joe","Role":"4th Slot Support (Sub)","SeriesId":"series.kof94","AttributeId":"attribute.red","RarityId":"rarity.r","TraitIds":["trait.fatal-fury","trait.series-kof","trait.male"],"BaseStats":{"Attack":250,"Defense":200,"MaxHealth":4500,"CombatClass":2750,"HasDerivedCombatClass":false,"CombatClassReferenceValue":0,"CombatClassFlatBonus":0,"ConstellationCombatClassBonus":0,"CombatClassReferenceScore":0,"CombatClassGrowthScore":0,"PierceBp":500,"ResistanceBp":0,"RegenerationBp":1000,"CritChanceBp":1500,"CritDamageBp":12000,"CritResistanceBp":0,"CritDefenseBp":3000,"RecoveryBp":13000,"BlockChanceBp":3000,"BlockPowerBp":2000,"LifeStealBp":300,"EvadeBp":0,"PerceptionBp":10000,"ControlBp":10000,"AvoidanceBp":10000,"ReflectDamageBp":0,"DamageOverTimeDealtBp":0,"DamageDealtBp":0,"AdditionalDamageDealtBp":0,"ShieldEfficiencyBp":0,"ElementalModifiers":[]},"StatGrowth":{"AttackBp":2735,"DefenseBp":2735,"HealthBp":2735,"CombatClassBp":0},"ArtifactLoadout":[],"Skills":[],"PassiveId":"fighter.joe94.passive.source","PassiveSource":{"SourceType":"SUB,
+    PVP-Only","Description":"Increases allies'' Damage Dealt in PvP by 15%.","Restriction":"PVP","Provenance":"CharacterObject","Wording":{"Text":"<color=#fbbf24><b>[PVP
+    Only]</b></color> Increases allies'' Damage Dealt by <color=#fbbf24><b>15%</b></color>","AutoHighlight":false,"AutomaticKeywords":true,"KeywordNotes":"","Highlights":[]}},"Passive":null,"HolyRelicSource":null,"ReviewNotes":[],"SourceTraits":[],"SourceStats":[],"UltimateTiers":[],"HasUltimateCardSettings":true,"UltimateCategory":0,"UltimateTargetScope":1,"UltimateDamageAnimation":{"HitCount":1,"Range":0,"Reaction":4,"ReactionTiming":0,"ResolvedHitCount":1},"StatsProvenance":0}'
+  studioBundleHash: studio-bundle-v1:abac62b45a85d3913bbf5b52f36d3bd0cbee6b57f23ecdfa5cf02bd551f27ffa
   studioAuthoringJson: '{"SchemaVersion":5,"Id":"studio.native.634cdedd7aa2434c9e367f852e8bbbdb","Name":"Joe
     Higashi 94","SourceCharacterId":"fighter.joe94","LegacyCharacter":null,"AuthoredCharacter":null,"OwnsOpeningGauge":false,"ReplacedNativeReactionIds":[],"NativeReactionOrder":[],"CompatibilityReasons":{},"Parameters":[],"Rules":[],"Conditions":[],"Actions":[],"Modules":[],"Resources":[],"Statuses":[],"Policies":[],"AbilityVariants":[],"AbilityOverrides":[],"Description":{"SchemaVersion":1,"Id":"description.default","OwnerId":"studio.native.634cdedd7aa2434c9e367f852e8bbbdb","DefaultLocale":"en","Locales":[{"Locale":"en","ReviewState":"Draft","ReviewedTextHash":"","ReviewedGameplayHash":"","Blocks":[{"Id":"paragraph.main","Kind":0,"StyleId":"","Source":"Increases
     allies'' Damage Dealt in PvP by 15%.","MechanicIds":[],"HasFallback":true,"Branches":[],"DetachedSnippetOrigins":[]}]}],"Bindings":[]},"Presentation":{"Id":"presentation.default","ActorAssetGuid":null,"ActionClipGuid":null,"ReactionClipGuid":null,"DurationMilliseconds":1000}}'
@@ -63,9 +64,9 @@ MonoBehaviour:
   fighterAwakening: 0
   fighterUltimateLevel: 0
   LevelGrowth:
-    AttackBp: 3035
-    DefenseBp: 3035
-    HealthBp: 3035
+    AttackBp: 2735
+    DefenseBp: 2735
+    HealthBp: 2735
   Classpower: 2750
   attack: 250
   defense: 200

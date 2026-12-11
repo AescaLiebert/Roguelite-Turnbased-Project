@@ -137,16 +137,65 @@ public class CharacterSelectionManager : MonoBehaviour
         error = null;
         var slot = GetSlot(index);
         if (slot?.LoadOutPosition == null) { error = "Choose a valid formation position."; return false; }
-        if (character != null && (!character.RuntimeReady || PlayerInventoryService.Instance?.FindOwnedByDefinition(character.DefinitionId) == null))
+        if (character != null && !CanAssign(character, out error)) return false;
+        var formation = characterSlots.Select(s => s?.AssignedCharacter).ToList();
+        AssignWithSwap(formation, index, character);
+        if (!DungeonFlowContext.HasUniqueFormationCharacters(formation))
+        { error = TeamIdentityRules.FamilyConflictMessage; return false; }
+
+        ApplySelectedCharacters(formation);
+        return true;
+    }
+
+    public int ApplySuggestedFormation(IReadOnlyList<string> recommendedSlots, out string error)
+    {
+        error = null;
+        var inventory = PlayerInventoryService.Instance;
+        if (inventory == null || characterSlots == null) return 0;
+
+        var formation = characterSlots.Select(s => s?.AssignedCharacter).ToList();
+        var applied = 0;
+        for (var i = 0; i < formation.Count && i < recommendedSlots.Count; i++)
+        {
+            if (characterSlots[i]?.LoadOutPosition == null || string.IsNullOrEmpty(recommendedSlots[i])) continue;
+            var character = inventory.FindDefinition(recommendedSlots[i]);
+            if (character == null || !CanAssign(character, out _)) continue;
+            AssignWithSwap(formation, i, character);
+            applied++;
+        }
+        if (!DungeonFlowContext.HasUniqueFormationCharacters(formation))
+        { error = TeamIdentityRules.FamilyConflictMessage; return 0; }
+        if (applied > 0) ApplySelectedCharacters(formation);
+        return applied;
+    }
+
+    private static bool CanAssign(CharacterObject character, out string error)
+    {
+        error = null;
+        if (!character.RuntimeReady || PlayerInventoryService.Instance?.FindOwnedByDefinition(character.DefinitionId) == null)
         { error = "Choose an owned, battle-ready fighter."; return false; }
-        if (character != null && !DungeonFlowContext.IsCharacterEligible(DungeonFlowContext.ActiveProfile, character))
+        if (!DungeonFlowContext.IsCharacterEligible(DungeonFlowContext.ActiveProfile, character))
         { error = "This fighter does not meet the dungeon policy."; return false; }
         if (DungeonFlowContext.IsCharacterDefeated(character))
         { error = "This fighter is defeated and unavailable for this run."; return false; }
-        currentSelectedLoadOut = slot.LoadOutPosition;
-        if (character == null) ClearCurrentSelectedSlot();
-        else AssignCharacterToLoadOut(character);
         return true;
+    }
+
+    private static void AssignWithSwap(List<CharacterObject> formation, int targetIndex, CharacterObject character)
+    {
+        var sourceIndex = character == null ? -1 : formation.FindIndex(c => c != null && c.DefinitionId == character.DefinitionId);
+        if (sourceIndex >= 0 && sourceIndex != targetIndex) formation[sourceIndex] = formation[targetIndex];
+        formation[targetIndex] = character;
+    }
+
+    private void ApplySelectedCharacters(List<CharacterObject> formation)
+    {
+        var inventory = PlayerInventoryService.Instance;
+        if (inventory == null) return;
+        ApplyFormationToSlots(formation.Select(character => character == null ? string.Empty :
+            inventory.FindOwnedByDefinition(character.DefinitionId)?.instanceId).ToList(), inventory);
+        UpdateTotalTeamCC();
+        CloseInventory();
     }
 
     public void SwapFormationPositions(int first, int second)
@@ -267,14 +316,14 @@ public class CharacterSelectionManager : MonoBehaviour
         if (run == null && !candidateInstanceIds.Any(id => !string.IsNullOrEmpty(id)))
         {
             var eligible = definitions.Where(d => d != null && (profile == null || DungeonFlowContext.IsCharacterEligible(profile, d))).ToList();
-            var used = new HashSet<string>(StringComparer.Ordinal);
-            for (var i = 0; i < characterSlots.Count && i < eligible.Count; i++)
+            var used = new HashSet<(bool HasFamily, string Id)>();
+            var slot = 0;
+            foreach (var character in eligible)
             {
-                var owned = inventory.FindOwnedByDefinition(eligible[i].DefinitionId);
-                if (owned != null && used.Add(owned.instanceId))
-                {
-                    candidateInstanceIds[i] = owned.instanceId;
-                }
+                if (slot == characterSlots.Count) break;
+                var owned = inventory.FindOwnedByDefinition(character.DefinitionId);
+                if (owned != null && used.Add(TeamIdentityRules.Identity(character.DefinitionId, character.FamilyId)))
+                    candidateInstanceIds[slot++] = owned.instanceId;
             }
         }
 
@@ -310,6 +359,7 @@ public class CharacterSelectionManager : MonoBehaviour
     {
         if (characterSlots == null || formation == null || inventory == null) return;
         var definitions = inventory.GetOwnedDefinitions();
+        var identities = new HashSet<(bool HasFamily, string Id)>();
         for (var i = 0; i < characterSlots.Count; i++)
         {
             var slot = characterSlots[i];
@@ -317,6 +367,8 @@ public class CharacterSelectionManager : MonoBehaviour
             var ownedId = i < formation.Count ? formation[i] : string.Empty;
             var owned = string.IsNullOrEmpty(ownedId) ? null : inventory.FindOwnedByInstance(ownedId);
             var character = owned == null ? null : definitions.FirstOrDefault(item => item != null && item.DefinitionId == owned.definitionId);
+            if (character != null && !identities.Add(TeamIdentityRules.Identity(character.DefinitionId, character.FamilyId)))
+            { character = null; owned = null; }
             slot.AssignCharacter(character);
             slot.LoadOutPosition.DisplayCharacterInfo(character, owned);
         }
@@ -405,35 +457,11 @@ public class CharacterSelectionManager : MonoBehaviour
 
     public void AssignCharacterToLoadOut(CharacterObject character)
     {
-        if (DungeonFlowContext.IsCharacterDefeated(character)) return;
-        var inventory = PlayerInventoryService.Instance;
-        var targetIndex = characterSlots == null || currentSelectedLoadOut == null
-            ? -1
-            : characterSlots.FindIndex(slot => slot != null && slot.LoadOutPosition == currentSelectedLoadOut);
-        var owned = character == null || inventory == null ? null : inventory.FindOwnedByDefinition(character.DefinitionId);
-        if (targetIndex < 0 || owned == null)
+        if (!TryAssignToSlot(GetSlotIndex(currentSelectedLoadOut), character, out var error))
         {
-            Debug.LogWarning("Choose a formation position and an owned character before assigning.", this);
-            return;
+            if (totalCCText != null) totalCCText.text = error;
+            Debug.LogWarning(error, this);
         }
-
-        var formation = new List<string>(4);
-        for (var i = 0; i < 4; i++)
-        {
-            var assigned = characterSlots[i]?.AssignedCharacter;
-            var existing = assigned == null ? null : inventory.FindOwnedByDefinition(assigned.DefinitionId);
-            formation.Add(existing == null ? string.Empty : existing.instanceId);
-        }
-
-        var sourceIndex = formation.IndexOf(owned.instanceId);
-        var displaced = formation[targetIndex];
-        formation[targetIndex] = owned.instanceId;
-        if (sourceIndex >= 0 && sourceIndex != targetIndex)
-            formation[sourceIndex] = displaced;
-
-        ApplyFormationToSlots(formation, inventory);
-        UpdateTotalTeamCC();
-        CloseInventory();
     }
 
     public void SwapSlots(CharacterLoadOut slotA, CharacterLoadOut slotB)

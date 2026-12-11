@@ -456,6 +456,7 @@ namespace FightingAllstar.Core.Combat
             }
             var pendingDefeats = ResolveDamageHits(state, owner, targets, card, effect, rng, resolution);
             ResolveFinalImpact(state, owner, targets, card, effect, rng, resolution);
+            FinalizePendingDefeats(state, targets, pendingDefeats, card.Id, owner, card);
             EmitActionTiming(state, owner, card, CardEffectTiming.AfterDamage);
             ResolveDeferredHitEffects(resolution);
             foreach (var actionTarget in targets)
@@ -479,9 +480,7 @@ namespace FightingAllstar.Core.Combat
             ResolvePendingPassiveEffects(state, card.Id);
             ResolveCompletedActionOutputs(state, card.Id);
             ConsumeSourceStackLayers(state, owner, effect, card.Id);
-            foreach (var recipient in targets)
-                if (recipient.IsAlive && recipient.Health <= 0 && !pendingDefeats.Contains(recipient)) pendingDefeats.Add(recipient);
-            ApplyPendingDefeats(state, pendingDefeats, card.Id, owner, card);
+            FinalizePendingDefeats(state, targets, pendingDefeats, card.Id, owner, card);
             ResolveAuthoredRetaliations(state, owner, targets, card, rng);
             ResolveActionReflect(state, resolution, card.Id);
             AddEvent(state, BattleEventKind.ActionCompleted, owner.Id, null, card.Id, 0, "Action complete.");
@@ -590,7 +589,11 @@ namespace FightingAllstar.Core.Combat
                         foreach (var target in targets)
                             ApplyCardUtilityEffectSingle(state, rng, defender, target, effect, counter.Id, false);
                     }
-                    if (counterDealsDamage) ResolveFinalImpact(state, defender, targets, counter, effect, rng, resolution);
+                    if (counterDealsDamage)
+                    {
+                        ResolveFinalImpact(state, defender, targets, counter, effect, rng, resolution);
+                        FinalizePendingDefeats(state, targets, resolution.PendingDefeats, counter.Id, defender, counter);
+                    }
                     EmitActionTiming(state, defender, counter, CardEffectTiming.AfterDamage);
                     ResolveDeferredHitEffects(resolution);
                     foreach (var target in targets)
@@ -609,7 +612,7 @@ namespace FightingAllstar.Core.Combat
                     CharacterPassiveRuntime.ResolveActionDamageReactions(state, counter.Id);
                     ResolvePendingPassiveEffects(state, counter.Id);
                     ResolveCompletedActionOutputs(state, counter.Id);
-                    ApplyPendingDefeats(state, resolution.PendingDefeats, counter.Id, defender, counter);
+                    FinalizePendingDefeats(state, targets, resolution.PendingDefeats, counter.Id, defender, counter);
                     if (counterDealsDamage) ResolveActionReflect(state, resolution, counter.Id);
                     AddEvent(state, BattleEventKind.CounterEnded, defender.Id, attacker.Id, counter.Id, 0, "Counter complete.");
                     if (counterDealsDamage) ResolveActionLifesteal(state, resolution, counter.Id);
@@ -855,50 +858,68 @@ namespace FightingAllstar.Core.Combat
             return isDefeated;
         }
 
+        private static void FinalizePendingDefeats(BattleState state, IReadOnlyList<FighterState> targets,
+            List<FighterState> pendingDefeats, string cardId, FighterState source = null, CardState card = null)
+        {
+            if (pendingDefeats == null) return;
+            if (targets != null)
+                foreach (var recipient in targets)
+                    if (recipient != null && recipient.IsAlive && recipient.Health <= 0 && !recipient.CannotDie &&
+                        !pendingDefeats.Contains(recipient))
+                        pendingDefeats.Add(recipient);
+            ApplyPendingDefeats(state, pendingDefeats, cardId, source, card);
+        }
+
         private static void ApplyPendingDefeats(BattleState state, List<FighterState> pendingDefeats,
             string cardId, FighterState source = null, CardState card = null)
         {
-            if (pendingDefeats == null) return;
+            if (pendingDefeats == null || pendingDefeats.Count == 0) return;
             var defeatedAny = false;
-            foreach (var target in pendingDefeats)
+            // Drain via snapshots so chain defeats triggered by on-defeat passives resolve safely without modifying an active iterator.
+            while (pendingDefeats.Count > 0)
             {
-                if (target == null || !target.IsAlive || target.Health > 0 || target.CannotDie) continue;
-                BattleEvent entityLethalContact = null;
-                BattleEvent lethalContact = null;
-                // A deferred defeat may have been caused by an allied entity rather than this card's caster.
-                // Stop at the latest real lethal contact so an earlier summon hit cannot steal later card credit.
-                for (var eventIndex = state.Events.Count - 1; eventIndex >= 0; eventIndex--)
+                var batch = new List<FighterState>(pendingDefeats);
+                pendingDefeats.Clear();
+                foreach (var target in batch)
                 {
-                    var fact = state.Events[eventIndex];
-                    if (fact.Kind != BattleEventKind.DamageApplied || fact.TargetId != target.Id ||
-                        fact.HealthAfter != 0 || fact.HealthLost <= 0) continue;
-                    lethalContact = fact;
-                    if (!string.IsNullOrEmpty(fact.EntityId) && fact.SourceId == fact.EntityOwnerFighterId)
-                        entityLethalContact = fact;
-                    break;
+                    if (target == null || !target.IsAlive || target.Health > 0 || target.CannotDie) continue;
+                    BattleEvent entityLethalContact = null;
+                    BattleEvent lethalContact = null;
+                    // A deferred defeat may have been caused by an allied entity rather than this card's caster.
+                    // Stop at the latest real lethal contact so an earlier summon hit cannot steal later card credit.
+                    for (var eventIndex = state.Events.Count - 1; eventIndex >= 0; eventIndex--)
+                    {
+                        var fact = state.Events[eventIndex];
+                        if (fact.Kind != BattleEventKind.DamageApplied || fact.TargetId != target.Id ||
+                            fact.HealthAfter != 0 || fact.HealthLost <= 0) continue;
+                        lethalContact = fact;
+                        if (!string.IsNullOrEmpty(fact.EntityId) && fact.SourceId == fact.EntityOwnerFighterId)
+                            entityLethalContact = fact;
+                        break;
+                    }
+                    target.Health = 0;
+                    target.IsAlive = false;
+                    target.PowerGauge = 0;
+                    if (entityLethalContact == null)
+                    {
+                        var killerId = lethalContact?.ReflectionContributions?.FindLast(contribution => contribution.HealthLost > 0)?.SourceId
+                            ?? lethalContact?.SourceId;
+                        var killer = FindFighter(state, killerId) ?? source;
+                        ApplyFighterDefeat(state, target, cardId, killer, killer?.Id == source?.Id ? card : null);
+                    }
+                    else
+                    {
+                        var defeatEventIndex = state.Events.Count;
+                        ApplyFighterDefeat(state, target, entityLethalContact.RootActionId ?? entityLethalContact.CardId,
+                            FindFighter(state, entityLethalContact.SourceId));
+                        var defeat = state.Events[defeatEventIndex];
+                        defeat.EntityId = entityLethalContact.EntityId;
+                        defeat.EntityOwnerFighterId = entityLethalContact.EntityOwnerFighterId;
+                        defeat.EntityDefinitionId = entityLethalContact.EntityDefinitionId;
+                        defeat.ParentEventId = entityLethalContact.Id;
+                    }
+                    defeatedAny = true;
                 }
-                target.Health = 0;
-                target.IsAlive = false;
-                target.PowerGauge = 0;
-                if (entityLethalContact == null)
-                {
-                    var killerId = lethalContact?.ReflectionContributions?.FindLast(contribution => contribution.HealthLost > 0)?.SourceId
-                        ?? lethalContact?.SourceId;
-                    var killer = FindFighter(state, killerId) ?? source;
-                    ApplyFighterDefeat(state, target, cardId, killer, killer?.Id == source?.Id ? card : null);
-                }
-                else
-                {
-                    var defeatEventIndex = state.Events.Count;
-                    ApplyFighterDefeat(state, target, entityLethalContact.RootActionId ?? entityLethalContact.CardId,
-                        FindFighter(state, entityLethalContact.SourceId));
-                    var defeat = state.Events[defeatEventIndex];
-                    defeat.EntityId = entityLethalContact.EntityId;
-                    defeat.EntityOwnerFighterId = entityLethalContact.EntityOwnerFighterId;
-                    defeat.EntityDefinitionId = entityLethalContact.EntityDefinitionId;
-                    defeat.ParentEventId = entityLethalContact.Id;
-                }
-                defeatedAny = true;
             }
             if (defeatedAny) CharacterPassiveRuntime.Refresh(state);
         }

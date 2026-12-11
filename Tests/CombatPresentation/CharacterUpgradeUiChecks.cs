@@ -67,7 +67,7 @@ public static class CharacterUpgradeUiChecks
                 Check(CharacterProgression.NormalizeCap(level, 0) == (level + 9) / 10 * 10, "Legacy cap migration mismatch.");
             }
             Check(SnapshotJson.Serialize(definition.BaseStats) == original, "Stat resolution mutated content.");
-            Check(CharacterProgression.TryCosts(character.ID, character.SeriesId, 10, 10, true, out var costs, out _), "Missing fighter material identity.");
+            Check(CharacterProgression.TryCosts(character.MainPhase, character.SubPhase, character.MaterialSeriesId, 10, 10, true, out var costs, out _), "Missing fighter material identity.");
             Check(costs.Count == 4, "Limit break requires all four resource types.");
         }
         Check(signatures.Count == characters.Count, "Each fighter should have a distinct growth profile.");
@@ -104,7 +104,7 @@ public static class CharacterUpgradeUiChecks
                 Check(!inventory.TryUpgradeCharacter(record.instanceId, false, out _) && JsonUtility.ToJson(inventory.Snapshot) == before, "Cap can be bypassed.");
                 var statsBefore = JsonUtility.ToJson(inventory.GetCharacterStats(iori));
                 var cap = record.levelCap;
-                CharacterProgression.TryCosts(iori.ID, iori.SeriesId, record.level, cap, true, out var costs, out _);
+                CharacterProgression.TryCosts(iori.MainPhase, iori.SubPhase, iori.MaterialSeriesId, record.level, cap, true, out var costs, out _);
                 if (cap == 10)
                 {
                     foreach (var id in new[] { ItemCatalog.PhaseId(1), ItemCatalog.SubPhaseId(4), ItemCatalog.SeriesId("series.kof"), ItemCatalog.Coin })

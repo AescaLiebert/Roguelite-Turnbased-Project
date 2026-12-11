@@ -102,18 +102,17 @@
 }
 
 .inventory-grid .character-grid-card {
-    width: 150px;
-    height: 180px;
-    margin: 6px;
+    width: 140px;
+    height: 140px;
+    min-height: 140px;
+    padding: 5px;
+    margin: 5px;
 }
 
-.inventory-grid .character-grid-name {
-    height: 24px;
-    flex-shrink: 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    font-size: 17px;
+.inventory-grid #slot-label {
+    font-size: 12px;
+    white-space: normal;
+    -unity-text-align: middle-center;
 }
 
 .inventory-grid .character-grid-card.selected {

@@ -1,22 +1,19 @@
 @import url("project://database/Assets/Project/Resources/UI/ScreenShell.uss?fileID=7433441132597879392&guid=6d1566d098bce684493804ab080e2ee6&type=3#ScreenShell");
+@import url("../Resources/UI/CharacterLookup.uss");
 .hub-page { flex-grow: 1; min-width: 0; min-height: 0; flex-direction: row; background-color: rgba(7, 15, 26, .30); }
 .hub-background { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-image: url("../Art/UI/DungeonEntry/ArenaBackground.png"); -unity-background-scale-mode: scale-and-crop; }
 .hub-background-tint { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: rgba(5, 12, 23, .40); }
 .hub-hero { width: 50%; flex-shrink: 0; min-height: 0; overflow: hidden; }
-.hub-portrait { flex-grow: 1; min-height: 0; width: 100%; }
+.hub-portrait { position: absolute; left: 0; top: 0; width: 50%; height: 100%; }
 .hub-identity { position: absolute; left: 22px; right: 8px; bottom: 28px; flex-direction: row; align-items: center; padding: 18px; border-left-width: 8px; border-left-color: rgb(238, 40, 54); background-color: rgba(8, 15, 25, .90); }
 .hub-character-icon { flex-shrink: 0; margin-right: 16px; }
 .hub-identity-copy { flex-grow: 1; min-width: 0; }
 .hub-name { font-size: 54px; white-space: normal; }
 .hub-meta { font-size: 20px; color: rgb(110, 235, 204); white-space: normal; }
-.hub-identity-tags { flex-direction: row; flex-wrap: wrap; min-width: 0; margin-top: 5px; }
-.hub-identity-tag { max-width: 100%; margin-right: 6px; margin-bottom: 5px; padding: 4px 8px; border-width: 1px; border-radius: 12px; font-size: 15px; white-space: normal; }
-.hub-phase-tag { border-color: rgb(71, 190, 173); background-color: rgba(21, 89, 87, .92); color: rgb(189, 255, 237); }
-.hub-trait-tag { border-color: rgb(78, 113, 153); background-color: rgba(20, 38, 60, .94); color: rgb(205, 220, 241); }
 .hub-progression { font-size: 24px; margin-top: 8px; color: rgb(176, 205, 234); white-space: normal; }
 .hub-details { flex-grow: 1; flex-basis: 0; min-width: 0; min-height: 0; padding: 24px 28px 24px 12px; }
 .hub-tabs { flex-direction: row; flex-shrink: 0; margin-bottom: 18px; }
-.hub-tab { flex-grow: 1; flex-basis: 0; min-width: 0; min-height: 68px; border-width: 1px; border-color: rgb(84, 125, 158); background-color: rgba(9, 20, 35, .96); color: rgb(159, 183, 218); font-size: 28px; padding: 8px 4px; white-space: normal; }
+.hub-tab { flex-grow: 1; flex-basis: 0; min-width: 0; min-height: 68px; border-width: 1px; border-color: rgb(84, 125, 158); background-color: rgba(9, 20, 35, .96); color: rgb(159, 183, 218); font-size: 21px; padding: 8px 4px; white-space: normal; }
 .hub-tab:hover { background-color: rgb(37, 53, 74); }
 .hub-tab.selected { background-color: rgb(196, 25, 43); border-color: rgb(255, 83, 80); color: rgb(255, 244, 230); border-bottom-width: 3px; }
 .hub-scroll { flex-grow: 1; flex-basis: 0; min-height: 0; }
@@ -75,7 +72,7 @@
 .compact-layout .hub-meta { font-size: 18px; }
 .compact-layout .hub-identity-tag { font-size: 12px; padding: 3px 6px; }
 .compact-layout .hub-progression { font-size: 20px; }
-.compact-layout .hub-tab { min-height: 52px; font-size: 20px; }
+.compact-layout .hub-tab { min-height: 48px; font-size: 15px; padding: 6px 2px; }
 .compact-layout .hub-tabs { margin-bottom: 12px; }
 .compact-layout .hub-card { padding: 14px; margin-bottom: 12px; }
 .compact-layout .hub-passive { min-height: 132px; }
@@ -93,7 +90,8 @@
 .compact-layout .hub-node-state { font-size: 16px; }
 .narrow-layout .hub-page { flex-direction: column; }
 .narrow-layout .hub-hero { width: 100%; height: 240px; flex-shrink: 0; }
-.narrow-layout .hub-portrait { width: 40%; align-self: flex-start; }
+.narrow-layout .hub-portrait { width: 100%; height: 180px; }
+.narrow-layout .artifact-mode .hub-portrait { display: none; }
 .narrow-layout .hub-identity { left: 32%; right: 16px; bottom: 24px; border-left-width: 4px; }
 .narrow-layout .hub-character-icon { display: none; }
 .narrow-layout .hub-name { font-size: 40px; }
@@ -120,28 +118,6 @@
 .hub-material-requirement { white-space: normal; font-size: 17px; color: rgb(134, 225, 178); }
 .material-shortage .hub-material-requirement { color: rgb(255, 135, 148); }
 .hub-upgrade-result { color: rgb(135, 237, 187); white-space: normal; font-size: 22px; padding: 10px 0; }
-.hub-detail-overlay { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: rgba(0, 8, 18, 0.88); justify-content: center; align-items: center; }
-.hub-detail-dialog { width: 680px; max-width: 94%; max-height: 92%; min-height: 480px; flex-shrink: 0; padding: 24px; border-width: 1px; border-color: rgb(232, 187, 103); background-color: rgb(8, 20, 34); overflow: hidden; }
-.hub-detail-heading { flex-direction: row; align-items: center; justify-content: space-between; margin-bottom: 14px; flex-shrink: 0; width: 100%; }
-.hub-detail-title { flex-grow: 1; flex-shrink: 1; min-width: 0; white-space: normal; font-size: 30px; color: rgb(255, 224, 162); margin-right: 12px; }
-.hub-detail-scroll { flex-grow: 1; flex-shrink: 0; min-height: 320px; width: 100%; }
-.hub-detail-scroll .unity-scroll-view__content-container { flex-shrink: 0; min-height: 100%; width: 100%; max-width: 100%; }
-.hub-detail-scroll .unity-scroll-view__content-viewport { width: 100%; max-width: 100%; overflow: hidden; }
-.hub-detail-choices { flex-direction: row; flex-wrap: wrap; margin-bottom: 18px; flex-shrink: 0; }
-.hub-detail-choices Button { flex-grow: 1; min-width: 50px; min-height: 42px; font-size: 20px; background-color: rgb(22, 39, 55); color: rgb(192, 214, 235); border-width: 1px; border-color: rgb(71, 122, 155); }
-.hub-detail-choices Button.selected { border-color: rgb(245, 204, 133); color: rgb(255, 226, 163); }
-.hub-tooltip-header { flex-direction: row; align-items: center; justify-content: space-between; padding: 12px; background-color: rgb(16, 39, 55); margin-bottom: 12px; min-height: 66px; flex-shrink: 0; width: 100%; box-sizing: border-box; }
-.hub-tooltip-icons { flex-direction: row; align-items: center; flex-shrink: 0; margin-right: 8px; }
-.hub-tooltip-icons Image { width: 42px; height: 42px; margin-right: 6px; flex-shrink: 0; }
-.hub-tooltip-title { flex-grow: 1; flex-shrink: 1; min-width: 0; font-size: 21px; color: rgb(255, 255, 255); white-space: normal; margin-right: 8px; }
-.hub-tooltip-status-grid { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-end; flex-shrink: 0; max-width: 45%; }
-.hub-tooltip-status-grid Image { width: 36px; height: 36px; margin-left: 6px; margin-bottom: 2px; flex-shrink: 0; }
-.hub-tooltip-header > Image { width: 42px; height: 42px; margin-right: 8px; flex-shrink: 0; }
-.hub-tooltip-header > Label { flex-grow: 1; flex-shrink: 1; min-width: 0; font-size: 21px; white-space: normal; margin-right: 8px; }
-.hub-tooltip-description { font-size: 23px; color: rgb(241, 235, 219); white-space: normal; padding: 12px 0; border-top-width: 1px; border-top-color: rgb(162, 130, 79); min-height: 84px; flex-shrink: 0; width: 100%; }
-.hub-tooltip-keywords { font-size: 19px; white-space: normal; flex-shrink: 0; width: 100%; margin-top: 6px; }
-.hub-detail-stat { flex-direction: row; justify-content: space-between; padding: 10px; margin-bottom: 5px; background-color: rgb(15, 33, 49); flex-shrink: 0; }
-.hub-detail-stat Label { font-size: 20px; white-space: normal; }
 .compact-layout .hub-stat { min-width: 100px; padding: 10px; }
 .compact-layout .hub-stat-value { font-size: 27px; }
 .compact-layout .hub-kit-card { margin-right: 18px; }
@@ -222,13 +198,6 @@
 .compact-layout #hub-page-kit .hub-kit-card #card-button { width: 86px; height: 140px; min-height: 140px; }
 .compact-layout #hub-page-kit .hub-passive-icon { width: 80px; height: 80px; min-height: 80px; margin: 0 4px; flex-shrink: 0; }
 .compact-layout #hub-page-kit #hub-passive-image { width: 64px; height: 64px; min-height: 64px; flex-shrink: 0; }
-.compact-layout .hub-detail-dialog { min-height: 420px; max-height: 90%; flex-shrink: 0; }
-.compact-layout .hub-detail-scroll { min-height: 260px; flex-shrink: 0; }
-.compact-layout .hub-tooltip-description { min-height: 70px; flex-shrink: 0; }
-.compact-layout .hub-tooltip-title { font-size: 18px; }
-.compact-layout .hub-tooltip-header { min-height: 56px; padding: 8px 10px; }
-.compact-layout .hub-tooltip-icons Image { width: 34px; height: 34px; margin-right: 4px; }
-.compact-layout .hub-tooltip-status-grid Image { width: 30px; height: 30px; margin-left: 4px; }
 
 /* Card wrappers match the authored frame's 1461:2650 ratio at every size. */
 .hub-kit-panel { flex-shrink: 0; }
@@ -236,45 +205,21 @@
 .hub-kit-card { width: 110px; height: 200px; min-height: 200px; margin: 8px 12px; }
 .compact-layout #hub-page-kit .hub-kit-card { width: 82px; height: 149px; min-height: 149px; margin: 6px 10px; }
 .narrow-layout #hub-page-kit .hub-kit-card { width: 94px; height: 171px; min-height: 171px; }
-
-/* Reference details: rank artwork above a separate, dark description panel. */
-.hub-detail-dialog.hub-reference-dialog { width: 740px; min-height: 480px; max-height: 94%; padding: 0; background-color: rgb(247, 230, 188); border-color: rgb(180, 142, 79); }
-.hub-reference-dialog .hub-detail-heading { padding: 16px 20px; margin-bottom: 0; border-bottom-width: 1px; border-bottom-color: rgb(206, 181, 132); }
-.hub-reference-dialog .hub-detail-title { color: rgb(84, 61, 38); -unity-text-align: middle-center; font-size: 28px; }
-.hub-reference-dialog #hub-detail-close { width: 38px; height: 38px; min-height: 38px; padding: 0; border-radius: 19px; border-width: 2px; border-color: rgb(223, 184, 93); background-color: rgb(159, 26, 31); color: rgb(255, 222, 145); font-size: 28px; }
-.hub-reference-dialog .hub-detail-scroll { flex-shrink: 1; min-height: 0; }
-.hub-reference-preview { flex-shrink: 0; align-items: center; padding: 20px; }
-.hub-rank-cards { flex-direction: row; align-items: center; justify-content: center; width: 100%; }
-.hub-rank-card-choice { border-width: 0; background-color: rgba(0, 0, 0, 0); padding: 8px; margin: 0 6px; align-items: center; flex-shrink: 0; }
-.hub-detail-card-face { width: 112px; height: 204px; min-height: 204px; position: relative; flex-shrink: 0; border-width: 2px; border-color: rgba(0, 0, 0, 0); border-radius: 8px; }
-.hub-detail-card-art { position: absolute; left: 3px; right: 3px; top: 5px; bottom: 18px; }
-.hub-detail-card-frame { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
-.hub-detail-card-type { position: absolute; top: 5px; right: 5px; width: 26px; height: 26px; }
-.hub-rank-card-choice.selected .hub-detail-card-face { border-color: rgb(30, 197, 224); background-color: rgba(30, 197, 224, .3); }
-.hub-rank-card-choice:hover .hub-detail-card-face { border-color: rgb(199, 142, 47); }
-.hub-rank-caption { color: rgb(87, 64, 39); font-size: 20px; -unity-font-style: bold; margin-top: 8px; -unity-text-align: middle-center; }
-.hub-rank-arrow { color: rgb(205, 144, 33); font-size: 40px; margin: 0 4px; }
-.hub-current-ultimate-level { color: rgb(105, 73, 32); font-size: 20px; margin: 12px 0; -unity-font-style: bold; }
-.hub-ultimate-levels { flex-direction: row; justify-content: center; width: 100%; }
-.hub-ultimate-level { flex-grow: 1; flex-basis: 0; min-width: 0; min-height: 58px; padding: 6px; margin: 0 4px; border-width: 1px; border-color: rgb(177, 145, 89); background-color: rgb(239, 215, 167); }
-.hub-ultimate-level.selected { border-width: 2px; border-color: rgb(23, 167, 190); background-color: rgb(194, 230, 222); }
-.hub-ultimate-level.current-level { border-bottom-width: 3px; border-bottom-color: rgb(155, 102, 23); }
-.hub-ultimate-level .hub-rank-caption { margin-top: 0; }
-.hub-level-current-marker { color: rgb(119, 75, 21); font-size: 12px; -unity-text-align: middle-center; }
-.hub-passive-preview { width: 170px; height: 170px; margin: 8px 0; }
-.hub-passive-conditions { flex-direction: row; align-items: center; margin-left: 8px; flex-shrink: 0; }
-.hub-passive-conditions Image { width: 30px; height: 30px; margin-left: 6px; }
-.hub-reference-copy { padding: 18px 22px; flex-grow: 1; flex-shrink: 0; background-color: rgb(83, 72, 57); }
-.hub-reference-dialog .hub-tooltip-header { padding: 0 0 12px; margin: 0; background-color: rgba(0, 0, 0, 0); }
-.hub-reference-dialog .hub-tooltip-title { color: rgb(246, 231, 205); }
-.hub-reference-dialog .hub-tooltip-description { border-top-color: rgb(143, 125, 96); padding: 16px 0; -unity-text-align: middle-center; }
-.hub-reference-dialog .hub-tooltip-keywords { color: rgb(100, 210, 229); }
-.compact-layout .hub-reference-dialog .hub-detail-heading { padding: 10px 16px; }
-.compact-layout .hub-reference-dialog .hub-detail-title { font-size: 24px; }
-.compact-layout .hub-reference-preview { padding: 12px 16px; }
-.compact-layout .hub-reference-dialog .hub-detail-card-face { width: 92px; height: 167px; min-height: 167px; }
-.compact-layout .hub-reference-dialog .hub-passive-preview { width: 132px; height: 132px; }
-.compact-layout .hub-reference-copy { padding: 12px 18px; }
-.compact-layout .hub-reference-dialog .hub-tooltip-description { font-size: 19px; }
-.compact-layout .hub-reference-dialog .hub-tooltip-keywords { font-size: 16px; }
-
+.hub-name-row, .hub-navigation { flex-direction: row; align-items: center; flex-shrink: 0; }
+.hub-name-row #hub-attribute { width: 46px; height: 46px; margin-right: 10px; flex-shrink: 0; }
+.hub-name-row .hub-name { min-width: 0; flex-grow: 1; flex-basis: 0; font-size: 42px; }
+#hub-kit-level { font-size: 32px; }
+.compact-layout #hub-kit-level { font-size: 24px; }
+#hub-page-kit .basic-stat-row { min-height: 44px; padding-top: 5px; padding-bottom: 5px; }
+.compact-layout #hub-page-kit .basic-stat-row { min-height: 32px; padding-top: 3px; padding-bottom: 3px; }
+.hub-navigation { margin-bottom: 10px; }
+.hub-navigation Button { width: 56px; height: 42px; padding: 0; font-size: 26px; background-color: rgb(17, 38, 55); border-width: 1px; border-color: rgb(93, 143, 176); }
+.hub-navigation Button:hover { background-color: rgb(42, 75, 100); }
+#hub-position { flex-grow: 1; min-width: 0; font-size: 21px; -unity-text-align: middle-center; color: rgb(249, 222, 169); overflow: hidden; text-overflow: ellipsis; }
+.compact-layout .hub-navigation Button { height: 34px; font-size: 20px; }
+.compact-layout .hub-name-row #hub-attribute { width: 32px; height: 32px; }
+.compact-layout .hub-navigation { margin-bottom: 6px; }
+.compact-layout #hub-position { font-size: 17px; }
+#hub-tab-constellation { flex-grow: 1.2; }
+#hub-tab-kit { flex-grow: 1.15; }
+#hub-tab-upgrade, #hub-tab-artifacts { flex-grow: .9; }

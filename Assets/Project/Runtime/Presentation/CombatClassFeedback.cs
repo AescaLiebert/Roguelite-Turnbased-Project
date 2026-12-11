@@ -15,7 +15,7 @@ namespace FightingAllstar.Presentation
         private IVisualElementScheduledItem _animation;
         private string _identity;
         private int _observed, _burstStart;
-        private double _displayed;
+        private double _displayed, _from, _started, _retargeted;
         private bool _visible, _positive;
         private static readonly AudioClip[] Cues = new AudioClip[2];
         private static AudioSource _cueSource;
@@ -59,26 +59,43 @@ namespace FightingAllstar.Presentation
             _observed = value;
             var difference = (long)value - _burstStart;
             if (difference == 0) { Hide(); _displayed = value; return; }
-            _animation?.Pause(); _visible = true; _positive = difference > 0;
+            var first = !_visible;
+            var changedDirection = _positive != (difference > 0);
+            _positive = difference > 0;
             _overlay.EnableInClassList("cc-decrease", !_positive);
             _delta.text = (_positive ? "▲  +" : "▼  −") + Math.Abs(difference).ToString("N0");
-            _overlay.style.display = DisplayStyle.Flex; _overlay.style.opacity = 0;
-            _overlay.style.bottom = _root.Q("artifact-equipped-scroll") != null ? 194 : 40;
-            _overlay.BringToFront(); _arrow.MarkDirtyRepaint();
-            PlayCue(_positive);
-            var start = Time.realtimeSinceStartupAsDouble; var from = _displayed;
-            _animation = _overlay.schedule.Execute(() =>
+            _retargeted = Time.realtimeSinceStartupAsDouble;
+            _from = _displayed;
+            if (first)
             {
-                var elapsed = (float)(Time.realtimeSinceStartupAsDouble - start);
-                var progress = Mathf.Clamp01(elapsed / CountDuration); var eased = 1 - Mathf.Pow(1 - progress, 3);
-                _displayed = from + (value - from) * eased;
-                _value.text = Math.Round(_displayed).ToString("N0");
-                var enter = 1 - Mathf.Pow(1 - Mathf.Clamp01(elapsed / FadeIn), 3);
-                var exit = Mathf.Clamp01((elapsed - CountDuration - Hold) / FadeOut);
-                _overlay.style.opacity = enter * (1 - exit);
-                _overlay.style.translate = new Translate(0, 18 * (1 - enter) - 10 * exit);
-                if (exit >= 1) { _displayed = value; Hide(); }
-            }).Every(16);
+                _visible = true;
+                _started = _retargeted;
+                _overlay.style.display = DisplayStyle.Flex;
+                _animation ??= _overlay.schedule.Execute(Tick).Every(16);
+                _animation.Resume();
+            }
+            if (first || changedDirection)
+            {
+                _arrow.MarkDirtyRepaint();
+                PlayCue(_positive);
+            }
+            _overlay.EnableInClassList("cc-upgrade", _root.Q("hub-page-upgrade")?.style.display == DisplayStyle.Flex);
+            _overlay.style.bottom = _root.Q("artifact-equipped-scroll") != null ? 194 : 40;
+            _overlay.BringToFront();
+            Tick();
+        }
+
+        private void Tick()
+        {
+            var now = Time.realtimeSinceStartupAsDouble;
+            var elapsed = (float)(now - _retargeted);
+            var progress = Mathf.Clamp01(elapsed / CountDuration);
+            _displayed = _from + (_observed - _from) * (1 - Mathf.Pow(1 - progress, 3));
+            _value.text = Math.Round(_displayed).ToString("N0");
+            var enter = 1 - Mathf.Pow(1 - Mathf.Clamp01((float)(now - _started) / FadeIn), 3);
+            var exit = Mathf.Clamp01((elapsed - CountDuration - Hold) / FadeOut);
+            _overlay.style.opacity = enter * (1 - exit);
+            if (exit >= 1) Hide();
         }
 
         public void Hide()

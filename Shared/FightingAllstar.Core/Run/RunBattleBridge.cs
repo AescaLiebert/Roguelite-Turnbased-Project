@@ -68,7 +68,8 @@ namespace FightingAllstar.Core.Run
                 var hp = fighter.IsDefeated ? 0 : battleFighter == null ? fighter.CurrentHealth :
                     Math.Max(0, Math.Min(fighter.Stats.MaxHealth, battleFighter.Health));
                 results.Add(new BattleFighterResult { RunFighterId = fighter.RunFighterId,
-                    CurrentHealth = hp, IsDefeated = hp == 0 });
+                    CurrentHealth = hp, IsDefeated = hp == 0,
+                    ReserveDeployed = battleFighter != null && !battleFighter.IsReserve && run.Formation.IndexOf(fighter.RunFighterId) == 3 });
             }
             return results;
         }

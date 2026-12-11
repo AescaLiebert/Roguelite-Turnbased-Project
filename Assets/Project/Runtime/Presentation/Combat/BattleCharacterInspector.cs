@@ -18,7 +18,7 @@ namespace FightingAllstar.Presentation.Combat
         private static readonly Color Raised = new Color(.085f,.135f,.195f);
         private static readonly Color Accent = new Color(.34f,.78f,.88f);
         private static readonly Color Muted = new Color(.57f,.66f,.75f);
-        private RectTransform panel, body, popup, backdrop;
+        private RectTransform panel, body, popup;
         [NonSerialized] private BattleState state;
         private FighterState selected;
         private Func<string, Sprite> portrait;
@@ -48,10 +48,10 @@ namespace FightingAllstar.Presentation.Combat
                 var events=new GameObject("Inspector input",typeof(UnityEngine.EventSystems.EventSystem),typeof(UnityEngine.EventSystems.StandaloneInputModule));
                 events.transform.SetParent(transform,false);
             }
-            var shade=Box(transform,"Backdrop",new Color(.005f,.015f,.025f,.8f)); Stretch(shade); backdrop=shade;
+            var shade=Box(transform,"Backdrop",new Color(.005f,.015f,.025f,.8f)); Stretch(shade);
             panel=Box(shade,"Character inspector",Surface);
             panel.anchorMin=new Vector2(.07f,.055f);panel.anchorMax=new Vector2(.93f,.945f);panel.offsetMin=panel.offsetMax=Vector2.zero;
-            Show(id); ScreenMotion.Enter(shade);
+            Show(id);
         }
         private void Update()
         {
@@ -73,7 +73,9 @@ namespace FightingAllstar.Presentation.Combat
         private void Close()
         {
             if (closing) return; closing = true;
-            ScreenMotion.Exit(backdrop, () => { closed?.Invoke(); Destroy(gameObject); });
+            gameObject.SetActive(false);
+            closed?.Invoke();
+            Destroy(gameObject);
         }
         private FighterState Find(string id)=>state.Player.FindFighter(id)??state.Opponent.FindFighter(id);
         private static string Name(FighterState f)=>f==null?"Unknown source":string.IsNullOrWhiteSpace(f.Definition.DisplayName)?f.Definition.Id:f.Definition.DisplayName;
@@ -86,7 +88,9 @@ namespace FightingAllstar.Presentation.Combat
                 ? CharacterIconView.CreateUGUI(panel, "Selected character icon", heroCharacter)
                 : Picture(panel,"Selected portrait",portrait(selected.Definition.Id));
             Place(hero,24,22,64,64);
-            var name=Text(panel,Name(selected),30); Place(name.rectTransform,102,20,-195,40);
+            var attribute = heroCharacter == null ? null : CharacterIconArtSO.Load()?.Attribute(heroCharacter.FighterAttribute);
+            if (attribute != null) Place(Picture(panel, "Attribute icon", attribute), 102, 23, 34, 34);
+            var name=Text(panel,Name(selected),30); Place(name.rectTransform,attribute != null ? 144 : 102,20,-235,40);
             var stateText=(selected.Side==TeamSide.Player?"YOUR TEAM":"ENEMY TEAM")+"  /  "+(selected.IsReserve?"SUB":selected.IsAlive?"ACTIVE":"DEFEATED");
             var identity=Text(panel,stateText,15,Muted);Place(identity.rectTransform,104,62,-205,25);
             var exit=Button(panel,"Close","×",Close);Place(exit, -70,22,46,44,true);
@@ -327,11 +331,12 @@ namespace FightingAllstar.Presentation.Combat
         private void DismissCard()
         {
             if(popup==null)return; var outgoing=popup; popup=null;
-            ScreenMotion.Exit(outgoing,()=>{if(outgoing!=null)Destroy(outgoing.gameObject);});
+            outgoing.gameObject.SetActive(false);
+            Destroy(outgoing.gameObject);
         }
         private void ShowCard(int slot,int rank)
         {
-            DismissCard();popup=Box(transform,"Card detail overlay",new Color(0,.01f,.025f,.85f));Stretch(popup);ScreenMotion.Enter(popup);
+            DismissCard();popup=Box(transform,"Card detail overlay",new Color(0,.01f,.025f,.85f));Stretch(popup);
             var card=Box(popup,"Card details",new Color(.97f,.90f,.74f));card.anchorMin=new Vector2(.23f,.08f);card.anchorMax=new Vector2(.77f,.92f);card.offsetMin=card.offsetMax=Vector2.zero;
             var title=Text(card,slot==0?"ULTIMATE DETAILS":"SKILL DETAILS",26,new Color(.33f,.24f,.15f));Place(title.rectTransform,24,18,-98,40);title.alignment=TextAlignmentOptions.Center;
             var close=Button(card,"Close card","×",DismissCard);Place(close,-66,20,42,40,true);

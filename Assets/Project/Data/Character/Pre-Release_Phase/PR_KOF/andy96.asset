@@ -26,13 +26,13 @@ MonoBehaviour:
   passiveSourceDescription: "[\u0E40\u0E09\u0E1E\u0E32\u0E30 PvP] \u0E40\u0E1E\u0E34\u0E48\u0E21\u0E04\u0E27\u0E32\u0E21\u0E2A\u0E32\u0E21\u0E32\u0E23\u0E16\u0E14\u0E49\u0E32\u0E19\u0E1E\u0E25\u0E31\u0E07\u0E1B\u0E49\u0E2D\u0E07\u0E01\u0E31\u0E19\u0E43\u0E2B\u0E49\u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E19\u0E23\u0E48\u0E27\u0E21\u0E17\u0E35\u0E21
     20%"
   passiveSourceType: 2
-  passiveRestriction: 1
+  passiveRestriction: 6
   passiveDefinition: {fileID: 11400000, guid: e29121310455ff24dad76ad450c383a4, type: 2}
   studioSchema: 1
   studioMetadataJson: "{\"CategoryId\":2002,\"MainPhase\":2,\"SubPhase\":1,\"SchemaVersion\":1,\"RuntimeReady\":true,\"Id\":\"fighter.pre-release.andy96\",\"SourceId\":\"pre-release-character.csv#row-2\",\"SourceRecord\":2,\"DisplayName\":\"Andy
-    Bogard96\",\"FamilyId\":\"family.andy\",\"Role\":\"\",\"SeriesId\":\"series.kof96\",\"AttributeId\":\"attribute.green\",\"RarityId\":\"rarity.sr\",\"TraitIds\":[\"trait.fatal-fury\",\"trait.series-kof\",\"trait.male\"],\"BaseStats\":{\"Attack\":270,\"Defense\":375,\"MaxHealth\":3900,\"CombatClass\":2860,\"HasDerivedCombatClass\":false,\"CombatClassReferenceValue\":0,\"CombatClassFlatBonus\":0,\"ConstellationCombatClassBonus\":0,\"CombatClassReferenceScore\":0,\"CombatClassGrowthScore\":0,\"PierceBp\":2000,\"ResistanceBp\":2000,\"RegenerationBp\":0,\"CritChanceBp\":500,\"CritDamageBp\":11000,\"CritResistanceBp\":0,\"CritDefenseBp\":4000,\"RecoveryBp\":12500,\"BlockChanceBp\":0,\"BlockPowerBp\":1500,\"LifeStealBp\":700,\"EvadeBp\":0,\"PerceptionBp\":10000,\"ControlBp\":10000,\"AvoidanceBp\":10000,\"ReflectDamageBp\":0,\"DamageOverTimeDealtBp\":0,\"DamageDealtBp\":0,\"AdditionalDamageDealtBp\":0,\"ShieldEfficiencyBp\":0,\"ElementalModifiers\":[]},\"StatGrowth\":{\"AttackBp\":2735,\"DefenseBp\":2735,\"HealthBp\":2735,\"CombatClassBp\":0},\"ArtifactLoadout\":[],\"Skills\":[],\"PassiveId\":\"fighter.pre-release.andy96.passive\",\"PassiveSource\":{\"SourceType\":\"Off-Field\",\"Description\":\"[\u0E40\u0E09\u0E1E\u0E32\u0E30
+    Bogard96\",\"FamilyId\":\"family.andy\",\"Role\":\"\",\"SeriesId\":\"series.kof96\",\"AttributeId\":\"attribute.green\",\"RarityId\":\"rarity.sr\",\"TraitIds\":[\"trait.fatal-fury\",\"trait.series-kof\",\"trait.male\"],\"BaseStats\":{\"Attack\":270,\"Defense\":375,\"MaxHealth\":3900,\"CombatClass\":2860,\"HasDerivedCombatClass\":false,\"CombatClassReferenceValue\":0,\"CombatClassFlatBonus\":0,\"ConstellationCombatClassBonus\":0,\"CombatClassReferenceScore\":0,\"CombatClassGrowthScore\":0,\"PierceBp\":2000,\"ResistanceBp\":2000,\"RegenerationBp\":0,\"CritChanceBp\":500,\"CritDamageBp\":11000,\"CritResistanceBp\":0,\"CritDefenseBp\":4000,\"RecoveryBp\":12500,\"BlockChanceBp\":0,\"BlockPowerBp\":1500,\"LifeStealBp\":700,\"EvadeBp\":0,\"PerceptionBp\":10000,\"ControlBp\":10000,\"AvoidanceBp\":10000,\"ReflectDamageBp\":0,\"DamageOverTimeDealtBp\":0,\"DamageDealtBp\":0,\"AdditionalDamageDealtBp\":0,\"ShieldEfficiencyBp\":0,\"ElementalModifiers\":[]},\"StatGrowth\":{\"AttackBp\":2635,\"DefenseBp\":2635,\"HealthBp\":2635,\"CombatClassBp\":0},\"ArtifactLoadout\":[],\"Skills\":[],\"PassiveId\":\"fighter.pre-release.andy96.passive\",\"PassiveSource\":{\"SourceType\":\"Off-Field\",\"Description\":\"[\u0E40\u0E09\u0E1E\u0E32\u0E30
     PvP] \u0E40\u0E1E\u0E34\u0E48\u0E21\u0E04\u0E27\u0E32\u0E21\u0E2A\u0E32\u0E21\u0E32\u0E23\u0E16\u0E14\u0E49\u0E32\u0E19\u0E1E\u0E25\u0E31\u0E07\u0E1B\u0E49\u0E2D\u0E07\u0E01\u0E31\u0E19\u0E43\u0E2B\u0E49\u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E19\u0E23\u0E48\u0E27\u0E21\u0E17\u0E35\u0E21
-    20%\",\"Restriction\":\"ALL\",\"Provenance\":\"ArtDirection/Character Database/Pre-Release-Character.csv\",\"Wording\":{\"Text\":\"<color=#fbbf24><b>[PVP
+    20%\",\"Restriction\":\"PVP\",\"Provenance\":\"ArtDirection/Character Database/Pre-Release-Character.csv\",\"Wording\":{\"Text\":\"<color=#fbbf24><b>[PVP
     Only]</b></color> Increase all allies Defense-Related <color=#fbbf24><b>20%</b></color>.\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},\"Passive\":null,\"HolyRelicSource\":null,\"ReviewNotes\":[\"Source:
     ArtDirection/Character Database/Pre-Release-Character.csv, CSV row 2; release
     label: Pre-Lunch.\",\"The source provides one value per Skill and Ultimate. That
@@ -74,7 +74,7 @@ MonoBehaviour:
     neutral default; absent from CSV\",\"Value\":10000.0},{\"StatId\":\"Avoidance\",\"SourceField\":\"Not
     supplied\",\"SourceValue\":100.0,\"Unit\":\"percent\",\"Provenance\":\"Project
     neutral default; absent from CSV\",\"Value\":10000.0}],\"UltimateTiers\":[],\"HasUltimateCardSettings\":true,\"UltimateCategory\":5,\"UltimateTargetScope\":1,\"UltimateDamageAnimation\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"StatsProvenance\":0}"
-  studioBundleHash: studio-bundle-v1:094ceeb67d5fba66823d14c3af069230e09051cf66c462adfc34bb47798581ff
+  studioBundleHash: studio-bundle-v1:dc9e9bcdf006423181a7ac8f717f4a9fb4cef7ee16c164c9cf43b4bf2836583b
   studioAuthoringJson: "{\"SchemaVersion\":5,\"Id\":\"studio.pre-release.andy96\",\"Name\":\"Andy
     Bogard96\",\"SourceCharacterId\":\"fighter.pre-release.andy96\",\"LegacyCharacter\":null,\"AuthoredCharacter\":null,\"OwnsOpeningGauge\":false,\"ReplacedNativeReactionIds\":[],\"NativeReactionOrder\":[],\"CompatibilityReasons\":{},\"Parameters\":[],\"Rules\":[],\"Conditions\":[],\"Actions\":[],\"Modules\":[],\"Resources\":[],\"Statuses\":[],\"Policies\":[],\"AbilityVariants\":[],\"AbilityOverrides\":[],\"Description\":{\"SchemaVersion\":1,\"Id\":\"description.default\",\"OwnerId\":\"studio.pre-release.andy96\",\"DefaultLocale\":\"en\",\"Locales\":[{\"Locale\":\"en\",\"ReviewState\":\"Draft\",\"ReviewedTextHash\":\"\",\"ReviewedGameplayHash\":\"\",\"Blocks\":[{\"Id\":\"paragraph.main\",\"Kind\":0,\"StyleId\":\"\",\"Source\":\"[\u0E40\u0E09\u0E1E\u0E32\u0E30
     PvP] \u0E40\u0E1E\u0E34\u0E48\u0E21\u0E04\u0E27\u0E32\u0E21\u0E2A\u0E32\u0E21\u0E32\u0E23\u0E16\u0E14\u0E49\u0E32\u0E19\u0E1E\u0E25\u0E31\u0E07\u0E1B\u0E49\u0E2D\u0E07\u0E01\u0E31\u0E19\u0E43\u0E2B\u0E49\u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E19\u0E23\u0E48\u0E27\u0E21\u0E17\u0E35\u0E21
@@ -107,9 +107,9 @@ MonoBehaviour:
   fighterAwakening: 0
   fighterUltimateLevel: 1
   LevelGrowth:
-    AttackBp: 2735
-    DefenseBp: 2735
-    HealthBp: 2735
+    AttackBp: 2635
+    DefenseBp: 2635
+    HealthBp: 2635
   Classpower: 2860
   attack: 270
   defense: 375

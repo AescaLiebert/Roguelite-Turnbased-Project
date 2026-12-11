@@ -380,6 +380,7 @@ namespace FightingAllstar.Core.Run
         public string RunFighterId;
         public int CurrentHealth;
         public bool IsDefeated;
+        public bool ReserveDeployed;
     }
 
     [Serializable]

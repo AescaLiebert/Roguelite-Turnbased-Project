@@ -662,8 +662,21 @@ namespace FightingAllstar.Core.Combat
                         var owner = scheduled.Owner;
                         var binding = scheduled.Binding;
                         var rule = binding.Rule;
-                        if (rule == null || rule.Trigger != incoming.Kind) continue;
-                        var fact = BindReflectionActor(state, incoming, owner, rule.ActorRelation);
+                        if (rule == null) continue;
+                        var trigger = incoming;
+                        if (rule.Trigger != incoming.Kind)
+                        {
+                            // Active-only opening rules were unavailable while this fighter was in SUB.
+                            // Keep the actorless opening context local to the entrant. Roster grants
+                            // already ran at battle start, and explicit reserve rules use the original fact.
+                            if (incoming.Kind != PassiveEventKind.ReserveEntered || owner.Id != incoming.ActorId ||
+                                binding.StatusOwned || rule.Trigger != PassiveEventKind.BattleStarted ||
+                                rule.Gate?.Presence != PassivePresence.LivingActive) continue;
+                            trigger = new PassiveFact { Kind = PassiveEventKind.BattleStarted,
+                                TurnSide = incoming.TurnSide, Sequence = incoming.Sequence,
+                                RootActionId = incoming.RootActionId, ReactionOrigin = incoming.ReactionOrigin };
+                        }
+                        var fact = BindReflectionActor(state, trigger, owner, rule.ActorRelation);
                         if (fact == null)
                         {
                             Trace(state, incoming, owner, rule, false, false, "No reflection source matched the actor relation.", state.Events.Count);

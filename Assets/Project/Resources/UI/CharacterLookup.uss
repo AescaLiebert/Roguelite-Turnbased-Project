@@ -1,0 +1,128 @@
+/* Shared inspector typography, identity, kit references and team suggestions. */
+#character-hub, #character-hub *, .character-lookup, .character-lookup *, .hub-detail-overlay * {
+    -unity-font-definition: resource("UI/zh-cn");
+}
+.character-lookup { position: absolute; left: 0; top: 0; right: 0; bottom: 0; align-items: center; justify-content: center; background-color: rgba(3, 8, 17, .84); color: rgb(84, 61, 38); }
+.lookup-dialog { width: 720px; max-width: 94%; max-height: 92%; padding: 22px; background-color: rgb(247, 230, 188); border-width: 2px; border-color: rgb(180, 142, 79); }
+.lookup-header, .lookup-title, .lookup-kit, .lookup-team, .lookup-stat-heading { flex-direction: row; align-items: center; flex-shrink: 0; }
+.lookup-header { margin-bottom: 6px; padding-bottom: 12px; border-bottom-width: 1px; border-bottom-color: rgb(206, 181, 132); }
+.lookup-identity { flex-grow: 1; min-width: 0; margin-left: 16px; }
+.lookup-identity Label { font-size: 17px; color: rgb(114, 79, 45); white-space: normal; }
+.lookup-title Image { width: 32px; height: 32px; margin-right: 8px; flex-shrink: 0; }
+.lookup-title Label { flex-grow: 1; flex-basis: 0; font-size: 28px; color: rgb(84, 61, 38); min-width: 0; }
+.lookup-close { width: 38px; height: 38px; align-self: flex-start; padding: 0; margin-left: 8px; border-radius: 19px; border-width: 2px; border-color: rgb(223, 184, 93); background-color: rgb(159, 26, 31); color: rgb(255, 222, 145); font-size: 28px; }
+.lookup-close:hover { background-color: rgb(193, 47, 41); }
+.lookup-dialog .hub-phase-tag { background-color: rgb(106, 76, 43); color: rgb(255, 237, 194); border-color: rgb(149, 108, 58); }
+.lookup-dialog .hub-trait-tag { background-color: rgb(237, 215, 170); color: rgb(90, 64, 37); border-color: rgb(184, 146, 89); }
+.lookup-stat-heading { justify-content: space-between; margin-top: 6px; }
+.lookup-stat-heading Label, .lookup-dialog .lookup-teams .lookup-teams-title { font-size: 19px; color: rgb(84, 61, 38); }
+#lookup-secondary-stats { height: 34px; padding: 0 12px; font-size: 15px; color: rgb(255, 236, 194); background-color: rgb(83, 72, 57); border-width: 1px; border-color: rgb(148, 110, 60); }
+#lookup-secondary-stats:hover { background-color: rgb(112, 89, 57); }
+.lookup-scroll { min-height: 0; flex-shrink: 1; }
+.lookup-scroll .unity-scroll-view__content-container { padding-right: 6px; }
+.lookup-scroll .unity-scroller--vertical { width: 8px; min-width: 8px; margin-left: 4px; }
+.lookup-scroll .unity-scroller__low-button, .lookup-scroll .unity-scroller__high-button { display: none; }
+.lookup-scroll .unity-scroller .unity-base-slider__tracker { background-color: rgb(228, 202, 154); border-width: 0; }
+.lookup-scroll .unity-scroller .unity-base-slider__dragger { background-color: rgb(145, 110, 66); border-width: 0; border-radius: 4px; }
+.lookup-stats { flex-direction: row; flex-wrap: wrap; margin: 8px 0; }
+.lookup-stats .basic-stat-row { width: 50%; min-height: 36px; padding: 5px 12px; background-color: rgb(83, 72, 57); border-bottom-color: rgb(118, 101, 76); }
+.lookup-stats .basic-stat-row Label { font-size: 17px; color: rgb(255, 244, 218); }
+.lookup-stats .basic-stat-row .basic-stat-name { color: rgb(245, 212, 150); }
+.lookup-kit { justify-content: space-between; margin: 6px 0; }
+.lookup-kit Button { flex-grow: 1; flex-basis: 0; min-width: 0; margin: 0 3px; padding: 10px 2px; align-items: center; justify-content: flex-end; border-width: 1px; border-color: rgb(195, 154, 91); background-color: rgb(235, 211, 165); }
+.lookup-kit Button:hover { background-color: rgb(255, 240, 202); border-color: rgb(146, 96, 35); }
+.lookup-kit Button Label { margin-top: 6px; font-size: 16px; color: rgb(84, 61, 38); }
+.lookup-kit .hub-detail-card-face { width: 74px; height: 134px; min-height: 134px; }
+.lookup-kit #lookup-passive Image { width: 84px; height: 134px; }
+.lookup-teams { margin: 12px 0; flex-shrink: 0; }
+.lookup-teams Label { font-size: 16px; color: rgb(184, 210, 229); white-space: normal; }
+.lookup-teams .lookup-teams-title { color: rgb(244, 211, 153); margin-bottom: 6px; font-size: 18px; }
+.lookup-team { margin: 3px 0; padding: 6px 10px; background-color: rgb(16, 35, 51); }
+.lookup-team #character-icon { margin-right: 8px; }
+.lookup-team .lookup-match { border-width: 2px; border-color: rgb(243, 199, 119); }
+.lookup-team #slot-label { font-size: 10px; min-width: 20px; padding: 2px; white-space: nowrap; }
+.lookup-team > Label { flex-grow: 1; flex-basis: 0; min-width: 0; margin-left: 8px; }
+.lookup-dialog .lookup-teams > Label { color: rgb(105, 73, 32); }
+.lookup-dialog .lookup-team { background-color: rgb(83, 72, 57); }
+.lookup-dialog .lookup-team > Label { color: rgb(246, 231, 205); }
+.lookup-confirm { min-height: 46px; margin-top: 12px; color: white; background-color: rgb(176, 27, 46); font-size: 19px; border-width: 1px; border-color: rgb(231, 86, 87); }
+.lookup-confirm:hover { background-color: rgb(201, 38, 57); }
+.compact-layout .lookup-dialog { padding: 14px; width: 640px; }
+.compact-layout .lookup-kit .hub-detail-card-face { width: 58px; height: 105px; min-height: 105px; }
+.compact-layout .lookup-kit #lookup-passive Image { height: 105px; width: 74px; }
+.hub-identity-tags { flex-direction: row; flex-wrap: wrap; min-width: 0; margin-top: 5px; }
+.hub-identity-tag { max-width: 100%; margin-right: 6px; margin-bottom: 5px; padding: 4px 8px; border-width: 1px; border-radius: 12px; font-size: 15px; white-space: nowrap; flex-shrink: 0; }
+.hub-phase-tag { border-color: rgb(71, 190, 173); background-color: rgba(21, 89, 87, .92); color: rgb(189, 255, 237); }
+.hub-trait-tag { border-color: rgb(78, 113, 153); background-color: rgba(20, 38, 60, .94); color: rgb(205, 220, 241); }
+.hub-detail-overlay { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: rgba(0, 8, 18, 0.88); justify-content: center; align-items: center; }
+.hub-detail-dialog { width: 680px; max-width: 94%; max-height: 92%; min-height: 480px; flex-shrink: 0; padding: 24px; border-width: 1px; border-color: rgb(232, 187, 103); background-color: rgb(8, 20, 34); overflow: hidden; }
+.hub-detail-heading { flex-direction: row; align-items: center; justify-content: space-between; margin-bottom: 14px; flex-shrink: 0; width: 100%; }
+.hub-detail-title { flex-grow: 1; flex-shrink: 1; min-width: 0; white-space: normal; font-size: 30px; color: rgb(255, 224, 162); margin-right: 12px; }
+.hub-detail-scroll { flex-grow: 1; flex-shrink: 0; min-height: 320px; width: 100%; }
+.hub-detail-scroll .unity-scroll-view__content-container { flex-shrink: 0; min-height: 100%; width: 100%; max-width: 100%; }
+.hub-detail-scroll .unity-scroll-view__content-viewport { width: 100%; max-width: 100%; overflow: hidden; }
+.hub-detail-choices { flex-direction: row; flex-wrap: wrap; margin-bottom: 18px; flex-shrink: 0; }
+.hub-detail-choices Button { flex-grow: 1; min-width: 50px; min-height: 42px; font-size: 20px; background-color: rgb(22, 39, 55); color: rgb(192, 214, 235); border-width: 1px; border-color: rgb(71, 122, 155); }
+.hub-detail-choices Button.selected { border-color: rgb(245, 204, 133); color: rgb(255, 226, 163); }
+.hub-tooltip-header { flex-direction: row; align-items: center; justify-content: space-between; padding: 12px; background-color: rgb(16, 39, 55); margin-bottom: 12px; min-height: 66px; flex-shrink: 0; width: 100%; }
+.hub-tooltip-icons { flex-direction: row; align-items: center; flex-shrink: 0; margin-right: 8px; }
+.hub-tooltip-icons Image { width: 42px; height: 42px; margin-right: 6px; flex-shrink: 0; }
+.hub-tooltip-title { flex-grow: 1; flex-shrink: 1; min-width: 0; font-size: 21px; color: rgb(255, 255, 255); white-space: normal; margin-right: 8px; }
+.hub-tooltip-status-grid { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-end; flex-shrink: 0; max-width: 45%; }
+.hub-tooltip-status-grid Image { width: 36px; height: 36px; margin-left: 6px; margin-bottom: 2px; flex-shrink: 0; }
+.hub-tooltip-header > Image { width: 42px; height: 42px; margin-right: 8px; flex-shrink: 0; }
+.hub-tooltip-header > Label { flex-grow: 1; flex-shrink: 1; min-width: 0; font-size: 21px; white-space: normal; margin-right: 8px; }
+.hub-tooltip-description { font-size: 23px; color: rgb(241, 235, 219); white-space: normal; padding: 12px 0; border-top-width: 1px; border-top-color: rgb(162, 130, 79); min-height: 84px; flex-shrink: 0; width: 100%; }
+.hub-tooltip-keywords { font-size: 19px; white-space: normal; flex-shrink: 0; width: 100%; margin-top: 6px; }
+.hub-detail-stat { flex-direction: row; justify-content: space-between; padding: 10px 20px; border-bottom-width: 1px; border-bottom-color: rgb(118, 101, 76); flex-shrink: 0; }
+.hub-secondary-stats { background-color: rgb(83, 72, 57); }
+.hub-detail-stat Label { font-size: 19px; color: rgb(246, 231, 205); white-space: normal; }
+.hub-detail-stat .hub-stat-percent { color: rgb(255, 209, 120); }
+.compact-layout .hub-detail-dialog { min-height: 420px; max-height: 90%; flex-shrink: 0; }
+.compact-layout .hub-detail-scroll { min-height: 260px; flex-shrink: 0; }
+.compact-layout .hub-tooltip-description { min-height: 70px; flex-shrink: 0; }
+.compact-layout .hub-tooltip-title { font-size: 18px; }
+.compact-layout .hub-tooltip-header { min-height: 56px; padding: 8px 10px; }
+.compact-layout .hub-tooltip-icons Image { width: 34px; height: 34px; margin-right: 4px; }
+.compact-layout .hub-tooltip-status-grid Image { width: 30px; height: 30px; margin-left: 4px; }
+/* Reference details: rank artwork above a separate, dark description panel. */
+.hub-detail-dialog.hub-reference-dialog { width: 740px; min-height: 480px; max-height: 94%; padding: 0; background-color: rgb(247, 230, 188); border-color: rgb(180, 142, 79); }
+.hub-reference-dialog .hub-detail-heading { padding: 16px 20px; margin-bottom: 0; border-bottom-width: 1px; border-bottom-color: rgb(206, 181, 132); }
+.hub-reference-dialog .hub-detail-title { color: rgb(84, 61, 38); -unity-text-align: middle-center; font-size: 28px; }
+.hub-reference-dialog #hub-detail-close { width: 38px; height: 38px; min-height: 38px; padding: 0; border-radius: 19px; border-width: 2px; border-color: rgb(223, 184, 93); background-color: rgb(159, 26, 31); color: rgb(255, 222, 145); font-size: 28px; }
+.hub-reference-dialog .hub-detail-scroll { flex-shrink: 1; min-height: 0; }
+.hub-reference-preview { flex-shrink: 0; align-items: center; padding: 20px; }
+.hub-rank-cards { flex-direction: row; align-items: center; justify-content: center; width: 100%; }
+.hub-rank-card-choice { border-width: 0; background-color: rgba(0, 0, 0, 0); padding: 8px; margin: 0 6px; align-items: center; flex-shrink: 0; }
+.hub-detail-card-face { width: 112px; height: 204px; min-height: 204px; position: relative; flex-shrink: 0; border-width: 2px; border-color: rgba(0, 0, 0, 0); border-radius: 8px; }
+.hub-detail-card-art { position: absolute; left: 3px; right: 3px; top: 5px; bottom: 18px; }
+.hub-detail-card-frame { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+.hub-detail-card-type { position: absolute; top: 5px; right: 5px; width: 26px; height: 26px; }
+.hub-rank-card-choice.selected .hub-detail-card-face { border-color: rgb(30, 197, 224); background-color: rgba(30, 197, 224, .3); }
+.hub-rank-card-choice:hover .hub-detail-card-face { border-color: rgb(199, 142, 47); }
+.hub-rank-caption { color: rgb(87, 64, 39); font-size: 20px; -unity-font-style: bold; margin-top: 8px; -unity-text-align: middle-center; }
+.hub-rank-arrow { color: rgb(205, 144, 33); font-size: 40px; margin: 0 4px; }
+.hub-current-ultimate-level { color: rgb(105, 73, 32); font-size: 20px; margin: 12px 0; -unity-font-style: bold; }
+.hub-ultimate-levels { flex-direction: row; justify-content: center; width: 100%; }
+.hub-ultimate-level { flex-grow: 1; flex-basis: 0; min-width: 0; min-height: 58px; padding: 6px; margin: 0 4px; border-width: 1px; border-color: rgb(177, 145, 89); background-color: rgb(239, 215, 167); }
+.hub-ultimate-level.selected { border-width: 2px; border-color: rgb(23, 167, 190); background-color: rgb(194, 230, 222); }
+.hub-ultimate-level.current-level { border-bottom-width: 3px; border-bottom-color: rgb(155, 102, 23); }
+.hub-ultimate-level .hub-rank-caption { margin-top: 0; }
+.hub-level-current-marker { color: rgb(119, 75, 21); font-size: 12px; -unity-text-align: middle-center; }
+.hub-passive-preview { width: 170px; height: 170px; margin: 8px 0; }
+.hub-passive-conditions { flex-direction: row; align-items: center; margin-left: 8px; flex-shrink: 0; }
+.hub-passive-conditions Image { width: 30px; height: 30px; margin-left: 6px; }
+.hub-reference-copy { padding: 18px 22px; flex-grow: 1; flex-shrink: 0; background-color: rgb(83, 72, 57); }
+.hub-reference-dialog .hub-tooltip-header { padding: 0 0 12px; margin: 0; background-color: rgba(0, 0, 0, 0); }
+.hub-reference-dialog .hub-tooltip-title { color: rgb(246, 231, 205); }
+.hub-reference-dialog .hub-tooltip-description { border-top-color: rgb(143, 125, 96); padding: 16px 0; -unity-text-align: middle-center; }
+.hub-reference-dialog .hub-tooltip-keywords { color: rgb(100, 210, 229); }
+.compact-layout .hub-reference-dialog .hub-detail-heading { padding: 10px 16px; }
+.compact-layout .hub-reference-dialog .hub-detail-title { font-size: 24px; }
+.compact-layout .hub-reference-preview { padding: 12px 16px; }
+.compact-layout .hub-reference-dialog .hub-detail-card-face { width: 92px; height: 167px; min-height: 167px; }
+.compact-layout .hub-reference-dialog .hub-passive-preview { width: 132px; height: 132px; }
+.compact-layout .hub-reference-copy { padding: 12px 18px; }
+.compact-layout .hub-reference-dialog .hub-tooltip-description { font-size: 19px; }
+.compact-layout .hub-reference-dialog .hub-tooltip-keywords { font-size: 16px; }
+

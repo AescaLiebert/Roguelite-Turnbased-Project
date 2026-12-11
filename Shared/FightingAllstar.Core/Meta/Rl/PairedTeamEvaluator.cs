@@ -336,7 +336,7 @@ namespace FightingAllstar.Core.Meta.Rl
                 {
                     if (!TeamMetaKeyRules.TryCanonicalizeTeam(team, out var key, out var norm)) continue;
                     if (!seenKeys.Add(key)) continue;
-                    if (!norm.All(id => byId.ContainsKey(id))) continue;
+                    if (!TeamIdentityRules.HasUniqueCharacters(norm.Select(id => byId.TryGetValue(id, out var fighter) ? fighter : null))) continue;
                     trackers.Add(new CandidateTracker
                     {
                         TeamKey = key,

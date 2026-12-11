@@ -28,9 +28,9 @@ MonoBehaviour:
   passiveDefinition: {fileID: 11400000, guid: 38291e988642bb44dae86feb8d58d065, type: 2}
   studioSchema: 1
   studioMetadataJson: '{"CategoryId":1220,"MainPhase":1,"SubPhase":3,"SchemaVersion":1,"RuntimeReady":true,"Id":"fighter.ralf94","SourceId":"fighter.ralf94","SourceRecord":0,"DisplayName":"Ralf
-    Jone 94","FamilyId":"family.ralf","Role":"4th Slot Support (Sub)","SeriesId":"series.kof94","AttributeId":"attribute.green","RarityId":"rarity.r","TraitIds":["trait.ikari","trait.series-kof"],"BaseStats":{"Attack":250,"Defense":300,"MaxHealth":5100,"CombatClass":2520,"HasDerivedCombatClass":false,"CombatClassReferenceValue":0,"CombatClassFlatBonus":0,"ConstellationCombatClassBonus":0,"CombatClassReferenceScore":0,"CombatClassGrowthScore":0,"PierceBp":500,"ResistanceBp":2500,"RegenerationBp":0,"CritChanceBp":500,"CritDamageBp":12000,"CritResistanceBp":3000,"CritDefenseBp":3000,"RecoveryBp":11000,"BlockChanceBp":500,"BlockPowerBp":0,"LifeStealBp":500,"EvadeBp":0,"PerceptionBp":10000,"ControlBp":10000,"AvoidanceBp":10000,"ReflectDamageBp":0,"DamageOverTimeDealtBp":0,"DamageDealtBp":0,"AdditionalDamageDealtBp":0,"ShieldEfficiencyBp":0,"ElementalModifiers":[]},"StatGrowth":{"AttackBp":2135,"DefenseBp":2135,"HealthBp":2135,"CombatClassBp":0},"ArtifactLoadout":[],"Skills":[],"PassiveId":"fighter.ralf94.passive.source","PassiveSource":{"SourceType":"Off-Field","Description":"Increases
+    Jone 94","FamilyId":"family.ralf","Role":"4th Slot Support (Sub)","SeriesId":"series.kof94","AttributeId":"attribute.green","RarityId":"rarity.r","TraitIds":["trait.ikari","trait.series-kof"],"BaseStats":{"Attack":250,"Defense":300,"MaxHealth":5100,"CombatClass":2520,"HasDerivedCombatClass":false,"CombatClassReferenceValue":0,"CombatClassFlatBonus":0,"ConstellationCombatClassBonus":0,"CombatClassReferenceScore":0,"CombatClassGrowthScore":0,"PierceBp":500,"ResistanceBp":2500,"RegenerationBp":0,"CritChanceBp":500,"CritDamageBp":12000,"CritResistanceBp":3000,"CritDefenseBp":3000,"RecoveryBp":11000,"BlockChanceBp":500,"BlockPowerBp":0,"LifeStealBp":500,"EvadeBp":0,"PerceptionBp":10000,"ControlBp":10000,"AvoidanceBp":10000,"ReflectDamageBp":0,"DamageOverTimeDealtBp":0,"DamageDealtBp":0,"AdditionalDamageDealtBp":0,"ShieldEfficiencyBp":0,"ElementalModifiers":[]},"StatGrowth":{"AttackBp":2735,"DefenseBp":2735,"HealthBp":2735,"CombatClassBp":0},"ArtifactLoadout":[],"Skills":[],"PassiveId":"fighter.ralf94.passive.source","PassiveSource":{"SourceType":"Off-Field","Description":"Increases
     allies'' Ultimate Card damage by 40%.","Restriction":"All","Provenance":"CharacterObject","Wording":null},"Passive":null,"HolyRelicSource":null,"ReviewNotes":[],"SourceTraits":[],"SourceStats":[],"UltimateTiers":[],"HasUltimateCardSettings":true,"UltimateCategory":0,"UltimateTargetScope":1,"UltimateDamageAnimation":{"HitCount":1,"Range":0,"Reaction":4,"ReactionTiming":0,"ResolvedHitCount":1},"StatsProvenance":0}'
-  studioBundleHash: studio-bundle-v1:e9e076f9abbf609339c694c0066c955cbc19c81af0afb38d7747ed016ca2fe57
+  studioBundleHash: studio-bundle-v1:b22a7f84aa5de53608bea604f095976dc20e2def5f4b9caaff37f809ba5304aa
   studioAuthoringJson: '{"SchemaVersion":5,"Id":"studio.native.c819b94da18eaf94dbd8b585329c676b","Name":"Ralf
     Jone 94","SourceCharacterId":"fighter.ralf94","LegacyCharacter":null,"AuthoredCharacter":null,"OwnsOpeningGauge":false,"ReplacedNativeReactionIds":[],"NativeReactionOrder":[],"CompatibilityReasons":{},"Parameters":[],"Rules":[],"Conditions":[],"Actions":[],"Modules":[],"Resources":[],"Statuses":[],"Policies":[],"AbilityVariants":[],"AbilityOverrides":[],"Description":{"SchemaVersion":1,"Id":"description.default","OwnerId":"studio.native.c819b94da18eaf94dbd8b585329c676b","DefaultLocale":"en","Locales":[{"Locale":"en","ReviewState":"Draft","ReviewedTextHash":"","ReviewedGameplayHash":"","Blocks":[{"Id":"paragraph.main","Kind":0,"StyleId":"","Source":"Increases
     allies'' Ultimate Card damage by 40%.","MechanicIds":[],"HasFallback":true,"Branches":[],"DetachedSnippetOrigins":[]}]}],"Bindings":[]},"Presentation":{"Id":"presentation.default","ActorAssetGuid":null,"ActionClipGuid":null,"ReactionClipGuid":null,"DurationMilliseconds":1000}}'
@@ -62,9 +62,9 @@ MonoBehaviour:
   fighterAwakening: 0
   fighterUltimateLevel: 0
   LevelGrowth:
-    AttackBp: 2135
-    DefenseBp: 2135
-    HealthBp: 2135
+    AttackBp: 2735
+    DefenseBp: 2735
+    HealthBp: 2735
   Classpower: 2520
   attack: 250
   defense: 300

@@ -12,10 +12,12 @@ namespace FightingAllstar.Presentation.Content
     /// <summary>Builds combat definitions from CharacterObject and its card/passive assets.</summary>
     public static class CharacterObjectCatalogBuilder
     {
+        public const string DefaultContentVersion = "scriptable-object-cards-v1";
+
         public static ContentCatalog Load(TextAsset sharedContent)
         {
             var catalog = sharedContent == null ? new ContentCatalog {
-                ContentVersion = "scriptable-object-cards-v1",
+                ContentVersion = DefaultContentVersion,
                 ElementalRules = ElementalRuleSet.CreateDefault(),
                 StatusRecipes = StandardEffectDatabase.CreateStatusRecipes(),
                 AttackEffectRecipes = StandardEffectDatabase.CreateAttackEffects()

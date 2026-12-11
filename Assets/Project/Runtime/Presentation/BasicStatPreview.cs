@@ -8,18 +8,29 @@ namespace FightingAllstar.Presentation
         public static void Render(VisualElement container, StatBlock current, StatBlock next = null)
         {
             if (container == null || current == null) return;
-            container.Clear(); container.AddToClassList("basic-stat-preview");
-            Add(container, "CC", current.CombatClass, next?.CombatClass);
-            Add(container, "ATK", current.Attack, next?.Attack);
-            Add(container, "DEF", current.Defense, next?.Defense);
-            Add(container, "HP", current.MaxHealth, next?.MaxHealth);
+            // Reuse the same rows between upgrades. Only cap transitions change the column count.
+            var columns = next == null ? 2 : 4;
+            if (container.childCount != 4 || container[0].childCount != columns)
+            {
+                container.Clear();
+                container.AddToClassList("basic-stat-preview");
+                foreach (var stat in new[] { "CC", "ATK", "DEF", "HP" })
+                {
+                    var row = new VisualElement(); row.AddToClassList("basic-stat-row");
+                    AddLabel(row, stat, "basic-stat-name"); AddLabel(row, "", "basic-stat-current");
+                    if (next != null) { AddLabel(row, "→", "basic-stat-arrow"); AddLabel(row, "", "basic-stat-next"); }
+                    container.Add(row);
+                }
+            }
+            Update(container[0], current.CombatClass, next?.CombatClass);
+            Update(container[1], current.Attack, next?.Attack);
+            Update(container[2], current.Defense, next?.Defense);
+            Update(container[3], current.MaxHealth, next?.MaxHealth);
         }
-        private static void Add(VisualElement container, string stat, int value, int? next)
+        private static void Update(VisualElement row, int value, int? next)
         {
-            var row = new VisualElement(); row.AddToClassList("basic-stat-row");
-            AddLabel(row, stat, "basic-stat-name"); AddLabel(row, value.ToString("N0"), "basic-stat-current");
-            if (next.HasValue) { AddLabel(row, "→", "basic-stat-arrow"); AddLabel(row, next.Value.ToString("N0") + (next.Value > value ? "  ↑" : ""), "basic-stat-next"); }
-            container.Add(row);
+            ((Label)row[1]).text = value.ToString("N0");
+            if (next.HasValue) ((Label)row[3]).text = next.Value.ToString("N0") + (next.Value > value ? "  ↑" : "");
         }
         private static void AddLabel(VisualElement row, string text, string css) { var label = new Label(text); label.AddToClassList(css); row.Add(label); }
     }

@@ -190,6 +190,7 @@ public static class CharacterPassiveMetadata
         public bool RuntimeReady => runtimeReady;
         public string FamilyId => familyId;
         public string SeriesId => seriesId;
+        public string MaterialSeriesId => FranchiseTraits.MaterialSeriesId(TraitIds);
         public string Role => role;
         public CharacterMainPhase MainPhase => CharacterPhaseRules.ResolveMainPhase(mainPhase, id);
         public CharacterSubPhase SubPhase => CharacterPhaseRules.ResolveSubPhase(subPhase, id);

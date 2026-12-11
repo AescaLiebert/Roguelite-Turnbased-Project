@@ -22,7 +22,7 @@ public sealed class PlayerInventoryProfileSOEditor : Editor
         {
             var charCount = snapshot.characters != null ? snapshot.characters.Count : 0;
             var artifactCount = snapshot.items?.Artifacts?.Count ?? 0;
-            EditorGUILayout.HelpBox($"Diamonds: {snapshot.diamonds:N0} | Characters: {charCount} | Artifacts: {artifactCount} | Guarantee: {snapshot.featuredGuaranteeProgress}/300", MessageType.Info);
+            EditorGUILayout.HelpBox($"Diamonds: {snapshot.diamonds:N0} | Characters: {charCount} | Artifacts: {artifactCount} | Pity tracks: {snapshot.bannerPity?.Count ?? 0}", MessageType.Info);
         }
 
         EditorGUILayout.BeginVertical("box");

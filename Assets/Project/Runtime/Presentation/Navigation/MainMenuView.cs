@@ -95,21 +95,28 @@ namespace FightingAllstar.Presentation.Navigation
         {
             private readonly VisualElement _root;
             private bool _subscribed;
+            private string _subject;
             public Binding(VisualElement root, VisualElement stage)
             {
                 _root = root;
                 root.Q<Button>("backpack").clicked += () => BackpackView.Show(root);
                 stage.RegisterCallback<AttachToPanelEvent>(_ => Subscribe());
-                stage.RegisterCallback<DetachFromPanelEvent>(_ => { if (_subscribed) PlayerInventoryService.InventoryChanged -= Refresh; _subscribed = false; });
+                stage.RegisterCallback<DetachFromPanelEvent>(_ => { if (_subscribed) PlayerInventoryService.InventoryChanged -= InventoryChanged; _subscribed = false; });
                 if (stage.panel != null) Subscribe(); else Refresh();
             }
             private void Subscribe()
             {
-                if (!_subscribed) { PlayerInventoryService.InventoryChanged += Refresh; _subscribed = true; }
+                if (!_subscribed) { PlayerInventoryService.InventoryChanged += InventoryChanged; _subscribed = true; }
                 Refresh();
+            }
+            private void InventoryChanged()
+            {
+                // Equipment and level changes do not alter the saved dungeon.
+                if (_subject != PlayerInventoryService.Instance?.SubjectId) Refresh();
             }
             public void Refresh()
             {
+                _subject = PlayerInventoryService.Instance?.SubjectId;
                 var loaded = new LocalRunStateStore().TryLoad(out var run);
                 if (!loaded || run.UserId != PlayerInventoryService.Instance?.SubjectId) run = null;
                 RefreshDungeon(_root, run);

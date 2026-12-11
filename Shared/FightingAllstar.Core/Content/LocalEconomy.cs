@@ -398,6 +398,7 @@ namespace FightingAllstar.Core.Economy
             if (definitionIds == null || definitionIds.Count != 4)
                 throw new ArgumentException("Formation requires exactly four slots.", nameof(definitionIds));
             var unique = new HashSet<string>(StringComparer.Ordinal);
+            var identities = new HashSet<(bool HasFamily, string Id)>();
             foreach (var id in definitionIds)
             {
                 if (string.IsNullOrWhiteSpace(id) || !unique.Add(id))
@@ -405,6 +406,8 @@ namespace FightingAllstar.Core.Economy
                 if (FindOwned(id) == null) throw new InvalidOperationException(id + " is not owned by this profile.");
                 var definition = _catalog.Characters.Find(item => item != null && item.Id == id && item.RuntimeReady);
                 if (definition == null) throw new InvalidOperationException(id + " has no published runtime definition.");
+                if (!identities.Add(TeamIdentityRules.Identity(definition)))
+                    throw new InvalidOperationException(TeamIdentityRules.FamilyConflictMessage);
             }
             _state.FormationDefinitionIds = new List<string>(definitionIds);
             _state.Revision++;

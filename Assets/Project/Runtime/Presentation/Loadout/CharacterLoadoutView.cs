@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using FightingAllstar.Presentation.Route;
+using FightingAllstar.Presentation.Navigation;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
@@ -35,6 +36,7 @@ namespace FightingAllstar.Presentation.Loadout
             _manager.EnsureInitialized();
             AccountHeaderView.Bind(_root, _manager.OnBackButtonClicked);
             _root.Q<TextField>("fighter-search").RegisterValueChangedCallback(_ => RefreshCollection());
+            _root.Q<Button>("active-character-equipment").clicked += OpenEquipment;
             _root.Q<Button>("clear-position").clicked += () => Assign(null);
             _root.Q<Button>("loadout-play").clicked += () =>
             {
@@ -51,23 +53,20 @@ namespace FightingAllstar.Presentation.Loadout
             });
             Refresh();
         }
+        private void OpenEquipment()
+        {
+            var roster = Enumerable.Range(0, 4).Select(i => _manager.GetSlot(i)?.AssignedCharacter)
+                .Where(c => c != null).ToList();
+            if (roster.Count == 0) return;
+            var selected = _manager.GetSlot(_selected)?.AssignedCharacter;
+            CharacterHubView.Show(_root, selected != null ? selected : roster[0], roster, Refresh);
+        }
+
         private void ApplySuggestedTeam(IReadOnlyList<string> recommendedSlots)
         {
             if (recommendedSlots == null || recommendedSlots.Count == 0) return;
-            var owned = PlayerInventoryService.Instance?.GetOwnedDefinitions();
-            if (owned == null) return;
-            var byId = new Dictionary<string, CharacterObject>(StringComparer.Ordinal);
-            foreach (var c in owned)
-                if (c != null && !string.IsNullOrEmpty(c.DefinitionId) && !byId.ContainsKey(c.DefinitionId))
-                    byId.Add(c.DefinitionId, c);
-
-            var applied = 0;
-            for (var i = 0; i < 4 && i < recommendedSlots.Count; i++)
-            {
-                var defId = recommendedSlots[i];
-                if (string.IsNullOrEmpty(defId) || !byId.TryGetValue(defId, out var character)) continue;
-                if (_manager.TryAssignToSlot(i, character, out _)) applied++;
-            }
+            var applied = _manager.ApplySuggestedFormation(recommendedSlots, out var error);
+            if (error != null) SetOptionalLabelText("loadout-status", error);
 
             if (applied > 0)
             {
@@ -138,6 +137,7 @@ namespace FightingAllstar.Presentation.Loadout
                 slots.Add(button);
             }
             var assigned = Enumerable.Range(0, 4).Select(i => _manager.GetSlot(i)?.AssignedCharacter).Where(c => c != null).ToList();
+            _root.Q<Button>("active-character-equipment").SetEnabled(assigned.Count > 0);
             var teamCC = LoadoutStats.TeamCombatClass(assigned);
             var enemyCC = LoadoutStats.EnemyCombatClass;
             var ccLabel = _root.Q<Label>("formation-stats");

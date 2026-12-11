@@ -72,7 +72,7 @@ public static class ArtifactImprovementsUiChecks
         for (var slot = 1; slot < 5; slot++) wallet.Artifacts.Add(Piece("equipped-" + slot, (ArtifactSlot)slot));
         for (var i = 0; i < 35; i++) wallet.Artifacts.Add(Piece("material-" + i.ToString("D2"), (ArtifactSlot)(i % 5), rarity: ArtifactRarity.Common));
         foreach (var item in ItemCatalog.UpgradeMaterials()) wallet.Materials.Add(new ItemAmount { ItemId = item.Id, Amount = 10000 });
-        wallet.Materials.Add(new ItemAmount { ItemId = ItemCatalog.SeriesId(fighter.SeriesId), Amount = 10000 });
+        wallet.Materials.Add(new ItemAmount { ItemId = ItemCatalog.SeriesId(fighter.MaterialSeriesId), Amount = 10000 });
         inventory.Snapshot.items = wallet; inventory.SaveCurrent();
     }
     private static void Transactions()

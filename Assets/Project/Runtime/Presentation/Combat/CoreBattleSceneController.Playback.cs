@@ -8,7 +8,7 @@ using UnityEngine.UIElements;
 
 namespace FightingAllstar.Presentation.Combat
 {
-    public enum BattlePresentationPhase { ComparingCC, OpeningDeal, Planning, CardExecution, TurnSwitch, Complete, ResolvingStatus, EnemyPlanning, ResolvingSummon, DeckRealign }
+    public enum BattlePresentationPhase { ComparingCC, OpeningDeal, Planning, CardExecution, TurnSwitch, Complete, ResolvingStatus, EnemyPlanning, ResolvingSummon, DeckRealign, KoSequence }
 
     public sealed partial class CoreBattleSceneController
     {
@@ -148,7 +148,7 @@ namespace FightingAllstar.Presentation.Combat
             UpdateTargetVisual();
             UpdateTauntVisuals();
             if (_skipButton != null) _skipButton.style.display = phase == BattlePresentationPhase.Planning ||
-                phase == BattlePresentationPhase.Complete ? DisplayStyle.None : DisplayStyle.Flex;
+                phase == BattlePresentationPhase.Complete || phase == BattlePresentationPhase.KoSequence ? DisplayStyle.None : DisplayStyle.Flex;
             if (_phaseTurnLabel != null && _snapshot != null)
             {
                 _phaseTurnLabel.text = "TURN " + Mathf.Max(1, _snapshot.TurnNumber);
@@ -165,6 +165,7 @@ namespace FightingAllstar.Presentation.Combat
                 BattlePresentationPhase.TurnSwitch => "TURN CHANGE",
                 BattlePresentationPhase.ResolvingStatus => "RESOLVING STATUS",
                 BattlePresentationPhase.ResolvingSummon => "RESOLVING SUMMON",
+                BattlePresentationPhase.KoSequence => "KO!",
                 _ => "BATTLE COMPLETE"
             };
         }
@@ -480,10 +481,10 @@ namespace FightingAllstar.Presentation.Combat
             kind == BattleEventKind.ElementalReactionTriggered || kind == BattleEventKind.ElementStatusApplied ||
             kind == BattleEventKind.ElementStatusesChanged;
 
-        private IEnumerator PresentFeedbackBatch(IReadOnlyList<BattleEvent> batch)
+        private IEnumerator PresentFeedbackBatch(IReadOnlyList<BattleEvent> batch, ISet<string> lethalTargetIds = null)
         {
             var (impacts, hitCount, visible) = ApplyFeedbackBatch(batch);
-            if (impacts.Count > 0) yield return _stage.ReactMultiple(impacts, HitImpactScale(hitCount));
+            if (impacts.Count > 0) yield return _stage.ReactMultiple(impacts, HitImpactScale(hitCount), lethalTargetIds);
             else if (visible) _stage.PlayCue(3);
             if (visible && !_hitWindow && eventDelay > 0) yield return new WaitForSecondsRealtime(eventDelay);
         }
@@ -1118,7 +1119,8 @@ namespace FightingAllstar.Presentation.Combat
             _profilePlayback?.Record(item);
             if (_fighterBillboards.TryGetValue(item.SourceId, out var hud) && hud != null) hud.gameObject.SetActive(false);
             if (_targetReticle != null) _targetReticle.SetVisible(false);
-            FloatText(item.SourceId, "DEFEATED", "status");
+            if (!_koSequenceActive && !_koSequenceCompleted)
+                FloatText(item.SourceId, "DEFEATED", "status");
             _stage.BeginDefeat(item.SourceId);
             BattlePlaybackState.Apply(_displayState, item);
             SyncUltimateReady();
@@ -1700,16 +1702,14 @@ namespace FightingAllstar.Presentation.Combat
             SetControls(false);
             ClearExecution();
             if (_targetReticle != null) _targetReticle.SetVisible(false);
-            if (!_battleLab && !_trainingMode && !FightingAllstar.Adapters.LocalEncounterContext.IsPreview &&
-                FightingAllstar.Presentation.Route.DungeonFlowContext.ActiveRun?.PendingBattleId == _snapshot.MatchId)
+            if (TryPresentDungeonBattleResult())
             {
-                // Battle playback has finished: return straight to the run's victory grant popup or retryable stage.
-                FinishBattle();
+                CompleteLabStatistics();
                 return;
             }
             if (_resultPanel != null) ScreenMotion.ShowModal(_resultPanel);
             if (_resultTitle != null) _resultTitle.text = _snapshot.IsDraw ? "DRAW" :
-                _snapshot.Winner == TeamSide.Player ? "VICTORY" : "DEFEAT";
+                _snapshot.Winner == TeamSide.Player ? "YOU WIN" : "DEFEAT";
             CompleteLabStatistics();
             if (_resultPanel == null) FinishBattle();
         }
@@ -1719,6 +1719,7 @@ namespace FightingAllstar.Presentation.Combat
             _profilePlayback?.Cancel();
             if (_inspector != null || _session == null || _isAnimatingCards || PresentationPhase == BattlePresentationPhase.Complete || CanPlan) return;
             StopAllCoroutines();
+            ResetKoSequenceState();
             ClearHandDrag();
             ClearEnemyPlan();
             ClearEnemyHandRealignment();
@@ -1776,6 +1777,8 @@ namespace FightingAllstar.Presentation.Combat
             _inspector = null;
             _inspectHeldId = null;
             StopAllCoroutines();
+            ResetKoSequenceState();
+            DisposeBattleRewardSequence();
             ClearHandDrag();
             ClearEnemyPlan();
             ClearEnemyHandRealignment();

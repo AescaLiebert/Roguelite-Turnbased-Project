@@ -113,10 +113,12 @@ internal static partial class BattlePlaybackChecks
                     "Overkill must not inflate lifesteal beyond the target's one point of actual HP loss.");
             Check(!damage.Any(e => e.TargetId == reserveId) && events.Count(e => e.Kind == BattleEventKind.FighterDefeated) == 1,
                 "The combo must not retarget to a reserve or finalize the same defeat twice.");
-            Check(events.FindIndex(e => e.Kind == BattleEventKind.FighterDefeated) >
-                events.FindIndex(e => e.Kind == BattleEventKind.ActionCompleted) &&
-                events.FindIndex(e => e.Kind == BattleEventKind.ActionCompleted) > events.FindLastIndex(e => e.Kind == BattleEventKind.DamageApplied),
-                "Defeat must occur only after the full card action has completed.");
+            var defeatIndex = events.FindIndex(e => e.Kind == BattleEventKind.FighterDefeated);
+            var afterDamageIndex = events.FindIndex(e => e.Kind == BattleEventKind.ActionTiming && e.Timing == CardEffectTiming.AfterDamage);
+            var afterActionIndex = events.FindIndex(e => e.Kind == BattleEventKind.ActionTiming && e.Timing == CardEffectTiming.AfterAction);
+            Check(defeatIndex > events.FindLastIndex(e => e.Kind == BattleEventKind.DamageApplied) &&
+                defeatIndex < afterDamageIndex && afterDamageIndex < afterActionIndex,
+                "Defeat must resolve right after Final Damage and before AfterDamage/AfterAction.");
             Check(events.Where(e => e.Kind == BattleEventKind.HitStarted).All(e => e.TargetIds.Contains(victims.Fighters[0].Id)),
                 "The zero-HP recipient must remain in every hit marker for recoil and FCT playback.");
             Check(lethalNext.RngDrawCount - lethal.RngDrawCount == (ulong)(damage.Count * 2),

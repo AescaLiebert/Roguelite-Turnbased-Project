@@ -38,6 +38,7 @@ namespace TeamMetaTierlistChecks
             TestPerCharacterTop10PruningAndMaxResultsCap();
             TestSameFourRosterDedupeKeepsHighestRank();
             TestRoleAndRarityAwareGeneratorFindsFullSsrTeam();
+            TestTeamCandidateFamilyUniqueness();
             TestEloAndDominanceSeparatesEqualWinRateFourthSlots();
             TestActiveCoreDeduplicationKeepsStrongestFourthSlot();
 
@@ -778,6 +779,44 @@ namespace TeamMetaTierlistChecks
                 TeamMetaKeyRules.TryBuildActiveCoreKey(g.Slots, out var ck) && ck == ssrCore);
             Assert(ssrCoreVariants >= 2, "Top 3-active SSR core must seed sibling 4th-slot playoff variants, got " + ssrCoreVariants);
             Pass("RoleAndRarityAwareGeneratorFindsFullSsrTeam");
+        }
+
+        private static void TestTeamCandidateFamilyUniqueness()
+        {
+            var roster = Enumerable.Range(0, 6).Select(i => new CharacterDefinition
+            {
+                Id = "variant-" + i,
+                FamilyId = i < 3 ? "family.same-person" : null,
+                Role = i == 1 ? "4th Slot Support (Sub)" : "Attacker",
+                RuntimeReady = true,
+                BaseStats = new StatBlock { MaxHealth = 100 }
+            }).ToList();
+            var byId = roster.ToDictionary(c => c.Id);
+            var profile = DungeonProfile.Filtered(null, 1, 0);
+            var invalid = new[] { roster[0].Id, roster[3].Id, roster[4].Id, roster[1].Id };
+            profile.EnemyFormationTemplates.Add(new EnemyFormationTemplate { Id = "invalid-preset",
+                Fighters = invalid.Select(id => new EnemyFormationMember { FighterId = id }).ToList() });
+
+            var rng = new System.Random(741);
+            bool IsLegal(GeneratedCandidateTeam team) => TeamIdentityRules.HasUniqueCharacters(team.Slots.Select(id => byId[id]));
+            var generated = TeamCandidateGenerator.GenerateCandidates(roster, profile, rng: rng);
+            Assert(generated.Count > 0 && generated.All(IsLegal), "Candidate generation must filter conflicting templates and fill with unique families.");
+            Assert(generated.SelectMany(team => team.Slots).Contains(roster[1].Id), "An alternate version must stay eligible for other teams.");
+            Assert(TeamCandidateGenerator.GenerateCandidates(roster.Take(5).ToList(), profile).Count == 0,
+                "The candidate generator must handle fewer than four distinct identities.");
+
+            var playoffs = TeamCandidateGenerator.GenerateFourthSlotPlayoffVariants(invalid, roster, null);
+            Assert(playoffs.Count == 1 && playoffs.All(IsLegal), "Reserve playoffs must exclude families in the active core.");
+            var invalidCore = new[] { roster[0].Id, roster[1].Id, roster[3].Id };
+            Assert(TeamCandidateGenerator.GenerateFourthSlotPlayoffVariants(invalidCore, roster, null).Count == 0,
+                "A conflicting active core must not produce playoff variants.");
+
+            var mutations = Enumerable.Range(0, 40)
+                .Select(_ => TeamCandidateGenerator.TryMutateTeam(playoffs[0].Slots, roster, null, rng))
+                .Where(team => team != null).ToList();
+            Assert(mutations.Count > 0 && mutations.All(IsLegal), "Mutation must allow replacing a version and exclude retained families.");
+            Assert(TeamCandidateGenerator.TryMutateTeam(invalid, roster, null, rng) == null, "A conflicting parent must not enter evolution.");
+            Pass("TeamCandidateFamilyUniqueness");
         }
 
         private static void TestEloAndDominanceSeparatesEqualWinRateFourthSlots()

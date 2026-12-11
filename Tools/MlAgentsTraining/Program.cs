@@ -33,9 +33,10 @@ namespace MlAgentsTrainingRunner
             var catalog = LoadCatalog(catalogPath);
             var eligible = catalog.Where(c => c != null && c.RuntimeReady && c.BaseStats != null && profile.Accepts(c)).ToList();
 
-            if (eligible.Count < 4)
+            var distinctFighters = eligible.Select(TeamIdentityRules.Identity).Distinct().Count();
+            if (distinctFighters < 4)
             {
-                Console.Error.WriteLine($"Not enough eligible runtime-ready fighters ({eligible.Count}) for {profile.DisplayName}.");
+                Console.Error.WriteLine($"Not enough distinct eligible character identities ({distinctFighters}) for {profile.DisplayName}.");
                 return 1;
             }
 
