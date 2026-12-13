@@ -25,6 +25,7 @@ public class SkillCardSO : ScriptableObject
         if (!StudioOwned) return null;
         if (studioSchema != 1) throw new InvalidOperationException("Unsupported Studio skill schema: " + studioSchema);
         var definition = SnapshotJson.Deserialize<SkillDefinition>(studioDefinitionJson) ?? throw new InvalidOperationException("Studio skill payload is missing.");
+        definition.HasAuthoredCategory = true;
         CardRules.ApplySharedSkillSettings(definition);
         return definition;
     }

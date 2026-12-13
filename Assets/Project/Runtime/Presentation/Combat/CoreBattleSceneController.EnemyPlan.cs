@@ -168,6 +168,29 @@ namespace FightingAllstar.Presentation.Combat
             }
         }
 
+        private void RefreshPlannedCardRank(BattleEvent item, FighterState owner)
+        {
+            if (_executionIndex < 0 || _displayState.Execution?.Side != owner.Side) return;
+            var queuedStates = _displayState.Execution.Actions;
+            for (var index = _executionIndex; index < _executionEvents.Count; index++)
+            {
+                var planned = _executionEvents[index];
+                if (planned.CardId != item.CardId || planned.Card == null ||
+                    index >= queuedStates.Count || queuedStates[index].State != PlannedActionState.Pending) continue;
+                CardRules.ApplyRankChange(planned.Card, item);
+                if (owner.Side == TeamSide.Player)
+                {
+                    var entry = _actionSlotCardEntries.Find(slot => slot.ActionIndex == index);
+                    if (entry?.View != null) UpdateCardButton(entry.View, planned.Card, owner);
+                }
+                else if (index < _enemyPlanSlots.Count)
+                {
+                    var back = _enemyPlanSlots[index].Q<VisualElement>(className: "enemy-hand-card");
+                    if (back != null) UpdateEnemyCardBack(back, planned.Card);
+                }
+            }
+        }
+
         private void AdvanceEnemyPlan(BattleEvent item)
         {
             if (_enemyPlanField == null || _enemyPlanField.resolvedStyle.display == DisplayStyle.None) return;

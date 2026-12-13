@@ -38,3 +38,14 @@ mlagents-learn Tools/MlAgentsTraining/config/fighting_allstar_ppo.yaml `
 ```
 
 4. Plug the exported `.onnx` model (via `RlActionBattlePolicy`) into `PairedTeamEvaluator.EvaluateBucket(...)` and upload the resulting `AiBucketEvaluationBatch` to the server's `TeamMetaAggregationService.IngestAiEvaluationBatchAsync(...)`.
+
+## 3. Long Multi-Stage WIP Self-Play Pipeline (Open Circuit, Lv.90 C1)
+
+1. Build the headless Windows trainer once from Unity Editor (`Tools → Fighting Allstar → Build Headless MLagent Trainer`) or let the script build it automatically when Unity Editor is closed.
+2. Run the 5-stage sequential self-play script (`WIP-Launch` 40k → `WIP-Begin` 100k → `WIP-Middle` 200k → `WIP-Late` 400k → `WIP-META` 800k steps):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File Tools/MlAgentsTraining/RunLongWipSelfPlayTraining.ps1
+```
+
+Optional flags: `-CleanPreviousData` (purge old `results/`, `archive/`, and `MetaTierlists/` before starting), `-StartFromStage <Launch|Begin|Middle|Late|META>`, `-Resume`, `-Force`, `-DryRun`.

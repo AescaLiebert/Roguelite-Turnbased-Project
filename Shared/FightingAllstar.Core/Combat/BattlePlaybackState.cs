@@ -58,9 +58,8 @@ namespace FightingAllstar.Core.Combat
                     break;
                 case BattleEventKind.CardRankChanged:
                     var cardTeam = target == null ? team : display.Team(target.Side);
-                    var rankedCard = cardTeam?.Hand.Find(c => c.Id == item.CardId);
-                    if (rankedCard != null)
-                    { rankedCard.Rank = item.Amount; if (item.Card != null) { rankedCard.Category = item.Card.Category; rankedCard.EffectCategory = item.Card.EffectCategory; rankedCard.TargetScope = item.Card.TargetScope; } }
+                    CardRules.ApplyRankChange(cardTeam?.Hand.Find(c => c.Id == item.CardId), item);
+                    display.Execution?.ApplyRankChange(item);
                     break;
                 case BattleEventKind.PassiveStatsChanged:
                     if (target != null)

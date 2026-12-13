@@ -29,7 +29,7 @@
                                         <ui:Label text="KOF" class="card-title heavy"/>
                                         <ui:Label text="THE KING OF FIGHTERS" class="stage-series condensed"/>
                                         <ui:Label name="kof-availability" text="CHECKING FIGHTERS" class="availability condensed"/>
-                                        <ui:Label text="9 ROUTE ROWS · BRANCHING PATHS" class="route-info condensed"/>
+                                        <ui:Label text="SERIES DUNGEON · STAGE CARDS" class="route-info condensed"/>
                                     </ui:VisualElement>
                                 </ui:Button>
                                 <ui:Button name="tekken" tooltip="Select TEKKEN" class="dungeon-card stage-tekken">
@@ -37,7 +37,7 @@
                                         <ui:Label text="TEKKEN" class="card-title heavy"/>
                                         <ui:Label text="IRON FIST TOURNAMENT" class="stage-series condensed"/>
                                         <ui:Label name="tekken-availability" text="CHECKING FIGHTERS" class="availability condensed"/>
-                                        <ui:Label text="9 ROUTE ROWS · BRANCHING PATHS" class="route-info condensed"/>
+                                        <ui:Label text="SERIES DUNGEON · STAGE CARDS" class="route-info condensed"/>
                                     </ui:VisualElement>
                                 </ui:Button>
                                 <ui:Button name="soul-calibur" tooltip="Select SOUL CALIBUR" class="dungeon-card stage-soul">
@@ -45,7 +45,7 @@
                                         <ui:Label text="SOUL CALIBUR" class="card-title heavy"/>
                                         <ui:Label text="SOULS AND SWORDS" class="stage-series condensed"/>
                                         <ui:Label name="soul-calibur-availability" text="CHECKING FIGHTERS" class="availability condensed"/>
-                                        <ui:Label text="9 ROUTE ROWS · BRANCHING PATHS" class="route-info condensed"/>
+                                        <ui:Label text="SERIES DUNGEON · STAGE CARDS" class="route-info condensed"/>
                                     </ui:VisualElement>
                                 </ui:Button>
                                 <ui:Button name="genshin-impact" tooltip="Select GENSHIN IMPACT" class="dungeon-card stage-genshin">
@@ -53,7 +53,7 @@
                                         <ui:Label text="GENSHIN IMPACT" class="card-title heavy"/>
                                         <ui:Label text="TEYVAT" class="stage-series condensed"/>
                                         <ui:Label name="genshin-impact-availability" text="CHECKING FIGHTERS" class="availability condensed"/>
-                                        <ui:Label text="9 ROUTE ROWS · BRANCHING PATHS" class="route-info condensed"/>
+                                        <ui:Label text="SERIES DUNGEON · STAGE CARDS" class="route-info condensed"/>
                                     </ui:VisualElement>
                                 </ui:Button>
                             </ui:VisualElement>
@@ -84,7 +84,7 @@
                                     </ui:VisualElement>
                                 </ui:VisualElement>
                                 <ui:Label name="stage-route-info" class="section-heading"/>
-                                <ui:Label text="Choose your route, then prepare your formation. Dungeon Preview shows fighters eligible for this stage filter." class="body-copy"/>
+                                <ui:Label name="selection-hint" class="body-copy"/>
                             </ui:VisualElement>
                             <ui:VisualElement class="reward-row">
                                 <ui:VisualElement class="reward-copy">

@@ -23,9 +23,13 @@ namespace FightingAllstar.Presentation.Route
         public static List<CharacterDefinition> Catalog { get; private set; }
         public static int BaseCompletionDiamonds { get; private set; } = 320;
         public static bool IsDungeonLoadoutMode => ActiveProfile != null;
+        public static bool UsesSessionRoster => ActiveRun?.Mode == DungeonMode.SeriesDungeon;
+
+        public static RunFighterState FindRunFighter(string definitionId) =>
+            ActiveRun?.Roster.Find(f => f.DefinitionId == definitionId);
 
         public static bool IsCharacterDefeated(CharacterObject character) => character != null &&
-            ActiveRun?.Roster.Exists(f => f.DefinitionId == character.DefinitionId && (f.IsDefeated || f.CurrentHealth <= 0)) == true;
+            FindRunFighter(character.DefinitionId) is RunFighterState fighter && (fighter.IsDefeated || fighter.CurrentHealth <= 0);
 
         public static void BeginDungeonFlow(DungeonProfile profile, int difficulty, string userId, ulong seed,
             string contentVersion, string contentHash, IReadOnlyList<CharacterDefinition> catalog, int baseDiamonds)

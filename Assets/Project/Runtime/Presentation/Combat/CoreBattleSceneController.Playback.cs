@@ -269,6 +269,8 @@ namespace FightingAllstar.Presentation.Combat
                 if (item.Kind == BattleEventKind.CardPlayed || item.Kind == BattleEventKind.CardMoved ||
                     item.Kind == BattleEventKind.CardsMerged)
                     yield return AnimateCardEvent(item, true);
+                else if (item.Kind == BattleEventKind.CardRankChanged)
+                    PresentRankChanges(CollectRankChanges(events, ref i));
                 else if (ImpactPresentationRules.IsImpactMember(item))
                 {
                     var batch = new List<BattleEvent> { item };
@@ -481,9 +483,11 @@ namespace FightingAllstar.Presentation.Combat
             kind == BattleEventKind.ElementalReactionTriggered || kind == BattleEventKind.ElementStatusApplied ||
             kind == BattleEventKind.ElementStatusesChanged;
 
-        private IEnumerator PresentFeedbackBatch(IReadOnlyList<BattleEvent> batch, ISet<string> lethalTargetIds = null)
+        private IEnumerator PresentFeedbackBatch(IReadOnlyList<BattleEvent> batch, ISet<string> lethalTargetIds = null,
+            bool restoreUltimateHud = false)
         {
             var (impacts, hitCount, visible) = ApplyFeedbackBatch(batch);
+            if (restoreUltimateHud) SetUltimateHud(false);
             if (impacts.Count > 0) yield return _stage.ReactMultiple(impacts, HitImpactScale(hitCount), lethalTargetIds);
             else if (visible) _stage.PlayCue(3);
             if (visible && !_hitWindow && eventDelay > 0) yield return new WaitForSecondsRealtime(eventDelay);
@@ -678,6 +682,49 @@ namespace FightingAllstar.Presentation.Combat
             yield return PresentEventCore(item);
         }
 
+        private static List<BattleEvent> CollectRankChanges(IReadOnlyList<BattleEvent> events, ref int index)
+        {
+            var first = events[index];
+            var changes = new List<BattleEvent> { first };
+            while (index + 1 < events.Count)
+            {
+                var next = events[index + 1];
+                if (next.Kind != BattleEventKind.CardRankChanged || next.SourceId != first.SourceId ||
+                    next.RootActionId != first.RootActionId || next.ResolvedInDraft != first.ResolvedInDraft) break;
+                changes.Add(next);
+                index++;
+            }
+            return changes;
+        }
+
+        private void PresentRankChanges(List<BattleEvent> changes)
+        {
+            var sides = new HashSet<TeamSide>();
+            var notices = new HashSet<(string OwnerId, bool Up)>();
+            foreach (var item in changes)
+            {
+                ApplyAlreadyPresentedEnemyHandEvent(item);
+                BattlePlaybackState.Apply(_displayState, item);
+                var ownerId = item.Card?.OwnerFighterId ?? item.TargetId ?? item.SourceId;
+                var owner = _displayState.Player.FindFighter(ownerId) ?? _displayState.Opponent.FindFighter(ownerId);
+                if (owner == null) continue;
+                sides.Add(owner.Side);
+                notices.Add((ownerId, item.Message?.Contains("decreased") != true));
+                if (owner.Side == TeamSide.Opponent)
+                {
+                    // Keep the visible hand current while earlier layout changes finish playing back.
+                    CardRules.ApplyRankChange(_enemyRealigningHand?.Find(card => card.Id == item.CardId), item);
+                    foreach (var step in _enemyHandRealignSteps)
+                        CardRules.ApplyRankChange(step.HandAfter.Find(card => card.Id == item.CardId), item);
+                }
+                RefreshPlannedCardRank(item, owner);
+            }
+            foreach (var side in sides) RenderHand(side);
+            RefreshPlayerActionSlotAvailability();
+            foreach (var (ownerId, up) in notices) FloatText(ownerId, up ? "RANK UP" : "RANK DOWN", "status");
+            if (notices.Count > 0) _stage?.PlayCue(notices.Any(notice => notice.Up) ? 3 : 2);
+        }
+
         private void PresentBeforeActionEvent(BattleEvent item)
         {
             if (ApplyAlreadyPresentedEnemyHandEvent(item)) return;
@@ -711,17 +758,11 @@ namespace FightingAllstar.Presentation.Combat
                 case BattleEventKind.CardDrawn:
                 case BattleEventKind.CardsMerged:
                 case BattleEventKind.CardRemoved:
-                case BattleEventKind.CardRankChanged:
                 {
                     var ownerId = item.Card?.OwnerFighterId ?? item.TargetId ?? item.SourceId;
                     var owner = _displayState.Player.FindFighter(ownerId) ?? _displayState.Opponent.FindFighter(ownerId);
                     if (owner != null) RenderHand(owner.Side);
                     UpdateDisplayedHud(ownerId);
-                    if (item.Kind == BattleEventKind.CardRankChanged)
-                    {
-                        var rankedUp = string.IsNullOrEmpty(item.Message) || !item.Message.Contains("decreased");
-                        FloatText(item.TargetId, rankedUp ? "RANK UP" : "RANK DOWN", "status");
-                    }
                     break;
                 }
                 case BattleEventKind.ReserveEntered:
@@ -785,6 +826,7 @@ namespace FightingAllstar.Presentation.Combat
                         yield return PlayPendingActionMotion();
                     else if (item.Timing == CardEffectTiming.AfterDamage)
                     {
+                        if (_ultimateHudHidden) SetUltimateHud(false);
                         yield return _stage.WaitForLastHit();
                         yield return _stage.WaitForTargetReactions();
                         yield return _stage.WaitForDefeatAnimations();
@@ -1057,25 +1099,6 @@ namespace FightingAllstar.Presentation.Combat
                     yield break;
                 case BattleEventKind.RecoveryBlocked:
                     FloatRecoveryBlocked(item.TargetId);
-                    yield break;
-                case BattleEventKind.CardRankChanged:
-                    var rankOwnerId = item.Card?.OwnerFighterId ?? item.TargetId ?? item.SourceId;
-                    var rankOwner = _displayState.Player.FindFighter(rankOwnerId) ?? _displayState.Opponent.FindFighter(rankOwnerId);
-                    var rankSide = rankOwner?.Side ?? TeamSide.Player;
-                    var rankViews = HandCardViews(rankSide);
-                    var rankPositions = CaptureHandPositions(rankSide);
-                    rankViews.TryGetValue(item.CardId ?? string.Empty, out var rankedView);
-                    ApplyHandPresentationEvent(item, enemyHandAfter);
-                    RenderHand(rankSide);
-                    var rankedUp = string.IsNullOrEmpty(item.Message) || !item.Message.Contains("decreased");
-                    if (rankedView != null)
-                    {
-                        rankedView.AddToClassList(rankedUp ? "rank-up" : "rank-down");
-                        yield return MergeFlash(rankedView, item.Amount, rankedUp);
-                        rankedView.RemoveFromClassList(rankedUp ? "rank-up" : "rank-down");
-                    }
-                    yield return ReflowHand(rankPositions, null, rankSide);
-                    FloatText(item.TargetId, rankedUp ? "RANK UP" : "RANK DOWN", "status");
                     yield break;
                 case BattleEventKind.FighterDefeated:
                     PresentDefeat(item);

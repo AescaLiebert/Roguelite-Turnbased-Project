@@ -1,3 +1,4 @@
+using System;
 using System.IO;
 using FightingAllstar.Core.Combat;
 using FightingAllstar.Core.Content;
@@ -7,6 +8,7 @@ using FightingAllstar.Runtime.MlAgents;
 using Unity.MLAgents.Actuators;
 using Unity.MLAgents.Policies;
 using UnityEditor;
+using UnityEditor.Build.Reporting;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
@@ -20,6 +22,7 @@ namespace FightingAllstar.Editor.MlAgents
     {
         private const string TrainingScenePath = "Assets/Project/Scenes/Training/MlAgentsTeamMetaTraining.unity";
         private const string ManualRegistryAssetPath = "Assets/Resources/Meta/ManualMetaTeamRegistry.asset";
+        private const string DefaultTrainerExePath = "Builds/HeadlessTrainer/FightingAllstarTrainer.exe";
 
         [MenuItem("Tools/Fighting Allstar/MLagent Training")]
         public static void OpenOrBuildMlAgentTrainingScene()
@@ -30,7 +33,7 @@ namespace FightingAllstar.Editor.MlAgents
                     return;
 
                 EditorSceneManager.OpenScene(TrainingScenePath, OpenSceneMode.Single);
-                var existingCoordinator = Object.FindFirstObjectByType<MlAgentsTrainingCoordinator>();
+                var existingCoordinator = UnityEngine.Object.FindFirstObjectByType<MlAgentsTrainingCoordinator>();
                 if (existingCoordinator != null)
                 {
                     SelectCoordinator(existingCoordinator);
@@ -58,6 +61,52 @@ namespace FightingAllstar.Editor.MlAgents
 
             Selection.activeObject = registry;
             EditorGUIUtility.PingObject(registry);
+        }
+
+        [MenuItem("Tools/Fighting Allstar/Build Headless MLagent Trainer")]
+        public static void BuildHeadlessTrainer()
+        {
+            if (!File.Exists(TrainingScenePath))
+                BuildTrainingScene();
+
+            var outputPath = DefaultTrainerExePath;
+            var args = Environment.GetCommandLineArgs();
+            for (var i = 0; i < args.Length - 1; i++)
+            {
+                if (string.Equals(args[i], "-trainerOut", StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(args[i], "--trainer-out", StringComparison.OrdinalIgnoreCase))
+                {
+                    if (!string.IsNullOrWhiteSpace(args[i + 1]))
+                        outputPath = args[i + 1].Trim();
+                    break;
+                }
+            }
+
+            var outDir = Path.GetDirectoryName(outputPath);
+            if (!string.IsNullOrEmpty(outDir) && !Directory.Exists(outDir))
+                Directory.CreateDirectory(outDir);
+
+            var options = new BuildPlayerOptions
+            {
+                scenes = new[] { TrainingScenePath },
+                locationPathName = outputPath,
+                target = BuildTarget.StandaloneWindows64,
+                options = BuildOptions.None
+            };
+
+            Debug.Log("[ML-Agents] Building headless Windows trainer -> " + outputPath);
+            var report = BuildPipeline.BuildPlayer(options);
+            if (report.summary.result != BuildResult.Succeeded)
+            {
+                Debug.LogError("[ML-Agents] Headless trainer build failed: " + report.summary.result +
+                    " (errors=" + report.summary.totalErrors + ")");
+                if (Application.isBatchMode)
+                    EditorApplication.Exit(1);
+                return;
+            }
+
+            Debug.Log("[ML-Agents] Built headless trainer (" + (report.summary.totalSize / (1024f * 1024f)).ToString("F1") +
+                " MB) -> " + outputPath);
         }
 
         private static void BuildTrainingScene()

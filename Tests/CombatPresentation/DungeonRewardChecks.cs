@@ -73,16 +73,16 @@ internal static partial class BattlePlaybackChecks
         elite.FindNode(elite.CurrentNodeId).Progress = RouteNodeProgress.Selected;
         Check(DungeonRunEngine.TryBuildEncounter(elite, catalog, out var encounter, out error), error);
         var battle = RunBattleBridge.CreateLocalBattle(encounter, 12UL);
-        battle.Player.FindFighter("owned-0").Health = 0;
-        battle.Player.FindFighter("owned-1").Health = 449;
-        battle.Player.FindFighter("owned-3").IsReserve = false;
-        battle.Player.FindFighter("owned-3").Health = 100;
+        battle.Player.FindFighter(elite.Formation[0]).Health = 0;
+        battle.Player.FindFighter(elite.Formation[1]).Health = 449;
+        battle.Player.FindFighter(elite.Formation[3]).IsReserve = false;
+        battle.Player.FindFighter(elite.Formation[3]).Health = 100;
         elite.Roster.Add(new RunFighterState { RunFighterId = "bench", CurrentHealth = 42, Stats = catalog[4].BaseStats.Clone() });
         var eliteResults = RunBattleBridge.BuildRunResults(elite, battle);
         Check(DungeonRunEngine.TryApplyBattleResult(elite, elite.PendingBattleId, "elite-receipt", elite.Revision,
             "elite-win", true, eliteResults, out var eliteWin, out error), error);
-        Check(eliteWin.FindFighter("owned-0").IsDefeated && eliteWin.FindFighter("owned-1").CurrentHealth == 450 &&
-            eliteWin.FindFighter("owned-3").CurrentHealth == 122 && eliteWin.FindFighter("bench").CurrentHealth == 42,
+        Check(eliteWin.FindFighter(elite.Formation[0]).IsDefeated && eliteWin.FindFighter(elite.Formation[1]).CurrentHealth == 450 &&
+            eliteWin.FindFighter(elite.Formation[3]).CurrentHealth == 122 && eliteWin.FindFighter("bench").CurrentHealth == 42,
             "Elite recovery should include promoted reserves, cap HP, and skip defeated and benched fighters.");
         Check(eliteWin.Rewards.Single().Amount(ItemCatalog.Diamond) == 50 && eliteWin.Rewards.Single().Amount(ItemCatalog.Coin) == 1500 &&
             eliteWin.Rewards.Single().Items.All(i => i.Amount % 2 == 0), "Elites must retain double currency and material payouts.");
@@ -116,8 +116,9 @@ internal static partial class BattlePlaybackChecks
         Check(!RouteGenerator.ValidateGraph(bossRun.Nodes, out _, false), "A Series Challenge route cannot pass regular nine-row validation.");
         var boss = bossRun.Nodes.Single(n => n.Type == RouteNodeType.Boss);
         Check(DungeonRunEngine.TryChooseNode(bossRun, boss.Id, bossRun.Revision, "boss-enter", out var pendingBoss, out error), error);
+        var bossResults = pendingBoss.Roster.Select(f => new BattleFighterResult { RunFighterId = f.RunFighterId, CurrentHealth = 100 }).ToList();
         Check(DungeonRunEngine.TryApplyBattleResult(pendingBoss, pendingBoss.PendingBattleId, "boss-receipt", pendingBoss.Revision,
-            "boss-win", true, results, out var cleared, out error), error);
+            "boss-win", true, bossResults, out var cleared, out error), error);
         Check(cleared.Status == RunStatus.Completed && cleared.Rewards.Count == 1 && !cleared.Rewards[0].CompletionBonus &&
             cleared.RewardQuoteDiamonds == 0 &&
             cleared.Rewards[0].Amount(ItemCatalog.SeriesId("series.kof", true)) > 0 && cleared.Roster.All(f => f.CurrentHealth == 100),

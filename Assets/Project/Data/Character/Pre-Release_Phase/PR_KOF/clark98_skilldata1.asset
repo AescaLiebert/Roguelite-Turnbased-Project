@@ -17,7 +17,7 @@ MonoBehaviour:
   statusVisuals: []
   ranks:
   - Wording:
-      rid: 1001
+      rid: 1000
     description: "550% \u0E2B\u0E32\u0E01\u0E40\u0E1B\u0E47\u0E19\u0E19\u0E31\u0E01\u0E2A\u0E39\u0E49\u0E2A\u0E35\u0E1F\u0E49\u0E32\u0E04\u0E27\u0E32\u0E21\u0E40\u0E40\u0E23\u0E07\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E02\u0E36\u0E49\u0E19
       30%"
     skillType: 0
@@ -482,7 +482,7 @@ MonoBehaviour:
       Batches: []
       Sequence: []
   - Wording:
-      rid: 1004
+      rid: 1002
     description: "550% \u0E2B\u0E32\u0E01\u0E40\u0E1B\u0E47\u0E19\u0E19\u0E31\u0E01\u0E2A\u0E39\u0E49\u0E2A\u0E35\u0E1F\u0E49\u0E32\u0E04\u0E27\u0E32\u0E21\u0E40\u0E40\u0E23\u0E07\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E02\u0E36\u0E49\u0E19
       30%"
     skillType: 0
@@ -947,7 +947,7 @@ MonoBehaviour:
       Batches: []
       Sequence: []
   - Wording:
-      rid: 1005
+      rid: 1003
     description: "550% \u0E2B\u0E32\u0E01\u0E40\u0E1B\u0E47\u0E19\u0E19\u0E31\u0E01\u0E2A\u0E39\u0E49\u0E2A\u0E35\u0E1F\u0E49\u0E32\u0E04\u0E27\u0E32\u0E21\u0E40\u0E40\u0E23\u0E07\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E02\u0E36\u0E49\u0E19
       30%"
     skillType: 0
@@ -1412,7 +1412,7 @@ MonoBehaviour:
       Batches: []
       Sequence: []
   studioSchema: 1
-  studioDefinitionJson: "{\"Id\":\"fighter.pre-release.clark98.skill.1\",\"Slot\":1,\"Category\":0,\"TargetScope\":1,\"DamageAnimation\":{\"HitCount\":4,\"Range\":0,\"Reaction\":3,\"ReactionTiming\":0,\"ResolvedHitCount\":4},\"SourceTarget\":\"SelectedEnemy\",\"SourceType\":\"Attack\",\"SourceEffectTags\":null,\"Ranks\":[{\"Rank\":1,\"HasCardKind\":false,\"Category\":0,\"TargetScope\":1,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":30,\"Batches\":[],\"Sequence\":[],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":4,\"Range\":0,\"Reaction\":3,\"ReactionTiming\":0,\"ResolvedHitCount\":4},\"Spread\":null,\"Id\":\"fighter.pre-release.clark98.skill1.damage.r1\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":22000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":1,\"DamageRecipe\":null,\"DamageHitCount\":4,\"Summon\":null},\"DescriptionKey\":null,\"Description\":\"550%
+  studioDefinitionJson: "{\"Id\":\"fighter.pre-release.clark98.skill.1\",\"Slot\":1,\"Category\":0,\"HasAuthoredCategory\":true,\"TargetScope\":1,\"DamageAnimation\":{\"HitCount\":4,\"Range\":0,\"Reaction\":3,\"ReactionTiming\":0,\"ResolvedHitCount\":4},\"SourceTarget\":\"SelectedEnemy\",\"SourceType\":\"Attack\",\"SourceEffectTags\":null,\"Ranks\":[{\"Rank\":1,\"HasCardKind\":false,\"Category\":0,\"TargetScope\":1,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":30,\"Batches\":[],\"Sequence\":[],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":4,\"Range\":0,\"Reaction\":3,\"ReactionTiming\":0,\"ResolvedHitCount\":4},\"Spread\":null,\"Id\":\"fighter.pre-release.clark98.skill1.damage.r1\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":22000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":1,\"DamageRecipe\":null,\"DamageHitCount\":4,\"Summon\":null},\"DescriptionKey\":null,\"Description\":\"550%
     \u0E2B\u0E32\u0E01\u0E40\u0E1B\u0E47\u0E19\u0E19\u0E31\u0E01\u0E2A\u0E39\u0E49\u0E2A\u0E35\u0E1F\u0E49\u0E32\u0E04\u0E27\u0E32\u0E21\u0E40\u0E40\u0E23\u0E07\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E02\u0E36\u0E49\u0E19
     30%\",\"SourceDescription\":\"550% \u0E2B\u0E32\u0E01\u0E40\u0E1B\u0E47\u0E19\u0E19\u0E31\u0E01\u0E2A\u0E39\u0E49\u0E2A\u0E35\u0E1F\u0E49\u0E32\u0E04\u0E27\u0E32\u0E21\u0E40\u0E40\u0E23\u0E07\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E02\u0E36\u0E49\u0E19
     30%\",\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict damage equal to <color=#FBBF24><b>220%</b></color>
@@ -1431,7 +1431,7 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 1001
+    - rid: 1000
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
         Text: Inflict damage equal to <color=#FBBF24><b>220%</b></color> of hero's
@@ -1441,7 +1441,7 @@ MonoBehaviour:
         AutomaticKeywords: 1
         KeywordNotes: 
         Highlights: []
-    - rid: 1004
+    - rid: 1002
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
         Text: Inflict damage equal to <color=#FBBF24><b>400%</b></color> of hero's
@@ -1451,7 +1451,7 @@ MonoBehaviour:
         AutomaticKeywords: 1
         KeywordNotes: 
         Highlights: []
-    - rid: 1005
+    - rid: 1003
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
         Text: Inflict damage equal to <color=#FBBF24><b>550%</b></color> of hero's

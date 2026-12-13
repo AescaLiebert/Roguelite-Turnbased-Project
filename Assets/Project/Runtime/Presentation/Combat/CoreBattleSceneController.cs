@@ -833,6 +833,8 @@ namespace FightingAllstar.Presentation.Combat
             _executionIndex = -1;
             _koSequenceActive = false;
             _koSequenceCompleted = false;
+            var defeatImpacts = ImpactPresentationRules.FindDefeatImpacts(events);
+            var koImpact = FindKoImpact(events, defeatImpacts);
             for (var index = 0; index < events.Count; index++)
             {
                 var item = events[index];
@@ -859,16 +861,32 @@ namespace FightingAllstar.Presentation.Combat
                 _hasQueuedCardExecution = HasQueuedExecution(events, index);
                 if (IsExecutionEvent(item) && _executionIndex < 0) PrepareExecution(events, index);
 
+                if (item.Kind == BattleEventKind.CardRankChanged)
+                {
+                    var changes = CollectRankChanges(events, ref index);
+                    PresentRankChanges(changes);
+                    foreach (var change in changes) RecordLabPresented(change);
+                    continue;
+                }
+
                 if (ImpactPresentationRules.IsImpactMember(item))
                 {
                     var batch = new List<BattleEvent> { item };
                     while (index + 1 < events.Count && ImpactPresentationRules.IsImpactMember(events[index + 1]) &&
                         ImpactPresentationRules.SharesImpactBatch(item, events[index + 1]))
                         batch.Add(events[++index]);
-                    InspectFollowingImpactDefeats(events, index, batch, out var lethalTargetIds, out var isKoFinish);
-                    if (_beforeActionWindow) PresentBeforeActionFeedback(batch);
-                    else if (isKoFinish) yield return PlayKoSequence(batch, lethalTargetIds);
-                    else yield return PresentFeedbackBatch(batch, lethalTargetIds);
+                    HashSet<string> lethalTargetIds = null;
+                    foreach (var hit in batch)
+                    {
+                        if (!defeatImpacts.Contains(hit)) continue;
+                        lethalTargetIds ??= new HashSet<string>();
+                        lethalTargetIds.Add(hit.TargetId);
+                    }
+                    if (koImpact != null && batch.Contains(koImpact))
+                        yield return PlayKoSequence(batch, lethalTargetIds, koImpact, ShouldZoomForKo(events, koImpact));
+                    else if (_beforeActionWindow) PresentBeforeActionFeedback(batch);
+                    else yield return PresentFeedbackBatch(batch, lethalTargetIds,
+                        restoreUltimateHud: _ultimateHudHidden && IsFinalDamageBatch(events, index, batch));
                     foreach (var presented in batch) RecordLabPresented(presented);
                     continue;
                 }

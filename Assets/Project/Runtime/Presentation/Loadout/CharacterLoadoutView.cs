@@ -58,8 +58,14 @@ namespace FightingAllstar.Presentation.Loadout
             var roster = Enumerable.Range(0, 4).Select(i => _manager.GetSlot(i)?.AssignedCharacter)
                 .Where(c => c != null).ToList();
             if (roster.Count == 0) return;
-            var selected = _manager.GetSlot(_selected)?.AssignedCharacter;
-            CharacterHubView.Show(_root, selected != null ? selected : roster[0], roster, Refresh);
+            var selected = _manager.GetSlot(_selected)?.AssignedCharacter ?? roster[0];
+            if (DungeonFlowContext.UsesSessionRoster)
+            {
+                CharacterLookup.Show(_root, selected, profile: DungeonFlowContext.ActiveProfile,
+                    sessionFighter: DungeonFlowContext.FindRunFighter(selected.DefinitionId));
+                return;
+            }
+            CharacterHubView.Show(_root, selected, roster, Refresh);
         }
 
         private void ApplySuggestedTeam(IReadOnlyList<string> recommendedSlots)
@@ -109,11 +115,12 @@ namespace FightingAllstar.Presentation.Loadout
                 var name = new Label(character == null ? "EMPTY POSITION" : character.FighterName); name.AddToClassList("formation-name"); details.Add(name);
                 if (character != null)
                 {
-                    var owned = PlayerInventoryService.Instance?.FindOwnedByDefinition(character.DefinitionId);
-                    var runFighter = DungeonFlowContext.ActiveRun?.Roster.Find(f => f.DefinitionId == character.DefinitionId);
+                    var runFighter = DungeonFlowContext.FindRunFighter(character.DefinitionId);
+                    var owned = runFighter == null ? PlayerInventoryService.Instance?.FindOwnedByDefinition(character.DefinitionId) : null;
                     var resolved = LoadoutStats.Resolve(character);
                     var health = resolved.MaxHealth.ToString("N0");
-                    var stats = new Label("Lv. " + (owned?.level ?? 1) + " · C" + (owned?.constellationTier ?? 0) + "\nHP " + health +
+                    var stats = new Label("Lv. " + (runFighter?.Level ?? owned?.level ?? 1) + " · C" +
+                        (runFighter?.ConstellationTier ?? owned?.constellationTier ?? 0) + "\nHP " + health +
                         "\nATK " + resolved.Attack.ToString("N0") + " · DEF " + resolved.Defense.ToString("N0"));
                     stats.AddToClassList("formation-character-stats"); details.Add(stats);
                     var healthBar = new VisualElement { name = "formation-health-" + i }; healthBar.AddToClassList("formation-health-bar");
@@ -137,7 +144,9 @@ namespace FightingAllstar.Presentation.Loadout
                 slots.Add(button);
             }
             var assigned = Enumerable.Range(0, 4).Select(i => _manager.GetSlot(i)?.AssignedCharacter).Where(c => c != null).ToList();
-            _root.Q<Button>("active-character-equipment").SetEnabled(assigned.Count > 0);
+            var equipment = _root.Q<Button>("active-character-equipment");
+            if (DungeonFlowContext.UsesSessionRoster) equipment.text = "FIGHTER DETAILS";
+            equipment.SetEnabled(assigned.Count > 0);
             var teamCC = LoadoutStats.TeamCombatClass(assigned);
             var enemyCC = LoadoutStats.EnemyCombatClass;
             var ccLabel = _root.Q<Label>("formation-stats");
@@ -158,14 +167,15 @@ namespace FightingAllstar.Presentation.Loadout
         private void RefreshCollection()
         {
             var search = _root.Q<TextField>("fighter-search").value?.Trim() ?? string.Empty;
-            var profile = DungeonFlowContext.ActiveProfile;
-            var owned = PlayerInventoryService.Instance?.GetOwnedDefinitions().Where(c => c != null && DungeonFlowContext.IsCharacterEligible(profile, c)).ToList();
-            var visible = owned?.Where(c => string.IsNullOrEmpty(search) || c.FighterName.IndexOf(search, StringComparison.OrdinalIgnoreCase) >= 0)
+            var roster = _manager.LoadoutRoster().ToList();
+            var visible = roster.Where(c => string.IsNullOrEmpty(search) || c.FighterName.IndexOf(search, StringComparison.OrdinalIgnoreCase) >= 0)
                 .OrderBy(DungeonFlowContext.IsCharacterDefeated).ThenBy(c => c.FighterName).ToList();
-            _root.Q<Label>("collection-count").text = (visible?.Count ?? 0) + " / " + (owned?.Count ?? 0) + " eligible owned fighters";
-            CharacterGridView.Populate(_root.Q("collection-grid"), visible, Assign, c => c.RuntimeReady,
+            var session = DungeonFlowContext.UsesSessionRoster;
+            _root.Q<Label>("collection-count").text = visible.Count + " / " + roster.Count +
+                (session ? " session fighters" : " eligible owned fighters");
+            CharacterGridView.Populate(_root.Q("collection-grid"), visible, Assign, c => session || c.RuntimeReady,
                 c => DungeonFlowContext.IsCharacterDefeated(c) ? "DEFEATED" : c.RuntimeReady ? null : "DRAFT",
-                "No owned fighters match this dungeon and search.",
+                "No fighters match this search.",
                 unavailableReason: c => DungeonFlowContext.IsCharacterDefeated(c) ? "Defeated for this run" : null,
                 defeated: DungeonFlowContext.IsCharacterDefeated);
         }

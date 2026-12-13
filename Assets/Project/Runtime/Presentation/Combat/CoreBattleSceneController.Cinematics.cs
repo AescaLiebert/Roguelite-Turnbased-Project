@@ -14,6 +14,7 @@ namespace FightingAllstar.Presentation.Combat
         private bool _damageTotalActionOpen;
         private float _damageTotalLastImpact;
         private VisualElement _ultimateOverlay;
+        private bool _ultimateHudHidden;
 
         private static bool HasQueuedExecution(IReadOnlyList<BattleEvent> events, int index)
         {
@@ -38,6 +39,7 @@ namespace FightingAllstar.Presentation.Combat
 
         private void SetUltimateHud(bool cinematic)
         {
+            _ultimateHudHidden = cinematic;
             if (_tray != null) _tray.style.opacity = cinematic ? 0 : 1;
             if (_topRightControls != null) _topRightControls.style.opacity = cinematic ? 0 : 1;
             var root = battleDocument?.rootVisualElement;
@@ -46,6 +48,24 @@ namespace FightingAllstar.Presentation.Combat
                 var element = root?.Q<VisualElement>(name);
                 if (element != null) element.style.opacity = cinematic ? 0 : 1;
             }
+        }
+
+        private static bool IsFinalDamageBatch(IReadOnlyList<BattleEvent> events, int batchEndIndex,
+            List<BattleEvent> batch)
+        {
+            if (!batch.Exists(item => item.Kind == BattleEventKind.DamageApplied &&
+                !ImpactPresentationRules.IsReflectedDamage(item))) return false;
+
+            for (var i = batchEndIndex + 1; i < events.Count; i++)
+            {
+                var next = events[i];
+                if (next.Kind == BattleEventKind.ActionTiming || next.Kind == BattleEventKind.ActionCompleted ||
+                    next.Kind == BattleEventKind.CardPlayed || next.Kind == BattleEventKind.CounterStarted ||
+                    next.Kind == BattleEventKind.BattleCompleted) break;
+                if (next.Kind == BattleEventKind.HitStarted || next.Kind == BattleEventKind.DamageApplied &&
+                    !ImpactPresentationRules.IsReflectedDamage(next)) return false;
+            }
+            return true;
         }
 
         private void ResetDamageTotal(bool actionOpen = false)

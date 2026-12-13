@@ -23,7 +23,7 @@ namespace FightingAllstar.Presentation.Combat
         /// Isolates active character models onto a dedicated layer over a pure white flash backdrop
         /// layered behind characters and FCT, and applies an instant dramatic zoom-in.
         /// </summary>
-        public void BeginKoSequence(string attackerId, IReadOnlyList<string> victimIds)
+        public void BeginKoSequence(string attackerId, IReadOnlyList<string> victimIds, bool zoom)
         {
             if (KoSequenceActive) return;
             KoSequenceActive = true;
@@ -44,7 +44,7 @@ namespace FightingAllstar.Presentation.Combat
                 _camera.backgroundColor = KoWhiteFlashColor;
                 _camera.cullingMask = 1 << KoCharacterLayer;
 
-                ApplyKoInstantZoom(attackerId, victimIds);
+                if (zoom) ApplyKoInstantZoom(attackerId, victimIds);
             }
         }
 

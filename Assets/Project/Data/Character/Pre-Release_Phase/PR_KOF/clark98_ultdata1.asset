@@ -17,7 +17,7 @@ MonoBehaviour:
   statusVisuals: []
   levels:
   - Wording:
-      rid: 1000
+      rid: 1001
     level: 0
     description: "\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48\u0E17\u0E33\u0E44\u0E14\u0E49
       20% 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19 \u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08
@@ -485,7 +485,7 @@ MonoBehaviour:
       Batches: []
       Sequence: []
   - Wording:
-      rid: 1002
+      rid: 1007
     level: 1
     description: "\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48\u0E17\u0E33\u0E44\u0E14\u0E49
       20% 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19 \u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08
@@ -953,7 +953,7 @@ MonoBehaviour:
       Batches: []
       Sequence: []
   - Wording:
-      rid: 1003
+      rid: 1008
     level: 2
     description: "\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48\u0E17\u0E33\u0E44\u0E14\u0E49
       20% 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19 \u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08
@@ -1421,7 +1421,7 @@ MonoBehaviour:
       Batches: []
       Sequence: []
   - Wording:
-      rid: 1004
+      rid: 1009
     level: 3
     description: "\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48\u0E17\u0E33\u0E44\u0E14\u0E49
       20% 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19 \u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08
@@ -1889,7 +1889,7 @@ MonoBehaviour:
       Batches: []
       Sequence: []
   - Wording:
-      rid: 1005
+      rid: 1010
     level: 4
     description: "\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48\u0E17\u0E33\u0E44\u0E14\u0E49
       20% 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19 \u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08
@@ -2357,7 +2357,7 @@ MonoBehaviour:
       Batches: []
       Sequence: []
   - Wording:
-      rid: 1006
+      rid: 1011
     level: 5
     description: "\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48\u0E17\u0E33\u0E44\u0E14\u0E49
       20% 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19 \u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08
@@ -2911,7 +2911,7 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 1000
+    - rid: 1001
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
         Text: Increase own Demage Dealt by <color=#FBBF24><b>8%</b></color> for <color=#FBBF24><b>2
@@ -2922,7 +2922,7 @@ MonoBehaviour:
         AutomaticKeywords: 1
         KeywordNotes: 
         Highlights: []
-    - rid: 1002
+    - rid: 1007
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
         Text: Increase own Demage Dealt by <color=#FBBF24><b>12%</b></color> for
@@ -2933,7 +2933,7 @@ MonoBehaviour:
         AutomaticKeywords: 1
         KeywordNotes: 
         Highlights: []
-    - rid: 1003
+    - rid: 1008
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
         Text: Increase own Demage Dealt by <color=#FBBF24><b>16%</b></color> for
@@ -2944,7 +2944,7 @@ MonoBehaviour:
         AutomaticKeywords: 1
         KeywordNotes: 
         Highlights: []
-    - rid: 1004
+    - rid: 1009
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
         Text: Increase own Demage Dealt by <color=#FBBF24><b>20%</b></color> for
@@ -2955,7 +2955,7 @@ MonoBehaviour:
         AutomaticKeywords: 1
         KeywordNotes: 
         Highlights: []
-    - rid: 1005
+    - rid: 1010
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
         Text: Increase own Demage Dealt by <color=#FBBF24><b>24%</b></color> for
@@ -2966,7 +2966,7 @@ MonoBehaviour:
         AutomaticKeywords: 1
         KeywordNotes: 
         Highlights: []
-    - rid: 1006
+    - rid: 1011
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
         Text: Increase own Demage Dealt by <color=#FBBF24><b>28%</b></color> for

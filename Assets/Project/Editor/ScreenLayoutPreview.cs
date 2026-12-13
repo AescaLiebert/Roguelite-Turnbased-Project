@@ -153,7 +153,7 @@ namespace FightingAllstar.EditorTools
             {
                 var catalog = CharacterObjectCatalogBuilder.Load(null);
                 var run = DungeonRunEngine.CreateRun("screen-preview", _inventory.SubjectId, "preview-start",
-                    DungeonFlowContext.CreateEntryProfile("series.kof", 1, 0, false), 25, 831,
+                    DungeonFlowContext.CreateEntryProfile(null, 1, 0, false), 25, 831,
                     catalog.ContentVersion, catalog.ContentHash, new RunFighterSeed[0], catalog.Characters, 320, true);
                 var first = run.Nodes.First(n => n.Progress == RouteNodeProgress.Reachable && n.Type == RouteNodeType.Battle);
                 if (!DungeonRunEngine.TryChooseNode(run, first.Id, run.Revision, "preview-node", out var selected, out var error)) throw new Exception(error);
@@ -180,6 +180,9 @@ namespace FightingAllstar.EditorTools
 
         private static void Tick()
         {
+            if (!_running && !UiPreviewSession.IsBusy && !EditorApplication.isCompiling && !EditorApplication.isUpdating && !EditorApplication.isPlaying &&
+                File.Exists(SeriesDungeonRequest))
+            { File.Delete(SeriesDungeonRequest); RunSeriesDungeonCheck(); return; }
             if (!_running && !UiPreviewSession.IsBusy && !EditorApplication.isCompiling && !EditorApplication.isUpdating && !EditorApplication.isPlaying && File.Exists(DungeonRequest))
             { File.Delete(DungeonRequest); RunDungeonRewards(); return; }
             if (!_running)

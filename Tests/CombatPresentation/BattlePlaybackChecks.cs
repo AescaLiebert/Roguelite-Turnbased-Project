@@ -19,6 +19,13 @@ internal static partial class BattlePlaybackChecks
     {
         if (args.Contains("--stat-transfer")) { StatTransferChecks(); Console.WriteLine("PASS: " + _assertions + " stat transfer assertions."); return; }
         if (args.Contains("--final-damage-defeat")) { FinalDamageDefeatChecks(); Console.WriteLine("PASS: " + _assertions + " final-damage defeat assertions."); return; }
+        if (args.Contains("--owner-defeat-statuses")) { OwnerDefeatStatusChecks(); Console.WriteLine("PASS: " + _assertions + " owner defeat status assertions."); return; }
+        if (args.Contains("--card-rank-change"))
+        {
+            CardRankChangeRuntimeChecks();
+            Console.WriteLine("PASS: " + _assertions + " card rank change assertions.");
+            return;
+        }
         if (args.Contains("--taunt-priority")) { TauntPriorityChecks(); return; }
         if (args.Contains("--passive-architecture")) { PassiveArchitectureChecks(); return; }
         if (args.Contains("--spread")) { SpreadAndFinalImpactChecks(); AdditionalDamageChecks(); HitReactionChecks(); return; }
@@ -141,7 +148,8 @@ internal static partial class BattlePlaybackChecks
         AreaTargetDamageChecks();
         PierceAndWeakpointRecipeChecks();
         RejuvenationRuntimeChecks();
-        CardRankIncreaseRuntimeChecks();
+        CardRankChangeRuntimeChecks();
+        OwnerDefeatStatusChecks();
         AuraSingleTriggerInRunEncounterChecks();
         StatusPlaybackStateTrackingChecks();
         IgniteIndependentDurationChecks();
@@ -731,29 +739,50 @@ internal static partial class BattlePlaybackChecks
         Check(advanced.Player.Fighters[0].Health > target.Health, "Rejuvenation did not produce runtime healing on the owner's turn.");
     }
 
-    private static void CardRankIncreaseRuntimeChecks()
+    private static void CardRankChangeRuntimeChecks()
     {
-        var state = BattleEngine.Create("rank-up", new[] { Fighter("mai") }, null,
-            new[] { Fighter("enemy") }, null, 7743);
-        var owner = state.Player.Fighters[0];
+        CheckCardRankChange(TeamSide.Player, 1);
+        CheckCardRankChange(TeamSide.Opponent, -1);
+    }
+
+    private static void CheckCardRankChange(TeamSide side, int change)
+    {
+        var state = BattleEngine.Create("rank-change", new[] { Fighter("mai", 2000) }, null,
+            new[] { Fighter("enemy", 2000) }, null, 7743);
+        state.ActingSide = side;
+        state.ActionBudget = 2;
+        var team = state.Team(side);
+        var owner = team.Fighters[0];
+        var target = state.Team(side == TeamSide.Player ? TeamSide.Opponent : TeamSide.Player).Fighters[0];
         owner.PowerGauge = CardRules.UltimateGaugeCost;
         owner.Definition.UltimateTiers[0].Effect.Sequence.Add(new CardEffectStep { Timing = CardEffectTiming.AfterDamage,
-            Effect = new EffectDefinition { Kind = EffectKind.ModifyCardRank, Magnitude = 1, Target = EffectTargetScope.Self } });
-        var skillCard = Card("mai-skill", owner, 1);
-        var ultimate = new CardState { Id = "mai-ultimate", OwnerFighterId = owner.Id, Kind = CardKind.Ultimate,
+            Effect = new EffectDefinition { Kind = EffectKind.ModifyCardRank, Magnitude = change, Target = EffectTargetScope.Self } });
+        var startingRank = change > 0 ? 1 : 3;
+        var handCard = Card("rank-hand", owner, startingRank);
+        var queuedCard = Card("rank-queued", owner, startingRank, 1);
+        var ultimate = new CardState { Id = "rank-ultimate", OwnerFighterId = owner.Id, Kind = CardKind.Ultimate,
             UltimateTier = 0, TargetScope = EffectTargetScope.SelectedEnemy };
-        state.Player.Hand = new List<CardState> { skillCard, ultimate };
+        team.Hand = new List<CardState> { handCard, queuedCard, ultimate };
         var draft = new PlanDraft(state);
-        Check(draft.QueuePlay(ultimate.Id, state.Opponent.Fighters[0].Id, out var reason), reason);
-        Check(BattleEngine.TryResolvePlan(state, draft.BuildPlan("rank-up-plan"), out var resolved, out var error), error);
-        var ranked = resolved.Player.Hand.Find(card => card.Id == skillCard.Id);
-        Check(ranked != null && ranked.Rank == 2, "Mai's rank-up effect did not update her remaining skill card.");
-        var rankEvent = resolved.Events.Find(item => item.Kind == BattleEventKind.CardRankChanged && item.CardId == skillCard.Id);
-        Check(rankEvent != null && rankEvent.Amount == 2, "Card rank increase did not emit a replayable event.");
+        Check(draft.QueuePlay(ultimate.Id, target.Id, out var reason), reason);
+        Check(draft.QueuePlay(queuedCard.Id, target.Id, out reason), reason);
+        Check(BattleEngine.TryResolvePlan(state, draft.BuildPlan("rank-change-plan"), out var resolved, out var error), error);
+        Check(resolved.Events.Exists(item => item.Kind == BattleEventKind.CardPlayed &&
+            item.CardId == queuedCard.Id && item.Card.Rank == 2), "Queued skill did not execute at its updated rank.");
+        Check(resolved.Execution.Actions[1].Card.Rank == 2, "Authority retained a stale rank in the action slot.");
+        var committed = resolved.Events.Find(item => item.Kind == BattleEventKind.TurnPlanCommitted);
+        Check(committed.Plan.Actions[1].Card.Rank == startingRank, "Rank change leaked into the committed plan event.");
+        var changes = resolved.Events.FindAll(item => item.Kind == BattleEventKind.CardRankChanged);
+        Check(changes.Count == 2 && changes.All(item => item.Amount == 2 && item.RootActionId == ultimate.Id),
+            "Rank effect did not update both eligible skills.");
         var display = state.Clone();
-        BattlePlaybackState.Apply(display, rankEvent);
-        Check(display.Player.Hand.Find(card => card.Id == skillCard.Id).Rank == 2,
-            "Rank-up event did not update projected hand state.");
+        // The draft has already moved the selected card out of the visible hand.
+        display.Team(side).Hand.RemoveAll(card => card.Id == queuedCard.Id);
+        BattlePlaybackState.Apply(display, committed);
+        foreach (var rankEvent in changes) BattlePlaybackState.Apply(display, rankEvent);
+        Check(display.Team(side).Hand.Find(card => card.Id == handCard.Id).Rank == 2,
+            "Rank event did not update the visible hand.");
+        Check(display.Execution.Actions[1].Card.Rank == 2, "Rank event did not update the pending action slot.");
     }
 
     private static void AuraSingleTriggerInRunEncounterChecks()

@@ -184,7 +184,7 @@ namespace FightingAllstar.Core.Combat
             CardState card, ElementalContactCommit contact, StatusRecipeDefinition recipe, long resolvedDamage = 0)
         {
             if (target.Health <= 0) return false;
-            if (recipe == null) return false;
+            if (recipe == null || !source.IsAlive && StatusSystem.EndsOnOwnerDefeat(recipe)) return false;
             var recipeId = recipe.Id;
             var order = state.Events.Count + 1;
             var shieldBefore = target.Shield;

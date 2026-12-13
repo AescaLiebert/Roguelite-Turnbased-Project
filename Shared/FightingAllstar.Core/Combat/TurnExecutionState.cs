@@ -17,6 +17,13 @@ namespace FightingAllstar.Core.Combat
         public TurnExecutionState Clone() => new TurnExecutionState { Side = Side, Revision = Revision,
             CurrentIndex = CurrentIndex, Actions = Actions.ConvertAll(action => action.Clone()) };
 
+        internal void ApplyRankChange(BattleEvent item)
+        {
+            foreach (var queued in Actions)
+                if (queued.State == PlannedActionState.Pending && queued.Action.CardId == item.CardId)
+                    CardRules.ApplyRankChange(queued.Card, item);
+        }
+
         public static bool TryCreate(BattleState snapshot, TurnPlan plan, out TurnExecutionState execution, out string error) =>
             TryCreate(snapshot, plan, new PlanDraft(snapshot), out execution, out error);
 

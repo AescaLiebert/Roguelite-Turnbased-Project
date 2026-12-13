@@ -1202,6 +1202,7 @@ namespace FightingAllstar.Core.Combat
                     ApplyPassiveStatTransfer(state, owner, effectTarget, effect.StatTransfer, cardId);
                     break;
                 case EffectKind.ApplyStatus:
+                    if (owner?.IsAlive == false && StatusSystem.EndsOnOwnerDefeat(effect.StatusRecipe)) break;
                     var statusInstanceId = NextStatusInstanceId(state);
                     var ownerStats = owner != null ? StatusSystem.GetEffectiveStats(owner) : new StatBlock();
                     var appliedRecipe = effect.StatusRecipe;
@@ -1357,11 +1358,11 @@ namespace FightingAllstar.Core.Combat
                     break;
                 case EffectKind.ModifyCardRank:
                     var rankTeam = state.Team(effectTarget.Side);
+                    var rankChange = effect.Magnitude == 0 ? 1 : effect.Magnitude;
                     foreach (var handCard in rankTeam.Hand)
                     {
                         if (handCard == null || handCard.OwnerFighterId != effectTarget.Id || handCard.Kind != CardKind.Skill)
                             continue;
-                        var rankChange = effect.Magnitude == 0 ? 1 : effect.Magnitude;
                         var updatedRank = Math.Max(1, Math.Min(3, handCard.Rank + rankChange));
                         if (updatedRank == handCard.Rank) continue;
                         var oldRank = handCard.Rank;
@@ -1369,7 +1370,10 @@ namespace FightingAllstar.Core.Combat
                         CardRules.RefreshCardKind(handCard, effectTarget.Definition);
                         AddEvent(state, BattleEventKind.CardRankChanged, owner.Id, effectTarget.Id, handCard.Id,
                             updatedRank, updatedRank > oldRank ? "Card rank increased." : "Card rank decreased.");
-                        state.Events[state.Events.Count - 1].Card = handCard.Clone();
+                        var rankEvent = state.Events[state.Events.Count - 1];
+                        rankEvent.Card = handCard.Clone();
+                        rankEvent.RootActionId = cardId;
+                        state.Execution?.ApplyRankChange(rankEvent);
                     }
                     break;
             }
@@ -1750,6 +1754,7 @@ namespace FightingAllstar.Core.Combat
                 damageEvent.StatusesAfter = target.Statuses.Instances.ConvertAll(s => s.Clone());
             damageEvent.WasEndured = damage.WasEndured;
             damageEvent.DamageFamily = recipe.Family;
+            damageEvent.IsFollowUpDamage = recipe.AfterActionFollowUp;
             damageEvent.DotType = dotType;
             damageEvent.DamageElement = packet.Policy.Element;
             if (cardOrigin) { damageEvent.DamageOrigin = ElementalDamageOrigin.Card; damageEvent.RootActionId = rootActionId; }
@@ -1934,7 +1939,7 @@ namespace FightingAllstar.Core.Combat
             return depletedBarrierIds.Count > 0;
         }
 
-        private static int RemoveExpiredBarrierShield(FighterState target, List<StatusInstance> previous)
+        internal static int RemoveExpiredBarrierShield(FighterState target, List<StatusInstance> previous)
         {
             if (target == null || previous == null) return 0;
             long removedShield = 0;

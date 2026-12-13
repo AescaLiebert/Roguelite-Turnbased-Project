@@ -288,11 +288,10 @@ namespace FightingAllstar.Presentation.Combat
             if (_enemyRealigningHand == null && (item.Kind != BattleEventKind.CardsMerged ||
                 string.IsNullOrEmpty(item.HandRealignActionId))) return false;
             if (item.Kind != BattleEventKind.CardsMerged && item.Kind != BattleEventKind.CardRemoved &&
-                item.Kind != BattleEventKind.CardRankChanged && item.Kind != BattleEventKind.CardDrawn) return false;
+                item.Kind != BattleEventKind.CardDrawn) return false;
 
             var ownerId = item.Card?.OwnerFighterId ??
-                (item.Kind == BattleEventKind.CardRemoved || item.Kind == BattleEventKind.CardRankChanged
-                    ? item.TargetId ?? item.SourceId : item.SourceId);
+                (item.Kind == BattleEventKind.CardRemoved ? item.TargetId ?? item.SourceId : item.SourceId);
             var team = _displayState.Opponent;
             if (team.FindFighter(ownerId) == null) return false;
 

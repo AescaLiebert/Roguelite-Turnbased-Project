@@ -12,6 +12,32 @@ namespace FightingAllstar.Core.Run
     public static class DungeonRunEngine
     {
         public const int VictoryHealPercent = 5;
+        public const int BoonCardCost = 60;
+        private static readonly SeriesBoonOffer[] SeriesBoonOffers = (SeriesBoonOffer[])Enum.GetValues(typeof(SeriesBoonOffer));
+
+        public static SeriesBoonOffer GetSeriesBoonOffer(RunState run, RouteNodeState node)
+        {
+            var seed = unchecked(run.Seed + 0x9e3779b97f4a7c15UL * (ulong)node.Row);
+            var random = new DeterministicRandom(seed);
+            var index = random.Next(SeriesBoonOffers.Length);
+            for (var i = 0; i < node.BoonPurchases; i++)
+            {
+                var replacement = random.Next(SeriesBoonOffers.Length - 1);
+                index = replacement >= index ? replacement + 1 : replacement;
+            }
+            return SeriesBoonOffers[index];
+        }
+
+        public static int FragmentReward(RouteNodeType type)
+        {
+            switch (type)
+            {
+                case RouteNodeType.Battle: return 80;
+                case RouteNodeType.Elite: return 110;
+                case RouteNodeType.Boss: return 125;
+                default: return 0;
+            }
+        }
 
         /// <summary>Read-only inspection of any platform, including locked, bypassed and completed nodes.</summary>
         public static RouteNodeState InspectNode(RunState run, string nodeId) => run?.FindNode(nodeId)?.Clone();
@@ -21,7 +47,8 @@ namespace FightingAllstar.Core.Run
             var node = run?.FindNode(nodeId);
             var current = run?.FindNode(run.CurrentNodeId);
             return run != null && run.Status == RunStatus.InProgress && current?.Progress == RouteNodeProgress.Completed &&
-                node?.Progress == RouteNodeProgress.Reachable && current.OutgoingNodeIds.Contains(nodeId);
+                node?.Progress == RouteNodeProgress.Reachable && current.OutgoingNodeIds.Contains(nodeId) &&
+                (run.Mode != DungeonMode.SeriesDungeon || node.Type != RouteNodeType.Boon || run.Fragments >= BoonCardCost);
         }
         public static RunState CreateRun(string runId, string userId, string requestId, DungeonProfile profile,
             int difficultyBonusPercent, ulong seed, string contentVersion, string contentHash,
@@ -34,7 +61,9 @@ namespace FightingAllstar.Core.Run
             if (string.IsNullOrWhiteSpace(contentVersion) || string.IsNullOrWhiteSpace(contentHash))
                 throw new ArgumentException("Runs must pin a content version and content hash.");
             if (baseCompletionDiamonds < 0) throw new ArgumentOutOfRangeException(nameof(baseCompletionDiamonds));
-            if (!deferFormation || roster == null || roster.Count > 0) ValidateRoster(profile, roster, catalog);
+            var seriesDungeon = profile.Mode == DungeonMode.SeriesDungeon;
+            var snapshotRoster = seriesDungeon && deferFormation;
+            if (!deferFormation || roster == null || roster.Count > 0) ValidateRoster(profile, roster, catalog, formation: !snapshotRoster);
             var nodes = RouteGenerator.Generate(profile, catalog, difficultyBonusPercent, seed, meta, contentVersion);
             var state = new RunState { RunId = runId, UserId = userId, ProfileId = profile.Id,
                 ContentVersion = contentVersion, ContentHash = contentHash, GeneratorVersion = profile.GeneratorVersion,
@@ -48,12 +77,15 @@ namespace FightingAllstar.Core.Run
                 var seedFighter = roster[i];
                 var definition = FindCatalogDefinition(catalog, seedFighter.Definition.Id).Clone();
                 var stats = (seedFighter.ResolvedStats ?? definition.BaseStats).Clone();
-                state.Roster.Add(new RunFighterState { RunFighterId = seedFighter.OwnedFighterId,
+                var fighterId = seriesDungeon ? runId + ":fighter:" + i : seedFighter.OwnedFighterId;
+                if (seriesDungeon) definition.ArtifactLoadout.Clear();
+                state.Roster.Add(new RunFighterState { RunFighterId = fighterId,
                     DefinitionId = definition.Id, Stats = stats, Level = CharacterProgression.NormalizeLevel(seedFighter.Level),
+                    DefinitionSnapshot = seriesDungeon ? definition : null,
                     ArtifactLoadout = seedFighter.Definition.ArtifactLoadout?.ConvertAll(a => a?.Clone()) ?? new List<ArtifactInstance>(),
-                    ConstellationTier = seedFighter.ConstellationTier, OriginalFormationIndex = seedFighter.FormationSlot,
+                    ConstellationTier = seedFighter.ConstellationTier, OriginalFormationIndex = snapshotRoster ? -1 : seedFighter.FormationSlot,
                     CurrentHealth = stats.MaxHealth, IsDefeated = false });
-                state.Formation[seedFighter.FormationSlot] = seedFighter.OwnedFighterId;
+                if (!snapshotRoster) state.Formation[seedFighter.FormationSlot] = fighterId;
             }
             state.CurrentNodeId = "r0n0";
             state.SelectedPath.Add(state.CurrentNodeId);
@@ -78,6 +110,15 @@ namespace FightingAllstar.Core.Run
             if (!currentNode.OutgoingNodeIds.Contains(nodeId)) { error = "That node is not reachable from the current position."; return false; }
             var chosen = state.FindNode(nodeId);
             if (chosen == null || chosen.Progress != RouteNodeProgress.Reachable) { error = "That route node is locked or already bypassed."; return false; }
+            if (state.Mode == DungeonMode.SeriesDungeon && chosen.Type == RouteNodeType.Boon)
+            {
+                if (state.Fragments < BoonCardCost) { error = "This Boon Card costs " + BoonCardCost + " Fragments."; return false; }
+                state.Fragments -= BoonCardCost;
+                chosen.BoonPurchases++;
+                FinishCommand(state, requestId, payload);
+                next = state;
+                return true;
+            }
             foreach (var siblingId in currentNode.OutgoingNodeIds)
             {
                 var sibling = state.FindNode(siblingId);
@@ -108,6 +149,23 @@ namespace FightingAllstar.Core.Run
             if (next != null) return true;
             if (current.Status != RunStatus.InBattle) { error = "Select an encounter before preparing a team."; return false; }
             if (profile == null || profile.Id != current.ProfileId) { error = "Formation must use the run's dungeon policy."; return false; }
+            if (current.Mode == DungeonMode.SeriesDungeon && selected != null)
+            {
+                var snapshots = new List<RunFighterSeed>(selected.Count);
+                var definitions = new List<CharacterDefinition>(selected.Count);
+                foreach (var seed in selected)
+                {
+                    var fighter = current.FindFighter(seed?.OwnedFighterId);
+                    if (fighter?.DefinitionSnapshot == null || fighter.DefinitionId != seed.Definition?.Id)
+                    { error = "Choose fighters from this dungeon's session roster."; return false; }
+                    snapshots.Add(new RunFighterSeed { OwnedFighterId = fighter.RunFighterId,
+                        Definition = fighter.DefinitionSnapshot, ResolvedStats = fighter.Stats, Level = fighter.Level,
+                        ConstellationTier = fighter.ConstellationTier, FormationSlot = seed.FormationSlot, IsReserve = seed.IsReserve });
+                    definitions.Add(fighter.DefinitionSnapshot);
+                }
+                selected = snapshots;
+                catalog = definitions;
+            }
             try { ValidateRoster(profile, selected, catalog); }
             catch (ArgumentException exception) { error = exception.Message; return false; }
             var state = current.Clone();
@@ -194,7 +252,8 @@ namespace FightingAllstar.Core.Run
                 if (result.PlayerTeam.Count >= 4) break;
                 var slot = run.Formation.IndexOf(fighter.RunFighterId);
                 if (!seenSlots.Add(slot)) { error = "Formation contains a duplicate position."; return false; }
-                var definition = FindCatalogDefinition(catalog, fighter.DefinitionId);
+                var definition = run.Mode == DungeonMode.SeriesDungeon
+                    ? fighter.DefinitionSnapshot : FindCatalogDefinition(catalog, fighter.DefinitionId);
                 if (definition == null) { error = "Character definitions are missing the run fighter: " + fighter.DefinitionId; return false; }
                 if (!identities.Add(TeamIdentityRules.Identity(definition))) { error = TeamIdentityRules.FamilyConflictMessage; return false; }
                 var encounterDefinition = definition.Clone();
@@ -218,7 +277,7 @@ namespace FightingAllstar.Core.Run
                 encounterEnemy.EnemyKind = DungeonEnemyKind.Fighter;
                 // Rebuild Easy snapshots as full level-one fighters. This also migrates older
                 // saved minion snapshots whose card data and half stats were already frozen.
-                if (isEasyEncounter || savedAsMinion)
+                if (savedAsMinion || isEasyEncounter && run.Mode != DungeonMode.SeriesDungeon)
                 {
                     var source = FindCatalogDefinition(catalog, encounterEnemy.DefinitionId);
                     if (source != null)
@@ -277,16 +336,18 @@ namespace FightingAllstar.Core.Run
             state.CompletedBattleReceiptIds.Add(battleReceiptId);
             state.PendingBattleId = null;
             var livingCount = state.Roster.FindAll(f => !f.IsDefeated && f.CurrentHealth > 0).Count;
+            var seriesDungeon = state.Mode == DungeonMode.SeriesDungeon;
             if (playerWon && livingCount > 0)
             {
                 state.Rewards.Add(DungeonRewards.Victory(state, node));
+                if (seriesDungeon) state.Fragments += FragmentReward(node.Type);
             }
-            if (playerWon && node.Type == RouteNodeType.Boss)
+            if (playerWon && node.Type == RouteNodeType.Boss && (!seriesDungeon || node.OutgoingNodeIds.Count == 0))
             {
                 node.Progress = RouteNodeProgress.Completed;
                 state.Status = RunStatus.Completed;
             }
-            else if (playerWon && node.Type == RouteNodeType.Elite)
+            else if (playerWon && node.Type == RouteNodeType.Elite && !seriesDungeon)
             {
                 // Elite victory stays selected until its stat reward is claimed.
                 state.Status = RunStatus.InProgress;
@@ -358,7 +419,8 @@ namespace FightingAllstar.Core.Run
             if (!PrepareCommand(current, expectedRevision, requestId, payload, out next, out error)) return false;
             if (next != null) return true;
             var state = current.Clone();
-            if (state.Status != RunStatus.InProgress) { error = "Run is not accepting a boon choice."; return false; }
+            if (state.Status != RunStatus.InProgress || state.Mode == DungeonMode.SeriesDungeon)
+            { error = "Run is not accepting a boon choice."; return false; }
             var node = state.FindNode(state.CurrentNodeId);
             if (node == null || (node.Type != RouteNodeType.Boon && node.Type != RouteNodeType.Elite) || node.Progress != RouteNodeProgress.Selected)
             { error = "The selected node has no pending boon choice."; return false; }
@@ -385,7 +447,7 @@ namespace FightingAllstar.Core.Run
         public static List<string> GetAvailableBoonOffers(RunState run, string nodeId)
         {
             var available = new List<string>();
-            if (run == null) return available;
+            if (run == null || run.Mode == DungeonMode.SeriesDungeon) return available;
             var node = run.FindNode(nodeId);
             if (node == null || (node.Type != RouteNodeType.Boon && node.Type != RouteNodeType.Elite)) return available;
             if (!run.StatBoosts.Exists(b => b.NodeId == node.Id)) available.Add("stat-boost:" + node.Id);
@@ -461,10 +523,11 @@ namespace FightingAllstar.Core.Run
         }
 
         private static bool ValidateRoster(DungeonProfile profile, IReadOnlyList<RunFighterSeed> roster,
-            IReadOnlyList<CharacterDefinition> catalog)
+            IReadOnlyList<CharacterDefinition> catalog, bool formation = true)
         {
             if (catalog == null) throw new ArgumentNullException(nameof(catalog));
-            if (roster == null || roster.Count < 1 || roster.Count > 4) throw new ArgumentException("A run roster must contain one to four fighters.");
+            if (roster == null || roster.Count < 1 || formation && roster.Count > 4)
+                throw new ArgumentException(formation ? "A formation must contain one to four fighters." : "A run roster needs at least one fighter.");
             var ids = new HashSet<string>(StringComparer.Ordinal);
             var definitions = new HashSet<string>(StringComparer.Ordinal);
             var identities = new HashSet<(bool HasFamily, string Id)>();
@@ -478,11 +541,14 @@ namespace FightingAllstar.Core.Run
                     throw new ArgumentException("Run roster contains an incomplete fighter snapshot.");
                 if (!ids.Add(fighter.OwnedFighterId) || !definitions.Add(fighter.Definition.Id))
                     throw new ArgumentException("Run roster fighter ids and definitions must be unique.");
-                if (fighter.FormationSlot < 0 || fighter.FormationSlot > 3 || !formationSlots.Add(fighter.FormationSlot))
-                    throw new ArgumentException("Run roster formation positions must be unique and within the four saved slots.");
-                if (fighter.IsReserve != (fighter.FormationSlot == 3))
-                    throw new ArgumentException("Only formation position four can be the reserve.");
-                if (!fighter.IsReserve) hasActiveFighter = true;
+                if (formation)
+                {
+                    if (fighter.FormationSlot < 0 || fighter.FormationSlot > 3 || !formationSlots.Add(fighter.FormationSlot))
+                        throw new ArgumentException("Run roster formation positions must be unique and within the four saved slots.");
+                    if (fighter.IsReserve != (fighter.FormationSlot == 3))
+                        throw new ArgumentException("Only formation position four can be the reserve.");
+                    if (!fighter.IsReserve) hasActiveFighter = true;
+                }
                 if (fighter.ConstellationTier < 0 || fighter.ConstellationTier > 5) throw new ArgumentOutOfRangeException(nameof(roster), "Constellation tier must be 0-5.");
                 var artifactSlots = new HashSet<ArtifactSlot>();
                 foreach (var artifact in fighter.Definition.ArtifactLoadout ?? new List<ArtifactInstance>())
@@ -495,7 +561,7 @@ namespace FightingAllstar.Core.Run
                 var catalogDefinition = FindCatalogDefinition(catalog, fighter.Definition.Id);
                 if (catalogDefinition == null)
                     throw new ArgumentException("Run roster definition is missing from the pinned content catalog: " + fighter.Definition.Id);
-                if (!identities.Add(TeamIdentityRules.Identity(catalogDefinition)))
+                if (formation && !identities.Add(TeamIdentityRules.Identity(catalogDefinition)))
                     throw new ArgumentException(TeamIdentityRules.FamilyConflictMessage);
                 if (!catalogDefinition.RuntimeReady)
                     throw new ArgumentException("Pinned catalog contains draft content for roster fighter: " + fighter.Definition.Id);
@@ -509,6 +575,7 @@ namespace FightingAllstar.Core.Run
                     !profile.EligibleCharacterIds.Contains(catalogDefinition.Id))
                     throw new ArgumentException("Run roster fighter is not allowed in this dungeon profile: " + fighter.Definition.Id);
             }
+            if (!formation) return true;
             if (!hasActiveFighter) throw new ArgumentException("A run needs at least one active fighter.");
             foreach (var restriction in profile.Restrictions)
             {

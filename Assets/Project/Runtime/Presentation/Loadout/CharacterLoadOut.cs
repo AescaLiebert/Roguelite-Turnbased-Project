@@ -180,8 +180,8 @@ public class CharacterLoadOut : MonoBehaviour, IPointerDownHandler, IPointerUpHa
             var remaining = runFighter == null ? stats.MaxHealth : runFighter.IsDefeated ? 0 : runFighter.CurrentHealth;
             healthBarFill.fillAmount = Mathf.Clamp01(remaining / (float)Math.Max(1, stats.MaxHealth));
         }
-        var level = owned == null ? 1 : Mathf.Max(1, owned.level);
-        var constellation = owned == null ? 0 : Mathf.Max(0, owned.constellationTier);
+        var level = Mathf.Max(1, runFighter?.Level ?? owned?.level ?? 1);
+        var constellation = Mathf.Max(0, runFighter?.ConstellationTier ?? owned?.constellationTier ?? 0);
         SetText(levelText, $"Lv. {level}  ·  C{constellation}");
     }
 

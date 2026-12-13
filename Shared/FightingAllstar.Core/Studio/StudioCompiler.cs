@@ -127,7 +127,12 @@ namespace FightingAllstar.Core.Studio
             // SkillCardSO persists root-level target/choreography as the authority for all ranks.
             // Compile the same canonical payload so preview, gameplay hashes, and native round-trip validation agree.
             foreach (var skill in character.Skills ?? new List<SkillDefinition>())
+            {
+                if (skill == null) continue;
+                // Older Studio documents can predate explicit category ownership.
+                skill.HasAuthoredCategory = true;
                 CardRules.ApplySharedSkillSettings(skill);
+            }
             AttachStatusRules(document, character, localStatusRules, result);
             var candidateCatalog = new ContentCatalog { Characters = new List<CharacterDefinition> { character },
                 ElementalRules = ElementalRuleSet.CreateDefault(), StatusRecipes = StandardEffectDatabase.CreateStatusRecipes(),

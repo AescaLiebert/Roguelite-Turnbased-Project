@@ -292,6 +292,7 @@ namespace FightingAllstar.Core.Combat
         public bool ElementalReactionStatusAlreadyActive;
         public ElementalReactionId ElementalReaction;
         public ElementalDamageOrigin DamageOrigin;
+        public bool IsFollowUpDamage;
         [Newtonsoft.Json.JsonProperty(NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
         public List<ReflectionDamageContribution> ReflectionContributions;
         public long ParentEventId;

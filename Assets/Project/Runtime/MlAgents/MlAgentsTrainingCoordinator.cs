@@ -134,6 +134,8 @@ namespace FightingAllstar.Runtime.MlAgents
         private int _gauntletRound;
         private bool _gauntletCompleted;
         private int _episodesCompleted;
+        private int _lastExportedEpisodeCount;
+        private string _overrideMetaTierlistsDir;
         private bool _initialized;
 
         public string BucketKey => _bucketKey;
@@ -156,7 +158,13 @@ namespace FightingAllstar.Runtime.MlAgents
 
         private void OnDisable()
         {
-            if (exportOnDisable && _initialized && _episodesCompleted > 0)
+            if (exportOnDisable && _initialized && _episodesCompleted > _lastExportedEpisodeCount)
+                ExportCurrentSnapshot();
+        }
+
+        private void OnApplicationQuit()
+        {
+            if (exportOnDisable && _initialized && _episodesCompleted > _lastExportedEpisodeCount)
                 ExportCurrentSnapshot();
         }
 
@@ -165,6 +173,8 @@ namespace FightingAllstar.Runtime.MlAgents
             if (_initialized) return;
             _initialized = true;
             _rng = new System.Random(unchecked(Environment.TickCount ^ Guid.NewGuid().GetHashCode()));
+
+            ApplyCommandLineOverrides();
 
             if (manualTeamRegistry == null)
                 manualTeamRegistry = Resources.Load<ManualMetaTeamRegistrySO>("Meta/ManualMetaTeamRegistry");
@@ -413,7 +423,7 @@ namespace FightingAllstar.Runtime.MlAgents
                 Results = evals
             };
 
-            var dir = Path.Combine(Application.streamingAssetsPath, "MetaTierlists");
+            var dir = ResolveMetaTierlistsDir();
             if (!Directory.Exists(dir)) Directory.CreateDirectory(dir);
             var safe = TeamMetaKeyRules.ToSafeFileName(_bucketKey);
             var snapPath = Path.Combine(dir, safe + ".json");
@@ -421,6 +431,7 @@ namespace FightingAllstar.Runtime.MlAgents
 
             File.WriteAllText(snapPath, JsonConvert.SerializeObject(snapshot, Formatting.Indented));
             File.WriteAllText(evalPath, JsonConvert.SerializeObject(batch, Formatting.Indented));
+            _lastExportedEpisodeCount = _episodesCompleted;
             TeamMetaService.Instance.InvalidateCache(_bucketKey);
 
             var manualSummary = string.Empty;
@@ -450,7 +461,7 @@ namespace FightingAllstar.Runtime.MlAgents
             var ver = string.IsNullOrWhiteSpace(contentVersion) ? "scriptable-object-cards-v1" : contentVersion;
             var key = TeamMetaKeyRules.BuildBucketKey(profile, ver);
             var safe = TeamMetaKeyRules.ToSafeFileName(key);
-            var dir = Path.Combine(Application.streamingAssetsPath, "MetaTierlists");
+            var dir = ResolveMetaTierlistsDir();
             var snapPath = Path.Combine(dir, safe + ".json");
             var evalPath = Path.Combine(dir, safe + ".ai_eval.json");
 
@@ -841,12 +852,12 @@ namespace FightingAllstar.Runtime.MlAgents
             return true;
         }
 
-        private static AiBucketEvaluationBatch TryLoadAiEvalBatch(string bucketKey)
+        private AiBucketEvaluationBatch TryLoadAiEvalBatch(string bucketKey)
         {
             try
             {
                 var safe = TeamMetaKeyRules.ToSafeFileName(bucketKey);
-                var path = Path.Combine(Application.streamingAssetsPath, "MetaTierlists", safe + ".ai_eval.json");
+                var path = Path.Combine(ResolveMetaTierlistsDir(), safe + ".ai_eval.json");
                 if (!File.Exists(path)) return null;
                 var loaded = JsonConvert.DeserializeObject<AiBucketEvaluationBatch>(File.ReadAllText(path));
                 return loaded != null && string.Equals(loaded.BucketKey, bucketKey, StringComparison.Ordinal) ? loaded : null;
@@ -865,7 +876,7 @@ namespace FightingAllstar.Runtime.MlAgents
             try
             {
                 var safe = TeamMetaKeyRules.ToSafeFileName(prevKey);
-                var path = Path.Combine(Application.streamingAssetsPath, "MetaTierlists", safe + ".json");
+                var path = Path.Combine(ResolveMetaTierlistsDir(), safe + ".json");
                 if (!File.Exists(path)) return null;
                 var loaded = JsonConvert.DeserializeObject<TeamMetaSnapshot>(File.ReadAllText(path));
                 return loaded != null && string.Equals(loaded.BucketKey, prevKey, StringComparison.Ordinal) ? loaded : null;
@@ -873,6 +884,122 @@ namespace FightingAllstar.Runtime.MlAgents
             catch
             {
                 return null;
+            }
+        }
+
+        private string ResolveMetaTierlistsDir() =>
+            !string.IsNullOrWhiteSpace(_overrideMetaTierlistsDir)
+                ? _overrideMetaTierlistsDir
+                : Path.Combine(Application.streamingAssetsPath, "MetaTierlists");
+
+        private void ApplyCommandLineOverrides()
+        {
+            var args = Environment.GetCommandLineArgs();
+            if (args == null || args.Length == 0) return;
+
+            for (var i = 0; i < args.Length - 1; i++)
+            {
+                var flag = args[i];
+                var val = args[i + 1];
+                if (string.IsNullOrWhiteSpace(flag) || string.IsNullOrWhiteSpace(val)) continue;
+
+                switch (flag.ToLowerInvariant())
+                {
+                    case "--series":
+                    case "-series":
+                        if (TryParseSeriesFilter(val, out var parsedSeries)) seriesFilter = parsedSeries;
+                        i++;
+                        break;
+                    case "--main-phase":
+                    case "-mainphase":
+                        if (Enum.TryParse<CharacterMainPhase>(val, ignoreCase: true, out var parsedMain) &&
+                            parsedMain != CharacterMainPhase.Unassigned)
+                            mainPhase = parsedMain;
+                        i++;
+                        break;
+                    case "--sub-phase":
+                    case "-subphase":
+                        if (Enum.TryParse<CharacterSubPhase>(val, ignoreCase: true, out var parsedSub) &&
+                            parsedSub != CharacterSubPhase.Unassigned)
+                            subPhase = parsedSub;
+                        i++;
+                        break;
+                    case "--mode":
+                    case "-mode":
+                        if (string.Equals(val, "series-boss", StringComparison.OrdinalIgnoreCase) ||
+                            string.Equals(val, "SeriesChallengeBoss", StringComparison.OrdinalIgnoreCase))
+                            dungeonMode = DungeonMode.SeriesChallengeBoss;
+                        else if (string.Equals(val, "route", StringComparison.OrdinalIgnoreCase))
+                            dungeonMode = DungeonMode.Route;
+                        i++;
+                        break;
+                    case "--level":
+                    case "-level":
+                        if (int.TryParse(val, out var lvl) && lvl > 0) benchmarkLevel = lvl;
+                        i++;
+                        break;
+                    case "--constellation":
+                    case "-constellation":
+                        if (int.TryParse(val, out var cons)) benchmarkConstellation = Mathf.Clamp(cons, 0, 5);
+                        i++;
+                        break;
+                    case "--max-teams":
+                    case "-maxteams":
+                        if (int.TryParse(val, out var maxT)) maxCandidateTeams = Mathf.Clamp(maxT, 4, 150);
+                        i++;
+                        break;
+                    case "--eval-epoch":
+                    case "-evalepoch":
+                        evalEpoch = val.Trim();
+                        i++;
+                        break;
+                    case "--model-version":
+                    case "-modelversion":
+                        modelVersion = val.Trim();
+                        i++;
+                        break;
+                    case "--meta-out-dir":
+                    case "-metaoutdir":
+                        _overrideMetaTierlistsDir = val.Trim();
+                        i++;
+                        break;
+                    case "--self-play":
+                    case "-selfplay":
+                        if (bool.TryParse(val, out var sp)) scoreActorSideOnly = !sp;
+                        i++;
+                        break;
+                }
+            }
+        }
+
+        private static bool TryParseSeriesFilter(string value, out MlAgentsSeriesFilter result)
+        {
+            switch ((value ?? string.Empty).Trim().ToLowerInvariant())
+            {
+                case "open-circuit":
+                case "opencircuit":
+                case "all":
+                    result = MlAgentsSeriesFilter.OpenCircuitAllSeries;
+                    return true;
+                case "kof":
+                case "series.kof":
+                    result = MlAgentsSeriesFilter.KOF;
+                    return true;
+                case "tekken":
+                case "series.tekken":
+                    result = MlAgentsSeriesFilter.Tekken;
+                    return true;
+                case "soulcalibur":
+                case "series.soulcalibur":
+                    result = MlAgentsSeriesFilter.SoulCalibur;
+                    return true;
+                case "genshin":
+                case "genshin-impact":
+                case "series.genshin-impact":
+                    result = MlAgentsSeriesFilter.GenshinImpact;
+                    return true;
+                default:
+                    return Enum.TryParse(value, ignoreCase: true, out result);
             }
         }
 

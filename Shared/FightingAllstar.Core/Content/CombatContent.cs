@@ -564,6 +564,8 @@ namespace FightingAllstar.Core.Content
         public string Id;
         public int Slot;
         public CardCategory Category;
+        /// <summary>When true, even Attack is explicit and SourceType is only metadata.</summary>
+        public bool HasAuthoredCategory;
         public EffectTargetScope TargetScope = EffectTargetScope.SelectedEnemy;
         /// <summary>Shared hit choreography and damage target for every rank and damage step in this skill.</summary>
         public DamageAttackDefinition DamageAnimation;
@@ -575,7 +577,7 @@ namespace FightingAllstar.Core.Content
         public List<AbilityValueOverride> ValueOverrides = new List<AbilityValueOverride>();
         public SkillDefinition Clone()
         {
-            var copy = new SkillDefinition { Id = Id, Slot = Slot, Category = Category, TargetScope = TargetScope,
+            var copy = new SkillDefinition { Id = Id, Slot = Slot, Category = Category, HasAuthoredCategory = HasAuthoredCategory, TargetScope = TargetScope,
                 DamageAnimation = DamageAnimation?.Clone(),
                 SourceTarget = SourceTarget, SourceType = SourceType, SourceEffectTags = SourceEffectTags };
             if (Ranks != null) foreach (var rank in Ranks) copy.Ranks.Add(rank == null ? null : rank.Clone());

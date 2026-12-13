@@ -1,0 +1,42 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:Template name="AccountHeader" src="AccountHeader.uxml"/>
+    <Style src="SeriesDungeon.uss"/>
+    <ui:VisualElement name="series-dungeon-root" class="screen-root series-dungeon">
+        <ui:Instance template="AccountHeader" class="account-header-instance">
+            <AttributeOverrides element-name="section-title" text="BATTLE / SERIES DUNGEON"/>
+        </ui:Instance>
+        <ui:VisualElement class="screen-body series-body">
+            <ui:VisualElement class="series-header">
+                <ui:VisualElement class="series-heading">
+                    <ui:Label name="route-title" class="series-title heavy"/>
+                    <ui:Label name="route-summary" class="series-summary"/>
+                </ui:VisualElement>
+                <ui:VisualElement class="series-wallet">
+                    <ui:VisualElement class="series-wallet-gem" picking-mode="Ignore"/>
+                    <ui:Label name="fragment-balance" class="series-wallet-amount heavy"/>
+                    <ui:Label text="FRAGMENTS" class="series-wallet-label"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:ScrollView name="route-rows" mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" class="series-deck-scroll"/>
+            <ui:VisualElement class="series-footer">
+                <ui:Label name="boon-feedback" class="series-feedback"/>
+                <ui:VisualElement name="series-progress" class="series-progress"/>
+                <ui:VisualElement class="series-footer-actions">
+                    <ui:Button name="abandon-button" text="Abandon run" class="series-secondary"/>
+                    <ui:Button name="return-dungeon-button" text="Return to Dungeon Select" class="series-secondary"/>
+                </ui:VisualElement>
+                <ui:Label name="route-error" class="body-copy series-error"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="series-inspector" class="modal-scrim series-inspector" style="display: none;">
+            <ui:VisualElement class="modal-dialog series-dialog">
+                <ui:Button name="close-series-inspector" text="Back to cards" class="series-secondary series-close"/>
+                <ui:ScrollView name="stage-detail-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" class="stage-inspection-scroll">
+                    <ui:VisualElement name="node-actions" class="node-actions"/>
+                </ui:ScrollView>
+                <ui:Label name="series-inspector-error" class="body-copy series-error"/>
+                <ui:VisualElement name="node-commit-actions"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

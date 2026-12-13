@@ -64,7 +64,7 @@ namespace FightingAllstar.Presentation.Route
                             var profile = DungeonFlowContext.GetProfileForId(run.ProfileId);
                             run.RewardPhase = Math.Max(1, profile.Phase);
                             run.RewardSubPhase = profile.SubPhase;
-                            run.Mode = profile.Mode;
+                            run.Mode = profile.Mode == DungeonMode.SeriesChallengeBoss ? profile.Mode : DungeonMode.Route;
                         }
                         if (run.Formation == null || run.Formation.Count != 4 || json.IndexOf("\"Formation\"", StringComparison.Ordinal) < 0)
                         {
@@ -73,6 +73,7 @@ namespace FightingAllstar.Presentation.Route
                                 foreach (var fighter in run.Roster)
                                     if (!fighter.IsDefeated && fighter.CurrentHealth > 0 && fighter.OriginalFormationIndex >= 0 && fighter.OriginalFormationIndex < 4)
                                         run.Formation[fighter.OriginalFormationIndex] =
+                                            run.Mode == DungeonMode.SeriesDungeon ? fighter.RunFighterId :
                                             PlayerInventoryService.Instance?.FindOwnedByDefinition(fighter.DefinitionId)?.instanceId ?? fighter.RunFighterId;
                         }
                         // Keep legacy routes/enemies/receipts intact while migrating run behavior.
@@ -80,12 +81,24 @@ namespace FightingAllstar.Presentation.Route
                         foreach (var fighter in run.Roster)
                             if (fighter.IsDefeated || fighter.CurrentHealth <= 0)
                                 for (var slot = 0; slot < run.Formation.Count; slot++)
-                                    if (run.Formation[slot] == fighter.RunFighterId ||
+                                    if (run.Formation[slot] == fighter.RunFighterId || run.Mode != DungeonMode.SeriesDungeon &&
                                         run.Formation[slot] == PlayerInventoryService.Instance?.FindOwnedByDefinition(fighter.DefinitionId)?.instanceId)
                                         run.Formation[slot] = string.Empty;
+                        var current = run.FindNode(run.CurrentNodeId);
                         foreach (var node in run.Nodes)
-                            if ((node.Type == RouteNodeType.Boon || node.Type == RouteNodeType.Elite) && node.StatBoost == null)
+                        {
+                            if (run.Mode != DungeonMode.SeriesDungeon &&
+                                (node.Type == RouteNodeType.Boon || node.Type == RouteNodeType.Elite) && node.StatBoost == null)
                                 node.StatBoost = DungeonStatBoost.Generate(run.Seed, node.Id);
+                            else if (run.Mode == DungeonMode.SeriesDungeon && node.Type == RouteNodeType.Boon &&
+                                node.Progress == RouteNodeProgress.Completed)
+                            {
+                                // Older card saves already paid for this offer and marked the slot complete.
+                                node.BoonPurchases = Math.Max(1, node.BoonPurchases);
+                                node.Progress = current?.Progress == RouteNodeProgress.Completed && current.OutgoingNodeIds.Contains(node.Id)
+                                    ? RouteNodeProgress.Reachable : RouteNodeProgress.Bypassed;
+                            }
+                        }
                         run.DataVersion = 2;
                         return true;
                     }

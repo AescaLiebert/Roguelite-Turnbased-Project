@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using FightingAllstar.Core.Combat;
+using FightingAllstar.Core.Content;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -20,76 +21,38 @@ namespace FightingAllstar.Presentation.Combat
         private Label _koLabelElement;
         private VisualElement _koExitFlashElement;
 
-        private void InspectFollowingImpactDefeats(IReadOnlyList<BattleEvent> events, int batchEndIndex,
-            IReadOnlyList<BattleEvent> batch, out HashSet<string> lethalTargetIds, out bool isKoFinish)
+        private BattleEvent FindKoImpact(IReadOnlyList<BattleEvent> events, HashSet<BattleEvent> defeatImpacts)
         {
-            lethalTargetIds = null;
-            isKoFinish = false;
-            if (events == null || batch == null || batch.Count == 0) return;
-
-            var hasRealDamage = false;
-            for (var i = 0; i < batch.Count; i++)
-            {
-                var evt = batch[i];
-                if (evt.Kind == BattleEventKind.DamageApplied && !evt.WasDamageImmune &&
-                    !ImpactPresentationRules.IsReflectedDamage(evt))
-                {
-                    hasRealDamage = true;
-                    break;
-                }
-            }
-            if (!hasRealDamage) return;
-
-            for (var i = batchEndIndex + 1; i < events.Count; i++)
-            {
-                var next = events[i];
-                if (next.Kind == BattleEventKind.ActionTiming || next.Kind == BattleEventKind.HitStarted ||
-                    next.Kind == BattleEventKind.CardPlayed || next.Kind == BattleEventKind.CounterStarted ||
-                    next.Kind == BattleEventKind.ActionCompleted || next.Kind == BattleEventKind.CounterEnded ||
-                    next.Kind == BattleEventKind.BattleCompleted || next.Kind == BattleEventKind.TurnEnded ||
-                    next.Kind == BattleEventKind.TurnStarted || next.Kind == BattleEventKind.StatusResolutionStarted)
-                    break;
-                if (next.Kind == BattleEventKind.FighterDefeated && !string.IsNullOrEmpty(next.SourceId))
-                {
-                    if (lethalTargetIds == null) lethalTargetIds = new HashSet<string>();
-                    lethalTargetIds.Add(next.SourceId);
-                }
-            }
-
-            if (lethalTargetIds == null || lethalTargetIds.Count == 0 || _beforeActionWindow || _koSequenceCompleted)
-                return;
-
+            if (defeatImpacts.Count == 0 || !events.Any(item => item.Kind == BattleEventKind.BattleCompleted)) return null;
             var finalState = _session?.GetSnapshot() ?? _snapshot;
             if (finalState == null || finalState.Phase != BattlePhase.Complete || finalState.IsDraw ||
-                finalState.Winner != TeamSide.Player)
-                return;
+                !finalState.Winner.HasValue) return null;
 
-            var display = _displayState ?? _snapshot;
-            if (display == null) return;
-
-            var killedOpponent = false;
-            var opponentHasSurvivor = false;
-            foreach (var enemy in display.Opponent.Fighters)
+            var winner = finalState.Winner.Value;
+            var losingTeam = finalState.OtherTeam(winner);
+            for (var i = events.Count - 1; i >= 0; i--)
             {
-                if (!enemy.IsAlive) continue;
-                if (lethalTargetIds.Contains(enemy.Id)) killedOpponent = true;
-                else opponentHasSurvivor = true;
+                var item = events[i];
+                if (defeatImpacts.Contains(item) && losingTeam.FindFighter(item.TargetId) != null)
+                    return item;
             }
-            if (!killedOpponent || opponentHasSurvivor) return;
-
-            var playerHasSurvivor = false;
-            foreach (var ally in display.Player.Fighters)
-            {
-                if (ally.IsAlive && !lethalTargetIds.Contains(ally.Id))
-                {
-                    playerHasSurvivor = true;
-                    break;
-                }
-            }
-            isKoFinish = playerHasSurvivor;
+            return null;
         }
 
-        private IEnumerator PlayKoSequence(IReadOnlyList<BattleEvent> batch, HashSet<string> lethalTargetIds)
+        private static bool ShouldZoomForKo(IReadOnlyList<BattleEvent> events, BattleEvent hit)
+        {
+            if (hit.DamageOrigin == ElementalDamageOrigin.DamageOverTime ||
+                hit.DamageFamily == DamageFamily.DamageOverTime || hit.IsFollowUpDamage ||
+                hit.DamageFamily == DamageFamily.Additional ||
+                hit.DamageOrigin == ElementalDamageOrigin.Summon || !string.IsNullOrEmpty(hit.EntityId))
+                return false;
+
+            return !events.Any(item => item.Kind == BattleEventKind.CounterStarted &&
+                !string.IsNullOrEmpty(item.CardId) && (item.CardId == hit.CardId || item.CardId == hit.RootActionId));
+        }
+
+        private IEnumerator PlayKoSequence(IReadOnlyList<BattleEvent> batch, HashSet<string> lethalTargetIds,
+            BattleEvent finishingHit, bool zoom)
         {
             var previousPhase = PresentationPhase;
             _koSequenceActive = true;
@@ -98,24 +61,15 @@ namespace FightingAllstar.Presentation.Combat
 
             // Hide all UI except Total DMG and FCT immediately at the start of the KO Sequence.
             HideAllUiForKoSequence();
+            SetUltimateHud(false);
             _damageTotalActionOpen = true;
 
             // Identify attacker and KO victims for instant zoom framing.
-            string attackerId = null;
-            for (var i = 0; i < batch.Count; i++)
-            {
-                var evt = batch[i];
-                if (evt.Kind == BattleEventKind.DamageApplied && !string.IsNullOrEmpty(evt.SourceId) &&
-                    !ImpactPresentationRules.IsReflectedDamage(evt))
-                {
-                    attackerId = evt.SourceId;
-                    break;
-                }
-            }
+            var attackerId = finishingHit.EntityOwnerFighterId ?? finishingHit.SourceId ??
+                finishingHit.ReflectionContributions?.FindLast(contribution => contribution.HealthLost > 0)?.SourceId;
             var victimList = lethalTargetIds.ToList();
 
-            // Override all background with white flash behind Character Models & FCT, and instant zoom-in.
-            _stage.BeginKoSequence(attackerId, victimList);
+            _stage.BeginKoSequence(attackerId, victimList, zoom);
 
             // Apply final lethal hit batch so FCT and Total DMG spawn immediately on top of the KO flash.
             var (impacts, hitCount, _) = ApplyFeedbackBatch(batch);

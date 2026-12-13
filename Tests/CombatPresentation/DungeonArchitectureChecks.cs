@@ -22,7 +22,7 @@ internal static partial class BattlePlaybackChecks
         }
         RunFighterSeed Seed(int i, int slot) => new RunFighterSeed { OwnedFighterId = "owned-" + i,
             Definition = catalog[i], ResolvedStats = catalog[i].BaseStats.Clone(), FormationSlot = slot, IsReserve = slot == 3 };
-        var profile = DungeonProfile.Filtered("series.kof", 1, 0);
+        var profile = DungeonProfile.Filtered(null, 1, 0);
         var run = DungeonRunEngine.CreateRun("architecture", "test", "start", profile, 25, 123, "v", "hash",
             new[] { Seed(0, 0), Seed(1, 1) }, catalog);
         var generated = SnapshotJson.Serialize(run.Generation);

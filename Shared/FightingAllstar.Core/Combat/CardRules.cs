@@ -6,6 +6,16 @@ namespace FightingAllstar.Core.Combat
 {
     public static class CardRules
     {
+        public static void ApplyRankChange(CardState card, BattleEvent item)
+        {
+            if (card == null) return;
+            card.Rank = item.Amount;
+            if (item.Card == null) return;
+            card.Category = item.Card.Category;
+            card.EffectCategory = item.Card.EffectCategory;
+            card.TargetScope = item.Card.TargetScope;
+        }
+
         public const int UltimateGaugeCost = 5;
 
         public static void DrawOpeningHand(BattleTeamState team, DeterministicRandom rng,
@@ -315,6 +325,7 @@ namespace FightingAllstar.Core.Combat
         public static CardCategory ResolveCategory(SkillDefinition skill)
         {
             if (skill == null) return CardCategory.Attack;
+            if (skill.HasAuthoredCategory) return skill.Category;
             if (Enum.IsDefined(typeof(CardCategory), skill.Category) && skill.Category != CardCategory.Attack)
                 return skill.Category;
             if (string.Equals(skill.SourceType, "DebuffAtk", StringComparison.OrdinalIgnoreCase) ||

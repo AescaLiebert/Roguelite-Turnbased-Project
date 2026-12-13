@@ -52,6 +52,8 @@ internal static partial class BattlePlaybackChecks
         var lateCompleted = lateEvents.FindIndex(e => e.Kind == BattleEventKind.ActionCompleted);
         Check(!lateNext.Opponent.Fighters[0].IsAlive && lateDefeat >= 0 && lateDefeat < lateCompleted,
             "Late AfterActionFollowUp lethal damage must still finalize defeat before ActionCompleted.");
+        Check(ImpactPresentationRules.FindDefeatImpacts(lateEvents).Single().DamageFamily == DamageFamily.Additional,
+            "The lethal follow-up must be the finishing impact.");
 
         // 4. Stance counter lethal attack must emit FighterDefeated right after Counter's Final Damage, before Counter AfterDamage.
         var counterState = Create(9104);
@@ -72,6 +74,8 @@ internal static partial class BattlePlaybackChecks
         var counterAfterDamage = counterEvents.FindIndex(counterStart, e => e.Kind == BattleEventKind.ActionTiming && e.Timing == CardEffectTiming.AfterDamage);
         Check(counterStart >= 0 && counterDefeat > counterLastDamage && counterDefeat < counterAfterDamage,
             "Counter kill must finalize FighterDefeated right after Counter Final Damage and before Counter AfterDamage.");
+        Check(ImpactPresentationRules.FindDefeatImpacts(counterEvents).Single() == counterEvents[counterLastDamage],
+            "The lethal counter must be the finishing impact.");
 
         // 5. Multi-hit overkill must deliver all hits first, then emit FighterDefeated right after Final Damage (before AfterDamage/AfterAction).
         var multi = Create(9105);
@@ -87,5 +91,114 @@ internal static partial class BattlePlaybackChecks
         var multiAfterAction = multiEvents.FindIndex(e => e.Kind == BattleEventKind.ActionTiming && e.Timing == CardEffectTiming.AfterAction);
         Check(multiDamages.Count == 5 && multiDefeat > multiLastDamage && multiDefeat < multiAfterDamage && multiAfterDamage < multiAfterAction,
             "Multi-hit overkill must emit FighterDefeated right after the final hit and before AfterDamage/AfterAction.");
+        Check(ImpactPresentationRules.FindDefeatImpacts(multiEvents).Single() == multiDamages.Last(),
+            "The final authored hit must carry the defeat after multi-hit overkill.");
+
+        var periodic = BattleEngine.Create("periodic-ko", new[] { Fighter("victim") }, null,
+            new[] { Fighter("source") }, null, 9106);
+        var victim = periodic.Player.Fighters[0];
+        victim.Health = 1;
+        ApplyLethalTick(victim, periodic.Opponent.Fighters[0]);
+        var periodicResult = PassDefeatCheck(periodic);
+        var tick = ImpactPresentationRules.FindDefeatImpacts(periodicResult.Events).Single();
+        Check(periodicResult.Winner == TeamSide.Opponent && tick.DamageOrigin == ElementalDamageOrigin.DamageOverTime,
+            "The lethal status tick must be the finishing impact.");
+
+        var summon = BattleEngine.Create("summon-ko", new[] { Fighter("summoner") }, null,
+            new[] { Fighter("victim") }, null, 9107);
+        summon.Opponent.Fighters[0].Health = 1;
+        var entity = BattleEntitySystem.CreateOrReplace(summon, summon.Player.Fighters[0], GenshinSummonKits.CreateGuoba());
+        Check(entity != null, "The finishing-impact fixture could not create Guoba.");
+        var summonResult = PassDefeatCheck(summon);
+        var summonImpact = ImpactPresentationRules.FindDefeatImpacts(summonResult.Events).Single();
+        Check(summonResult.Winner == TeamSide.Player && summonImpact.DamageOrigin == ElementalDamageOrigin.Summon &&
+            summonImpact.EntityId == entity.Id, "The lethal summon hit must be the finishing impact.");
+    }
+
+    private static void OwnerDefeatStatusChecks()
+    {
+        foreach (var ownerSide in new[] { TeamSide.Player, TeamSide.Opponent })
+        {
+            var state = Create(9110);
+            var owner = state.Team(ownerSide).Fighters[0];
+            var ally = state.Team(ownerSide).Fighters[1];
+            var enemy = state.OtherTeam(ownerSide).Fighters[1];
+            var killer = state.OtherTeam(ownerSide).Fighters[0];
+
+            StatusInstance Add(FighterState source, FighterState target, StatusRecipeDefinition recipe, string id)
+            {
+                var result = StatusSystem.Apply(target, source.Id, source.Side, recipe, id, "fixture", 1);
+                Check(result.Accepted, "Failed to arrange defeat status fixture " + id);
+                return result.Instance;
+            }
+
+            var buff = new StatusRecipeDefinition { Id = "fixture.max-health", Polarity = StatusPolarity.Buff,
+                Identity = StatusIdentityScope.RecipeAndSource, DurationClock = StatusDurationClock.Permanent,
+                Modifiers = { new StatModifierDefinition { Target = ModifierTarget.Stat, Stat = StatId.MaxHealth,
+                    Operation = ModifierOperation.Flat, Amount = 200 } } };
+            Add(owner, ally, buff, "owned-buff");
+            Add(ally, ally, buff, "other-buff");
+            Add(owner, enemy, new StatusRecipeDefinition { Id = "fixture.debuff", Polarity = StatusPolarity.Debuff,
+                DurationClock = StatusDurationClock.Permanent }, "owned-debuff");
+            Add(owner, owner, buff, "owned-self-buff");
+            Add(owner, state.Team(ownerSide).Fighters[3], buff, "owned-reserve-buff");
+            Add(owner, ally, new StatusRecipeDefinition { Id = "fixture.neutral", Polarity = StatusPolarity.Neutral,
+                DurationClock = StatusDurationClock.Permanent }, "neutral");
+            Add(owner, ally, new StatusRecipeDefinition { Id = "fixture.linked-neutral", Polarity = StatusPolarity.Neutral,
+                BreakRule = StatusBreakRule.OnSourceDefeated, DurationClock = StatusDurationClock.Permanent }, "linked-neutral");
+            Add(owner, ally, new StatusRecipeDefinition { Id = "fixture.barrier", Behavior = StatusBehavior.Barrier,
+                Polarity = StatusPolarity.Buff, DurationClock = StatusDurationClock.Permanent }, "owned-shield").ShieldRemaining = 45;
+            ally.Shield = 70;
+            ally.Health = StatusSystem.GetEffectiveStats(ally).MaxHealth / 2;
+            owner.Health = 1;
+
+            BattleState resolved;
+            if (ownerSide == TeamSide.Player)
+            {
+                ApplyLethalTick(owner, killer);
+                resolved = PassDefeatCheck(state);
+            }
+            else
+            {
+                resolved = PlayKind(state, CardCategory.Attack, EffectTargetScope.SelectedEnemy,
+                    new EffectDefinition { Kind = EffectKind.Damage, Target = EffectTargetScope.SelectedEnemy,
+                        Scaling = StatScaling.Fixed, Magnitude = 10000 }, owner.Id);
+            }
+
+            var aliveAlly = resolved.Team(ownerSide).FindFighter(ally.Id);
+            Check(!resolved.Team(ownerSide).FindFighter(owner.Id).IsAlive, "The source did not die.");
+            Check(!resolved.Player.Fighters.Concat(resolved.Opponent.Fighters).SelectMany(f => f.Statuses.Instances)
+                .Any(s => s.SourceFighterId == owner.Id && s.InstanceId != "neutral"),
+                "A defeated owner's status survived on the field.");
+            Check(aliveAlly.Statuses.Instances.Any(s => s.InstanceId == "other-buff") &&
+                aliveAlly.Statuses.Instances.Any(s => s.InstanceId == "neutral"),
+                "The cleanup removed a surviving owner's status or an unrelated neutral status.");
+            Check(aliveAlly.Shield == 25 && aliveAlly.Health == StatusSystem.GetEffectiveStats(aliveAlly).MaxHealth / 2,
+                "Shield ownership and max HP must be reflected immediately after removal.");
+            var display = state.Clone();
+            foreach (var item in resolved.Events.Skip(state.Events.Count)) BattlePlaybackState.Apply(display, item);
+            var displayedAlly = display.Team(ownerSide).FindFighter(ally.Id);
+            Check(displayedAlly.Health == aliveAlly.Health && displayedAlly.Shield == aliveAlly.Shield &&
+                displayedAlly.Statuses.Instances.Select(s => s.InstanceId)
+                    .SequenceEqual(aliveAlly.Statuses.Instances.Select(s => s.InstanceId)),
+                "Status and shield removal must also replay on the battle HUD.");
+        }
+    }
+
+    private static void ApplyLethalTick(FighterState target, FighterState source)
+    {
+        var recipe = new StatusRecipeDefinition { Id = "fixture.lethal-tick", Polarity = StatusPolarity.Debuff,
+            Behavior = StatusBehavior.DamageOverTime, DefaultDuration = 3,
+            PeriodicDamage = new PeriodicDamageDefinition { Timing = StatusTickTiming.TargetTurnEnd,
+                Scaling = StatusSnapshotScaling.SourceAttack, CoefficientBp = 10000, Family = DamageFamily.DamageOverTime } };
+        Check(StatusSystem.Apply(target, source.Id, source.Side, recipe, "lethal-tick", "fixture", 1,
+            snapshot: new StatusSnapshot { SourceAttack = 5000 }).Accepted, "Failed to seed the lethal status tick.");
+    }
+
+    private static BattleState PassDefeatCheck(BattleState state)
+    {
+        Check(BattleEngine.TryResolvePlan(state, new TurnPlan { ExpectedRevision = state.Revision, RequestId = "defeat-pass" },
+            out var result, out var error), error);
+        return result;
     }
 }

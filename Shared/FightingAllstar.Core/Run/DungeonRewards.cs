@@ -7,7 +7,7 @@ using FightingAllstar.Core.Content;
 
 namespace FightingAllstar.Core.Run
 {
-    public enum DungeonMode { Route, SeriesChallengeBoss }
+    public enum DungeonMode { Route, SeriesChallengeBoss, SeriesDungeon }
     public enum ArtifactDropPattern { AttackDefense, HealthAttack, DefenseHealth }
     public enum UpgradeResourceUse { CharacterUpgrade, HolyRelic, ArtifactUpgrade, External }
     [Serializable]
@@ -59,6 +59,17 @@ namespace FightingAllstar.Core.Run
         public static int BonusPercent(int level) => (Clamp(level) - 1) * 25;
         public static int Level(int bonusPercent) => Clamp(1 + (Math.Max(0, Math.Min(100, bonusPercent)) + 12) / 25);
         public static string Display(int level) => Clamp(level) + " · " + Names[Clamp(level) - 1];
+
+        public static int SeriesStageCount(int level)
+        {
+            switch (Clamp(level))
+            {
+                case 1: return 3;
+                case 4: return 9;
+                case 5: return 12;
+                default: return 6;
+            }
+        }
     }
 
     /// <summary>Starting reward values. Kept separate from route and combat RNG; inspections never roll rewards.</summary>

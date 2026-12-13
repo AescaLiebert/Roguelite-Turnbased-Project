@@ -83,9 +83,15 @@ namespace FightingAllstar.Presentation.Navigation
             var node = run.FindNode(run.CurrentNodeId);
             var rows = run.Nodes.Count == 0 ? 0 : run.Nodes.Max(n => n.Row);
             root.Q<Label>("current-dungeon-name").text = profile.DisplayName;
-            root.Q<Label>("current-dungeon-stage").text = node == null || node.Type == RouteNodeType.Start ? "READY TO BEGIN · " + rows + " STAGES" :
-                "STAGE " + node.Row + " / " + rows + " · " + node.Type.ToString().ToUpperInvariant() +
-                (node.Progress == RouteNodeProgress.Completed ? " COMPLETE" : run.Status == RunStatus.InBattle ? " IN PROGRESS" : "");
+            var stageLabel = root.Q<Label>("current-dungeon-stage");
+            if (run.Mode == DungeonMode.SeriesDungeon && node != null)
+            {
+                var stage = Math.Min(rows, node.Row + (node.Progress == RouteNodeProgress.Completed ? 1 : 0));
+                stageLabel.text = "STAGE " + stage + " / " + rows + " · " + run.Fragments.ToString("N0") + " FRAGMENTS";
+            }
+            else stageLabel.text = node == null || node.Type == RouteNodeType.Start ? "READY TO BEGIN · " + rows + " STAGES" :
+                    "STAGE " + node.Row + " / " + rows + " · " + node.Type.ToString().ToUpperInvariant() +
+                    (node.Progress == RouteNodeProgress.Completed ? " COMPLETE" : run.Status == RunStatus.InBattle ? " IN PROGRESS" : "");
             root.Q<Label>("current-dungeon-difficulty").text = DungeonDifficulty.Display(DungeonDifficulty.Level(run.DifficultyBonusPercent));
             root.Q<Label>("route-series").text = DungeonProfile.SeriesDisplayName(profile.SeriesId).ToUpperInvariant();
             card.tooltip = "Resume " + profile.DisplayName;

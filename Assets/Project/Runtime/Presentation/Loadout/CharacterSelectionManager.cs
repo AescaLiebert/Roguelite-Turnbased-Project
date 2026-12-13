@@ -172,6 +172,14 @@ public class CharacterSelectionManager : MonoBehaviour
     private static bool CanAssign(CharacterObject character, out string error)
     {
         error = null;
+        if (DungeonFlowContext.UsesSessionRoster)
+        {
+            if (DungeonFlowContext.FindRunFighter(character.DefinitionId)?.DefinitionSnapshot == null)
+            { error = "Choose a fighter from this dungeon's session roster."; return false; }
+            if (DungeonFlowContext.IsCharacterDefeated(character))
+            { error = "This fighter is defeated and unavailable for this run."; return false; }
+            return true;
+        }
         if (!character.RuntimeReady || PlayerInventoryService.Instance?.FindOwnedByDefinition(character.DefinitionId) == null)
         { error = "Choose an owned, battle-ready fighter."; return false; }
         if (!DungeonFlowContext.IsCharacterEligible(DungeonFlowContext.ActiveProfile, character))
@@ -192,8 +200,7 @@ public class CharacterSelectionManager : MonoBehaviour
     {
         var inventory = PlayerInventoryService.Instance;
         if (inventory == null) return;
-        ApplyFormationToSlots(formation.Select(character => character == null ? string.Empty :
-            inventory.FindOwnedByDefinition(character.DefinitionId)?.instanceId).ToList(), inventory);
+        ApplyFormationToSlots(formation.Select(character => FormationFighterId(character, inventory)).ToList(), inventory);
         UpdateTotalTeamCC();
         CloseInventory();
     }
@@ -211,6 +218,11 @@ public class CharacterSelectionManager : MonoBehaviour
 
         var profile = DungeonFlowContext.IsDungeonLoadoutMode ? DungeonFlowContext.ActiveProfile : null;
         var run = DungeonFlowContext.ActiveRun;
+        if (DungeonFlowContext.UsesSessionRoster)
+        {
+            ApplyFormationToSlots(run.Formation, inventory);
+            return;
+        }
         var definitions = inventory.GetOwnedDefinitions();
 
         var candidateInstanceIds = new List<string>(new string[characterSlots.Count]);
@@ -358,20 +370,40 @@ public class CharacterSelectionManager : MonoBehaviour
     private void ApplyFormationToSlots(IReadOnlyList<string> formation, PlayerInventoryService inventory)
     {
         if (characterSlots == null || formation == null || inventory == null) return;
-        var definitions = inventory.GetOwnedDefinitions();
+        var session = DungeonFlowContext.UsesSessionRoster ? DungeonFlowContext.ActiveRun : null;
         var identities = new HashSet<(bool HasFamily, string Id)>();
         for (var i = 0; i < characterSlots.Count; i++)
         {
             var slot = characterSlots[i];
             if (slot == null || slot.LoadOutPosition == null) continue;
             var ownedId = i < formation.Count ? formation[i] : string.Empty;
-            var owned = string.IsNullOrEmpty(ownedId) ? null : inventory.FindOwnedByInstance(ownedId);
-            var character = owned == null ? null : definitions.FirstOrDefault(item => item != null && item.DefinitionId == owned.definitionId);
+            var owned = session == null && !string.IsNullOrEmpty(ownedId) ? inventory.FindOwnedByInstance(ownedId) : null;
+            var fighter = session?.FindFighter(ownedId);
+            var definitionId = fighter?.DefinitionId ?? owned?.definitionId;
+            var character = definitionId == null ? null : inventory.FindDefinition(definitionId);
+            if (fighter != null && (fighter.IsDefeated || fighter.CurrentHealth <= 0)) character = null;
             if (character != null && !identities.Add(TeamIdentityRules.Identity(character.DefinitionId, character.FamilyId)))
             { character = null; owned = null; }
             slot.AssignCharacter(character);
             slot.LoadOutPosition.DisplayCharacterInfo(character, owned);
         }
+    }
+
+    private static string FormationFighterId(CharacterObject character, PlayerInventoryService inventory)
+    {
+        if (character == null) return string.Empty;
+        return (DungeonFlowContext.UsesSessionRoster ? DungeonFlowContext.FindRunFighter(character.DefinitionId)?.RunFighterId :
+            inventory.FindOwnedByDefinition(character.DefinitionId)?.instanceId) ?? string.Empty;
+    }
+
+    public IEnumerable<CharacterObject> LoadoutRoster()
+    {
+        var inventory = PlayerInventoryService.Instance;
+        if (inventory == null) return Enumerable.Empty<CharacterObject>();
+        if (DungeonFlowContext.UsesSessionRoster)
+            return DungeonFlowContext.ActiveRun.Roster.Select(f => inventory.FindDefinition(f.DefinitionId)).Where(c => c != null);
+        return inventory.GetOwnedDefinitions().Where(c => c != null &&
+            DungeonFlowContext.IsCharacterEligible(DungeonFlowContext.ActiveProfile, c));
     }
 
     private void PopulateCharacterGrid()
@@ -400,18 +432,8 @@ public class CharacterSelectionManager : MonoBehaviour
             emptyCard.SetAsEmptySlotCommand();
         }
 
-        var profile = DungeonFlowContext.IsDungeonLoadoutMode ? DungeonFlowContext.ActiveProfile : null;
-
-        foreach (var character in inventory.GetOwnedDefinitions().OrderBy(DungeonFlowContext.IsCharacterDefeated))
+        foreach (var character in LoadoutRoster().OrderBy(DungeonFlowContext.IsCharacterDefeated))
         {
-            if (character == null) continue;
-
-            // Apply Dungeon Policy Filter if active
-            if (profile != null && !DungeonFlowContext.IsCharacterEligible(profile, character))
-            {
-                continue;
-            }
-
             var card = Instantiate(characterDisplayPrefab, gridLayoutGroup.transform);
             var characterCard = card.GetComponent<GachaChar>();
             if (characterCard == null)
@@ -478,8 +500,7 @@ public class CharacterSelectionManager : MonoBehaviour
         for (var i = 0; i < 4; i++)
         {
             var assigned = characterSlots[i]?.AssignedCharacter;
-            var owned = assigned == null ? null : inventory.FindOwnedByDefinition(assigned.DefinitionId);
-            formation.Add(owned == null ? string.Empty : owned.instanceId);
+            formation.Add(FormationFighterId(assigned, inventory));
         }
 
         var temp = formation[indexA];
@@ -496,15 +517,14 @@ public class CharacterSelectionManager : MonoBehaviour
         var slotIndex = characterSlots.FindIndex(slot => slot != null && slot.LoadOutPosition == currentSelectedLoadOut);
         if (slotIndex < 0 || PlayerInventoryService.Instance == null) return;
 
+        var inventory = PlayerInventoryService.Instance;
         var formation = new List<string>(4);
         for (var i = 0; i < 4; i++)
         {
             var assigned = characterSlots[i]?.AssignedCharacter;
-            var owned = assigned == null ? null : PlayerInventoryService.Instance.FindOwnedByDefinition(assigned.DefinitionId);
-            formation.Add(owned == null ? string.Empty : owned.instanceId);
+            formation.Add(FormationFighterId(assigned, inventory));
         }
         formation[slotIndex] = string.Empty;
-        var inventory = PlayerInventoryService.Instance;
         ApplyFormationToSlots(formation, inventory);
         UpdateTotalTeamCC();
         CloseInventory();
@@ -569,8 +589,7 @@ public class CharacterSelectionManager : MonoBehaviour
         var inventory = PlayerInventoryService.Instance;
         if (inventory == null || characterSlots == null || characterSlots.Count != 4) return;
 
-        var formation = characterSlots.Select(s => s?.AssignedCharacter == null ? "" :
-            inventory.FindOwnedByDefinition(s.AssignedCharacter.DefinitionId)?.instanceId ?? "").ToList();
+        var formation = characterSlots.Select(s => FormationFighterId(s?.AssignedCharacter, inventory)).ToList();
 
         // 1. If in Dungeon run, persist to ActiveRun and LocalRunStateStore
         var run = DungeonFlowContext.ActiveRun;
@@ -623,13 +642,23 @@ public class CharacterSelectionManager : MonoBehaviour
         try
         {
             var characters = characterSlots.Select(s => s?.AssignedCharacter).ToList();
-            if (!DungeonFlowContext.ValidateFormation(DungeonFlowContext.ActiveProfile, characters, out var error))
+            string error;
+            if (!DungeonFlowContext.UsesSessionRoster &&
+                !DungeonFlowContext.ValidateFormation(DungeonFlowContext.ActiveProfile, characters, out error))
                 throw new InvalidOperationException(error);
             var selected = new List<RunFighterSeed>();
             for (var slot = 0; slot < 4; slot++)
             {
                 var character = characters[slot];
                 if (character == null) continue;
+                if (DungeonFlowContext.UsesSessionRoster)
+                {
+                    var fighter = DungeonFlowContext.FindRunFighter(character.DefinitionId);
+                    if (fighter == null) throw new InvalidOperationException("Choose a fighter from this dungeon's session roster.");
+                    selected.Add(new RunFighterSeed { OwnedFighterId = fighter.RunFighterId,
+                        Definition = new CharacterDefinition { Id = fighter.DefinitionId }, FormationSlot = slot, IsReserve = slot == 3 });
+                    continue;
+                }
                 var owned = inventory.FindOwnedByDefinition(character.DefinitionId);
                 var definition = DungeonFlowContext.Catalog.Find(c => c.Id == character.DefinitionId && c.RuntimeReady);
                 if (owned == null || definition == null) throw new InvalidOperationException("Choose an owned, battle-ready fighter.");

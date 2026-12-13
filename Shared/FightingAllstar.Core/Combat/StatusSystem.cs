@@ -563,6 +563,10 @@ namespace FightingAllstar.Core.Combat
 
     public static class StatusSystem
     {
+        internal static bool EndsOnOwnerDefeat(StatusRecipeDefinition recipe) =>
+            recipe != null && (recipe.Polarity == StatusPolarity.Buff || recipe.Polarity == StatusPolarity.Debuff ||
+                recipe.BreakRule == StatusBreakRule.OnSourceDefeated);
+
         private static readonly StatId[] StatIds = (StatId[])Enum.GetValues(typeof(StatId));
         public const string FreezeRecipeId = "status.debuff.freeze";
 

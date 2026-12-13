@@ -17,7 +17,7 @@ namespace FightingAllstar.Presentation.Navigation
     {
         public static VisualElement Show(VisualElement root, CharacterObject character, VisualElement anchor = null,
             EncounterFighterSnapshot enemy = null, DungeonProfile profile = null,
-            Action confirm = null, string confirmText = null, Action onClose = null)
+            Action confirm = null, string confirmText = null, Action onClose = null, RunFighterState sessionFighter = null)
         {
             if (root == null || character == null) return null;
             if (root.Q(className: "character-lookup")?.userData is Action dismiss) dismiss();
@@ -44,13 +44,13 @@ namespace FightingAllstar.Presentation.Navigation
             });
 
             var inventory = PlayerInventoryService.Instance;
-            var owned = enemy == null ? inventory?.FindOwnedByDefinition(character.DefinitionId) : null;
-            var level = enemy?.Level ?? owned?.level ?? 1;
-            var current = enemy?.ConstellationTier ?? owned?.constellationTier ?? 0;
-            var definition = enemy?.Definition;
+            var owned = enemy == null && sessionFighter == null ? inventory?.FindOwnedByDefinition(character.DefinitionId) : null;
+            var level = enemy?.Level ?? sessionFighter?.Level ?? owned?.level ?? 1;
+            var current = enemy?.ConstellationTier ?? sessionFighter?.ConstellationTier ?? owned?.constellationTier ?? 0;
+            var definition = enemy?.Definition ?? sessionFighter?.DefinitionSnapshot;
             if (definition == null && character.RuntimeReady) definition = CharacterObjectCatalogBuilder.CreateDefinition(character);
-            var stats = enemy?.Stats;
-            if (enemy == null && definition != null)
+            var stats = enemy?.Stats ?? sessionFighter?.Stats;
+            if (enemy == null && sessionFighter == null && definition != null)
             {
                 stats = CharacterProgression.StatsAtLevel(definition.BaseStats, definition.StatGrowth, level, current);
                 if (owned != null) stats = ArtifactRules.ApplyStats(stats, inventory.GetEquippedArtifacts(owned.instanceId));
@@ -63,7 +63,8 @@ namespace FightingAllstar.Presentation.Navigation
             var attribute = new Image(); BindAttribute(attribute, character); title.Add(attribute);
             title.Add(new Label(definition?.DisplayName ?? character.FighterName));
             identity.Add(new Label(DungeonProfile.SeriesDisplayName(character.SeriesId) + "  ·  Lv " + level + "  ·  C" + current));
-            if (enemy != null) identity.Add(new Label("HP  " + enemy.CurrentHealth.ToString("N0") + " / " + (stats?.MaxHealth ?? 0).ToString("N0")));
+            var currentHealth = enemy?.CurrentHealth ?? sessionFighter?.CurrentHealth;
+            if (currentHealth.HasValue) identity.Add(new Label("HP  " + currentHealth.Value.ToString("N0") + " / " + (stats?.MaxHealth ?? 0).ToString("N0")));
             var close = new Button(Close) { text = "×", name = enemy == null ? "close-character-lookup" : "close-enemy-info", tooltip = "Close" };
             close.AddToClassList("lookup-close"); header.Add(close);
             var scroll = new ScrollView(ScrollViewMode.Vertical) { horizontalScrollerVisibility = ScrollerVisibility.Hidden };

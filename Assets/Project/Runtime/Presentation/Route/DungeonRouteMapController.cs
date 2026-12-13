@@ -13,7 +13,7 @@ using FightingAllstar.Core.Content;
 
 namespace FightingAllstar.Presentation.Route
 {
-    /// <summary>Local route map view. Encounter transitions are exposed to app composition through events.</summary>
+    /// <summary>Presents the current run as a route map or a Series Dungeon card screen.</summary>
     [RequireComponent(typeof(UIDocument))]
     public sealed class DungeonRouteMapController : MonoBehaviour
     {
@@ -22,6 +22,9 @@ namespace FightingAllstar.Presentation.Route
         public event Action ReturnToEntryRequested;
 
         private UIDocument _document;
+        private VisualTreeAsset _routeView, _seriesView;
+        private VisualElement _boundRoot, _seriesInspector;
+        private Button _closeSeriesInspector;
         private LocalRunStateStore _store;
         [NonSerialized] private RunState _run;
         private VisualElement _rows;
@@ -29,7 +32,10 @@ namespace FightingAllstar.Presentation.Route
         private VisualElement _commitPanel;
         private Label _title;
         private Label _summary;
+        private Label _fragments;
+        private Label _boonFeedback;
         private Label _error;
+        private Label _inspectorError;
         private int _requestSequence;
         private bool _confirmAbandon;
         private Button _abandonButton;
@@ -44,8 +50,15 @@ namespace FightingAllstar.Presentation.Route
         {
             CancelPendingScroll(); CloseEnemyDetails();
             _rewardSequence?.Dispose(); _rewardSequence = null;
+            UnbindView();
+        }
+
+        private void UnbindView()
+        {
             if (_abandonButton != null) _abandonButton.clicked -= Abandon;
             if (_returnLoadoutButton != null) _returnLoadoutButton.clicked -= ReturnToDungeonSelect;
+            if (_closeSeriesInspector != null) _closeSeriesInspector.clicked -= CloseSeriesDetails;
+            _boundRoot = null;
         }
 
         private void CancelPendingScroll()
@@ -57,37 +70,71 @@ namespace FightingAllstar.Presentation.Route
         private void Awake()
         {
             _document = GetComponent<UIDocument>();
+            _routeView = _document.visualTreeAsset;
             _store = new LocalRunStateStore();
             if (_store.TryLoad(out var saved)) _run = saved;
         }
 
-        private void OnEnable()
+        private void OnEnable() => Refresh();
+
+        private bool BindView(bool seriesDungeon)
         {
-            if (_document == null || _document.rootVisualElement == null) return;
+            if (_document == null) return false;
+            if (_routeView == null) _routeView = _document.visualTreeAsset;
+            if (seriesDungeon && _seriesView == null)
+                _seriesView = Resources.Load<VisualTreeAsset>("UI/SeriesDungeon");
+            var tree = seriesDungeon ? _seriesView : _routeView;
+            if (tree == null)
+            {
+                Debug.LogError("The dungeon screen asset is missing.", this);
+                return false;
+            }
+            if (_document.visualTreeAsset != tree)
+            {
+                UnbindView();
+                _document.visualTreeAsset = tree;
+            }
             var root = _document.rootVisualElement;
+            if (root == null) return false;
+            if (_boundRoot == root) return true;
+            _boundRoot = root;
             _rows = root.Q<VisualElement>("route-rows");
             AccountHeaderView.Bind(root, ReturnHome);
             _choicePanel = root.Q<VisualElement>("node-actions");
             _commitPanel = root.Q<VisualElement>("node-commit-actions");
             _title = root.Q<Label>("route-title");
             _summary = root.Q<Label>("route-summary");
+            _fragments = root.Q<Label>("fragment-balance");
+            _boonFeedback = root.Q<Label>("boon-feedback");
+            _seriesInspector = root.Q("series-inspector");
+            _closeSeriesInspector = root.Q<Button>("close-series-inspector");
+            if (_closeSeriesInspector != null)
+            {
+                _closeSeriesInspector.clicked += CloseSeriesDetails;
+                _seriesInspector.RegisterCallback<KeyDownEvent>(evt =>
+                {
+                    if (evt.keyCode != KeyCode.Escape) return;
+                    CloseSeriesDetails();
+                    evt.StopPropagation();
+                });
+            }
             _error = root.Q<Label>("route-error");
+            _inspectorError = root.Q<Label>("series-inspector-error");
             _abandonButton = root.Q<Button>("abandon-button");
             if (_abandonButton != null) _abandonButton.clicked += Abandon;
             _returnLoadoutButton = root.Q<Button>("return-dungeon-button") ?? root.Q<Button>("return-loadout-button");
             if (_returnLoadoutButton != null) _returnLoadoutButton.clicked += ReturnToDungeonSelect;
-            Refresh();
+            return true;
         }
 
-        public void Bind(RunState run)
-        {
-            _run = run == null ? null : run.Clone();
-            PersistAndNotify();
-            Refresh();
-        }
+        public void Bind(RunState run) => SetRun(run);
 
         public void SetRun(RunState run)
         {
+            CloseSeriesDetails();
+            if (_boonFeedback != null) _boonFeedback.text = string.Empty;
+            _inspectedNodeId = null;
+            _confirmAbandon = false;
             _run = run == null ? null : run.Clone();
             PersistAndNotify();
             Refresh();
@@ -105,36 +152,52 @@ namespace FightingAllstar.Presentation.Route
             if (!DungeonRunEngine.TryApplyBattleResult(_run, battle.MatchId, battleReceiptId, _run.Revision,
                 _run.RunId + ":battle-result:" + battleReceiptId, won, results, out var next, out error)) return false;
             _run = next;
+            if (_boonFeedback != null) _boonFeedback.text = string.Empty;
             PersistAndNotify();
             Refresh();
-            if (!won) ShowError("Stage not cleared. Defeated fighters are unavailable for this run. Prepare another team to retry, or abandon when ready.");
+            if (!won)
+                ShowError(_run.Mode == DungeonMode.SeriesDungeon && !_run.Roster.Exists(f => !f.IsDefeated && f.CurrentHealth > 0)
+                    ? "All session fighters were defeated. Abandon this run to start another."
+                    : "Stage not cleared. Prepare another team to retry, or abandon when ready.");
             return true;
         }
 
         private void Refresh()
         {
             CancelPendingScroll();
-            if (_run == null || _rows == null) return;
+            if (_run == null) return;
+            var seriesDungeon = _run.Mode == DungeonMode.SeriesDungeon;
+            if (!BindView(seriesDungeon)) return;
             _rows.Clear();
             _choicePanel.Clear();
             _commitPanel?.Clear();
-            if (_title != null) _title.text = DungeonFlowContext.GetProfileForId(_run.ProfileId).DisplayName + " · " + _run.Status;
-            if (_summary != null) _summary.text = DungeonDifficulty.Display(DungeonDifficulty.Level(_run.DifficultyBonusPercent)) + " · Rewards after every victory · " + _run.SelectedPath.Count + "/" + (_run.Nodes.Max(n => n.Row) + 1) + " stages";
-            var board = new LabyrinthBoard(_run, InspectNode);
-            _board = board;
-            _rows.Add(board);
-            if (_rows is ScrollView scroll && board.CurrentTile != null)
+            var profile = DungeonFlowContext.GetProfileForId(_run.ProfileId);
+            var legacySeriesRoute = _run.Mode == DungeonMode.Route && profile.Mode == DungeonMode.SeriesDungeon;
+            if (_title != null) _title.text = profile.DisplayName +
+                (seriesDungeon ? (_run.Status == RunStatus.Completed ? " · Dungeon cleared" : string.Empty) :
+                    legacySeriesRoute ? " · Legacy route" : " · " + _run.Status);
+            if (_fragments != null)
             {
-                // The board owns the callback: removing it also detaches its scheduler.
-                // Refresh can replace the board twice in one frame (OnEnable + SetRun).
-                _pendingScroll = board.schedule.Execute(() =>
-                {
-                    if (!isActiveAndEnabled || _board != board) return;
-                    TryScrollToCurrentTile(scroll, board);
-                });
-                _pendingScroll.ExecuteLater(50);
+                _fragments.text = _run.Fragments.ToString("N0");
             }
-            RenderSelectedNode();
+            if (seriesDungeon) RenderSeriesCards();
+            else
+            {
+                if (_summary != null) _summary.text = string.Empty;
+                var board = new LabyrinthBoard(_run, InspectNode);
+                _board = board;
+                _rows.Add(board);
+                if (_rows is ScrollView scroll && board.CurrentTile != null)
+                {
+                    _pendingScroll = board.schedule.Execute(() =>
+                    {
+                        if (!isActiveAndEnabled || _board != board) return;
+                        TryScrollToCurrentTile(scroll, board);
+                    });
+                    _pendingScroll.ExecuteLater(50);
+                }
+            }
+            if (!seriesDungeon || _seriesInspector?.style.display.value == DisplayStyle.Flex) RenderSelectedNode();
             ShowPendingRewards();
             if (_abandonButton != null)
             {
@@ -149,6 +212,90 @@ namespace FightingAllstar.Presentation.Route
                     _returnLoadoutButton.text = "Return to Dungeon Select";
             }
         }
+
+        private void RenderSeriesCards()
+        {
+            _board = null;
+            var current = _run.FindNode(_run.CurrentNodeId);
+            var total = _run.Nodes.Max(n => n.Row);
+            var stage = Math.Min(total, current.Row + (current.Progress == RouteNodeProgress.Completed ? 1 : 0));
+            if (_summary != null)
+                _summary.text = DungeonDifficulty.Display(DungeonDifficulty.Level(_run.DifficultyBonusPercent)) + "  /  Stage " + stage + " of " + total;
+            var stageCards = _run.Nodes.Where(node => node.Row == stage).ToList();
+            if (!stageCards.Exists(node => node.Id == _inspectedNodeId))
+                _inspectedNodeId = stage == current.Row ? current.Id : stageCards[0].Id;
+            var cleared = _run.Nodes.Count(node => DungeonRewards.IsBattle(node.Type) && node.Progress == RouteNodeProgress.Completed);
+            var progress = _boundRoot.Q("series-progress");
+            progress.Clear();
+            for (var number = 1; number <= total; number++)
+            {
+                var step = new Label(number.ToString()) { tooltip = "Stage " + number + (number % 3 == 0 ? " · Boss" : string.Empty) };
+                step.AddToClassList("series-progress-step");
+                step.EnableInClassList("series-progress-boss", number % 3 == 0);
+                step.EnableInClassList("series-progress-cleared", number <= cleared);
+                step.EnableInClassList("series-progress-current", number == stage && number > cleared);
+                progress.Add(step);
+            }
+            var deck = new VisualElement { name = "series-cards" };
+            deck.AddToClassList("series-card-deck");
+            _rows.Add(deck);
+            foreach (var node in stageCards)
+            {
+                var boon = node.Type == RouteNodeType.Boon;
+                var offer = boon ? DungeonRunEngine.GetSeriesBoonOffer(_run, node) : default;
+                var card = new Button(() => InspectNode(node.Id)) { name = "route-node-" + node.Id };
+                card.AddToClassList("series-card");
+                card.AddToClassList("series-card-" + node.Type.ToString().ToLowerInvariant());
+                card.EnableInClassList("series-card-refreshed", boon && node.BoonPurchases > 0);
+                card.EnableInClassList("series-card-bypassed", node.Progress == RouteNodeProgress.Bypassed);
+                var kind = new Label(SeriesCardTitle(node.Type));
+                kind.AddToClassList("series-card-kind");
+                card.Add(kind);
+                var art = new VisualElement();
+                art.AddToClassList("series-card-art");
+                var lead = node.EnemyTeamSnapshot.FirstOrDefault(f => !f.IsReserve);
+                var character = lead == null ? null : CharacterIconView.FindCharacter(lead.DefinitionId);
+                if (boon)
+                {
+                    var emblem = new VisualElement();
+                    emblem.AddToClassList("series-boon-emblem");
+                    emblem.AddToClassList("series-boon-" + offer.ToString().ToLowerInvariant());
+                    art.Add(emblem);
+                }
+                else if (character != null)
+                {
+                    var portrait = new Image { sprite = character.FighterPic ?? character.FighterIcon, scaleMode = ScaleMode.ScaleToFit };
+                    portrait.AddToClassList("series-card-portrait");
+                    art.Add(portrait);
+                }
+                card.Add(art);
+                var title = new Label(boon ? SeriesBoonTitle(offer) : character?.FighterName ?? SeriesCardTitle(node.Type));
+                title.AddToClassList("series-card-title");
+                card.Add(title);
+                var value = boon ? "−" + DungeonRunEngine.BoonCardCost :
+                    "+" + DungeonRunEngine.FragmentReward(node.Type);
+                var amount = new Label(node.Progress == RouteNodeProgress.Completed ? "Cleared" : value + " Fragments");
+                amount.AddToClassList("series-card-amount");
+                card.Add(amount);
+                deck.Add(card);
+            }
+        }
+
+        private static string SeriesBoonTitle(SeriesBoonOffer offer) => offer switch
+        {
+            SeriesBoonOffer.EmberSeal => "Ember Seal",
+            SeriesBoonOffer.IronWard => "Iron Ward",
+            SeriesBoonOffer.Lifebloom => "Lifebloom",
+            _ => "Star Echo"
+        };
+
+        private static string SeriesCardTitle(RouteNodeType type) => type switch
+        {
+            RouteNodeType.Battle => "Normal Encounter",
+            RouteNodeType.Elite => "Elite Encounter",
+            RouteNodeType.Boss => "Boss Encounter",
+            _ => "Boon Card"
+        };
 
         public static bool TryScrollToCurrentTile(ScrollView scroll, LabyrinthBoard board)
         {
@@ -167,7 +314,10 @@ namespace FightingAllstar.Presentation.Route
             if (node == null) return;
             var heading = new VisualElement(); heading.AddToClassList("stage-identity"); _choicePanel.Add(heading);
             var emblem = new VisualElement(); emblem.AddToClassList("stage-emblem"); emblem.AddToClassList("stage-" + node.Type.ToString().ToLowerInvariant()); heading.Add(emblem);
-            var title = new Label("STAGE " + (node.Row + 1) + " · " + node.Type.ToString().ToUpperInvariant()) { name = "choice-title" }; heading.Add(title);
+            var seriesDungeon = _run.Mode == DungeonMode.SeriesDungeon;
+            var title = new Label(seriesDungeon ? (node.Type == RouteNodeType.Boon
+                ? SeriesBoonTitle(DungeonRunEngine.GetSeriesBoonOffer(_run, node)) : SeriesCardTitle(node.Type)) :
+                "STAGE " + (node.Row + 1) + " · " + node.Type.ToString().ToUpperInvariant()) { name = "choice-title" }; heading.Add(title);
             var selected = node.Id == _run.CurrentNodeId && node.Progress == RouteNodeProgress.Selected;
             var actionable = DungeonRunEngine.CanEnterNode(_run, node.Id) || selected &&
                 (_run.Status == RunStatus.InBattle || _run.Status == RunStatus.InProgress);
@@ -177,11 +327,13 @@ namespace FightingAllstar.Presentation.Route
             if (node.Type == RouteNodeType.Start) _choicePanel.Add(new Label("Select a platform to inspect its formation and rewards."));
             if (DungeonRewards.IsBattle(node.Type)) RenderBattleInspection(node);
             if (node.Type == RouteNodeType.Rest) RenderRestChoices();
-            else if (node.Type == RouteNodeType.Boon || node.Type == RouteNodeType.Elite && selected && _run.Status == RunStatus.InProgress && _run.Rewards.Exists(r => r.NodeId == node.Id))
+            else if (node.Type == RouteNodeType.Boon && seriesDungeon)
+                RenderSeriesBoon(node);
+            else if (node.Type == RouteNodeType.Boon || !seriesDungeon && node.Type == RouteNodeType.Elite && selected && _run.Status == RunStatus.InProgress && _run.Rewards.Exists(r => r.NodeId == node.Id))
                 RenderBoonChoices(node);
             else if (DungeonRewards.IsBattle(node.Type) && node.Progress != RouteNodeProgress.Completed)
             {
-                var enter = new Button(() => { if (CommitInspectedNode()) { Refresh(); BuildEncounter(); } })
+                var enter = new Button(() => { if (CommitInspectedNode()) { CloseSeriesDetails(); Refresh(); BuildEncounter(); } })
                     { text = selected && _run.Status == RunStatus.InProgress ? "RETRY · PREPARE TEAM →" : selected ? "RESUME · PREPARE TEAM →" : "PREPARE TEAM →", name = "enter-stage-button" };
                 enter.AddToClassList("primary-button");
                 enter.AddToClassList("prepare-team-button");
@@ -199,7 +351,20 @@ namespace FightingAllstar.Presentation.Route
             _inspectedNodeId = nodeId;
             if (_board != null)
                 foreach (var tile in _board.Query<Button>().ToList()) tile.EnableInClassList("tile-inspected", tile.name == "route-node-" + nodeId);
+            if (_seriesInspector != null)
+            {
+                _seriesInspector.style.display = DisplayStyle.Flex;
+                _closeSeriesInspector.Focus();
+            }
             ShowError(null); RenderSelectedNode();
+        }
+
+        private void CloseSeriesDetails()
+        {
+            if (_seriesInspector == null) return;
+            CloseEnemyDetails();
+            _seriesInspector.style.display = DisplayStyle.None;
+            _rows?.Q<Button>("route-node-" + _inspectedNodeId)?.Focus();
         }
 
         private void RenderBattleInspection(RouteNodeState node)
@@ -295,6 +460,40 @@ namespace FightingAllstar.Presentation.Route
                 var summary = new Label("RUN BLESSINGS · " + string.Join(" · ", _run.StatBoosts.Select(b => b.Description)));
                 summary.AddToClassList("support-copy"); _choicePanel.Add(summary);
             }
+        }
+
+        private void RenderSeriesBoon(RouteNodeState node)
+        {
+            var cost = DungeonRunEngine.BoonCardCost;
+            SupportCard("boon", "ENTRY COST", cost + " Fragments",
+                "Opening this card deals a new Boon Card. Boon effects are coming later.");
+            var revision = _run.Revision;
+            var button = new Button(() => OpenSeriesBoon(node.Id, revision))
+            {
+                text = _run.Fragments < cost ? "Need " + (cost - _run.Fragments) + " more Fragments" : "Open Boon Card",
+                name = "boon-confirm"
+            };
+            button.AddToClassList("primary-button");
+            button.AddToClassList("route-content-action");
+            (_commitPanel ?? _choicePanel).Add(button);
+        }
+
+        private void OpenSeriesBoon(string nodeId, long revision)
+        {
+            if (!DungeonRunEngine.TryChooseNode(_run, nodeId, revision, NextRequest("boon"), out var next, out var error))
+            { ShowError(error); return; }
+            try { _store.Save(next); }
+            catch (Exception exception)
+            { ShowError("Could not save the Boon Card. " + exception.Message); return; }
+            _run = next;
+            DungeonFlowContext.BeginDungeonFlowForEncounter(DungeonFlowContext.GetProfileForId(_run.ProfileId), _run, null);
+            RunChanged?.Invoke(_run.Clone());
+            CloseSeriesDetails();
+            ShowError(null);
+            Refresh();
+            if (_boonFeedback != null)
+                _boonFeedback.text = "Spent " + DungeonRunEngine.BoonCardCost + " Fragments  ·  New offer: " +
+                    SeriesBoonTitle(DungeonRunEngine.GetSeriesBoonOffer(_run, _run.FindNode(nodeId)));
         }
 
         private void ShowPendingRewards()
@@ -471,7 +670,11 @@ namespace FightingAllstar.Presentation.Route
         }
 
         private string NextRequest(string action) => _run.RunId + ":ui:" + action + ":" + _run.Revision + ":" + (++_requestSequence);
-        private void ShowError(string error) { if (_error != null) _error.text = error ?? string.Empty; }
+        private void ShowError(string error)
+        {
+            var label = _seriesInspector?.style.display.value == DisplayStyle.Flex ? _inspectorError : _error;
+            if (label != null) label.text = error ?? string.Empty;
+        }
 
         private static string NodeLabel(RouteNodeState node)
         {

@@ -376,36 +376,38 @@ namespace FightingAllstar.Core.Combat
             bool isUltimate = false, CardCategory category = CardCategory.Attack, int cardRank = 0)
         {
             if (state == null || defeated == null) return;
-            using (BeginRootResolution(state, rootActionId))
-            {
+            using var resolution = BeginRootResolution(state, rootActionId);
             BattleEntitySystem.RemoveOwned(state, defeated.Id, rootActionId);
+            var cleared = new List<(FighterState Target, List<StatusInstance> Removed)>();
             foreach (var target in Fighters(state))
             {
-                if (target?.Statuses?.Instances == null) continue;
-                var previous = target.Statuses.Instances.ConvertAll(status => status?.Clone());
+                var active = target?.Statuses?.Instances;
+                if (active == null) continue;
+                var owned = active.FindAll(status => status?.SourceFighterId == defeated.Id &&
+                    StatusSystem.EndsOnOwnerDefeat(status.Recipe));
+                if (owned.Count == 0) continue;
+                var previous = active.ConvertAll(status => status?.Clone());
                 var oldMaximum = Math.Max(1, StatusSystem.GetEffectiveStats(target).MaxHealth);
-                long shieldBefore = 0;
-                foreach (var status in previous) shieldBefore += Math.Max(0, status?.ShieldRemaining ?? 0);
-                foreach (var status in previous)
-                    if (status?.Recipe?.BreakRule == StatusBreakRule.OnSourceDefeated &&
-                        status.SourceFighterId == defeated.Id) target.Statuses.RemoveInstance(status.InstanceId);
-                if (previous.Count == target.Statuses.Instances.Count) continue;
+                foreach (var status in owned) target.Statuses.RemoveInstance(status.InstanceId);
+                var removed = previous.FindAll(status => status != null &&
+                    !active.Exists(remaining => remaining?.InstanceId == status.InstanceId));
+                if (removed.Count == 0) continue;
                 StatusSystem.RescaleCurrentHealthForMaxHealthChange(target, oldMaximum);
-                long shieldAfter = 0;
-                foreach (var status in target.Statuses.Instances) shieldAfter += Math.Max(0, status?.ShieldRemaining ?? 0);
-                target.Shield = (int)Math.Max(0L, (long)target.Shield - Math.Max(0L, shieldBefore - shieldAfter));
+                var shieldRemoved = BattleEngine.RemoveExpiredBarrierShield(target, removed);
                 var removal = Emit(state, BattleEventKind.StatusRemoved, defeated.Id, target.Id, rootActionId,
-                    previous.Count - target.Statuses.Instances.Count, "Source defeated; dependent statuses removed.");
+                    removed.Count, null);
                 removal.ShieldAfter = target.Shield;
-                removal.StatusesAfter = target.Statuses.Instances.ConvertAll(status => status?.Clone());
-                RecordStatusRemovals(state, defeated, target, previous, StatusRemovalReason.OwnerDefeated,
-                    rootActionId, cardOrigin);
+                removal.ShieldChanged = shieldRemoved > 0;
+                removal.StatusesAfter = active.ConvertAll(status => status?.Clone());
+                cleared.Add((target, removed));
             }
+            foreach (var (target, removed) in cleared)
+                RecordStatusRemovals(state, defeated, target, removed, StatusRemovalReason.OwnerDefeated,
+                    rootActionId, cardOrigin);
             Dispatch(state, new PassiveFact { Kind = PassiveEventKind.FighterDefeated,
                 TurnSide = state.ActingSide, ActorId = source?.Id, TargetId = defeated.Id,
                 RootActionId = rootActionId, CardOrigin = cardOrigin, IsUltimate = isUltimate,
                 CardCategory = category, CardRank = cardRank });
-            }
         }
 
         public static void NotifyDamageResolved(BattleState state, FighterState source, FighterState target, int damageAmount,

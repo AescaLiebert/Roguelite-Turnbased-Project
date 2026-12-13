@@ -17,7 +17,7 @@ MonoBehaviour:
   statusVisuals: []
   ranks:
   - Wording:
-      rid: 1001
+      rid: 1000
     description: "350% \u0E16\u0E2D\u0E14\u0E1A\u0E31\u0E1E\u0E15\u0E34\u0E14\u0E40\u0E1C\u0E32\u0E44\u0E2B\u0E21\u0E49
       3 \u0E2D\u0E31\u0E19 3 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19"
     skillType: 5
@@ -482,7 +482,7 @@ MonoBehaviour:
       Batches: []
       Sequence: []
   - Wording:
-      rid: 1003
+      rid: 1002
     description: "350% \u0E16\u0E2D\u0E14\u0E1A\u0E31\u0E1E\u0E15\u0E34\u0E14\u0E40\u0E1C\u0E32\u0E44\u0E2B\u0E21\u0E49
       3 \u0E2D\u0E31\u0E19 3 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19"
     skillType: 5
@@ -947,7 +947,7 @@ MonoBehaviour:
       Batches: []
       Sequence: []
   - Wording:
-      rid: 1005
+      rid: 1004
     description: "350% \u0E16\u0E2D\u0E14\u0E1A\u0E31\u0E1E\u0E15\u0E34\u0E14\u0E40\u0E1C\u0E32\u0E44\u0E2B\u0E21\u0E49
       3 \u0E2D\u0E31\u0E19 3 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19"
     skillType: 5
@@ -1439,7 +1439,7 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 1001
+    - rid: 1000
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
         Text: Inflict damage equal to <color=#fbbf24><b>180%</b></color> of the hero's
@@ -1449,7 +1449,7 @@ MonoBehaviour:
         AutomaticKeywords: 1
         KeywordNotes: 
         Highlights: []
-    - rid: 1003
+    - rid: 1002
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
         Text: Inflict damage equal to <color=#fbbf24><b>240%</b></color> of the hero's
@@ -1460,7 +1460,7 @@ MonoBehaviour:
         AutomaticKeywords: 1
         KeywordNotes: 
         Highlights: []
-    - rid: 1005
+    - rid: 1004
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
         Text: Inflict damage equal to <color=#fbbf24><b>360%</b></color> of the hero's

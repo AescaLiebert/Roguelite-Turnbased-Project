@@ -67,7 +67,11 @@ namespace FightingAllstar.Presentation.Route
             _start = _root.Q<Button>("start-run-button"); _start.clicked += StartRun;
             _phase.RegisterValueChangedCallback(_ => Refresh()); _subPhase.RegisterValueChangedCallback(_ => Refresh());
             _mode = _root.Q<DropdownField>("dungeon-mode");
-            if (_mode != null) { _mode.choices = new List<string> { "Route Dungeon", "Series Challenge Boss" }; _mode.index = 0; _mode.RegisterValueChangedCallback(_ => Refresh()); }
+            if (_mode != null)
+            {
+                UpdateModeOptions();
+                _mode.RegisterValueChangedCallback(_ => Refresh());
+            }
             _difficulty.RegisterValueChangedCallback(_ => Refresh());
             foreach (var stage in Stages)
                 _root.Q<Button>(stage.Card).clicked += () => SelectDungeonStage(stage.Card);
@@ -101,7 +105,18 @@ namespace FightingAllstar.Presentation.Route
         public void SelectDungeonStage(string stageId)
         {
             if (_busy || !Stages.Any(s => s.Card == stageId)) return;
-            _selectedStage = stageId; Refresh();
+            _selectedStage = stageId;
+            UpdateModeOptions();
+            Refresh();
+        }
+
+        private void UpdateModeOptions()
+        {
+            if (_mode == null) return;
+            var index = _mode.index == 1 ? 1 : 0;
+            var standardMode = _selectedStage == "open-circuit" ? "Route Dungeon" : "Series Dungeon";
+            _mode.choices = new List<string> { standardMode, "Series Challenge Boss" };
+            _mode.SetValueWithoutNotify(_mode.choices[index]);
         }
         private void OpenPreview()
         {
@@ -156,7 +171,19 @@ namespace FightingAllstar.Presentation.Route
             _root.Q<Label>("difficulty-value").text = DungeonDifficulty.Display(_difficulty.value);
             _root.Q<Label>("series-status").text = _unavailable ?? string.Empty;
             AccountHeaderView.Refresh(_root);
-            _root.Q<Label>("stage-route-info").text = profile.Mode == DungeonMode.SeriesChallengeBoss ? "SERIES BOSS · EXCLUSIVE RELIC CORE" : profile.Rows.Count + " ROUTE ROWS · BRANCHING PATHS";
+            _root.Q<Label>("stage-route-info").text = profile.Mode switch
+            {
+                DungeonMode.SeriesDungeon => DungeonDifficulty.SeriesStageCount(_difficulty.value) + " STAGES · BOSS EVERY THIRD STAGE",
+                DungeonMode.SeriesChallengeBoss => "SERIES BOSS · EXCLUSIVE RELIC CORE",
+                _ => profile.Rows.Count + " ROUTE ROWS · BRANCHING PATHS"
+            };
+            var hint = _root.Q<Label>("selection-hint");
+            if (hint != null) hint.text = profile.Mode switch
+            {
+                DungeonMode.SeriesDungeon => "Choose encounter cards to earn Fragments and open Boon Cards.",
+                DungeonMode.SeriesChallengeBoss => "Prepare your formation for a single boss encounter.",
+                _ => "Choose your route, then prepare your formation."
+            };
             var difficulty = DungeonDifficulty.BonusPercent(_difficulty.value);
             var metaKey = TeamMetaKeyRules.BuildBucketKey(profile, _version);
             if (_catalog != null && metaKey != _metaKey)
@@ -184,6 +211,7 @@ namespace FightingAllstar.Presentation.Route
             if (_status != null) _status.text = _unavailable ?? (enemies.Count == 0 ? "No runtime-ready fighters in this dungeon's stage filter yet." :
                 enemies.Select(c => c.Id).Distinct().Count() < 4 ? "This stage filter needs four distinct runtime-ready enemy fighters." :
                 owned.Count < 1 ? "Summon an eligible fighter to enter." :
+                profile.Mode == DungeonMode.SeriesDungeon ? "Choose an encounter card, then prepare your team." :
                 "Choose your route, then prepare your team.");
             if (profile.Mode == DungeonMode.SeriesChallengeBoss && string.IsNullOrEmpty(profile.SeriesId))
             { _start.SetEnabled(false); if (_status != null) _status.text = "Choose a specific series for Series Challenge Boss."; }
@@ -228,8 +256,17 @@ namespace FightingAllstar.Presentation.Route
             try
             {
                 var seed = BitConverter.ToUInt64(Guid.NewGuid().ToByteArray(), 0); var profile = Profile;
+                var roster = new List<RunFighterSeed>();
+                if (profile.Mode == DungeonMode.SeriesDungeon)
+                {
+                    var inventory = PlayerInventoryService.Instance;
+                    foreach (var definition in _catalog.Where(c => c.RuntimeReady && c.BaseStats != null && profile.Accepts(c)))
+                        if (inventory?.FindOwnedByDefinition(definition.Id) != null)
+                            roster.Add(inventory.CreateRunFighterSeed(definition, 0));
+                    if (roster.Count == 0) throw new InvalidOperationException("Summon an eligible fighter to enter.");
+                }
                 var run = DungeonRunEngine.CreateRun(Guid.NewGuid().ToString("N"), _userId, Guid.NewGuid().ToString("N"),
-                    profile, DungeonDifficulty.BonusPercent(_difficulty.value), seed, _version, _hash, new List<RunFighterSeed>(), _catalog, baseCompletionDiamonds, deferFormation: true, meta: _meta);
+                    profile, DungeonDifficulty.BonusPercent(_difficulty.value), seed, _version, _hash, roster, _catalog, baseCompletionDiamonds, deferFormation: true, meta: _meta);
                 DungeonFlowContext.BeginDungeonFlow(profile, DungeonDifficulty.BonusPercent(_difficulty.value), _userId, seed, _version, _hash, _catalog, baseCompletionDiamonds);
                 new LocalRunStateStore().Save(run); RunStarted?.Invoke(run);
             }

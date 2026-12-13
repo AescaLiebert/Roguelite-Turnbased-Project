@@ -263,8 +263,23 @@ public sealed class CinematicHudRunner : MonoBehaviour
             Require(!stage.UltimateRevealActive, "Ultimate energy leaked");
             yield return stage.BeginDamageAttack("p0", new[] { "e1" }, 1, AttackRange.Long, false);
             Capture(prefix + "-ultimate-action"); yield return stage.CompleteExecution(false, TeamSide.Player);
-            Call("SetUltimateHud", false); yield return null;
-            Require(root.Q<VisualElement>("battle-card-tray").resolvedStyle.opacity > .99f, "Ultimate did not restore hand");
+            var firstHit = new BattleEvent { Kind = BattleEventKind.DamageApplied, WasDamageImmune = true };
+            var finalHit = firstHit.Clone();
+            var finalImpact = new BattleEvent { Kind = BattleEventKind.DamageApplied, TargetId = "e1", HealthAfter = 100 };
+            var ultimateFacts = new[] { firstHit, new BattleEvent { Kind = BattleEventKind.HitStarted },
+                finalHit, finalImpact, new BattleEvent { Kind = BattleEventKind.ActionTiming, Timing = CardEffectTiming.AfterDamage } };
+            var finalBatch = typeof(CoreBattleSceneController).GetMethod("IsFinalDamageBatch", BindingFlags.Static | BindingFlags.NonPublic);
+            Require(!(bool)finalBatch.Invoke(null, new object[] { ultimateFacts, 0, new List<BattleEvent> { firstHit } }),
+                "Ultimate treated an early hit as the final hit.");
+            Require(!(bool)finalBatch.Invoke(null, new object[] { ultimateFacts, 2, new List<BattleEvent> { finalHit } }),
+                "Ultimate treated the last regular hit as final before additional impact damage.");
+            Require((bool)finalBatch.Invoke(null, new object[] { ultimateFacts, 3, new List<BattleEvent> { finalImpact } }),
+                "Ultimate missed the final damage batch.");
+            var hudRestore = (IEnumerator)Call("PresentFeedbackBatch", new List<BattleEvent> { firstHit }, null, true);
+            hudRestore.MoveNext();
+            yield return null;
+            Require(root.Q<VisualElement>("battle-card-tray").resolvedStyle.opacity > .99f,
+                "Ultimate did not restore the hand with the final damage batch.");
             // Interrupt the reveal and cut-in at their active peaks, as Skip does.
             cut = controller.StartCoroutine(Guard((IEnumerator)Call("UltimateCutIn", card)));
             yield return new WaitForSecondsRealtime(.1f); controller.StopCoroutine(cut); Call("ClearCinematicHud"); stage.SnapToPlanning();
@@ -282,6 +297,44 @@ public sealed class CinematicHudRunner : MonoBehaviour
             Require(!stage.UltimateRevealActive && stage.ExecutionPhase == ActorCardPhase.Rest, "Interrupted world reveal leaked");
             document.panelSettings.targetTexture = null; layoutTarget.Release(); Destroy(layoutTarget);
         }
+        foreach (var winner in new[] { TeamSide.Opponent, TeamSide.Player })
+        {
+            var victim = winner == TeamSide.Opponent ? "p0" : "e0";
+            var attacker = winner == TeamSide.Opponent ? "e0" : "p0";
+            var loser = winner == TeamSide.Opponent ? state.Player : state.Opponent;
+            foreach (var fighter in loser.Fighters) fighter.IsAlive = fighter.Id == victim;
+            var result = state.Clone();
+            result.Phase = BattlePhase.Complete;
+            result.Winner = winner;
+            Set("_snapshot", result);
+            var hit = new BattleEvent { Kind = BattleEventKind.DamageApplied, SourceId = attacker, TargetId = victim, HealthLost = 10 };
+            var defeat = new BattleEvent { Kind = BattleEventKind.FighterDefeated, SourceId = victim };
+            var events = new[] { hit, new BattleEvent { Kind = BattleEventKind.ActionCompleted }, defeat,
+                new BattleEvent { Kind = BattleEventKind.BattleCompleted } };
+            var impacts = ImpactPresentationRules.FindDefeatImpacts(events);
+            Require(ReferenceEquals(Call("FindKoImpact", events, impacts), hit),
+                winner + " did not trigger the KO sequence on the final hit.");
+            result.IsDraw = true;
+            Require(Call("FindKoImpact", events, impacts) == null, "A draw triggered the winner's KO sequence.");
+            result.IsDraw = false;
+            Require(Call("FindKoImpact", new[] { hit, defeat }, impacts) == null,
+                "A defeat without a completed battle triggered the KO sequence.");
+            foreach (var fighter in loser.Fighters) fighter.IsAlive = true;
+        }
+        Call("SetUltimateHud", true);
+        var finishingHit = new BattleEvent { Kind = BattleEventKind.DamageApplied, SourceId = "e0", WasDamageImmune = true };
+        var koPosition = viewCamera.transform.position;
+        var koRotation = viewCamera.transform.rotation;
+        var koFov = viewCamera.fieldOfView;
+        var ko = (IEnumerator)Call("PlayKoSequence",
+            new[] { finishingHit }, new HashSet<string> { "p0" }, finishingHit, false);
+        Require(ko.MoveNext(), "KO sequence did not begin.");
+        Require(viewCamera.transform.position == koPosition && viewCamera.transform.rotation == koRotation &&
+            viewCamera.fieldOfView == koFov, "KO changed the current camera framing with zoom disabled.");
+        Require(root.Q("battle-card-tray").style.visibility.value == Visibility.Hidden &&
+            root.Q("phase-container").style.visibility.value == Visibility.Hidden,
+            "Ultimate HUD restoration overrode the KO sequence.");
+        Call("ResetKoSequenceState");
         File.WriteAllText(Path.Combine(output, "result.txt"), "PASS " + checks + " cinematic HUD assertions");
         Debug.Log("CINEMATIC HUD PASS " + checks); EditorApplication.Exit(0);
     }

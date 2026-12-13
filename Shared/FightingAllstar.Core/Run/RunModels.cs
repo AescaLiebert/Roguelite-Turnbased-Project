@@ -9,6 +9,7 @@ namespace FightingAllstar.Core.Run
     public enum RunStatus { InProgress, InBattle, Completed, Defeated, Abandoned }
     public enum RestChoice { HealLiving, ReviveOne, Continue }
     public enum RunBoonEffectKind { StatusDamageIncrease, FirstCleanseShield, ReflectFirstRootAction, StartPowerGauge }
+    public enum SeriesBoonOffer { EmberSeal, IronWard, Lifebloom, StarEcho }
 
     [Serializable]
     public sealed class RunBoonDefinition
@@ -126,9 +127,17 @@ namespace FightingAllstar.Core.Run
             var profile = CreateBase("dungeon.filter:" + (seriesId ?? "*") + ":" + phase + ":" + subPhase,
                 SeriesDisplayName(seriesId) + " · " + PhaseNames[phase - 1] + " / " + SubPhaseNames[subPhase]);
             profile.SeriesId = seriesId; profile.Phase = phase; profile.SubPhase = subPhase;
-            profile.Rows[2].Choices = new[] { RouteNodeType.Battle, RouteNodeType.Battle, RouteNodeType.Elite };
-            profile.Rows[4].Choices = new[] { RouteNodeType.Boon, RouteNodeType.Battle, RouteNodeType.Boon };
-            profile.Rows[6].Choices = new[] { RouteNodeType.Rest, RouteNodeType.Battle, RouteNodeType.Elite };
+            if (seriesId == null)
+            {
+                profile.Rows[2].Choices = new[] { RouteNodeType.Battle, RouteNodeType.Battle, RouteNodeType.Elite };
+                profile.Rows[4].Choices = new[] { RouteNodeType.Boon, RouteNodeType.Battle, RouteNodeType.Boon };
+                profile.Rows[6].Choices = new[] { RouteNodeType.Rest, RouteNodeType.Battle, RouteNodeType.Elite };
+            }
+            else
+            {
+                profile.Mode = DungeonMode.SeriesDungeon;
+                profile.Rows.Clear();
+            }
             return profile;
         }
         public static DungeonProfile SeriesChallengeBoss(string seriesId, int phase, int subPhase)
@@ -228,6 +237,7 @@ namespace FightingAllstar.Core.Run
     {
         public string RunFighterId;
         public string DefinitionId;
+        public CharacterDefinition DefinitionSnapshot;
         public StatBlock Stats;
         public int Level;
         public List<ArtifactInstance> ArtifactLoadout = new List<ArtifactInstance>();
@@ -237,9 +247,10 @@ namespace FightingAllstar.Core.Run
         public bool IsDefeated;
 
         public RunFighterState Clone() => new RunFighterState { RunFighterId = RunFighterId, DefinitionId = DefinitionId,
-            Level = Level,
+            Level = Level, DefinitionSnapshot = DefinitionSnapshot?.Clone(),
             Stats = Stats?.Clone(), ArtifactLoadout = ArtifactLoadout?.ConvertAll(a => a?.Clone()) ?? new List<ArtifactInstance>(), ConstellationTier = ConstellationTier,
             OriginalFormationIndex = OriginalFormationIndex, CurrentHealth = CurrentHealth, IsDefeated = IsDefeated };
+
     }
 
     [Serializable]
@@ -276,11 +287,12 @@ namespace FightingAllstar.Core.Run
         public bool ShouldSerializeBoonOfferIds() => false;
         public string TacticalTag;
         public DungeonStatBoost StatBoost;
+        public int BoonPurchases;
 
         public RouteNodeState Clone()
         {
             var copy = new RouteNodeState { Id = Id, Row = Row, Column = Column, Type = Type, Progress = Progress, TacticalTag = TacticalTag,
-                StatBoost = StatBoost?.Clone() };
+                StatBoost = StatBoost?.Clone(), BoonPurchases = BoonPurchases };
             copy.OutgoingNodeIds.AddRange(OutgoingNodeIds);
             foreach (var fighter in EnemyTeamSnapshot) copy.EnemyTeamSnapshot.Add(fighter.Clone());
             copy.BoonOfferIds.AddRange(BoonOfferIds);
@@ -325,6 +337,7 @@ namespace FightingAllstar.Core.Run
         public int GeneratorVersion { get => Generation.GeneratorVersion; set => Generation.GeneratorVersion = value; }
         public bool ShouldSerializeGeneratorVersion() => false;
         public int DifficultyBonusPercent;
+        public int Fragments;
         public int BaseCompletionDiamonds = 320;
         public int RewardQuoteDiamonds;
         public ulong Seed { get => Generation.Seed; set => Generation.Seed = value; }
@@ -353,7 +366,7 @@ namespace FightingAllstar.Core.Run
                 ContentHash = ContentHash, CurrentNodeId = CurrentNodeId, PendingBattleId = PendingBattleId,
                 GeneratorVersion = GeneratorVersion, DifficultyBonusPercent = DifficultyBonusPercent,
                 BaseCompletionDiamonds = BaseCompletionDiamonds, RewardQuoteDiamonds = RewardQuoteDiamonds, Seed = Seed,
-                Revision = Revision, Status = Status, RewardClaimed = RewardClaimed,
+                Revision = Revision, Status = Status, RewardClaimed = RewardClaimed, Fragments = Fragments,
                 Mode = Mode, RewardPhase = RewardPhase, RewardSubPhase = RewardSubPhase, DataVersion = DataVersion };
             foreach (var boost in StatBoosts) copy.StatBoosts.Add(boost.Clone());
             copy.PresentedRewardIds.AddRange(PresentedRewardIds);

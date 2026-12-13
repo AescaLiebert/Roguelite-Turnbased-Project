@@ -53,6 +53,7 @@ internal static partial class BattlePlaybackChecks
         var other = catalog[0].Clone(); other.Id = "other"; other.CategoryId = 1100; catalog.Add(other);
         var policy = DungeonProfile.Filtered("series.kof", 1, 0);
         DungeonMetaChecks(policy, catalog);
+        SeriesDungeonChecks(policy, catalog);
         string Fingerprint(List<RouteNodeState> nodes) => string.Join("|", nodes.Select(n => n.Id + n.Type +
             string.Join(",", n.EnemyTeamSnapshot.Select(e => e.DefinitionId + ":" + e.FormationSlot + ":" + e.IsReserve))));
         var original = RouteGenerator.Generate(policy, catalog, 0, 7);
@@ -98,6 +99,115 @@ internal static partial class BattlePlaybackChecks
         try { RouteGenerator.Generate(DungeonProfile.Filtered("series.missing", 9, 4), catalog, 0, 1); }
         catch (InvalidOperationException) { rejected = true; }
         Check(rejected, "Empty category must not fall back to the full catalog.");
+    }
+
+    private static void SeriesDungeonChecks(DungeonProfile profile, List<CharacterDefinition> catalog)
+    {
+        var stageCounts = new[] { 3, 6, 6, 9, 12 };
+        for (var level = 1; level <= stageCounts.Length; level++)
+        {
+            var difficulty = DungeonDifficulty.BonusPercent(level);
+            var stageCount = stageCounts[level - 1];
+            var owned = catalog.Take(5).Select((definition, i) => new RunFighterSeed
+            {
+                OwnedFighterId = "owned-" + i, Definition = definition.Clone(), ResolvedStats = definition.BaseStats.Clone(),
+                Level = 22, ConstellationTier = 2
+            }).ToArray();
+            owned[4].Definition.ArtifactLoadout.Add(ArtifactRules.Generate("snapshot-flower", ArtifactRarity.Common));
+            var run = DungeonRunEngine.CreateRun("series-" + level, "test", "start", profile, difficulty, 42, "v1", "hash",
+                owned, catalog, deferFormation: true);
+            Check(run.Mode == DungeonMode.SeriesDungeon && run.Nodes.Max(n => n.Row) == stageCount &&
+                RouteGenerator.ValidateGraph(run.Nodes, out _, seriesStageCount: stageCount), "Wrong Series Dungeon layout.");
+            Check(run.Fragments == 0 && run.Roster.Count == 5 && run.Formation.All(string.IsNullOrEmpty),
+                "A new run must snapshot all eligible fighters and start with an empty formation and wallet.");
+            var fighterId = run.Roster[4].RunFighterId;
+            var savedHealth = run.Roster[4].Stats.MaxHealth;
+            owned[4].ResolvedStats.MaxHealth++;
+            owned[4].Definition.ArtifactLoadout.Clear();
+            Check(fighterId != owned[4].OwnedFighterId && run.Roster[4].Stats.MaxHealth == savedHealth &&
+                run.Roster[4].ArtifactLoadout.Single().InstanceId == "snapshot-flower", "Account edits reached the session snapshot.");
+
+            var expectedFragments = 0;
+            for (var stage = 1; stage <= stageCount; stage++)
+            {
+                var cards = run.Nodes.Where(n => n.Row == stage).ToArray();
+                var boon = cards.Single(n => n.Type == RouteNodeType.Boon);
+                var type = stage % 3 == 0 ? RouteNodeType.Boss : stage % 3 == 1 ? RouteNodeType.Battle : RouteNodeType.Elite;
+                var encounter = cards.Single(n => n.Type == type);
+                var choice = "boon-" + stage;
+                var revision = run.Revision;
+                var previous = run.CurrentNodeId;
+                var firstOffer = DungeonRunEngine.GetSeriesBoonOffer(run, boon);
+                var canAfford = expectedFragments >= DungeonRunEngine.BoonCardCost;
+                var opened = DungeonRunEngine.TryChooseNode(run, boon.Id, revision, choice, out var afterBoon, out var error);
+                Check(opened == canAfford, "Boon affordability was ignored.");
+                if (opened)
+                {
+                    expectedFragments -= DungeonRunEngine.BoonCardCost;
+                    run = SnapshotJson.Deserialize<RunState>(SnapshotJson.Serialize(afterBoon));
+                    Check(run.Fragments == expectedFragments && run.CurrentNodeId == previous &&
+                        run.Status == RunStatus.InProgress && run.FindNode(boon.Id).Progress == RouteNodeProgress.Reachable &&
+                        run.FindNode(boon.Id).BoonPurchases == 1 &&
+                        DungeonRunEngine.GetSeriesBoonOffer(run, run.FindNode(boon.Id)) != firstOffer &&
+                        run.StatBoosts.Count == 0, "Opening a Boon Card must spend Fragments and refresh the offer within the same stage.");
+                    Check(DungeonRunEngine.TryChooseNode(run, boon.Id, revision, choice, out var replay, out _) &&
+                        replay.Fragments == expectedFragments &&
+                        !DungeonRunEngine.TryChooseNode(run, boon.Id, revision, choice + "-stale", out _, out _),
+                        "Replaying a purchase or opening a stale offer must never charge twice.");
+                    var refreshed = DungeonRunEngine.GetSeriesBoonOffer(run, run.FindNode(boon.Id));
+                    var secondPurchase = DungeonRunEngine.TryChooseNode(run, boon.Id, run.Revision, choice + "-second", out var twice, out _);
+                    Check(secondPurchase == (expectedFragments >= DungeonRunEngine.BoonCardCost), "Refreshed card ignored the remaining balance.");
+                    if (secondPurchase)
+                    {
+                        run = twice;
+                        expectedFragments -= DungeonRunEngine.BoonCardCost;
+                        Check(run.Fragments == expectedFragments && run.CurrentNodeId == previous && run.FindNode(boon.Id).BoonPurchases == 2 &&
+                            DungeonRunEngine.GetSeriesBoonOffer(run, run.FindNode(boon.Id)) != refreshed,
+                            "An affordable replacement must open and refresh again at the same stage.");
+                    }
+                }
+                Check(DungeonRunEngine.TryChooseNode(run, encounter.Id, run.Revision, "fight-" + stage, out var pending, out error), error);
+                Check(pending.Fragments == expectedFragments && pending.Status == RunStatus.InBattle &&
+                    !pending.Nodes.Any(n => n.Row == stage + 1 && n.Progress != RouteNodeProgress.Locked),
+                    "Selecting an encounter advanced the stage or awarded Fragments before victory.");
+
+                var selected = new RunFighterSeed { OwnedFighterId = fighterId, Definition = owned[4].Definition,
+                    ResolvedStats = owned[4].ResolvedStats, ConstellationTier = 5 };
+                if (stage == 1)
+                    Check(!DungeonRunEngine.TrySetFormation(pending, new[] { owned[0] }, catalog, profile, pending.Revision,
+                        "account-fighter", out _, out _), "A raw account fighter entered the frozen session roster.");
+                Check(DungeonRunEngine.TrySetFormation(pending, new[] { selected }, null, profile, pending.Revision,
+                    "team-" + stage, out run, out error), error);
+                Check(DungeonRunEngine.TryBuildEncounter(run, null, out var projection, out error), error);
+                var projected = projection.PlayerTeam.Single();
+                Check(projected.FighterId == fighterId && projected.Level == 22 && projected.ConstellationTier == 2 &&
+                    projected.Stats.MaxHealth == savedHealth && projected.Definition.ArtifactLoadout.Count == 1,
+                    "Encounter did not use frozen level, constellation, stats, and equipment.");
+
+                var results = run.Roster.Select(f => new BattleFighterResult { RunFighterId = f.RunFighterId,
+                    CurrentHealth = f.CurrentHealth }).ToArray();
+                if (stage == 1)
+                {
+                    Check(DungeonRunEngine.TryApplyBattleResult(run, run.PendingBattleId, "loss", run.Revision, "record-loss",
+                        false, results, out var lost, out error) && lost.Fragments == expectedFragments &&
+                        lost.FindNode(encounter.Id).Progress == RouteNodeProgress.Selected, error ?? "Loss advanced the stage.");
+                    Check(DungeonRunEngine.TryRetryBattle(lost, lost.Revision, "retry", out run, out error), error);
+                }
+                expectedFragments += type == RouteNodeType.Boss ? 125 : type == RouteNodeType.Elite ? 110 : 80;
+                var battleId = run.PendingBattleId;
+                revision = run.Revision;
+                var victory = "victory-" + stage;
+                Check(DungeonRunEngine.TryApplyBattleResult(run, battleId, victory, revision, victory,
+                    true, results, out var won, out error), error);
+                run = won;
+                Check(run.Fragments == expectedFragments && run.FindNode(encounter.Id).Progress == RouteNodeProgress.Completed &&
+                    run.Status == (stage == stageCount ? RunStatus.Completed : RunStatus.InProgress),
+                    "Victory should pay the encounter type and finish only at the last boss.");
+                Check(DungeonRunEngine.TryApplyBattleResult(run, battleId, victory, revision, victory,
+                    true, results, out var paid, out _) && paid.Fragments == expectedFragments,
+                    "Replaying a result must never award Fragments twice.");
+            }
+        }
     }
 
     private static void DungeonMetaChecks(DungeonProfile policy, List<CharacterDefinition> catalog)
