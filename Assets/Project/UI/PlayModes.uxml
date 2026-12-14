@@ -1,0 +1,45 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/Project/UI/PlayModes.uss?fileID=7433441132597879392&amp;guid=fa2e73b0fa4815947a96011b1ac05921&amp;type=3#PlayModes"/>
+    <ui:VisualElement name="play-screen" class="play-screen" style="display: none;">
+        <ui:VisualElement class="play-header">
+            <ui:Button name="play-back" text="‹  Home" class="play-back"/>
+        </ui:VisualElement>
+        <ui:ScrollView mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" class="play-scroll">
+            <ui:VisualElement class="play-content">
+                <ui:Label text="Choose a Game Mode" class="play-title"/>
+                <ui:VisualElement class="play-divider"/>
+                <ui:VisualElement class="play-modes">
+                    <ui:VisualElement class="play-mode play-mode-dungeon">
+                        <ui:VisualElement picking-mode="Ignore" class="play-mode-art dungeon-mode-art">
+                            <ui:VisualElement class="play-card-glyph play-card-back"/>
+                            <ui:VisualElement class="play-card-glyph play-card-front">
+                                <ui:VisualElement class="play-card-mark"/>
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="play-mode-body">
+                            <ui:Label text="Dungeon" class="play-mode-title"/>
+                            <ui:Label text="Pick a series tape, choose your difficulty, and build a team for each stage." class="play-mode-copy"/>
+                            <ui:Label name="play-dungeon-progress" class="play-mode-progress" style="display: none;"/>
+                            <ui:Button name="play-dungeon" text="Choose a Dungeon  ›" class="play-mode-action"/>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="play-mode play-mode-tournament">
+                        <ui:VisualElement picking-mode="Ignore" class="play-mode-art tournament-mode-art">
+                            <ui:VisualElement class="play-bracket">
+                                <ui:VisualElement class="play-bracket-side"/>
+                                <ui:VisualElement class="play-bracket-center"/>
+                                <ui:VisualElement class="play-bracket-side play-bracket-right"/>
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="play-mode-body">
+                            <ui:Label text="Coming Soon" class="play-mode-status"/>
+                            <ui:Label text="Tournament" class="play-mode-title"/>
+                            <ui:Label text="Enter one of nine phase leagues. Field ten unique teams for ten rounds and compete for Diamonds." class="play-mode-copy"/>
+                            <ui:Label text="40 fighters for a full run · Phase and sub-phase lineup rules" class="play-mode-progress"/>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:ScrollView>
+    </ui:VisualElement>
+</ui:UXML>

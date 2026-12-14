@@ -2,6 +2,7 @@
     <ui:Template name="AccountHeader" src="project://database/Assets/Project/Resources/UI/AccountHeader.uxml?fileID=9197481963319205126&amp;guid=48842567732fe4840bdbaeeeaa1ebcf8&amp;type=3#AccountHeader"/>
     <ui:Template name="CharacterHub" src="project://database/Assets/Project/UI/CharacterHub.uxml?fileID=9197481963319205126&amp;guid=74baf65dec0f45b79b33f97766ac1989&amp;type=3#CharacterHub"/>
     <ui:Template name="CharacterInventory" src="project://database/Assets/Project/UI/CharacterInventory.uxml?fileID=9197481963319205126&amp;guid=adcd4876974d4a55be5a1828ba65c810&amp;type=3#CharacterInventory"/>
+    <ui:Template name="PlayModes" src="project://database/Assets/Project/UI/PlayModes.uxml?fileID=9197481963319205126&amp;guid=4d3ba5a64c80e8743928d791dffe180b&amp;type=3#PlayModes"/>
     <Style src="project://database/Assets/Project/UI/MainMenu.uss?fileID=7433441132597879392&amp;guid=6b0ce8f0cd1b4e5c9c1762f831f4a8d7&amp;type=3#MainMenu"/>
     <ui:VisualElement name="menu-viewport" class="screen-root menu-viewport">
         <ui:VisualElement name="menu-stage" class="screen-stage menu-stage">
@@ -25,7 +26,7 @@
                             <ui:Label name="current-dungeon-difficulty" class="route-fact display"/>
                         </ui:VisualElement>
                     </ui:VisualElement>
-                    <ui:Button name="battle" text="ENTER DUNGEON  ›" tooltip="Choose a dungeon" class="action-button primary-action battle-button display-heavy"/>
+                    <ui:Button name="battle" text="Play" tooltip="Choose a game mode" class="action-button primary-action battle-button display-heavy"/>
                     <ui:Button name="summon" tooltip="Open summon banners" class="action-button utility-button summon-button">
                         <ui:VisualElement name="summon-icon" picking-mode="Ignore" class="summon-icon"/>
                         <ui:Label text="SUMMON  ›" picking-mode="Ignore" class="display-heavy"/>
@@ -43,5 +44,6 @@
             <ui:Instance template="CharacterInventory" name="character-inventory" class="inventory-screen" style="display: none;"/>
             <ui:Instance template="CharacterHub" name="character-hub" class="inventory-screen" style="display: none;"/>
         </ui:VisualElement>
+        <ui:Instance template="PlayModes" class="play-view" picking-mode="Ignore"/>
     </ui:VisualElement>
 </ui:UXML>

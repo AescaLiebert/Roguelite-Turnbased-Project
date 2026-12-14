@@ -22,6 +22,13 @@ namespace FightingAllstar.Presentation.Navigation
         private int _summonPresentationVersion;
         private Button _summonOpener;
         private SummonSequenceView _summonSequence;
+        private static bool _returnToPlay;
+
+        public static void ReturnToPlay()
+        {
+            _returnToPlay = true;
+            ScreenMotion.LoadScene("MainMenu");
+        }
         private void OnEnable()
         {
             _root = GetComponent<UIDocument>().rootVisualElement;
@@ -57,7 +64,29 @@ namespace FightingAllstar.Presentation.Navigation
             _notice = QueryLabel("notice", "economy-notice");
 
             _banner = _root.Q("banner-screen");
-            BindIfPresent("battle", () => Navigate("Combat"));
+            var play = _root.Q("play-screen");
+            if (play != null)
+            {
+                BindIfPresent("battle", () => ShowPlay(true));
+                BindIfPresent("play-back", () => ShowPlay(false));
+                BindIfPresent("play-dungeon", () => Navigate("Combat"));
+                play.RegisterCallback<GeometryChangedEvent>(evt =>
+                {
+                    play.EnableInClassList("play-compact", evt.newRect.height <= 780);
+                    play.EnableInClassList("play-stacked", evt.newRect.width < 880);
+                });
+                play.RegisterCallback<KeyDownEvent>(evt =>
+                {
+                    if (evt.keyCode != KeyCode.Escape || _busy) return;
+                    ShowPlay(false);
+                    evt.StopPropagation();
+                });
+                if (_returnToPlay)
+                {
+                    _returnToPlay = false;
+                    ShowPlay(true);
+                }
+            }
             BindIfPresent("training", () => TrainingCharacterPicker.Show(_root));
             BindIfPresent("summon", () => Navigate("Scene-Gacha"));
             BindIfPresent("back", () => Navigate("MainMenu"));
@@ -79,6 +108,16 @@ namespace FightingAllstar.Presentation.Navigation
             GachaBannerView.PopulateBanners(_root, banners, bannerConfiguration, SelectBanner);
             AccountHeaderView.Bind(_root, _root.Q("gacha-stage") == null ? (System.Action)null : () => Navigate("MainMenu"));
             Refresh();
+        }
+        private void ShowPlay(bool open)
+        {
+            if (_busy) return;
+            var play = _root.Q("play-screen");
+            var menu = _root.Q("menu-stage");
+            if (play == null || menu == null) return;
+            menu.style.display = open ? DisplayStyle.None : DisplayStyle.Flex;
+            play.style.display = open ? DisplayStyle.Flex : DisplayStyle.None;
+            _root.Q<Button>(open ? "play-dungeon" : "battle")?.Focus();
         }
         private void SelectBanner(SummonBannerConfigurationSO banner)
         {

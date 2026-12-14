@@ -381,7 +381,8 @@ namespace FightingAllstar.Presentation.Route
             CharacterGridView.Populate(grid, node.EnemyTeamSnapshot.OrderBy(f => f.IsReserve).ThenBy(f => f.FormationSlot)
                 .Select(f => CharacterIconView.FindCharacter(f.DefinitionId)), select: c => RenderEnemyDetails(node.EnemyTeamSnapshot.Find(f => f.DefinitionId == c.DefinitionId), grid.Q("character-" + c.DefinitionId)),
                 badge: c => node.EnemyTeamSnapshot.Any(f => f.DefinitionId == c.DefinitionId && f.IsReserve) ? "SUB" :
-                    (node.EnemyTeamSnapshot.Find(f => f.DefinitionId == c.DefinitionId)?.FormationSlot + 1).ToString(), iconSize: width < 1400 ? 104 : 128);
+                    (node.EnemyTeamSnapshot.Find(f => f.DefinitionId == c.DefinitionId)?.FormationSlot + 1).ToString(), iconSize: width < 1400 ? 104 : 128,
+                showNames: false);
             var rewardHeading = new VisualElement(); rewardHeading.AddToClassList("stage-reward-heading-row"); _choicePanel.Add(rewardHeading);
             rewardHeading.Add(new Label("REWARDS") { name = "stage-reward-heading" });
             var basket = new Label(DungeonRewards.ArtifactBasketLabel(_run.RewardPhase, _run.RewardSubPhase)); basket.AddToClassList("stage-basket-badge"); rewardHeading.Add(basket);

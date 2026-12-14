@@ -9,7 +9,6 @@ using FightingAllstar.Services.Meta;
 using FightingAllstar.Presentation;
 using FightingAllstar.Presentation.Navigation;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
 namespace FightingAllstar.Presentation.Route
@@ -50,6 +49,7 @@ namespace FightingAllstar.Presentation.Route
         private void OnEnable()
         {
             _root = GetComponent<UIDocument>().rootVisualElement;
+            _root.Q<Button>("start-run-button")?.SetEnabled(false);
             _initialized = false; _busy = false;
             _root.schedule.Execute(InitializeUI).ExecuteLater(1);
         }
@@ -79,7 +79,9 @@ namespace FightingAllstar.Presentation.Route
             AccountHeaderView.Bind(_root, () =>
             {
                 if (_busy) return;
-                _busy = true; _root.SetEnabled(false); FightingAllstar.Presentation.ScreenMotion.LoadScene("MainMenu");
+                _busy = true;
+                _root.SetEnabled(false);
+                FrontEndController.ReturnToPlay();
             });
             _root.Q<Button>("close-configuration").clicked += CloseConfiguration;
             var cancel = _root.Q<Button>("cancel-configuration");
@@ -162,14 +164,18 @@ namespace FightingAllstar.Presentation.Route
             {
                 var stageProfile = DungeonFlowContext.CreateEntryProfile(stage.Series, SelectedPhase, SelectedSubPhase);
                 var count = _catalog?.Count(c => c.RuntimeReady && c.BaseStats != null && stageProfile.Accepts(c)) ?? 0;
-                _root.Q<Button>(stage.Card).EnableInClassList("selected", stage.Card == _selectedStage);
+                var tape = _root.Q<Button>(stage.Card);
+                tape.EnableInClassList("selected", stage.Card == _selectedStage);
                 var hasStage = DungeonAvailability.Phases(stage.Series, _catalog).Count > 0;
-                _root.Q<Button>(stage.Card).SetEnabled(hasStage);
-                _root.Q<Label>(stage.Card + "-availability").text = !hasStage ? "NO AVAILABLE ENEMY ROSTER" : count < 4 ? "SELECT TO VIEW AVAILABLE STAGES" : count + " READY FIGHTERS";
+                tape.SetEnabled(hasStage);
+                tape.tooltip = hasStage ? "Insert " + DungeonProfile.SeriesDisplayName(stage.Series) + " tape" : "This tape needs four eligible enemy fighters.";
+                _root.Q<Label>(stage.Card + "-availability").text = !hasStage ? "Unavailable" : count < 4 ? "Stages available" : count + " eligible fighters";
             }
             _root.Q<Label>("configuration-title").text = profile.DisplayName;
             _root.Q<Label>("difficulty-value").text = DungeonDifficulty.Display(_difficulty.value);
-            _root.Q<Label>("series-status").text = _unavailable ?? string.Empty;
+            var browserStatus = _root.Q<Label>("series-status");
+            browserStatus.text = _unavailable ?? string.Empty;
+            browserStatus.style.display = _unavailable == null ? DisplayStyle.None : DisplayStyle.Flex;
             AccountHeaderView.Refresh(_root);
             _root.Q<Label>("stage-route-info").text = profile.Mode switch
             {
@@ -206,13 +212,13 @@ namespace FightingAllstar.Presentation.Route
                 recommendation.text = _recommendedCC > 0 ? "RECOMMENDED TEAM CC  " + _recommendedCC.ToString("N0") : "RECOMMENDED TEAM CC  —";
                 recommendation.tooltip = "Based on enemy teams including the boss. Combat Class predicts turn order; team skills and route recovery also affect success.";
             }
-            _reward.text = "REWARD PREVIEW";
-            _start.SetEnabled(!_busy && !_loadingMeta && _unavailable == null && enemies.Select(c => c.Id).Distinct().Count() >= 4 && owned.Count >= 1);
-            if (_status != null) _status.text = _unavailable ?? (enemies.Count == 0 ? "No runtime-ready fighters in this dungeon's stage filter yet." :
-                enemies.Select(c => c.Id).Distinct().Count() < 4 ? "This stage filter needs four distinct runtime-ready enemy fighters." :
-                owned.Count < 1 ? "Summon an eligible fighter to enter." :
-                profile.Mode == DungeonMode.SeriesDungeon ? "Choose an encounter card, then prepare your team." :
-                "Choose your route, then prepare your team.");
+            _reward.text = "Reward Preview";
+            var hasEnemyRoster = DungeonAvailability.HasEnemyRoster(profile, _catalog);
+            _start.SetEnabled(!_busy && !_loadingMeta && _unavailable == null && hasEnemyRoster && owned.Count >= 1);
+            if (_status != null) _status.text = _unavailable ?? (_loadingMeta ? "Checking enemy teams…" :
+                !hasEnemyRoster ? "This stage needs four eligible enemy fighters." :
+                owned.Count == 0 ? "Summon an eligible fighter to enter." :
+                owned.Count + " owned fighters eligible");
             if (profile.Mode == DungeonMode.SeriesChallengeBoss && string.IsNullOrEmpty(profile.SeriesId))
             { _start.SetEnabled(false); if (_status != null) _status.text = "Choose a specific series for Series Challenge Boss."; }
             ItemRewardView.Populate(_root.Q("dungeon-reward-grid"), DungeonRewards.Preview(profile, enemies.Select(c => FranchiseTraits.MaterialSeriesId(c.TraitIds)), difficulty), _root,
@@ -229,7 +235,7 @@ namespace FightingAllstar.Presentation.Route
             CharacterGridView.Populate(_root.Q("dungeon-preview-grid"), matching,
                 select: c => CharacterLookup.Show(_root, c, profile: profile),
                 unavailableReason: unavailable, allowUnavailablePreview: true, iconSize: 84,
-                emptyMessage: "No characters in this stage filter.");
+                emptyMessage: "No characters in this stage filter.", showNames: false);
             if (_description != null) _description.text = profile.DisplayName + " · Through " + _phase.value + " / " + _subPhase.value + " (includes earlier stages)" +
                 " · " + matching.Count + " eligible characters · " + matching.Count(c => unavailable(c) == null) + " usable.";
         }

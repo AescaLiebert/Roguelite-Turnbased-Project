@@ -1,0 +1,42 @@
+.play-screen, .play-screen * { -unity-font-definition: resource("UI/zh-cn"); }
+.play-screen { flex-grow: 1; min-height: 0; background-color: #101d27; color: #f4efe2; }
+.play-header { height: 78px; flex-shrink: 0; padding: 0 5%; justify-content: center; border-bottom-width: 1px; border-bottom-color: #394954; }
+.play-back { align-self: flex-start; min-height: 44px; padding: 6px 18px; color: #f4efe2; background-color: #1b2b36; border-width: 1px; border-color: #526470; border-radius: 5px; font-size: 21px; }
+.play-scroll { flex-grow: 1; min-height: 0; }
+.play-content { width: 90%; max-width: 1320px; align-self: center; padding: 42px 0; }
+.play-title { font-size: 54px; -unity-font-style: bold; white-space: normal; }
+.play-divider { width: 72px; height: 3px; background-color: #d7bc88; margin: 18px 0 30px 0; }
+.play-modes { flex-direction: row; }
+.play-mode { flex-grow: 1; flex-basis: 0; min-width: 0; min-height: 440px; overflow: hidden; background-color: #eee7d6; color: #20313a; border-width: 1px; border-color: #beb395; border-radius: 12px; }
+.play-mode-dungeon { margin-right: 24px; }
+.play-mode-tournament { background-color: #e2e3dc; border-color: #a4b3b4; }
+.play-mode-art { height: 188px; flex-shrink: 0; align-items: center; justify-content: center; }
+.dungeon-mode-art { background-color: #285057; }
+.tournament-mode-art { background-color: #354657; }
+.play-card-glyph { position: absolute; width: 80px; height: 114px; border-width: 2px; border-color: #ddc89c; border-radius: 8px; }
+.play-card-back { rotate: -13deg; translate: -20px 0; background-color: #1d3c43; }
+.play-card-front { rotate: 12deg; translate: 17px 0; background-color: #e5d6b2; justify-content: center; align-items: center; }
+.play-card-mark { width: 28px; height: 28px; rotate: 45deg; background-color: #356469; border-width: 2px; border-color: #243f46; }
+.play-bracket { width: 176px; height: 104px; flex-direction: row; align-items: center; justify-content: center; }
+.play-bracket-side { width: 47px; height: 82px; border-width: 2px; border-left-width: 0; border-color: #a5bec3; }
+.play-bracket-right { rotate: 180deg; }
+.play-bracket-center { width: 32px; height: 32px; margin: 0 8px; rotate: 45deg; border-width: 2px; border-color: #d7bc88; background-color: #22323e; }
+.play-mode-body { flex-grow: 1; min-height: 0; padding: 24px 28px; align-items: stretch; }
+.play-mode-title { font-size: 38px; -unity-font-style: bold; }
+.play-mode-copy { margin: 10px 0 18px 0; color: #354b54; font-size: 21px; white-space: normal; }
+.play-mode-progress { flex-shrink: 0; color: #3e565a; font-size: 17px; white-space: normal; margin-bottom: 14px; }
+.play-mode-status { align-self: flex-start; background-color: #cdd5d2; color: #334b51; font-size: 16px; padding: 5px 10px; margin-bottom: 6px; border-radius: 4px; }
+.play-mode-action { width: 100%; flex-shrink: 0; margin-top: auto; min-height: 56px; padding: 8px 14px; border-width: 2px; border-color: #2b5450; border-radius: 5px; background-color: #254944; color: #fff5de; font-size: 22px; }
+.play-mode-action:hover, .play-mode-action:focus { background-color: #32645a; border-color: #d7bc88; }
+.play-compact .play-header { height: 60px; }
+.play-compact .play-content { padding: 24px 0; }
+.play-compact .play-title { font-size: 42px; }
+.play-compact .play-mode-art { height: 128px; }
+.play-compact .play-mode { min-height: 350px; }
+.play-compact .play-mode-body { padding: 18px 22px; }
+.play-stacked .play-modes { flex-direction: column; }
+.play-stacked .play-mode { flex-basis: auto; min-height: 0; margin: 0 0 16px 0; }
+.play-stacked .play-mode-art { height: 118px; }
+.play-compact .play-card-glyph, .play-stacked .play-card-glyph { width: 66px; height: 92px; }
+.play-stacked .play-title { font-size: 36px; }
+.play-stacked .play-divider { margin: 12px 0 18px 0; }

@@ -5,12 +5,12 @@
         <ui:VisualElement name="dungeon-stage" class="screen-stage dungeon-stage" style="display: flex;">
             <ui:VisualElement picking-mode="Ignore" class="screen-background arena-background" style="display: flex; background-image: none;"/>
             <ui:Instance template="AccountHeader" class="account-header-instance">
-                <AttributeOverrides element-name="section-title" text="BATTLE / DUNGEONS"/>
+                <AttributeOverrides element-name="section-title" text="PLAY / DUNGEONS"/>
             </ui:Instance>
             <ui:VisualElement name="series-browser" class="screen-body series-browser">
                 <ui:VisualElement class="headline">
-                    <ui:Label text="CHOOSE A" class="heavy"/>
-                    <ui:Label text="DUNGEON" class="headline-red heavy"/>
+                    <ui:Label text="INSERT A" class="heavy"/>
+                    <ui:Label text="SERIES TAPE" class="headline-red heavy"/>
                 </ui:VisualElement>
                 <ui:VisualElement class="adaptive-columns">
                     <ui:VisualElement class="dungeon-browser">
@@ -61,8 +61,12 @@
                         <ui:Label name="series-status" class="body-copy browser-status"/>
                     </ui:VisualElement>
                     <ui:VisualElement class="dungeon-selection">
+                        <ui:ScrollView name="dungeon-setup-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" class="dungeon-setup-scroll">
                         <ui:VisualElement name="dungeon-stage-preview" class="dungeon-stage-preview surface-panel">
-                            <ui:Label name="configuration-title" text="OPEN CIRCUIT" class="selection-title heavy"/>
+                            <ui:VisualElement class="tape-selection-heading">
+                                <ui:Label name="configuration-title" text="OPEN CIRCUIT" class="selection-title heavy"/>
+                                <ui:Label text="Tape inserted" class="tape-status"/>
+                            </ui:VisualElement>
                             <ui:VisualElement name="stage-filter" class="stage-filter">
                                 <ui:Label text="STAGE FILTER · UP TO" class="section-heading"/>
                                 <ui:VisualElement class="category-controls stage-filter-controls">
@@ -93,12 +97,14 @@
                                         <ui:Button name="preview-details" text="FIGHTER PREVIEW  ›" class="action-button preview-button"/>
                                     </ui:VisualElement>
                                 </ui:VisualElement>
-                                <ui:VisualElement name="dungeon-rewards-scroll" class="reward-front-scroll">
+                                <ui:ScrollView name="dungeon-rewards-scroll" mode="Horizontal" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" class="reward-front-scroll">
                                     <ui:VisualElement name="dungeon-reward-grid" class="dungeon-front-rewards"/>
-                                </ui:VisualElement>
+                                </ui:ScrollView>
                             </ui:VisualElement>
                         </ui:VisualElement>
-                        <ui:Button name="start-run-button" text="ENTER DUNGEON  ›" class="action-button primary-action enter-button heavy"/>
+                        </ui:ScrollView>
+                        <ui:Label name="entry-status" class="entry-status"/>
+                        <ui:Button name="start-run-button" text="Confirm  ›" class="action-button primary-action enter-button heavy"/>
                     </ui:VisualElement>
                 </ui:VisualElement>
             </ui:VisualElement>

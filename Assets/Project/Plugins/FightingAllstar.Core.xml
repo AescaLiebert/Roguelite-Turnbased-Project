@@ -405,6 +405,9 @@
         <member name="T:FightingAllstar.Core.Content.StatBundleRules">
             <summary>Defines which stats a bundle modifier affects and the operation used for each member.</summary>
         </member>
+        <member name="F:FightingAllstar.Core.Content.SkillDefinition.HasAuthoredCategory">
+            <summary>When true, even Attack is explicit and SourceType is only metadata.</summary>
+        </member>
         <member name="F:FightingAllstar.Core.Content.SkillDefinition.DamageAnimation">
             <summary>Shared hit choreography and damage target for every rank and damage step in this skill.</summary>
         </member>

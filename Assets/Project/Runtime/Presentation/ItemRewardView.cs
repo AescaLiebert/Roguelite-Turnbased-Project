@@ -71,7 +71,8 @@ namespace FightingAllstar.Presentation
                 tier.AddToClassList("item-reward-tier"); frame.Add(tier);
             }
             tile.Add(frame);
-            if (item.Kind != ItemKind.Artifact) { var label = new Label(item.Name); label.AddToClassList("item-reward-name"); tile.Add(label); }
+            if (item.Kind != ItemKind.Artifact && !previewOnly) { var label = new Label(item.Name); label.AddToClassList("item-reward-name"); tile.Add(label); }
+            if (previewOnly) tile.tooltip = item.Name;
             // The custom tooltip supplies the same information for mouse, keyboard activation and touch.
             tile.RegisterCallback<KeyDownEvent>(evt => { if (evt.keyCode == KeyCode.Escape) CloseTooltip(root); });
             return tile;

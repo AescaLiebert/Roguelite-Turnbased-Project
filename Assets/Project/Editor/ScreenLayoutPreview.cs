@@ -77,10 +77,10 @@ namespace FightingAllstar.EditorTools
         [MenuItem("Fighting Allstar/Validate Main Menu and Backpack")]
         public static void RunMenuRefactor() { _menuRefactor = true; Start(false); }
 
-        private static void Start(bool inventoryOnly)
+        private static void Start(bool inventoryOnly, string outputFolder = null)
         {
             if (_running || UiPreviewSession.IsBusy || EditorApplication.isPlaying || EditorApplication.isCompiling) return;
-            Folder = _menuRefactor ? "Artifacts/MainMenuRefactor" : _hubOnly ? "Artifacts/CharacterHub" : _dungeonOnly ? "Artifacts/DungeonRewards" : inventoryOnly ? "Artifacts/CharacterInventory" : "Artifacts/ScreenLayouts";
+            Folder = outputFolder ?? (_menuRefactor ? "Artifacts/MainMenuRefactor" : _hubOnly ? "Artifacts/CharacterHub" : _dungeonOnly ? "Artifacts/DungeonRewards" : inventoryOnly ? "Artifacts/CharacterInventory" : "Artifacts/ScreenLayouts");
             Screens = _menuRefactor ? new[] { "MainMenu", "DungeonEntry", "DungeonRouteMap" } : _hubOnly ? new[] { "CharacterHubKit", "CharacterHubUpgrade", "CharacterHubConstellation", "CharacterHubArtifacts" } : _dungeonOnly ? new[] { "DungeonEntry", "DungeonRouteMap", "CharacterLoadout" } : inventoryOnly ? new[] { "MainMenu", "CharacterInventory" } : DefaultScreens;
             Directory.CreateDirectory(Folder); Results.Clear(); _index = 0; _running = true;
             UiPreviewSession.Acquire();
@@ -188,7 +188,7 @@ namespace FightingAllstar.EditorTools
             if (!_running)
             {
                 if (!UiPreviewSession.IsBusy && !EditorApplication.isCompiling && !EditorApplication.isUpdating && !EditorApplication.isPlaying && File.Exists(MenuRequest))
-                { File.Delete(MenuRequest); RunMenuRefactor(); return; }
+                { File.Delete(MenuRequest); _menuRefactor = true; Start(false, "Temp/PlayFlowPreview"); return; }
                 if (!UiPreviewSession.IsBusy && !EditorApplication.isCompiling && !EditorApplication.isUpdating && !EditorApplication.isPlaying && File.Exists(HubRequest))
                 { File.Delete(HubRequest); RunHub(); return; }
                 if (!UiPreviewSession.IsBusy && !EditorApplication.isCompiling && !EditorApplication.isUpdating && !EditorApplication.isPlaying && File.Exists(InventoryRequest))
@@ -242,14 +242,19 @@ namespace FightingAllstar.EditorTools
                     Render(size, "DungeonPreview");
                     CheckGridBounds(root.Q("dungeon-preview-grid"));
                     Check(root.Q("dungeon-preview-grid").Q("character-icon").worldBound.width >= 32, "Dungeon Preview icons became too small to read.");
+                    Check(root.Q("dungeon-preview-grid").Q(className: "character-grid-name") == null &&
+                        root.Q("dungeon-reward-grid").Q(className: "item-reward-name") == null, "Dungeon previews must show icons without name labels.");
                     Check(root.Q("dungeon-reward-grid").Query(className: "item-premium-frame").ToList().Count == 2, "Both currencies must have gold reward frames at Easy difficulty.");
-                    Check(root.Q("dungeon-reward-grid").Query(className: "item-reward-amount").ToList().Count == 0, "Dungeon preview leaks reward quantities.");
+                    Check(root.Q("dungeon-reward-grid").Query<Label>(className: "item-reward-amount").ToList().All(label => string.IsNullOrEmpty(label.text)),
+                        "Dungeon preview leaks reward quantities.");
                     Call(entry, "CloseConfiguration");
                 }
                 if (name == "GachaBanner") Check(root.Query<Button>(className: "pity-tile").ToList().Count == 6, "Missing pity milestones.");
                 if (name == "DungeonRouteMap")
                 {
                     Check(root.Q("enemy-info-grid")?.Q("character-icon") != null, "Stage detail does not use CharacterIcon.");
+                    Check(root.Q("enemy-info-grid").Q(className: "character-grid-name") == null &&
+                        root.Q("stage-reward-grid").Q(className: "item-reward-name") == null, "Stage previews must show icons without name labels.");
                     Check(root.Q<ScrollView>("stage-detail-scroll") != null, "Full stage details must be scrollable.");
                     CheckGridBounds(root.Q("enemy-info-grid"));
                     Check(root.Q(className: "prepare-team-button").worldBound.yMax <= size.y, "Prepare team is outside the viewport.");
@@ -261,7 +266,8 @@ namespace FightingAllstar.EditorTools
                     Check(!root.Q<Button>("enter-stage-button").enabledSelf, "Locked boss inspection enabled entry.");
                     controller.InspectNode(original.Nodes.First(n => n.Progress == RouteNodeProgress.Reachable).Id);
                     Check(root.Q<Button>("enter-stage-button").enabledSelf, "Reachable stage cannot be entered.");
-                    Check(root.Q("stage-reward-grid").Query(className: "item-reward-amount").ToList().Count == 0, "Stage preview leaks reward quantities.");
+                    Check(root.Q("stage-reward-grid").Query<Label>(className: "item-reward-amount").ToList().All(label => string.IsNullOrEmpty(label.text)),
+                        "Stage preview leaks reward quantities.");
                     ItemRewardView.Show(root, ItemCatalog.Find(ItemCatalog.PhaseId(1)));
                     Check(root.Q<Label>("item-tooltip-name").text == ItemCatalog.Find(ItemCatalog.PhaseId(1)).Name && root.Q("item-tooltip-amount") != null && root.Q("item-tooltip-description") != null,
                         "Item tooltip lacks name, amount or description.");
@@ -305,7 +311,7 @@ namespace FightingAllstar.EditorTools
         {
             var before = JsonUtility.ToJson(_inventory.Snapshot);
             var card = root.Q("route-card"); var battle = root.Q<Button>("battle");
-            Check(card.style.display == DisplayStyle.None && !card.enabledSelf && battle.text.StartsWith("ENTER"), "No-run dungeon info must be hidden and disabled.");
+            Check(card.style.display == DisplayStyle.None && !card.enabledSelf && battle.text == "Play", "Home must show Play and hide dungeon progress on a fresh account.");
             Check(battle.resolvedStyle.backgroundColor.r > .7f && battle.resolvedStyle.backgroundColor.g < .2f,
                 "Shared primary button stylesheet failed to load.");
             Check(root.Q(className: "arena-background").resolvedStyle.backgroundImage.texture != null, "Main Menu background reference is missing.");
@@ -318,12 +324,25 @@ namespace FightingAllstar.EditorTools
                 catalog.ContentVersion, catalog.ContentHash, new RunFighterSeed[0], catalog.Characters, 320, true);
             run.CurrentNodeId = run.Nodes.First(n => n.Type == RouteNodeType.Battle).Id;
             MainMenuView.RefreshDungeon(root, run); Render(size, "MainMenuActive");
-            Check(card.enabledSelf && card.style.display == DisplayStyle.Flex && battle.text.StartsWith("CONTINUE") &&
+            Check(card.enabledSelf && card.style.display == DisplayStyle.Flex && battle.text == "Play" &&
                 root.Q<Label>("current-dungeon-name").text == DungeonFlowContext.GetProfileForId(run.ProfileId).DisplayName &&
                 root.Q<Label>("current-dungeon-stage").text.Contains("STAGE 1") && root.Q<Label>("current-dungeon-difficulty").text.Contains("Extreme"),
                 "Dungeon card did not bind the current run, stage and difficulty.");
             Check(root.Q("route-art").resolvedStyle.backgroundImage.texture != null, "Dungeon card picture is missing.");
             Check(card.worldBound.y >= 84 && root.Q<Button>("backpack").worldBound.yMax <= size.y, "Active menu exceeds the viewport.");
+            PressSeriesButton(battle);
+            Render(size, "PlayModes");
+            var play = root.Q("play-screen");
+            Check(play.worldBound.height > 0 && play.worldBound.yMax <= size.y + 1 &&
+                root.Q("menu-stage").style.display == DisplayStyle.None, "Play must show a dedicated full-screen view.");
+            Check(play.Q<Button>("play-dungeon").text.Contains("Resume") && play.Q(className: "play-mode-tournament").Q<Button>() == null,
+                "A saved dungeon must offer Resume, and Tournament must have no launch button.");
+            Check(play.Q<Button>("play-back").resolvedStyle.unityFontDefinition.font == Resources.Load<Font>("UI/zh-cn"),
+                "The Play screen must use the shared zh-cn font.");
+            PressSeriesButton(play.Q<Button>("play-back"));
+            Render(size, "MainMenuActive", false);
+            Check(play.style.display == DisplayStyle.None && root.Q("menu-stage").style.display == DisplayStyle.Flex,
+                "Home must be restored when backing out of Play.");
             foreach (var status in new[] { RunStatus.Completed, RunStatus.Defeated, RunStatus.Abandoned })
             { run.Status = status; MainMenuView.RefreshDungeon(root, run); Check(!card.enabledSelf && card.style.display == DisplayStyle.None, "Terminal dungeon remained visible."); }
             MainMenuView.RefreshDungeon(root, null);
@@ -368,11 +387,14 @@ namespace FightingAllstar.EditorTools
             {
                 slider.value = level;
                 var artifact = grid.Children().Where(c => c.ClassListContains("item-kind-artifact")).ToList();
-                Check(artifact.Count == 1 && artifact[0].name == "item-" + ItemCatalog.ArtifactId((ArtifactRarity)level), "Preview must show only the highest possible artifact tier.");
-                var ranks = grid.Children().Select(c => ItemCatalog.Find(c.name.Substring(5)).ValueRank).ToList();
+                Check(artifact.Count == 2 && artifact.All(tile => tile.Q(className: "item-frame-" + level) != null),
+                    "Each artifact set in the reward preview must show the highest possible rarity.");
+                var ranks = grid.Children().Select(tile => Enumerable.Range(1, 5).Single(tier => tile.Q(className: "item-frame-" + tier) != null)).ToList();
                 Check(ranks.SequenceEqual(ranks.OrderByDescending(v => v)), "Reward preview is not ordered by value.");
                 Check(root.Q<Label>("difficulty-value").text == DungeonDifficulty.Display(level), "Difficulty name is incorrect.");
             }
+            var setupScroll = root.Q<ScrollView>("dungeon-setup-scroll");
+            setupScroll.ScrollTo(grid);
             Render(size, "DungeonNightmare");
             var anchor = grid.Children().First();
             ItemRewardView.Show(root, ItemCatalog.Find(ItemCatalog.ArtifactId(ArtifactRarity.SSR)), anchor: anchor,
@@ -380,10 +402,12 @@ namespace FightingAllstar.EditorTools
             Render(size, "DungeonRewardTooltip"); CheckTooltipBounds(root, size); ItemRewardView.CloseTooltip(root);
             slider.value = 1; Render(size, "DungeonEasy");
             var ordered = new[] { root.Q("configuration-title"), root.Q("stage-filter"), root.Q(className: "difficulty-control"),
-                root.Q("dungeon-mode"), root.Q("stage-route-info"), root.Q("reward-preview"), grid, root.Q("preview-details") };
+                root.Q("dungeon-mode"), root.Q("stage-route-info"), root.Q("reward-preview"), grid };
             for (var i = 1; i < ordered.Length; i++)
                 Check(ordered[i].worldBound.yMin >= ordered[i - 1].worldBound.yMax - 1, "Dungeon controls or reward labels overlap.");
             Check(grid.worldBound.yMax <= root.Q("dungeon-stage-preview").worldBound.yMax, "Front-page rewards are clipped.");
+            Check(root.Q<ScrollView>("dungeon-rewards-scroll").mode == ScrollViewMode.Horizontal,
+                "The reward strip must scroll at its original tile size.");
             Check(root.Q("preview-details").worldBound.yMax <= root.Q("dungeon-stage-preview").worldBound.yMax - 4, "Fighter Preview is clipped by the stage panel.");
         }
 

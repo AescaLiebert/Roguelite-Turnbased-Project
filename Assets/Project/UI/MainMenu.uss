@@ -57,3 +57,5 @@
 .training-character { width: 150px; min-height: 178px; margin: 6px; padding: 8px; align-items: center; background-color: rgb(34, 49, 76); border-width: 1px; border-color: rgb(64, 103, 130); }
 .training-character:hover { background-color: rgb(43, 83, 122); }
 .training-character > Label { white-space: normal; -unity-text-align: middle-center; font-size: 16px; }
+.play-view { position: absolute; top: 0; right: 0; bottom: 0; left: 0; }
+#battle.battle-button { -unity-font-definition: resource("UI/zh-cn"); }

@@ -76,8 +76,19 @@ namespace FightingAllstar.Presentation.Navigation
             var card = root.Q("route-card"); if (card == null) return;
             var active = run != null && (run.Status == RunStatus.InProgress || run.Status == RunStatus.InBattle);
             card.style.display = active ? DisplayStyle.Flex : DisplayStyle.None; card.SetEnabled(active);
-            var enter = root.Q<Button>("battle");
-            if (enter != null) { enter.text = active ? "CONTINUE DUNGEON  ›" : "ENTER DUNGEON  ›"; enter.tooltip = active ? "Resume your saved dungeon" : "Choose a dungeon"; }
+            var playDungeon = root.Q<Button>("play-dungeon");
+            var resumable = DungeonFlowController.CanResumeRun(run);
+            if (playDungeon != null) playDungeon.text = resumable ? "Resume Dungeon  ›" : "Choose a Dungeon  ›";
+            var progress = root.Q<Label>("play-dungeon-progress");
+            if (progress != null)
+            {
+                progress.style.display = resumable ? DisplayStyle.Flex : DisplayStyle.None;
+                if (resumable)
+                {
+                    var savedProfile = DungeonFlowContext.GetProfileForId(run.ProfileId);
+                    progress.text = run.Status == RunStatus.Completed ? "Rewards ready to view" : "Saved run · " + savedProfile.DisplayName;
+                }
+            }
             if (!active) return;
             var profile = DungeonFlowContext.GetProfileForId(run.ProfileId);
             var node = run.FindNode(run.CurrentNodeId);

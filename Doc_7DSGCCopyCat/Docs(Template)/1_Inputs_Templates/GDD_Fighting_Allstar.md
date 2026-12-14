@@ -2,7 +2,7 @@
 slug: fighting-allstar-gdd
 status: needs-human
 source: manual
-gdd_tags: [identity, visual-audio, actor-camera, platform-input, core-loop, items, enemies, mechanics, elemental-reactions, roster, genshin-roster, dungeons, ai, tuning, inspirations, tech-stack, prototype-truth, scene-roles, system-ownership, architecture, guardrails, roadmap]
+gdd_tags: [identity, visual-audio, actor-camera, platform-input, core-loop, items, enemies, mechanics, elemental-reactions, roster, genshin-roster, play-modes, dungeons, tournament, ai, tuning, inspirations, tech-stack, prototype-truth, scene-roles, system-ownership, architecture, guardrails, roadmap]
 owner: game-design-agent
 human_checkpoint: required
 next_agent: human
@@ -18,6 +18,8 @@ Actor/camera state contract updated • 2026-10-09 • Owner-confirmed presentat
 Elemental reaction direction updated • 2026-10-15 • Owner-approved adaptation; runtime implementation remains planned
 
 ## Purpose and decision status
+
+**Play and dungeon revision (2026-12-14)** records the implemented mode picker and Series Dungeon entry, the current dungeon rules, and the design for the upcoming Tournament. Use [Play and game modes](#play-and-game-modes) for current navigation and [Dungeon](#dungeon) for the current progression and reward rules.
 
 **Screen/economy revision:** see [banners and route design](../3_Outputs/Specs/fighting-allstar-economy-route-design.md), [battle screen states](../3_Outputs/Specs/fighting-allstar-battle-screen-states.md) and [Unity implementation phase plan](../3_Outputs/Specs/fighting-allstar-unity-implementation-plan.md). Owner-confirmed rates/costs, forward route choices, persistent HP, Rest and entry difficulty supersede earlier defaults.300-pull selector semantics remain proposed pending clarification.
 
@@ -41,7 +43,7 @@ Fighting Allstar is a 3D card battle RPG about assembling a team whose fighters 
 
 The completed documents are review inputs. Runtime implementation, dependency changes, scene/build changes, and deployment are later work. This GDD is the design reference; [the architecture plan](../3_Outputs/Specs/fighting-allstar-prototype-arch-plan.md) describes the implementation boundary and [the test plan](../3_Outputs/TestPlans/fighting-allstar-prototype-test-plan.md) defines verification. There is no claim that the new design is already implemented.
 
-**Current owner clarification:** constellation starts at **C0/5** and advances through five upgrades to **C5/5**. Dungeons have **linear stages with randomized opposing character teams drawn from the same shared character catalog**. Opponents use ordinary character skills, passives, progression snapshots, and combat rules. Account sign-in uses **Firebase Authentication with third-party providers**. The specific providers and platform integration remain implementation choices for review.
+Constellation advances from **C0/5** to **C5/5**. Dungeon opponents use ordinary character skills, passives, progression snapshots, and combat rules. Account sign-in uses **Firebase Authentication with third-party providers**. Provider and platform integration are separate implementation decisions.
 
 <!-- @tag:identity -->
 ## Project identity
@@ -250,22 +252,20 @@ Touch cancellation and Reset affect only the unsubmitted draft. Input during pla
 <!-- @tag:core-loop -->
 ## Core game loop
 
-**Confirmed loop:** receive starter **Kyo94**, enter linear dungeons, face randomly generated character teams, win Diamonds, use Diamonds for character gacha, expand the roster, and use eligible fighters in restricted dungeons. Defeat preserves owned characters and permanent inventory. Ultimate/constellation progression advances from **C0/5 through C5/5**.
+Receive starter **Kyo94**, choose Dungeon from **Play**, win Diamonds and upgrade materials in battle, then summon and improve fighters to tackle harder stages and additional series. Defeat preserves owned characters and permanent inventory. Ultimate and constellation progression advances from **C0/5 through C5/5**.
 
-**Proposed complete session:**
+### Dungeon session
 
-1. Sign in through a configured third-party Firebase provider, then inspect an eligible dungeon's restrictions, enemy tendencies, stage count, and victory reward.
-2. Assemble three active fighters and a reserve; inspect enabled passives and missing role coverage.
-3. Advance through the dungeon's forward map rows, choosing a reachable encounter and bypassing its alternatives; inspect the generated opposing team before committing.
-4. Win battles by managing cards, PG, target priorities, and reserve timing; choose a temporary team boon at the scheduled reward checkpoints.
-5. Defeat the final opposing team; the server settles the run and credits Diamonds exactly once.
-6. Return to MainMenu, summon or improve a fighter, revise the team, and enter a new eligible dungeon.
+1. Open **Play → Dungeon**, select a series tape, and check difficulty, release cutoff, recommended CC, rewards, and eligible fighters.
+2. Confirm to generate the map. Inspect an available encounter and prepare up to three active fighters and one reserve.
+3. Win battles, collect rewards, and adapt the formation around remaining run HP. Spend Series Dungeon Fragments on optional Boon Cards.
+4. Clear the final boss to finish the route. Return Home to summon, improve fighters, or choose a different mode.
 
 ### Onboarding and roster access
 
 The first tutorial starts with Kyo94 alone and explicitly uses reduced active-team rules. It teaches targeting and a regular card, then movement/merging and PG. The tutorial is not a full 3+1 battle. Guaranteed tutorial grants then add **Chin94, Kensou94, and King94**, creating a complete starter team without depending on gacha luck. A subsequent practice encounter teaches reserve entry with a protected, scripted lesson; ordinary matches never script the result.
 
-Every account always has an unrestricted foundation dungeon that the starter roster can enter. Restricted dungeons are optional selections until the account owns enough eligible fighters. Eligibility is checked against all selected slots, including reserve. An unavailable dungeon explains which owned fighters qualify and a guaranteed acquisition path for any needed role. **The first Open Circuit completion grants an unowned-fighter selector. Choosing Mai94 or Athena94 opens Women Exhibition alongside King94.** Choosing another fighter is allowed; guaranteed onboarding and the first-clear selector preserve an accessible progression route; ordinary gacha is not an unowned-character guarantee. A player must never need to win a locked dungeon to acquire its first eligible team.
+Open Circuit allows fighters from across series and provides the broadest entry option. The release cutoff applies to every slot, including reserve. A configuration needs a legal four-fighter enemy roster and at least one eligible owned fighter. The eligible-fighter preview shows availability and ownership before Confirm.
 
 An eligibility rule is an authored predicate over attributes, traits, or named exclusions. The generator cannot invent new account restrictions. The prototype proves both an immediately eligible profile and a stricter profile unlocked by acquiring another role in @tag:dungeons. Difficulty, roster restrictions, and rewards are shown separately; rarity is not a hidden eligibility gate.
 
@@ -279,7 +279,7 @@ An eligibility rule is an authored predicate over attributes, traits, or named e
 | Discovery/tutorial completion already committed | Preserved | Preserved |
 | Unclaimed victory receipt | Claim can be retried idempotently | Cannot be converted from a loss |
 
-Leaving the app suspends presentation and reconnects to the existing server run. It does not reroll a hand, opponent, map, summon, or reward. A committed battle turn resumes from a snapshot/event cursor. A disconnected player follows the timeout rule. A server fault returns a recoverable error and is not recorded as a player defeat.
+The current local dungeon flow resumes the saved route through the Dungeon card. Saved formations, enemy lineups, and receipts persist across the return to Home. Authoritative online reconnect remains a separate roadmap milestone.
 
 ### Session pacing
 
@@ -292,7 +292,7 @@ The desired arc is **prepare → fight → breathe → adapt → next character 
 | --- | --- | --- |
 | Diamonds | Permanent character acquisition currency — Confirmed | Awarded on dungeon completion; server owns wallet and spend ledger |
 | Duplicate crest | Character-specific upgrade material — Proposed | A duplicate adds a crest to that character; it does not create an independently fieldable copy |
-| First-clear fighter selector | Guaranteed roster-breadth milestone — Proposed | First Open Circuit clear grants one unowned pool member of the player's choice; Mai94 or Athena94 opens Women Exhibition |
+| Dungeon victory rewards | Diamonds, Coins, upgrade materials, and possible artifacts | Awarded through per-battle receipts. Series Challenge Boss also awards a Relic Core. |
 | Training credit | Overflow material — Proposed | Duplicates of a completed character convert to generic Collection Token; use is collection catch-up later, not an undefined paid sink |
 | Run boon | Temporary team modifier — Proposed | Chosen during the run; cleared on completion/failure; never modifies permanent content assets |
 | Stage recovery | Automatic recovery after a stage victory — Proposed | Restores a defined portion of run HP and returns fallen fighters for the next battle; cannot revive midbattle |
@@ -576,20 +576,75 @@ Generated base stats are **Starting values**, outside passive bonuses and ordina
 
 The roster's K-01–K-05 implementation updates record resolved owner answers and explicit prototype policies. Five complete runtime kits and Unity assets are now authored and registry-indexed. No summon-banner availability, new character art, final balance tuning or human playtest result is claimed. Bunny applies ordinary Ignite; fractional gauge generation follows Frost Bite's own duration; Kaeya's C1–C4 preserve C0 values and C5 changes Waltz scope.
 
+<!-- @tag:play-modes -->
+## Play and game modes
+
+**Implemented.** Home uses **Play** for every account. Play opens a full-screen mode picker with Dungeon and Tournament. Dungeon enters cassette setup or resumes the current saved route. The card shows when a save or unviewed completion rewards are available. Tournament shows **Coming Soon** with its roster requirement. Back and Escape return from Play to Home. The Dungeon setup header returns to Play.
+
+Both screens use the local `UI/zh-cn` font. The mode picker uses a dark arcade cabinet palette, cream panels, gold focus accents, and simple symbols for stage cards and brackets. Dungeon uses the existing series artwork, a selected tape indicator, and a persistent Confirm area. Reward and lineup previews use the original item icons and fighter portraits without names under the tiles. Selecting an icon opens its details. The layout stacks at narrow widths and lets the shelf and setup scroll independently.
+
+| Action | Visible response | Game state |
+| --- | --- | --- |
+| Open Play | Read the two mode cards and see a saved Dungeon if present | View only |
+| Select a dungeon tape | The inserted tape label, legal filters, format, and previews update | View only |
+| Inspect eligible fighters or rewards | Read ownership, eligibility, reward categories, and item details | View only |
+| Confirm a valid setup | Open the route or Series Dungeon stage cards | Generate and persist one run |
+| Return to Dungeon with a save | Resume the saved route | Reopen the current run |
+
 <!-- @tag:dungeons -->
-## Generated dungeon stages
+## Dungeon
 
-Confirmed forward linear map with reachable alternatives: choose which enemy character team to fight and which to avoid. Each accepted move goes to the next row, skipped nodes cannot be revisited, and enemy snapshots cannot reroll. Reference map supplies connected node/floor presentation. [Detailed route contract](../3_Outputs/Specs/fighting-allstar-economy-route-design.md) specifies every state and recovery edge case.
+**Implemented.** The tape shelf contains Open Circuit, KOF, Tekken, Soul Calibur, and Genshin Impact. Open Circuit is the initial tape. Choosing another tape loads that series and updates the eligible Phase and Sub-Phase options. The chosen release cutoff includes eligible earlier releases. Setup shows the Format, five difficulty levels, recommended team CC, stage information, reward preview, and eligible fighters. CC is an initiative estimate.
 
-Three proposed profiles remain: Open Circuit (any legal roster), Green Accord (at least2 Green across roster), Women Exhibition (at least2 Women). Starter Kyo/Chin qualifies Green; King plus first-clear Mai or Athena selection qualifies Women. Enemy generation uses the same catalog/restrictions and complete validated teams.
+| Format | Route |
+| --- | --- |
+| Series Dungeon | Stage-card map for a selected series. Easy has 3 stages, Normal and Hard have 6, Extreme has 9, and Nightmare has 12. |
+| Route Dungeon | Open Circuit cross-series branch map with Rest and stat boost nodes. |
+| Series Challenge Boss | A single boss with the chosen series restriction and a Relic Core reward. |
 
-Starting one-floor template:9 rows, Start→Battle choice→Battle choice→Rest/Elite→Boon→Battle choice→Rest/Battle→Elite choice→Boss. Most choice rows have2 candidates. Later compose multiple floors; P0 proves one complete selectable floor. Validate reachable boss, offered Rest access, supported effects and deterministic fallback after8 generation attempts.
+Series Dungeon snapshots the account's eligible owned fighters and their progression and equipment on Confirm. The player prepares the formation for each encounter. Most stages offer a Normal card, an Elite card, and a Boon Card. Every third stage offers a Boss and a Boon Card. Winning one encounter advances the stage. Buying a Boon Card spends 60 Fragments and reveals another offer on the same stage. Normal, Elite, and Boss wins award 80, 110, and 125 Fragments respectively.
 
-Run HP persists exactly through victorious battles, including defeated fighters at0. No automatic postbattle healing or revival. Combat healing persists; cards/PG/temporary statuses reset between encounters. Living reserve fills vacancies; fewer survivors means fewer active units/actions. Total wipe ends run without loss of owned characters. Rest proposed choices: heal living allies40%runMaxHP OR revive one defeated fighter at30%, once per Rest node. No external roster swaps during a run.
+The enemy generator uses the selected series, release cutoff, format, and content version to look for eligible META lineups. Normal, Elite, and Boss encounters target measured AI win rates of 50%, 60%, and 70% with a 2.5 percentage point window. A sparse pool can use the closest eligible lineup. When the bucket has no legal lineups, the earlier generation rules supply the team. Difficulty influences enemy progression and selection within the available win-rate band. The route shows the recorded META rate where available.
 
-Entry difficulty0..100% is frozen: enemy ATK/DEF/MaxHP multiplied by1+d/100, reaching2× at100%. Substats/skill coefficients/PG remain unchanged. Proposed completion reward320×(1+d/100) Diamonds; grant only on final victory, once. First-clear/grants are not multiplied. Display exact stats/reward before entry; reward slope/base are starting values.
+Victory pays the stage's currency and materials. Elite currency and materials pay 2× the Normal amount. Normal and Elite victories heal surviving active fighters by 5% of their run max HP, including a reserve who entered battle. Defeated fighters remain unavailable for the run and HP carries forward. In the Series Dungeon, a defeat leaves the stage selected for a retry with surviving fighters from the run roster, or the player can abandon the run. The final boss completes the route.
 
-Run boons remain temporary: proposed Lingering Venom +25%Poison/Bleed/Shock; Restorative Rhythm60%casterATK shield after first cleanse/owner turn; Mirror Sigil15%actual directHP-loss reflect for first enemy root action after ownerTurnStart; Opening Plan+1startPG to the lowest-slot active player fighter only when the player takes their first turn second. Boon nodes/elite victories offer3 distinct unowned compatible choices. No recursive self-trigger. These starting values require tests for meaningful choices and readability.
+<!-- @tag:tournament -->
+## Tournament
+
+**Coming Soon.** Tournament is endgame content for earning Diamonds with a broad, upgraded roster. The nine leagues correspond to the nine release Phases. Each attempt is ten rounds against ten randomly selected opposing lineups. Each round specifies its Phase and Sub-Phase restrictions in advance, and applies them to all four slots on both sides.
+
+The player drafts ten teams of three active fighters and a reserve. A fighter can appear on one team per attempt. The full schedule therefore requires 40 eligible fighters. Each battle uses the player's current inventory and upgrades when it starts. Tournament offers no run boons or free rental fighters. Performance comes from the draft, combat decisions, and ordinary battle RNG.
+
+### Proposed tournament flow
+
+1. Choose a league and view the full round schedule, restrictions, Diamond reward rules, and eligible roster count. Count alone is a preliminary check because the individual round restrictions can compete for the same fighters.
+2. Fill the ten teams in any order. Mark assigned fighters across the entire draft and show the team that holds each assignment. Use the existing fighter-family identity to enforce the one-use rule across variants. Show per-round eligibility errors and the outstanding slots.
+3. Validate all ten teams and fix their fighter assignments at Confirm. Draw legal opponent teams once for the attempt. Persist the draft, round, opponent lineups, results, and reward claims. At battle entry, validate that the assigned fighters still qualify and resolve their current level, constellations, and equipment.
+4. Play the rounds in order. Show the current rule and opponent, then the result and progress. Each round has its own four-fighter team and standard battle initialization. Reopening an attempt restores its current round and opponent.
+
+### Proposed tournament screens
+
+| Screen | Layout and controls |
+| --- | --- |
+| League selection | Show the nine phase leagues in release order. The selected league panel shows its eligible fighter count, round schedule, and Diamond reward rules. The primary action opens the draft or resumes an active attempt. |
+| Team draft | Show a round rail with each phase rule and fill state. The selected round displays three active slots, a reserve slot, and its filtered fighters. Each assigned fighter shows the round that uses them. Confirm shows the number of complete legal teams and points to the first unresolved rule. |
+| Round lobby | Keep the current round, both formations, and the lineup rule visible above the battle action. Show current equipment and CC so players can inspect the live build. |
+| Results | Show completed rounds, outcomes, and Diamonds earned. The primary action advances to the next round or returns to the league screen after the attempt ends. |
+
+Use the Play screen's dark cabinet frame, cream panels, gold focus cues, and `UI/zh-cn` typography. Use the bracket motif for league and round navigation. Enable touch and controller focus on the same actions. For narrow screens, place the round rail above the formation and keep Confirm visible beneath the fighter list.
+
+The reward amounts, repeat limits, and how losses affect rewards or progression require economy decisions before implementation. If equipment can be reused across rounds, the league needs a visible rule for that tradeoff. Resolve these alongside the live inventory behavior before enabling entry.
+
+### Playtest checks
+
+| Focus | Scenario | Pass condition |
+| --- | --- | --- |
+| Clarity | Open Play on a fresh account | A player can identify the available mode, find the inserted tape and setup details, and read Tournament's status. |
+| Response | Swap tapes, change filters, inspect fighters, then Back or Confirm | Each change updates the preview. Back returns without spending. Confirm opens exactly one route. |
+| Motivation | Resume a saved dungeon and inspect Normal, Elite, and Boss choices | Progress and rewards are understandable before committing to a fight. |
+| Fit and feedback | Inspect both desktop and narrow layouts | Labels and focus indicators remain readable, with the cassette slot confirming the selection. |
+| Tournament draft | Try a repeated variant and a roster that qualifies by count but fails a round rule | The draft highlights conflicting slots before the attempt starts. |
+| Tournament persistence | Reopen an attempt and repeat a completed round claim | The same opponent remains assigned and each reward settles once. |
 
 <!-- @tag:ai -->
 ## Tactical AI and measurable intelligence
@@ -626,8 +681,8 @@ Source numerical anchors: hand7; PG5; source rank3 and baseline stats; attribute
 | T-BASE / T-SKILL / T-CONST | Actual source stat/rank3 anchors; generated ranks and C0–C5 outside GDD | Compare action efficiency and C0 counter access; reduce generated progression if it erases counterplay |
 | T-ATTR | Source 5-way cycle±20%; neutral1; Darkness +10% dealt / Light −10% received aura | Paired attribute swaps; report domination before proposing a source-rule change |
 | T-CC | Sum authored Class_Combat; tie recorded random | Matched teams first-side win target45–55%; revise initiative if advantage persists |
-| T-ECON | Confirmed160/1600 pulls;4%featuredSSR/36%SR/60%R;300-pull featured guarantee. Proposed selector milestone,320 base completion Diamonds and1600 one-time onboarding grant | Receipt, rate and boundary tests; measure runs/time per chosen featured; improve deterministic acquisition if restrictions stall |
-| T-RUN / T-RECOVER / T-BOON | Proposed9-row floor with forward choices; persistentHP; Rest40%living heal OR30%single revive; difficulty0..100%; linked route specification | Validate all routes, no automatic heal, partial casualties and once-only Rest; tune rest/reward based on complete-run tests |
+| T-ECON | Dungeon rewards settle per battle. Tournament Diamond amounts and repeat limits are open. | Verify receipt idempotency, then measure Diamonds per completed run and roster investment. |
+| T-RUN / T-RECOVER / T-BOON | See the current Dungeon rules for difficulty, stage counts, encounter targets, recovery, and Fragment costs | Verify saved-run resume, survivor healing, enemy selection, and one-time reward settlement |
 | T-AI | 20 forced-choice fixtures; ≥65% versus baseline over200 paired-side games; beam32; one enemy-turn lookahead; ≤250ms p95 server | Improve legality/heuristics before deeper search; record accepted plan for replay |
 | T-META | 100 paired seeds per matchup; desired soft counter55–65%; avoid all-round team>60% | Confidence intervals plus human playtests; fix universal utility/initiative before blanket stat growth |
 | T-REACTION | Safety128 effects/root action; no recursion | Boundary/cascade fixtures; simplify triggers before raising execution limit |
@@ -682,14 +737,15 @@ Observed by targeted source inspection on 2026-10-01; no Unity play session or b
 No project-owned test suite or project assembly definitions were found in the inspected paths. These statements are not a broad claim that every scene is broken; they establish what source inspection supports. Existing art, card prefabs, and useful visual effects can be adapted after dependencies are inspected. The first architecture milestone measures current behavior before replacing scene wiring.
 
 <!-- @tag:scene-roles -->
-## Canonical future scene roles
+## Play and combat scene roles
 
 | Target scene | Responsibility |
 | --- | --- |
-| **MainMenu** | Authentication state, roster/build inspection, team selection, dungeon map between rooms, summon/result overlays, settings |
-| **Combat** | Arena composition, both formations, card planning HUD, authoritative event playback, reconnect overlay, battle summary |
+| **MainMenu** | Home, Play mode selection, and roster and inventory navigation |
+| **Combat** | Dungeon cassette setup, route and stage-card presentation, saved-run resume |
+| **Battle / series arena** | Encounter presentation, formations, card planning, event playback, and battle results |
 
-These are the two **Confirmed target names**, not existing scene files. Current enabled scenes are `Assets/Scenes/Scene-CharacterLoadOut.unity`, `Scene-CharacterProfile.unity`, `Scene-Gacha.unity`, `Scene-BattleGame.unity`, and `Scene-Test.unity`. Their consolidation is future implementation. Test fixtures may exist outside production scene selection; no additional canonical runtime scene is required for every menu panel or dungeon room.
+The mode picker is a UI Toolkit screen in MainMenu. Combat hosts the existing dungeon entry and route controllers. Choosing an encounter continues through the existing team preparation and battle flow.
 
 <!-- @tag:system-ownership -->
 ## Canonical future system ownership
@@ -794,7 +850,7 @@ The prototype is a complete small version of the loop, not the full collection/l
 | --- | --- | --- |
 | **P0-A — Rules and portability** | A reproducible full 3+1 test battle with four distinct archetypes available on both sides | Headless replay/legality tests, versioned data and early Windows/Android core parity |
 | **P0-B — Playable card battle** | Touch/mouse plan, move, merge, reset, confirm, PG, ultimate, reserve entry; readable 3D playback and a legal baseline AI | MainMenu/Combat wiring, local backend and manual combat checklist |
-| **P0-C — Dungeon and roster loop** | Eight kits, Kyo tutorial, guaranteed allies, three linear dungeon profiles, randomized character teams, four reusable boons, first-clear selector, Diamonds, gacha, C0–C5 | Fresh profile completes dungeon-to-summon-to-revised-team loop; selector unlocks Women Exhibition; loss retains holdings; generation and reward fixtures pass |
+| **P0-C — Dungeon and roster loop** | Play, Dungeon cassette setup, Open Circuit and Series Dungeon routes, battle rewards, summons, and progression | A fresh profile can start a dungeon, resume its route, win rewards, and improve a team |
 | **P0-D — Online authority** | Firebase third-party login, online PvE, reconnect and private-room two-client 3+1 battle on PC/APK | Trusted outcomes, private projections, duplicate-request/settlement tests and restart recovery |
 | **P0-E — AI and delivery acceptance** | Expert search, demonstrated team counterplay, finished prototype UI and tested Windows/APK artifacts | Tactical/fairness fixtures, paired matchup report, measured search/device budgets and owner game-feel review |
 
@@ -802,7 +858,7 @@ Final prototype acceptance requires all phases. Local-only success is a useful m
 
 ### Full-game expansion after the prototype
 
-Expand the roster and arena library after the eight-fighter matchup report demonstrates several viable plans. Add longer stage sequences, stronger character-team challenges, new restrictions, more progression choices, collection catch-up, and cosmetic identity. Evaluate production account operations, content delivery, availability, live balance, matchmaking, and monetization using measured player behavior. The full vision needs a separate production plan, content budget, and service targets.
+Expand the roster and arena library and develop the nine Tournament leagues once there are enough unique, eligible fighters to draft full lineups. Before enabling Tournament, validate that each league's ten restrictions admit distinct four-fighter assignments and settle the Diamond economy. Evaluate further progression, collection catch-up, and cosmetic identity using measured player behavior.
 
 ### Ready for review, not yet implemented
 

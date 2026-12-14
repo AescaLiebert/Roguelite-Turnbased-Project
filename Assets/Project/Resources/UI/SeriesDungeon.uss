@@ -1,6 +1,8 @@
 @import url("../../UI/DungeonRouteMap.uss");
 
 .series-dungeon { background-color: rgb(15, 23, 30); }
+.series-dungeon, .series-dungeon * { -unity-font-definition: resource("UI/zh-cn"); }
+#series-dungeon-root .account-header Label, #series-dungeon-root .account-header Button { -unity-font-definition: resource("UI/zh-cn"); }
 .series-body { padding: 30px 54px 18px; }
 .series-header {
     flex-direction: row;
