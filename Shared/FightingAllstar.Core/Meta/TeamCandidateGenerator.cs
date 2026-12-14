@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using FightingAllstar.Core.Combat.AI;
 using FightingAllstar.Core.Content;
 using FightingAllstar.Core.Run;
 
@@ -10,6 +11,7 @@ namespace FightingAllstar.Core.Meta
     {
         public string[] Slots;
         public string Archetype;
+        public AiPersonality Personality = AiPersonality.Genius;
     }
 
     public sealed class TeamCandidateGenerationConfig
@@ -25,6 +27,10 @@ namespace FightingAllstar.Core.Meta
         public int TopCoresForFourthSlotPlayoff = 4;
         /// <summary>Maximum variants of the exact same 3-active core seeded during initial generation (relaxed only for tiny rosters).</summary>
         public int MaxInitialVariantsPerActiveCore = 2;
+        /// <summary>Maximum fraction of the generated pool any single character may occupy (auto-floored for tiny rosters).</summary>
+        public double MaxPerCharacterPoolRatio = 0.12;
+        /// <summary>When true, reserves balanced quotas across Enemy AI personalities (Reckless, Defensive, Tactical, Genius).</summary>
+        public bool EnforcePersonalityQuotas = true;
         /// <summary>Budget fraction reserved for structured archetypes before synergy-guided coverage fill.</summary>
         public double PowerAndSynergyBudgetRatio = 0.85;
 
@@ -88,6 +94,26 @@ namespace FightingAllstar.Core.Meta
             var usage = new Dictionary<string, int>(StringComparer.Ordinal);
             foreach (var c in cleanEligible) usage[c.Id] = 0;
 
+            var distinctIdentityCount = Math.Max(4, cleanEligible.Select(TeamIdentityRules.Identity).Distinct().Count());
+            var minFeasiblePerChar = (int)Math.Ceiling((4.0 * maxNew) / distinctIdentityCount) + 2;
+            var configuredPerChar = cfg.MaxPerCharacterPoolRatio > 0.0
+                ? Math.Max(2, (int)Math.Ceiling(maxNew * cfg.MaxPerCharacterPoolRatio))
+                : int.MaxValue;
+            var perCharCap = Math.Max(configuredPerChar, minFeasiblePerChar);
+
+            var personalityCounts = new Dictionary<AiPersonality, int>
+            {
+                [AiPersonality.Reckless] = 0,
+                [AiPersonality.Defensive] = 0,
+                [AiPersonality.Tactical] = 0,
+                [AiPersonality.Genius] = 0
+            };
+            var personalityTargetCap = cfg.EnforcePersonalityQuotas
+                ? Math.Max(3, (int)Math.Ceiling(maxNew * 0.30))
+                : int.MaxValue;
+            var enforceCharCap = true;
+            var enforcePersonalityCap = false;
+
             var maxCoreVariants = Math.Max(1, cfg.MaxInitialVariantsPerActiveCore);
 
             bool TryAdd(string[] rawSlots, string archetype, int coreCapOverride = -1)
@@ -96,6 +122,20 @@ namespace FightingAllstar.Core.Meta
                 if (!TeamMetaKeyRules.TryCanonicalizeTeam(rawSlots, out var key, out var norm)) return false;
                 if (!TeamIdentityRules.HasUniqueCharacters(norm.Select(id => byId.TryGetValue(id, out var fighter) ? fighter : null))) return false;
                 if (seenKeys.Contains(key)) return false;
+
+                var personality = ClassifyTeamPersonality(norm, byId);
+
+                if (enforceCharCap && perCharCap < int.MaxValue)
+                {
+                    for (var i = 0; i < norm.Length; i++)
+                    {
+                        if (usage.TryGetValue(norm[i], out var uCount) && uCount >= perCharCap)
+                            return false;
+                    }
+                }
+
+                if (enforcePersonalityCap && cfg.EnforcePersonalityQuotas && personalityCounts[personality] >= personalityTargetCap)
+                    return false;
 
                 var cap = coreCapOverride > 0 ? coreCapOverride : maxCoreVariants;
                 if (cap > 0 && TeamMetaKeyRules.TryBuildActiveCoreKey(norm, out var coreKey))
@@ -107,10 +147,12 @@ namespace FightingAllstar.Core.Meta
 
                 seenKeys.Add(key);
                 foreach (var id in norm) usage[id]++;
+                personalityCounts[personality]++;
                 results.Add(new GeneratedCandidateTeam
                 {
                     Slots = norm,
-                    Archetype = string.IsNullOrWhiteSpace(archetype) ? DefaultLabel(norm, byId) : archetype.Trim()
+                    Archetype = string.IsNullOrWhiteSpace(archetype) ? DefaultLabel(norm, byId, personality) : archetype.Trim(),
+                    Personality = personality
                 });
                 return true;
             }
@@ -158,8 +200,25 @@ namespace FightingAllstar.Core.Meta
                 }
             }
 
-            // 9. Synergy-Guided Diverse Coverage Fill (no blind random soup — picks cohesive underrepresented teams!)
-            FillWithSynergyGuidedDiversity(allProfiles, byId, usage, rand, maxNew, results, TryAdd);
+            // 8b. Enemy AI Personality Quota Seeding (ensures Reckless, Defensive, Tactical, Genius each reach ~25% when roster supports it)
+            if (cfg.EnforcePersonalityQuotas && results.Count < maxNew)
+            {
+                enforcePersonalityCap = true;
+                SeedPersonalityQuotaTeams(allProfiles, byId, usage, personalityCounts, maxNew, perCharCap, rand, TryAdd);
+            }
+
+            // 9. Synergy-Guided Diverse Coverage Fill (respects per-character & personality caps first, relaxes only if tiny roster cannot fill)
+            FillWithSynergyGuidedDiversity(allProfiles, byId, usage, rand, maxNew, perCharCap, results, TryAdd);
+            if (results.Count < maxNew)
+            {
+                enforcePersonalityCap = false;
+                FillWithSynergyGuidedDiversity(allProfiles, byId, usage, rand, maxNew, perCharCap, results, TryAdd);
+            }
+            if (results.Count < maxNew)
+            {
+                enforceCharCap = false;
+                FillWithSynergyGuidedDiversity(allProfiles, byId, usage, rand, maxNew, int.MaxValue, results, TryAdd);
+            }
 
             return results;
         }
@@ -676,6 +735,7 @@ namespace FightingAllstar.Core.Meta
             Dictionary<string, int> usage,
             System.Random rng,
             int maxNew,
+            int perCharCap,
             List<GeneratedCandidateTeam> results,
             Func<string[], string, int, bool> tryAdd)
         {
@@ -691,7 +751,7 @@ namespace FightingAllstar.Core.Meta
             for (var attempt = 0; attempt < maxNew * 10 && results.Count < maxNew; attempt++)
             {
                 var style = archetypes[attempt % archetypes.Length];
-                var picked = BuildSynergyGuidedTeam(allProfiles, usage, style, rng);
+                var picked = BuildSynergyGuidedTeam(allProfiles, usage, style, rng, perCharCap);
                 if (picked == null) break;
                 var prefix = style == TeamPlaystyleArchetype.OtkHighCc ? "OTK"
                     : style == TeamPlaystyleArchetype.StallSustain ? "Stall"
@@ -705,7 +765,7 @@ namespace FightingAllstar.Core.Meta
                 for (var attempt = 0; attempt < maxNew * 6 && results.Count < maxNew; attempt++)
                 {
                     var style = archetypes[attempt % archetypes.Length];
-                    var picked = BuildSynergyGuidedTeam(allProfiles, usage, style, rng);
+                    var picked = BuildSynergyGuidedTeam(allProfiles, usage, style, rng, perCharCap);
                     if (picked == null) break;
                     tryAdd(picked, null, 99);
                 }
@@ -716,11 +776,18 @@ namespace FightingAllstar.Core.Meta
             List<UnitCombatProfile> allProfiles,
             Dictionary<string, int> usage,
             TeamPlaystyleArchetype style,
-            System.Random rng)
+            System.Random rng,
+            int perCharCap = int.MaxValue)
         {
-            var activeCandidates = allProfiles.Where(p => !p.IsReserveOnly).ToList();
+            var eligibleProfiles = perCharCap < int.MaxValue
+                ? allProfiles.Where(p => !usage.TryGetValue(p.Id, out var u) || u < perCharCap).ToList()
+                : allProfiles;
+            if (eligibleProfiles.Select(p => TeamIdentityRules.Identity(p.Definition)).Distinct().Count() < 4)
+                return null;
+
+            var activeCandidates = eligibleProfiles.Where(p => !p.IsReserveOnly).ToList();
             if (activeCandidates.Select(p => TeamIdentityRules.Identity(p.Definition)).Distinct().Count() < 3)
-                activeCandidates = allProfiles;
+                activeCandidates = eligibleProfiles;
 
             // Pick an anchor biased toward playstyle strength & lower usage (so viable overlooked units get tested!)
             var anchor = activeCandidates
@@ -760,8 +827,8 @@ namespace FightingAllstar.Core.Meta
                 chosenFamilies.Add(TeamIdentityRules.Identity(next.Definition));
             }
 
-            // Pick 4th slot from top 3 synergy-compatible reserves (weighted lightly by usage/randomness)
-            var topSubs = RankBestReservesForCore(chosen, allProfiles, style, 4);
+            // Pick 4th slot from top synergy-compatible reserves under perCharCap
+            var topSubs = RankBestReservesForCore(chosen, eligibleProfiles, style, 4);
             if (topSubs.Count == 0) return null;
             var sub = topSubs
                 .Select((p, idx) =>
@@ -977,15 +1044,219 @@ namespace FightingAllstar.Core.Meta
                 if (!TeamMetaKeyRules.TryCanonicalizeTeam(slots, out var key, out var norm)) continue;
                 if (existingTeamKeys != null && existingTeamKeys.Contains(key)) continue;
 
+                var personality = ClassifyTeamPersonality(norm, byId);
                 results.Add(new GeneratedCandidateTeam
                 {
                     Slots = norm,
-                    Archetype = DefaultLabel(norm, byId)
+                    Archetype = DefaultLabel(norm, byId, personality),
+                    Personality = personality
                 });
             }
 
             return results;
         }
+
+        /// <summary>
+        /// Classifies a 4-fighter team's active trio into its Enemy AI personality archetype
+        /// via AiPersonalityProfile.ClassifyDefinitions (Reckless, Defensive, Tactical, Genius).
+        /// </summary>
+        public static AiPersonality ClassifyTeamPersonality(
+            IReadOnlyList<string> slots,
+            IReadOnlyDictionary<string, CharacterDefinition> byId)
+        {
+            if (slots == null || slots.Count == 0 || byId == null)
+                return AiPersonality.Genius;
+
+            var activeDefs = new List<CharacterDefinition>(3);
+            var limit = Math.Min(3, slots.Count);
+            for (var i = 0; i < limit; i++)
+            {
+                var id = slots[i];
+                if (!string.IsNullOrEmpty(id) && byId.TryGetValue(id, out var def) && def != null)
+                    activeDefs.Add(def);
+            }
+            return AiPersonalityProfile.ClassifyDefinitions(activeDefs);
+        }
+
+        /// <summary>
+        /// Orchestrates a new candidate team of the requested Enemy AI personality by combining
+        /// learned high-lift pairs from PairSynergyMatrix with kit-aware 3rd-active &amp; 4th-reserve
+        /// selection, strictly respecting per-character and per-active-core pool caps.
+        /// </summary>
+        public static GeneratedCandidateTeam BuildPairSynergyChallenger(
+            IReadOnlyList<CharacterDefinition> eligible,
+            PairSynergyMatrix pairMatrix,
+            AiPersonality targetPersonality,
+            ISet<string> existingTeamKeys,
+            IReadOnlyDictionary<string, int> poolCharCounts,
+            int maxPerChar,
+            IReadOnlyDictionary<string, int> poolCoreCounts,
+            int maxPerActiveCore,
+            BattleModeMask passiveMode,
+            System.Random rng)
+        {
+            if (eligible == null || eligible.Count < 4) return null;
+            var rand = rng ?? new System.Random();
+
+            var byId = new Dictionary<string, CharacterDefinition>(StringComparer.Ordinal);
+            var cleanEligible = new List<CharacterDefinition>(eligible.Count);
+            foreach (var c in eligible)
+            {
+                if (c != null && !string.IsNullOrWhiteSpace(c.Id) && !byId.ContainsKey(c.Id))
+                {
+                    byId.Add(c.Id, c);
+                    cleanEligible.Add(c);
+                }
+            }
+
+            bool UnderCharCap(string id) =>
+                maxPerChar <= 0 || poolCharCounts == null || !poolCharCounts.TryGetValue(id, out var cnt) || cnt < maxPerChar;
+
+            var availableIds = new HashSet<string>(
+                cleanEligible.Where(c => UnderCharCap(c.Id)).Select(c => c.Id),
+                StringComparer.Ordinal);
+            if (availableIds.Count < 4) return null;
+
+            var mode = passiveMode == 0 ? BattleModeMask.All : passiveMode;
+            var profiles = UnitCombatProfile.AnalyzeRoster(cleanEligible, mode);
+            var availProfiles = cleanEligible.Where(c => availableIds.Contains(c.Id)).Select(c => profiles[c.Id]).ToList();
+            var style = MapPersonalityToPlaystyle(targetPersonality);
+
+            var topPairs = pairMatrix != null
+                ? pairMatrix.GetTopSynergyPairs(availableIds, maxCount: 24, minMatches: 3)
+                : new List<LearnedSynergyPair>();
+
+            // Shuffle lightly among top learned pairs so evolution explores diverse combos instead of 1 pair forever
+            var candidatePairs = topPairs
+                .Where(p => p.Lift > -0.02 && !profiles[p.FirstId].IsReserveOnly && !profiles[p.SecondId].IsReserveOnly)
+                .OrderByDescending(p => p.Lift + (rand.NextDouble() * 0.04))
+                .Take(10)
+                .ToList();
+
+            foreach (var pair in candidatePairs)
+            {
+                var pA = profiles[pair.FirstId];
+                var pB = profiles[pair.SecondId];
+                if (TeamIdentityRules.Identity(pA.Definition) == TeamIdentityRules.Identity(pB.Definition)) continue;
+
+                var usedFamilies = new HashSet<(bool, string)>
+                {
+                    TeamIdentityRules.Identity(pA.Definition),
+                    TeamIdentityRules.Identity(pB.Definition)
+                };
+
+                var thirdCandidates = availProfiles
+                    .Where(p => !p.IsReserveOnly && !usedFamilies.Contains(TeamIdentityRules.Identity(p.Definition)))
+                    .Select(p =>
+                    {
+                        var kitSyn = ScorePairSynergy(pA, p, style) + ScorePairSynergy(pB, p, style);
+                        var lift = pairMatrix != null
+                            ? (pairMatrix.GetPairLift(pA.Id, p.Id) + pairMatrix.GetPairLift(pB.Id, p.Id)) * 300.0
+                            : 0.0;
+                        return (Profile: p, Score: kitSyn + lift + rand.NextDouble() * 25.0);
+                    })
+                    .OrderByDescending(x => x.Score)
+                    .Take(8)
+                    .ToList();
+
+                foreach (var third in thirdCandidates)
+                {
+                    var active3 = new[] { pA, pB, third.Profile };
+                    var activeDefs = new[] { pA.Definition, pB.Definition, third.Profile.Definition };
+                    if (AiPersonalityProfile.ClassifyDefinitions(activeDefs) != targetPersonality)
+                        continue;
+
+                    var activeIds = new[] { pA.Id, pB.Id, third.Profile.Id };
+                    if (maxPerActiveCore > 0 && poolCoreCounts != null &&
+                        TeamMetaKeyRules.TryBuildActiveCoreKey(activeIds, out var coreKey) &&
+                        poolCoreCounts.TryGetValue(coreKey, out var coreCnt) && coreCnt >= maxPerActiveCore)
+                        continue;
+
+                    var bestSubs = RankBestReservesForCore(active3, availProfiles, style, 4);
+                    foreach (var sub in bestSubs)
+                    {
+                        var slots = new[] { pA.Id, pB.Id, third.Profile.Id, sub.Id };
+                        if (!TeamMetaKeyRules.TryCanonicalizeTeam(slots, out var key, out var norm)) continue;
+                        if (existingTeamKeys != null && existingTeamKeys.Contains(key)) continue;
+
+                        return new GeneratedCandidateTeam
+                        {
+                            Slots = norm,
+                            Archetype = targetPersonality + " · " + ShortName(pA.Definition.DisplayName) + " / " + ShortName(pB.Definition.DisplayName),
+                            Personality = targetPersonality
+                        };
+                    }
+                }
+            }
+
+            // Fallback when pair matrix is still cold: build a fresh kit-aware team matching targetPersonality under caps
+            var usageMap = new Dictionary<string, int>(StringComparer.Ordinal);
+            foreach (var p in availProfiles)
+                usageMap[p.Id] = poolCharCounts != null && poolCharCounts.TryGetValue(p.Id, out var c) ? c : 0;
+
+            for (var attempt = 0; attempt < 24; attempt++)
+            {
+                var picked = BuildSynergyGuidedTeam(availProfiles, usageMap, style, rand);
+                if (picked == null) break;
+                if (ClassifyTeamPersonality(picked, byId) != targetPersonality) continue;
+                if (!TeamMetaKeyRules.TryCanonicalizeTeam(picked, out var key, out var norm)) continue;
+                if (existingTeamKeys != null && existingTeamKeys.Contains(key)) continue;
+                if (maxPerActiveCore > 0 && poolCoreCounts != null &&
+                    TeamMetaKeyRules.TryBuildActiveCoreKey(norm, out var coreKey) &&
+                    poolCoreCounts.TryGetValue(coreKey, out var coreCnt) && coreCnt >= maxPerActiveCore)
+                    continue;
+
+                return new GeneratedCandidateTeam
+                {
+                    Slots = norm,
+                    Archetype = DefaultLabel(norm, byId, targetPersonality),
+                    Personality = targetPersonality
+                };
+            }
+
+            return null;
+        }
+
+        private static void SeedPersonalityQuotaTeams(
+            List<UnitCombatProfile> allProfiles,
+            Dictionary<string, CharacterDefinition> byId,
+            Dictionary<string, int> usage,
+            Dictionary<AiPersonality, int> personalityCounts,
+            int maxNew,
+            int perCharCap,
+            System.Random rng,
+            Func<string[], string, int, bool> tryAdd)
+        {
+            var targetPerPersonality = Math.Max(2, maxNew / 4);
+            var personalities = new[]
+            {
+                AiPersonality.Reckless,
+                AiPersonality.Defensive,
+                AiPersonality.Tactical,
+                AiPersonality.Genius
+            };
+
+            foreach (var target in personalities)
+            {
+                var style = MapPersonalityToPlaystyle(target);
+                var attempts = 0;
+                while (personalityCounts[target] < targetPerPersonality && attempts++ < maxNew * 3)
+                {
+                    var picked = BuildSynergyGuidedTeam(allProfiles, usage, style, rng, perCharCap);
+                    if (picked == null) break;
+                    if (ClassifyTeamPersonality(picked, byId) != target) continue;
+                    tryAdd(picked, DefaultLabel(picked, byId, target), -1);
+                }
+            }
+        }
+
+        private static TeamPlaystyleArchetype MapPersonalityToPlaystyle(AiPersonality personality) => personality switch
+        {
+            AiPersonality.Reckless => TeamPlaystyleArchetype.OtkHighCc,
+            AiPersonality.Defensive => TeamPlaystyleArchetype.StallSustain,
+            AiPersonality.Tactical => TeamPlaystyleArchetype.DotReaction,
+            _ => TeamPlaystyleArchetype.Balanced
+        };
 
         /// <summary>
         /// Mutates one slot of a high-performing team with a synergy-compatible fighter (evaluated against
@@ -1054,10 +1325,12 @@ namespace FightingAllstar.Core.Meta
             if (existingTeamKeys != null && existingTeamKeys.Contains(key))
                 return null;
 
+            var mutPersonality = ClassifyTeamPersonality(norm, byId);
             return new GeneratedCandidateTeam
             {
                 Slots = norm,
-                Archetype = DefaultLabel(norm, byId)
+                Archetype = DefaultLabel(norm, byId, mutPersonality),
+                Personality = mutPersonality
             };
         }
 
@@ -1180,12 +1453,12 @@ namespace FightingAllstar.Core.Meta
             return clean.Length > 0 ? char.ToUpperInvariant(clean[0]) + clean.Substring(1) : "Reaction";
         }
 
-        private static string DefaultLabel(string[] slots, Dictionary<string, CharacterDefinition> byId)
+        private static string DefaultLabel(string[] slots, Dictionary<string, CharacterDefinition> byId, AiPersonality personality = AiPersonality.Genius)
         {
-            if (slots == null || slots.Length < 2) return "META Formation";
+            if (slots == null || slots.Length < 2) return personality + " Formation";
             var n0 = byId.TryGetValue(slots[0], out var c0) ? ShortName(c0.DisplayName) : slots[0];
             var n1 = byId.TryGetValue(slots[1], out var c1) ? ShortName(c1.DisplayName) : slots[1];
-            return n0 + " · " + n1 + " Core";
+            return personality + " · " + n0 + " / " + n1;
         }
 
         private static string ShortName(string displayName)

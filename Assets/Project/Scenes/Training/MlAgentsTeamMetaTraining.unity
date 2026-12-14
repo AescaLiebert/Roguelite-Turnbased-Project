@@ -3622,7 +3622,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FightingAllstar.Runtime.MlAgents.MlAgentsTrainingCoordinator
   seriesFilter: 0
   mainPhase: 1
-  subPhase: 4
+  subPhase: 1
   dungeonMode: 0
   contentVersion: 
   manualTeamRegistry: {fileID: 0}
@@ -3636,7 +3636,7 @@ MonoBehaviour:
   fourthSlotPlayoffRatio: 0.25
   enablePoolEvolution: 1
   evolveEveryNEpisodes: 150
-  evalEpoch: selfplay-v2
+  evalEpoch: selfplay-v3
   resetStatsOnEpochMismatch: 1
   inheritPreviousPhaseChampions: 1
   previousPhaseTopK: 24

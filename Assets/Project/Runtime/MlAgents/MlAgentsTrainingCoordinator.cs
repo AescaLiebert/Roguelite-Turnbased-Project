@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using FightingAllstar.Contracts.Meta;
 using FightingAllstar.Core.Combat;
+using FightingAllstar.Core.Combat.AI;
 using FightingAllstar.Core.Content;
 using FightingAllstar.Core.Meta;
 using FightingAllstar.Core.Meta.Rl;
@@ -72,9 +73,17 @@ namespace FightingAllstar.Runtime.MlAgents
         [SerializeField, Range(0f, 0.9f)] private float swissMatchmakingRatio = 0.55f;
         [Tooltip("Fraction of matches pitting sibling teams with the SAME 3-active core against each other to isolate the true strongest 4th slot.")]
         [SerializeField, Range(0f, 0.5f)] private float fourthSlotPlayoffRatio = 0.25f;
-        [Tooltip("Periodically expands top 3-active cores with optimal 4th-slot Reserve specialists and mutates top teams, retiring weak non-manual filler.")]
+        [Tooltip("Periodically evolves top cores per Enemy AI personality using learned pair synergy, retiring weak same-personality non-manual filler under strict diversity caps.")]
         [SerializeField] private bool enablePoolEvolution = true;
         [SerializeField, Range(50, 1000)] private int evolveEveryNEpisodes = 150;
+        [Tooltip("Maximum fraction of the training pool any single character may occupy (~12% => ~18/150; auto-floored for tiny rosters).")]
+        [SerializeField, Range(0.05f, 0.5f)] private float maxCharacterPoolShare = 0.12f;
+        [Tooltip("Maximum variants of any identical 3-active core allowed in the training pool during seeding and evolution.")]
+        [SerializeField, Range(1, 5)] private int maxActiveCoreVariantsInPool = 2;
+        [Tooltip("Minimum share of the pool preserved per Enemy AI personality (Reckless, Defensive, Tactical, Genius) during evolution.")]
+        [SerializeField, Range(0.05f, 0.25f)] private float minPersonalityQuotaShare = 0.20f;
+        [Tooltip("Maximum new challengers added per evolution cycle to keep pool churn low.")]
+        [SerializeField, Range(1, 4)] private int maxEvolutionAdditionsPerStep = 2;
 
         [Header("Evaluation Epoch & Leak Guard")]
         [Tooltip("Bump this whenever battle rules, rewards, or arena setup change so stale pre-change W/L stats cannot leak into the tierlist.")]
@@ -106,6 +115,7 @@ namespace FightingAllstar.Runtime.MlAgents
             public string ActiveCoreKey;
             public string[] Slots;
             public string Archetype;
+            public AiPersonality Personality;
             public int Wins;
             public int Losses;
             public int Draws;
@@ -129,12 +139,14 @@ namespace FightingAllstar.Runtime.MlAgents
         private Dictionary<string, TeamStats> _teamsByKey;
         private List<TeamStats> _actorTeams;
         private List<TeamStats> _opponentGauntlet;
+        private readonly PairSynergyMatrix _pairSynergy = new PairSynergyMatrix();
         private System.Random _rng;
         private int _nextActorCursor;
         private int _gauntletRound;
         private bool _gauntletCompleted;
         private int _episodesCompleted;
         private bool _initialized;
+        private string _metaOutputDirOverride;
 
         public string BucketKey => _bucketKey;
         public int EpisodesCompleted => _episodesCompleted;
@@ -151,6 +163,7 @@ namespace FightingAllstar.Runtime.MlAgents
 
         private void Awake()
         {
+            Application.runInBackground = true;
             EnsureInitialized();
         }
 
@@ -160,10 +173,17 @@ namespace FightingAllstar.Runtime.MlAgents
                 ExportCurrentSnapshot();
         }
 
+        private void OnApplicationQuit()
+        {
+            if (exportOnDisable && _initialized && _episodesCompleted > 0)
+                ExportCurrentSnapshot();
+        }
+
         public void EnsureInitialized()
         {
             if (_initialized) return;
             _initialized = true;
+            ApplyRuntimeOverrides();
             _rng = new System.Random(unchecked(Environment.TickCount ^ Guid.NewGuid().GetHashCode()));
 
             if (manualTeamRegistry == null)
@@ -356,6 +376,11 @@ namespace FightingAllstar.Runtime.MlAgents
                 actor.Elo += 24.0 * (scoreActor - expectedActor);
                 if (!actorOnly)
                     opponent.Elo += 24.0 * ((1.0 - scoreActor) - (1.0 - expectedActor));
+
+                // Feed empirical outcome into the learned pair-synergy matrix
+                _pairSynergy.RecordTeamMatch(actor.Slots, scoreActor);
+                if (!actorOnly)
+                    _pairSynergy.RecordTeamMatch(opponent.Slots, 1.0 - scoreActor);
             }
 
             _episodesCompleted++;
@@ -413,7 +438,7 @@ namespace FightingAllstar.Runtime.MlAgents
                 Results = evals
             };
 
-            var dir = Path.Combine(Application.streamingAssetsPath, "MetaTierlists");
+            var dir = GetMetaTierlistsDirectory();
             if (!Directory.Exists(dir)) Directory.CreateDirectory(dir);
             var safe = TeamMetaKeyRules.ToSafeFileName(_bucketKey);
             var snapPath = Path.Combine(dir, safe + ".json");
@@ -450,7 +475,7 @@ namespace FightingAllstar.Runtime.MlAgents
             var ver = string.IsNullOrWhiteSpace(contentVersion) ? "scriptable-object-cards-v1" : contentVersion;
             var key = TeamMetaKeyRules.BuildBucketKey(profile, ver);
             var safe = TeamMetaKeyRules.ToSafeFileName(key);
-            var dir = Path.Combine(Application.streamingAssetsPath, "MetaTierlists");
+            var dir = GetMetaTierlistsDirectory();
             var snapPath = Path.Combine(dir, safe + ".json");
             var evalPath = Path.Combine(dir, safe + ".ai_eval.json");
 
@@ -522,75 +547,184 @@ namespace FightingAllstar.Runtime.MlAgents
             return pool[_rng.Next(pool.Count)];
         }
 
+        private int ComputeEffectivePoolCharCap(int poolCap)
+        {
+            var distinctIds = _eligibleRoster != null
+                ? Math.Max(4, _eligibleRoster.Select(TeamIdentityRules.Identity).Distinct().Count())
+                : 4;
+            var configured = Math.Max(2, (int)Math.Ceiling(poolCap * Math.Max(0.05f, maxCharacterPoolShare)));
+            var minFeasible = (int)Math.Ceiling((4.0 * poolCap) / distinctIds) + 2;
+            return Math.Max(configured, minFeasible);
+        }
+
+        private void BuildPoolUsageMaps(
+            out Dictionary<string, int> charCounts,
+            out Dictionary<string, int> coreCounts,
+            out Dictionary<AiPersonality, int> personalityCounts)
+        {
+            charCounts = new Dictionary<string, int>(StringComparer.Ordinal);
+            coreCounts = new Dictionary<string, int>(StringComparer.Ordinal);
+            personalityCounts = new Dictionary<AiPersonality, int>
+            {
+                [AiPersonality.Reckless] = 0,
+                [AiPersonality.Defensive] = 0,
+                [AiPersonality.Tactical] = 0,
+                [AiPersonality.Genius] = 0
+            };
+
+            if (_allTeams == null) return;
+            foreach (var t in _allTeams)
+            {
+                if (t?.Slots == null) continue;
+                foreach (var id in t.Slots)
+                {
+                    if (!string.IsNullOrEmpty(id))
+                        charCounts[id] = charCounts.TryGetValue(id, out var c) ? c + 1 : 1;
+                }
+                if (!string.IsNullOrEmpty(t.ActiveCoreKey))
+                    coreCounts[t.ActiveCoreKey] = coreCounts.TryGetValue(t.ActiveCoreKey, out var cc) ? cc + 1 : 1;
+                personalityCounts[t.Personality] = personalityCounts.TryGetValue(t.Personality, out var pc) ? pc + 1 : 1;
+            }
+        }
+
+        private static bool PassesPoolDiversityCaps(
+            string[] slots,
+            Dictionary<string, int> charCounts,
+            int maxPerChar,
+            Dictionary<string, int> coreCounts,
+            int maxPerCore)
+        {
+            if (slots == null || slots.Length != 4) return false;
+            if (maxPerChar > 0 && charCounts != null)
+            {
+                for (var i = 0; i < 4; i++)
+                {
+                    if (charCounts.TryGetValue(slots[i], out var c) && c >= maxPerChar)
+                        return false;
+                }
+            }
+            if (maxPerCore > 0 && coreCounts != null &&
+                TeamMetaKeyRules.TryBuildActiveCoreKey(slots, out var coreKey) &&
+                coreCounts.TryGetValue(coreKey, out var cc) && cc >= maxPerCore)
+            {
+                return false;
+            }
+            return true;
+        }
+
         private void EvolveCandidatePool()
         {
             if (_eligibleRoster == null || _eligibleRoster.Count < 4 || _allTeams == null || _allTeams.Count < 4)
                 return;
 
-            var ranked = _allTeams
-                .Where(t => t.TotalMatches >= 6)
-                .OrderByDescending(t => t.Elo)
-                .ToList();
-            if (ranked.Count < 4) return;
-
-            var existingKeys = new HashSet<string>(_teamsByKey.Keys, StringComparer.Ordinal);
-            var additions = new List<GeneratedCandidateTeam>();
-
-            // 1. Expand Top 5 unique 3-active cores with their strongest Reserve specialists
-            var seenCores = new HashSet<string>(StringComparer.Ordinal);
-            foreach (var top in ranked)
-            {
-                if (seenCores.Count >= 5) break;
-                if (string.IsNullOrEmpty(top.ActiveCoreKey) || !seenCores.Add(top.ActiveCoreKey)) continue;
-                var variants = TeamCandidateGenerator.GenerateFourthSlotPlayoffVariants(
-                    top.Slots, _eligibleRoster, existingKeys, maxVariants: 2, passiveMode: passiveMode);
-                foreach (var v in variants)
-                {
-                    if (TeamMetaKeyRules.TryCanonicalizeTeam(v.Slots, out var k, out _) && existingKeys.Add(k))
-                        additions.Add(v);
-                }
-            }
-
-            // 2. Mutate 1 slot on top 3 distinct-core performers to discover upgraded meta combinations
-            var mutatedCores = new HashSet<string>(StringComparer.Ordinal);
-            var mutationCount = 0;
-            foreach (var top in ranked)
-            {
-                if (mutationCount >= 3) break;
-                if (!string.IsNullOrEmpty(top.ActiveCoreKey) && !mutatedCores.Add(top.ActiveCoreKey)) continue;
-                var mutated = TeamCandidateGenerator.TryMutateTeam(top.Slots, _eligibleRoster, existingKeys, _rng, passiveMode);
-                if (mutated != null && TeamMetaKeyRules.TryCanonicalizeTeam(mutated.Slots, out var k, out _) && existingKeys.Add(k))
-                {
-                    additions.Add(mutated);
-                    mutationCount++;
-                }
-            }
-
-            if (additions.Count == 0) return;
-
             var cap = Math.Max(4, maxCandidateTeams);
-            var addedCount = 0;
-            foreach (var cand in additions.Take(4))
+            var effectiveCharCap = ComputeEffectivePoolCharCap(cap);
+            var coreCap = Math.Max(1, maxActiveCoreVariantsInPool);
+            var maxAdditions = Math.Max(1, maxEvolutionAdditionsPerStep);
+
+            BuildPoolUsageMaps(out var charCounts, out var coreCounts, out var personalityCounts);
+            var existingKeys = new HashSet<string>(_teamsByKey.Keys, StringComparer.Ordinal);
+
+            // Cycle through Enemy AI personalities so each archetype evolves fairly and keeps its quota
+            var personalities = new[]
             {
+                AiPersonality.Reckless,
+                AiPersonality.Defensive,
+                AiPersonality.Tactical,
+                AiPersonality.Genius
+            };
+            var startOffset = (_episodesCompleted / Math.Max(1, evolveEveryNEpisodes)) % personalities.Length;
+            var addedCount = 0;
+
+            for (var pIdx = 0; pIdx < personalities.Length && addedCount < maxAdditions; pIdx++)
+            {
+                var targetPersonality = personalities[(startOffset + pIdx) % personalities.Length];
+                var samePersonalityPool = _allTeams.Where(t => t.Personality == targetPersonality).ToList();
+                if (samePersonalityPool.Count < 2) continue;
+
+                // Same-personality replacement: only retire a weak non-manual team of the SAME personality
+                TeamStats weakest = null;
                 if (_allTeams.Count >= cap)
                 {
-                    // Retire lowest-Elo non-manual team with sufficient evaluation matches
-                    var weakest = _allTeams
+                    weakest = samePersonalityPool
                         .Where(t => !t.IsManualActor && t.TotalMatches >= 12)
                         .OrderBy(t => t.Elo)
                         .ThenBy(t => (double)t.Wins / Math.Max(1, t.TotalMatches))
                         .FirstOrDefault();
-                    if (weakest == null) break;
+                    if (weakest == null) continue;
+                }
 
+                // Temporarily subtract weakest's usage when checking whether replacement fits caps
+                if (weakest != null)
+                {
+                    foreach (var id in weakest.Slots)
+                        if (charCounts.ContainsKey(id)) charCounts[id]--;
+                    if (!string.IsNullOrEmpty(weakest.ActiveCoreKey) && coreCounts.ContainsKey(weakest.ActiveCoreKey))
+                        coreCounts[weakest.ActiveCoreKey]--;
+                }
+
+                GeneratedCandidateTeam chosen = null;
+
+                // 1. Primary: orchestrate a high-lift learned-pair challenger of targetPersonality under caps
+                chosen = TeamCandidateGenerator.BuildPairSynergyChallenger(
+                    _eligibleRoster, _pairSynergy, targetPersonality, existingKeys,
+                    charCounts, effectiveCharCap, coreCounts, coreCap, passiveMode, _rng);
+
+                // 2. Fallback: 4th-slot Reserve optimization on Top 3 cores of targetPersonality under caps
+                if (chosen == null)
+                {
+                    var topSameCores = samePersonalityPool
+                        .Where(t => t.TotalMatches >= 6)
+                        .OrderByDescending(t => t.Elo)
+                        .ToList();
+                    var seenCores = new HashSet<string>(StringComparer.Ordinal);
+                    foreach (var top in topSameCores)
+                    {
+                        if (seenCores.Count >= 3 || chosen != null) break;
+                        if (string.IsNullOrEmpty(top.ActiveCoreKey) || !seenCores.Add(top.ActiveCoreKey)) continue;
+                        if (coreCounts.TryGetValue(top.ActiveCoreKey, out var cc) && cc >= coreCap) continue;
+
+                        var variants = TeamCandidateGenerator.GenerateFourthSlotPlayoffVariants(
+                            top.Slots, _eligibleRoster, existingKeys, maxVariants: 2, passiveMode: passiveMode);
+                        foreach (var v in variants)
+                        {
+                            if (v.Personality != targetPersonality) continue;
+                            if (!PassesPoolDiversityCaps(v.Slots, charCounts, effectiveCharCap, coreCounts, coreCap)) continue;
+                            chosen = v;
+                            break;
+                        }
+                    }
+                }
+
+                if (chosen == null || !TeamMetaKeyRules.TryCanonicalizeTeam(chosen.Slots, out var chosenKey, out _))
+                {
+                    // Restore weakest's counts if no valid replacement was found
+                    if (weakest != null)
+                    {
+                        foreach (var id in weakest.Slots)
+                            charCounts[id] = charCounts.TryGetValue(id, out var c) ? c + 1 : 1;
+                        if (!string.IsNullOrEmpty(weakest.ActiveCoreKey))
+                            coreCounts[weakest.ActiveCoreKey] = coreCounts.TryGetValue(weakest.ActiveCoreKey, out var cc) ? cc + 1 : 1;
+                    }
+                    continue;
+                }
+
+                if (weakest != null)
+                {
                     _allTeams.Remove(weakest);
                     _teamsByKey.Remove(weakest.TeamKey);
                     _actorTeams.Remove(weakest);
                     _opponentGauntlet.Remove(weakest);
                 }
 
-                var created = RegisterTeamInternal(cand.Slots, cand.Archetype, isManual: false);
+                existingKeys.Add(chosenKey);
+                var created = RegisterTeamInternal(chosen.Slots, chosen.Archetype, isManual: false);
                 if (created != null)
                 {
+                    foreach (var id in created.Slots)
+                        charCounts[id] = charCounts.TryGetValue(id, out var c) ? c + 1 : 1;
+                    if (!string.IsNullOrEmpty(created.ActiveCoreKey))
+                        coreCounts[created.ActiveCoreKey] = coreCounts.TryGetValue(created.ActiveCoreKey, out var cc) ? cc + 1 : 1;
                     if (!_actorTeams.Contains(created)) _actorTeams.Add(created);
                     if (!_opponentGauntlet.Contains(created)) _opponentGauntlet.Add(created);
                     addedCount++;
@@ -599,7 +733,7 @@ namespace FightingAllstar.Runtime.MlAgents
 
             if (addedCount > 0)
                 Debug.Log("[ML-Agents] Evolution step (@" + _episodesCompleted + " ep): added " + addedCount +
-                    " new top-core 4th-slot / mutated challenger(s) (pool=" + _allTeams.Count + ").");
+                    " diversity-capped challenger(s) (pool=" + _allTeams.Count + ", pairsTracked=" + _pairSynergy.TrackedPairCount + ").");
         }
 
         private void BuildPools(List<CharacterDefinition> eligible)
@@ -608,6 +742,7 @@ namespace FightingAllstar.Runtime.MlAgents
             _teamsByKey = new Dictionary<string, TeamStats>(StringComparer.Ordinal);
             _actorTeams = new List<TeamStats>();
             _opponentGauntlet = new List<TeamStats>();
+            _pairSynergy.Clear();
             _gauntletCompleted = false;
             _gauntletRound = 0;
             _nextActorCursor = 0;
@@ -687,14 +822,24 @@ namespace FightingAllstar.Runtime.MlAgents
                     {
                         var softCarried = TeamMetaRankingEngine.CreateSoftResetCarryover(
                             prevBatch, _bucketKey, previousPhaseTopK, carryoverEloRetention, carryoverMaxSeedMatches);
+                        var targetCapForCarry = Math.Max(4, maxCandidateTeams);
+                        var carryCharCap = Math.Max(2, ComputeEffectivePoolCharCap(targetCapForCarry) / 2);
+                        var carryCoreCap = Math.Max(1, maxActiveCoreVariantsInPool);
+                        BuildPoolUsageMaps(out var carryChars, out var carryCores, out _);
                         var seededCount = 0;
                         foreach (var rec in softCarried)
                         {
+                            if (!PassesPoolDiversityCaps(rec.Slots, carryChars, carryCharCap, carryCores, carryCoreCap))
+                                continue;
                             var team = RegisterTeamInternal(rec.Slots, rec.DisplayArchetype, isManual: rec.IsManualTeam,
                                 rec.Wins, rec.Losses, rec.Draws, rec.EloRating);
                             if (team != null)
                             {
                                 seededCount++;
+                                foreach (var id in team.Slots)
+                                    carryChars[id] = carryChars.TryGetValue(id, out var c) ? c + 1 : 1;
+                                if (!string.IsNullOrEmpty(team.ActiveCoreKey))
+                                    carryCores[team.ActiveCoreKey] = carryCores.TryGetValue(team.ActiveCoreKey, out var cc) ? cc + 1 : 1;
                                 if (!_opponentGauntlet.Contains(team)) _opponentGauntlet.Add(team);
                             }
                         }
@@ -712,6 +857,9 @@ namespace FightingAllstar.Runtime.MlAgents
                 var genCfg = TeamCandidateGenerationConfig.Default;
                 genCfg.MaxTeams = targetPoolSize - _allTeams.Count;
                 genCfg.PassiveMode = passiveMode;
+                genCfg.MaxInitialVariantsPerActiveCore = Math.Max(1, maxActiveCoreVariantsInPool);
+                genCfg.MaxPerCharacterPoolRatio = Math.Max(0.05, maxCharacterPoolShare);
+                genCfg.EnforcePersonalityQuotas = true;
                 var generated = TeamCandidateGenerator.GenerateCandidates(
                     eligible, _profile, new HashSet<string>(_teamsByKey.Keys, StringComparer.Ordinal), genCfg, _rng);
 
@@ -783,18 +931,22 @@ namespace FightingAllstar.Runtime.MlAgents
                 return existing;
             }
 
+            var personality = TeamCandidateGenerator.ClassifyTeamPersonality(norm, _byId);
             var label = !string.IsNullOrWhiteSpace(customArchetype)
                 ? customArchetype.Trim()
-                : ShortName(_byId[norm[0]].DisplayName) + " · " + ShortName(_byId[norm[1]].DisplayName) + " Core";
+                : personality + " · " + ShortName(_byId[norm[0]].DisplayName) + " / " + ShortName(_byId[norm[1]].DisplayName);
             var created = new TeamStats
             {
                 TeamKey = key,
                 ActiveCoreKey = activeCoreKey,
                 Slots = norm,
                 Archetype = label,
+                Personality = personality,
                 IsManualActor = isManual
             };
             HydrateStats(created, initWins, initLosses, initDraws, initElo, initAvgHpBp, initAvgWinTurnsX10, initCleanWins);
+            if (initWins + initLosses + initDraws > 0)
+                _pairSynergy.RecordAggregateTeamStats(norm, initWins, initLosses, initDraws);
             _teamsByKey.Add(key, created);
             _allTeams.Add(created);
             return created;
@@ -841,12 +993,114 @@ namespace FightingAllstar.Runtime.MlAgents
             return true;
         }
 
-        private static AiBucketEvaluationBatch TryLoadAiEvalBatch(string bucketKey)
+        private string GetMetaTierlistsDirectory()
+        {
+            return !string.IsNullOrWhiteSpace(_metaOutputDirOverride)
+                ? _metaOutputDirOverride
+                : Path.Combine(Application.streamingAssetsPath, "MetaTierlists");
+        }
+
+        private void ApplyRuntimeOverrides()
+        {
+            var args = Environment.GetCommandLineArgs();
+            string ReadOverride(string argName, string envName)
+            {
+                for (var i = 0; i < args.Length - 1; i++)
+                {
+                    if (string.Equals(args[i], argName, StringComparison.OrdinalIgnoreCase) &&
+                        !string.IsNullOrWhiteSpace(args[i + 1]))
+                        return args[i + 1].Trim();
+                }
+                var env = Environment.GetEnvironmentVariable(envName);
+                return string.IsNullOrWhiteSpace(env) ? null : env.Trim();
+            }
+
+            var seriesArg = ReadOverride("-faSeries", "FA_MLAGENTS_SERIES");
+            if (!string.IsNullOrEmpty(seriesArg))
+            {
+                if (Enum.TryParse<MlAgentsSeriesFilter>(seriesArg, true, out var parsedSeries))
+                    seriesFilter = parsedSeries;
+                else
+                {
+                    switch (seriesArg.ToLowerInvariant())
+                    {
+                        case "open-circuit":
+                        case "opencircuit":
+                        case "all":
+                            seriesFilter = MlAgentsSeriesFilter.OpenCircuitAllSeries;
+                            break;
+                        case "kof":
+                            seriesFilter = MlAgentsSeriesFilter.KOF;
+                            break;
+                        case "tekken":
+                            seriesFilter = MlAgentsSeriesFilter.Tekken;
+                            break;
+                        case "soulcalibur":
+                            seriesFilter = MlAgentsSeriesFilter.SoulCalibur;
+                            break;
+                        case "genshin":
+                        case "genshin-impact":
+                            seriesFilter = MlAgentsSeriesFilter.GenshinImpact;
+                            break;
+                    }
+                }
+            }
+
+            var mainPhaseArg = ReadOverride("-faMainPhase", "FA_MLAGENTS_MAIN_PHASE");
+            if (!string.IsNullOrEmpty(mainPhaseArg) && Enum.TryParse<CharacterMainPhase>(mainPhaseArg, true, out var parsedMain))
+                mainPhase = parsedMain;
+
+            var subPhaseArg = ReadOverride("-faSubPhase", "FA_MLAGENTS_SUB_PHASE");
+            if (!string.IsNullOrEmpty(subPhaseArg) && Enum.TryParse<CharacterSubPhase>(subPhaseArg, true, out var parsedSub))
+                subPhase = parsedSub;
+
+            var modeArg = ReadOverride("-faMode", "FA_MLAGENTS_MODE");
+            if (!string.IsNullOrEmpty(modeArg))
+            {
+                if (string.Equals(modeArg, "route", StringComparison.OrdinalIgnoreCase))
+                    dungeonMode = DungeonMode.Route;
+                else if (string.Equals(modeArg, "series-boss", StringComparison.OrdinalIgnoreCase) ||
+                         string.Equals(modeArg, "boss", StringComparison.OrdinalIgnoreCase))
+                    dungeonMode = DungeonMode.SeriesChallengeBoss;
+                else if (Enum.TryParse<DungeonMode>(modeArg, true, out var parsedMode))
+                    dungeonMode = parsedMode;
+            }
+
+            var levelArg = ReadOverride("-faLevel", "FA_MLAGENTS_LEVEL");
+            if (int.TryParse(levelArg, out var parsedLevel) && parsedLevel > 0)
+                benchmarkLevel = parsedLevel;
+
+            var constArg = ReadOverride("-faConstellation", "FA_MLAGENTS_CONSTELLATION");
+            if (int.TryParse(constArg, out var parsedConst))
+                benchmarkConstellation = Mathf.Clamp(parsedConst, 0, 5);
+
+            var passiveArg = ReadOverride("-faPassiveMode", "FA_MLAGENTS_PASSIVE_MODE");
+            if (!string.IsNullOrEmpty(passiveArg) && Enum.TryParse<BattleModeMask>(passiveArg, true, out var parsedPassive))
+                passiveMode = parsedPassive;
+
+            var maxTeamsArg = ReadOverride("-faMaxTeams", "FA_MLAGENTS_MAX_TEAMS");
+            if (int.TryParse(maxTeamsArg, out var parsedMaxTeams))
+                maxCandidateTeams = Mathf.Clamp(parsedMaxTeams, 4, 150);
+
+            var epochArg = ReadOverride("-faEvalEpoch", "FA_MLAGENTS_EVAL_EPOCH");
+            if (!string.IsNullOrEmpty(epochArg))
+                evalEpoch = epochArg;
+
+            var modelVerArg = ReadOverride("-faModelVersion", "FA_MLAGENTS_MODEL_VERSION");
+            if (!string.IsNullOrEmpty(modelVerArg))
+                modelVersion = modelVerArg;
+
+            var metaDirArg = ReadOverride("-faMetaDir", "FA_MLAGENTS_META_DIR");
+            if (!string.IsNullOrWhiteSpace(metaDirArg))
+                _metaOutputDirOverride = metaDirArg;
+        }
+
+        private AiBucketEvaluationBatch TryLoadAiEvalBatch(string bucketKey)
         {
             try
             {
                 var safe = TeamMetaKeyRules.ToSafeFileName(bucketKey);
-                var path = Path.Combine(Application.streamingAssetsPath, "MetaTierlists", safe + ".ai_eval.json");
+                var path = Path.Combine(GetMetaTierlistsDirectory(), safe + ".ai_eval.json");
                 if (!File.Exists(path)) return null;
                 var loaded = JsonConvert.DeserializeObject<AiBucketEvaluationBatch>(File.ReadAllText(path));
                 return loaded != null && string.Equals(loaded.BucketKey, bucketKey, StringComparison.Ordinal) ? loaded : null;
@@ -865,7 +1119,7 @@ namespace FightingAllstar.Runtime.MlAgents
             try
             {
                 var safe = TeamMetaKeyRules.ToSafeFileName(prevKey);
-                var path = Path.Combine(Application.streamingAssetsPath, "MetaTierlists", safe + ".json");
+                var path = Path.Combine(GetMetaTierlistsDirectory(), safe + ".json");
                 if (!File.Exists(path)) return null;
                 var loaded = JsonConvert.DeserializeObject<TeamMetaSnapshot>(File.ReadAllText(path));
                 return loaded != null && string.Equals(loaded.BucketKey, prevKey, StringComparison.Ordinal) ? loaded : null;

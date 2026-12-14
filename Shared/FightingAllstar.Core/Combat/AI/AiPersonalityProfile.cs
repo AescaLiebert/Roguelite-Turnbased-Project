@@ -39,32 +39,20 @@ namespace FightingAllstar.Core.Combat.AI
         public float NoisePercent  = 0.03f; // ±3% randomness to avoid robotic play
 
         /// <summary>
-        /// Derive an AI personality profile from the team's character kits.
-        /// Analyzes each fighter's skills, role, and base stats to produce
-        /// a blended set of weights that reflect the team's natural playstyle.
+        /// Classifies a set of active fighter definitions into the Enemy AI's canonical playstyle
+        /// personality (Reckless, Defensive, Tactical, Genius) using card-category ratios.
+        /// Shared by both EnemyAiPlanner and the META team orchestrator so archetypes match AI play.
         /// </summary>
-        public static AiPersonalityProfile DeriveFromTeam(BattleTeamState team)
+        public static AiPersonality ClassifyDefinitions(IReadOnlyList<CharacterDefinition> definitions)
         {
-            var profile = new AiPersonalityProfile();
-            if (team == null) return profile;
-
-            var living = team.LivingActive();
-            if (living.Count == 0) return profile;
+            if (definitions == null || definitions.Count == 0)
+                return AiPersonality.Genius;
 
             int totalAttackCards = 0, totalRecoveryCards = 0, totalDebuffCards = 0;
-            float totalAttackStat = 0f, totalDefenseStat = 0f, totalHealthStat = 0f;
-
-            foreach (var fighter in living)
+            for (var i = 0; i < definitions.Count; i++)
             {
-                var def = fighter.Definition;
-                if (def == null) continue;
-
-                var stats = def.BaseStats ?? new StatBlock();
-                totalAttackStat += stats.Attack;
-                totalDefenseStat += stats.Defense;
-                totalHealthStat += stats.MaxHealth;
-
-                if (def.Skills == null) continue;
+                var def = definitions[i];
+                if (def?.Skills == null) continue;
                 foreach (var skill in def.Skills)
                 {
                     var category = CardRules.ResolveCategory(skill);
@@ -93,19 +81,47 @@ namespace FightingAllstar.Core.Combat.AI
             int totalCards = totalAttackCards + totalRecoveryCards + totalDebuffCards;
             if (totalCards == 0) totalCards = 1;
 
-            float attackRatio   = (float)totalAttackCards / totalCards;
+            float attackRatio = (float)totalAttackCards / totalCards;
             float recoveryRatio = (float)totalRecoveryCards / totalCards;
-            float debuffRatio   = (float)totalDebuffCards / totalCards;
+            float debuffRatio = (float)totalDebuffCards / totalCards;
 
-            // Classify the dominant personality
             if (debuffRatio > 0.3f)
-                profile.Personality = AiPersonality.Tactical;
-            else if (recoveryRatio > 0.3f)
-                profile.Personality = AiPersonality.Defensive;
-            else if (attackRatio > 0.6f)
-                profile.Personality = AiPersonality.Reckless;
-            else
-                profile.Personality = AiPersonality.Genius;
+                return AiPersonality.Tactical;
+            if (recoveryRatio > 0.3f)
+                return AiPersonality.Defensive;
+            if (attackRatio > 0.6f)
+                return AiPersonality.Reckless;
+            return AiPersonality.Genius;
+        }
+
+        /// <summary>
+        /// Derive an AI personality profile from the team's character kits.
+        /// Analyzes each fighter's skills, role, and base stats to produce
+        /// a blended set of weights that reflect the team's natural playstyle.
+        /// </summary>
+        public static AiPersonalityProfile DeriveFromTeam(BattleTeamState team)
+        {
+            var profile = new AiPersonalityProfile();
+            if (team == null) return profile;
+
+            var living = team.LivingActive();
+            if (living.Count == 0) return profile;
+
+            float totalAttackStat = 0f, totalDefenseStat = 0f;
+            var defs = new List<CharacterDefinition>(living.Count);
+
+            foreach (var fighter in living)
+            {
+                var def = fighter.Definition;
+                if (def == null) continue;
+                defs.Add(def);
+
+                var stats = def.BaseStats ?? new StatBlock();
+                totalAttackStat += stats.Attack;
+                totalDefenseStat += stats.Defense;
+            }
+
+            profile.Personality = ClassifyDefinitions(defs);
 
             // Apply personality-specific weight adjustments
             switch (profile.Personality)

@@ -37,6 +37,13 @@
             Derived per-character from the team's kit composition.
             </summary>
         </member>
+        <member name="M:FightingAllstar.Core.Combat.AI.AiPersonalityProfile.ClassifyDefinitions(System.Collections.Generic.IReadOnlyList{FightingAllstar.Core.Content.CharacterDefinition})">
+            <summary>
+            Classifies a set of active fighter definitions into the Enemy AI's canonical playstyle
+            personality (Reckless, Defensive, Tactical, Genius) using card-category ratios.
+            Shared by both EnemyAiPlanner and the META team orchestrator so archetypes match AI play.
+            </summary>
+        </member>
         <member name="M:FightingAllstar.Core.Combat.AI.AiPersonalityProfile.DeriveFromTeam(FightingAllstar.Core.Combat.BattleTeamState)">
             <summary>
             Derive an AI personality profile from the team's character kits.
@@ -129,6 +136,13 @@
         </member>
         <member name="M:FightingAllstar.Core.Combat.BattleEngine.ExecutePassiveOperation(FightingAllstar.Core.Combat.BattleState,FightingAllstar.Core.Combat.FighterState,FightingAllstar.Core.Combat.CardEffectContext,FightingAllstar.Core.Content.CardEffectOperationDefinition,System.String,System.String)">
             <summary>Resolves supported effect operations emitted by passive reactions against their authored targets.</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Combat.BattleEngine.ResolveTurnLimitOutcome(FightingAllstar.Core.Combat.BattleState)">
+            <summary>
+            Resolves a battle that reached the turn limit using deterministic tiebreakers:
+            living fighters -> remaining team HP% -> raw remaining HP -> remaining shield -> total power gauge.
+            Falls back to a draw only when all five metrics are identical.
+            </summary>
         </member>
         <member name="M:FightingAllstar.Core.Combat.BattleEngine.SourceStackCoefficient(FightingAllstar.Core.Combat.FighterState,FightingAllstar.Core.Content.EffectDefinition,FightingAllstar.Core.Combat.BattleEngine.ActionResolutionContext)">
             <summary>Generic owner-layer damage scaling; no character identity is required by the engine.</summary>
@@ -498,6 +512,28 @@
         <member name="T:FightingAllstar.Core.Economy.LocalEconomyService">
             <summary>Disposable offline economy simulation. It grants no online entitlement or trusted currency.</summary>
         </member>
+        <member name="T:FightingAllstar.Core.Meta.PairSynergyMatrix">
+            <summary>
+            Tracks individual unit win-rate baselines and unordered pair win rates across simulated matches
+            to compute empirical pair-synergy lift: WinRate(A, B) - 0.5 * (WinRate(A) + WinRate(B)).
+            Lets evolution discover true emergent synergies from match outcomes without hardcoding units.
+            </summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Meta.PairSynergyMatrix.RecordTeamMatch(System.Collections.Generic.IReadOnlyList{System.String},System.Double)">
+            <summary>
+            Records a team's match outcome (score = 1.0 win, 0.0 loss, 0.5 draw) for every unit
+            and every unordered pair on the 4-fighter roster.
+            </summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Meta.PairSynergyMatrix.RecordAggregateTeamStats(System.Collections.Generic.IReadOnlyList{System.String},System.Int32,System.Int32,System.Int32)">
+            <summary>Hydrates the matrix from saved aggregate W/L/D stats (e.g. on bucket reload).</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Meta.PairSynergyMatrix.ScoreTeamPairLift(System.Collections.Generic.IReadOnlyList{System.String},System.Int32)">
+            <summary>Returns the average positive/negative pair lift across all pairs on a team.</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Meta.PairSynergyMatrix.GetTopSynergyPairs(System.Collections.Generic.ISet{System.String},System.Int32,System.Int32)">
+            <summary>Returns the highest-lift learned pairs among eligible units.</summary>
+        </member>
         <member name="T:FightingAllstar.Core.Meta.Rl.BattleEpisodeMetrics">
             <summary>Final battle telemetry used to distinguish strong teams &amp; 4th-slot variants beyond binary W/L.</summary>
         </member>
@@ -546,6 +582,9 @@
             unbiased Win Rates and Elo ratings for a Phase/Sub-Phase candidate team pool.
             </summary>
         </member>
+        <member name="F:FightingAllstar.Core.Meta.TeamCandidateGenerationConfig.PassiveMode">
+            <summary>Battle mode used to evaluate passive mode gates (PvE vs PvP).</summary>
+        </member>
         <member name="F:FightingAllstar.Core.Meta.TeamCandidateGenerationConfig.TopActivePoolSize">
             <summary>Number of top-power active fighters used to enumerate ceiling/SSR cores.</summary>
         </member>
@@ -555,26 +594,52 @@
         <member name="F:FightingAllstar.Core.Meta.TeamCandidateGenerationConfig.TopCoresForFourthSlotPlayoff">
             <summary>How many top 3-active cores receive automatic 4th-slot playoff expansion.</summary>
         </member>
+        <member name="F:FightingAllstar.Core.Meta.TeamCandidateGenerationConfig.MaxInitialVariantsPerActiveCore">
+            <summary>Maximum variants of the exact same 3-active core seeded during initial generation (relaxed only for tiny rosters).</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Meta.TeamCandidateGenerationConfig.MaxPerCharacterPoolRatio">
+            <summary>Maximum fraction of the generated pool any single character may occupy (auto-floored for tiny rosters).</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Meta.TeamCandidateGenerationConfig.EnforcePersonalityQuotas">
+            <summary>When true, reserves balanced quotas across Enemy AI personalities (Reckless, Defensive, Tactical, Genius).</summary>
+        </member>
         <member name="F:FightingAllstar.Core.Meta.TeamCandidateGenerationConfig.PowerAndSynergyBudgetRatio">
-            <summary>Budget fraction reserved for power-ceiling + synergy + challenger cores before random coverage fill.</summary>
+            <summary>Budget fraction reserved for structured archetypes before synergy-guided coverage fill.</summary>
         </member>
         <member name="T:FightingAllstar.Core.Meta.TeamCandidateGenerator">
             <summary>
-            Rarity-, stat-, role-, passive-, and synergy-aware candidate team generator for META tierlist evaluation.
-            Guarantees high-rarity/power-ceiling teams (e.g., Full SSR with proper 4th-slot Reserve specialist),
-            pairs newly-unlocked phase characters with strong teammates, and supports 4th-slot playoff expansion.
+            Attribute-, Passive-Restriction-, Trait-, Roster-Dependency-, Stat/CC-, and Rarity-aware
+            candidate team formatter for META tierlist evaluation.
+            Allocates explicit budgets across distinct playstyles (High-CC OTK Nuke, Stall/Tank/Sustain,
+            Attribute Synergy, Trait/Pair Synergy, DOT/Elemental Reaction, Top-Rarity Ceiling, and Phase Challengers)
+            so the arena evaluates genuinely distinct archetypes instead of random or single-core filler.
             </summary>
         </member>
-        <member name="M:FightingAllstar.Core.Meta.TeamCandidateGenerator.GenerateFourthSlotPlayoffVariants(System.String[],System.Collections.Generic.IReadOnlyList{FightingAllstar.Core.Content.CharacterDefinition},System.Collections.Generic.ISet{System.String},System.Int32)">
+        <member name="M:FightingAllstar.Core.Meta.TeamCandidateGenerator.GenerateFourthSlotPlayoffVariants(System.String[],System.Collections.Generic.IReadOnlyList{FightingAllstar.Core.Content.CharacterDefinition},System.Collections.Generic.ISet{System.String},System.Int32,FightingAllstar.Core.Content.BattleModeMask)">
             <summary>
-            Given a strong 3-active core, generates the highest-suitability 4th-slot Reserve variants
-            not already present in existingTeamKeys so top cores get tested with their optimal sub.
+            Given a strong 3-active core, generates the highest SYNERGY-COMPATIBLE 4th-slot Reserve variants
+            (checking Attributes, Passive Restrictions, Traits, Roster Requirements, and Mode)
+            not already present in existingTeamKeys so top cores get tested with their true optimal sub.
             </summary>
         </member>
-        <member name="M:FightingAllstar.Core.Meta.TeamCandidateGenerator.TryMutateTeam(System.String[],System.Collections.Generic.IReadOnlyList{FightingAllstar.Core.Content.CharacterDefinition},System.Collections.Generic.ISet{System.String},System.Random)">
+        <member name="M:FightingAllstar.Core.Meta.TeamCandidateGenerator.ClassifyTeamPersonality(System.Collections.Generic.IReadOnlyList{System.String},System.Collections.Generic.IReadOnlyDictionary{System.String,FightingAllstar.Core.Content.CharacterDefinition})">
             <summary>
-            Mutates one slot of a high-performing team with a strong compatible fighter to discover
-            upgraded meta compositions during iterative evolution.
+            Classifies a 4-fighter team's active trio into its Enemy AI personality archetype
+            via AiPersonalityProfile.ClassifyDefinitions (Reckless, Defensive, Tactical, Genius).
+            </summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Meta.TeamCandidateGenerator.BuildPairSynergyChallenger(System.Collections.Generic.IReadOnlyList{FightingAllstar.Core.Content.CharacterDefinition},FightingAllstar.Core.Meta.PairSynergyMatrix,FightingAllstar.Core.Combat.AI.AiPersonality,System.Collections.Generic.ISet{System.String},System.Collections.Generic.IReadOnlyDictionary{System.String,System.Int32},System.Int32,System.Collections.Generic.IReadOnlyDictionary{System.String,System.Int32},System.Int32,FightingAllstar.Core.Content.BattleModeMask,System.Random)">
+            <summary>
+            Orchestrates a new candidate team of the requested Enemy AI personality by combining
+            learned high-lift pairs from PairSynergyMatrix with kit-aware 3rd-active &amp; 4th-reserve
+            selection, strictly respecting per-character and per-active-core pool caps.
+            </summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Meta.TeamCandidateGenerator.TryMutateTeam(System.String[],System.Collections.Generic.IReadOnlyList{FightingAllstar.Core.Content.CharacterDefinition},System.Collections.Generic.ISet{System.String},System.Random,FightingAllstar.Core.Content.BattleModeMask)">
+            <summary>
+            Mutates one slot of a high-performing team with a synergy-compatible fighter (evaluated against
+            the retained 3 teammates' Attributes, Passive Restrictions, Traits, and Playstyle) to discover
+            upgraded meta compositions during iterative evolution without collapsing into generic SSR piles.
             </summary>
         </member>
         <member name="T:FightingAllstar.Core.Meta.TeamMetaKeyRules">
@@ -610,6 +675,15 @@
         <member name="F:FightingAllstar.Core.Meta.TeamMetaRankingConfig.AiEloWeightBp">
             <summary>AI strength blend weights (when dominance telemetry is recorded): Elo + WinRate + Dominance = 10000 bp.</summary>
         </member>
+        <member name="F:FightingAllstar.Core.Meta.TeamMetaRankingConfig.MaxCharacterAppearancesInTop20">
+            <summary>Maximum times any single character may appear in the Top 20 of the All META tierlist (0 = unlimited).</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Meta.TeamMetaRankingConfig.MinEloForTop20Promotion">
+            <summary>Minimum Elo required for a non-capped lower-ranked team to leapfrog higher-ranked capped winners into Top 20.</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Meta.TeamMetaRankingConfig.MaxCharacterShareInBucket">
+            <summary>Maximum share of the full bucket list any single character may occupy (e.g. 0.25 = at most 25%, 0 = unlimited).</summary>
+        </member>
         <member name="T:FightingAllstar.Core.Meta.TeamMetaRankingEngine">
             <summary>
             Computes strict Phase/Sub-Phase-isolated Team META Tierlist snapshots from
@@ -622,6 +696,15 @@
             pulls Elo toward 1500 by eloRetention and caps prior match volume to maxSeedMatches so old teams
             start as defending benchmarks yet naturally fall off if new-phase teams beat them.
             Player Use Rate is NEVER carried over.
+            </summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Meta.TeamMetaRankingEngine.ApplyAllMetaDiversityCaps(System.Collections.Generic.List{FightingAllstar.Contracts.Meta.TeamMetaEntry},FightingAllstar.Core.Meta.TeamMetaRankingConfig,System.Int32)">
+            <summary>
+            Enforces All-META diversity caps on a score-sorted team list:
+            - Top 20: no character appears more than MaxCharacterAppearancesInTop20 (default 3) times.
+              Excess teams are deferred to ranks #21+ so the per-character filter still finds them.
+            - Full bucket: no character appears in more than MaxCharacterShareInBucket (default 25%) of entries.
+            Small buckets (3 or fewer teams) gracefully preserve entries.
             </summary>
         </member>
         <member name="F:FightingAllstar.Core.Meta.TeamSuggestionQuery.SlottedFighterIds">
@@ -649,10 +732,24 @@
             Slotted characters filter the dataset while preserving the exact bucket rank order.
             </summary>
         </member>
+        <member name="T:FightingAllstar.Core.Meta.UnitCombatProfile">
+            <summary>
+            Executable-data profile for a fighter, derived primarily from Attributes, Passive Restrictions,
+            Passive Auras/Reactions/Support, Traits, Stats/CombatClass, Skills, and Rarity.
+            Textual Role is intentionally treated only as a weak fallback tiebreaker.
+            </summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Meta.TeamSynergyEvaluator">
+            <summary>
+            Scores how well a 4th-slot Reserve fits a 3-active core, and how cohesive a full 4-fighter
+            team is under a given playstyle archetype, based on actual Attributes, Passive Restrictions,
+            Traits, Roster Requirements, DOT/Elemental chains, Combat Class, and Rarity.
+            </summary>
+        </member>
         <member name="T:FightingAllstar.Core.Run.DungeonEnemyFactory">
             <summary>Starting balance values. Enemy equipment and levels are frozen with the route.</summary>
         </member>
-        <member name="M:FightingAllstar.Core.Run.DungeonEnemyFactory.RecommendedCombatClass(FightingAllstar.Core.Run.DungeonProfile,System.Collections.Generic.IReadOnlyList{FightingAllstar.Core.Content.CharacterDefinition},System.Int32)">
+        <member name="M:FightingAllstar.Core.Run.DungeonEnemyFactory.RecommendedCombatClass(FightingAllstar.Core.Run.DungeonProfile,System.Collections.Generic.IReadOnlyList{FightingAllstar.Core.Content.CharacterDefinition},System.Int32,FightingAllstar.Contracts.Meta.TeamMetaSnapshot,System.String)">
             <summary>Conservative recommendation across several deterministic route samples, including bosses.</summary>
         </member>
         <member name="T:FightingAllstar.Core.Run.DungeonDifficulty">

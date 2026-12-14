@@ -2464,11 +2464,13 @@ namespace FightingAllstar.Core.Combat
             state.CompletedTurnCount++;
             if (!state.IsTraining && state.CompletedTurnCount >= MaximumCompletedTurns)
             {
-                state.Phase = BattlePhase.Complete;
-                state.IsDraw = true;
+                ResolveTurnLimitOutcome(state);
                 BattleEntitySystem.RemoveAll(state);
                 state.ActionBudget = 0;
-                AddEvent(state, BattleEventKind.BattleCompleted, null, null, null, 0, "Battle reached the 40-turn limit and ended in a draw.");
+                AddEvent(state, BattleEventKind.BattleCompleted, null, null, null, 0,
+                    state.IsDraw
+                        ? "Battle reached the 40-turn limit and ended in a draw."
+                        : "Battle reached the 40-turn limit; winner decided by tiebreaker.");
                 return;
             }
             if (state.ActingSide == TeamSide.Player)
@@ -2667,6 +2669,65 @@ namespace FightingAllstar.Core.Combat
             reserve.FormationSlot = openSlot;
             return new BattleEvent { Kind = BattleEventKind.ReserveEntered, SourceId = reserve.Id,
                 DestinationIndex = openSlot, Message = "Reserve entered the open formation slot." };
+        }
+
+        /// <summary>
+        /// Resolves a battle that reached the turn limit using deterministic tiebreakers:
+        /// living fighters -> remaining team HP% -> raw remaining HP -> remaining shield -> total power gauge.
+        /// Falls back to a draw only when all five metrics are identical.
+        /// </summary>
+        public static void ResolveTurnLimitOutcome(BattleState state)
+        {
+            if (state == null) return;
+            state.Phase = BattlePhase.Complete;
+            if (state.Winner.HasValue || state.IsDraw) return;
+
+            var p = SummarizeTurnLimitTeam(state.Player);
+            var o = SummarizeTurnLimitTeam(state.Opponent);
+
+            int cmp = p.alive.CompareTo(o.alive);
+            if (cmp == 0) cmp = (p.curHp * Math.Max(1L, o.maxHp)).CompareTo(o.curHp * Math.Max(1L, p.maxHp));
+            if (cmp == 0) cmp = p.curHp.CompareTo(o.curHp);
+            if (cmp == 0) cmp = p.shield.CompareTo(o.shield);
+            if (cmp == 0) cmp = p.gauge.CompareTo(o.gauge);
+
+            if (cmp > 0)
+            {
+                state.IsDraw = false;
+                state.Winner = TeamSide.Player;
+            }
+            else if (cmp < 0)
+            {
+                state.IsDraw = false;
+                state.Winner = TeamSide.Opponent;
+            }
+            else
+            {
+                state.IsDraw = true;
+                state.Winner = null;
+            }
+        }
+
+        private static (int alive, long curHp, long maxHp, long shield, long gauge) SummarizeTurnLimitTeam(BattleTeamState team)
+        {
+            if (team?.Fighters == null) return (0, 0L, 1L, 0L, 0L);
+            var alive = 0;
+            long curHp = 0;
+            long maxHp = 0;
+            long shield = 0;
+            long gauge = 0;
+            foreach (var f in team.Fighters)
+            {
+                if (f == null) continue;
+                var effectiveMax = Math.Max(1, StatusSystem.GetEffectiveStats(f)?.MaxHealth ?? f.Definition?.BaseStats?.MaxHealth ?? 1);
+                maxHp += effectiveMax;
+                if (!f.IsAlive) continue;
+                alive++;
+                curHp += Math.Max(0, f.Health);
+                shield += Math.Max(0, f.Shield);
+                gauge += Math.Max(0, f.PowerGauge);
+            }
+            return (alive, curHp, Math.Max(1L, maxHp), shield, gauge);
         }
 
         private static void CheckOutcome(BattleState state)

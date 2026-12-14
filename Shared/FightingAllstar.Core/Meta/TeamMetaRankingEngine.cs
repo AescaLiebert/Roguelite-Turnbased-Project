@@ -27,6 +27,12 @@ namespace FightingAllstar.Core.Meta
         public double UseRateLogGamma = 25.0;
         public int WinRateWeightBp = 6500;
         public int MaxEntriesPerBucket = 100;
+        /// <summary>Maximum times any single character may appear in the Top 20 of the All META tierlist (0 = unlimited).</summary>
+        public int MaxCharacterAppearancesInTop20 = 3;
+        /// <summary>Minimum Elo required for a non-capped lower-ranked team to leapfrog higher-ranked capped winners into Top 20.</summary>
+        public int MinEloForTop20Promotion = 1500;
+        /// <summary>Maximum share of the full bucket list any single character may occupy (e.g. 0.25 = at most 25%, 0 = unlimited).</summary>
+        public double MaxCharacterShareInBucket = 0.25;
         public int SPlusMinWinRateBp = 6000;
 
         public static TeamMetaRankingConfig Default => new TeamMetaRankingConfig();
@@ -369,13 +375,121 @@ namespace FightingAllstar.Core.Meta
             });
 
             var cap = Math.Max(1, cfg.MaxEntriesPerBucket);
-            if (entries.Count > cap) entries.RemoveRange(cap, entries.Count - cap);
+            entries = ApplyAllMetaDiversityCaps(entries, cfg, cap);
 
             AssignRanksTiersAndBadges(entries, status, cfg, previousPhaseSnapshot);
 
             snapshot.Status = status;
             snapshot.Teams = entries;
             return snapshot;
+        }
+
+        /// <summary>
+        /// Enforces All-META diversity caps on a score-sorted team list:
+        /// - Top 20: no character appears more than MaxCharacterAppearancesInTop20 (default 3) times.
+        ///   Excess teams are deferred to ranks #21+ so the per-character filter still finds them.
+        /// - Full bucket: no character appears in more than MaxCharacterShareInBucket (default 25%) of entries.
+        /// Small buckets (3 or fewer teams) gracefully preserve entries.
+        /// </summary>
+        private static List<TeamMetaEntry> ApplyAllMetaDiversityCaps(
+            List<TeamMetaEntry> sorted,
+            TeamMetaRankingConfig cfg,
+            int maxEntries)
+        {
+            if (sorted == null || sorted.Count == 0) return new List<TeamMetaEntry>();
+            if (sorted.Count <= 3 || (cfg.MaxCharacterAppearancesInTop20 <= 0 && cfg.MaxCharacterShareInBucket <= 0.0))
+                return sorted.Count > maxEntries ? sorted.GetRange(0, maxEntries) : sorted;
+
+            const int topWindow = 20;
+            var top20Cap = cfg.MaxCharacterAppearancesInTop20 > 0 ? cfg.MaxCharacterAppearancesInTop20 : int.MaxValue;
+            var targetEntries = Math.Min(sorted.Count, maxEntries);
+            var distinctChars = Math.Max(4, sorted
+                .Where(e => e?.RecommendedSlots != null)
+                .SelectMany(e => e.RecommendedSlots)
+                .Where(id => !string.IsNullOrEmpty(id))
+                .Distinct(StringComparer.Ordinal)
+                .Count());
+            var minFeasibleBucketCap = (int)Math.Ceiling((4.0 * targetEntries) / distinctChars) + 2;
+            var bucketCharCap = cfg.MaxCharacterShareInBucket > 0.0
+                ? Math.Max(Math.Max(top20Cap < int.MaxValue ? top20Cap : 3, minFeasibleBucketCap), (int)Math.Floor(maxEntries * cfg.MaxCharacterShareInBucket))
+                : int.MaxValue;
+
+            var top20 = new List<TeamMetaEntry>(Math.Min(topWindow, maxEntries));
+            var deferredFromTop20 = new List<TeamMetaEntry>();
+            var remaining = new List<TeamMetaEntry>();
+            var charCounts = new Dictionary<string, int>(StringComparer.Ordinal);
+
+            bool FitsCap(TeamMetaEntry entry, int limit)
+            {
+                if (limit == int.MaxValue || entry?.RecommendedSlots == null) return true;
+                for (var i = 0; i < entry.RecommendedSlots.Length; i++)
+                {
+                    var id = entry.RecommendedSlots[i];
+                    if (!string.IsNullOrEmpty(id) && charCounts.TryGetValue(id, out var c) && c >= limit)
+                        return false;
+                }
+                return true;
+            }
+
+            void RecordCounts(TeamMetaEntry entry)
+            {
+                if (entry?.RecommendedSlots == null) return;
+                for (var i = 0; i < entry.RecommendedSlots.Length; i++)
+                {
+                    var id = entry.RecommendedSlots[i];
+                    if (string.IsNullOrEmpty(id)) continue;
+                    charCounts[id] = charCounts.TryGetValue(id, out var c) ? c + 1 : 1;
+                }
+            }
+
+            // Pass 1: Build a diverse Top 20 (each character <= MaxCharacterAppearancesInTop20),
+            // never promoting a losing (< MinEloForTop20Promotion) team ahead of deferred >=1500 Elo winners.
+            var topTarget = Math.Min(topWindow, maxEntries);
+            for (var i = 0; i < sorted.Count; i++)
+            {
+                var entry = sorted[i];
+                if (top20.Count < topTarget)
+                {
+                    if (FitsCap(entry, top20Cap))
+                    {
+                        if (deferredFromTop20.Count > 0 && cfg.MinEloForTop20Promotion > 0 && entry.EloRating < cfg.MinEloForTop20Promotion)
+                        {
+                            remaining.Add(entry);
+                        }
+                        else
+                        {
+                            top20.Add(entry);
+                            RecordCounts(entry);
+                        }
+                    }
+                    else
+                    {
+                        deferredFromTop20.Add(entry);
+                    }
+                }
+                else
+                {
+                    remaining.Add(entry);
+                }
+            }
+
+            // Pass 2: Fill ranks #21..maxEntries from deferred + remaining in original score order under bucketCharCap
+            var result = new List<TeamMetaEntry>(Math.Min(sorted.Count, maxEntries));
+            result.AddRange(top20);
+
+            var tailCandidates = new List<TeamMetaEntry>(deferredFromTop20.Count + remaining.Count);
+            tailCandidates.AddRange(deferredFromTop20);
+            tailCandidates.AddRange(remaining);
+
+            for (var i = 0; i < tailCandidates.Count && result.Count < maxEntries; i++)
+            {
+                var entry = tailCandidates[i];
+                if (!FitsCap(entry, bucketCharCap)) continue;
+                result.Add(entry);
+                RecordCounts(entry);
+            }
+
+            return result;
         }
 
         private static void AssignRanksTiersAndBadges(List<TeamMetaEntry> entries, MetaBucketStatus status, TeamMetaRankingConfig cfg, TeamMetaSnapshot previousPhaseSnapshot)

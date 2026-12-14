@@ -272,6 +272,8 @@ namespace FightingAllstar.Core.Meta.Rl
             var result = new BattleRlStepResult();
             if (IsDone)
             {
+                if (_liveState != null && _liveState.Phase != BattlePhase.Complete)
+                    BattleEngine.ResolveTurnLimitOutcome(_liveState);
                 result.Done = true;
                 result.Winner = _liveState?.Winner;
                 result.IsDraw = _liveState?.IsDraw ?? true;
@@ -341,6 +343,8 @@ namespace FightingAllstar.Core.Meta.Rl
 
             if (IsDone)
             {
+                if (_liveState.Phase != BattlePhase.Complete)
+                    BattleEngine.ResolveTurnLimitOutcome(_liveState);
                 result.Done = true;
                 result.Winner = _liveState.Winner;
                 result.IsDraw = _liveState.IsDraw || !_liveState.Winner.HasValue;

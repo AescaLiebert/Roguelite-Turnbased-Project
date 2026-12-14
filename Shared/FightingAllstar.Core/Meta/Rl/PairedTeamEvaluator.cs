@@ -526,7 +526,7 @@ namespace FightingAllstar.Core.Meta.Rl
             }
 
             if (battle.Phase != BattlePhase.Complete)
-                battle.IsDraw = true;
+                BattleEngine.ResolveTurnLimitOutcome(battle);
             return BattleRlEnvironment.ComputeMetrics(battle);
         }
 

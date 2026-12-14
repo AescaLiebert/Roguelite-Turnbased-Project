@@ -3,10 +3,12 @@ using FightingAllstar.Core.Combat;
 using FightingAllstar.Core.Content;
 using FightingAllstar.Core.Meta.Rl;
 using FightingAllstar.Core.Run;
+using FightingAllstar.Presentation.Content;
 using FightingAllstar.Runtime.MlAgents;
 using Unity.MLAgents.Actuators;
 using Unity.MLAgents.Policies;
 using UnityEditor;
+using UnityEditor.Build.Reporting;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
@@ -20,6 +22,22 @@ namespace FightingAllstar.Editor.MlAgents
     {
         private const string TrainingScenePath = "Assets/Project/Scenes/Training/MlAgentsTeamMetaTraining.unity";
         private const string ManualRegistryAssetPath = "Assets/Resources/Meta/ManualMetaTeamRegistry.asset";
+        private const string HeadlessBuildOutputPath = "Builds/HeadlessTrainer/FightingAllstarTrainer.exe";
+        private const string CatalogExportPath = "Tools/MlAgentsTraining/content_catalog.json";
+
+        [MenuItem("Tools/Fighting Allstar/Export Content Catalog for META CLI")]
+        public static void ExportContentCatalogForCli()
+        {
+            var catalog = CharacterObjectCatalogBuilder.Load(null);
+            var dir = Path.GetDirectoryName(CatalogExportPath);
+            if (!string.IsNullOrEmpty(dir) && !Directory.Exists(dir))
+                Directory.CreateDirectory(dir);
+            var json = SnapshotJson.Serialize(catalog);
+            File.WriteAllText(CatalogExportPath, json);
+            Debug.Log("[META CLI] Exported ContentCatalog (" + (catalog?.Characters?.Count ?? 0) +
+                " runtime-ready characters, version=" + (catalog?.ContentVersion ?? "default") + ") -> " +
+                Path.GetFullPath(CatalogExportPath));
+        }
 
         [MenuItem("Tools/Fighting Allstar/MLagent Training")]
         public static void OpenOrBuildMlAgentTrainingScene()
@@ -39,6 +57,32 @@ namespace FightingAllstar.Editor.MlAgents
             }
 
             BuildTrainingScene();
+        }
+
+        [MenuItem("Tools/Fighting Allstar/Build Headless ML-Agents Trainer")]
+        public static void BuildHeadlessTrainer()
+        {
+            if (!File.Exists(TrainingScenePath))
+                BuildTrainingScene();
+
+            var dir = Path.GetDirectoryName(HeadlessBuildOutputPath);
+            if (!string.IsNullOrEmpty(dir) && !Directory.Exists(dir))
+                Directory.CreateDirectory(dir);
+
+            var options = new BuildPlayerOptions
+            {
+                scenes = new[] { TrainingScenePath },
+                locationPathName = HeadlessBuildOutputPath,
+                target = BuildTarget.StandaloneWindows64,
+                options = BuildOptions.None
+            };
+
+            var report = BuildPipeline.BuildPlayer(options);
+            if (report.summary.result != BuildResult.Succeeded)
+                throw new System.InvalidOperationException("Headless ML-Agents Trainer build failed: " + report.summary.result);
+
+            Debug.Log("[ML-Agents] Built Headless Trainer -> " + Path.GetFullPath(HeadlessBuildOutputPath) +
+                " (" + report.summary.totalSize + " bytes)");
         }
 
         [MenuItem("Tools/Fighting Allstar/META Manual Team Registry")]

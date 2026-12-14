@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using FightingAllstar.Contracts.Meta;
 using FightingAllstar.Contracts.Security;
 using FightingAllstar.Core.Combat;
+using FightingAllstar.Core.Combat.AI;
 using FightingAllstar.Core.Content;
 using FightingAllstar.Core.Meta;
 using FightingAllstar.Core.Meta.Rl;
@@ -43,6 +44,8 @@ namespace TeamMetaTierlistChecks
             TestActiveCoreDeduplicationKeepsStrongestFourthSlot();
             TestAttributePassiveAndArchetypeAwareGeneration();
             TestActiveCoreFilterDoesNotBurnCoreWhenPerCharCapRejectsFirstVariant();
+            TestPairSynergyOrchestratorAnd300EvolutionDiversityCaps();
+            TestAllMetaRankingEnforcesTop20AndBucketCharacterCaps();
 
             Console.WriteLine($"ALL {_passed} TEAM META TIERLIST CHECKS PASSED.");
             return 0;
@@ -1224,6 +1227,181 @@ namespace TeamMetaTierlistChecks
             Assert(res.Matches.Count == 2 && res.Matches[1].Entry.TeamKey == "core_sub_e",
                 "Rejecting core_sub_a by per-character cap must NOT burn core (b,c,d) and hide core_sub_e.");
             Pass("ActiveCoreFilterDoesNotBurnCoreWhenPerCharCapRejectsFirstVariant");
+        }
+
+        private static void TestPairSynergyOrchestratorAnd300EvolutionDiversityCaps()
+        {
+            // Build a 36-unit diverse roster spanning Attack (Reckless), Recovery/Buff (Defensive), Debuff (Tactical), and Mixed (Genius) kits
+            var roster = new List<CharacterDefinition>();
+            for (var i = 0; i < 36; i++)
+            {
+                var cat1 = i % 4 == 0 ? CardCategory.Attack
+                    : i % 4 == 1 ? CardCategory.Recovery
+                    : i % 4 == 2 ? CardCategory.Debuff
+                    : CardCategory.Attack;
+                var cat2 = i % 4 == 0 ? CardCategory.Attack
+                    : i % 4 == 1 ? CardCategory.Buff
+                    : i % 4 == 2 ? CardCategory.AttackDebuff
+                    : CardCategory.Recovery;
+                roster.Add(new CharacterDefinition
+                {
+                    Id = "fighter.u" + i.ToString("D2"),
+                    DisplayName = "Unit " + i.ToString("D2"),
+                    SeriesId = "series.kof",
+                    RarityId = i % 3 == 0 ? "rarity.ssr" : "rarity.sr",
+                    AttributeId = i % 3 == 0 ? "attribute.red" : i % 3 == 1 ? "attribute.blue" : "attribute.green",
+                    MainPhase = CharacterMainPhase.WIP,
+                    SubPhase = CharacterSubPhase.META,
+                    RuntimeReady = true,
+                    BaseStats = new StatBlock { MaxHealth = 12000 + i * 50, Attack = 1600 + i * 10, Defense = 900 + i * 5, CombatClass = 10000 + i * 100 },
+                    Skills = new List<SkillDefinition>
+                    {
+                        new SkillDefinition { Id = "s1_" + i, Category = cat1 },
+                        new SkillDefinition { Id = "s2_" + i, Category = cat2 }
+                    }
+                });
+            }
+
+            var byId = roster.ToDictionary(c => c.Id, StringComparer.Ordinal);
+            var profile = DungeonProfile.Filtered(null, 1, 4);
+            var cfg = TeamCandidateGenerationConfig.Default;
+            cfg.MaxTeams = 100;
+            cfg.MaxPerCharacterPoolRatio = 0.12; // max 14..16 (auto-floored only if needed; here 400/36 + 2 = 14)
+            cfg.MaxInitialVariantsPerActiveCore = 2;
+            cfg.EnforcePersonalityQuotas = true;
+
+            var rng = new System.Random(20261212);
+            var pool = TeamCandidateGenerator.GenerateCandidates(roster, profile, null, cfg, rng);
+            Assert(pool.Count >= 80, "Expected rich initial pool, got " + pool.Count);
+
+            // Feed learned pair synergy where (u00, u04) wins strongly together while losing apart
+            var matrix = new PairSynergyMatrix();
+            for (var m = 0; m < 12; m++)
+            {
+                matrix.RecordTeamMatch(new[] { "fighter.u00", "fighter.u04", "fighter.u08", "fighter.u12" }, 1.0);
+                matrix.RecordTeamMatch(new[] { "fighter.u00", "fighter.u01", "fighter.u02", "fighter.u03" }, 0.0);
+                matrix.RecordTeamMatch(new[] { "fighter.u04", "fighter.u05", "fighter.u06", "fighter.u07" }, 0.0);
+            }
+            var lift = matrix.GetPairLift("fighter.u00", "fighter.u04");
+            Assert(lift > 0.10, $"Expected strong positive pair lift for (u00, u04), got {lift:F3}.");
+
+            // Simulate 300 evolution cycles with same-personality replacement + strict per-char & per-core caps
+            const int maxPerChar = 16;
+            const int maxPerCore = 2;
+            var existingKeys = new HashSet<string>(StringComparer.Ordinal);
+            var charCounts = new Dictionary<string, int>(StringComparer.Ordinal);
+            var coreCounts = new Dictionary<string, int>(StringComparer.Ordinal);
+
+            foreach (var t in pool)
+            {
+                TeamMetaKeyRules.TryCanonicalizeTeam(t.Slots, out var k, out _);
+                existingKeys.Add(k);
+                foreach (var id in t.Slots) charCounts[id] = charCounts.TryGetValue(id, out var c) ? c + 1 : 1;
+                TeamMetaKeyRules.TryBuildActiveCoreKey(t.Slots, out var ck);
+                coreCounts[ck] = coreCounts.TryGetValue(ck, out var cc) ? cc + 1 : 1;
+            }
+
+            var personalities = new[] { AiPersonality.Reckless, AiPersonality.Defensive, AiPersonality.Tactical, AiPersonality.Genius };
+            for (var step = 0; step < 300; step++)
+            {
+                var targetP = personalities[step % personalities.Length];
+                var victim = pool.LastOrDefault(t => t.Personality == targetP);
+                if (victim == null) continue;
+
+                foreach (var id in victim.Slots) charCounts[id]--;
+                TeamMetaKeyRules.TryBuildActiveCoreKey(victim.Slots, out var vck);
+                coreCounts[vck]--;
+
+                var challenger = TeamCandidateGenerator.BuildPairSynergyChallenger(
+                    roster, matrix, targetP, existingKeys, charCounts, maxPerChar, coreCounts, maxPerCore, BattleModeMask.PvP, rng);
+
+                if (challenger != null && TeamMetaKeyRules.TryCanonicalizeTeam(challenger.Slots, out var newKey, out _))
+                {
+                    TeamMetaKeyRules.TryCanonicalizeTeam(victim.Slots, out var oldKey, out _);
+                    existingKeys.Remove(oldKey);
+                    pool.Remove(victim);
+
+                    existingKeys.Add(newKey);
+                    pool.Add(challenger);
+                    foreach (var id in challenger.Slots) charCounts[id] = charCounts.TryGetValue(id, out var c) ? c + 1 : 1;
+                    TeamMetaKeyRules.TryBuildActiveCoreKey(challenger.Slots, out var nck);
+                    coreCounts[nck] = coreCounts.TryGetValue(nck, out var cc) ? cc + 1 : 1;
+                }
+                else
+                {
+                    foreach (var id in victim.Slots) charCounts[id]++;
+                    coreCounts[vck]++;
+                }
+            }
+
+            var maxCharAfter300 = charCounts.Values.Max();
+            var maxCoreAfter300 = coreCounts.Values.Max();
+            var distinctPersonalities = pool.Select(t => t.Personality).Distinct().Count();
+            Assert(maxCharAfter300 <= maxPerChar, $"Per-character cap violated after 300 evolutions: max={maxCharAfter300} > {maxPerChar}.");
+            Assert(maxCoreAfter300 <= maxPerCore, $"Per-core cap violated after 300 evolutions: max={maxCoreAfter300} > {maxPerCore}.");
+            Assert(distinctPersonalities >= 3, $"Expected >=3 Enemy AI personalities preserved after 300 evolutions, got {distinctPersonalities}.");
+            Pass("PairSynergyOrchestratorAnd300EvolutionDiversityCaps");
+        }
+
+        private static void TestAllMetaRankingEnforcesTop20AndBucketCharacterCaps()
+        {
+            var profile = DungeonProfile.Filtered(null, 1, 4);
+            var key = TeamMetaKeyRules.BuildBucketKey(profile, "v1");
+            var evals = new List<AiTeamEvaluationRecord>();
+
+            // Create 40 teams: top 12 all contain fighter.barbara (would flood Top 20 without cap!),
+            // plus 28 diverse teams without barbara.
+            for (var i = 0; i < 12; i++)
+            {
+                evals.Add(new AiTeamEvaluationRecord
+                {
+                    BucketKey = key,
+                    Slots = new[] { "fighter.barbara", "fighter.a" + i, "fighter.b" + i, "fighter.c" + i },
+                    DisplayArchetype = "Defensive · Barbara / A" + i,
+                    Wins = 40 - i, Losses = 5 + i, Draws = 0,
+                    EloRating = 1850 - i * 5
+                });
+            }
+            for (var i = 0; i < 28; i++)
+            {
+                evals.Add(new AiTeamEvaluationRecord
+                {
+                    BucketKey = key,
+                    Slots = new[] { "fighter.d" + i, "fighter.e" + i, "fighter.f" + i, "fighter.g" + i },
+                    DisplayArchetype = "Reckless · D" + i + " / E" + i,
+                    Wins = 25, Losses = 15, Draws = 0,
+                    EloRating = 1650 - i * 3
+                });
+            }
+
+            var cfg = TeamMetaRankingConfig.Default;
+            cfg.MinBucketAiMatches = 20;
+            cfg.MinTeamAiMatches = 5;
+            cfg.MaxEntriesPerBucket = 40;
+            cfg.MaxCharacterAppearancesInTop20 = 3;
+            cfg.MaxCharacterShareInBucket = 0.25; // max 10 of 40
+
+            var snap = TeamMetaRankingEngine.BuildSnapshot(profile, "v1", null, evals, 7000, cfg);
+            var top20Barbara = snap.Teams.Take(20).Count(t => t.RecommendedSlots.Contains("fighter.barbara"));
+            var totalBarbara = snap.Teams.Count(t => t.RecommendedSlots.Contains("fighter.barbara"));
+
+            Assert(top20Barbara <= 3, $"Expected <=3 barbara teams in Top 20, got {top20Barbara}.");
+            Assert(totalBarbara <= 10, $"Expected <=25% (10/40) barbara teams in full bucket, got {totalBarbara}.");
+            Assert(totalBarbara > 3, $"Deferred barbara teams should still appear in ranks #21..40 up to bucket cap, got {totalBarbara}.");
+
+            // Also verify losing (<1500 Elo) non-capped teams never leapfrog deferred 1600+ Elo winners into Top 20
+            var tinyEvals = new List<AiTeamEvaluationRecord>
+            {
+                new AiTeamEvaluationRecord { BucketKey = key, Slots = new[] { "f.mai", "f.a1", "f.b1", "f.c1" }, Wins = 20, Losses = 4, EloRating = 1640 },
+                new AiTeamEvaluationRecord { BucketKey = key, Slots = new[] { "f.mai", "f.a2", "f.b2", "f.c2" }, Wins = 19, Losses = 5, EloRating = 1625 },
+                new AiTeamEvaluationRecord { BucketKey = key, Slots = new[] { "f.mai", "f.a3", "f.b3", "f.c3" }, Wins = 18, Losses = 6, EloRating = 1610 },
+                new AiTeamEvaluationRecord { BucketKey = key, Slots = new[] { "f.mai", "f.a4", "f.b4", "f.c4" }, Wins = 17, Losses = 7, EloRating = 1595 },
+                new AiTeamEvaluationRecord { BucketKey = key, Slots = new[] { "f.x1", "f.x2", "f.x3", "f.x4" }, Wins = 6, Losses = 18, EloRating = 1410 }
+            };
+            var tinySnap = TeamMetaRankingEngine.BuildSnapshot(profile, "v1", null, tinyEvals, 7001, cfg);
+            Assert(tinySnap.Teams[3].EloRating == 1595 && tinySnap.Teams[4].EloRating == 1410,
+                "Sub-1500 Elo losing team must never leapfrog a deferred 1595 Elo winning team into Top 20.");
+            Pass("AllMetaRankingEnforcesTop20AndBucketCharacterCaps");
         }
     }
 }
