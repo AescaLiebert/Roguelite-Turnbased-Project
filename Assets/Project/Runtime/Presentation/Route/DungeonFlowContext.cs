@@ -72,9 +72,16 @@ namespace FightingAllstar.Presentation.Route
             }
         }
 
-        public static DungeonProfile CreateEntryProfile(string seriesId, int phase, int subPhase, bool women = false, bool seriesBoss = false)
+        public static DungeonProfile CreateEntryProfile(string seriesId, int phase, int subPhase, bool women = false, bool seriesBoss = false,
+            bool openCircuitStageCards = false)
         {
             var profile = seriesBoss ? DungeonProfile.SeriesChallengeBoss(seriesId, phase, subPhase) : DungeonProfile.Filtered(seriesId, phase, subPhase);
+            if (openCircuitStageCards && !seriesBoss && profile.SeriesId == null)
+            {
+                profile.Id += ":stage-cards";
+                profile.Mode = DungeonMode.SeriesDungeon;
+                profile.Rows.Clear();
+            }
             profile.DisplayName = DungeonProfile.SeriesDisplayName(profile.SeriesId) + (women ? " · WOMEN’S EXHIBITION" : "") + (seriesBoss ? " · SERIES CHALLENGE BOSS" : "");
             if (women)
             {
@@ -90,9 +97,11 @@ namespace FightingAllstar.Presentation.Route
             if (profileId != null && profileId.StartsWith("dungeon.filter:", StringComparison.Ordinal))
             {
                 var parts = profileId.Split(':');
-                if ((parts.Length == 4 || parts.Length == 5 && (parts[4] == "women" || parts[4] == "series-boss")) &&
+                var openCircuitStageCards = parts.Length == 5 && parts[1] == "*" && parts[4] == "stage-cards";
+                if ((parts.Length == 4 || parts.Length == 5 && (parts[4] == "women" || parts[4] == "series-boss") || openCircuitStageCards) &&
                     int.TryParse(parts[2], out var phase) && int.TryParse(parts[3], out var subPhase))
-                    return CreateEntryProfile(parts[1], phase, subPhase, parts.Length == 5 && parts[4] == "women", parts.Length == 5 && parts[4] == "series-boss");
+                    return CreateEntryProfile(parts[1], phase, subPhase, parts.Length == 5 && parts[4] == "women",
+                        parts.Length == 5 && parts[4] == "series-boss", openCircuitStageCards);
             }
             if (string.Equals(profileId, "dungeon.green-accord", StringComparison.OrdinalIgnoreCase))
                 return EnemyTemplateLibrarySO.ApplyResourcesTo(DungeonProfile.GreenAccord());

@@ -21,7 +21,7 @@
                                         <ui:Label text="OPEN CIRCUIT" class="card-title heavy"/>
                                         <ui:Label text="ALL SERIES" class="stage-series condensed"/>
                                         <ui:Label name="open-circuit-availability" text="CHECKING FIGHTERS" class="availability condensed"/>
-                                        <ui:Label text="9 ROUTE ROWS · BRANCHING PATHS" class="route-info condensed"/>
+                                        <ui:Label text="CROSS-SERIES · STAGE CARDS" class="route-info condensed"/>
                                     </ui:VisualElement>
                                 </ui:Button>
                                 <ui:Button name="kof" tooltip="Select KOF" class="dungeon-card stage-kof">

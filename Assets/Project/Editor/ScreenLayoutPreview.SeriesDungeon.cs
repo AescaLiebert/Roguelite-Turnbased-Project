@@ -65,10 +65,17 @@ namespace FightingAllstar.EditorTools
                 _document = entryDocument;
                 Render(size, "Entry", false);
                 var entryRoot = entryDocument.rootVisualElement;
+                var openCircuit = DungeonFlowContext.CreateEntryProfile(null, 1, 0, openCircuitStageCards: true);
+                Check(DungeonFlowContext.GetProfileForId(openCircuit.Id).Mode == DungeonMode.SeriesDungeon &&
+                    DungeonFlowContext.GetProfileForId("dungeon.filter:*:1:0").Mode == DungeonMode.Route,
+                    "Open Circuit stage cards and legacy routes must resolve to distinct saved profiles.");
                 PressSeriesButton(entryRoot.Q<Button>("kof"));
                 Check(entryRoot.Q<DropdownField>("dungeon-mode").value == "Series Dungeon", "Selecting KOF did not choose Series Dungeon.");
                 Check(entryRoot.Q<Label>("stage-route-info").text.StartsWith("3 STAGES", StringComparison.Ordinal),
                     "The entry screen still describes a branching route.");
+                PressSeriesButton(entryRoot.Q<Button>("open-circuit"));
+                Check(entryRoot.Q<Label>("stage-route-info").text.StartsWith("3 STAGES", StringComparison.Ordinal),
+                    "Open Circuit must offer stage cards on the normal Dungeon entry path.");
                 PressSeriesButton(entryRoot.Q<Button>("start-run-button"));
 
                 _document = dungeonDocument;

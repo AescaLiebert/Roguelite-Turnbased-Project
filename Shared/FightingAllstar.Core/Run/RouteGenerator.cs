@@ -139,8 +139,8 @@ namespace FightingAllstar.Core.Run
             if (profile == null || string.IsNullOrWhiteSpace(profile.Id)) throw new ArgumentException("A stable dungeon profile id is required.");
             if (profile.GeneratorVersion != CurrentGeneratorVersion) throw new InvalidOperationException("Unsupported route generator version.");
             if (difficulty < 0 || difficulty > 100 || difficulty % 5 != 0) throw new ArgumentOutOfRangeException(nameof(difficulty), "Difficulty must be 0-100 in five-point steps.");
-            if (profile.Mode != DungeonMode.Route && string.IsNullOrEmpty(profile.SeriesId))
-                throw new InvalidOperationException("Series dungeons require a specific series.");
+            if (profile.Mode == DungeonMode.SeriesChallengeBoss && string.IsNullOrEmpty(profile.SeriesId))
+                throw new InvalidOperationException("A Series Challenge Boss requires a specific series.");
             if (profile.Mode != DungeonMode.SeriesDungeon)
             {
                 var requiredRows = profile.Mode == DungeonMode.SeriesChallengeBoss ? 2 : RequiredRows;

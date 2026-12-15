@@ -6,7 +6,7 @@ Shader "Fighting Allstar/Actor Heal Particles"
     }
     SubShader
     {
-        Tags { "Queue"="Transparent" "IgnoreProjector"="True" "RenderType"="Transparent" }
+        Tags { "Queue"="Transparent" "IgnoreProjector"="True" "RenderType"="Transparent" "RenderPipeline"="UniversalPipeline" }
         Blend SrcAlpha One
         ZWrite Off
         Cull Off
@@ -14,10 +14,10 @@ Shader "Fighting Allstar/Actor Heal Particles"
 
         Pass
         {
-            CGPROGRAM
+            HLSLPROGRAM
             #pragma vertex vert
             #pragma fragment frag
-            #include "UnityCG.cginc"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
             struct appdata
             {
@@ -33,18 +33,20 @@ Shader "Fighting Allstar/Actor Heal Particles"
                 float2 uv : TEXCOORD0;
             };
 
-            float _Shape;
+            CBUFFER_START(UnityPerMaterial)
+                float _Shape;
+            CBUFFER_END
 
             v2f vert(appdata v)
             {
                 v2f o;
-                o.vertex = UnityObjectToClipPos(v.vertex);
+                o.vertex = TransformObjectToHClip(v.vertex.xyz);
                 o.color = v.color;
                 o.uv = v.uv;
                 return o;
             }
 
-            fixed4 frag(v2f i) : SV_Target
+            half4 frag(v2f i) : SV_Target
             {
                 float2 q = i.uv * 2.0 - 1.0;
                 float mask = 0.0;
@@ -99,14 +101,14 @@ Shader "Fighting Allstar/Actor Heal Particles"
                 }
 
                 // Hot lime/pale-yellow core blend for luminous AAA anime aesthetic
-                fixed3 coreColor = fixed3(0.92, 1.0, 0.75);
-                fixed3 finalColor = lerp(i.color.rgb, coreColor, highlight);
+                half3 coreColor = half3(0.92, 1.0, 0.75);
+                half3 finalColor = lerp(i.color.rgb, coreColor, highlight);
 
                 // Additive blend output: alpha modulates intensity
                 float finalAlpha = saturate(i.color.a * mask);
-                return fixed4(finalColor * finalAlpha, finalAlpha);
+                return half4(finalColor * finalAlpha, finalAlpha);
             }
-            ENDCG
+            ENDHLSL
         }
     }
 }

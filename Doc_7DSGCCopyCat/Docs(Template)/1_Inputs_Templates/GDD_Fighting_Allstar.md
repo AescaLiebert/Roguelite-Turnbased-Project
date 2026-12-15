@@ -599,7 +599,7 @@ Both screens use the local `UI/zh-cn` font. The mode picker uses a dark arcade c
 | Format | Route |
 | --- | --- |
 | Series Dungeon | Stage-card map for a selected series. Easy has 3 stages, Normal and Hard have 6, Extreme has 9, and Nightmare has 12. |
-| Route Dungeon | Open Circuit cross-series branch map with Rest and stat boost nodes. |
+| Open Circuit | Cross-series stage-card map for new runs. Previously saved branching routes resume in their original format. |
 | Series Challenge Boss | A single boss with the chosen series restriction and a Relic Core reward. |
 
 Series Dungeon snapshots the account's eligible owned fighters and their progression and equipment on Confirm. The player prepares the formation for each encounter. Most stages offer a Normal card, an Elite card, and a Boon Card. Every third stage offers a Boss and a Boon Card. Winning one encounter advances the stage. Buying a Boon Card spends 60 Fragments and reveals another offer on the same stage. Normal, Elite, and Boss wins award 80, 110, and 125 Fragments respectively.

@@ -44,7 +44,8 @@ namespace FightingAllstar.Presentation.Route
         private TeamMetaSnapshot _meta;
         private bool _loadingMeta;
         public string SelectedStageId => _selectedStage;
-        private DungeonProfile Profile => DungeonFlowContext.CreateEntryProfile(Stages.First(s => s.Card == _selectedStage).Series, SelectedPhase, SelectedSubPhase, seriesBoss: _mode?.index == 1);
+        private DungeonProfile Profile => DungeonFlowContext.CreateEntryProfile(Stages.First(s => s.Card == _selectedStage).Series,
+            SelectedPhase, SelectedSubPhase, seriesBoss: _mode?.index == 1, openCircuitStageCards: true);
 
         private void OnEnable()
         {
@@ -115,9 +116,9 @@ namespace FightingAllstar.Presentation.Route
         private void UpdateModeOptions()
         {
             if (_mode == null) return;
-            var index = _mode.index == 1 ? 1 : 0;
-            var standardMode = _selectedStage == "open-circuit" ? "Route Dungeon" : "Series Dungeon";
-            _mode.choices = new List<string> { standardMode, "Series Challenge Boss" };
+            var index = _selectedStage != "open-circuit" && _mode.index == 1 ? 1 : 0;
+            _mode.choices = new List<string> { "Series Dungeon" };
+            if (_selectedStage != "open-circuit") _mode.choices.Add("Series Challenge Boss");
             _mode.SetValueWithoutNotify(_mode.choices[index]);
         }
         private void OpenPreview()
