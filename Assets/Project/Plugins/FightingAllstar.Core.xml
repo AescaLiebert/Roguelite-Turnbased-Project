@@ -127,6 +127,9 @@
         <member name="T:FightingAllstar.Core.Combat.AttackEffectSystem">
             <summary>Builds a local damage-calculation view for source-backed attack keywords.</summary>
         </member>
+        <member name="M:FightingAllstar.Core.Combat.BattleEngine.TryForfeit(FightingAllstar.Core.Combat.BattleState,FightingAllstar.Core.Combat.TeamSide,System.String,FightingAllstar.Core.Combat.BattleState@,System.String@)">
+            <summary>Deterministically completes an active battle by surrender or timeout forfeit.</summary>
+        </member>
         <member name="M:FightingAllstar.Core.Combat.BattleEngine.ExecutePassiveOperation(FightingAllstar.Core.Combat.BattleState,FightingAllstar.Core.Combat.FighterState,FightingAllstar.Core.Combat.CardEffectContext,FightingAllstar.Core.Content.CardEffectOperationDefinition,System.String,System.String)">
             <summary>Resolves supported effect operations emitted by passive reactions against their authored targets.</summary>
         </member>
@@ -151,8 +154,14 @@
         <member name="T:FightingAllstar.Core.Combat.BattleEntropy">
             <summary>Creates unpredictable seeds for battle-local random streams.</summary>
         </member>
+        <member name="T:FightingAllstar.Core.Combat.BattleFieldSystem">
+            <summary>Owns team-wide field slots (1 per team, unremovable, owner-linked, owner-turn-start duration).</summary>
+        </member>
         <member name="T:FightingAllstar.Core.Combat.BattlePlaybackState">
             <summary>Display-only event reducer. Never submitted back to the battle authority.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Combat.BattleProjectionMetadata">
+            <summary>Optional server-supplied match metadata attached to a recipient-scoped BattleView.</summary>
         </member>
         <member name="T:FightingAllstar.Core.Combat.BattleProjectionBuilder">
             <summary>Creates a recipient-scoped view without exposing the authoritative snapshot or the other hand.</summary>
@@ -243,6 +252,37 @@
         </member>
         <member name="T:FightingAllstar.Core.Combat.ImpactPresentationRules">
             <summary>Presentation grouping only; authoritative event order stays intact.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Combat.LateGamePunishmentRules">
+            <summary>
+            Deterministic rules for Late Game Punishment.
+            Round 10 start triggers a one-time warning; Round 10+ inflicts escalating System Damage at each
+            acting team's turn end (10% of current HP at Round 10 end, +10% per round up to 99% max).
+            </summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Combat.LateGamePunishmentRules.GetRoundNumber(System.Int32)">
+            <summary>Symmetric 1-based round number across both teams regardless of who went first.</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Combat.LateGamePunishmentRules.IsWarningTurnStart(FightingAllstar.Core.Combat.BattleState)">
+            <summary>True once at the beginning of Round 10 (the first-acting side's 10th turn).</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Combat.LateGamePunishmentRules.IsLateGamePhase(FightingAllstar.Core.Combat.BattleState)">
+            <summary>True from Round 10 onward in non-training battles.</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Combat.LateGamePunishmentRules.GetDamagePercent(FightingAllstar.Core.Combat.BattleState)">
+            <summary>Current HP percentage (0, 10..90, 99) inflicted at turn start.</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Combat.LateGamePunishmentRules.CalculateRawDamage(System.Int32,System.Int32)">
+            <summary>
+            Computes raw system punishment damage from current HP.
+            Leaves fighters at 1 HP minimum; a fighter already at 1 HP takes 0 damage.
+            </summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Combat.LateGamePunishmentRules.CreateDamagePolicy(FightingAllstar.Core.Combat.FighterState)">
+            <summary>
+            System Damage policy: ignores Immunity, DEF, Resistance, Damage Taken/Reduction, and Damage Caps,
+            while allowing Constructs and Shields to absorb before HP and guaranteeing at least 1 HP survives.
+            </summary>
         </member>
         <member name="T:FightingAllstar.Core.Combat.PassiveExecutionException">
             <summary>A bounded root failed. The caller must discard its working snapshot.</summary>
@@ -344,6 +384,9 @@
         <member name="T:FightingAllstar.Core.Content.BattleEntityDefinition">
             <summary>Authoritative battle-local object content. Presentation never supplies combat behavior.</summary>
         </member>
+        <member name="T:FightingAllstar.Core.Content.BattleFieldDefinition">
+            <summary>Authoritative team-wide field zone definition (1 per team, unremovable, owner-linked).</summary>
+        </member>
         <member name="T:FightingAllstar.Core.Content.CharacterMainPhase">
             <summary>Release stage assigned to a fighter. Numeric values align with legacy category IDs.</summary>
         </member>
@@ -362,11 +405,20 @@
         <member name="T:FightingAllstar.Core.Content.StatBlock">
             <summary>All ratios are stored as basis points. 10,000 basis points equals 100%.</summary>
         </member>
-        <member name="F:FightingAllstar.Core.Content.DamagePolicy.DamageReductionBp">
-            <summary>Normal-formula percentage reduction after variance, before elemental multipliers. 100 bp = 1%.</summary>
+        <member name="F:FightingAllstar.Core.Content.DamagePolicy.FinalDealtIncreaseBp">
+            <summary>Final-tier attacker damage dealt increase across all damage families. 100 bp = 1%.</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Content.DamagePolicy.FinalDealtDecreaseBp">
+            <summary>Final-tier attacker damage dealt decrease across all damage families. 100 bp = 1%.</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Content.DamagePolicy.FinalTakenIncreaseBp">
+            <summary>Final-tier target damage taken increase across all damage families. 100 bp = 1%.</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Content.DamagePolicy.FinalTakenDecreaseBp">
+            <summary>Final-tier target damage taken decrease across all damage families. 100 bp = 1%.</summary>
         </member>
         <member name="F:FightingAllstar.Core.Content.DamagePolicy.FinalReductionBp">
-            <summary>Normal-formula percentage reduction after all multipliers, before the final floor and damage cap.</summary>
+            <summary>Final-tier target damage reduction across all damage families, before the final floor and damage cap.</summary>
         </member>
         <member name="T:FightingAllstar.Core.Content.EffectOperationDefinition">
             <summary>Non-recursive effect payload shared by root effects and sequence steps.</summary>

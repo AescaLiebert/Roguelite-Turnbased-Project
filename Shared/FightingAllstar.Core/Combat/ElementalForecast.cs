@@ -225,7 +225,7 @@ namespace FightingAllstar.Core.Combat
                         if (!recipients.Contains(neighbor)) recipients.Add(neighbor);
                 if (id == ElementalReactionId.Superconduct) RecordShatter(branch, recipient, action, result);
                 recipient.ElementStatuses.ApplyReaction(id, "forecast",
-                    "forecast:reaction:" + id + ":" + action + ":" + recipient.Id, 0, 0);
+                    "forecast:reaction:" + id + ":" + action + ":" + recipient.Id, 0, 0, rule: decision.Reaction);
                 if (id == ElementalReactionId.ElectroCharged && recipient != target)
                     Record(branch, recipient, new ElementalReactionDecision { Reaction = decision.Reaction.Clone() }, action, result);
             }

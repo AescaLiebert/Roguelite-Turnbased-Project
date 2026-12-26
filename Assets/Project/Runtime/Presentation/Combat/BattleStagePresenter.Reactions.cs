@@ -54,13 +54,6 @@ namespace FightingAllstar.Presentation.Combat
             ISet<string> lethalTargetIds = null, bool isKoFinish = false, bool waitForCompletion = true)
         {
             if (impacts == null || impacts.Count == 0) yield break;
-            if (ProfilePlayback?.LiveActive == true)
-            {
-                _sfxPlayer.PlayHit(System.Linq.Enumerable.Any(impacts, fact=>fact.WasCritical));
-                foreach (var fact in impacts) ProfilePlayback.Record(fact);
-                yield return null;
-                yield break;
-            }
             var facts = new Dictionary<string, BattleEvent>();
             foreach (var item in impacts)
             {
@@ -69,9 +62,15 @@ namespace FightingAllstar.Presentation.Combat
                     !existing.WasStanceCancelled && HitReactionRules.ImpactPriority(item) > HitReactionRules.ImpactPriority(existing))
                     facts[item.TargetId] = item;
             }
+            PresentHits(facts, impacts);
+            if (ProfilePlayback?.LiveActive == true)
+            {
+                foreach (var fact in impacts) ProfilePlayback.Record(fact);
+                yield return null;
+                yield break;
+            }
             var entries = new List<ReactionPose>();
             var feedbackDuration = .28f * Mathf.Clamp(durationScale, .1f, 1f);
-            var anyCritical = false;
             foreach (var item in facts.Values)
             {
                 if (!TryView(item.TargetId, out var target) || !target.gameObject.activeInHierarchy) continue;
@@ -83,7 +82,6 @@ namespace FightingAllstar.Presentation.Combat
                 if (isKoTarget && (kind == HitReaction.Hit || kind == HitReaction.None))
                     kind = item.WasCritical ? HitReaction.KnockUp : HitReaction.KnockBack;
                 var lethalKnockDeath = isLethalTarget && (kind == HitReaction.KnockUp || kind == HitReaction.KnockBack || kind == HitReaction.KnockDown);
-                anyCritical |= item.WasCritical;
                 var moreHits = item.HitCount > 1 && item.HitIndex > 0 && item.HitIndex < item.HitCount && !isLethalTarget;
                 if (_reactionPoses.TryGetValue(target, out var active))
                 {
@@ -150,8 +148,6 @@ namespace FightingAllstar.Presentation.Combat
                 TriggerReaction(target, kind);
                 StartCoroutine(RunTargetReaction(entry));
             }
-            // Damage can still be heard when a stance keeps the recipient motionless.
-            _sfxPlayer?.PlayHit(anyCritical);
             if (entries.Count == 0 || !waitForCompletion) yield break;
             // Feedback does not move the held phase camera, even on critical impacts.
             yield return new WaitForSecondsRealtime(feedbackDuration);
@@ -310,7 +306,7 @@ namespace FightingAllstar.Presentation.Combat
                 {
                     entry.Fell = true;
                     TriggerIfPresent(target, "KnockFall");
-                    PlayCue(2);
+                    PlayCue(SfxCue.KnockLandSlam);
                 }
                 if (!entry.DeathTriggered && t >= .70f)
                 {
@@ -333,7 +329,7 @@ namespace FightingAllstar.Presentation.Combat
                 {
                     entry.Fell = true;
                     TriggerIfPresent(target, "KnockFall");
-                    PlayCue(2);
+                    PlayCue(SfxCue.KnockLandSlam);
                 }
                 if (!entry.DeathTriggered && t >= .56f)
                 {
@@ -350,7 +346,7 @@ namespace FightingAllstar.Presentation.Combat
             {
                 entry.Fell = true;
                 TriggerIfPresent(target, "KnockFall");
-                PlayCue(2);
+                PlayCue(SfxCue.KnockLandSlam);
             }
             if (!entry.DeathTriggered && t >= .48f)
             {
@@ -454,7 +450,7 @@ namespace FightingAllstar.Presentation.Combat
             {
                 entry.Fell = true;
                 TriggerIfPresent(entry.Target, "KnockFall");
-                PlayCue(2);
+                PlayCue(SfxCue.KnockLandSlam);
             }
             if (!entry.Recovering && t >= .76f)
             {

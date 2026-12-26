@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2dff930a7384ce2a32f7c75b849d0c4, type: 3}
+  m_Name: zarina14_Passive
+  m_EditorClassIdentifier: Assembly-CSharp::PassiveDefinitionSO
+  statusVisuals: []
+  definition:
+    BattleTraitGrants: []
+    Policies: []
+    Support:
+      Presence: 1
+      ExplosionMultiplierBp: 10000
+      SwirlStrengthBp: 0
+      SwirlPresence: 2
+      OpeningTeamGauge: 0
+      DamageHealLowestAllyBp: 0
+      BonusAgainstRecipeId: 
+      BonusCritChanceBp: 0
+      BonusDamageBp: 0
+      AttackerGaugeAgainstRecipeId: 
+      AttackerGaugeGainBp: 0
+      AfterAttackStatusRecipeId: 
+      RequiresElementalTeam: 0
+      AttackCadence: 0
+      CadenceTrigger: 0
+      CadenceDamageBp: 0
+      CadenceDotBp: 0
+    Id: fighter.official.zarina14.passive
+    Auras: []
+    Reactions: []
+    Triggers: []
+  studioSchema: 1
+  studioDefinitionJson: '{"BattleTraitGrants":[],"Policies":[],"Support":null,"Id":"fighter.official.zarina14.passive","Auras":[{"Id":"south-america-active-buff","Gate":{"MinimumTier":0,"MaximumTier":5,"Modes":3,"Presence":1,"AllowDefeatedOwner":false},"Targets":{"Relation":2,"IncludeOwner":true,"IncludeReserve":false,"AttributeId":null,"TraitId":null,"SeriesId":null,"FamilyId":null},"RequireRoster":true,"RosterRequirement":{"Kind":20,"RecipeId":null,"Tag":null,"StringValue":null,"Threshold":3,"Negate":false,"Logic":0,"Subject":0,"RosterFilter":{"Relation":2,"IncludeOwner":true,"IncludeReserve":false,"AttributeId":null,"TraitId":"trait.south-america","SeriesId":null,"FamilyId":null},"InitialRoster":false,"Children":[]},"Scaling":0,"ScalingKey":null,"ScalingRelation":0,"SourceStat":0,"HealthStepBp":100,"WholeHealthSteps":false,"Conditions":[],"MaximumUnits":2147483647,"Modifiers":[{"Target":0,"Stat":12,"Bundle":0,"Family":0,"Operation":2,"Amount":4000,"MissingHealthStepBp":0,"Element":0,"EntityDefinitionId":null,"AdditiveSourceStat":1,"AdditiveSourceStatCoefficientBp":0,"ScaleByStatusPotency":false,"PotencyCoefficientBp":10000,"ApplyAfterModifiers":false,"SerializedTarget":-1,"SerializedStat":-1,"SerializedBundle":-1,"SerializedFamily":-1,"SerializedOperation":-1,"SerializedElement":-1,"SerializedDotType":-1,"DotType":0,"SerializedReaction":-1,"Reaction":0,"IsLegacyDotDealt":false,"ResolvedTarget":0,"ResolvedStat":12,"ResolvedBundle":0,"ResolvedFamily":0,"ResolvedOperation":2,"ResolvedElement":0,"ResolvedDotType":0,"ResolvedReaction":0},{"Target":0,"Stat":5,"Bundle":0,"Family":0,"Operation":2,"Amount":4000,"MissingHealthStepBp":0,"Element":0,"EntityDefinitionId":null,"AdditiveSourceStat":1,"AdditiveSourceStatCoefficientBp":0,"ScaleByStatusPotency":false,"PotencyCoefficientBp":10000,"ApplyAfterModifiers":false,"SerializedTarget":-1,"SerializedStat":-1,"SerializedBundle":-1,"SerializedFamily":-1,"SerializedOperation":-1,"SerializedElement":-1,"SerializedDotType":-1,"DotType":0,"SerializedReaction":-1,"Reaction":0,"IsLegacyDotDealt":false,"ResolvedTarget":0,"ResolvedStat":5,"ResolvedBundle":0,"ResolvedFamily":0,"ResolvedOperation":2,"ResolvedElement":0,"ResolvedDotType":0,"ResolvedReaction":0},{"Target":0,"Stat":11,"Bundle":0,"Family":0,"Operation":2,"Amount":5000,"MissingHealthStepBp":0,"Element":0,"EntityDefinitionId":null,"AdditiveSourceStat":1,"AdditiveSourceStatCoefficientBp":0,"ScaleByStatusPotency":false,"PotencyCoefficientBp":10000,"ApplyAfterModifiers":false,"SerializedTarget":-1,"SerializedStat":-1,"SerializedBundle":-1,"SerializedFamily":-1,"SerializedOperation":-1,"SerializedElement":-1,"SerializedDotType":-1,"DotType":0,"SerializedReaction":-1,"Reaction":0,"IsLegacyDotDealt":false,"ResolvedTarget":0,"ResolvedStat":11,"ResolvedBundle":0,"ResolvedFamily":0,"ResolvedOperation":2,"ResolvedElement":0,"ResolvedDotType":0,"ResolvedReaction":0},{"Target":0,"Stat":6,"Bundle":0,"Family":0,"Operation":2,"Amount":5000,"MissingHealthStepBp":0,"Element":0,"EntityDefinitionId":null,"AdditiveSourceStat":1,"AdditiveSourceStatCoefficientBp":0,"ScaleByStatusPotency":false,"PotencyCoefficientBp":10000,"ApplyAfterModifiers":false,"SerializedTarget":-1,"SerializedStat":-1,"SerializedBundle":-1,"SerializedFamily":-1,"SerializedOperation":-1,"SerializedElement":-1,"SerializedDotType":-1,"DotType":0,"SerializedReaction":-1,"Reaction":0,"IsLegacyDotDealt":false,"ResolvedTarget":0,"ResolvedStat":6,"ResolvedBundle":0,"ResolvedFamily":0,"ResolvedOperation":2,"ResolvedElement":0,"ResolvedDotType":0,"ResolvedReaction":0}]}],"Reactions":[],"Triggers":[]}'

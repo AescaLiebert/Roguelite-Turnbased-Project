@@ -50,19 +50,7 @@ namespace FightingAllstar.Presentation.Combat
         }
 
         public static string Format(string authoredText, EffectDefinition effect, AuthoredDescription wording = null, int tier = 0)
-        {
-            var text = FormatCore(authoredText, effect, wording, tier);
-            var spread = SpreadClause(effect);
-            return spread.Length > 0 && text.IndexOf(spread, StringComparison.OrdinalIgnoreCase) < 0
-                ? text.TrimEnd('.') + ", and " + spread + "." : text;
-        }
-
-        private static string SpreadClause(EffectOperationDefinition effect) => effect?.Spread?.IsConfigured == true
-            ? "spread " + (effect.Spread.RatioBp / 100m).ToString("0.##", CultureInfo.InvariantCulture) + "% " + SpreadDamageType(effect) + " damage to surrounding enemies" : "";
-
-        private static string SpreadDamageType(EffectOperationDefinition effect) => effect.DamageElement != ElementId.None
-            ? effect.DamageElement.ToString() : effect.Family == DamageFamily.DamageOverTime ? "DOT" :
-            effect.Family == DamageFamily.ElementalReaction ? "elemental" : effect.Family.ToString().ToLowerInvariant();
+            => FormatCore(authoredText, effect, wording, tier);
 
         private static string FormatCore(string authoredText, EffectDefinition effect, AuthoredDescription wording, int tier)
         {
@@ -114,9 +102,15 @@ namespace FightingAllstar.Presentation.Combat
             {
                 // Explicit authored timing remains in the prose; damage wording must
                 // not imply that pre-action effects are applied after the hit.
-                var preSteps = effect.Sequence.Where(s => s?.Timing == CardEffectTiming.BeforeAction && s.Effect != null)
-                    .Select(s => DescribePreEffect(s.Effect)).Where(s => !string.IsNullOrEmpty(s)).ToArray();
-                if (preSteps.Length > 0) preSentence = string.Join(", then ", preSteps);
+                var preOps = effect.Sequence.Where(s => s?.Timing == CardEffectTiming.BeforeAction && s.Effect != null)
+                    .Select(s => s.Effect).ToArray();
+                if (CardEffectText.TryFormatOperations(preOps, out var combinedPre, damage.Target))
+                    preSentence = LowerFirst(combinedPre);
+                else
+                {
+                    var preSteps = preOps.Select(DescribePreEffect).Where(s => !string.IsNullOrEmpty(s)).ToArray();
+                    if (preSteps.Length > 0) preSentence = string.Join(", then ", preSteps);
+                }
             }
 
             if (after.Length > 0)
@@ -148,14 +142,12 @@ namespace FightingAllstar.Presentation.Combat
                 damageType = "<color=#" + color + ">" + elementName + "</color> " + damageType;
             }
             var target = TargetName(effect.Target);
-            var spreadClause = SpreadClause(effect);
-            var spread = spreadClause.Length > 0 ? ", and " + spreadClause : "";
             if (effect.Scaling == StatScaling.Fixed)
-                return "Inflict " + damageType + " equal to " + effect.Magnitude.ToString(CultureInfo.InvariantCulture) + " on " + target + spread;
+                return "Inflict " + damageType + " equal to " + effect.Magnitude.ToString(CultureInfo.InvariantCulture) + " on " + target;
             var stat = effect.Scaling == StatScaling.Defense ? StatId.Defense : effect.Scaling == StatScaling.MaxHealth ? StatId.MaxHealth :
                 effect.Scaling == StatScaling.SpecificStat ? effect.ScalingStat : StatId.Attack;
             return "Inflict " + damageType + " equal to " + (effect.CoefficientBp / 100d).ToString("0.##", CultureInfo.InvariantCulture) +
-                "% of the hero's " + CombatTextCatalog.StatName(stat) + " on " + target + spread;
+                "% of the hero's " + CombatTextCatalog.StatName(stat) + " on " + target;
         }
 
         private static string DescribePreEffect(EffectOperationDefinition effect) => effect.Kind switch

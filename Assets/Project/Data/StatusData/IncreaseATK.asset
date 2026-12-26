@@ -13,11 +13,14 @@ MonoBehaviour:
   m_Name: IncreaseATK
   m_EditorClassIdentifier: Assembly-CSharp::FightingAllstar.Presentation.Combat.StatusVisualData
   id: status.increase.attack
-  displayName: Increase ATK
+  displayName: ATK UP
   icon: {fileID: 21300000, guid: ceefe8e8f06b6324984bf6c50c0f94e5, type: 3}
+  actorVisualEffect: 0
+  shieldVisualProfile: {fileID: 0}
   polarity: 0
   keywords:
   - Increase ATK
   - status.increase.atk
   - status.increase.attack
   description: 
+  useRecipeDescription: 0

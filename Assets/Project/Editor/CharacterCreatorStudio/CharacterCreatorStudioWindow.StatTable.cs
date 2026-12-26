@@ -315,7 +315,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
         {
             _statTableRoster = CharacterObjectRegistrySO.LoadAll()
                 .Where(source => source != null && EditorUtility.IsPersistent(source))
-                .GroupBy(source => source.GetInstanceID()).Select(group => CreateStatTableRow(group.First()))
+                .GroupBy(source => source.GetEntityId()).Select(group => CreateStatTableRow(group.First()))
                 .OrderBy(row => row.Name, StringComparer.OrdinalIgnoreCase).ThenBy(row => row.Path, StringComparer.Ordinal).ToList();
             FilterStatTable();
         }
@@ -531,7 +531,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             }
             if (_statTableEdits.Count == 0) { SetStatus("No stat edits to save."); return; }
 
-            var rows = _statTableEdits.GroupBy(edit => edit.Source == null ? 0 : edit.Source.GetInstanceID()).ToArray();
+            var rows = _statTableEdits.GroupBy(edit => edit.Source == null ? EntityId.None : edit.Source.GetEntityId()).ToArray();
             var failures = new List<string>();
             var saved = 0;
             foreach (var group in rows)

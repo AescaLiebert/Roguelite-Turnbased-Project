@@ -24,10 +24,71 @@ namespace FightingAllstar.Core.Combat
         private sealed class ImpactScope : IDisposable
         {
             private readonly BattleState state;
+            private readonly ActionResolutionContext context;
             private readonly object previous;
             public ImpactScope(BattleState state, ActionResolutionContext context)
-            { this.state = state; previous = state.ActiveImpactContext; state.ActiveImpactContext = context; }
-            public void Dispose() { state.ActiveImpactContext = previous; }
+            { this.state = state; this.context = context; previous = state.ActiveImpactContext; state.ActiveImpactContext = context; }
+            public void Dispose() { if (context != null) context.DeferFatalDamage = false; state.ActiveImpactContext = previous; }
+        }
+
+        internal static bool TryDeferFatalDamage(BattleState state, FighterState source, FighterState target,
+            DamageResult damage, CombatPolicyReceipt receipt, string rootActionId)
+        {
+            if (state == null || target == null || damage == null) return false;
+            if (target.CannotDie || target.Health > 0 || !target.IsAlive) return false;
+            var context = state.ActiveImpactContext as ActionResolutionContext;
+            if (context == null || !context.DeferFatalDamage) return false;
+
+            var existing = context.PendingFatalDamages.Find(item => item.Target?.Id == target.Id);
+            if (existing != null)
+            {
+                if (receipt?.BypassFatalSave == true)
+                {
+                    existing.Receipt ??= new CombatPolicyReceipt();
+                    existing.Receipt.BypassFatalSave = true;
+                }
+                if (damage.Executed) existing.Damage.Executed = true;
+                if (existing.Damage.HealthLost <= 0 && damage.HealthLost > 0)
+                {
+                    existing.Source = source ?? existing.Source;
+                    existing.Damage = damage;
+                }
+            }
+            else
+            {
+                context.PendingFatalDamages.Add(new PendingFatalDamage
+                {
+                    Source = source,
+                    Target = target,
+                    Damage = damage,
+                    Receipt = receipt == null ? null : new CombatPolicyReceipt
+                    {
+                        CapReached = receipt.CapReached,
+                        CapPolicyId = receipt.CapPolicyId,
+                        CapAmount = receipt.CapAmount,
+                        BypassFatalSave = receipt.BypassFatalSave
+                    },
+                    RootActionId = rootActionId
+                });
+            }
+            if (!context.PendingDefeats.Contains(target))
+                context.PendingDefeats.Add(target);
+            return true;
+        }
+
+        private static void ResolveDeferredFatalDamages(BattleState state, ActionResolutionContext context)
+        {
+            if (state == null || context == null) return;
+            context.DeferFatalDamage = false;
+            if (context.PendingFatalDamages.Count == 0) return;
+            var batch = new List<PendingFatalDamage>(context.PendingFatalDamages);
+            context.PendingFatalDamages.Clear();
+            foreach (var entry in batch)
+            {
+                if (entry?.Target == null || !entry.Target.IsAlive || entry.Target.Health > 0 || entry.Target.CannotDie)
+                    continue;
+                CombatPolicySystem.ResolveFatalDamage(state, entry.Source, entry.Target, entry.Damage, entry.Receipt, entry.RootActionId);
+            }
         }
 
         private static IDisposable OpenImpact(BattleState state, ActionResolutionContext context,
@@ -84,6 +145,11 @@ namespace FightingAllstar.Core.Combat
             foreach (var contact in contacts.OrderBy(c => c.Slot).ThenBy(c => c.Origin.Id, StringComparer.Ordinal))
             {
                 if (contact.Origin.Side == context.Source.Side) continue;
+                if (definition.Conditions != null && definition.Conditions.Count > 0 &&
+                    !CardEffectSystem.ConditionsPass(definition.Conditions,
+                        new CardEffectContext { Battle = state, EffectOwner = context.Source, Actor = context.Source, SelectedTarget = contact.Origin, RootActionId = context.Card?.Id },
+                        contact.Origin))
+                    continue;
                 var amount = (int)System.Numerics.BigInteger.Min(int.MaxValue,
                     new System.Numerics.BigInteger(contact.Amount) * Math.Max(0, definition.RatioBp) / 10000);
                 if (amount <= 0) continue;
@@ -98,6 +164,7 @@ namespace FightingAllstar.Core.Combat
             {
                 var target = winner.target;
                 var policy = StatusSystem.BuildDamagePolicy(context.Source, target, DamageFamily.Spread);
+                policy.ExplosionFactorBp = TeamExplosionFactor(state, context.Source);
                 AddCadenceDamageBonus(policy, context.Elemental?.CadenceDamageBp ?? 0);
                 policy.Element = StatusSystem.ResolveDamageElement(context.Source, context.Effect.DamageElement);
                 policy.CannotCrit = policy.CannotBlock = true;
@@ -152,12 +219,12 @@ namespace FightingAllstar.Core.Combat
         {
             ResolveDeferredHitEffects(context);
             CharacterPassiveRuntime.ResolveFinalHitDamageReactions(state, card.Id);
-            // Damage-only sequence steps participate in this contact; utility retains its authored phase.
-            foreach (var timing in new[] { CardEffectTiming.AfterDamage, CardEffectTiming.AfterAction })
-                foreach (var target in targets)
-                    ApplyCardEffectSteps(state, rng, source, target, effect, card.Id, timing,
-                        card.Kind == CardKind.Ultimate, CardHealthDamageTotal(state, card.Id, target.Id),
-                        target == targets[0], resolution: context, finalImpactDamageOnly: true);
+            // Additional damage authored for AfterDamage joins this contact. AfterAction damage
+            // waits for the action's normal AfterAction window below the final impact resolver.
+            foreach (var target in targets)
+                ApplyCardEffectSteps(state, rng, source, target, effect, card.Id, CardEffectTiming.AfterDamage,
+                    card.Kind == CardKind.Ultimate, CardHealthDamageTotal(state, card.Id, target.Id),
+                    target == targets[0], resolution: context, finalImpactDamageOnly: true);
             context.ImpactSealed = true;
             if (effect.Spread?.Timing == SpreadTiming.Final)
             {
@@ -191,10 +258,14 @@ namespace FightingAllstar.Core.Combat
                     SetImpactReaction(state, context, FindFighter(state, fact.TargetId), fact);
                 }
             }
-            FlushEntityReactionFollowUps(state, rng, context.PendingDefeats);
+            if (!context.DeferEntityFollowUps) FlushEntityReactionFollowUps(state, rng, context.PendingDefeats);
             foreach (var followUp in context.FinalImpactFollowUps) followUp();
             context.FinalImpactFollowUps.Clear();
             StampImpactEvents(state, context, context.ImpactEventStart);
+            ResolveDeferredFatalDamages(state, context);
+            // Dispatch reaction passives once their reaction packets are committed, before
+            // card AfterDamage / AfterAction effects run. Entity follow-ups keep their own cadence.
+            if (!context.DeferEntityFollowUps) FlushCompletedElementalPassives(state, card.Id);
         }
 
         private static void StampImpactEvents(BattleState state, ActionResolutionContext context, int start)

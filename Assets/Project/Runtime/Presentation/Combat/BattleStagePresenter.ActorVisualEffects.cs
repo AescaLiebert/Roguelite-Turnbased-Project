@@ -45,6 +45,10 @@ namespace FightingAllstar.Presentation.Combat
                         explosionIds.Add(status.RecipeId ?? status.Recipe.Id);
             effect.Synchronize(ActorVisualEffectRules.IsStunned(fighter), _suppressedPersistentEffects.Contains(fighter.Id));
             effect.SynchronizeStatuses(ActorVisualEffectRules.PersistentStatuses(fighter));
+            effect.SynchronizeRageArt(ActorVisualEffectRules.HasTekkenRageArt(fighter));
+            // Five slots allow at most one four-piece bonus. Use the same live HP rule as combat.
+            var sets = fighter.Definition?.ArtifactLoadout?.Count > 0 ? ArtifactRules.ActiveSets(fighter) : null;
+            effect.SynchronizeArtifact(sets?.Count > 0 ? sets[0] : (ArtifactSet?)null);
         }
 
         /// <returns>How long playback should allow a supported grant effect to settle.</returns>
@@ -71,18 +75,39 @@ namespace FightingAllstar.Presentation.Combat
                 explosionIds.Add(applied.RecipeId ?? applied.Recipe.Id);
             }
             if (item.ShieldChanged && item.ShieldAfter > 0) ShieldActivated(item.TargetId, item.StatusRecipeId);
-            if (kinds.Count > 0 || debuff != ActorVisualEffectKind.None) PlayCue(applied.Recipe.Polarity == StatusPolarity.Debuff ? 1 : 3);
+            if (kinds.Count == 0 && debuff != ActorVisualEffectKind.None) PlayCue(applied.Recipe.Polarity == StatusPolarity.Debuff ? SfxCue.DebuffApplied : SfxCue.BuffApplied);
             return Mathf.Max(kinds.Count > 0 ? effect.GrantDuration : 0,
                 debuff != ActorVisualEffectKind.None ? effect.DebuffEnterDuration : 0);
         }
 
         public void ActorStatusDamageFeedback(BattleEvent item)
         {
-            if (item == null || item.Kind != BattleEventKind.DamageApplied ||
-                (!ActorVisualEffectRules.IsExplosionDamage(item) &&
-                !(item.TargetId != null && !string.IsNullOrEmpty(item.StatusRecipeId) && _explosionRecipes.TryGetValue(item.TargetId, out var ids) && ids.Contains(item.StatusRecipeId)))) return;
-            ActorEffects(item.TargetId)?.Explode();
-            PlayCue(2);
+            if (item == null || item.Kind != BattleEventKind.DamageApplied) return;
+            if (ActorVisualEffectRules.IsExplosionDamage(item) ||
+                (item.TargetId != null && !string.IsNullOrEmpty(item.StatusRecipeId) &&
+                 _explosionRecipes.TryGetValue(item.TargetId, out var ids) && ids.Contains(item.StatusRecipeId)))
+            {
+                ActorEffects(item.TargetId)?.Explode();
+                PlayCue(SfxCue.StatusExplosion);
+            }
+
+            if (!string.IsNullOrEmpty(item.SourceId) && !string.IsNullOrEmpty(item.TargetId))
+            {
+                var explicitHydro = ActorVisualEffectRules.IsHydroFollowUpDamage(item, out var isGuhuaConsume);
+                var sourceEffect = ActorEffects(item.SourceId);
+                var additionalHydroWithCrown = !explicitHydro &&
+                    item.DamageFamily == DamageFamily.Additional &&
+                    item.DamageElement == ElementId.Hydro &&
+                    sourceEffect != null && sourceEffect.HasHydroVisual;
+                if ((explicitHydro || additionalHydroWithCrown) && sourceEffect != null && TryView(item.TargetId, out var targetView))
+                {
+                    var targetPos = TryGetFighterBounds(targetView, out var bounds)
+                        ? bounds.center
+                        : targetView.position + Vector3.up * 1.1f;
+                    sourceEffect.TriggerHydroVolley(targetPos, isGuhuaConsume);
+                    PlayCue(SfxCue.HydroVolley);
+                }
+            }
         }
 
         public IEnumerator PresentStunnedTurn(BattleState state, TeamSide side)
@@ -147,6 +172,7 @@ namespace FightingAllstar.Presentation.Combat
             if (hidden) _suppressedPersistentEffects.Add(id);
             else _suppressedPersistentEffects.Remove(id);
             SetAuraActive(_readyAuras, id, !hidden);
+            SetAuraActive(_draftReadyAuras, id, !hidden);
             SetAuraActive(_stanceAuras, id, !hidden);
             SetAuraActive(_shieldAuras, id, !hidden);
             HideProfiledShields(id, hidden);
@@ -165,7 +191,7 @@ namespace FightingAllstar.Presentation.Combat
                 ActorHealVisual.PlayOn(view, height, radius, ground);
                 Pulse(targetId, new Color(.3f, 1f, .65f));
             }
-            PlayCue(3);
+            PlayCue(SfxCue.HealApplied);
         }
 
         private static void SetAuraActive(Dictionary<string, GameObject> auras, string id, bool active)
@@ -195,7 +221,7 @@ namespace FightingAllstar.Presentation.Combat
             var burstName = broken ? "Shield Break Burst" : activation ? "Shield Activation Burst" : "Shield Absorb Burst";
             var burst = CreateFrontShield(view, color, burstName);
             _bursts.Add(burst);
-            if (broken) PlayCue(2);
+            if (broken) PlayCue(SfxCue.ShieldBrokenBurst);
 
             var duration = broken ? .46f : .3f;
             var baseScale = burst.transform.localScale;
@@ -481,7 +507,7 @@ namespace FightingAllstar.Presentation.Combat
             ActorVisualEffectGeometry.Release(shield);
         }
 
-        private static bool IsShieldRenderer(Renderer renderer)
+        internal static bool IsShieldRenderer(Renderer renderer)
         {
             for (var current = renderer.transform; current != null; current = current.parent)
                 if (current.name.StartsWith("Shield ") || current.name == "Active Shield Aura") return true;

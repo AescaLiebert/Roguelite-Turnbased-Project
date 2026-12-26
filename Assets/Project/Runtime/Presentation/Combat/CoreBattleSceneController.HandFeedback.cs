@@ -13,25 +13,16 @@ namespace FightingAllstar.Presentation.Combat
         private int _dragDestination = -1;
         private readonly Dictionary<string, float> _dragSlots = new Dictionary<string, float>();
         private CardEnergyElement _dragLanding;
-        private Label _dragLandingLabel;
         private Dictionary<string, Vector2> _releasedHandPositions;
 
         private static bool CanMergePair(CardState a, CardState b) => a != null && b != null && a.Id != b.Id &&
             a.Kind == CardKind.Skill && b.Kind == CardKind.Skill && a.Rank < 3 && a.Rank == b.Rank &&
             a.OwnerFighterId == b.OwnerFighterId && a.SkillId == b.SkillId;
 
-        private void SetMergeHint(VisualElement view, bool available, bool ready, int rank = 0)
+        private void SetMergeHint(VisualElement view, bool available, bool ready)
         {
             var hint = view.Q<CardEnergyElement>("card-merge-hint");
             if (hint != null) { hint.Merge = available; hint.MergeReady = ready; hint.MarkDirtyRepaint(); }
-            var badge = view.Q<Label>("card-merge-badge");
-            if (badge != null)
-            {
-                // The held card already has the landing label; keep the partner's rank badge visible.
-                badge.style.display = ready && !view.ClassListContains("drag-held") ? DisplayStyle.Flex : DisplayStyle.None;
-                badge.text = ready ? "RANK " + (rank >= 3 ? "III" : "II") : string.Empty;
-                badge.EnableInClassList("merge-ready", ready);
-            }
         }
 
         private void RefreshMergeAvailability(BattleTeamState team)
@@ -69,9 +60,6 @@ namespace FightingAllstar.Presentation.Combat
                 _dragLanding.style.width = face.resolvedStyle.width + 28f;
                 _dragLanding.style.height = face.resolvedStyle.height + 32f;
                 _dragLanding.style.right = _dragLanding.style.bottom = StyleKeyword.Auto;
-                _dragLandingLabel = new Label("MOVE") { pickingMode = PickingMode.Ignore };
-                _dragLandingLabel.AddToClassList("drag-landing-label");
-                _dragLanding.Add(_dragLandingLabel);
                 _effectsLayer.Add(_dragLanding);
             }
         }
@@ -90,7 +78,7 @@ namespace FightingAllstar.Presentation.Combat
                 var distance = Mathf.Abs(pointerX - left - CardWidth * .5f);
                 if (distance < nearest) { nearest = distance; destination = i; }
             }
-            if (destination != _dragDestination) _stage?.PlayCue(0);
+            if (destination != _dragDestination) _stage?.PlayCue(SfxCue.CardUiInteract);
             _dragDestination = destination;
             var preview = team.Clone();
             var held = preview.Hand[_dragOriginalIndex];
@@ -101,22 +89,13 @@ namespace FightingAllstar.Presentation.Combat
             var merges = new List<BattleEvent>();
             CardRules.MergeAdjacent(preview, null, merges, false);
             var mergingIds = new HashSet<string>(merges.SelectMany(item => new[] { item.CardId, item.ConsumedCardId }));
-            var mergeGroups = new Dictionary<string, HashSet<string>>();
-            var mergeRanks = new Dictionary<string, int>();
-            foreach (var merge in merges)
-            {
-                if (!mergeGroups.TryGetValue(merge.CardId, out var group)) group = new HashSet<string> { merge.CardId };
-                if (mergeGroups.TryGetValue(merge.ConsumedCardId, out var consumedGroup)) group.UnionWith(consumedGroup);
-                else group.Add(merge.ConsumedCardId);
-                foreach (var id in group) { mergeGroups[id] = group; mergeRanks[id] = merge.Amount; }
-            }
             var hasPartner = team.Hand.Any(candidate => CanMergePair(held, candidate));
             foreach (var pair in _handCardViews)
             {
                 var candidate = team.Hand.Find(card => card.Id == pair.Key);
                 var compatible = CanMergePair(held, candidate) || (pair.Key == cardId && hasPartner);
                 var ready = mergingIds.Contains(pair.Key);
-                SetMergeHint(pair.Value, compatible || ready, ready, mergeRanks.TryGetValue(pair.Key, out var rank) ? rank : 0);
+                SetMergeHint(pair.Value, compatible || ready, ready);
                 var energy = pair.Value.Q<CardEnergyElement>("card-energy");
                 if (energy != null)
                 {
@@ -140,7 +119,6 @@ namespace FightingAllstar.Presentation.Combat
                 var local = _effectsLayer.WorldToLocal(_handRow.LocalToWorld(new Vector2(left, 0)));
                 _dragLanding.style.left = local.x - 14f;
                 _dragLanding.style.top = local.y - 16f;
-                _dragLandingLabel.text = mergeRanks.TryGetValue(cardId, out var landingRank) ? "RANK " + (landingRank >= 3 ? "III" : "II") : destination == _dragOriginalIndex ? "RETURN" : "MOVE";
             }
         }
 
@@ -154,7 +132,6 @@ namespace FightingAllstar.Presentation.Combat
             _dragSlots.Clear();
             _dragLanding?.RemoveFromHierarchy();
             _dragLanding = null;
-            _dragLandingLabel = null;
             foreach (var view in _handCardViews.Values)
             {
                 view.RemoveFromClassList("drag-held");

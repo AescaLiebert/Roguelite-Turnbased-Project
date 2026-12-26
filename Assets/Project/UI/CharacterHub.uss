@@ -1,225 +1,135 @@
 @import url("project://database/Assets/Project/Resources/UI/ScreenShell.uss?fileID=7433441132597879392&guid=6d1566d098bce684493804ab080e2ee6&type=3#ScreenShell");
 @import url("../Resources/UI/CharacterLookup.uss");
-.hub-page { flex-grow: 1; min-width: 0; min-height: 0; flex-direction: row; background-color: rgba(7, 15, 26, .30); }
-.hub-background { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-image: url("../Art/UI/DungeonEntry/ArenaBackground.png"); -unity-background-scale-mode: scale-and-crop; }
-.hub-background-tint { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: rgba(5, 12, 23, .40); }
-.hub-hero { width: 50%; flex-shrink: 0; min-height: 0; overflow: hidden; }
-.hub-portrait { position: absolute; left: 0; top: 0; width: 50%; height: 100%; }
-.hub-identity { position: absolute; left: 22px; right: 8px; bottom: 28px; flex-direction: row; align-items: center; padding: 18px; border-left-width: 8px; border-left-color: rgb(238, 40, 54); background-color: rgba(8, 15, 25, .90); }
-.hub-character-icon { flex-shrink: 0; margin-right: 16px; }
-.hub-identity-copy { flex-grow: 1; min-width: 0; }
-.hub-name { font-size: 54px; white-space: normal; }
-.hub-meta { font-size: 20px; color: rgb(110, 235, 204); white-space: normal; }
-.hub-progression { font-size: 24px; margin-top: 8px; color: rgb(176, 205, 234); white-space: normal; }
-.hub-details { flex-grow: 1; flex-basis: 0; min-width: 0; min-height: 0; padding: 24px 28px 24px 12px; }
-.hub-tabs { flex-direction: row; flex-shrink: 0; margin-bottom: 18px; }
-.hub-tab { flex-grow: 1; flex-basis: 0; min-width: 0; min-height: 68px; border-width: 1px; border-color: rgb(84, 125, 158); background-color: rgba(9, 20, 35, .96); color: rgb(159, 183, 218); font-size: 21px; padding: 8px 4px; white-space: normal; }
-.hub-tab:hover { background-color: rgb(37, 53, 74); }
-.hub-tab.selected { background-color: rgb(196, 25, 43); border-color: rgb(255, 83, 80); color: rgb(255, 244, 230); border-bottom-width: 3px; }
-.hub-scroll { flex-grow: 1; flex-basis: 0; min-height: 0; }
-.hub-tab-page { padding-right: 2px; }
-.hub-card { background-color: rgba(8, 18, 31, .97); border-width: 1px; border-color: rgb(101, 145, 176); border-top-color: rgb(211, 53, 58); padding: 20px; margin-bottom: 16px; flex-direction: row; min-width: 0; }
-.hub-column { flex-direction: column; }
-.hub-passive { min-height: 160px; align-items: center; }
-.hub-skill-art { width: 104px; height: 112px; flex-shrink: 0; margin-right: 18px; border-width: 2px; border-color: rgb(211, 54, 59); background-color: rgb(41, 19, 32); -unity-background-scale-mode: scale-to-fit; justify-content: center; align-items: center; }
-.hub-art-placeholder { font-size: 56px; color: rgb(246, 69, 77); }
-.hub-card-copy { flex-grow: 1; flex-basis: 0; min-width: 0; }
-.hub-eyebrow { font-size: 22px; color: rgb(161, 185, 220); margin-bottom: 8px; white-space: normal; }
-.hub-card-title { font-size: 32px; margin-bottom: 8px; white-space: normal; }
-.hub-rules { font-size: 23px; color: rgb(190, 211, 233); white-space: normal; }
-.hub-rank-row { flex-direction: row; align-items: center; margin-bottom: 14px; }
-.hub-rank-row > Label { flex-grow: 1; margin-bottom: 0; }
-.hub-rank { width: 60px; height: 38px; margin-left: 8px; border-width: 1px; border-color: rgb(188, 52, 66); background-color: rgb(15, 26, 42); color: rgb(232, 101, 103); font-size: 23px; }
-.hub-rank.selected { background-color: rgb(193, 24, 43); color: white; }
-.hub-skills { flex-direction: row; }
-.hub-skill { flex-grow: 1; flex-basis: 0; min-width: 0; min-height: 210px; }
-.hub-first-card { margin-right: 14px; }
-.hub-skill .hub-skill-art { width: 88px; height: 96px; margin-right: 14px; }
-.hub-skill .hub-card-title { font-size: 28px; }
-.hub-ultimate { border-color: rgb(232, 187, 103); background-color: rgba(63, 47, 25, .97); min-height: 154px; }
-.hub-ultimate .hub-skill-art { border-color: rgb(237, 194, 115); }
-.hub-ultimate .hub-card-title, .hub-ultimate .hub-eyebrow { color: rgb(255, 225, 166); }
-.hub-summary-row { flex-direction: row; }
-.hub-summary { flex-direction: column; flex-grow: 1; flex-basis: 0; min-width: 0; }
-.hub-link { min-height: 34px; margin-top: 12px; border-width: 0; background-color: rgba(0, 0, 0, 0); color: rgb(180, 208, 238); font-size: 23px; -unity-text-align: middle-left; }
-.hub-link:hover { color: white; background-color: rgb(31, 51, 71); }
-.hub-footer { flex-shrink: 0; flex-direction: row; align-items: center; padding-top: 16px; }
-.hub-footer-caption { flex-grow: 1; font-size: 18px; color: rgb(164, 193, 219); }
-.hub-back { min-height: 64px; font-size: 30px; }
-.hub-page-title { font-size: 44px; white-space: normal; margin-bottom: 12px; }
-.hub-note { font-size: 20px; color: rgb(171, 196, 218); white-space: normal; margin-bottom: 18px; flex-shrink: 0; width: 100%; }
-.hub-deferred { min-height: 56px; font-size: 28px; }
-.hub-stats { flex-direction: row; flex-wrap: wrap; }
-.hub-stat { flex-grow: 1; min-width: 130px; margin: 0 10px 14px 0; padding: 14px; background-color: rgb(15, 32, 47); border-left-width: 2px; border-left-color: rgb(170, 198, 227); }
-.hub-stat Label { white-space: normal; }
-.hub-stat-value { font-size: 34px; }
-#hub-level-preview { margin: 12px 0; font-size: 23px; }
-#hub-level-preview .unity-base-field__input { min-height: 40px; color: white; background-color: rgb(21, 39, 57); }
-.hub-constellation-track { flex-direction: row; justify-content: space-between; padding: 28px 12px; margin-bottom: 16px; border-width: 1px; border-color: rgb(90, 131, 164); background-color: rgba(8, 18, 31, .95); }
-.hub-node { flex-grow: 1; align-items: center; min-width: 0; }
-.hub-node-button { width: 74px; height: 74px; border-radius: 37px; border-width: 2px; border-color: rgb(75, 104, 135); color: rgb(136, 162, 191); background-color: rgb(17, 28, 43); font-size: 27px; }
-.hub-node-button.unlocked { border-color: rgb(210, 57, 65); color: rgb(255, 219, 197); }
-.hub-node-button.selected { border-color: rgb(255, 214, 141); background-color: rgb(98, 40, 47); color: white; }
-.hub-node-state { margin-top: 10px; font-size: 18px; color: rgb(160, 189, 221); }
-.hub-equipment-slots { flex-direction: row; flex-wrap: wrap; margin-bottom: 16px; }
-.hub-equipment-slot { flex-grow: 1; flex-basis: 0; min-width: 120px; min-height: 150px; margin: 4px; border-width: 1px; border-color: rgb(91, 132, 165); background-color: rgba(8, 20, 34, .97); align-items: center; justify-content: center; }
-.hub-equipment-slot.selected { border-color: rgb(248, 207, 133); background-color: rgb(32, 42, 55); }
-.hub-equipment-symbol { font-size: 50px; color: rgb(129, 158, 189); }
-.hub-equipment-caption { font-size: 22px; color: rgb(163, 192, 221); margin-top: 12px; }
-.compact-layout .hub-details { padding: 16px; }
-.compact-layout .hub-identity { left: 12px; bottom: 16px; padding: 12px; }
-.compact-layout .hub-name { font-size: 38px; }
-.compact-layout .hub-meta { font-size: 18px; }
-.compact-layout .hub-identity-tag { font-size: 12px; padding: 3px 6px; }
-.compact-layout .hub-progression { font-size: 20px; }
-.compact-layout .hub-tab { min-height: 48px; font-size: 15px; padding: 6px 2px; }
-.compact-layout .hub-tabs { margin-bottom: 12px; }
-.compact-layout .hub-card { padding: 14px; margin-bottom: 12px; }
-.compact-layout .hub-passive { min-height: 132px; }
-.compact-layout .hub-skill { min-height: 180px; }
-.compact-layout .hub-skill-art { width: 70px; height: 82px; margin-right: 12px; }
-.compact-layout .hub-skill .hub-skill-art { width: 52px; height: 62px; margin-right: 10px; }
-.compact-layout .hub-card-title, .compact-layout .hub-skill .hub-card-title { font-size: 24px; }
-.compact-layout .hub-rules { font-size: 18px; }
-.compact-layout .hub-eyebrow { font-size: 18px; }
-.compact-layout .hub-ultimate { min-height: 132px; }
-.compact-layout .hub-footer { padding-top: 10px; }
-.compact-layout .hub-back { min-height: 52px; font-size: 24px; padding: 8px 16px; }
-.compact-layout .hub-page-title { font-size: 34px; }
-.compact-layout .hub-node-button { width: 58px; height: 58px; border-radius: 29px; font-size: 23px; }
-.compact-layout .hub-node-state { font-size: 16px; }
-.narrow-layout .hub-page { flex-direction: column; }
-.narrow-layout .hub-hero { width: 100%; height: 240px; flex-shrink: 0; }
-.narrow-layout .hub-portrait { width: 100%; height: 180px; }
-.narrow-layout .artifact-mode .hub-portrait { display: none; }
-.narrow-layout .hub-identity { left: 32%; right: 16px; bottom: 24px; border-left-width: 4px; }
-.narrow-layout .hub-character-icon { display: none; }
-.narrow-layout .hub-name { font-size: 40px; }
-.narrow-layout .hub-details { padding-top: 0; }
-.narrow-layout .hub-footer-caption { display: none; }
-.narrow-layout .hub-back { flex-grow: 1; }
-.narrow-layout .hub-skills { flex-direction: column; }
-.narrow-layout .hub-skill.hub-first-card { margin-right: 0; }
-.narrow-layout .hub-skill { flex-basis: auto; min-height: 120px; }
-.hub-panel-heading { flex-direction: row; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-.hub-panel-heading .hub-page-title { flex-grow: 1; margin-bottom: 0; }
-.hub-kit-icons { flex-direction: row; flex-wrap: wrap; align-items: center; padding: 14px 8px; }
-.hub-kit-card { width: 114px; height: 182px; min-height: 182px; margin-right: 26px; margin-bottom: 12px; flex-shrink: 0; }
-.hub-kit-card #card-button { width: 108px; height: 178px; min-height: 178px; }
-.hub-kit-card #card-skill-slot { font-size: 15px; }
-.hub-passive-icon { width: 100px; height: 100px; min-height: 100px; flex-shrink: 0; border-radius: 50px; border-width: 2px; border-color: rgb(89, 210, 223); padding: 8px; background-color: rgb(9, 45, 57); margin: 0 8px 12px 0; }
-.hub-passive-icon:hover, .hub-passive-icon:focus { border-color: rgb(255, 221, 156); }
-#hub-passive-image { width: 80px; height: 80px; min-height: 80px; flex-shrink: 0; border-radius: 42px; }
-.hub-passive-marker { position: absolute; right: 0; bottom: 0; width: 30px; height: 30px; border-radius: 15px; background-color: rgb(16, 77, 89); color: white; -unity-text-align: middle-center; font-size: 20px; }
-.hub-materials { margin: 16px 0; flex-wrap: wrap; }
-.hub-materials .item-reward-tile { width: 130px; margin-right: 10px; }
-.hub-materials .item-reward-name { font-size: 16px; }
-.hub-materials .material-shortage .item-reward-frame { border-color: rgb(255, 106, 121); }
-.hub-material-requirement { white-space: normal; font-size: 17px; color: rgb(134, 225, 178); }
-.material-shortage .hub-material-requirement { color: rgb(255, 135, 148); }
-.hub-upgrade-result { color: rgb(135, 237, 187); white-space: normal; font-size: 22px; padding: 10px 0; }
-.compact-layout .hub-stat { min-width: 100px; padding: 10px; }
-.compact-layout .hub-stat-value { font-size: 27px; }
-.compact-layout .hub-kit-card { margin-right: 18px; }
-.narrow-layout .hub-hero { height: 180px; }
-.narrow-layout .hub-kit-card { margin-right: 22px; }
-
-/* One progression view, with the current action determined by the level cap. */
-.hub-upgrade-page { padding: 8px 12px 12px 4px; }
-.hub-upgrade-page .hub-page-title { margin-bottom: 4px; }
-.hub-upgrade-fighter { font-size: 24px; color: rgb(178, 213, 232); margin-bottom: 16px; white-space: normal; }
-.hub-upgrade-level-row { flex-direction: row; align-items: center; flex-shrink: 0; padding: 12px 0; border-bottom-width: 1px; border-bottom-color: rgba(164, 196, 226, .4); margin-bottom: 12px; }
-.hub-upgrade-level { font-size: 34px; flex-shrink: 0; }
-.hub-upgrade-cap-preview { flex-grow: 1; -unity-text-align: middle-right; margin-left: 12px; font-size: 21px; color: rgb(231, 211, 159); white-space: normal; }
-.hub-upgrade-stats { margin-bottom: 28px; flex-shrink: 0; }
-.hub-upgrade-stat-row { flex-direction: row; align-items: center; min-height: 56px; padding: 8px 12px; border-bottom-width: 1px; border-bottom-color: rgba(167, 194, 221, .14); background-color: rgba(12, 29, 45, .55); }
-.hub-upgrade-stat-row Label { font-size: 25px; }
-.hub-upgrade-stat-label { width: 28%; flex-shrink: 0; color: rgb(192, 216, 233); }
-.hub-upgrade-stat-current { flex-grow: 1; flex-basis: 0; min-width: 0; -unity-text-align: middle-right; }
-.hub-upgrade-stat-arrow { width: 52px; flex-shrink: 0; -unity-text-align: middle-center; color: rgb(142, 168, 194); }
-.hub-upgrade-stat-next { width: 35%; flex-shrink: 0; -unity-text-align: middle-right; color: rgb(178, 235, 155); }
-.hub-upgrade-material-section { flex-shrink: 0; margin-bottom: 10px; }
-.hub-upgrade-material-title { font-size: 25px; color: rgb(241, 215, 158); }
-.hub-upgrade-page .hub-materials { flex-wrap: nowrap; margin: 8px 0; }
-.hub-upgrade-page .hub-materials .item-reward-tile { width: 120px; min-height: 130px; margin: 0 14px 0 0; padding: 4px; }
-.hub-upgrade-page .hub-materials .item-reward-frame { width: 106px; height: 106px; }
-.hub-upgrade-page .hub-materials .item-reward-name { display: none; }
-.hub-upgrade-page .hub-material-requirement { font-size: 18px; margin-top: 4px; }
-.hub-upgrade-state { font-size: 18px; margin-bottom: 14px; }
-.hub-upgrade-action-row { flex-direction: row; align-items: center; flex-shrink: 0; padding-top: 16px; border-top-width: 1px; border-top-color: rgba(164, 196, 226, .4); }
-.hub-upgrade-coin-icon { width: 34px; height: 34px; margin-right: 10px; }
-.hub-upgrade-coin-copy { flex-grow: 1; min-width: 0; }
-.hub-upgrade-coin-cost { font-size: 26px; }
-.hub-upgrade-coin-owned { font-size: 15px; color: rgb(174, 198, 219); }
-.hub-upgrade-coin-cost.material-shortage { color: rgb(255, 135, 148); }
-#hub-upgrade-action { width: 42%; min-height: 66px; font-size: 30px; margin-left: 14px; }
-.compact-layout .hub-upgrade-page { padding: 0 4px; }
-.compact-layout .hub-upgrade-page .hub-page-title { font-size: 28px; margin-bottom: 2px; }
-.compact-layout .hub-upgrade-fighter { font-size: 18px; margin-bottom: 8px; }
-.compact-layout .hub-upgrade-level-row { padding: 6px 0; margin-bottom: 8px; }
-.compact-layout .hub-upgrade-level { font-size: 26px; }
-.compact-layout .hub-upgrade-cap-preview { font-size: 16px; }
-.compact-layout .hub-upgrade-stats { margin-bottom: 14px; }
-.compact-layout .hub-upgrade-stat-row { min-height: 32px; padding: 4px 8px; }
-.compact-layout .hub-upgrade-stat-row Label { font-size: 20px; }
-.compact-layout .hub-upgrade-stat-arrow { width: 32px; }
-.compact-layout .hub-upgrade-material-title { font-size: 20px; }
-.compact-layout .hub-upgrade-page .hub-materials .item-reward-tile { width: 92px; min-height: 96px; margin-right: 12px; padding: 2px; }
-.compact-layout .hub-upgrade-page .hub-materials .item-reward-frame { width: 80px; height: 80px; }
-.compact-layout .hub-upgrade-page .hub-material-requirement { font-size: 14px; margin-top: 2px; }
-.compact-layout .hub-upgrade-material-section { margin-bottom: 4px; }
-.compact-layout .hub-upgrade-state { font-size: 15px; margin-bottom: 8px; }
-.compact-layout .hub-upgrade-action-row { padding-top: 8px; }
-.compact-layout .hub-upgrade-coin-cost { font-size: 22px; }
-.compact-layout #hub-upgrade-action { min-height: 48px; font-size: 24px; padding: 8px 12px; }
-
-.hub-upgrade-page { background-color: rgba(7, 19, 34, .82); border-top-width: 2px; border-top-color: rgb(208, 52, 63); }
-.hub-upgrade-action-row { justify-content: flex-end; }
-
-.hub-scroll .hub-fitted-content { flex-grow: 1; }
-.hub-upgrade-page { flex-grow: 1; min-height: 100%; justify-content: space-between; padding-bottom: 0; }
-.hub-upgrade-preview { flex-shrink: 0; align-self: stretch; }
-.hub-upgrade-controls { flex-shrink: 0; align-self: stretch; margin-top: 20px; }
-.hub-upgrade-controls .hub-upgrade-action-row { padding-bottom: 0; }
-.compact-layout .hub-upgrade-controls { margin-top: 12px; }
-.hub-upgrade-page .hub-materials .item-reward-tile { min-height: 114px; }
-.compact-layout .hub-upgrade-page .hub-materials .item-reward-tile { min-height: 86px; }
-.hub-materials .material-shortage .item-reward-amount { color: rgb(190, 52, 68); }
+/* Connector 36:114 / 37:291. The right column starts at 1092 of 1920;
+   the portrait and attribute print share the same 1024-square art bounds. */
+.hub-page { flex-grow: 1; min-height: 0; overflow: hidden; background-color: #0b0b0c; color: #d1d0ce; }
+.hub-fill { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.hub-portrait { position: absolute; left: 5.3%; width: 53.33%; top: 5.2%; bottom: 0; }
+#hub-shadow { translate: -3.3% 0.5%; opacity: .78; }
+.hub-hero { position: absolute; left: 12.8%; right: 47%; top: 10%; bottom: 1%; }
+.hub-navigation { position: absolute; left: 8.7%; right: 43.5%; top: 45%; height: 12%; flex-direction: row; justify-content: space-between; align-items: center; }
+.hub-navigation Button { width: 7.4%; height: 100%; padding: 0; margin: 0; background-image: none; background-color: transparent; border-width: 0; font-size: 58px; color: #fafafa; text-shadow: 0 3px 5px #000; transition-property: scale, color; transition-duration: 120ms; }
+.hub-navigation Button:hover, .hub-navigation Button:focus { color: #ffdc55; scale: 1.12 1.12; }
+.hub-navigation Button:active { scale: 0.92 0.92; }
+.hub-navigation Button:disabled { opacity: .22; }
+.hub-tabs { position: absolute; top: 27%; left: 1.8%; width: 7%; height: 51%; align-items: center; justify-content: space-between; }
+.hub-tab, #hub-close { width: 110px; height: 110px; min-height: 0; flex-shrink: 0; margin: 0; padding: 0; border-radius: 60px; border-width: 4px; border-color: #39383b; border-top-color: #636266; border-bottom-color: #161518; background-image: none; background-color: #201f22; color: #d8d7d7; font-size: 19px; transition-property: scale, background-color, color; transition-duration: 150ms; }
+.hub-tab:hover, .hub-tab:focus, #hub-close:hover { background-color: #38353f; color: white; scale: 1.04 1.04; }
+.hub-tab.selected { background-color: #ffd440; color: #181513; border-color: #e9ae1c; border-top-color: #ffef9f; scale: 1.06 1.06; }
+.hub-tab:active, #hub-close:active { scale: 0.94 0.94; }
+.hub-top, .hub-wallet, .hub-panel-heading, .hub-name-row, .hub-upgrade-level-row, .hub-upgrade-action-row, .hub-kit-icons { flex-direction: row; align-items: center; flex-shrink: 0; }
+.hub-top { position: absolute; top: 2.6%; left: 2%; }
+#hub-close { width: 84px; height: 84px; font-size: 40px; background-color: #342e49; border-color: #19171e; border-top-color: #56516b; color: white; }
+.hub-wallet { margin-left: 36px; border-width: 4px; border-color: #4c4c4c; border-radius: 42px; background-color: #060606; padding: 8px 24px 8px 12px; }
+.hub-wallet .account-coin { width: 46px; height: 46px; }
+#hub-coins { font-size: 28px; color: white; margin-left: 20px; }
+.hub-details { position: absolute; left: 56.9%; right: 3.3%; top: 5.2%; bottom: 3%; }
+.hub-scroll, .hub-scroll .hub-fitted-content { flex-grow: 1; min-height: 0; }
+.hub-tab-page { flex-shrink: 0; min-width: 0; padding: 0 6px 8px; }
+.hub-panel-heading, .hub-upgrade-level-row { justify-content: space-between; margin-bottom: 12px; }
+.hub-level { font-size: 99px; color: #cac9c9; margin: 0; padding: 0; }
+#hub-stat-details { border-radius: 28px; padding: 6px 22px; font-size: 23px; background-color: #232325; color: #d6d6d6; border-width: 2px; border-color: #545457; }
+#hub-stat-details:hover { color: #ffda4b; border-color: #ffda4b; }
+.hub-identity { padding: 20px 24px; min-height: 204px; justify-content: center; background-color: #c8c8c8; border-width: 7px; border-color: #363639; border-top-color: #4b4b4c; border-bottom-color: #242425; border-radius: 48px; flex-shrink: 0; }
+#hub-attribute { width: 66px; height: 66px; margin-right: 16px; flex-shrink: 0; }
+.hub-name { flex-grow: 1; flex-basis: 0; min-width: 0; font-size: 42px; white-space: normal; color: #1b191b; }
+.hub-identity .hub-identity-tags { margin-top: 12px; }
+.hub-identity .hub-identity-tag { border-radius: 24px; padding: 9px 17px; margin-right: 9px; font-size: 17px; border-color: #a3a3a3; background-color: #b4b4b4; color: #151515; }
+.hub-identity .hub-phase-tag { background-color: #f0ca52; border-color: #cca73a; }
+.hub-page .basic-stat-preview { margin: 16px 0 22px; }
+.hub-page .basic-stat-row { padding: 0 22px; min-height: 60px; background-color: transparent; border-width: 0; }
+.hub-page .basic-stat-row Label { font-size: 33px; color: #c9c8c6; }
+.hub-page .basic-stat-row .basic-stat-next { color: #dbef9d; }
+.hub-page .basic-stat-row.hub-cc { min-height: 84px; border-bottom-width: 3px; border-bottom-color: #878787; margin-bottom: 8px; }
+.hub-page .hub-cc Label { font-size: 43px; }
+.hub-kit-panel { background-color: #19191bf5; border-radius: 28px; padding: 22px 8px; flex-shrink: 0; }
+.hub-kit-icons { justify-content: space-evenly; }
+.hub-kit-card { width: 130px; height: 236px; flex-shrink: 0; }
+.hub-kit-card #card-skill-slot { font-size: 16px; }
+.hub-passive-icon { width: 116px; height: 116px; border-radius: 60px; border-width: 3px; border-color: #c7c7c7; padding: 6px; background-color: #2c2c30; margin: 0; }
+.hub-passive-icon:hover, .hub-passive-icon:focus { border-color: #ffda4b; }
+#hub-passive-image { width: 100%; height: 100%; border-radius: 54px; }
+.hub-passive-marker { position: absolute; right: 0; bottom: 0; width: 32px; height: 32px; border-radius: 16px; background-color: #302b40; color: white; -unity-text-align: middle-center; font-size: 19px; }
+#hub-teams .lookup-team { background-color: #202023; border-radius: 18px; }
+#hub-teams Label { color: #ccc; }
+#hub-teams .lookup-teams-title { color: #f2cf67; }
+.hub-upgrade-page, #hub-page-artifacts { flex-grow: 1; min-height: 100%; }
+.hub-upgrade-page { justify-content: space-between; }
+.hub-upgrade-preview, .hub-upgrade-controls { flex-shrink: 0; }
+.hub-upgrade-cap-preview { font-size: 21px; white-space: normal; color: #e7cd81; }
+.hub-upgrade-material-title { font-size: 22px; color: #d8d8d8; }
+.hub-materials { margin-bottom: 14px; justify-content: center; flex-wrap: wrap; }
+.hub-materials .item-reward-tile { width: 120px; min-height: 114px; padding: 4px; margin: 4px; }
+.hub-materials .item-reward-frame { width: 106px; height: 106px; }
+.hub-materials .item-reward-name { display: none; }
 .hub-materials .item-reward-amount { font-size: 16px; }
-.compact-layout .hub-materials .item-reward-amount { font-size: 14px; }
-
-.compact-layout #hub-page-kit .hub-name { font-size: 32px; }
-.compact-layout #hub-page-kit .hub-meta { font-size: 18px; }
-.compact-layout #hub-page-kit .hub-card { padding: 10px; margin-bottom: 8px; }
-.compact-layout #hub-page-kit .hub-panel-heading { margin-bottom: 8px; }
-.compact-layout #hub-page-kit #hub-stat-details { min-height: 38px; padding: 6px 12px; font-size: 22px; }
-.compact-layout #hub-page-kit .hub-kit-icons { padding: 6px 8px; }
-.compact-layout #hub-page-kit .hub-kit-card { width: 92px; height: 144px; min-height: 144px; margin-right: 22px; margin-bottom: 4px; flex-shrink: 0; }
-.compact-layout #hub-page-kit .hub-kit-card #card-button { width: 86px; height: 140px; min-height: 140px; }
-.compact-layout #hub-page-kit .hub-passive-icon { width: 80px; height: 80px; min-height: 80px; margin: 0 4px; flex-shrink: 0; }
-.compact-layout #hub-page-kit #hub-passive-image { width: 64px; height: 64px; min-height: 64px; flex-shrink: 0; }
-
-/* Card wrappers match the authored frame's 1461:2650 ratio at every size. */
-.hub-kit-panel { flex-shrink: 0; }
-.hub-kit-icons { flex-wrap: wrap; justify-content: space-around; }
-.hub-kit-card { width: 110px; height: 200px; min-height: 200px; margin: 8px 12px; }
-.compact-layout #hub-page-kit .hub-kit-card { width: 82px; height: 149px; min-height: 149px; margin: 6px 10px; }
-.narrow-layout #hub-page-kit .hub-kit-card { width: 94px; height: 171px; min-height: 171px; }
-.hub-name-row, .hub-navigation { flex-direction: row; align-items: center; flex-shrink: 0; }
-.hub-name-row #hub-attribute { width: 46px; height: 46px; margin-right: 10px; flex-shrink: 0; }
-.hub-name-row .hub-name { min-width: 0; flex-grow: 1; flex-basis: 0; font-size: 42px; }
-#hub-kit-level { font-size: 32px; }
-.compact-layout #hub-kit-level { font-size: 24px; }
-#hub-page-kit .basic-stat-row { min-height: 44px; padding-top: 5px; padding-bottom: 5px; }
-.compact-layout #hub-page-kit .basic-stat-row { min-height: 32px; padding-top: 3px; padding-bottom: 3px; }
-.hub-navigation { margin-bottom: 10px; }
-.hub-navigation Button { width: 56px; height: 42px; padding: 0; font-size: 26px; background-color: rgb(17, 38, 55); border-width: 1px; border-color: rgb(93, 143, 176); }
-.hub-navigation Button:hover { background-color: rgb(42, 75, 100); }
-#hub-position { flex-grow: 1; min-width: 0; font-size: 21px; -unity-text-align: middle-center; color: rgb(249, 222, 169); overflow: hidden; text-overflow: ellipsis; }
-.compact-layout .hub-navigation Button { height: 34px; font-size: 20px; }
-.compact-layout .hub-name-row #hub-attribute { width: 32px; height: 32px; }
-.compact-layout .hub-navigation { margin-bottom: 6px; }
-.compact-layout #hub-position { font-size: 17px; }
-#hub-tab-constellation { flex-grow: 1.2; }
-#hub-tab-kit { flex-grow: 1.15; }
-#hub-tab-upgrade, #hub-tab-artifacts { flex-grow: .9; }
+.hub-materials .material-shortage .item-reward-amount { color: #bc2f3b; }
+.hub-upgrade-action-row { background-color: #1f1e20; padding: 10px 12px 10px 24px; border-radius: 64px; justify-content: flex-end; }
+.hub-upgrade-coin-icon { width: 50px; height: 50px; margin-right: 14px; }
+.hub-upgrade-coin-copy { flex-grow: 1; min-width: 0; }
+.hub-upgrade-coin-cost { font-size: 34px; color: white; }
+.hub-upgrade-coin-cost.material-shortage { color: #ff8e95; }
+#hub-upgrade-action, #hub-constellation-upgrade { background-color: #e6e5e6; border-width: 5px; border-radius: 52px; border-color: #aeadae; border-top-color: white; color: #1c1b1d; font-size: 30px; min-height: 78px; }
+#hub-upgrade-action { width: 54%; font-size: 39px; min-height: 96px; }
+#hub-upgrade-action:hover, #hub-constellation-upgrade:hover { background-color: #ffda4b; border-color: #ffd34b; }
+#hub-upgrade-action:disabled, #hub-constellation-upgrade:disabled { opacity: .62; }
+.hub-page-title { font-size: 68px; margin: 0 0 16px; color: #cac9c9; }
+.hub-note, .hub-rules, .hub-card .hub-tooltip-keywords { font-size: 22px; color: #cecdcd; white-space: normal; margin-bottom: 12px; }
+.hub-card, .hub-constellation-track { flex-shrink: 0; padding: 22px; background-color: #201f22; border-radius: 30px; border-width: 3px; border-color: #363638; border-top-color: #525254; margin-bottom: 16px; }
+.hub-eyebrow, .hub-card-title { font-size: 26px; color: #fafafa; margin-bottom: 12px; white-space: normal; }
+.hub-card .hub-tooltip-keywords { color: #b5b4b8; font-size: 19px; }
+.hub-ultimate { border-color: #d9b955; }
+.hub-ultimate .hub-card-title { color: #ffdb62; }
+.hub-constellation-track { flex-direction: row; justify-content: space-between; }
+.hub-node { flex-grow: 1; flex-basis: 0; min-width: 0; align-items: center; }
+.hub-node-button { width: 80px; height: 80px; border-radius: 40px; border-width: 3px; border-color: #555; color: #aaa; background-color: #111; font-size: 27px; }
+.hub-node-button.unlocked, .hub-node-button:hover { border-color: #e7c559; color: white; }
+.hub-node-button.selected { background-color: #ffda4b; border-color: #ffe896; color: #19181a; }
+.hub-node-state { margin-top: 8px; font-size: 15px; color: #ccc; }
+.hub-page .artifact-equipment-slot .item-reward-frame { border-radius: 22px; overflow: hidden; border-width: 3px; }
+.hub-page .artifact-equipment-slot .item-frame-1 { background-color: #242326; border-color: #565558; }
+.hub-page .artifact-equipment-slot .item-empty-icon { padding-bottom: 28px; color: #d7d6d8; font-size: 48px; }
+.hub-page .artifact-equipment-slot .item-reward-amount { background-color: #cbcace; color: #201f23; padding: 0; }
+.hub-page .artifact-equipment-slot.selected .item-reward-frame, .hub-page .artifact-equipment-slot:hover .item-reward-frame { border-color: #ffda4b; }
+.hub-page .artifact-equipment-slot.selected .item-reward-amount { background-color: #ffda4b; }
+.hub-page .artifact-inspection-card .item-tooltip-name-panel { padding: 14px 22px; background-color: #c8c8c8; }
+.hub-page .artifact-inspection-card .item-tooltip-name { color: #1b1a1d; font-size: 33px; }
+.hub-page .artifact-inspection-card .item-tooltip-preview-panel { background-color: #252427; }
+.hub-page .artifact-inspection-card .item-tooltip-category { font-size: 18px; color: #d2d1d3; }
+.hub-page .artifact-inspection-card .item-tooltip-content-panel { background-color: #d1d0d2; }
+.hub-page .artifact-inspection-card .item-tooltip-content { padding: 22px; }
+.hub-page .artifact-inspection-card .item-tooltip-content Label { font-size: 20px; }
+.hub-page .artifact-inspection-card .artifact-preview-actions Button { border-radius: 22px; background-color: #d6d5d6; color: #171619; border-color: #adacaf; min-height: 44px; }
+.hub-page .artifact-inspection-card .artifact-preview-actions Button:hover, .hub-page #artifact-change { background-color: #ffda4b; border-color: #ebc845; }
+.hub-page .artifact-equipment-slot { border-radius: 22px; border-color: #68676a; background-color: #1f1e21; }
+.hub-page .artifact-equipment-slot.selected, .hub-page .artifact-equipment-slot:hover { border-color: #ffda4b; }
+.hub-page .artifact-inspection-card, .hub-page .artifact-equipment-inventory { border-radius: 30px; overflow: hidden; border-width: 3px; border-color: #49484b; background-color: #201f22; }
+#hub-wipe { overflow: hidden; }
+.hub-band { flex-grow: 1; flex-basis: 0; margin-bottom: -2px; background-color: #161518; border-top-width: 4px; border-top-color: #272629; }
+.hub-small .hub-level { font-size: 74px; }
+.hub-small .hub-tab { width: 86px; height: 86px; font-size: 15px; }
+.hub-small .hub-navigation Button { font-size: 39px; }
+.hub-small .hub-name { font-size: 32px; }
+.hub-small .hub-identity { padding: 12px; min-height: 152px; border-radius: 34px; }
+.hub-small .hub-identity-tag { font-size: 14px; padding: 5px 10px; }
+.hub-small .basic-stat-row { min-height: 45px; }
+.hub-small .basic-stat-row Label { font-size: 26px; }
+.hub-small .basic-stat-row.hub-cc { min-height: 60px; }
+.hub-small .hub-cc Label { font-size: 34px; }
+.hub-small .hub-kit-card { width: 94px; height: 171px; }
+.hub-small .hub-passive-icon { width: 84px; height: 84px; }
+.hub-small .hub-node-button { width: 58px; height: 58px; font-size: 20px; }
+.hub-small .hub-node-state { font-size: 11px; }
+.hub-small .hub-page-title { font-size: 46px; }
+.hub-small #hub-upgrade-action { font-size: 26px; min-height: 70px; }
+.hub-tall .hub-portrait { top: 1%; left: 12%; width: 86%; bottom: 52%; }
+.hub-tall .hub-tabs { width: 11%; top: 10%; height: 34%; }
+.hub-tall .hub-navigation { left: 13%; right: 1%; top: 21%; height: 9%; }
+.hub-tall .hub-hero { top: 8%; left: 20%; right: 8%; bottom: 52%; }
+.hub-tall #artifact-character-stage .slot-row-0 { top: 0; }
+.hub-tall #artifact-character-stage .slot-row-1 { top: 33%; }
+.hub-tall #artifact-character-stage .slot-row-2 { top: 66%; }
+.hub-tall .hub-details { top: 49%; left: 4%; right: 4%; bottom: 2%; }
+.hub-page .artifact-inspection-card.artifact-empty-slot { flex-grow: 0; flex-shrink: 0; }
+.hub-page .artifact-empty-slot .item-tooltip-content-panel { min-height: 104px; flex-grow: 0; }
+.hub-page .artifact-empty-slot #artifact-enhance, .hub-page .artifact-empty-slot #artifact-unequip { display: none; }

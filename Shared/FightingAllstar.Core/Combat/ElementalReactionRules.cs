@@ -63,23 +63,27 @@ namespace FightingAllstar.Core.Combat
             }
             var outgoing = Modifier(source, element, false);
             var resistance = Math.Max(-10000L, Math.Min(10000L, Modifier(target, element, true)));
+            // BypassResistance ignores positive resistance while keeping negative RES shred active.
+            var effectiveResistance = policy.BypassResistance ? Math.Min(0L, resistance) : resistance;
             policy.ElementFactorBp = (int)Math.Max(0L, Math.Min(int.MaxValue, 10000L + outgoing));
-            policy.ElementResistanceFactorBp = policy.BypassResistance ? 10000 : (int)(10000L - resistance);
+            policy.ElementResistanceFactorBp = (int)(10000L - effectiveResistance);
         }
 
         public static void ConfigureReactionDamagePolicy(DamagePolicy policy, ElementalReactionId reaction)
         {
             if (policy == null) return;
-            switch (reaction)
+            if (ElementalRuleSet.IsTransformative(reaction))
             {
-                case ElementalReactionId.Overload:
-                case ElementalReactionId.ElectroCharged:
-                case ElementalReactionId.Superconduct:
-                case ElementalReactionId.Shatter:
-                    policy.BypassDefense = true;
-                    policy.BypassResistance = true;
-                    break;
+                policy.BypassDefense = true;
+                policy.BypassResistance = true;
             }
+        }
+
+        public static int ScaleReactionCoefficientBp(int coefficientBp, FighterState source, ElementalReactionId reaction)
+        {
+            var bonusBp = GetReactionDamageBonusBp(source, reaction);
+            return (int)Math.Min(int.MaxValue, Math.Max(0L,
+                (long)Math.Max(0, coefficientBp) * (10000L + bonusBp) / 10000));
         }
 
         public static int LevelDamage(FighterState source, ElementalRuleSet rules) =>
@@ -96,6 +100,46 @@ namespace FightingAllstar.Core.Combat
         {
             if (policy == null) return;
             policy.DotBridgeFactorBp = (int)Math.Max(0L, Math.Min(int.MaxValue, 10000L + dotDamageDealtBp));
+        }
+
+        public static int GetReactionDamageBonusBp(FighterState source, ElementalReactionId reaction)
+        {
+            if (source == null || reaction == ElementalReactionId.None) return 0;
+            long total = 0;
+            bool Matches(ElementalReactionId authored) => CanonicalReaction(authored) == CanonicalReaction(reaction);
+            if (source.PassiveContributions != null) foreach (var contribution in source.PassiveContributions)
+                if (contribution?.Modifier?.ResolvedTarget == ModifierTarget.ElementalReactionDamageDealt &&
+                    Matches(contribution.Modifier.ResolvedReaction))
+                    total += contribution.Modifier.Amount;
+            if (source.Statuses?.Instances != null) foreach (var status in source.Statuses.Instances)
+            {
+                if (status?.Recipe?.Modifiers == null) continue;
+                var stacks = status.Recipe.Stacking == StatusStackingPolicy.AddStacks ? Math.Max(1, status.StackCount) : 1;
+                foreach (var modifier in status.Recipe.Modifiers)
+                    if (modifier?.ResolvedTarget == ModifierTarget.ElementalReactionDamageDealt &&
+                        Matches(modifier.ResolvedReaction))
+                        total += (long)StatusSystem.ResolveModifierAmount(modifier, status) * stacks;
+            }
+            return (int)Math.Max(-10000L, Math.Min(int.MaxValue, total));
+        }
+
+        private static ElementalReactionId CanonicalReaction(ElementalReactionId reaction) => reaction switch
+        {
+            ElementalReactionId.ReverseMelt => ElementalReactionId.Melt,
+            ElementalReactionId.ReverseVaporize => ElementalReactionId.Vaporize,
+            _ => reaction
+        };
+
+        public static void ApplyAmplificationDotScaling(DamagePolicy policy, long combinedDotDealtBp,
+            ElementalReactionId reaction, FighterState source = null)
+        {
+            if (policy == null || reaction != ElementalReactionId.Melt && reaction != ElementalReactionId.Vaporize &&
+                reaction != ElementalReactionId.ReverseMelt && reaction != ElementalReactionId.ReverseVaporize) return;
+            var dotDealtBp = Math.Max(0L, combinedDotDealtBp);
+            var reactionBonusBp = GetReactionDamageBonusBp(source, reaction);
+            var bonusFactorBp = 10000L + (long)dotDealtBp * ElementalRuleSet.AmplificationDotDealtCoefficientBp / 10000 + reactionBonusBp;
+            policy.AmplificationBp = (int)Math.Min(int.MaxValue,
+                (long)Math.Max(0, policy.AmplificationBp) * Math.Max(0L, bonusFactorBp) / 10000);
         }
 
         private static long Modifier(FighterState fighter, ElementId element, bool resistance)

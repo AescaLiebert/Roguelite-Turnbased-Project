@@ -17,7 +17,7 @@ internal static partial class BattlePlaybackChecks
         for (var hits = 1; hits <= 10; hits++)
         {
             var packet = new DamagePacket { BaseAmount = 137, CoefficientBp = 17321,
-                Policy = new DamagePolicy { Family = family, DamageReductionBp = 700, DamageCap = cap } };
+                Policy = new DamagePolicy { Family = family, IncomingDecreaseBp = 700, DamageCap = cap } };
             var single = DamageResolver.Resolve(packet, attacker, defender, 5000, 31, roll, 0);
             var hp = 5000; var shield = 31; var total = 0;
             packet.HitCount = hits;

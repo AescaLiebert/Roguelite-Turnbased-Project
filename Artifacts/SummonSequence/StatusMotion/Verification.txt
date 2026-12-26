@@ -1,6 +1,5 @@
-PASS: 1191 production status application motion assertions.
-PASS Buff: entrance, refresh, rejection, layout stability and reset.
-PASS Debuff: entrance, refresh, rejection, layout stability and reset.
-PASS Neutral: entrance, refresh, rejection, layout stability and reset.
-PASS Element: entrance, refresh, rejection, layout stability and reset.
-PASS Fallback: entrance, refresh, rejection, layout stability and reset.
+FAIL: System.Reflection.TargetParameterCountException: Number of parameters specified does not match the expected number.
+  at System.Reflection.RuntimeMethodInfo.ConvertValues (System.Reflection.Binder binder, System.Object[] args, System.Reflection.ParameterInfo[] pinfo, System.Globalization.CultureInfo culture, System.Reflection.BindingFlags invokeAttr) [0x00016] in <907203a8dfa44737a08c44fb7b2dcc13>:0 
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x00040] in <907203a8dfa44737a08c44fb7b2dcc13>:0 
+  at System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) [0x00000] in <907203a8dfa44737a08c44fb7b2dcc13>:0 
+  at FightingAllstar.EditorTools.StatusApplicationMotionChecks.Run () [0x0021e] in E:\Program Files\Unity\RogueliteTurnbasedProject\Assets\Project\Editor\StatusApplicationMotionChecks.cs:64 

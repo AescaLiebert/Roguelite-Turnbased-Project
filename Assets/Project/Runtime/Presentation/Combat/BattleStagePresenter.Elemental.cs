@@ -48,7 +48,7 @@ namespace FightingAllstar.Presentation.Combat
             var elapsed = 0f;
             var travel = Mathf.Max(.2f,electrifyTravelDuration);
             var duration = travel + Mathf.Max(.1f,electrifyFadeDuration);
-            PlayCue(19);
+            PlayReaction(FightingAllstar.Core.Content.ElementalReactionId.ElectroCharged);
             try
             {
                 while (root != null && root.activeSelf && elapsed < duration)

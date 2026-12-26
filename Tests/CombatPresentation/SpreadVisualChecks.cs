@@ -128,15 +128,15 @@ public sealed class SpreadVisualRunner : MonoBehaviour
         {
             effect.Spread.Timing = mode;
             var text = CardDescriptionText.Format("", effect);
-            Check(text.Contains("spread 50% Pyro damage to surrounding enemies"), "Spread description lost its damage type.");
+            Check(!text.Contains("surrounding enemies") && !text.Contains("spread "), "Spread auto-text should not be appended.");
             Check(!text.Contains("Normal Spread") && !text.Contains("Final Spread") && !text.Contains("each hit") && !text.Contains("excluding"), "Description leaked timing or exclusions.");
         }
         effect.DamageElement = ElementId.None;
         foreach (var family in new[] { DamageFamily.Additional, DamageFamily.True, DamageFamily.DamageOverTime, DamageFamily.Normal })
         {
             effect.Family = family;
-            var type = family == DamageFamily.DamageOverTime ? "DOT" : family.ToString().ToLowerInvariant();
-            Check(CardDescriptionText.Format("", effect).Contains("spread 50% " + type + " damage to surrounding enemies"), "Spread description omitted " + type);
+            var text = CardDescriptionText.Format("", effect);
+            Check(!text.Contains("surrounding enemies") && !text.Contains("spread "), "Spread auto-text should not be appended for " + family);
         }
         controller.StartCoroutine(stage.SpreadBurst(target.Id, true)); yield return null; Call("OnDisable");
         Check(!stage.GetComponentsInChildren<LineRenderer>(true).Any(line => line.gameObject.activeInHierarchy), "Skip/disable left a Spread VFX alive.");

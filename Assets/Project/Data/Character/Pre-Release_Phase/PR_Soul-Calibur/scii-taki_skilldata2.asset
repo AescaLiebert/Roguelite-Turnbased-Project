@@ -17,21 +17,20 @@ MonoBehaviour:
   statusVisuals: []
   ranks:
   - Wording:
-      rid: -2
-    description: Inflict damage equal to 180% of the hero's Attack on one enemy,
-      plus additional damage equal to 8% of the target's Max HP.
+      rid: 1001
+    description: Inflict damage equal to 180% of the hero's Attack on one enemy, plus additional damage equal to 8% of the target's Max HP.
     skillType: 0
     runtimeEffect:
       DamageProfile:
         Id: 
         ExplicitTrueDamage: 0
         GuaranteedCritical: 0
+        CannotBlock: 0
         TrueDamageBonusBp: 2000
         BypassDefense: 0
         BypassResistance: 0
         BypassGenericReduction: 0
         BypassFinalReduction: 0
-        BypassFlatReduction: 0
         BypassShield: 0
         BypassConstruct: 0
         BypassDamageCap: 0
@@ -59,9 +58,11 @@ MonoBehaviour:
         Timing: 0
         RatioBp: 0
         IncludeAdditionalDamage: 0
+        Conditions: []
       Id: 
       Kind: 0
       Family: 0
+      DotType: 0
       Scaling: 0
       ScalingStat: 0
       Magnitude: 0
@@ -77,13 +78,13 @@ MonoBehaviour:
         PhysicalDamageReceivedBp: 0
         PhysicalDamageDealtBp: 0
         CardDisableImmunityMask: 0
-        SourceOnlyDamageReductionBp: 0
         SkipApplyingTurnEnd: 0
         NaturalExpiryAttack:
           Spread:
             Timing: 0
             RatioBp: 0
             IncludeAdditionalDamage: 0
+            Conditions: []
           Attack:
             HitCount: 1
             Range: 0
@@ -103,6 +104,7 @@ MonoBehaviour:
             Timing: 0
             RatioBp: 0
             IncludeAdditionalDamage: 0
+            Conditions: []
           Attack:
             HitCount: 1
             Range: 0
@@ -142,6 +144,7 @@ MonoBehaviour:
         PeriodicDamage:
           Element: 0
           Family: 3
+          DotType: 0
           Timing: 2
           Scaling: 1
           CoefficientBp: 10000
@@ -154,11 +157,16 @@ MonoBehaviour:
           FixedAmount: 0
         DebuffImmunity: 0
         AdditionalDamageImmunity: 0
+        DamageImmunity: 0
         Taunt: 0
         EvadeAttacks: 0
         StanceChildren: []
         RecoverDamageTakenBp: 0
         CounterEnabled: 0
+        CounterTriggersOnAllyAttacked: 0
+        AllyDamageRedirectReductionBp: 0
+        OwnerRedirectedDamageBp: 0
+        DisableBlock: 0
         CounterCategory: 0
         CounterTarget: 1
         CounterConditions: []
@@ -167,6 +175,7 @@ MonoBehaviour:
             Timing: 0
             RatioBp: 0
             IncludeAdditionalDamage: 0
+            Conditions: []
           Attack:
             HitCount: 1
             Range: 0
@@ -175,6 +184,7 @@ MonoBehaviour:
           Kind: 0
           Target: 1
           Family: 0
+          DotType: 0
           Scaling: 0
           CoefficientBp: 10000
           Magnitude: 0
@@ -190,14 +200,19 @@ MonoBehaviour:
           StatusStackCount: 1
           StatusPotencyBp: 0
           PowerGaugeAmount: 0
+          CounterAnimation:
+            Style: 0
+            TriggerName: Counter
+            StepIn: 1
           Sequence: []
         SurviveLethalCharges: 0
         IgnoreCritResistanceBp: 0
         IgnoreCritDefenseBp: 0
         ImmuneStatusTags: []
+        ImmuneReactions: 
       StatTransfer:
         CoefficientBp: 5000
-        Stats: 0000000001000000
+        Stats: 0000000001000000i
         SourceStatus:
           DamageInfusionElement: 0
           StructuralEntityMarker: 0
@@ -206,13 +221,13 @@ MonoBehaviour:
           PhysicalDamageReceivedBp: 0
           PhysicalDamageDealtBp: 0
           CardDisableImmunityMask: 0
-          SourceOnlyDamageReductionBp: 0
           SkipApplyingTurnEnd: 0
           NaturalExpiryAttack:
             Spread:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -232,6 +247,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -271,6 +287,7 @@ MonoBehaviour:
           PeriodicDamage:
             Element: 0
             Family: 3
+            DotType: 0
             Timing: 2
             Scaling: 1
             CoefficientBp: 10000
@@ -283,11 +300,16 @@ MonoBehaviour:
             FixedAmount: 0
           DebuffImmunity: 0
           AdditionalDamageImmunity: 0
+          DamageImmunity: 0
           Taunt: 0
           EvadeAttacks: 0
           StanceChildren: []
           RecoverDamageTakenBp: 0
           CounterEnabled: 0
+          CounterTriggersOnAllyAttacked: 0
+          AllyDamageRedirectReductionBp: 0
+          OwnerRedirectedDamageBp: 0
+          DisableBlock: 0
           CounterCategory: 0
           CounterTarget: 1
           CounterConditions: []
@@ -296,6 +318,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -304,6 +327,7 @@ MonoBehaviour:
             Kind: 0
             Target: 1
             Family: 0
+            DotType: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -319,11 +343,16 @@ MonoBehaviour:
             StatusStackCount: 1
             StatusPotencyBp: 0
             PowerGaugeAmount: 0
+            CounterAnimation:
+              Style: 0
+              TriggerName: Counter
+              StepIn: 1
             Sequence: []
           SurviveLethalCharges: 0
           IgnoreCritResistanceBp: 0
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
+          ImmuneReactions: 
         TargetStatus:
           DamageInfusionElement: 0
           StructuralEntityMarker: 0
@@ -332,13 +361,13 @@ MonoBehaviour:
           PhysicalDamageReceivedBp: 0
           PhysicalDamageDealtBp: 0
           CardDisableImmunityMask: 0
-          SourceOnlyDamageReductionBp: 0
           SkipApplyingTurnEnd: 0
           NaturalExpiryAttack:
             Spread:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -358,6 +387,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -397,6 +427,7 @@ MonoBehaviour:
           PeriodicDamage:
             Element: 0
             Family: 3
+            DotType: 0
             Timing: 2
             Scaling: 1
             CoefficientBp: 10000
@@ -409,11 +440,16 @@ MonoBehaviour:
             FixedAmount: 0
           DebuffImmunity: 0
           AdditionalDamageImmunity: 0
+          DamageImmunity: 0
           Taunt: 0
           EvadeAttacks: 0
           StanceChildren: []
           RecoverDamageTakenBp: 0
           CounterEnabled: 0
+          CounterTriggersOnAllyAttacked: 0
+          AllyDamageRedirectReductionBp: 0
+          OwnerRedirectedDamageBp: 0
+          DisableBlock: 0
           CounterCategory: 0
           CounterTarget: 1
           CounterConditions: []
@@ -422,6 +458,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -430,6 +467,7 @@ MonoBehaviour:
             Kind: 0
             Target: 1
             Family: 0
+            DotType: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -445,11 +483,16 @@ MonoBehaviour:
             StatusStackCount: 1
             StatusPotencyBp: 0
             PowerGaugeAmount: 0
+            CounterAnimation:
+              Style: 0
+              TriggerName: Counter
+              StepIn: 1
             Sequence: []
           SurviveLethalCharges: 0
           IgnoreCritResistanceBp: 0
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
+          ImmuneReactions: 
       StatusDurationOverride: 0
       StatusStackCount: 1
       StatusPotencyBp: 0
@@ -462,31 +505,34 @@ MonoBehaviour:
         CoefficientBp: 10000
         AdditiveSourceStat: 1
         AdditiveSourceStatCoefficientBp: 0
+        UseMultiplyByOwnerStat: 0
+        MultiplyByOwnerStat: 20
+        MultiplyByOwnerStatBaseBp: 10000
         MaximumAmount: 2147483647
       HealScalingStat: 0
       HealCoefficientBp: 0
       PowerGaugeAmount: 0
+      DrainGaugePerRankReduced: 0
       Target: 1
       TargetingRules: []
       AttributeAdvantageDamageBonusBp: 0
       Batches: []
       Sequence: []
   - Wording:
-      rid: -2
-    description: Inflict damage equal to 270% of the hero's Attack on one enemy,
-      plus additional damage equal to 8% of the target's Max HP.
+      rid: 1002
+    description: Inflict damage equal to 270% of the hero's Attack on one enemy, plus additional damage equal to 8% of the target's Max HP.
     skillType: 0
     runtimeEffect:
       DamageProfile:
         Id: 
         ExplicitTrueDamage: 0
         GuaranteedCritical: 0
+        CannotBlock: 0
         TrueDamageBonusBp: 2000
         BypassDefense: 0
         BypassResistance: 0
         BypassGenericReduction: 0
         BypassFinalReduction: 0
-        BypassFlatReduction: 0
         BypassShield: 0
         BypassConstruct: 0
         BypassDamageCap: 0
@@ -514,9 +560,11 @@ MonoBehaviour:
         Timing: 0
         RatioBp: 0
         IncludeAdditionalDamage: 0
+        Conditions: []
       Id: 
       Kind: 0
       Family: 0
+      DotType: 0
       Scaling: 0
       ScalingStat: 0
       Magnitude: 0
@@ -532,13 +580,13 @@ MonoBehaviour:
         PhysicalDamageReceivedBp: 0
         PhysicalDamageDealtBp: 0
         CardDisableImmunityMask: 0
-        SourceOnlyDamageReductionBp: 0
         SkipApplyingTurnEnd: 0
         NaturalExpiryAttack:
           Spread:
             Timing: 0
             RatioBp: 0
             IncludeAdditionalDamage: 0
+            Conditions: []
           Attack:
             HitCount: 1
             Range: 0
@@ -558,6 +606,7 @@ MonoBehaviour:
             Timing: 0
             RatioBp: 0
             IncludeAdditionalDamage: 0
+            Conditions: []
           Attack:
             HitCount: 1
             Range: 0
@@ -597,6 +646,7 @@ MonoBehaviour:
         PeriodicDamage:
           Element: 0
           Family: 3
+          DotType: 0
           Timing: 2
           Scaling: 1
           CoefficientBp: 10000
@@ -609,11 +659,16 @@ MonoBehaviour:
           FixedAmount: 0
         DebuffImmunity: 0
         AdditionalDamageImmunity: 0
+        DamageImmunity: 0
         Taunt: 0
         EvadeAttacks: 0
         StanceChildren: []
         RecoverDamageTakenBp: 0
         CounterEnabled: 0
+        CounterTriggersOnAllyAttacked: 0
+        AllyDamageRedirectReductionBp: 0
+        OwnerRedirectedDamageBp: 0
+        DisableBlock: 0
         CounterCategory: 0
         CounterTarget: 1
         CounterConditions: []
@@ -622,6 +677,7 @@ MonoBehaviour:
             Timing: 0
             RatioBp: 0
             IncludeAdditionalDamage: 0
+            Conditions: []
           Attack:
             HitCount: 1
             Range: 0
@@ -630,6 +686,7 @@ MonoBehaviour:
           Kind: 0
           Target: 1
           Family: 0
+          DotType: 0
           Scaling: 0
           CoefficientBp: 10000
           Magnitude: 0
@@ -645,14 +702,19 @@ MonoBehaviour:
           StatusStackCount: 1
           StatusPotencyBp: 0
           PowerGaugeAmount: 0
+          CounterAnimation:
+            Style: 0
+            TriggerName: Counter
+            StepIn: 1
           Sequence: []
         SurviveLethalCharges: 0
         IgnoreCritResistanceBp: 0
         IgnoreCritDefenseBp: 0
         ImmuneStatusTags: []
+        ImmuneReactions: 
       StatTransfer:
         CoefficientBp: 5000
-        Stats: 0000000001000000
+        Stats: 0000000001000000i
         SourceStatus:
           DamageInfusionElement: 0
           StructuralEntityMarker: 0
@@ -661,13 +723,13 @@ MonoBehaviour:
           PhysicalDamageReceivedBp: 0
           PhysicalDamageDealtBp: 0
           CardDisableImmunityMask: 0
-          SourceOnlyDamageReductionBp: 0
           SkipApplyingTurnEnd: 0
           NaturalExpiryAttack:
             Spread:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -687,6 +749,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -726,6 +789,7 @@ MonoBehaviour:
           PeriodicDamage:
             Element: 0
             Family: 3
+            DotType: 0
             Timing: 2
             Scaling: 1
             CoefficientBp: 10000
@@ -738,11 +802,16 @@ MonoBehaviour:
             FixedAmount: 0
           DebuffImmunity: 0
           AdditionalDamageImmunity: 0
+          DamageImmunity: 0
           Taunt: 0
           EvadeAttacks: 0
           StanceChildren: []
           RecoverDamageTakenBp: 0
           CounterEnabled: 0
+          CounterTriggersOnAllyAttacked: 0
+          AllyDamageRedirectReductionBp: 0
+          OwnerRedirectedDamageBp: 0
+          DisableBlock: 0
           CounterCategory: 0
           CounterTarget: 1
           CounterConditions: []
@@ -751,6 +820,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -759,6 +829,7 @@ MonoBehaviour:
             Kind: 0
             Target: 1
             Family: 0
+            DotType: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -774,11 +845,16 @@ MonoBehaviour:
             StatusStackCount: 1
             StatusPotencyBp: 0
             PowerGaugeAmount: 0
+            CounterAnimation:
+              Style: 0
+              TriggerName: Counter
+              StepIn: 1
             Sequence: []
           SurviveLethalCharges: 0
           IgnoreCritResistanceBp: 0
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
+          ImmuneReactions: 
         TargetStatus:
           DamageInfusionElement: 0
           StructuralEntityMarker: 0
@@ -787,13 +863,13 @@ MonoBehaviour:
           PhysicalDamageReceivedBp: 0
           PhysicalDamageDealtBp: 0
           CardDisableImmunityMask: 0
-          SourceOnlyDamageReductionBp: 0
           SkipApplyingTurnEnd: 0
           NaturalExpiryAttack:
             Spread:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -813,6 +889,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -852,6 +929,7 @@ MonoBehaviour:
           PeriodicDamage:
             Element: 0
             Family: 3
+            DotType: 0
             Timing: 2
             Scaling: 1
             CoefficientBp: 10000
@@ -864,11 +942,16 @@ MonoBehaviour:
             FixedAmount: 0
           DebuffImmunity: 0
           AdditionalDamageImmunity: 0
+          DamageImmunity: 0
           Taunt: 0
           EvadeAttacks: 0
           StanceChildren: []
           RecoverDamageTakenBp: 0
           CounterEnabled: 0
+          CounterTriggersOnAllyAttacked: 0
+          AllyDamageRedirectReductionBp: 0
+          OwnerRedirectedDamageBp: 0
+          DisableBlock: 0
           CounterCategory: 0
           CounterTarget: 1
           CounterConditions: []
@@ -877,6 +960,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -885,6 +969,7 @@ MonoBehaviour:
             Kind: 0
             Target: 1
             Family: 0
+            DotType: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -900,11 +985,16 @@ MonoBehaviour:
             StatusStackCount: 1
             StatusPotencyBp: 0
             PowerGaugeAmount: 0
+            CounterAnimation:
+              Style: 0
+              TriggerName: Counter
+              StepIn: 1
             Sequence: []
           SurviveLethalCharges: 0
           IgnoreCritResistanceBp: 0
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
+          ImmuneReactions: 
       StatusDurationOverride: 0
       StatusStackCount: 1
       StatusPotencyBp: 0
@@ -917,31 +1007,34 @@ MonoBehaviour:
         CoefficientBp: 10000
         AdditiveSourceStat: 1
         AdditiveSourceStatCoefficientBp: 0
+        UseMultiplyByOwnerStat: 0
+        MultiplyByOwnerStat: 20
+        MultiplyByOwnerStatBaseBp: 10000
         MaximumAmount: 2147483647
       HealScalingStat: 0
       HealCoefficientBp: 0
       PowerGaugeAmount: 0
+      DrainGaugePerRankReduced: 0
       Target: 1
       TargetingRules: []
       AttributeAdvantageDamageBonusBp: 0
       Batches: []
       Sequence: []
   - Wording:
-      rid: -2
-    description: Inflict damage equal to 450% of the hero's Attack on one enemy,
-      plus additional damage equal to 8% of the target's Max HP.
+      rid: 1005
+    description: Inflict damage equal to 450% of the hero's Attack on one enemy, plus additional damage equal to 8% of the target's Max HP.
     skillType: 0
     runtimeEffect:
       DamageProfile:
         Id: 
         ExplicitTrueDamage: 0
         GuaranteedCritical: 0
+        CannotBlock: 0
         TrueDamageBonusBp: 2000
         BypassDefense: 0
         BypassResistance: 0
         BypassGenericReduction: 0
         BypassFinalReduction: 0
-        BypassFlatReduction: 0
         BypassShield: 0
         BypassConstruct: 0
         BypassDamageCap: 0
@@ -969,9 +1062,11 @@ MonoBehaviour:
         Timing: 0
         RatioBp: 0
         IncludeAdditionalDamage: 0
+        Conditions: []
       Id: 
       Kind: 0
       Family: 0
+      DotType: 0
       Scaling: 0
       ScalingStat: 0
       Magnitude: 0
@@ -987,13 +1082,13 @@ MonoBehaviour:
         PhysicalDamageReceivedBp: 0
         PhysicalDamageDealtBp: 0
         CardDisableImmunityMask: 0
-        SourceOnlyDamageReductionBp: 0
         SkipApplyingTurnEnd: 0
         NaturalExpiryAttack:
           Spread:
             Timing: 0
             RatioBp: 0
             IncludeAdditionalDamage: 0
+            Conditions: []
           Attack:
             HitCount: 1
             Range: 0
@@ -1013,6 +1108,7 @@ MonoBehaviour:
             Timing: 0
             RatioBp: 0
             IncludeAdditionalDamage: 0
+            Conditions: []
           Attack:
             HitCount: 1
             Range: 0
@@ -1052,6 +1148,7 @@ MonoBehaviour:
         PeriodicDamage:
           Element: 0
           Family: 3
+          DotType: 0
           Timing: 2
           Scaling: 1
           CoefficientBp: 10000
@@ -1064,11 +1161,16 @@ MonoBehaviour:
           FixedAmount: 0
         DebuffImmunity: 0
         AdditionalDamageImmunity: 0
+        DamageImmunity: 0
         Taunt: 0
         EvadeAttacks: 0
         StanceChildren: []
         RecoverDamageTakenBp: 0
         CounterEnabled: 0
+        CounterTriggersOnAllyAttacked: 0
+        AllyDamageRedirectReductionBp: 0
+        OwnerRedirectedDamageBp: 0
+        DisableBlock: 0
         CounterCategory: 0
         CounterTarget: 1
         CounterConditions: []
@@ -1077,6 +1179,7 @@ MonoBehaviour:
             Timing: 0
             RatioBp: 0
             IncludeAdditionalDamage: 0
+            Conditions: []
           Attack:
             HitCount: 1
             Range: 0
@@ -1085,6 +1188,7 @@ MonoBehaviour:
           Kind: 0
           Target: 1
           Family: 0
+          DotType: 0
           Scaling: 0
           CoefficientBp: 10000
           Magnitude: 0
@@ -1100,14 +1204,19 @@ MonoBehaviour:
           StatusStackCount: 1
           StatusPotencyBp: 0
           PowerGaugeAmount: 0
+          CounterAnimation:
+            Style: 0
+            TriggerName: Counter
+            StepIn: 1
           Sequence: []
         SurviveLethalCharges: 0
         IgnoreCritResistanceBp: 0
         IgnoreCritDefenseBp: 0
         ImmuneStatusTags: []
+        ImmuneReactions: 
       StatTransfer:
         CoefficientBp: 5000
-        Stats: 0000000001000000
+        Stats: 0000000001000000i
         SourceStatus:
           DamageInfusionElement: 0
           StructuralEntityMarker: 0
@@ -1116,13 +1225,13 @@ MonoBehaviour:
           PhysicalDamageReceivedBp: 0
           PhysicalDamageDealtBp: 0
           CardDisableImmunityMask: 0
-          SourceOnlyDamageReductionBp: 0
           SkipApplyingTurnEnd: 0
           NaturalExpiryAttack:
             Spread:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -1142,6 +1251,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -1181,6 +1291,7 @@ MonoBehaviour:
           PeriodicDamage:
             Element: 0
             Family: 3
+            DotType: 0
             Timing: 2
             Scaling: 1
             CoefficientBp: 10000
@@ -1193,11 +1304,16 @@ MonoBehaviour:
             FixedAmount: 0
           DebuffImmunity: 0
           AdditionalDamageImmunity: 0
+          DamageImmunity: 0
           Taunt: 0
           EvadeAttacks: 0
           StanceChildren: []
           RecoverDamageTakenBp: 0
           CounterEnabled: 0
+          CounterTriggersOnAllyAttacked: 0
+          AllyDamageRedirectReductionBp: 0
+          OwnerRedirectedDamageBp: 0
+          DisableBlock: 0
           CounterCategory: 0
           CounterTarget: 1
           CounterConditions: []
@@ -1206,6 +1322,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -1214,6 +1331,7 @@ MonoBehaviour:
             Kind: 0
             Target: 1
             Family: 0
+            DotType: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -1229,11 +1347,16 @@ MonoBehaviour:
             StatusStackCount: 1
             StatusPotencyBp: 0
             PowerGaugeAmount: 0
+            CounterAnimation:
+              Style: 0
+              TriggerName: Counter
+              StepIn: 1
             Sequence: []
           SurviveLethalCharges: 0
           IgnoreCritResistanceBp: 0
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
+          ImmuneReactions: 
         TargetStatus:
           DamageInfusionElement: 0
           StructuralEntityMarker: 0
@@ -1242,13 +1365,13 @@ MonoBehaviour:
           PhysicalDamageReceivedBp: 0
           PhysicalDamageDealtBp: 0
           CardDisableImmunityMask: 0
-          SourceOnlyDamageReductionBp: 0
           SkipApplyingTurnEnd: 0
           NaturalExpiryAttack:
             Spread:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -1268,6 +1391,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -1307,6 +1431,7 @@ MonoBehaviour:
           PeriodicDamage:
             Element: 0
             Family: 3
+            DotType: 0
             Timing: 2
             Scaling: 1
             CoefficientBp: 10000
@@ -1319,11 +1444,16 @@ MonoBehaviour:
             FixedAmount: 0
           DebuffImmunity: 0
           AdditionalDamageImmunity: 0
+          DamageImmunity: 0
           Taunt: 0
           EvadeAttacks: 0
           StanceChildren: []
           RecoverDamageTakenBp: 0
           CounterEnabled: 0
+          CounterTriggersOnAllyAttacked: 0
+          AllyDamageRedirectReductionBp: 0
+          OwnerRedirectedDamageBp: 0
+          DisableBlock: 0
           CounterCategory: 0
           CounterTarget: 1
           CounterConditions: []
@@ -1332,6 +1462,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -1340,6 +1471,7 @@ MonoBehaviour:
             Kind: 0
             Target: 1
             Family: 0
+            DotType: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -1355,11 +1487,16 @@ MonoBehaviour:
             StatusStackCount: 1
             StatusPotencyBp: 0
             PowerGaugeAmount: 0
+            CounterAnimation:
+              Style: 0
+              TriggerName: Counter
+              StepIn: 1
             Sequence: []
           SurviveLethalCharges: 0
           IgnoreCritResistanceBp: 0
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
+          ImmuneReactions: 
       StatusDurationOverride: 0
       StatusStackCount: 1
       StatusPotencyBp: 0
@@ -1372,28 +1509,45 @@ MonoBehaviour:
         CoefficientBp: 10000
         AdditiveSourceStat: 1
         AdditiveSourceStatCoefficientBp: 0
+        UseMultiplyByOwnerStat: 0
+        MultiplyByOwnerStat: 20
+        MultiplyByOwnerStatBaseBp: 10000
         MaximumAmount: 2147483647
       HealScalingStat: 0
       HealCoefficientBp: 0
       PowerGaugeAmount: 0
+      DrainGaugePerRankReduced: 0
       Target: 1
       TargetingRules: []
       AttributeAdvantageDamageBonusBp: 0
       Batches: []
       Sequence: []
   studioSchema: 1
-  studioDefinitionJson: '{"Id":"fighter.scii-taki.skill.2","Slot":2,"Category":0,"TargetScope":1,"DamageAnimation":{"HitCount":3,"Range":0,"Reaction":2,"ReactionTiming":0,"ResolvedHitCount":3},"SourceTarget":"SelectedEnemy","SourceType":"Attack","SourceEffectTags":null,"Ranks":[{"Rank":1,"HasCardKind":true,"Category":0,"TargetScope":1,"Effect":{"AttributeAdvantageDamageBonusBp":0,"Batches":[],"Sequence":[{"Timing":2,"BatchId":null,"Effect":{"DamageProfile":null,"Explosion":false,"ConsumeTargetRecipeId":null,"DamagePerConsumedStackBp":0,"SourceStackRecipeId":null,"SourceStackDamageBp":0,"SourceStackDotScaleBp":0,"ConsumeSourceStacks":false,"OnKillSelfHealMaxHealthBp":0,"DamageElement":0,"ElementalApplication":null,"Attack":{"HitCount":1,"Range":0,"Reaction":0,"ReactionTiming":0,"ResolvedHitCount":1},"Spread":null,"Id":"fighter.scii-taki.skill.2.rank1.additional","Kind":0,"Family":0,"Scaling":0,"ScalingStat":0,"Magnitude":0,"CoefficientBp":10000,"KeywordFactorBp":10000,"KeywordId":null,"Conditions":[],"StatusRecipe":null,"StatTransfer":null,"StatusDurationOverride":0,"StatusStackCount":1,"StatusPotencyBp":0,"StatusApplyChanceBp":10000,"StatusApplyChanceBonusStat":7,"StatusApplyChanceBonusCoefficientBp":0,"HealValue":null,"HealScalingStat":0,"HealCoefficientBp":0,"PowerGaugeAmount":0,"Target":1,"DamageRecipe":{"ActingEntityKey":null,"DamageElement":0,"AfterActionFollowUp":false,"Profile":{"Id":null,"ExplicitTrueDamage":false,"GuaranteedCritical":false,"TrueDamageBonusBp":2000,"BypassDefense":false,"BypassResistance":false,"BypassGenericReduction":false,"BypassFinalReduction":false,"BypassFlatReduction":false,"BypassShield":false,"BypassConstruct":false,"BypassDamageCap":false,"BypassFatalSave":false},"Family":2,"Scaling":2,"StatSource":1,"ScalingStat":0,"FixedAmount":0,"CoefficientBp":800,"KeywordFactorBp":10000,"AttackEffectId":"","CannotCrit":true,"CannotBlock":true,"ScaleFromTargetMaxHealth":false},"DamageHitCount":1,"Summon":null}}],"DamageProfile":{"Id":null,"ExplicitTrueDamage":false,"GuaranteedCritical":false,"TrueDamageBonusBp":2000,"BypassDefense":false,"BypassResistance":false,"BypassGenericReduction":false,"BypassFinalReduction":false,"BypassFlatReduction":false,"BypassShield":false,"BypassConstruct":false,"BypassDamageCap":false,"BypassFatalSave":false},"Explosion":false,"ConsumeTargetRecipeId":null,"DamagePerConsumedStackBp":0,"SourceStackRecipeId":null,"SourceStackDamageBp":0,"SourceStackDotScaleBp":0,"ConsumeSourceStacks":false,"OnKillSelfHealMaxHealthBp":0,"DamageElement":0,"ElementalApplication":null,"Attack":{"HitCount":3,"Range":0,"Reaction":2,"ReactionTiming":0,"ResolvedHitCount":3},"Spread":null,"Id":"fighter.scii-taki.skill.2.rank.1","Kind":0,"Family":0,"Scaling":0,"ScalingStat":0,"Magnitude":0,"CoefficientBp":18000,"KeywordFactorBp":10000,"KeywordId":"","Conditions":[],"StatusRecipe":{"DamageInfusionElement":0,"StructuralEntityMarker":false,"PowerGaugeGainBp":0,"EndTurnPowerGaugeLoss":0,"PhysicalDamageReceivedBp":0,"PhysicalDamageDealtBp":0,"CardDisableImmunityMask":0,"SourceOnlyDamageReductionBp":0,"SkipApplyingTurnEnd":false,"NaturalExpiryAttack":null,"Retaliation":null,"ElementalModifiers":[],"Id":"","NameKey":"","Polarity":0,"Color":0,"Behavior":0,"Stacking":0,"Identity":0,"DurationClock":1,"DefaultDuration":2,"MaxStacks":1,"DefaultPotencyBp":0,"BarrierCoefficientBp":0,"BarrierMaxHealthCapBp":0,"BarrierSourceStat":0,"BarrierDurationPolicy":0,"BarrierAmountPolicy":0,"BypassDebuffImmunity":false,"BreakRule":0,"DisableMask":0,"Tags":[],"Modifiers":[],"PeriodicDamage":{"Element":0,"Family":3,"Timing":2,"Scaling":1,"CoefficientBp":10000,"FixedAmount":0,"ConsumeOnTrigger":false},"PeriodicHealing":{"Timing":1,"Scaling":0,"CoefficientBp":10000,"FixedAmount":0},"DebuffImmunity":false,"AdditionalDamageImmunity":false,"Taunt":false,"EvadeAttacks":false,"StanceChildren":[],"RecoverDamageTakenBp":0,"CounterEnabled":false,"CounterCategory":0,"CounterTarget":1,"CounterConditions":[],"CounterEffect":{"Sequence":[],"Spread":null,"Attack":{"HitCount":1,"Range":0,"Reaction":0,"ReactionTiming":0,"ResolvedHitCount":1},"Kind":0,"Target":1,"Family":0,"Scaling":0,"CoefficientBp":10000,"Magnitude":0,"KeywordId":"","Timing":3,"HealSource":3,"HealAmount":0,"HealCoefficientBp":10000,"StatusRecipeId":"","StatusPolarity":1,"StatusApplyChanceBp":10000,"StatusDurationOverride":0,"StatusStackCount":1,"StatusPotencyBp":0,"PowerGaugeAmount":0},"SurviveLethalCharges":0,"IgnoreCritResistanceBp":0,"IgnoreCritDefenseBp":0,"ImmuneStatusTags":[],"HasTaunt":false,"Reactions":[]},"StatTransfer":null,"StatusDurationOverride":0,"StatusStackCount":1,"StatusPotencyBp":0,"StatusApplyChanceBp":10000,"StatusApplyChanceBonusStat":7,"StatusApplyChanceBonusCoefficientBp":0,"HealValue":null,"HealScalingStat":0,"HealCoefficientBp":0,"PowerGaugeAmount":0,"Target":1,"DamageRecipe":null,"DamageHitCount":3,"Summon":null},"DescriptionKey":null,"Description":"Inflict
-    damage equal to 180% of the hero''s Attack on one enemy, plus additional damage
-    equal to 8% of the target''s Max HP.","SourceDescription":"Deals 180% ATK damage
-    to one enemy, plus additional damage equal to 8% of the target''s Max HP.","Provenance":0,"Wording":null},{"Rank":2,"HasCardKind":true,"Category":0,"TargetScope":1,"Effect":{"AttributeAdvantageDamageBonusBp":0,"Batches":[],"Sequence":[{"Timing":2,"BatchId":null,"Effect":{"DamageProfile":null,"Explosion":false,"ConsumeTargetRecipeId":null,"DamagePerConsumedStackBp":0,"SourceStackRecipeId":null,"SourceStackDamageBp":0,"SourceStackDotScaleBp":0,"ConsumeSourceStacks":false,"OnKillSelfHealMaxHealthBp":0,"DamageElement":0,"ElementalApplication":null,"Attack":{"HitCount":1,"Range":0,"Reaction":0,"ReactionTiming":0,"ResolvedHitCount":1},"Spread":null,"Id":"fighter.scii-taki.skill.2.rank2.additional","Kind":0,"Family":0,"Scaling":0,"ScalingStat":0,"Magnitude":0,"CoefficientBp":10000,"KeywordFactorBp":10000,"KeywordId":null,"Conditions":[],"StatusRecipe":null,"StatTransfer":null,"StatusDurationOverride":0,"StatusStackCount":1,"StatusPotencyBp":0,"StatusApplyChanceBp":10000,"StatusApplyChanceBonusStat":7,"StatusApplyChanceBonusCoefficientBp":0,"HealValue":null,"HealScalingStat":0,"HealCoefficientBp":0,"PowerGaugeAmount":0,"Target":1,"DamageRecipe":{"ActingEntityKey":null,"DamageElement":0,"AfterActionFollowUp":false,"Profile":{"Id":null,"ExplicitTrueDamage":false,"GuaranteedCritical":false,"TrueDamageBonusBp":2000,"BypassDefense":false,"BypassResistance":false,"BypassGenericReduction":false,"BypassFinalReduction":false,"BypassFlatReduction":false,"BypassShield":false,"BypassConstruct":false,"BypassDamageCap":false,"BypassFatalSave":false},"Family":2,"Scaling":2,"StatSource":1,"ScalingStat":0,"FixedAmount":0,"CoefficientBp":800,"KeywordFactorBp":10000,"AttackEffectId":"","CannotCrit":true,"CannotBlock":true,"ScaleFromTargetMaxHealth":false},"DamageHitCount":1,"Summon":null}}],"DamageProfile":{"Id":null,"ExplicitTrueDamage":false,"GuaranteedCritical":false,"TrueDamageBonusBp":2000,"BypassDefense":false,"BypassResistance":false,"BypassGenericReduction":false,"BypassFinalReduction":false,"BypassFlatReduction":false,"BypassShield":false,"BypassConstruct":false,"BypassDamageCap":false,"BypassFatalSave":false},"Explosion":false,"ConsumeTargetRecipeId":null,"DamagePerConsumedStackBp":0,"SourceStackRecipeId":null,"SourceStackDamageBp":0,"SourceStackDotScaleBp":0,"ConsumeSourceStacks":false,"OnKillSelfHealMaxHealthBp":0,"DamageElement":0,"ElementalApplication":null,"Attack":{"HitCount":3,"Range":0,"Reaction":2,"ReactionTiming":0,"ResolvedHitCount":3},"Spread":null,"Id":"fighter.scii-taki.skill.2.rank.2","Kind":0,"Family":0,"Scaling":0,"ScalingStat":0,"Magnitude":0,"CoefficientBp":27000,"KeywordFactorBp":10000,"KeywordId":"","Conditions":[],"StatusRecipe":{"DamageInfusionElement":0,"StructuralEntityMarker":false,"PowerGaugeGainBp":0,"EndTurnPowerGaugeLoss":0,"PhysicalDamageReceivedBp":0,"PhysicalDamageDealtBp":0,"CardDisableImmunityMask":0,"SourceOnlyDamageReductionBp":0,"SkipApplyingTurnEnd":false,"NaturalExpiryAttack":null,"Retaliation":null,"ElementalModifiers":[],"Id":"","NameKey":"","Polarity":0,"Color":0,"Behavior":0,"Stacking":0,"Identity":0,"DurationClock":1,"DefaultDuration":2,"MaxStacks":1,"DefaultPotencyBp":0,"BarrierCoefficientBp":0,"BarrierMaxHealthCapBp":0,"BarrierSourceStat":0,"BarrierDurationPolicy":0,"BarrierAmountPolicy":0,"BypassDebuffImmunity":false,"BreakRule":0,"DisableMask":0,"Tags":[],"Modifiers":[],"PeriodicDamage":{"Element":0,"Family":3,"Timing":2,"Scaling":1,"CoefficientBp":10000,"FixedAmount":0,"ConsumeOnTrigger":false},"PeriodicHealing":{"Timing":1,"Scaling":0,"CoefficientBp":10000,"FixedAmount":0},"DebuffImmunity":false,"AdditionalDamageImmunity":false,"Taunt":false,"EvadeAttacks":false,"StanceChildren":[],"RecoverDamageTakenBp":0,"CounterEnabled":false,"CounterCategory":0,"CounterTarget":1,"CounterConditions":[],"CounterEffect":{"Sequence":[],"Spread":null,"Attack":{"HitCount":1,"Range":0,"Reaction":0,"ReactionTiming":0,"ResolvedHitCount":1},"Kind":0,"Target":1,"Family":0,"Scaling":0,"CoefficientBp":10000,"Magnitude":0,"KeywordId":"","Timing":3,"HealSource":3,"HealAmount":0,"HealCoefficientBp":10000,"StatusRecipeId":"","StatusPolarity":1,"StatusApplyChanceBp":10000,"StatusDurationOverride":0,"StatusStackCount":1,"StatusPotencyBp":0,"PowerGaugeAmount":0},"SurviveLethalCharges":0,"IgnoreCritResistanceBp":0,"IgnoreCritDefenseBp":0,"ImmuneStatusTags":[],"HasTaunt":false,"Reactions":[]},"StatTransfer":null,"StatusDurationOverride":0,"StatusStackCount":1,"StatusPotencyBp":0,"StatusApplyChanceBp":10000,"StatusApplyChanceBonusStat":7,"StatusApplyChanceBonusCoefficientBp":0,"HealValue":null,"HealScalingStat":0,"HealCoefficientBp":0,"PowerGaugeAmount":0,"Target":1,"DamageRecipe":null,"DamageHitCount":3,"Summon":null},"DescriptionKey":null,"Description":"Inflict
-    damage equal to 270% of the hero''s Attack on one enemy, plus additional damage
-    equal to 8% of the target''s Max HP.","SourceDescription":"Deals 270% ATK damage
-    to one enemy, plus additional damage equal to 8% of the target''s Max HP.","Provenance":0,"Wording":null},{"Rank":3,"HasCardKind":true,"Category":0,"TargetScope":1,"Effect":{"AttributeAdvantageDamageBonusBp":0,"Batches":[],"Sequence":[{"Timing":2,"BatchId":null,"Effect":{"DamageProfile":null,"Explosion":false,"ConsumeTargetRecipeId":null,"DamagePerConsumedStackBp":0,"SourceStackRecipeId":null,"SourceStackDamageBp":0,"SourceStackDotScaleBp":0,"ConsumeSourceStacks":false,"OnKillSelfHealMaxHealthBp":0,"DamageElement":0,"ElementalApplication":null,"Attack":{"HitCount":1,"Range":0,"Reaction":0,"ReactionTiming":0,"ResolvedHitCount":1},"Spread":null,"Id":"fighter.scii-taki.skill.2.rank3.additional","Kind":0,"Family":0,"Scaling":0,"ScalingStat":0,"Magnitude":0,"CoefficientBp":10000,"KeywordFactorBp":10000,"KeywordId":null,"Conditions":[],"StatusRecipe":null,"StatTransfer":null,"StatusDurationOverride":0,"StatusStackCount":1,"StatusPotencyBp":0,"StatusApplyChanceBp":10000,"StatusApplyChanceBonusStat":7,"StatusApplyChanceBonusCoefficientBp":0,"HealValue":null,"HealScalingStat":0,"HealCoefficientBp":0,"PowerGaugeAmount":0,"Target":1,"DamageRecipe":{"ActingEntityKey":null,"DamageElement":0,"AfterActionFollowUp":false,"Profile":{"Id":null,"ExplicitTrueDamage":false,"GuaranteedCritical":false,"TrueDamageBonusBp":2000,"BypassDefense":false,"BypassResistance":false,"BypassGenericReduction":false,"BypassFinalReduction":false,"BypassFlatReduction":false,"BypassShield":false,"BypassConstruct":false,"BypassDamageCap":false,"BypassFatalSave":false},"Family":2,"Scaling":2,"StatSource":1,"ScalingStat":0,"FixedAmount":0,"CoefficientBp":800,"KeywordFactorBp":10000,"AttackEffectId":"","CannotCrit":true,"CannotBlock":true,"ScaleFromTargetMaxHealth":false},"DamageHitCount":1,"Summon":null}}],"DamageProfile":{"Id":null,"ExplicitTrueDamage":false,"GuaranteedCritical":false,"TrueDamageBonusBp":2000,"BypassDefense":false,"BypassResistance":false,"BypassGenericReduction":false,"BypassFinalReduction":false,"BypassFlatReduction":false,"BypassShield":false,"BypassConstruct":false,"BypassDamageCap":false,"BypassFatalSave":false},"Explosion":false,"ConsumeTargetRecipeId":null,"DamagePerConsumedStackBp":0,"SourceStackRecipeId":null,"SourceStackDamageBp":0,"SourceStackDotScaleBp":0,"ConsumeSourceStacks":false,"OnKillSelfHealMaxHealthBp":0,"DamageElement":0,"ElementalApplication":null,"Attack":{"HitCount":3,"Range":0,"Reaction":2,"ReactionTiming":0,"ResolvedHitCount":3},"Spread":null,"Id":"fighter.scii-taki.skill.2.rank.3","Kind":0,"Family":0,"Scaling":0,"ScalingStat":0,"Magnitude":0,"CoefficientBp":45000,"KeywordFactorBp":10000,"KeywordId":"","Conditions":[],"StatusRecipe":{"DamageInfusionElement":0,"StructuralEntityMarker":false,"PowerGaugeGainBp":0,"EndTurnPowerGaugeLoss":0,"PhysicalDamageReceivedBp":0,"PhysicalDamageDealtBp":0,"CardDisableImmunityMask":0,"SourceOnlyDamageReductionBp":0,"SkipApplyingTurnEnd":false,"NaturalExpiryAttack":null,"Retaliation":null,"ElementalModifiers":[],"Id":"","NameKey":"","Polarity":0,"Color":0,"Behavior":0,"Stacking":0,"Identity":0,"DurationClock":1,"DefaultDuration":2,"MaxStacks":1,"DefaultPotencyBp":0,"BarrierCoefficientBp":0,"BarrierMaxHealthCapBp":0,"BarrierSourceStat":0,"BarrierDurationPolicy":0,"BarrierAmountPolicy":0,"BypassDebuffImmunity":false,"BreakRule":0,"DisableMask":0,"Tags":[],"Modifiers":[],"PeriodicDamage":{"Element":0,"Family":3,"Timing":2,"Scaling":1,"CoefficientBp":10000,"FixedAmount":0,"ConsumeOnTrigger":false},"PeriodicHealing":{"Timing":1,"Scaling":0,"CoefficientBp":10000,"FixedAmount":0},"DebuffImmunity":false,"AdditionalDamageImmunity":false,"Taunt":false,"EvadeAttacks":false,"StanceChildren":[],"RecoverDamageTakenBp":0,"CounterEnabled":false,"CounterCategory":0,"CounterTarget":1,"CounterConditions":[],"CounterEffect":{"Sequence":[],"Spread":null,"Attack":{"HitCount":1,"Range":0,"Reaction":0,"ReactionTiming":0,"ResolvedHitCount":1},"Kind":0,"Target":1,"Family":0,"Scaling":0,"CoefficientBp":10000,"Magnitude":0,"KeywordId":"","Timing":3,"HealSource":3,"HealAmount":0,"HealCoefficientBp":10000,"StatusRecipeId":"","StatusPolarity":1,"StatusApplyChanceBp":10000,"StatusDurationOverride":0,"StatusStackCount":1,"StatusPotencyBp":0,"PowerGaugeAmount":0},"SurviveLethalCharges":0,"IgnoreCritResistanceBp":0,"IgnoreCritDefenseBp":0,"ImmuneStatusTags":[],"HasTaunt":false,"Reactions":[]},"StatTransfer":null,"StatusDurationOverride":0,"StatusStackCount":1,"StatusPotencyBp":0,"StatusApplyChanceBp":10000,"StatusApplyChanceBonusStat":7,"StatusApplyChanceBonusCoefficientBp":0,"HealValue":null,"HealScalingStat":0,"HealCoefficientBp":0,"PowerGaugeAmount":0,"Target":1,"DamageRecipe":null,"DamageHitCount":3,"Summon":null},"DescriptionKey":null,"Description":"Inflict
-    damage equal to 450% of the hero''s Attack on one enemy, plus additional damage
-    equal to 8% of the target''s Max HP.","SourceDescription":"Deals 450% ATK damage
-    to one enemy, plus additional damage equal to 8% of the target''s Max HP.","Provenance":0,"Wording":null}],"Variants":[],"ValueOverrides":[]}'
+  studioDefinitionJson: '{"Id":"fighter.scii-taki.skill.2","Slot":2,"Category":0,"HasAuthoredCategory":true,"TargetScope":1,"DamageAnimation":{"HitCount":3,"Range":0,"Reaction":2,"ReactionTiming":0,"ResolvedHitCount":3},"SourceTarget":"SelectedEnemy","SourceType":"Attack","SourceEffectTags":null,"Ranks":[{"Rank":1,"HasCardKind":true,"Category":0,"TargetScope":1,"Effect":{"AttributeAdvantageDamageBonusBp":0,"Batches":[],"Sequence":[{"Timing":2,"BatchId":null,"Effect":{"DamageProfile":null,"Explosion":false,"ConsumeTargetRecipeId":null,"DamagePerConsumedStackBp":0,"SourceStackRecipeId":null,"SourceStackDamageBp":0,"SourceStackDotScaleBp":0,"ConsumeSourceStacks":false,"OnKillSelfHealMaxHealthBp":0,"DamageElement":0,"ElementalApplication":null,"Attack":{"HitCount":1,"Range":0,"Reaction":0,"ReactionTiming":0,"ResolvedHitCount":1},"Spread":null,"Id":"fighter.scii-taki.skill.2.rank1.additional","Kind":0,"Family":0,"DotType":0,"Scaling":0,"ScalingStat":0,"Magnitude":0,"CoefficientBp":10000,"KeywordFactorBp":10000,"KeywordId":null,"Conditions":[],"StatusRecipe":null,"StatTransfer":null,"StatusDurationOverride":0,"StatusStackCount":1,"StatusPotencyBp":0,"StatusApplyChanceBp":10000,"StatusApplyChanceBonusStat":7,"StatusApplyChanceBonusCoefficientBp":0,"HealValue":null,"HealScalingStat":0,"HealCoefficientBp":0,"PowerGaugeAmount":0,"DrainGaugePerRankReduced":false,"Target":1,"DamageRecipe":{"ActingEntityKey":null,"DamageElement":0,"AfterActionFollowUp":false,"Profile":{"Id":null,"ExplicitTrueDamage":false,"GuaranteedCritical":false,"CannotBlock":false,"TrueDamageBonusBp":2000,"BypassDefense":false,"BypassResistance":false,"BypassGenericReduction":false,"BypassFinalReduction":false,"BypassShield":false,"BypassConstruct":false,"BypassDamageCap":false,"BypassFatalSave":false},"Family":2,"DotType":0,"Scaling":2,"StatSource":1,"ScalingStat":0,"FixedAmount":0,"CoefficientBp":800,"KeywordFactorBp":10000,"AttackEffectId":"","CannotCrit":true,"CannotBlock":true,"ProcChanceBp":10000,"ScaleFromTargetMaxHealth":false},"DamageHitCount":1,"Summon":null,"Field":null}}],"DamageProfile":{"Id":null,"ExplicitTrueDamage":false,"GuaranteedCritical":false,"CannotBlock":false,"TrueDamageBonusBp":2000,"BypassDefense":false,"BypassResistance":false,"BypassGenericReduction":false,"BypassFinalReduction":false,"BypassShield":false,"BypassConstruct":false,"BypassDamageCap":false,"BypassFatalSave":false},"Explosion":false,"ConsumeTargetRecipeId":null,"DamagePerConsumedStackBp":0,"SourceStackRecipeId":null,"SourceStackDamageBp":0,"SourceStackDotScaleBp":0,"ConsumeSourceStacks":false,"OnKillSelfHealMaxHealthBp":0,"DamageElement":0,"ElementalApplication":null,"Attack":{"HitCount":3,"Range":0,"Reaction":2,"ReactionTiming":0,"ResolvedHitCount":3},"Spread":null,"Id":"fighter.scii-taki.skill.2.rank.1","Kind":0,"Family":0,"DotType":0,"Scaling":0,"ScalingStat":0,"Magnitude":0,"CoefficientBp":18000,"KeywordFactorBp":10000,"KeywordId":"","Conditions":[],"StatusRecipe":{"DamageInfusionElement":0,"StructuralEntityMarker":false,"PowerGaugeGainBp":0,"EndTurnPowerGaugeLoss":0,"PhysicalDamageReceivedBp":0,"PhysicalDamageDealtBp":0,"CardDisableImmunityMask":0,"SkipApplyingTurnEnd":false,"NaturalExpiryAttack":null,"Retaliation":null,"ElementalModifiers":[],"Id":"","NameKey":"","Polarity":0,"Color":0,"Behavior":0,"Stacking":0,"Identity":0,"DurationClock":1,"DefaultDuration":2,"MaxStacks":1,"DefaultPotencyBp":0,"BarrierCoefficientBp":0,"BarrierMaxHealthCapBp":0,"BarrierSourceStat":0,"BarrierDurationPolicy":0,"BarrierAmountPolicy":0,"BypassDebuffImmunity":false,"BreakRule":0,"DisableMask":0,"Tags":[],"Modifiers":[],"PeriodicDamage":{"Element":0,"Family":3,"DotType":0,"Timing":2,"Scaling":1,"CoefficientBp":10000,"FixedAmount":0,"ConsumeOnTrigger":false},"PeriodicHealing":{"Timing":1,"Scaling":0,"CoefficientBp":10000,"FixedAmount":0},"DebuffImmunity":false,"AdditionalDamageImmunity":false,"DamageImmunity":false,"Taunt":false,"EvadeAttacks":false,"StanceChildren":[],"RecoverDamageTakenBp":0,"CounterEnabled":false,"CounterTriggersOnAllyAttacked":false,"AllyDamageRedirectReductionBp":0,"OwnerRedirectedDamageBp":0,"DisableBlock":false,"CounterCategory":0,"CounterTarget":1,"CounterConditions":[],"CounterEffect":{"CounterAnimation":{"Style":0,"TriggerName":"Counter","StepIn":true},"Sequence":[],"Spread":null,"Attack":{"HitCount":1,"Range":0,"Reaction":0,"ReactionTiming":0,"ResolvedHitCount":1},"Kind":0,"Target":1,"Family":0,"DotType":0,"Scaling":0,"CoefficientBp":10000,"Magnitude":0,"KeywordId":"","Timing":3,"HealSource":3,"HealAmount":0,"HealCoefficientBp":10000,"StatusRecipeId":"","StatusPolarity":1,"StatusApplyChanceBp":10000,"StatusDurationOverride":0,"StatusStackCount":1,"StatusPotencyBp":0,"PowerGaugeAmount":0},"SurviveLethalCharges":0,"IgnoreCritResistanceBp":0,"IgnoreCritDefenseBp":0,"ImmuneStatusTags":[],"ImmuneReactions":[],"HasTaunt":false,"Reactions":[]},"StatTransfer":null,"StatusDurationOverride":0,"StatusStackCount":1,"StatusPotencyBp":0,"StatusApplyChanceBp":10000,"StatusApplyChanceBonusStat":7,"StatusApplyChanceBonusCoefficientBp":0,"HealValue":null,"HealScalingStat":0,"HealCoefficientBp":0,"PowerGaugeAmount":0,"DrainGaugePerRankReduced":false,"Target":1,"DamageRecipe":null,"DamageHitCount":3,"Summon":null,"Field":null},"DescriptionKey":null,"Description":"Inflict damage equal to 180% of the hero''s Attack on one enemy, plus additional damage equal to 8% of the target''s Max HP.","SourceDescription":"Deals 180% ATK damage to one enemy, plus additional damage equal to 8% of the target''s Max HP.","Provenance":0,"Wording":{"Text":"Inflict damage equal to <color=#fbbf24><b>180%</b></color> of the hero''s Attack on one enemy, <color=#808080>deal additional damage equal to <color=#fbbf24><b>8%</b></color> of target''s Max HP.</color>","AutoHighlight":false,"AutomaticKeywords":true,"KeywordNotes":"","Highlights":[]}},{"Rank":2,"HasCardKind":true,"Category":0,"TargetScope":1,"Effect":{"AttributeAdvantageDamageBonusBp":0,"Batches":[],"Sequence":[{"Timing":2,"BatchId":null,"Effect":{"DamageProfile":null,"Explosion":false,"ConsumeTargetRecipeId":null,"DamagePerConsumedStackBp":0,"SourceStackRecipeId":null,"SourceStackDamageBp":0,"SourceStackDotScaleBp":0,"ConsumeSourceStacks":false,"OnKillSelfHealMaxHealthBp":0,"DamageElement":0,"ElementalApplication":null,"Attack":{"HitCount":1,"Range":0,"Reaction":0,"ReactionTiming":0,"ResolvedHitCount":1},"Spread":null,"Id":"fighter.scii-taki.skill.2.rank2.additional","Kind":0,"Family":0,"DotType":0,"Scaling":0,"ScalingStat":0,"Magnitude":0,"CoefficientBp":10000,"KeywordFactorBp":10000,"KeywordId":null,"Conditions":[],"StatusRecipe":null,"StatTransfer":null,"StatusDurationOverride":0,"StatusStackCount":1,"StatusPotencyBp":0,"StatusApplyChanceBp":10000,"StatusApplyChanceBonusStat":7,"StatusApplyChanceBonusCoefficientBp":0,"HealValue":null,"HealScalingStat":0,"HealCoefficientBp":0,"PowerGaugeAmount":0,"DrainGaugePerRankReduced":false,"Target":1,"DamageRecipe":{"ActingEntityKey":null,"DamageElement":0,"AfterActionFollowUp":false,"Profile":{"Id":null,"ExplicitTrueDamage":false,"GuaranteedCritical":false,"CannotBlock":false,"TrueDamageBonusBp":2000,"BypassDefense":false,"BypassResistance":false,"BypassGenericReduction":false,"BypassFinalReduction":false,"BypassShield":false,"BypassConstruct":false,"BypassDamageCap":false,"BypassFatalSave":false},"Family":2,"DotType":0,"Scaling":2,"StatSource":1,"ScalingStat":0,"FixedAmount":0,"CoefficientBp":800,"KeywordFactorBp":10000,"AttackEffectId":"","CannotCrit":true,"CannotBlock":true,"ProcChanceBp":10000,"ScaleFromTargetMaxHealth":false},"DamageHitCount":1,"Summon":null,"Field":null}}],"DamageProfile":{"Id":null,"ExplicitTrueDamage":false,"GuaranteedCritical":false,"CannotBlock":false,"TrueDamageBonusBp":2000,"BypassDefense":false,"BypassResistance":false,"BypassGenericReduction":false,"BypassFinalReduction":false,"BypassShield":false,"BypassConstruct":false,"BypassDamageCap":false,"BypassFatalSave":false},"Explosion":false,"ConsumeTargetRecipeId":null,"DamagePerConsumedStackBp":0,"SourceStackRecipeId":null,"SourceStackDamageBp":0,"SourceStackDotScaleBp":0,"ConsumeSourceStacks":false,"OnKillSelfHealMaxHealthBp":0,"DamageElement":0,"ElementalApplication":null,"Attack":{"HitCount":3,"Range":0,"Reaction":2,"ReactionTiming":0,"ResolvedHitCount":3},"Spread":null,"Id":"fighter.scii-taki.skill.2.rank.2","Kind":0,"Family":0,"DotType":0,"Scaling":0,"ScalingStat":0,"Magnitude":0,"CoefficientBp":27000,"KeywordFactorBp":10000,"KeywordId":"","Conditions":[],"StatusRecipe":{"DamageInfusionElement":0,"StructuralEntityMarker":false,"PowerGaugeGainBp":0,"EndTurnPowerGaugeLoss":0,"PhysicalDamageReceivedBp":0,"PhysicalDamageDealtBp":0,"CardDisableImmunityMask":0,"SkipApplyingTurnEnd":false,"NaturalExpiryAttack":null,"Retaliation":null,"ElementalModifiers":[],"Id":"","NameKey":"","Polarity":0,"Color":0,"Behavior":0,"Stacking":0,"Identity":0,"DurationClock":1,"DefaultDuration":2,"MaxStacks":1,"DefaultPotencyBp":0,"BarrierCoefficientBp":0,"BarrierMaxHealthCapBp":0,"BarrierSourceStat":0,"BarrierDurationPolicy":0,"BarrierAmountPolicy":0,"BypassDebuffImmunity":false,"BreakRule":0,"DisableMask":0,"Tags":[],"Modifiers":[],"PeriodicDamage":{"Element":0,"Family":3,"DotType":0,"Timing":2,"Scaling":1,"CoefficientBp":10000,"FixedAmount":0,"ConsumeOnTrigger":false},"PeriodicHealing":{"Timing":1,"Scaling":0,"CoefficientBp":10000,"FixedAmount":0},"DebuffImmunity":false,"AdditionalDamageImmunity":false,"DamageImmunity":false,"Taunt":false,"EvadeAttacks":false,"StanceChildren":[],"RecoverDamageTakenBp":0,"CounterEnabled":false,"CounterTriggersOnAllyAttacked":false,"AllyDamageRedirectReductionBp":0,"OwnerRedirectedDamageBp":0,"DisableBlock":false,"CounterCategory":0,"CounterTarget":1,"CounterConditions":[],"CounterEffect":{"CounterAnimation":{"Style":0,"TriggerName":"Counter","StepIn":true},"Sequence":[],"Spread":null,"Attack":{"HitCount":1,"Range":0,"Reaction":0,"ReactionTiming":0,"ResolvedHitCount":1},"Kind":0,"Target":1,"Family":0,"DotType":0,"Scaling":0,"CoefficientBp":10000,"Magnitude":0,"KeywordId":"","Timing":3,"HealSource":3,"HealAmount":0,"HealCoefficientBp":10000,"StatusRecipeId":"","StatusPolarity":1,"StatusApplyChanceBp":10000,"StatusDurationOverride":0,"StatusStackCount":1,"StatusPotencyBp":0,"PowerGaugeAmount":0},"SurviveLethalCharges":0,"IgnoreCritResistanceBp":0,"IgnoreCritDefenseBp":0,"ImmuneStatusTags":[],"ImmuneReactions":[],"HasTaunt":false,"Reactions":[]},"StatTransfer":null,"StatusDurationOverride":0,"StatusStackCount":1,"StatusPotencyBp":0,"StatusApplyChanceBp":10000,"StatusApplyChanceBonusStat":7,"StatusApplyChanceBonusCoefficientBp":0,"HealValue":null,"HealScalingStat":0,"HealCoefficientBp":0,"PowerGaugeAmount":0,"DrainGaugePerRankReduced":false,"Target":1,"DamageRecipe":null,"DamageHitCount":3,"Summon":null,"Field":null},"DescriptionKey":null,"Description":"Inflict damage equal to 270% of the hero''s Attack on one enemy, plus additional damage equal to 8% of the target''s Max HP.","SourceDescription":"Deals 270% ATK damage to one enemy, plus additional damage equal to 8% of the target''s Max HP.","Provenance":0,"Wording":{"Text":"Inflict damage equal to <color=#fbbf24><b>270%</b></color> of the hero''s Attack on one enemy, <color=#808080>deal additional damage equal to <color=#fbbf24><b>8%</b></color> of target''s Max HP.</color>","AutoHighlight":false,"AutomaticKeywords":true,"KeywordNotes":"","Highlights":[]}},{"Rank":3,"HasCardKind":true,"Category":0,"TargetScope":1,"Effect":{"AttributeAdvantageDamageBonusBp":0,"Batches":[],"Sequence":[{"Timing":2,"BatchId":null,"Effect":{"DamageProfile":null,"Explosion":false,"ConsumeTargetRecipeId":null,"DamagePerConsumedStackBp":0,"SourceStackRecipeId":null,"SourceStackDamageBp":0,"SourceStackDotScaleBp":0,"ConsumeSourceStacks":false,"OnKillSelfHealMaxHealthBp":0,"DamageElement":0,"ElementalApplication":null,"Attack":{"HitCount":1,"Range":0,"Reaction":0,"ReactionTiming":0,"ResolvedHitCount":1},"Spread":null,"Id":"fighter.scii-taki.skill.2.rank3.additional","Kind":0,"Family":0,"DotType":0,"Scaling":0,"ScalingStat":0,"Magnitude":0,"CoefficientBp":10000,"KeywordFactorBp":10000,"KeywordId":null,"Conditions":[],"StatusRecipe":null,"StatTransfer":null,"StatusDurationOverride":0,"StatusStackCount":1,"StatusPotencyBp":0,"StatusApplyChanceBp":10000,"StatusApplyChanceBonusStat":7,"StatusApplyChanceBonusCoefficientBp":0,"HealValue":null,"HealScalingStat":0,"HealCoefficientBp":0,"PowerGaugeAmount":0,"DrainGaugePerRankReduced":false,"Target":1,"DamageRecipe":{"ActingEntityKey":null,"DamageElement":0,"AfterActionFollowUp":false,"Profile":{"Id":null,"ExplicitTrueDamage":false,"GuaranteedCritical":false,"CannotBlock":false,"TrueDamageBonusBp":2000,"BypassDefense":false,"BypassResistance":false,"BypassGenericReduction":false,"BypassFinalReduction":false,"BypassShield":false,"BypassConstruct":false,"BypassDamageCap":false,"BypassFatalSave":false},"Family":2,"DotType":0,"Scaling":2,"StatSource":1,"ScalingStat":0,"FixedAmount":0,"CoefficientBp":800,"KeywordFactorBp":10000,"AttackEffectId":"","CannotCrit":true,"CannotBlock":true,"ProcChanceBp":10000,"ScaleFromTargetMaxHealth":false},"DamageHitCount":1,"Summon":null,"Field":null}}],"DamageProfile":{"Id":null,"ExplicitTrueDamage":false,"GuaranteedCritical":false,"CannotBlock":false,"TrueDamageBonusBp":2000,"BypassDefense":false,"BypassResistance":false,"BypassGenericReduction":false,"BypassFinalReduction":false,"BypassShield":false,"BypassConstruct":false,"BypassDamageCap":false,"BypassFatalSave":false},"Explosion":false,"ConsumeTargetRecipeId":null,"DamagePerConsumedStackBp":0,"SourceStackRecipeId":null,"SourceStackDamageBp":0,"SourceStackDotScaleBp":0,"ConsumeSourceStacks":false,"OnKillSelfHealMaxHealthBp":0,"DamageElement":0,"ElementalApplication":null,"Attack":{"HitCount":3,"Range":0,"Reaction":2,"ReactionTiming":0,"ResolvedHitCount":3},"Spread":null,"Id":"fighter.scii-taki.skill.2.rank.3","Kind":0,"Family":0,"DotType":0,"Scaling":0,"ScalingStat":0,"Magnitude":0,"CoefficientBp":45000,"KeywordFactorBp":10000,"KeywordId":"","Conditions":[],"StatusRecipe":{"DamageInfusionElement":0,"StructuralEntityMarker":false,"PowerGaugeGainBp":0,"EndTurnPowerGaugeLoss":0,"PhysicalDamageReceivedBp":0,"PhysicalDamageDealtBp":0,"CardDisableImmunityMask":0,"SkipApplyingTurnEnd":false,"NaturalExpiryAttack":null,"Retaliation":null,"ElementalModifiers":[],"Id":"","NameKey":"","Polarity":0,"Color":0,"Behavior":0,"Stacking":0,"Identity":0,"DurationClock":1,"DefaultDuration":2,"MaxStacks":1,"DefaultPotencyBp":0,"BarrierCoefficientBp":0,"BarrierMaxHealthCapBp":0,"BarrierSourceStat":0,"BarrierDurationPolicy":0,"BarrierAmountPolicy":0,"BypassDebuffImmunity":false,"BreakRule":0,"DisableMask":0,"Tags":[],"Modifiers":[],"PeriodicDamage":{"Element":0,"Family":3,"DotType":0,"Timing":2,"Scaling":1,"CoefficientBp":10000,"FixedAmount":0,"ConsumeOnTrigger":false},"PeriodicHealing":{"Timing":1,"Scaling":0,"CoefficientBp":10000,"FixedAmount":0},"DebuffImmunity":false,"AdditionalDamageImmunity":false,"DamageImmunity":false,"Taunt":false,"EvadeAttacks":false,"StanceChildren":[],"RecoverDamageTakenBp":0,"CounterEnabled":false,"CounterTriggersOnAllyAttacked":false,"AllyDamageRedirectReductionBp":0,"OwnerRedirectedDamageBp":0,"DisableBlock":false,"CounterCategory":0,"CounterTarget":1,"CounterConditions":[],"CounterEffect":{"CounterAnimation":{"Style":0,"TriggerName":"Counter","StepIn":true},"Sequence":[],"Spread":null,"Attack":{"HitCount":1,"Range":0,"Reaction":0,"ReactionTiming":0,"ResolvedHitCount":1},"Kind":0,"Target":1,"Family":0,"DotType":0,"Scaling":0,"CoefficientBp":10000,"Magnitude":0,"KeywordId":"","Timing":3,"HealSource":3,"HealAmount":0,"HealCoefficientBp":10000,"StatusRecipeId":"","StatusPolarity":1,"StatusApplyChanceBp":10000,"StatusDurationOverride":0,"StatusStackCount":1,"StatusPotencyBp":0,"PowerGaugeAmount":0},"SurviveLethalCharges":0,"IgnoreCritResistanceBp":0,"IgnoreCritDefenseBp":0,"ImmuneStatusTags":[],"ImmuneReactions":[],"HasTaunt":false,"Reactions":[]},"StatTransfer":null,"StatusDurationOverride":0,"StatusStackCount":1,"StatusPotencyBp":0,"StatusApplyChanceBp":10000,"StatusApplyChanceBonusStat":7,"StatusApplyChanceBonusCoefficientBp":0,"HealValue":null,"HealScalingStat":0,"HealCoefficientBp":0,"PowerGaugeAmount":0,"DrainGaugePerRankReduced":false,"Target":1,"DamageRecipe":null,"DamageHitCount":3,"Summon":null,"Field":null},"DescriptionKey":null,"Description":"Inflict damage equal to 450% of the hero''s Attack on one enemy, plus additional damage equal to 8% of the target''s Max HP.","SourceDescription":"Deals 450% ATK damage to one enemy, plus additional damage equal to 8% of the target''s Max HP.","Provenance":0,"Wording":{"Text":"Inflict damage equal to <color=#fbbf24><b>450%</b></color> of the hero''s Attack on one enemy, <color=#808080>deal additional damage equal to <color=#fbbf24><b>8%</b></color> of target''s Max HP.</color>","AutoHighlight":false,"AutomaticKeywords":true,"KeywordNotes":"","Highlights":[]}}],"Variants":[],"ValueOverrides":[]}'
   references:
     version: 2
     RefIds:
-    - rid: -2
-      type: {class: , ns: , asm: }
+    - rid: 1001
+      type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
+      data:
+        Text: Inflict damage equal to <color=#fbbf24><b>180%</b></color> of the hero's Attack on one enemy, <color=#808080>deal additional damage equal to <color=#fbbf24><b>8%</b></color> of target's Max HP.</color>
+        AutoHighlight: 0
+        AutomaticKeywords: 1
+        KeywordNotes: 
+        Highlights: []
+    - rid: 1002
+      type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
+      data:
+        Text: Inflict damage equal to <color=#fbbf24><b>270%</b></color> of the hero's Attack on one enemy, <color=#808080>deal additional damage equal to <color=#fbbf24><b>8%</b></color> of target's Max HP.</color>
+        AutoHighlight: 0
+        AutomaticKeywords: 1
+        KeywordNotes: 
+        Highlights: []
+    - rid: 1005
+      type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
+      data:
+        Text: Inflict damage equal to <color=#fbbf24><b>450%</b></color> of the hero's Attack on one enemy, <color=#808080>deal additional damage equal to <color=#fbbf24><b>8%</b></color> of target's Max HP.</color>
+        AutoHighlight: 0
+        AutomaticKeywords: 1
+        KeywordNotes: 
+        Highlights: []

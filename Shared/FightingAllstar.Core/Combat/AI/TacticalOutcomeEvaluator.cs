@@ -228,7 +228,7 @@ namespace FightingAllstar.Core.Combat.AI
                 var duration = DurationWeight(status.RemainingDuration, StatusDurationClock.TargetTurnEnd);
                 if (status.Reaction == ElementalReactionId.Burning || status.Reaction == ElementalReactionId.ElectroCharged)
                 {
-                    var basis = status.Reaction == ElementalReactionId.Burning ? status.SourceAttackSnapshot : status.FixedDamageSnapshot;
+                    var basis = status.FixedDamageSnapshot;
                     futureDamage += Math.Max(0, basis) * (Math.Max(0, status.DamageCoefficientBp) / 10000d) * duration;
                 }
                 value -= duration * Math.Max(0, status.NonElementalDamageTakenBp) / 10000d;
@@ -245,14 +245,14 @@ namespace FightingAllstar.Core.Combat.AI
             var strength = Math.Max(-1, Math.Min(1, amount / 10000d));
             switch (modifier.ResolvedTarget)
             {
-                case ModifierTarget.AnyDamageDealt: return .9 * strength;
-                case ModifierTarget.AnyDamageReceived: return -.9 * strength;
-                case ModifierTarget.FlatDamageReduction: return Math.Max(-1, Math.Min(1, amount / 300d)) * .5;
-                case ModifierTarget.FinalDamageReduction: return .9 * strength;
-                case ModifierTarget.FamilyDamageDealt:
+                case ModifierTarget.DamageDealt: return (modifier.ResolvedFamily == DamageFamily.Normal ? .9 : .38) * strength;
+                case ModifierTarget.DamageTaken: return (modifier.ResolvedFamily == DamageFamily.Normal ? -.9 : -.38) * strength;
+                case ModifierTarget.NormalDamageReduction: return (modifier.ResolvedFamily == DamageFamily.Normal ? .75 : .38) * strength;
+                case ModifierTarget.FinalDamageDealt: return 1.15 * strength;
+                case ModifierTarget.FinalDamageTaken: return -1.15 * strength;
+                case ModifierTarget.FinalDamageReduction: return 1.15 * strength;
                 case ModifierTarget.SingleTargetDamageDealt:
                 case ModifierTarget.ElementalDamageDealt: return .38 * strength;
-                case ModifierTarget.FamilyDamageReceived: return -.38 * strength;
             }
             return 0;
         }

@@ -62,8 +62,8 @@ namespace FightingAllstar.Rendering
             {
                 unchecked
                 {
-                    var hash = mesh.GetInstanceID();
-                    hash = hash * 397 ^ material.GetInstanceID();
+                    var hash = mesh.GetEntityId().GetHashCode();
+                    hash = hash * 397 ^ material.GetEntityId().GetHashCode();
                     hash = hash * 397 ^ submesh; hash = hash * 397 ^ layer;
                     hash = hash * 397 ^ priority; hash = hash * 397 ^ cell.GetHashCode();
                     hash = hash * 397 ^ (int)renderingLayerMask; hash = hash * 397 ^ (int)shadows;

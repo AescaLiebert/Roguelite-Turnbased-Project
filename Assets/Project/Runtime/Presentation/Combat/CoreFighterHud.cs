@@ -40,7 +40,6 @@ namespace FightingAllstar.Presentation.Combat
         [SerializeField] private GameObject statusIconPrefab;
 
         private Text _levelTextFallback;
-        private TMP_Text _artifactActiveText;
 
         private Image _powerGaugeFill;
         private Image _shieldFill;
@@ -228,26 +227,6 @@ namespace FightingAllstar.Presentation.Combat
             healthSlider.minValue = 0;
             healthSlider.maxValue = Mathf.Max(1, currentMaxHealth);
             healthSlider.SetValueWithoutNotify(Mathf.Clamp(currentHealth, 0, healthSlider.maxValue));
-        }
-
-        public void SetArtifactState(FighterState fighter)
-        {
-            var active = ArtifactRules.ActiveSets(fighter);
-            if (_artifactActiveText == null && active.Count > 0)
-            {
-                var label = new GameObject("Artifact Active", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
-                label.transform.SetParent(healthSlider != null ? healthSlider.transform : transform, false);
-                var rect = label.GetComponent<RectTransform>();
-                rect.anchorMin = rect.anchorMax = new Vector2(.5f, 1);
-                rect.pivot = new Vector2(.5f, 0); rect.anchoredPosition = new Vector2(0, 7); rect.sizeDelta = new Vector2(230, 30);
-                _artifactActiveText = label.GetComponent<TextMeshProUGUI>();
-                if (levelText != null && levelText.font != null) _artifactActiveText.font = levelText.font;
-                _artifactActiveText.fontSize = 14; _artifactActiveText.color = new Color(1, .84f, .5f);
-                _artifactActiveText.alignment = TextAlignmentOptions.Center; _artifactActiveText.raycastTarget = false;
-            }
-            if (_artifactActiveText == null) return;
-            _artifactActiveText.gameObject.SetActive(active.Count > 0);
-            if (active.Count > 0) _artifactActiveText.text = "Artifact Active · " + string.Join(" / ", active);
         }
 
         public void SetPowerGauge(int powerGauge) => SetPowerGauge(powerGauge, -1);

@@ -78,7 +78,8 @@ namespace FightingAllstar.Core.Content
             Duration = maximumLevel ? 3 : 2,
             MarkerRecipe = Marker(PyronadoId, "Pyronado", "summon.pyronado"),
             TurnEndAttack = Attack(ElementId.Pyro, maximumLevel ? 25000 : 15000),
-            ActionTarget = EffectTargetScope.AllEnemies, ActOnBothSidesTurnEnd = true
+            ActionTarget = EffectTargetScope.AllEnemies, ActOnBothSidesTurnEnd = true,
+            IsUltimateOrigin = true
         };
 
         public static StatusRecipeDefinition CreateStarJade()
@@ -153,7 +154,7 @@ namespace FightingAllstar.Core.Content
         private static void UpgradeXiangling(CharacterDefinition character)
         {
             var passive = NewPassive(character);
-            var pyro = Aura(character.Id + ".passive.pyro-damage", PassiveRelation.Self,
+            var pyro = Aura(character.Id + ".passive.pyro-damage", PassiveRelation.Allies,
                 new StatModifierDefinition { Target = ModifierTarget.ElementalDamageDealt, Element = ElementId.Pyro,
                     Operation = ModifierOperation.PercentagePoints, Amount = 2000 });
             pyro.Gate.Presence = PassivePresence.LivingRoster;
@@ -161,8 +162,8 @@ namespace FightingAllstar.Core.Content
             passive.Auras.Add(pyro);
             var guobaBuff = Aura(character.Id + ".passive.guoba-dot-and-protection", PassiveRelation.Self,
                 Stat(StatId.DamageOverTimeDealt, ModifierOperation.PercentagePoints, 2000),
-                new StatModifierDefinition { Target = ModifierTarget.AnyDamageReceived,
-                    Operation = ModifierOperation.PercentagePoints, Amount = -2000 });
+                new StatModifierDefinition { Target = ModifierTarget.NormalDamageReduction,
+                    Operation = ModifierOperation.PercentagePoints, Amount = 2000 });
             guobaBuff.Conditions.Add(SummonPresent("summon.guoba"));
             passive.Auras.Add(guobaBuff);
             var guobaScaling = Aura(character.Id + ".passive.guoba-dot-scaling", PassiveRelation.Self,

@@ -1092,7 +1092,7 @@ namespace TeamMetaTierlistChecks
                 // Joe 94 (Red R, 4th Slot Universal +15% Damage Dealt)
                 MakeUnit("fighter.joe94", "Joe 94", "family.joe", "rarity.r", "attribute.red", "series.kof94", "4th Slot Support (Sub)",
                     250, 200, 2700, 23000, new[] { "trait.fatal-fury" },
-                    MakeAuraPassive("joe94.p", PassivePresence.LivingRoster, PassiveRelation.Allies, BattleModeMask.All, null, null, StatId.DamageDealt, 1500, ModifierTarget.AnyDamageDealt),
+                    MakeAuraPassive("joe94.p", PassivePresence.LivingRoster, PassiveRelation.Allies, BattleModeMask.All, null, null, StatId.DamageDealt, 1500, ModifierTarget.DamageDealt),
                     new PassiveSourceDefinition { SourceType = "Off-Field" }),
 
                 // Clark 98 + Ralf 98 (RosterRequirement pair, BLANK Role!)

@@ -1,46 +1,51 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:nav="FightingAllstar.Presentation.Navigation" editor-extension-mode="False">
     <ui:Template name="ArtifactLoadout" src="project://database/Assets/Project/Resources/UI/ArtifactLoadout.uxml?fileID=9197481963319205126&amp;guid=361f7043f36f446a8c0b837bb8890424&amp;type=3#ArtifactLoadout"/>
     <ui:Template name="BattleCard" src="project://database/Assets/Project/UI/BattleCard.uxml?fileID=9197481963319205126&amp;guid=c61f3b08657e4af9ab8610c92c24b7e3&amp;type=3#BattleCard"/>
     <Style src="project://database/Assets/Project/UI/CharacterHub.uss?fileID=7433441132597879392&amp;guid=22036dd60b324bcbbebdd019162f64a1&amp;type=3#CharacterHub"/>
+    <!-- Responsive version of the Connector frames Character-Inspector and Character-Inspector-level. -->
     <ui:VisualElement class="hub-page">
-        <ui:VisualElement picking-mode="Ignore" class="hub-background" style="background-image: none; background-color: rgba(29, 29, 29, 0.88);"/>
-        <ui:VisualElement picking-mode="Ignore" class="hub-background-tint"/>
-        <ui:Image name="hub-portrait" picking-mode="Ignore" class="hub-portrait"/>
-        <ui:VisualElement class="hub-hero" style="overflow: visible;"/>
-        <ui:VisualElement class="hub-details" style="padding-left: 28px; padding-right: 20px; overflow: visible; background-color: rgba(0, 0, 0, 0);">
-            <ui:VisualElement name="hub-navigation" class="hub-navigation">
-                <ui:Button name="hub-previous" text="&lt;" tooltip="Previous fighter"/>
-                <ui:Label name="hub-position"/>
-                <ui:Button name="hub-next" text="&gt;" tooltip="Next fighter"/>
+        <nav:ScrollingDiagonalHatchElement name="hub-bg-hatch" angle-degrees="128" spacing="28" thickness="12" line-color="#242424" line-opacity="0.52" scroll-speed="18" picking-mode="Ignore" class="hub-fill"/>
+        <ui:VisualElement name="hub-portrait" class="hub-portrait" picking-mode="Ignore">
+            <ui:Image name="hub-shadow" class="hub-fill" picking-mode="Ignore"/>
+            <ui:Image name="hub-art" class="hub-fill" picking-mode="Ignore"/>
+        </ui:VisualElement>
+        <ui:VisualElement class="hub-hero" picking-mode="Ignore"/>
+        <ui:VisualElement name="hub-navigation" class="hub-navigation" picking-mode="Ignore">
+            <ui:Button name="hub-previous" text="&lt;" tooltip="Previous fighter"/>
+            <ui:Button name="hub-next" text="&gt;" tooltip="Next fighter"/>
+        </ui:VisualElement>
+        <ui:VisualElement class="hub-tabs">
+            <ui:Button name="hub-tab-kit" text="Kit" class="hub-tab"/>
+            <ui:Button name="hub-tab-upgrade" text="Upgrade" class="hub-tab"/>
+            <ui:Button name="hub-tab-constellation" text="Con" tooltip="Constellation" class="hub-tab"/>
+            <ui:Button name="hub-tab-artifacts" text="Artifact" tooltip="Equip and enhance artifacts" class="hub-tab"/>
+        </ui:VisualElement>
+        <ui:VisualElement class="hub-top">
+            <ui:Button name="hub-close" text="X" tooltip="Back to characters"/>
+            <ui:VisualElement class="hub-wallet">
+                <ui:VisualElement class="account-coin"/>
+                <ui:Label name="hub-coins"/>
             </ui:VisualElement>
-            <ui:VisualElement class="hub-tabs">
-                <ui:Button name="hub-tab-kit" text="CHARACTER KIT" class="hub-tab heavy"/>
-                <ui:Button name="hub-tab-upgrade" text="UPGRADE" class="hub-tab heavy"/>
-                <ui:Button name="hub-tab-constellation" text="CONSTELLATION" class="hub-tab heavy"/>
-                <ui:Button name="hub-tab-artifacts" text="ARTIFACTS" tooltip="Equip and enhance artifacts" class="hub-tab heavy"/>
-            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="hub-details">
             <ui:ScrollView name="hub-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" class="hub-scroll">
                 <ui:VisualElement name="hub-page-kit" class="hub-tab-page" style="display: none;">
-                    <ui:VisualElement class="hub-identity" style="position: relative; left: auto; right: auto; bottom: auto; margin-bottom: 10px; background-color: rgba(8, 15, 25, 0.2);">
+                    <ui:VisualElement class="hub-panel-heading">
+                        <ui:Label name="hub-kit-level" class="hub-level"/>
+                        <ui:Button name="hub-stat-details" text="Details" tooltip="All stats"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="hub-identity">
                         <ui:VisualElement class="hub-identity-copy">
                             <ui:VisualElement class="hub-name-row">
                                 <ui:Image name="hub-attribute"/>
                                 <ui:Label name="hub-name" text="FIGHTER" class="hub-name heavy"/>
                             </ui:VisualElement>
-                            <ui:Label name="hub-meta" class="hub-meta condensed"/>
                             <ui:VisualElement name="hub-identity-tags" class="hub-identity-tags"/>
                         </ui:VisualElement>
                     </ui:VisualElement>
-                    <ui:VisualElement class="hub-card hub-column" style="background-color: rgba(8, 18, 31, 0);">
-                        <ui:VisualElement class="hub-panel-heading">
-                            <ui:Label name="hub-kit-level" class="hub-page-title heavy"/>
-                            <ui:Button name="hub-stat-details" text="DETAILS  ›" class="action-button"/>
-                        </ui:VisualElement>
-                        <ui:VisualElement name="hub-stats" class="basic-stat-preview"/>
-                    </ui:VisualElement>
-                    <ui:VisualElement class="hub-card hub-column hub-kit-panel" style="background-color: rgba(8, 18, 31, 0);">
-                        <ui:Label text="CHARACTER KIT" class="hub-card-title heavy"/>
-                        <ui:VisualElement name="hub-kit-icons" class="hub-kit-icons" style="justify-content: center;">
+                    <ui:VisualElement name="hub-stats" class="basic-stat-preview"/>
+                    <ui:VisualElement class="hub-kit-panel">
+                        <ui:VisualElement name="hub-kit-icons" class="hub-kit-icons">
                             <ui:Instance template="BattleCard" name="hub-card-1" class="hub-kit-card"/>
                             <ui:Instance template="BattleCard" name="hub-card-2" class="hub-kit-card"/>
                             <ui:Instance template="BattleCard" name="hub-card-0" class="hub-kit-card ultimate-card"/>
@@ -52,23 +57,22 @@
                     </ui:VisualElement>
                     <ui:VisualElement name="hub-teams" class="lookup-teams"/>
                 </ui:VisualElement>
-                <ui:VisualElement name="hub-page-upgrade" class="hub-tab-page hub-upgrade-page" style="display: flex; background-color: rgba(7, 19, 34, 0);">
+                <ui:VisualElement name="hub-page-upgrade" class="hub-tab-page hub-upgrade-page" style="display: none;">
                     <ui:VisualElement class="hub-upgrade-preview">
-                        <ui:Label name="hub-upgrade-title" text="LEVEL UP" class="hub-page-title heavy"/>
-                        <ui:Label name="hub-upgrade-fighter" class="hub-upgrade-fighter"/>
                         <ui:VisualElement class="hub-upgrade-level-row">
-                            <ui:Label name="hub-current-level" class="hub-upgrade-level heavy"/>
+                            <ui:Label name="hub-current-level" class="hub-level"/>
                             <ui:Label name="hub-upgrade-cap-preview" class="hub-upgrade-cap-preview"/>
                         </ui:VisualElement>
                         <ui:VisualElement name="hub-upgrade-stats" class="basic-stat-preview"/>
                     </ui:VisualElement>
-                    <ui:VisualElement name="VisualElement" class="hub-upgrade-controls">
+                    <ui:VisualElement class="hub-upgrade-controls">
+                        <ui:Label name="hub-upgrade-result" class="hub-note" style="display: none;"/>
                         <ui:VisualElement name="hub-upgrade-material-section" class="hub-upgrade-material-section">
                             <ui:Label text="REQUIRED MATERIALS" class="hub-upgrade-material-title heavy" style="-unity-text-align: upper-center; margin-bottom: 10px;"/>
                             <ui:VisualElement name="hub-upgrade-materials" class="item-reward-grid hub-materials"/>
                         </ui:VisualElement>
-                        <ui:VisualElement class="hub-upgrade-action-row" style="background-color: rgba(0, 0, 0, 0);">
-                            <ui:VisualElement name="hub-upgrade-coin-icon" class="hub-upgrade-coin-icon account-coin" style="margin-left: 20px; width: 50px; height: 50px;"/>
+                        <ui:VisualElement class="hub-upgrade-action-row">
+                            <ui:VisualElement name="hub-upgrade-coin-icon" class="hub-upgrade-coin-icon account-coin"/>
                             <ui:VisualElement class="hub-upgrade-coin-copy">
                                 <ui:Label name="hub-upgrade-coin-cost" class="hub-upgrade-coin-cost heavy"/>
                             </ui:VisualElement>
@@ -77,7 +81,7 @@
                     </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:VisualElement name="hub-page-constellation" class="hub-tab-page" style="display: none;">
-                    <ui:Label text="CONSTELLATION" class="hub-page-title heavy"/>
+                    <ui:Label text="Constellation" class="hub-page-title heavy"/>
                     <ui:Label text="Select a tier to preview its ultimate. Spend one fighter crest to unlock the next tier." class="hub-note condensed"/>
                     <ui:VisualElement name="hub-constellation-track" class="hub-constellation-track">
                         <ui:VisualElement class="hub-node">
@@ -122,9 +126,18 @@
                     </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:VisualElement name="hub-page-artifacts" class="hub-tab-page" style="display: none;">
+                    <ui:Label text="Artifacts" class="hub-page-title"/>
                     <ui:Instance template="ArtifactLoadout"/>
                 </ui:VisualElement>
             </ui:ScrollView>
         </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="hub-wipe" class="hub-fill" style="display: none;">
+        <ui:VisualElement class="hub-band"/>
+        <ui:VisualElement class="hub-band"/>
+        <ui:VisualElement class="hub-band"/>
+        <ui:VisualElement class="hub-band"/>
+        <ui:VisualElement class="hub-band"/>
+        <ui:Image name="hub-cutout" class="hub-fill" picking-mode="Ignore"/>
     </ui:VisualElement>
 </ui:UXML>

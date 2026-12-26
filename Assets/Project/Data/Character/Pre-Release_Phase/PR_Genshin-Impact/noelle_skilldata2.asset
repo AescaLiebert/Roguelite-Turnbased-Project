@@ -18,25 +18,19 @@ MonoBehaviour:
   ranks:
   - Wording:
       rid: 1001
-    description: "\u0E15\u0E31\u0E49\u0E07\u0E17\u0E48\u0E32\u0E22\u0E31\u0E48\u0E27\u0E22\u0E38
-      \u0E40\u0E40\u0E25\u0E30\u0E21\u0E2D\u0E1A\u0E43\u0E2B\u0E49\u0E17\u0E35\u0E21
-      600% \u0E02\u0E2D\u0E07\u0E1E\u0E25\u0E31\u0E07\u0E1B\u0E49\u0E2D\u0E07\u0E01\u0E31\u0E19\u0E15\u0E19\u0E40\u0E2D\u0E07
-      2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\n\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E43\u0E0A\u0E49\u0E2A\u0E01\u0E34\u0E25
-      \u0E2A\u0E23\u0E49\u0E32\u0E07\u0E04\u0E27\u0E32\u0E21\u0E40\u0E2A\u0E35\u0E22\u0E2B\u0E32\u0E22
-      Geo 100% \u0E02\u0E2D\u0E07\u0E1E\u0E25\u0E31\u0E07\u0E1B\u0E49\u0E2D\u0E07\u0E01\u0E31\u0E19\u0E41\u0E01\u0E48\u0E28\u0E31\u0E15\u0E23\u0E39\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14
-      1 \u0E04\u0E23\u0E31\u0E49\u0E07"
+    description: "\u0E15\u0E31\u0E49\u0E07\u0E17\u0E48\u0E32\u0E22\u0E31\u0E48\u0E27\u0E22\u0E38 \u0E40\u0E40\u0E25\u0E30\u0E21\u0E2D\u0E1A\u0E43\u0E2B\u0E49\u0E17\u0E35\u0E21 600% \u0E02\u0E2D\u0E07\u0E1E\u0E25\u0E31\u0E07\u0E1B\u0E49\u0E2D\u0E07\u0E01\u0E31\u0E19\u0E15\u0E19\u0E40\u0E2D\u0E07 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\n\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E43\u0E0A\u0E49\u0E2A\u0E01\u0E34\u0E25 \u0E2A\u0E23\u0E49\u0E32\u0E07\u0E04\u0E27\u0E32\u0E21\u0E40\u0E2A\u0E35\u0E22\u0E2B\u0E32\u0E22 Geo 100% \u0E02\u0E2D\u0E07\u0E1E\u0E25\u0E31\u0E07\u0E1B\u0E49\u0E2D\u0E07\u0E01\u0E31\u0E19\u0E41\u0E01\u0E48\u0E28\u0E31\u0E15\u0E23\u0E39\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14 1 \u0E04\u0E23\u0E31\u0E49\u0E07"
     skillType: 3
     runtimeEffect:
       DamageProfile:
         Id: 
         ExplicitTrueDamage: 0
         GuaranteedCritical: 0
+        CannotBlock: 0
         TrueDamageBonusBp: 2000
         BypassDefense: 0
         BypassResistance: 0
         BypassGenericReduction: 0
         BypassFinalReduction: 0
-        BypassFlatReduction: 0
         BypassShield: 0
         BypassConstruct: 0
         BypassDamageCap: 0
@@ -64,9 +58,11 @@ MonoBehaviour:
         Timing: 0
         RatioBp: 0
         IncludeAdditionalDamage: 0
+        Conditions: []
       Id: 
       Kind: 0
       Family: 0
+      DotType: 0
       Scaling: 0
       ScalingStat: 0
       Magnitude: 0
@@ -82,13 +78,13 @@ MonoBehaviour:
         PhysicalDamageReceivedBp: 0
         PhysicalDamageDealtBp: 0
         CardDisableImmunityMask: 0
-        SourceOnlyDamageReductionBp: 0
         SkipApplyingTurnEnd: 0
         NaturalExpiryAttack:
           Spread:
             Timing: 0
             RatioBp: 0
             IncludeAdditionalDamage: 0
+            Conditions: []
           Attack:
             HitCount: 1
             Range: 0
@@ -108,6 +104,7 @@ MonoBehaviour:
             Timing: 0
             RatioBp: 0
             IncludeAdditionalDamage: 0
+            Conditions: []
           Attack:
             HitCount: 1
             Range: 0
@@ -147,6 +144,7 @@ MonoBehaviour:
         PeriodicDamage:
           Element: 0
           Family: 3
+          DotType: 0
           Timing: 2
           Scaling: 1
           CoefficientBp: 10000
@@ -165,6 +163,10 @@ MonoBehaviour:
         StanceChildren: []
         RecoverDamageTakenBp: 0
         CounterEnabled: 0
+        CounterTriggersOnAllyAttacked: 0
+        AllyDamageRedirectReductionBp: 0
+        OwnerRedirectedDamageBp: 0
+        DisableBlock: 0
         CounterCategory: 0
         CounterTarget: 1
         CounterConditions: []
@@ -173,6 +175,7 @@ MonoBehaviour:
             Timing: 0
             RatioBp: 0
             IncludeAdditionalDamage: 0
+            Conditions: []
           Attack:
             HitCount: 1
             Range: 0
@@ -181,6 +184,7 @@ MonoBehaviour:
           Kind: 0
           Target: 1
           Family: 0
+          DotType: 0
           Scaling: 0
           CoefficientBp: 10000
           Magnitude: 0
@@ -196,14 +200,19 @@ MonoBehaviour:
           StatusStackCount: 1
           StatusPotencyBp: 0
           PowerGaugeAmount: 0
+          CounterAnimation:
+            Style: 0
+            TriggerName: Counter
+            StepIn: 1
           Sequence: []
         SurviveLethalCharges: 0
         IgnoreCritResistanceBp: 0
         IgnoreCritDefenseBp: 0
         ImmuneStatusTags: []
+        ImmuneReactions: 
       StatTransfer:
         CoefficientBp: 5000
-        Stats: 0000000001000000
+        Stats: 0000000001000000i
         SourceStatus:
           DamageInfusionElement: 0
           StructuralEntityMarker: 0
@@ -212,13 +221,13 @@ MonoBehaviour:
           PhysicalDamageReceivedBp: 0
           PhysicalDamageDealtBp: 0
           CardDisableImmunityMask: 0
-          SourceOnlyDamageReductionBp: 0
           SkipApplyingTurnEnd: 0
           NaturalExpiryAttack:
             Spread:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -238,6 +247,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -277,6 +287,7 @@ MonoBehaviour:
           PeriodicDamage:
             Element: 0
             Family: 3
+            DotType: 0
             Timing: 2
             Scaling: 1
             CoefficientBp: 10000
@@ -295,6 +306,10 @@ MonoBehaviour:
           StanceChildren: []
           RecoverDamageTakenBp: 0
           CounterEnabled: 0
+          CounterTriggersOnAllyAttacked: 0
+          AllyDamageRedirectReductionBp: 0
+          OwnerRedirectedDamageBp: 0
+          DisableBlock: 0
           CounterCategory: 0
           CounterTarget: 1
           CounterConditions: []
@@ -303,6 +318,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -311,6 +327,7 @@ MonoBehaviour:
             Kind: 0
             Target: 1
             Family: 0
+            DotType: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -326,11 +343,16 @@ MonoBehaviour:
             StatusStackCount: 1
             StatusPotencyBp: 0
             PowerGaugeAmount: 0
+            CounterAnimation:
+              Style: 0
+              TriggerName: Counter
+              StepIn: 1
             Sequence: []
           SurviveLethalCharges: 0
           IgnoreCritResistanceBp: 0
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
+          ImmuneReactions: 
         TargetStatus:
           DamageInfusionElement: 0
           StructuralEntityMarker: 0
@@ -339,13 +361,13 @@ MonoBehaviour:
           PhysicalDamageReceivedBp: 0
           PhysicalDamageDealtBp: 0
           CardDisableImmunityMask: 0
-          SourceOnlyDamageReductionBp: 0
           SkipApplyingTurnEnd: 0
           NaturalExpiryAttack:
             Spread:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -365,6 +387,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -404,6 +427,7 @@ MonoBehaviour:
           PeriodicDamage:
             Element: 0
             Family: 3
+            DotType: 0
             Timing: 2
             Scaling: 1
             CoefficientBp: 10000
@@ -422,6 +446,10 @@ MonoBehaviour:
           StanceChildren: []
           RecoverDamageTakenBp: 0
           CounterEnabled: 0
+          CounterTriggersOnAllyAttacked: 0
+          AllyDamageRedirectReductionBp: 0
+          OwnerRedirectedDamageBp: 0
+          DisableBlock: 0
           CounterCategory: 0
           CounterTarget: 1
           CounterConditions: []
@@ -430,6 +458,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -438,6 +467,7 @@ MonoBehaviour:
             Kind: 0
             Target: 1
             Family: 0
+            DotType: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -453,11 +483,16 @@ MonoBehaviour:
             StatusStackCount: 1
             StatusPotencyBp: 0
             PowerGaugeAmount: 0
+            CounterAnimation:
+              Style: 0
+              TriggerName: Counter
+              StepIn: 1
             Sequence: []
           SurviveLethalCharges: 0
           IgnoreCritResistanceBp: 0
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
+          ImmuneReactions: 
       StatusDurationOverride: 0
       StatusStackCount: 1
       StatusPotencyBp: 0
@@ -470,10 +505,14 @@ MonoBehaviour:
         CoefficientBp: 10000
         AdditiveSourceStat: 1
         AdditiveSourceStatCoefficientBp: 0
+        UseMultiplyByOwnerStat: 0
+        MultiplyByOwnerStat: 20
+        MultiplyByOwnerStatBaseBp: 10000
         MaximumAmount: 2147483647
       HealScalingStat: 0
       HealCoefficientBp: 0
       PowerGaugeAmount: 0
+      DrainGaugePerRankReduced: 0
       Target: 1
       TargetingRules: []
       AttributeAdvantageDamageBonusBp: 0
@@ -481,25 +520,19 @@ MonoBehaviour:
       Sequence: []
   - Wording:
       rid: 1004
-    description: "\u0E15\u0E31\u0E49\u0E07\u0E17\u0E48\u0E32\u0E22\u0E31\u0E48\u0E27\u0E22\u0E38
-      \u0E40\u0E40\u0E25\u0E30\u0E21\u0E2D\u0E1A\u0E43\u0E2B\u0E49\u0E17\u0E35\u0E21
-      600% \u0E02\u0E2D\u0E07\u0E1E\u0E25\u0E31\u0E07\u0E1B\u0E49\u0E2D\u0E07\u0E01\u0E31\u0E19\u0E15\u0E19\u0E40\u0E2D\u0E07
-      2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\n\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E43\u0E0A\u0E49\u0E2A\u0E01\u0E34\u0E25
-      \u0E2A\u0E23\u0E49\u0E32\u0E07\u0E04\u0E27\u0E32\u0E21\u0E40\u0E2A\u0E35\u0E22\u0E2B\u0E32\u0E22
-      Geo 200% \u0E02\u0E2D\u0E07\u0E1E\u0E25\u0E31\u0E07\u0E1B\u0E49\u0E2D\u0E07\u0E01\u0E31\u0E19\u0E41\u0E01\u0E48\u0E28\u0E31\u0E15\u0E23\u0E39\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14
-      1 \u0E04\u0E23\u0E31\u0E49\u0E07"
+    description: "\u0E15\u0E31\u0E49\u0E07\u0E17\u0E48\u0E32\u0E22\u0E31\u0E48\u0E27\u0E22\u0E38 \u0E40\u0E40\u0E25\u0E30\u0E21\u0E2D\u0E1A\u0E43\u0E2B\u0E49\u0E17\u0E35\u0E21 600% \u0E02\u0E2D\u0E07\u0E1E\u0E25\u0E31\u0E07\u0E1B\u0E49\u0E2D\u0E07\u0E01\u0E31\u0E19\u0E15\u0E19\u0E40\u0E2D\u0E07 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\n\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E43\u0E0A\u0E49\u0E2A\u0E01\u0E34\u0E25 \u0E2A\u0E23\u0E49\u0E32\u0E07\u0E04\u0E27\u0E32\u0E21\u0E40\u0E2A\u0E35\u0E22\u0E2B\u0E32\u0E22 Geo 200% \u0E02\u0E2D\u0E07\u0E1E\u0E25\u0E31\u0E07\u0E1B\u0E49\u0E2D\u0E07\u0E01\u0E31\u0E19\u0E41\u0E01\u0E48\u0E28\u0E31\u0E15\u0E23\u0E39\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14 1 \u0E04\u0E23\u0E31\u0E49\u0E07"
     skillType: 3
     runtimeEffect:
       DamageProfile:
         Id: 
         ExplicitTrueDamage: 0
         GuaranteedCritical: 0
+        CannotBlock: 0
         TrueDamageBonusBp: 2000
         BypassDefense: 0
         BypassResistance: 0
         BypassGenericReduction: 0
         BypassFinalReduction: 0
-        BypassFlatReduction: 0
         BypassShield: 0
         BypassConstruct: 0
         BypassDamageCap: 0
@@ -527,9 +560,11 @@ MonoBehaviour:
         Timing: 0
         RatioBp: 0
         IncludeAdditionalDamage: 0
+        Conditions: []
       Id: 
       Kind: 0
       Family: 0
+      DotType: 0
       Scaling: 0
       ScalingStat: 0
       Magnitude: 0
@@ -545,13 +580,13 @@ MonoBehaviour:
         PhysicalDamageReceivedBp: 0
         PhysicalDamageDealtBp: 0
         CardDisableImmunityMask: 0
-        SourceOnlyDamageReductionBp: 0
         SkipApplyingTurnEnd: 0
         NaturalExpiryAttack:
           Spread:
             Timing: 0
             RatioBp: 0
             IncludeAdditionalDamage: 0
+            Conditions: []
           Attack:
             HitCount: 1
             Range: 0
@@ -571,6 +606,7 @@ MonoBehaviour:
             Timing: 0
             RatioBp: 0
             IncludeAdditionalDamage: 0
+            Conditions: []
           Attack:
             HitCount: 1
             Range: 0
@@ -610,6 +646,7 @@ MonoBehaviour:
         PeriodicDamage:
           Element: 0
           Family: 3
+          DotType: 0
           Timing: 2
           Scaling: 1
           CoefficientBp: 10000
@@ -628,6 +665,10 @@ MonoBehaviour:
         StanceChildren: []
         RecoverDamageTakenBp: 0
         CounterEnabled: 0
+        CounterTriggersOnAllyAttacked: 0
+        AllyDamageRedirectReductionBp: 0
+        OwnerRedirectedDamageBp: 0
+        DisableBlock: 0
         CounterCategory: 0
         CounterTarget: 1
         CounterConditions: []
@@ -636,6 +677,7 @@ MonoBehaviour:
             Timing: 0
             RatioBp: 0
             IncludeAdditionalDamage: 0
+            Conditions: []
           Attack:
             HitCount: 1
             Range: 0
@@ -644,6 +686,7 @@ MonoBehaviour:
           Kind: 0
           Target: 1
           Family: 0
+          DotType: 0
           Scaling: 0
           CoefficientBp: 10000
           Magnitude: 0
@@ -659,14 +702,19 @@ MonoBehaviour:
           StatusStackCount: 1
           StatusPotencyBp: 0
           PowerGaugeAmount: 0
+          CounterAnimation:
+            Style: 0
+            TriggerName: Counter
+            StepIn: 1
           Sequence: []
         SurviveLethalCharges: 0
         IgnoreCritResistanceBp: 0
         IgnoreCritDefenseBp: 0
         ImmuneStatusTags: []
+        ImmuneReactions: 
       StatTransfer:
         CoefficientBp: 5000
-        Stats: 0000000001000000
+        Stats: 0000000001000000i
         SourceStatus:
           DamageInfusionElement: 0
           StructuralEntityMarker: 0
@@ -675,13 +723,13 @@ MonoBehaviour:
           PhysicalDamageReceivedBp: 0
           PhysicalDamageDealtBp: 0
           CardDisableImmunityMask: 0
-          SourceOnlyDamageReductionBp: 0
           SkipApplyingTurnEnd: 0
           NaturalExpiryAttack:
             Spread:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -701,6 +749,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -740,6 +789,7 @@ MonoBehaviour:
           PeriodicDamage:
             Element: 0
             Family: 3
+            DotType: 0
             Timing: 2
             Scaling: 1
             CoefficientBp: 10000
@@ -758,6 +808,10 @@ MonoBehaviour:
           StanceChildren: []
           RecoverDamageTakenBp: 0
           CounterEnabled: 0
+          CounterTriggersOnAllyAttacked: 0
+          AllyDamageRedirectReductionBp: 0
+          OwnerRedirectedDamageBp: 0
+          DisableBlock: 0
           CounterCategory: 0
           CounterTarget: 1
           CounterConditions: []
@@ -766,6 +820,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -774,6 +829,7 @@ MonoBehaviour:
             Kind: 0
             Target: 1
             Family: 0
+            DotType: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -789,11 +845,16 @@ MonoBehaviour:
             StatusStackCount: 1
             StatusPotencyBp: 0
             PowerGaugeAmount: 0
+            CounterAnimation:
+              Style: 0
+              TriggerName: Counter
+              StepIn: 1
             Sequence: []
           SurviveLethalCharges: 0
           IgnoreCritResistanceBp: 0
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
+          ImmuneReactions: 
         TargetStatus:
           DamageInfusionElement: 0
           StructuralEntityMarker: 0
@@ -802,13 +863,13 @@ MonoBehaviour:
           PhysicalDamageReceivedBp: 0
           PhysicalDamageDealtBp: 0
           CardDisableImmunityMask: 0
-          SourceOnlyDamageReductionBp: 0
           SkipApplyingTurnEnd: 0
           NaturalExpiryAttack:
             Spread:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -828,6 +889,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -867,6 +929,7 @@ MonoBehaviour:
           PeriodicDamage:
             Element: 0
             Family: 3
+            DotType: 0
             Timing: 2
             Scaling: 1
             CoefficientBp: 10000
@@ -885,6 +948,10 @@ MonoBehaviour:
           StanceChildren: []
           RecoverDamageTakenBp: 0
           CounterEnabled: 0
+          CounterTriggersOnAllyAttacked: 0
+          AllyDamageRedirectReductionBp: 0
+          OwnerRedirectedDamageBp: 0
+          DisableBlock: 0
           CounterCategory: 0
           CounterTarget: 1
           CounterConditions: []
@@ -893,6 +960,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -901,6 +969,7 @@ MonoBehaviour:
             Kind: 0
             Target: 1
             Family: 0
+            DotType: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -916,11 +985,16 @@ MonoBehaviour:
             StatusStackCount: 1
             StatusPotencyBp: 0
             PowerGaugeAmount: 0
+            CounterAnimation:
+              Style: 0
+              TriggerName: Counter
+              StepIn: 1
             Sequence: []
           SurviveLethalCharges: 0
           IgnoreCritResistanceBp: 0
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
+          ImmuneReactions: 
       StatusDurationOverride: 0
       StatusStackCount: 1
       StatusPotencyBp: 0
@@ -933,10 +1007,14 @@ MonoBehaviour:
         CoefficientBp: 10000
         AdditiveSourceStat: 1
         AdditiveSourceStatCoefficientBp: 0
+        UseMultiplyByOwnerStat: 0
+        MultiplyByOwnerStat: 20
+        MultiplyByOwnerStatBaseBp: 10000
         MaximumAmount: 2147483647
       HealScalingStat: 0
       HealCoefficientBp: 0
       PowerGaugeAmount: 0
+      DrainGaugePerRankReduced: 0
       Target: 1
       TargetingRules: []
       AttributeAdvantageDamageBonusBp: 0
@@ -944,25 +1022,19 @@ MonoBehaviour:
       Sequence: []
   - Wording:
       rid: 1005
-    description: "\u0E15\u0E31\u0E49\u0E07\u0E17\u0E48\u0E32\u0E22\u0E31\u0E48\u0E27\u0E22\u0E38
-      \u0E40\u0E40\u0E25\u0E30\u0E21\u0E2D\u0E1A\u0E43\u0E2B\u0E49\u0E17\u0E35\u0E21
-      600% \u0E02\u0E2D\u0E07\u0E1E\u0E25\u0E31\u0E07\u0E1B\u0E49\u0E2D\u0E07\u0E01\u0E31\u0E19\u0E15\u0E19\u0E40\u0E2D\u0E07
-      2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\n\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E43\u0E0A\u0E49\u0E2A\u0E01\u0E34\u0E25
-      \u0E2A\u0E23\u0E49\u0E32\u0E07\u0E04\u0E27\u0E32\u0E21\u0E40\u0E2A\u0E35\u0E22\u0E2B\u0E32\u0E22
-      Geo 300% \u0E02\u0E2D\u0E07\u0E1E\u0E25\u0E31\u0E07\u0E1B\u0E49\u0E2D\u0E07\u0E01\u0E31\u0E19\u0E41\u0E01\u0E48\u0E28\u0E31\u0E15\u0E23\u0E39\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14
-      1 \u0E04\u0E23\u0E31\u0E49\u0E07"
+    description: "\u0E15\u0E31\u0E49\u0E07\u0E17\u0E48\u0E32\u0E22\u0E31\u0E48\u0E27\u0E22\u0E38 \u0E40\u0E40\u0E25\u0E30\u0E21\u0E2D\u0E1A\u0E43\u0E2B\u0E49\u0E17\u0E35\u0E21 600% \u0E02\u0E2D\u0E07\u0E1E\u0E25\u0E31\u0E07\u0E1B\u0E49\u0E2D\u0E07\u0E01\u0E31\u0E19\u0E15\u0E19\u0E40\u0E2D\u0E07 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\n\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E43\u0E0A\u0E49\u0E2A\u0E01\u0E34\u0E25 \u0E2A\u0E23\u0E49\u0E32\u0E07\u0E04\u0E27\u0E32\u0E21\u0E40\u0E2A\u0E35\u0E22\u0E2B\u0E32\u0E22 Geo 300% \u0E02\u0E2D\u0E07\u0E1E\u0E25\u0E31\u0E07\u0E1B\u0E49\u0E2D\u0E07\u0E01\u0E31\u0E19\u0E41\u0E01\u0E48\u0E28\u0E31\u0E15\u0E23\u0E39\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14 1 \u0E04\u0E23\u0E31\u0E49\u0E07"
     skillType: 3
     runtimeEffect:
       DamageProfile:
         Id: 
         ExplicitTrueDamage: 0
         GuaranteedCritical: 0
+        CannotBlock: 0
         TrueDamageBonusBp: 2000
         BypassDefense: 0
         BypassResistance: 0
         BypassGenericReduction: 0
         BypassFinalReduction: 0
-        BypassFlatReduction: 0
         BypassShield: 0
         BypassConstruct: 0
         BypassDamageCap: 0
@@ -990,9 +1062,11 @@ MonoBehaviour:
         Timing: 0
         RatioBp: 0
         IncludeAdditionalDamage: 0
+        Conditions: []
       Id: 
       Kind: 0
       Family: 0
+      DotType: 0
       Scaling: 0
       ScalingStat: 0
       Magnitude: 0
@@ -1008,13 +1082,13 @@ MonoBehaviour:
         PhysicalDamageReceivedBp: 0
         PhysicalDamageDealtBp: 0
         CardDisableImmunityMask: 0
-        SourceOnlyDamageReductionBp: 0
         SkipApplyingTurnEnd: 0
         NaturalExpiryAttack:
           Spread:
             Timing: 0
             RatioBp: 0
             IncludeAdditionalDamage: 0
+            Conditions: []
           Attack:
             HitCount: 1
             Range: 0
@@ -1034,6 +1108,7 @@ MonoBehaviour:
             Timing: 0
             RatioBp: 0
             IncludeAdditionalDamage: 0
+            Conditions: []
           Attack:
             HitCount: 1
             Range: 0
@@ -1073,6 +1148,7 @@ MonoBehaviour:
         PeriodicDamage:
           Element: 0
           Family: 3
+          DotType: 0
           Timing: 2
           Scaling: 1
           CoefficientBp: 10000
@@ -1091,6 +1167,10 @@ MonoBehaviour:
         StanceChildren: []
         RecoverDamageTakenBp: 0
         CounterEnabled: 0
+        CounterTriggersOnAllyAttacked: 0
+        AllyDamageRedirectReductionBp: 0
+        OwnerRedirectedDamageBp: 0
+        DisableBlock: 0
         CounterCategory: 0
         CounterTarget: 1
         CounterConditions: []
@@ -1099,6 +1179,7 @@ MonoBehaviour:
             Timing: 0
             RatioBp: 0
             IncludeAdditionalDamage: 0
+            Conditions: []
           Attack:
             HitCount: 1
             Range: 0
@@ -1107,6 +1188,7 @@ MonoBehaviour:
           Kind: 0
           Target: 1
           Family: 0
+          DotType: 0
           Scaling: 0
           CoefficientBp: 10000
           Magnitude: 0
@@ -1122,14 +1204,19 @@ MonoBehaviour:
           StatusStackCount: 1
           StatusPotencyBp: 0
           PowerGaugeAmount: 0
+          CounterAnimation:
+            Style: 0
+            TriggerName: Counter
+            StepIn: 1
           Sequence: []
         SurviveLethalCharges: 0
         IgnoreCritResistanceBp: 0
         IgnoreCritDefenseBp: 0
         ImmuneStatusTags: []
+        ImmuneReactions: 
       StatTransfer:
         CoefficientBp: 5000
-        Stats: 0000000001000000
+        Stats: 0000000001000000i
         SourceStatus:
           DamageInfusionElement: 0
           StructuralEntityMarker: 0
@@ -1138,13 +1225,13 @@ MonoBehaviour:
           PhysicalDamageReceivedBp: 0
           PhysicalDamageDealtBp: 0
           CardDisableImmunityMask: 0
-          SourceOnlyDamageReductionBp: 0
           SkipApplyingTurnEnd: 0
           NaturalExpiryAttack:
             Spread:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -1164,6 +1251,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -1203,6 +1291,7 @@ MonoBehaviour:
           PeriodicDamage:
             Element: 0
             Family: 3
+            DotType: 0
             Timing: 2
             Scaling: 1
             CoefficientBp: 10000
@@ -1221,6 +1310,10 @@ MonoBehaviour:
           StanceChildren: []
           RecoverDamageTakenBp: 0
           CounterEnabled: 0
+          CounterTriggersOnAllyAttacked: 0
+          AllyDamageRedirectReductionBp: 0
+          OwnerRedirectedDamageBp: 0
+          DisableBlock: 0
           CounterCategory: 0
           CounterTarget: 1
           CounterConditions: []
@@ -1229,6 +1322,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -1237,6 +1331,7 @@ MonoBehaviour:
             Kind: 0
             Target: 1
             Family: 0
+            DotType: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -1252,11 +1347,16 @@ MonoBehaviour:
             StatusStackCount: 1
             StatusPotencyBp: 0
             PowerGaugeAmount: 0
+            CounterAnimation:
+              Style: 0
+              TriggerName: Counter
+              StepIn: 1
             Sequence: []
           SurviveLethalCharges: 0
           IgnoreCritResistanceBp: 0
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
+          ImmuneReactions: 
         TargetStatus:
           DamageInfusionElement: 0
           StructuralEntityMarker: 0
@@ -1265,13 +1365,13 @@ MonoBehaviour:
           PhysicalDamageReceivedBp: 0
           PhysicalDamageDealtBp: 0
           CardDisableImmunityMask: 0
-          SourceOnlyDamageReductionBp: 0
           SkipApplyingTurnEnd: 0
           NaturalExpiryAttack:
             Spread:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -1291,6 +1391,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -1330,6 +1431,7 @@ MonoBehaviour:
           PeriodicDamage:
             Element: 0
             Family: 3
+            DotType: 0
             Timing: 2
             Scaling: 1
             CoefficientBp: 10000
@@ -1348,6 +1450,10 @@ MonoBehaviour:
           StanceChildren: []
           RecoverDamageTakenBp: 0
           CounterEnabled: 0
+          CounterTriggersOnAllyAttacked: 0
+          AllyDamageRedirectReductionBp: 0
+          OwnerRedirectedDamageBp: 0
+          DisableBlock: 0
           CounterCategory: 0
           CounterTarget: 1
           CounterConditions: []
@@ -1356,6 +1462,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -1364,6 +1471,7 @@ MonoBehaviour:
             Kind: 0
             Target: 1
             Family: 0
+            DotType: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -1379,11 +1487,16 @@ MonoBehaviour:
             StatusStackCount: 1
             StatusPotencyBp: 0
             PowerGaugeAmount: 0
+            CounterAnimation:
+              Style: 0
+              TriggerName: Counter
+              StepIn: 1
             Sequence: []
           SurviveLethalCharges: 0
           IgnoreCritResistanceBp: 0
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
+          ImmuneReactions: 
       StatusDurationOverride: 0
       StatusStackCount: 1
       StatusPotencyBp: 0
@@ -1396,75 +1509,31 @@ MonoBehaviour:
         CoefficientBp: 10000
         AdditiveSourceStat: 1
         AdditiveSourceStatCoefficientBp: 0
+        UseMultiplyByOwnerStat: 0
+        MultiplyByOwnerStat: 20
+        MultiplyByOwnerStatBaseBp: 10000
         MaximumAmount: 2147483647
       HealScalingStat: 0
       HealCoefficientBp: 0
       PowerGaugeAmount: 0
+      DrainGaugePerRankReduced: 0
       Target: 1
       TargetingRules: []
       AttributeAdvantageDamageBonusBp: 0
       Batches: []
       Sequence: []
   studioSchema: 1
-  studioDefinitionJson: "{\"Id\":\"fighter.pre-release.noelle.skill.2\",\"Slot\":2,\"Category\":4,\"TargetScope\":0,\"DamageAnimation\":{\"HitCount\":1,\"Range\":1,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"SourceTarget\":\"Self\",\"SourceType\":\"Stance\",\"SourceEffectTags\":null,\"Ranks\":[{\"Rank\":1,\"HasCardKind\":false,\"Category\":4,\"TargetScope\":0,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":3,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.noelle.skill2-entry-geo.r1\",\"Kind\":0,\"Family\":0,\"Scaling\":1,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":3,\"DamageRecipe\":{\"ActingEntityKey\":null,\"DamageElement\":7,\"AfterActionFollowUp\":false,\"Profile\":null,\"Family\":0,\"Scaling\":1,\"StatSource\":0,\"ScalingStat\":0,\"FixedAmount\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"AttackEffectId\":null,\"CannotCrit\":false,\"CannotBlock\":false,\"ScaleFromTargetMaxHealth\":false},\"DamageHitCount\":1,\"Summon\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.noelle.skill2-taunt.r1\",\"Kind\":1,\"Family\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SourceOnlyDamageReductionBp\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"status.stance.taunt\",\"NameKey\":\"Taunting
-    Guard\",\"Polarity\":2,\"Color\":0,\"Behavior\":136,\"Stacking\":1,\"Identity\":0,\"DurationClock\":0,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[\"status.stance\"],\"Modifiers\":[],\"PeriodicDamage\":null,\"PeriodicHealing\":null,\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":true,\"EvadeAttacks\":false,\"StanceChildren\":[{\"Target\":4,\"BarrierCoefficientBp\":15000,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":1,\"Id\":\"status.stance.barrier\",\"NameKey\":\"Breastplate
-    Shield\",\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"EvadeAttacks\":false,\"Taunt\":false,\"RecoverDamageTakenBp\":0,\"Modifiers\":[],\"CounterEnabled\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":null,\"Reactions\":[]}],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":null,\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"HasTaunt\":true,\"Reactions\":[]},\"StatTransfer\":null,\"StatusDurationOverride\":1,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":0,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null},\"DescriptionKey\":null,\"Description\":\"\u0E15\u0E31\u0E49\u0E07\u0E17\u0E48\u0E32\u0E22\u0E31\u0E48\u0E27\u0E22\u0E38
-    \u0E40\u0E40\u0E25\u0E30\u0E21\u0E2D\u0E1A\u0E43\u0E2B\u0E49\u0E17\u0E35\u0E21
-    600% \u0E02\u0E2D\u0E07\u0E1E\u0E25\u0E31\u0E07\u0E1B\u0E49\u0E2D\u0E07\u0E01\u0E31\u0E19\u0E15\u0E19\u0E40\u0E2D\u0E07
-    2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\\n\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E43\u0E0A\u0E49\u0E2A\u0E01\u0E34\u0E25
-    \u0E2A\u0E23\u0E49\u0E32\u0E07\u0E04\u0E27\u0E32\u0E21\u0E40\u0E2A\u0E35\u0E22\u0E2B\u0E32\u0E22
-    Geo 100% \u0E02\u0E2D\u0E07\u0E1E\u0E25\u0E31\u0E07\u0E1B\u0E49\u0E2D\u0E07\u0E01\u0E31\u0E19\u0E41\u0E01\u0E48\u0E28\u0E31\u0E15\u0E23\u0E39\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14
-    1 \u0E04\u0E23\u0E31\u0E49\u0E07\",\"SourceDescription\":\"\u0E15\u0E31\u0E49\u0E07\u0E17\u0E48\u0E32\u0E22\u0E31\u0E48\u0E27\u0E22\u0E38
-    \u0E40\u0E40\u0E25\u0E30\u0E21\u0E2D\u0E1A\u0E43\u0E2B\u0E49\u0E17\u0E35\u0E21
-    600% \u0E02\u0E2D\u0E07\u0E1E\u0E25\u0E31\u0E07\u0E1B\u0E49\u0E2D\u0E07\u0E01\u0E31\u0E19\u0E15\u0E19\u0E40\u0E2D\u0E07
-    2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\",\"Provenance\":0,\"Wording\":{\"Text\":\"Assume
-    Stance and Taunt for <color=#fbbf24><b>1 Turn</b></color> and Grant all allies
-    <color=#60A5FA><b>Barrier</b></color> equal to <color=#fbbf24><b>150%</b></color>
-    of hero DEF\\n\\nWhen Assume Stance will deal <color=#F2CD70>Geo</color> Damage
-    equal to <color=#fbbf24><b>100%</b></color> of own DEF to all enemies\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Rank\":2,\"HasCardKind\":false,\"Category\":4,\"TargetScope\":0,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":3,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.noelle.skill2-entry-geo.r2\",\"Kind\":0,\"Family\":0,\"Scaling\":1,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":20000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":3,\"DamageRecipe\":{\"ActingEntityKey\":null,\"DamageElement\":7,\"AfterActionFollowUp\":false,\"Profile\":null,\"Family\":0,\"Scaling\":1,\"StatSource\":0,\"ScalingStat\":0,\"FixedAmount\":0,\"CoefficientBp\":15000,\"KeywordFactorBp\":10000,\"AttackEffectId\":null,\"CannotCrit\":false,\"CannotBlock\":false,\"ScaleFromTargetMaxHealth\":false},\"DamageHitCount\":1,\"Summon\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.noelle.skill2-taunt.r2\",\"Kind\":1,\"Family\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SourceOnlyDamageReductionBp\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"status.stance.taunt\",\"NameKey\":\"Taunting
-    Guard\",\"Polarity\":2,\"Color\":0,\"Behavior\":136,\"Stacking\":1,\"Identity\":0,\"DurationClock\":0,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[\"status.stance\"],\"Modifiers\":[],\"PeriodicDamage\":null,\"PeriodicHealing\":null,\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":true,\"EvadeAttacks\":false,\"StanceChildren\":[{\"Target\":4,\"BarrierCoefficientBp\":20000,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":1,\"Id\":\"status.stance.barrier\",\"NameKey\":\"Breastplate
-    Shield\",\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"EvadeAttacks\":false,\"Taunt\":false,\"RecoverDamageTakenBp\":0,\"Modifiers\":[],\"CounterEnabled\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":null,\"Reactions\":[]}],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":null,\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"HasTaunt\":true,\"Reactions\":[]},\"StatTransfer\":null,\"StatusDurationOverride\":2,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":0,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null},\"DescriptionKey\":null,\"Description\":\"\u0E15\u0E31\u0E49\u0E07\u0E17\u0E48\u0E32\u0E22\u0E31\u0E48\u0E27\u0E22\u0E38
-    \u0E40\u0E40\u0E25\u0E30\u0E21\u0E2D\u0E1A\u0E43\u0E2B\u0E49\u0E17\u0E35\u0E21
-    600% \u0E02\u0E2D\u0E07\u0E1E\u0E25\u0E31\u0E07\u0E1B\u0E49\u0E2D\u0E07\u0E01\u0E31\u0E19\u0E15\u0E19\u0E40\u0E2D\u0E07
-    2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\\n\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E43\u0E0A\u0E49\u0E2A\u0E01\u0E34\u0E25
-    \u0E2A\u0E23\u0E49\u0E32\u0E07\u0E04\u0E27\u0E32\u0E21\u0E40\u0E2A\u0E35\u0E22\u0E2B\u0E32\u0E22
-    Geo 200% \u0E02\u0E2D\u0E07\u0E1E\u0E25\u0E31\u0E07\u0E1B\u0E49\u0E2D\u0E07\u0E01\u0E31\u0E19\u0E41\u0E01\u0E48\u0E28\u0E31\u0E15\u0E23\u0E39\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14
-    1 \u0E04\u0E23\u0E31\u0E49\u0E07\",\"SourceDescription\":\"\u0E15\u0E31\u0E49\u0E07\u0E17\u0E48\u0E32\u0E22\u0E31\u0E48\u0E27\u0E22\u0E38
-    \u0E40\u0E40\u0E25\u0E30\u0E21\u0E2D\u0E1A\u0E43\u0E2B\u0E49\u0E17\u0E35\u0E21
-    600% \u0E02\u0E2D\u0E07\u0E1E\u0E25\u0E31\u0E07\u0E1B\u0E49\u0E2D\u0E07\u0E01\u0E31\u0E19\u0E15\u0E19\u0E40\u0E2D\u0E07
-    2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\",\"Provenance\":0,\"Wording\":{\"Text\":\"Assume
-    Stance and Taunt for <color=#fbbf24><b>2Turns</b></color> and Grant all allies
-    <color=#60A5FA><b>Barrier</b></color> equal to <color=#fbbf24><b>300%</b></color>
-    of hero DEF\\n\\nWhen Assume Stance will deal <color=#F2CD70>Geo</color> Damage
-    equal to <color=#fbbf24><b>150%</b></color> of own DEF to all enemies\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Rank\":3,\"HasCardKind\":false,\"Category\":4,\"TargetScope\":0,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":3,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.noelle.skill2-entry-geo.r3\",\"Kind\":0,\"Family\":0,\"Scaling\":1,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":30000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":3,\"DamageRecipe\":{\"ActingEntityKey\":null,\"DamageElement\":7,\"AfterActionFollowUp\":false,\"Profile\":null,\"Family\":0,\"Scaling\":1,\"StatSource\":0,\"ScalingStat\":0,\"FixedAmount\":0,\"CoefficientBp\":25000,\"KeywordFactorBp\":10000,\"AttackEffectId\":null,\"CannotCrit\":false,\"CannotBlock\":false,\"ScaleFromTargetMaxHealth\":false},\"DamageHitCount\":1,\"Summon\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.noelle.skill2-taunt.r3\",\"Kind\":1,\"Family\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SourceOnlyDamageReductionBp\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"status.stance.taunt\",\"NameKey\":\"Taunting
-    Guard\",\"Polarity\":2,\"Color\":0,\"Behavior\":136,\"Stacking\":1,\"Identity\":0,\"DurationClock\":0,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[\"status.stance\"],\"Modifiers\":[],\"PeriodicDamage\":null,\"PeriodicHealing\":null,\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":true,\"EvadeAttacks\":false,\"StanceChildren\":[{\"Target\":4,\"BarrierCoefficientBp\":45000,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":1,\"Id\":\"status.stance.barrier\",\"NameKey\":\"Breastplate
-    Shield\",\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"EvadeAttacks\":false,\"Taunt\":false,\"RecoverDamageTakenBp\":0,\"Modifiers\":[],\"CounterEnabled\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":null,\"Reactions\":[]}],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":null,\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"HasTaunt\":true,\"Reactions\":[]},\"StatTransfer\":null,\"StatusDurationOverride\":2,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":0,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null},\"DescriptionKey\":null,\"Description\":\"\u0E15\u0E31\u0E49\u0E07\u0E17\u0E48\u0E32\u0E22\u0E31\u0E48\u0E27\u0E22\u0E38
-    \u0E40\u0E40\u0E25\u0E30\u0E21\u0E2D\u0E1A\u0E43\u0E2B\u0E49\u0E17\u0E35\u0E21
-    600% \u0E02\u0E2D\u0E07\u0E1E\u0E25\u0E31\u0E07\u0E1B\u0E49\u0E2D\u0E07\u0E01\u0E31\u0E19\u0E15\u0E19\u0E40\u0E2D\u0E07
-    2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\\n\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E43\u0E0A\u0E49\u0E2A\u0E01\u0E34\u0E25
-    \u0E2A\u0E23\u0E49\u0E32\u0E07\u0E04\u0E27\u0E32\u0E21\u0E40\u0E2A\u0E35\u0E22\u0E2B\u0E32\u0E22
-    Geo 300% \u0E02\u0E2D\u0E07\u0E1E\u0E25\u0E31\u0E07\u0E1B\u0E49\u0E2D\u0E07\u0E01\u0E31\u0E19\u0E41\u0E01\u0E48\u0E28\u0E31\u0E15\u0E23\u0E39\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14
-    1 \u0E04\u0E23\u0E31\u0E49\u0E07\",\"SourceDescription\":\"\u0E15\u0E31\u0E49\u0E07\u0E17\u0E48\u0E32\u0E22\u0E31\u0E48\u0E27\u0E22\u0E38
-    \u0E40\u0E40\u0E25\u0E30\u0E21\u0E2D\u0E1A\u0E43\u0E2B\u0E49\u0E17\u0E35\u0E21
-    600% \u0E02\u0E2D\u0E07\u0E1E\u0E25\u0E31\u0E07\u0E1B\u0E49\u0E2D\u0E07\u0E01\u0E31\u0E19\u0E15\u0E19\u0E40\u0E2D\u0E07
-    2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\",\"Provenance\":0,\"Wording\":{\"Text\":\"Assume
-    Stance and Taunt for <color=#fbbf24><b>2 Turns</b></color> and Grant all allies
-    <color=#60A5FA><b>Barrier</b></color> equal to <color=#fbbf24><b>450%</b></color>
-    of hero DEF\\n\\nWhen Assume Stance will deal <color=#F2CD70>Geo</color> Damage
-    equal to <color=#fbbf24><b>250%</b></color> of own DEF to all enemies\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}}],\"Variants\":[],\"ValueOverrides\":[]}"
+  studioDefinitionJson: "{\"Id\":\"fighter.pre-release.noelle.skill.2\",\"Slot\":2,\"Category\":4,\"HasAuthoredCategory\":true,\"TargetScope\":0,\"DamageAnimation\":{\"HitCount\":1,\"Range\":1,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"SourceTarget\":\"Self\",\"SourceType\":\"Stance\",\"SourceEffectTags\":null,\"Ranks\":[{\"Rank\":1,\"HasCardKind\":false,\"Category\":4,\"TargetScope\":0,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":3,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.noelle.skill2-entry-geo.r1\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":1,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"Target\":3,\"DamageRecipe\":{\"ActingEntityKey\":null,\"DamageElement\":7,\"AfterActionFollowUp\":false,\"Profile\":null,\"Family\":0,\"DotType\":0,\"Scaling\":1,\"StatSource\":0,\"ScalingStat\":0,\"FixedAmount\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"AttackEffectId\":null,\"CannotCrit\":false,\"CannotBlock\":false,\"ProcChanceBp\":10000,\"ScaleFromTargetMaxHealth\":false},\"DamageHitCount\":1,\"Summon\":null,\"Field\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.noelle.skill2-taunt.r1\",\"Kind\":1,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"status.stance.taunt\",\"NameKey\":\"Taunting Guard\",\"Polarity\":2,\"Color\":0,\"Behavior\":136,\"Stacking\":1,\"Identity\":0,\"DurationClock\":0,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[\"status.stance\"],\"Modifiers\":[],\"PeriodicDamage\":null,\"PeriodicHealing\":null,\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":true,\"EvadeAttacks\":false,\"StanceChildren\":[{\"Target\":4,\"BarrierCoefficientBp\":15000,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":1,\"Id\":\"status.stance.barrier\",\"NameKey\":\"Breastplate Shield\",\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"EvadeAttacks\":false,\"Taunt\":false,\"RecoverDamageTakenBp\":0,\"Modifiers\":[],\"CounterEnabled\":false,\"CounterTriggersOnAllyAttacked\":false,\"AllyDamageRedirectReductionBp\":0,\"OwnerRedirectedDamageBp\":0,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":null,\"Reactions\":[]}],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterTriggersOnAllyAttacked\":false,\"AllyDamageRedirectReductionBp\":0,\"OwnerRedirectedDamageBp\":0,\"DisableBlock\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":null,\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"ImmuneReactions\":[],\"HasTaunt\":true,\"Reactions\":[]},\"StatTransfer\":null,\"StatusDurationOverride\":1,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"Target\":0,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null,\"Field\":null},\"DescriptionKey\":null,\"Description\":\"\u0E15\u0E31\u0E49\u0E07\u0E17\u0E48\u0E32\u0E22\u0E31\u0E48\u0E27\u0E22\u0E38 \u0E40\u0E40\u0E25\u0E30\u0E21\u0E2D\u0E1A\u0E43\u0E2B\u0E49\u0E17\u0E35\u0E21 600% \u0E02\u0E2D\u0E07\u0E1E\u0E25\u0E31\u0E07\u0E1B\u0E49\u0E2D\u0E07\u0E01\u0E31\u0E19\u0E15\u0E19\u0E40\u0E2D\u0E07 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\\n\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E43\u0E0A\u0E49\u0E2A\u0E01\u0E34\u0E25 \u0E2A\u0E23\u0E49\u0E32\u0E07\u0E04\u0E27\u0E32\u0E21\u0E40\u0E2A\u0E35\u0E22\u0E2B\u0E32\u0E22 Geo 100% \u0E02\u0E2D\u0E07\u0E1E\u0E25\u0E31\u0E07\u0E1B\u0E49\u0E2D\u0E07\u0E01\u0E31\u0E19\u0E41\u0E01\u0E48\u0E28\u0E31\u0E15\u0E23\u0E39\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14 1 \u0E04\u0E23\u0E31\u0E49\u0E07\",\"SourceDescription\":\"\u0E15\u0E31\u0E49\u0E07\u0E17\u0E48\u0E32\u0E22\u0E31\u0E48\u0E27\u0E22\u0E38 \u0E40\u0E40\u0E25\u0E30\u0E21\u0E2D\u0E1A\u0E43\u0E2B\u0E49\u0E17\u0E35\u0E21 600% \u0E02\u0E2D\u0E07\u0E1E\u0E25\u0E31\u0E07\u0E1B\u0E49\u0E2D\u0E07\u0E01\u0E31\u0E19\u0E15\u0E19\u0E40\u0E2D\u0E07 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\",\"Provenance\":0,\"Wording\":{\"Text\":\"Assume Stance and Taunt for <color=#fbbf24><b>1 Turn</b></color> and Grant all allies <color=#60A5FA><b>Barrier</b></color> equal to <color=#fbbf24><b>150%</b></color> of hero DEF\\n\\nWhen Assume Stance will deal <color=#F2CD70>Geo</color> Damage equal to <color=#fbbf24><b>100%</b></color> of own DEF to all enemies\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Rank\":2,\"HasCardKind\":false,\"Category\":4,\"TargetScope\":0,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":3,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.noelle.skill2-entry-geo.r2\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":1,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":20000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"Target\":3,\"DamageRecipe\":{\"ActingEntityKey\":null,\"DamageElement\":7,\"AfterActionFollowUp\":false,\"Profile\":null,\"Family\":0,\"DotType\":0,\"Scaling\":1,\"StatSource\":0,\"ScalingStat\":0,\"FixedAmount\":0,\"CoefficientBp\":15000,\"KeywordFactorBp\":10000,\"AttackEffectId\":null,\"CannotCrit\":false,\"CannotBlock\":false,\"ProcChanceBp\":10000,\"ScaleFromTargetMaxHealth\":false},\"DamageHitCount\":1,\"Summon\":null,\"Field\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.noelle.skill2-taunt.r2\",\"Kind\":1,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"status.stance.taunt\",\"NameKey\":\"Taunting Guard\",\"Polarity\":2,\"Color\":0,\"Behavior\":136,\"Stacking\":1,\"Identity\":0,\"DurationClock\":0,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[\"status.stance\"],\"Modifiers\":[],\"PeriodicDamage\":null,\"PeriodicHealing\":null,\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":true,\"EvadeAttacks\":false,\"StanceChildren\":[{\"Target\":4,\"BarrierCoefficientBp\":20000,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":1,\"Id\":\"status.stance.barrier\",\"NameKey\":\"Breastplate Shield\",\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"EvadeAttacks\":false,\"Taunt\":false,\"RecoverDamageTakenBp\":0,\"Modifiers\":[],\"CounterEnabled\":false,\"CounterTriggersOnAllyAttacked\":false,\"AllyDamageRedirectReductionBp\":0,\"OwnerRedirectedDamageBp\":0,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":null,\"Reactions\":[]}],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterTriggersOnAllyAttacked\":false,\"AllyDamageRedirectReductionBp\":0,\"OwnerRedirectedDamageBp\":0,\"DisableBlock\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":null,\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"ImmuneReactions\":[],\"HasTaunt\":true,\"Reactions\":[]},\"StatTransfer\":null,\"StatusDurationOverride\":2,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"Target\":0,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null,\"Field\":null},\"DescriptionKey\":null,\"Description\":\"\u0E15\u0E31\u0E49\u0E07\u0E17\u0E48\u0E32\u0E22\u0E31\u0E48\u0E27\u0E22\u0E38 \u0E40\u0E40\u0E25\u0E30\u0E21\u0E2D\u0E1A\u0E43\u0E2B\u0E49\u0E17\u0E35\u0E21 600% \u0E02\u0E2D\u0E07\u0E1E\u0E25\u0E31\u0E07\u0E1B\u0E49\u0E2D\u0E07\u0E01\u0E31\u0E19\u0E15\u0E19\u0E40\u0E2D\u0E07 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\\n\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E43\u0E0A\u0E49\u0E2A\u0E01\u0E34\u0E25 \u0E2A\u0E23\u0E49\u0E32\u0E07\u0E04\u0E27\u0E32\u0E21\u0E40\u0E2A\u0E35\u0E22\u0E2B\u0E32\u0E22 Geo 200% \u0E02\u0E2D\u0E07\u0E1E\u0E25\u0E31\u0E07\u0E1B\u0E49\u0E2D\u0E07\u0E01\u0E31\u0E19\u0E41\u0E01\u0E48\u0E28\u0E31\u0E15\u0E23\u0E39\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14 1 \u0E04\u0E23\u0E31\u0E49\u0E07\",\"SourceDescription\":\"\u0E15\u0E31\u0E49\u0E07\u0E17\u0E48\u0E32\u0E22\u0E31\u0E48\u0E27\u0E22\u0E38 \u0E40\u0E40\u0E25\u0E30\u0E21\u0E2D\u0E1A\u0E43\u0E2B\u0E49\u0E17\u0E35\u0E21 600% \u0E02\u0E2D\u0E07\u0E1E\u0E25\u0E31\u0E07\u0E1B\u0E49\u0E2D\u0E07\u0E01\u0E31\u0E19\u0E15\u0E19\u0E40\u0E2D\u0E07 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\",\"Provenance\":0,\"Wording\":{\"Text\":\"Assume Stance and Taunt for <color=#fbbf24><b>2Turns</b></color> and Grant all allies <color=#60A5FA><b>Barrier</b></color> equal to <color=#fbbf24><b>300%</b></color> of hero DEF\\n\\nWhen Assume Stance will deal <color=#F2CD70>Geo</color> Damage equal to <color=#fbbf24><b>150%</b></color> of own DEF to all enemies\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Rank\":3,\"HasCardKind\":false,\"Category\":4,\"TargetScope\":0,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":3,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.noelle.skill2-entry-geo.r3\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":1,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":30000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"Target\":3,\"DamageRecipe\":{\"ActingEntityKey\":null,\"DamageElement\":7,\"AfterActionFollowUp\":false,\"Profile\":null,\"Family\":0,\"DotType\":0,\"Scaling\":1,\"StatSource\":0,\"ScalingStat\":0,\"FixedAmount\":0,\"CoefficientBp\":25000,\"KeywordFactorBp\":10000,\"AttackEffectId\":null,\"CannotCrit\":false,\"CannotBlock\":false,\"ProcChanceBp\":10000,\"ScaleFromTargetMaxHealth\":false},\"DamageHitCount\":1,\"Summon\":null,\"Field\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.noelle.skill2-taunt.r3\",\"Kind\":1,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"status.stance.taunt\",\"NameKey\":\"Taunting Guard\",\"Polarity\":2,\"Color\":0,\"Behavior\":136,\"Stacking\":1,\"Identity\":0,\"DurationClock\":0,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[\"status.stance\"],\"Modifiers\":[],\"PeriodicDamage\":null,\"PeriodicHealing\":null,\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":true,\"EvadeAttacks\":false,\"StanceChildren\":[{\"Target\":4,\"BarrierCoefficientBp\":45000,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":1,\"Id\":\"status.stance.barrier\",\"NameKey\":\"Breastplate Shield\",\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"EvadeAttacks\":false,\"Taunt\":false,\"RecoverDamageTakenBp\":0,\"Modifiers\":[],\"CounterEnabled\":false,\"CounterTriggersOnAllyAttacked\":false,\"AllyDamageRedirectReductionBp\":0,\"OwnerRedirectedDamageBp\":0,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":null,\"Reactions\":[]}],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterTriggersOnAllyAttacked\":false,\"AllyDamageRedirectReductionBp\":0,\"OwnerRedirectedDamageBp\":0,\"DisableBlock\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":null,\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"ImmuneReactions\":[],\"HasTaunt\":true,\"Reactions\":[]},\"StatTransfer\":null,\"StatusDurationOverride\":2,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"Target\":0,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null,\"Field\":null},\"DescriptionKey\":null,\"Description\":\"\u0E15\u0E31\u0E49\u0E07\u0E17\u0E48\u0E32\u0E22\u0E31\u0E48\u0E27\u0E22\u0E38 \u0E40\u0E40\u0E25\u0E30\u0E21\u0E2D\u0E1A\u0E43\u0E2B\u0E49\u0E17\u0E35\u0E21 600% \u0E02\u0E2D\u0E07\u0E1E\u0E25\u0E31\u0E07\u0E1B\u0E49\u0E2D\u0E07\u0E01\u0E31\u0E19\u0E15\u0E19\u0E40\u0E2D\u0E07 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\\n\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E43\u0E0A\u0E49\u0E2A\u0E01\u0E34\u0E25 \u0E2A\u0E23\u0E49\u0E32\u0E07\u0E04\u0E27\u0E32\u0E21\u0E40\u0E2A\u0E35\u0E22\u0E2B\u0E32\u0E22 Geo 300% \u0E02\u0E2D\u0E07\u0E1E\u0E25\u0E31\u0E07\u0E1B\u0E49\u0E2D\u0E07\u0E01\u0E31\u0E19\u0E41\u0E01\u0E48\u0E28\u0E31\u0E15\u0E23\u0E39\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14 1 \u0E04\u0E23\u0E31\u0E49\u0E07\",\"SourceDescription\":\"\u0E15\u0E31\u0E49\u0E07\u0E17\u0E48\u0E32\u0E22\u0E31\u0E48\u0E27\u0E22\u0E38 \u0E40\u0E40\u0E25\u0E30\u0E21\u0E2D\u0E1A\u0E43\u0E2B\u0E49\u0E17\u0E35\u0E21 600% \u0E02\u0E2D\u0E07\u0E1E\u0E25\u0E31\u0E07\u0E1B\u0E49\u0E2D\u0E07\u0E01\u0E31\u0E19\u0E15\u0E19\u0E40\u0E2D\u0E07 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\",\"Provenance\":0,\"Wording\":{\"Text\":\"Assume Stance and Taunt for <color=#fbbf24><b>2 Turns</b></color> and Grant all allies <color=#60A5FA><b>Barrier</b></color> equal to <color=#fbbf24><b>450%</b></color> of hero DEF\\n\\nWhen Assume Stance will deal <color=#F2CD70>Geo</color> Damage equal to <color=#fbbf24><b>250%</b></color> of own DEF to all enemies\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}}],\"Variants\":[],\"ValueOverrides\":[]}"
   references:
     version: 2
     RefIds:
     - rid: 1001
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
-        Text: 'Assume Stance and Taunt for <color=#fbbf24><b>1 Turn</b></color> and
-          Grant all allies <color=#60A5FA><b>Barrier</b></color> equal to <color=#fbbf24><b>150%</b></color>
-          of hero DEF
+        Text: 'Assume Stance and Taunt for <color=#fbbf24><b>1 Turn</b></color> and Grant all allies <color=#60A5FA><b>Barrier</b></color> equal to <color=#fbbf24><b>150%</b></color> of hero DEF
 
 
-          When Assume Stance will deal <color=#F2CD70>Geo</color>
-          Damage equal to <color=#fbbf24><b>100%</b></color> of own DEF to all enemies'
+          When Assume Stance will deal <color=#F2CD70>Geo</color> Damage equal to <color=#fbbf24><b>100%</b></color> of own DEF to all enemies'
         AutoHighlight: 0
         AutomaticKeywords: 1
         KeywordNotes: 
@@ -1472,13 +1541,10 @@ MonoBehaviour:
     - rid: 1004
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
-        Text: 'Assume Stance and Taunt for <color=#fbbf24><b>2Turns</b></color> and
-          Grant all allies <color=#60A5FA><b>Barrier</b></color> equal to <color=#fbbf24><b>300%</b></color>
-          of hero DEF
+        Text: 'Assume Stance and Taunt for <color=#fbbf24><b>2Turns</b></color> and Grant all allies <color=#60A5FA><b>Barrier</b></color> equal to <color=#fbbf24><b>300%</b></color> of hero DEF
 
 
-          When Assume Stance will deal <color=#F2CD70>Geo</color>
-          Damage equal to <color=#fbbf24><b>150%</b></color> of own DEF to all enemies'
+          When Assume Stance will deal <color=#F2CD70>Geo</color> Damage equal to <color=#fbbf24><b>150%</b></color> of own DEF to all enemies'
         AutoHighlight: 0
         AutomaticKeywords: 1
         KeywordNotes: 
@@ -1486,13 +1552,10 @@ MonoBehaviour:
     - rid: 1005
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
-        Text: 'Assume Stance and Taunt for <color=#fbbf24><b>2 Turns</b></color>
-          and Grant all allies <color=#60A5FA><b>Barrier</b></color> equal to <color=#fbbf24><b>450%</b></color>
-          of hero DEF
+        Text: 'Assume Stance and Taunt for <color=#fbbf24><b>2 Turns</b></color> and Grant all allies <color=#60A5FA><b>Barrier</b></color> equal to <color=#fbbf24><b>450%</b></color> of hero DEF
 
 
-          When Assume Stance will deal <color=#F2CD70>Geo</color>
-          Damage equal to <color=#fbbf24><b>250%</b></color> of own DEF to all enemies'
+          When Assume Stance will deal <color=#F2CD70>Geo</color> Damage equal to <color=#fbbf24><b>250%</b></color> of own DEF to all enemies'
         AutoHighlight: 0
         AutomaticKeywords: 1
         KeywordNotes: 

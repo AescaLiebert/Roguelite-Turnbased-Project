@@ -32,9 +32,6 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             public List<ArtifactInstance> Artifacts = new List<ArtifactInstance>();
         }
         [SerializeField] private BattleLabFirstTurn _labFirst;
-        [SerializeField] private int _labActorCount = 1, _labTargetCount = 1;
-        [SerializeField] private bool _labDraft = true;
-        [SerializeField] private bool _labFormationMigrated;
         [SerializeField] private List<LabSlot> _labActors = new List<LabSlot>(), _labTargets = new List<LabSlot>();
         [SerializeField] private bool _labInspectActors = true;
         [SerializeField] private int _labPosition;
@@ -56,7 +53,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
         private ScrollView _labFacts;
         private string _labCard, _labTarget, _labInspect;
         private bool _labWasReady, _labWasPaused;
-        private int _labLiveController;
+        private EntityId _labLiveController;
         private long _labLiveRevision = -1;
         [NonSerialized] private BattleState _labAuthoritative, _labDisplayed;
         private void BuildLabEvidence()
@@ -129,17 +126,15 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
         }
         private void EnsureLabSlots()
         {
-            if (_labFormationMigrated) return;
-            var ready = CharacterObjectRegistrySO.LoadAll().Where(c => c != null && c.RuntimeReady).ToList();
-            while (_labActors.Count < 4) _labActors.Add(new LabSlot { Character = _labActors.Count == 0 ? _draft?.SourceCharacter ?? ready.FirstOrDefault() : ready.FirstOrDefault(c => !_labActors.Any(s => s.Character == c)) });
-            while (_labTargets.Count < 4) _labTargets.Add(new LabSlot { Character = _labTargets.Count == 0 ? ready.FirstOrDefault(c => c.DefinitionId == "fighter.kyo98") ?? ready.FirstOrDefault() : ready.FirstOrDefault(c => !_labTargets.Any(s => s.Character == c)) });
+            _labActors ??= new List<LabSlot>();
+            _labTargets ??= new List<LabSlot>();
+            while (_labActors.Count < 4) _labActors.Add(new LabSlot());
+            while (_labTargets.Count < 4) _labTargets.Add(new LabSlot());
             for (var position = 0; position < 4; position++)
             {
-                if (position >= _labActorCount) _labActors[position] = new LabSlot();
-                if (position >= _labTargetCount) _labTargets[position] = new LabSlot();
+                if (_labActors[position] == null) _labActors[position] = new LabSlot();
+                if (_labTargets[position] == null) _labTargets[position] = new LabSlot();
             }
-            _labActors[0].UseDraft = _labActorCount > 0 && _labDraft;
-            _labFormationMigrated = true;
         }
         private List<LabSlot> LabSlots(bool actor) => actor ? _labActors : _labTargets;
 
@@ -660,8 +655,8 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             _labAuthoritative = state; _labDisplayed = displayed; RefreshProblems();
             _labLiveStatus.text = BattleLabContext.Mode + " · seed " + BattleLabContext.Seed + "\nTurn " + state.TurnNumber + " / revision " + state.Revision + " · " + state.Phase + "\nPresentation: " + controller.PresentationPhase + " · " + controller.LabPresentedFacts.Count + " presented facts\nCombat RNG " + state.RngState + " (" + state.RngDrawCount + " draws)\nCard RNG " + state.CardRngState + " (" + state.CardRngDrawCount + " draws)\n" + string.Join("\n", state.Player.Fighters.Concat(state.Opponent.Fighters).Select(f => f.Id + " · HP " + f.Health + " · shield " + f.Shield + " · gauge " + f.PowerGauge + (f.IsReserve ? " · reserve" : "") + " · " + f.Statuses.Instances.Count + " statuses"));
             var ready = controller.LabCanAct && !EditorApplication.isPaused;
-            if (!force && _labLiveRevision == state.Revision && _labWasReady == ready && _labWasPaused == EditorApplication.isPaused && _labLiveController == controller.GetInstanceID() && _labLiveControls.childCount > 0) return;
-            _labWasReady = ready; _labWasPaused = EditorApplication.isPaused; _labLiveController = controller.GetInstanceID();
+            if (!force && _labLiveRevision == state.Revision && _labWasReady == ready && _labWasPaused == EditorApplication.isPaused && _labLiveController == controller.GetEntityId() && _labLiveControls.childCount > 0) return;
+            _labWasReady = ready; _labWasPaused = EditorApplication.isPaused; _labLiveController = controller.GetEntityId();
             _labLiveRevision = state.Revision; _labLiveControls.Clear(); _labFacts.Clear();
             var cards = state.Player.Hand.Select(c => c.Id).ToList();
             if (cards.Count > 0)

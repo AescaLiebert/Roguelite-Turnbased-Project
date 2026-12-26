@@ -26,11 +26,11 @@ namespace FightingAllstar.Presentation.Combat
             _stage.ProfilePlayback=_profilePlayback;
         }
         private void LateUpdate() { _profilePlayback?.TickLive(); }
-        private bool _labPreviousBackground;
+        private bool _labPreviousBackground, _labBackgroundModified;
         private void EnableLabBackgroundSimulation()
-        { _labPreviousBackground = Application.runInBackground; Application.runInBackground = true; }
+        { _labPreviousBackground = Application.runInBackground; _labBackgroundModified = true; Application.runInBackground = true; }
         private void RestoreLabBackgroundSimulation()
-        { if (_battleLab) Application.runInBackground = _labPreviousBackground; }
+        { if (_labBackgroundModified) { Application.runInBackground = _labPreviousBackground; _labBackgroundModified = false; } }
         private readonly List<BattleEvent> _labPresented = new List<BattleEvent>();
         public bool IsBattleLab => _battleLab;
         public BattleState LabSnapshot => _battleLab ? _session?.GetSnapshot() : null;
@@ -81,14 +81,21 @@ namespace FightingAllstar.Presentation.Combat
         {
             var root = battleDocument?.rootVisualElement;
             if (root == null) return;
-            var exit = root.Q<Button>("surrender-button"); if (exit != null) exit.text = "Exit lab";
-            var result = root.Q<Button>("result-continue"); if (result != null) result.text = "Exit lab";
+            var friendlyMatch = BattleLabContext.IsFriendlyMatch;
+            var exit = root.Q<Button>("surrender-button"); if (exit != null) exit.text = friendlyMatch ? "Exit Match" : "Exit lab";
+            var result = root.Q<Button>("result-continue"); if (result != null) result.text = friendlyMatch ? "Back to Setup" : "Exit lab";
             _labStatisticsLive = new Button(ToggleLabStatistics) { text = "Statistics", name = "battle-lab-controls" };
             _labStatisticsLive.AddToClassList("abandon-run-button");
             _topRightControls?.Insert(exit == null ? 0 : _topRightControls.IndexOf(exit), _labStatisticsLive);
             _labStatisticsResult = new Button(ToggleLabStatistics) { text = "Statistics", name = "result-statistics" };
             _labStatisticsResult.AddToClassList("result-continue");
             _resultPanel?.Insert(result == null ? _resultPanel.childCount : _resultPanel.IndexOf(result), _labStatisticsResult);
+            if (friendlyMatch && _resultPanel != null)
+            {
+                var rematch = new Button(BattleLabContext.Restart) { text = "Rematch", name = "result-rematch" };
+                rematch.AddToClassList("result-continue");
+                _resultPanel.Insert(result == null ? _resultPanel.childCount : _resultPanel.IndexOf(result), rematch);
+            }
 
             _labStatisticsOverlay = new VisualElement { name = "battle-lab-statistics" };
             _labStatisticsOverlay.AddToClassList("lab-statistics-overlay");

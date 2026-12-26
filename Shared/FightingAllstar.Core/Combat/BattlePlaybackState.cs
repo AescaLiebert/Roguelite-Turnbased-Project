@@ -11,20 +11,25 @@ namespace FightingAllstar.Core.Combat
             var display = initial.Clone();
             display.Player.Hand.Clear();
             display.Opponent.Hand.Clear();
-            foreach (var entity in display.Entities)
-            {
-                var owner = display.Player.FindFighter(entity.OwnerFighterId) ?? display.Opponent.FindFighter(entity.OwnerFighterId);
-                owner?.Statuses?.Instances.RemoveAll(status => status.InstanceId == entity.MarkerStatusInstanceId);
-            }
             display.Entities.Clear();
             BattleEntitySystem.SuppressUnavailableAuras(display);
             display.EntitySequence = display.EntityTurnOccurrence = 0;
-            foreach (var fighter in display.Player.Fighters)
-            { fighter.PowerGauge = 0; fighter.PowerGaugeRemainderBp = 0; }
-            foreach (var fighter in display.Opponent.Fighters)
-            { fighter.PowerGauge = 0; fighter.PowerGaugeRemainderBp = 0; }
+            foreach (var fighter in display.Player.Fighters) ClearOpeningFighterState(fighter);
+            foreach (var fighter in display.Opponent.Fighters) ClearOpeningFighterState(fighter);
             display.Events.Clear();
             return display;
+        }
+
+        private static void ClearOpeningFighterState(FighterState fighter)
+        {
+            fighter.PowerGauge = 0;
+            fighter.PowerGaugeRemainderBp = 0;
+            fighter.Shield = 0;
+            var oldMaximum = System.Math.Max(1, StatusSystem.GetEffectiveStats(fighter).MaxHealth);
+            fighter.Statuses?.Instances.Clear();
+            fighter.ElementStatuses?.Instances.Clear();
+            fighter.ElementStatuses?.ReactionStatuses.Clear();
+            StatusSystem.RescaleCurrentHealthForMaxHealthChange(fighter, oldMaximum);
         }
 
         public static void Apply(BattleState display, BattleEvent item)
@@ -75,6 +80,8 @@ namespace FightingAllstar.Core.Combat
                     break;
                 case BattleEventKind.TurnEnded:
                     // Duration changes arrive as authority snapshots, including skipped activation turns.
+                    display.CompletedTurnCount++;
+                    if (display.ActingSide == TeamSide.Player) display.TurnNumber++;
                     break;
                 case BattleEventKind.StatusesChanged:
                     if (target != null && item.StatusesAfter != null)

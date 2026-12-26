@@ -3,10 +3,30 @@ using FightingAllstar.Contracts.Projections;
 
 namespace FightingAllstar.Core.Combat
 {
+    /// <summary>Optional server-supplied match metadata attached to a recipient-scoped BattleView.</summary>
+    public sealed class BattleProjectionMetadata
+    {
+        public string MatchMode;
+        public string StageScene;
+        public string PlayerDisplayName;
+        public string OpponentDisplayName;
+        public long PlayerCombatClass;
+        public long OpponentCombatClass;
+        public long TurnDeadlineUnixSeconds;
+        public long ServerTimeUnixSeconds;
+        public string CompletionReason;
+    }
+
     /// <summary>Creates a recipient-scoped view without exposing the authoritative snapshot or the other hand.</summary>
     public static class BattleProjectionBuilder
     {
         public static BattleView Build(BattleState state, TeamSide recipientSide, string recipientSubjectId, long afterEventId = 0)
+        {
+            return Build(state, recipientSide, recipientSubjectId, afterEventId, null);
+        }
+
+        public static BattleView Build(BattleState state, TeamSide recipientSide, string recipientSubjectId, long afterEventId,
+            BattleProjectionMetadata metadata)
         {
             if (state == null) throw new ArgumentNullException(nameof(state));
             if (string.IsNullOrWhiteSpace(recipientSubjectId)) throw new ArgumentException("A verified recipient subject is required.", nameof(recipientSubjectId));
@@ -14,19 +34,35 @@ namespace FightingAllstar.Core.Combat
 
             var own = state.Team(recipientSide);
             var opponent = state.OtherTeam(recipientSide);
+            var isPlayerRecipient = recipientSide == TeamSide.Player;
             var view = new BattleView
             {
                 ElementalSchemaVersion = state.ElementalSchemaVersion,
                 ElementalRulesVersion = state.ElementalRules?.ContentVersion,
                 MatchId = state.MatchId,
+                MatchMode = metadata?.MatchMode ?? state.Mode.ToString(),
+                StageScene = string.IsNullOrWhiteSpace(metadata?.StageScene) ? "Battle" : metadata.StageScene,
                 RecipientSubjectId = recipientSubjectId,
+                RecipientSide = recipientSide.ToString(),
+                OwnDisplayName = isPlayerRecipient ? metadata?.PlayerDisplayName : metadata?.OpponentDisplayName,
+                OpponentDisplayName = isPlayerRecipient ? metadata?.OpponentDisplayName : metadata?.PlayerDisplayName,
+                OwnCombatClass = isPlayerRecipient ? (metadata?.PlayerCombatClass ?? 0) : (metadata?.OpponentCombatClass ?? 0),
+                OpponentCombatClass = isPlayerRecipient ? (metadata?.OpponentCombatClass ?? 0) : (metadata?.PlayerCombatClass ?? 0),
                 Revision = state.Revision,
                 TurnNumber = state.TurnNumber,
+                CompletedTurnCount = state.CompletedTurnCount,
                 ActingSide = state.ActingSide.ToString(),
                 Phase = state.Phase.ToString(),
                 ActionBudget = state.ActingSide == recipientSide ? state.ActionBudget : 0,
+                TurnDeadlineUnixSeconds = state.Phase == BattlePhase.Planning ? (metadata?.TurnDeadlineUnixSeconds ?? 0) : 0,
+                ServerTimeUnixSeconds = metadata?.ServerTimeUnixSeconds ?? 0,
                 Winner = state.Winner.HasValue ? state.Winner.Value.ToString() : null,
                 IsDraw = state.IsDraw,
+                CompletionReason = state.Phase == BattlePhase.Complete
+                    ? (!string.IsNullOrWhiteSpace(metadata?.CompletionReason)
+                        ? metadata.CompletionReason
+                        : state.IsDraw ? "DrawTurnLimit" : "Normal")
+                    : null,
                 OwnTeam = BuildTeam(own, true, state.ElementalRules),
                 OpponentTeam = BuildTeam(opponent, false, state.ElementalRules),
                 OpponentHandSize = opponent.Hand == null ? 0 : opponent.Hand.Count
@@ -50,6 +86,8 @@ namespace FightingAllstar.Core.Combat
         {
             var view = new BattleTeamView { ElementalReactionsEnabled = team?.ElementalReactionsEnabled ?? false };
             if (team == null) return view;
+            var activeFieldView = BuildField(team.ActiveField);
+            view.ActiveField = activeFieldView;
             var activeTaunter = CardTargetingSystem.GetActiveTaunter(team);
             if (team.Fighters != null)
                 foreach (var fighter in team.Fighters)
@@ -90,6 +128,8 @@ namespace FightingAllstar.Core.Combat
                         fighterView.ElementalReactionStatuses.Add(new PublicElementalReactionStatusView {
                             InstanceId = status.InstanceId, Reaction = status.Reaction.ToString(),
                             RemainingDuration = status.RemainingDuration });
+                    if (fighter.IsAlive && !fighter.IsReserve && activeFieldView != null)
+                        fighterView.ActiveField = activeFieldView;
                     view.Fighters.Add(fighterView);
                 }
             if (includeHand && team.Hand != null)
@@ -115,7 +155,14 @@ namespace FightingAllstar.Core.Combat
         private static BattleEventView BuildEvent(BattleState state, BattleEvent battleEvent, TeamSide recipientSide)
         {
             var source = FindFighter(state, battleEvent.SourceId);
-            var privateCardDraw = battleEvent.Kind == BattleEventKind.CardDrawn && source != null && source.Side != recipientSide;
+            var isOpponentPrivateHandEvent = source != null && source.Side != recipientSide &&
+                (battleEvent.Kind == BattleEventKind.CardDrawn ||
+                 battleEvent.Kind == BattleEventKind.CardsMerged ||
+                 battleEvent.Kind == BattleEventKind.CardMoved ||
+                 battleEvent.Kind == BattleEventKind.CardRankChanged ||
+                 battleEvent.Kind == BattleEventKind.CardRemoved);
+            var exposeCard = battleEvent.Card != null &&
+                (!isOpponentPrivateHandEvent || battleEvent.Kind == BattleEventKind.CardPlayed);
             return new BattleEventView
             {
                 ImpactBatchId = battleEvent.ImpactBatchId,
@@ -128,6 +175,10 @@ namespace FightingAllstar.Core.Combat
                 EntityOwnerFighterId = battleEvent.EntityOwnerFighterId,
                 EntityDefinitionId = battleEvent.EntityDefinitionId,
                 EntityRemovalCause = battleEvent.EntityRemovalCause.ToString(),
+                FieldId = battleEvent.FieldId,
+                FieldDefinitionId = battleEvent.FieldDefinitionId,
+                FieldOwnerFighterId = battleEvent.FieldOwnerFighterId,
+                FieldRemovalCause = string.IsNullOrEmpty(battleEvent.FieldId) ? null : battleEvent.FieldRemovalCause.ToString(),
                 EntityOccurrence = battleEvent.EntityOccurrence,
                 EntityCapacityAfter = battleEvent.EntityCapacityAfter,
                 EntityMaximumCapacity = battleEvent.EntityMaximumCapacity,
@@ -161,12 +212,32 @@ namespace FightingAllstar.Core.Combat
                 Reaction = battleEvent.Reaction.ToString(),
                 WasReactionResisted = battleEvent.WasReactionResisted,
                 WasStanceCancelled = battleEvent.WasStanceCancelled,
+                CounterIsTeamWide = battleEvent.CounterIsTeamWide,
+                CounterAnimationStyle = battleEvent.CounterAnimation?.Style.ToString(),
+                CounterTriggerName = battleEvent.CounterAnimation?.TriggerName,
+                CounterStepIn = battleEvent.CounterAnimation?.StepIn ?? true,
                 Kind = battleEvent.Kind.ToString(),
                 SourceId = battleEvent.SourceId,
                 TargetId = battleEvent.TargetId,
                 TargetIds = battleEvent.TargetIds == null ? new System.Collections.Generic.List<string>() :
                     new System.Collections.Generic.List<string>(battleEvent.TargetIds),
-                CardId = privateCardDraw ? null : battleEvent.CardId,
+                CardId = isOpponentPrivateHandEvent ? null : battleEvent.CardId,
+                ConsumedCardId = isOpponentPrivateHandEvent ? null : battleEvent.ConsumedCardId,
+                DestinationIndex = isOpponentPrivateHandEvent ? -1 : battleEvent.DestinationIndex,
+                Timing = battleEvent.Timing.ToString(),
+                ResolvedInDraft = battleEvent.ResolvedInDraft,
+                Card = !exposeCard ? null : new CardView
+                {
+                    CardId = battleEvent.Card.Id,
+                    OwnerFighterId = battleEvent.Card.OwnerFighterId,
+                    SkillId = battleEvent.Card.SkillId,
+                    Rank = battleEvent.Card.Rank,
+                    Kind = battleEvent.Card.Kind.ToString(),
+                    Category = battleEvent.Card.Category.ToString(),
+                    EffectCategory = CardRules.GetEffectCategory(battleEvent.Card).ToString(),
+                    TargetScope = battleEvent.Card.TargetScope.ToString(),
+                    UltimateTier = battleEvent.Card.UltimateTier
+                },
                 Amount = battleEvent.Amount,
                 FormulaDamage = battleEvent.FormulaDamage,
                 ConstructAbsorbed = battleEvent.ConstructAbsorbed,
@@ -199,6 +270,29 @@ namespace FightingAllstar.Core.Combat
                 RemainingDuration = remainingDuration ?? marker?.RemainingDuration ?? 0,
                 Capacity = entity.Capacity, MaximumCapacity = entity.MaximumCapacity
             };
+        }
+
+        private static BattleFieldView BuildField(BattleFieldInstance field)
+        {
+            if (field == null || field.RemainingDuration <= 0 || field.Definition == null) return null;
+            var view = new BattleFieldView
+            {
+                FieldId = field.Id,
+                DefinitionId = field.Definition.Id,
+                OwnerFighterId = field.OwnerFighterId,
+                Name = field.Definition.NameKey,
+                Description = field.Definition.Description,
+                PresentationKey = field.Definition.PresentationKey,
+                Side = field.Side.ToString(),
+                RemainingDuration = field.RemainingDuration,
+                IsRemovable = false
+            };
+            if (field.Definition.ImmuneStatusTags != null)
+                view.ImmuneStatusTags.AddRange(field.Definition.ImmuneStatusTags);
+            if (field.Definition.ImmuneReactions != null)
+                foreach (var reaction in field.Definition.ImmuneReactions)
+                    view.ImmuneReactions.Add(reaction.ToString());
+            return view;
         }
 
         private static FighterState FindFighter(BattleState state, string fighterId)

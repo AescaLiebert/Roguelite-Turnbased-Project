@@ -1,0 +1,80 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee29a43cb258c704eb29ebc05fba9245, type: 3}
+  m_Name: geese96
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterObject
+  definitionId: fighter.official.geese96
+  runtimeReady: 1
+  familyId: family.geese
+  seriesId: series.kof96
+  role: 
+  mainPhase: 3
+  subPhase: 1
+  traitIds:
+  - trait.male
+  - trait.kof
+  - trait.fatal-fury
+  - trait.south-town
+  passiveSourceDescription: "\u0E17\u0E38\u0E01\u0E01\u0E32\u0E23\u0E4C\u0E14\u0E17\u0E35\u0E48\u0E43\u0E0A\u0E49\u0E1F\u0E37\u0E49\u0E19\u0E1F\u0E39 HP 8%\n[\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E17\u0E33\u0E44\u0E14\u0E49\u0E15\u0E48\u0E2D\u0E18\u0E32\u0E15\u0E38\u0E44\u0E14\u0E49\u0E40\u0E1B\u0E23\u0E35\u0E22\u0E1A 10%(60% LV.MAX) \u0E15\u0E32\u0E21\u0E23\u0E30\u0E14\u0E31\u0E1A\u0E2D\u0E31\u0E25\u0E15\u0E34\u0E40\u0E21\u0E17]"
+  passiveSourceType: 1
+  passiveRestriction: 1
+  passiveDefinition: {fileID: 11400000, guid: 0223cd73bb90a576d2c20038ae18e5d5, type: 2}
+  studioSchema: 1
+  studioMetadataJson: "{\"CategoryId\":3007,\"MainPhase\":3,\"SubPhase\":1,\"SchemaVersion\":1,\"RuntimeReady\":true,\"Id\":\"fighter.official.geese96\",\"SourceId\":\"notion:5acced53501047f39dbec55dba0ec813\",\"SourceRecord\":0,\"DisplayName\":\"Geese Howard96\",\"FamilyId\":\"family.geese\",\"Role\":\"\",\"SeriesId\":\"series.kof96\",\"AttributeId\":\"attribute.green\",\"RarityId\":\"rarity.ssr\",\"TraitIds\":[\"trait.male\",\"trait.kof\",\"trait.fatal-fury\",\"trait.south-town\"],\"BaseStats\":{\"Attack\":440,\"Defense\":330,\"MaxHealth\":7500,\"CombatClass\":3610,\"HasDerivedCombatClass\":false,\"CombatClassReferenceValue\":0,\"CombatClassFlatBonus\":0,\"ConstellationCombatClassBonus\":0,\"CombatClassReferenceScore\":0,\"CombatClassGrowthScore\":0,\"PierceBp\":1500,\"ResistanceBp\":5000,\"RegenerationBp\":1500,\"CritChanceBp\":2000,\"CritDamageBp\":12000,\"CritResistanceBp\":3500,\"CritDefenseBp\":6000,\"RecoveryBp\":10000,\"BlockChanceBp\":700,\"BlockPowerBp\":1000,\"LifeStealBp\":0,\"EvadeBp\":0,\"PerceptionBp\":10000,\"ControlBp\":10000,\"AvoidanceBp\":10000,\"ReflectDamageBp\":0,\"DamageOverTimeDealtBp\":0,\"DamageDealtBp\":0,\"AdditionalDamageDealtBp\":0,\"ShieldEfficiencyBp\":0,\"ElementalModifiers\":[]},\"StatGrowth\":{\"AttackBp\":2135,\"DefenseBp\":2135,\"HealthBp\":2135,\"CombatClassBp\":0},\"ArtifactLoadout\":[],\"Skills\":[],\"PassiveId\":\"fighter.official.geese96.passive\",\"PassiveSource\":{\"SourceType\":\"On-Field\",\"Description\":\"\u0E17\u0E38\u0E01\u0E01\u0E32\u0E23\u0E4C\u0E14\u0E17\u0E35\u0E48\u0E43\u0E0A\u0E49\u0E1F\u0E37\u0E49\u0E19\u0E1F\u0E39 HP 8%\\n[\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E17\u0E33\u0E44\u0E14\u0E49\u0E15\u0E48\u0E2D\u0E18\u0E32\u0E15\u0E38\u0E44\u0E14\u0E49\u0E40\u0E1B\u0E23\u0E35\u0E22\u0E1A 10%(60% LV.MAX) \u0E15\u0E32\u0E21\u0E23\u0E30\u0E14\u0E31\u0E1A\u0E2D\u0E31\u0E25\u0E15\u0E34\u0E40\u0E21\u0E17]\",\"Restriction\":\"All\",\"Provenance\":\"Notion:7DS-Clone-Database\",\"Wording\":{\"Text\":\"<color=#60A5FA>After self use action</color> will Regenerate own HP by <color=#fbbf24><b>8%</b></color>\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},\"Passive\":null,\"HolyRelicSource\":{\"Description\":\"[Holy Relic : \u0E40\u0E1E\u0E34\u0E48\u0E21\u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E2A\u0E23\u0E49\u0E32\u0E07\u0E15\u0E48\u0E2D\u0E28\u0E31\u0E15\u0E23\u0E39\u0E17\u0E35\u0E48\u0E19\u0E49\u0E2D\u0E22\u0E25\u0E07\u0E43\u0E19\u0E2A\u0E19\u0E32\u0E21\u0E2A\u0E39\u0E07\u0E2A\u0E38\u0E14 50%]\",\"EnabledInPrototype\":false,\"Provenance\":\"Notion:7DS-Clone-Database\"},\"ReviewNotes\":[],\"SourceTraits\":[],\"SourceStats\":[],\"UltimateTiers\":[],\"HasUltimateCardSettings\":true,\"UltimateCategory\":0,\"UltimateTargetScope\":3,\"UltimateDamageAnimation\":{\"HitCount\":7,\"Range\":0,\"Reaction\":3,\"ReactionTiming\":0,\"ResolvedHitCount\":7},\"StatsProvenance\":0}"
+  studioBundleHash: studio-bundle-v1:af22052ff063c06bb7c84e8336b6ac8a46fe6fd39fedfa366da9539dfecd9313
+  studioAuthoringJson: "{\"SchemaVersion\":5,\"Id\":\"studio.native.2ad64e8d07e98d8f58fcfbdba93e7968\",\"Name\":\"Geese Howard96\",\"SourceCharacterId\":\"fighter.official.geese96\",\"LegacyCharacter\":null,\"AuthoredCharacter\":null,\"OwnsOpeningGauge\":false,\"ReplacedNativeReactionIds\":[\"heal-on-card-used\"],\"NativeReactionOrder\":[\"heal-on-card-used\"],\"CompatibilityReasons\":{},\"Parameters\":[],\"Rules\":[{\"Id\":\"heal-on-card-used\",\"Name\":\"heal-on-card-used\",\"Enabled\":true,\"Trigger\":7,\"Gate\":{\"MinimumTier\":0,\"MaximumTier\":5,\"Modes\":3,\"Presence\":1,\"AllowDefeatedOwner\":false},\"ConditionRootId\":\"heal-on-card-used.eligibility\",\"Target\":4,\"AmountParameterId\":null,\"ActionRootId\":\"heal-on-card-used.commands\",\"ElseActionRootId\":null,\"RuntimeVersion\":1,\"Imported\":true,\"StatusId\":null,\"Settings\":{\"ExecutionVersion\":1,\"Phase\":1,\"Priority\":0,\"EventResourceKey\":null,\"EventStatusRecipeId\":null,\"FilterRemovalReason\":false,\"RemovalReason\":0,\"Id\":\"heal-on-card-used\",\"Gate\":{\"MinimumTier\":0,\"MaximumTier\":5,\"Modes\":3,\"Presence\":1,\"AllowDefeatedOwner\":false},\"Trigger\":7,\"DamageTiming\":0,\"OwnTeamTurnOnly\":false,\"ActorRelation\":1,\"TargetRelation\":0,\"CardOriginOnly\":true,\"ExcludeUltimate\":false,\"RequireGaugeLoss\":false,\"RequireCritical\":false,\"RequireBlocked\":false,\"AllowReactionOrigin\":false,\"FilterDamageFamily\":false,\"FilterDamageOrigin\":false,\"DamageOrigin\":0,\"RequiredDamageElement\":0,\"RequiredReactionElement\":0,\"RequiredReaction\":0,\"RequiredSkillSlot\":0,\"RequiredEntityDefinitionId\":null,\"DamageFamily\":0,\"FilterCategory\":false,\"Category\":0,\"MinimumRank\":0,\"LimitScope\":0,\"MaximumActivations\":1,\"CooldownOwnerTurns\":0,\"Conditions\":[],\"Commands\":[{\"Kind\":2,\"CounterKey\":null,\"CounterCap\":2147483647,\"ValueSource\":0,\"ValueBinding\":null,\"EffectBinding\":0,\"Amount\":1,\"ScalingStat\":0,\"ScalingCoefficientBp\":10000,\"Effect\":{\"TargetQuery\":null,\"Id\":\"geese-card-heal\",\"Order\":0,\"Window\":0,\"Kind\":4,\"Target\":0,\"Conditions\":[],\"Damage\":null,\"Status\":null,\"StatTransfer\":null,\"RemovePolarity\":0,\"RemoveRecipeId\":null,\"RemoveTag\":null,\"RemoveAll\":true,\"Magnitude\":0,\"StatusDurationOverride\":0,\"Value\":{\"Source\":4,\"FixedAmount\":0,\"CoefficientBp\":800,\"AdditiveSourceStat\":1,\"AdditiveSourceStatCoefficientBp\":0,\"UseMultiplyByOwnerStat\":false,\"MultiplyByOwnerStat\":20,\"MultiplyByOwnerStatBaseBp\":10000,\"MaximumAmount\":2147483647,\"IsConfigured\":true},\"Summon\":null,\"Field\":null},\"SkillId\":null,\"VariantId\":null,\"VariantUnlocked\":false}],\"ElseCommands\":[],\"Actions\":[]}}],\"Conditions\":[{\"Id\":\"heal-on-card-used.eligibility\",\"Logic\":0,\"Kind\":0,\"Subject\":0,\"Threshold\":0,\"ThresholdParameterId\":null,\"StringValue\":null,\"RecipeId\":null,\"Tag\":null,\"RosterFilter\":{\"Relation\":2,\"IncludeOwner\":true,\"IncludeReserve\":true,\"AttributeId\":null,\"TraitId\":null,\"SeriesId\":null,\"FamilyId\":null},\"InitialRoster\":false,\"Negate\":false,\"Children\":[]}],\"Actions\":[{\"Id\":\"heal-on-card-used.commands\",\"Name\":null,\"Kind\":0,\"ConditionRootId\":null,\"Children\":[\"heal-on-card-used.commands.command\"],\"ElseChildren\":[],\"ModuleId\":null,\"Command\":{\"Kind\":2,\"CounterKey\":null,\"CounterCap\":2147483647,\"ValueSource\":0,\"ValueBinding\":null,\"EffectBinding\":0,\"Amount\":1,\"ScalingStat\":0,\"ScalingCoefficientBp\":10000,\"Effect\":{\"TargetQuery\":null,\"Id\":null,\"Order\":0,\"Window\":0,\"Kind\":5,\"Target\":0,\"Conditions\":[],\"Damage\":null,\"Status\":null,\"StatTransfer\":null,\"RemovePolarity\":0,\"RemoveRecipeId\":null,\"RemoveTag\":null,\"RemoveAll\":true,\"Magnitude\":1,\"StatusDurationOverride\":0,\"Value\":null,\"Summon\":null,\"Field\":null},\"SkillId\":null,\"VariantId\":null,\"VariantUnlocked\":false},\"AmountParameterId\":null,\"CoefficientParameterId\":null,\"MultiplierParameterId\":null,\"Target\":0,\"MaximumTargets\":16,\"Query\":null,\"ResourceKey\":null,\"Amount\":1,\"ResourceCap\":2147483647,\"StatusRecipeId\":null,\"StatusOwnerOnly\":true,\"RequireFullAmount\":true,\"RemovalReason\":5,\"ResultBinding\":null},{\"Id\":\"heal-on-card-used.commands.command\",\"Name\":null,\"Kind\":3,\"ConditionRootId\":null,\"Children\":[],\"ElseChildren\":[],\"ModuleId\":null,\"Command\":{\"Kind\":2,\"CounterKey\":null,\"CounterCap\":2147483647,\"ValueSource\":0,\"ValueBinding\":null,\"EffectBinding\":0,\"Amount\":1,\"ScalingStat\":0,\"ScalingCoefficientBp\":10000,\"Effect\":{\"TargetQuery\":null,\"Id\":\"geese-card-heal\",\"Order\":0,\"Window\":0,\"Kind\":4,\"Target\":0,\"Conditions\":[],\"Damage\":null,\"Status\":null,\"StatTransfer\":null,\"RemovePolarity\":0,\"RemoveRecipeId\":null,\"RemoveTag\":null,\"RemoveAll\":true,\"Magnitude\":0,\"StatusDurationOverride\":0,\"Value\":{\"Source\":4,\"FixedAmount\":0,\"CoefficientBp\":800,\"AdditiveSourceStat\":1,\"AdditiveSourceStatCoefficientBp\":0,\"UseMultiplyByOwnerStat\":false,\"MultiplyByOwnerStat\":20,\"MultiplyByOwnerStatBaseBp\":10000,\"MaximumAmount\":2147483647,\"IsConfigured\":true},\"Summon\":null,\"Field\":null},\"SkillId\":null,\"VariantId\":null,\"VariantUnlocked\":false},\"AmountParameterId\":null,\"CoefficientParameterId\":null,\"MultiplierParameterId\":null,\"Target\":0,\"MaximumTargets\":16,\"Query\":null,\"ResourceKey\":null,\"Amount\":1,\"ResourceCap\":2147483647,\"StatusRecipeId\":null,\"StatusOwnerOnly\":true,\"RequireFullAmount\":true,\"RemovalReason\":5,\"ResultBinding\":null}],\"Modules\":[],\"Resources\":[],\"Statuses\":[],\"Policies\":[],\"AbilityVariants\":[],\"AbilityOverrides\":[],\"Description\":{\"SchemaVersion\":1,\"Id\":\"description.default\",\"OwnerId\":\"studio.native.2ad64e8d07e98d8f58fcfbdba93e7968\",\"DefaultLocale\":\"en\",\"Locales\":[{\"Locale\":\"en\",\"ReviewState\":\"Draft\",\"ReviewedTextHash\":\"\",\"ReviewedGameplayHash\":\"\",\"Blocks\":[{\"Id\":\"paragraph.main\",\"Kind\":0,\"StyleId\":\"\",\"Source\":\"\u0E17\u0E38\u0E01\u0E01\u0E32\u0E23\u0E4C\u0E14\u0E17\u0E35\u0E48\u0E43\u0E0A\u0E49\u0E1F\u0E37\u0E49\u0E19\u0E1F\u0E39 HP 8%\\n[\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E17\u0E33\u0E44\u0E14\u0E49\u0E15\u0E48\u0E2D\u0E18\u0E32\u0E15\u0E38\u0E44\u0E14\u0E49\u0E40\u0E1B\u0E23\u0E35\u0E22\u0E1A 10%(60% LV.MAX) \u0E15\u0E32\u0E21\u0E23\u0E30\u0E14\u0E31\u0E1A\u0E2D\u0E31\u0E25\u0E15\u0E34\u0E40\u0E21\u0E17]\",\"MechanicIds\":[],\"HasFallback\":true,\"Branches\":[],\"DetachedSnippetOrigins\":[]}]}],\"Bindings\":[]},\"Presentation\":{\"Id\":\"presentation.default\",\"ActorAssetGuid\":null,\"ActionClipGuid\":null,\"ReactionClipGuid\":null,\"DurationMilliseconds\":1000}}"
+  studioLibraryJson: "{\"SchemaVersion\":1,\"Terms\":[{\"Id\":\"keyword.power-gauge\",\"Revision\":1,\"Category\":\"Resource\",\"GameplayDefinitionId\":\"\",\"StyleId\":\"style.keyword\",\"Names\":[{\"Locale\":\"en\",\"Text\":\"Power Gauge\"},{\"Locale\":\"th\",\"Text\":\"\u0E40\u0E01\u0E08\u0E1E\u0E25\u0E31\u0E07\"}],\"Definitions\":[{\"Locale\":\"en\",\"Text\":\"Resource used to activate an ultimate.\"},{\"Locale\":\"th\",\"Text\":\"\u0E17\u0E23\u0E31\u0E1E\u0E22\u0E32\u0E01\u0E23\u0E17\u0E35\u0E48\u0E43\u0E0A\u0E49\u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E2D\u0E2D\u0E01\u0E17\u0E48\u0E32\u0E44\u0E21\u0E49\u0E15\u0E32\u0E22\"}],\"Aliases\":[],\"Deprecated\":false,\"Tooltip\":null}],\"Styles\":[{\"Id\":\"style.keyword\",\"Revision\":1,\"Name\":\"Keyword\",\"Color\":\"#70D6FF\",\"Bold\":true,\"Italic\":false},{\"Id\":\"style.value\",\"Revision\":1,\"Name\":\"Bound value\",\"Color\":\"#FFD580\",\"Bold\":true,\"Italic\":false}],\"Snippets\":[{\"Id\":\"snippet.opening-gauge\",\"Name\":\"\",\"Category\":\"Wording\",\"UsageNotes\":\"\",\"Revision\":1,\"Inputs\":[{\"Id\":\"amount\",\"Kind\":0},{\"Id\":\"resource\",\"Kind\":1}],\"Templates\":[{\"Locale\":\"en\",\"Text\":\"At battle start, active allies gain {{value:$amount|integer}} {{term:$resource}}.\"},{\"Locale\":\"th\",\"Text\":\"\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E40\u0E23\u0E34\u0E48\u0E21\u0E15\u0E48\u0E2D\u0E2A\u0E39\u0E49 \u0E40\u0E1E\u0E34\u0E48\u0E21{{term:$resource}} {{value:$amount|integer}} \u0E08\u0E38\u0E14\u0E43\u0E2B\u0E49\u0E1E\u0E31\u0E19\u0E18\u0E21\u0E34\u0E15\u0E23\u0E17\u0E35\u0E48\u0E2D\u0E22\u0E39\u0E48\u0E43\u0E19\u0E2A\u0E19\u0E32\u0E21\u0E41\u0E25\u0E30\u0E22\u0E31\u0E07\u0E21\u0E35\u0E0A\u0E35\u0E27\u0E34\u0E15\"}]}]}"
+  id: 3007
+  fighterName: Geese Howard96
+  fighterPic: {fileID: 21300000, guid: ac32d2d7d45d6494bb83ee82aa2790ed, type: 3}
+  fighterIcon: {fileID: 21300000, guid: 5d1c11b7c9d1b9d4ca5503f74b944998, type: 3}
+  fighterFull: {fileID: 21300000, guid: ac32d2d7d45d6494bb83ee82aa2790ed, type: 3}
+  fighterPassive: {fileID: 0}
+  fighterCard1: {fileID: 0}
+  fighterCard2: {fileID: 0}
+  fighterUltimate: {fileID: 0}
+  fighter3DPrefab: {fileID: 413966902510188558, guid: e90363883aa40f44caa193cce3ffdb5b, type: 3}
+  fighter3DMesh: {fileID: 0}
+  fighter3DMaterial: {fileID: 2100000, guid: e3fd1911a19c3c24f83139b0863992c6, type: 2}
+  fighterModelYawOffset: 0
+  Skill1: {fileID: 11400000, guid: 37959efc4392bc9df89195edb7ecd930, type: 2}
+  Skill2: {fileID: 11400000, guid: c3d2eac06a843681ca5fc4eb7ca5e05a, type: 2}
+  Ultimate: {fileID: 11400000, guid: 29867b0fd264dc29b695b7bb13856384, type: 2}
+  FighterAttribute: 1
+  FighterRarity: 2
+  fighterLevel: 1
+  fighterAwakening: 0
+  fighterUltimateLevel: 1
+  LevelGrowth:
+    AttackBp: 2135
+    DefenseBp: 2135
+    HealthBp: 2135
+  Classpower: 3610
+  attack: 440
+  defense: 330
+  health: 7500
+  SecondaryStats:
+    PierceRate: 15
+    Resistance: 50
+    Regenerate: 15
+    CritChance: 20
+    CritDmg: 120
+    CritResistance: 35
+    CritDefense: 60
+    RecoveryRate: 100
+    BlockChance: 7
+    BlockPower: 10
+    LifeSteal: 0
+    AvoidanceRate: 100
+    EvadeRate: 0
+    ControlRate: 100
+    PerceptionRate: 100

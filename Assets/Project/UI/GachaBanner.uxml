@@ -1,57 +1,180 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
-    <ui:Template name="AccountHeader" src="project://database/Assets/Project/Resources/UI/AccountHeader.uxml?fileID=9197481963319205126&amp;guid=48842567732fe4840bdbaeeeaa1ebcf8&amp;type=3#AccountHeader"/>
+<ui:UXML xmlns:ui="UnityEngine.UIElements"
+         xmlns:nav="FightingAllstar.Presentation.Navigation"
+         editor-extension-mode="False">
     <Style src="project://database/Assets/Project/UI/GachaBanner.uss?fileID=7433441132597879392&amp;guid=fe01d8754f1b593409f0a59ae7a62bdf&amp;type=3#GachaBanner"/>
+
     <ui:VisualElement name="gacha-viewport" class="screen-root gacha-viewport">
         <ui:VisualElement name="gacha-stage" class="screen-stage gacha-stage">
-            <ui:VisualElement picking-mode="Ignore" class="screen-background gacha-background" style="background-image: url(&quot;project://database/Assets/Project/Art/UI/MainMenu-Background.png?fileID=2800000&amp;guid=182edc30b511c6044b83664b0c59729a&amp;type=3#MainMenu-Background&quot;);"/>
-            <ui:Instance template="AccountHeader" class="account-header-instance">
-                <AttributeOverrides element-name="section-title" text="SUMMON"/>
-            </ui:Instance>
-            <ui:VisualElement name="banner-screen" class="screen-body gacha-layout">
-                <ui:VisualElement class="banner-navigation">
-                    <ui:Label text="BANNERS" class="banner-list-heading condensed"/>
-                    <ui:ScrollView name="banner-list-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" class="banner-list-scroll">
-                        <ui:VisualElement name="banner-list-grid" class="banner-list-grid"/>
-                    </ui:ScrollView>
-                </ui:VisualElement>
-                <ui:VisualElement class="gacha-content">
-                    <ui:VisualElement name="banner-promotion" class="banner-promotion">
-                        <ui:VisualElement name="banner-artwork" picking-mode="Ignore" class="banner-artwork"/>
-                        <ui:Image name="hero-art" picking-mode="Ignore" class="banner-hero"/>
-                        <ui:VisualElement name="pity-track" class="pity-track">
-                            <ui:VisualElement class="pity-rail" picking-mode="Ignore">
-                                <ui:VisualElement name="guarantee-fill" class="pity-fill"/>
-                            </ui:VisualElement>
-                            <ui:VisualElement name="pity-row" class="pity-row">
-                                <ui:VisualElement class="pity-slot pity-total">
-                                    <ui:Label text="PITY" class="pity-heading condensed-heavy"/>
-                                    <ui:Label name="guarantee-value" class="pity-value condensed-heavy"/>
+
+            <!-- Layer 1: Full-Screen Moving Diagonal-Hatch Backdrop (Figma 37:392) -->
+            <ui:VisualElement picking-mode="Ignore" class="gb-bg-layer">
+                <nav:ScrollingDiagonalHatchElement
+                    name="gb-bg-hatch"
+                    angle-degrees="128"
+                    spacing="28"
+                    thickness="12"
+                    line-color="#242424"
+                    line-opacity="0.52"
+                    scroll-speed="18"
+                    class="gb-fill"/>
+            </ui:VisualElement>
+
+            <!-- Layer 2: Light-Grey Rounded Card Shell (Figma backdrop 37:422) -->
+            <ui:VisualElement name="banner-screen" class="screen-body gb-card-shell">
+                <ui:VisualElement name="gacha-card" class="gb-card">
+
+                    <!-- Left Column: Dashed Divider + Banner Selector Rail (Figma 37:447, 37:486) -->
+                    <ui:VisualElement class="banner-navigation gb-banner-rail">
+                        <ui:VisualElement picking-mode="Ignore" class="gb-rail-divider"/>
+                        <ui:VisualElement class="gb-rail-box">
+                            <ui:ScrollView name="banner-list-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" class="banner-list-scroll">
+                                <ui:VisualElement name="banner-list-grid" class="banner-list-grid"/>
+                            </ui:ScrollView>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+
+                    <!-- Right Column: Banner Promotion Showcase + Detail / 1x / 10x Action Row -->
+                    <ui:VisualElement class="gacha-content gb-content">
+                        <ui:VisualElement name="banner-promotion" class="banner-promotion gb-promotion">
+                            <ui:VisualElement name="banner-artwork" picking-mode="Ignore" class="banner-artwork"/>
+                            <ui:Image name="hero-art" picking-mode="Ignore" class="banner-hero"/>
+
+                            <!-- Pity Track docked at bottom-left inside Banner Showcase (matches Figma) -->
+                            <ui:VisualElement name="pity-track" class="pity-track">
+                                <ui:VisualElement class="pity-rail" picking-mode="Ignore">
+                                    <ui:VisualElement name="guarantee-fill" class="pity-fill"/>
+                                </ui:VisualElement>
+                                <ui:VisualElement name="pity-row" class="pity-row">
+                                    <ui:VisualElement class="pity-slot pity-total">
+                                        <ui:Label text="PITY" class="pity-heading condensed-heavy"/>
+                                        <ui:Label name="guarantee-value" class="pity-value condensed-heavy"/>
+                                    </ui:VisualElement>
                                 </ui:VisualElement>
                             </ui:VisualElement>
+
+                            <!-- Floating Notice Banner (shown only on summon error/validation notice) -->
+                            <ui:Label name="notice" class="gacha-notice" style="display: none;"/>
+                        </ui:VisualElement>
+
+                        <!-- Bottom Toolbar: Detail pill + 1x (160) & 10x (1600) moving-hatch pills -->
+                        <ui:VisualElement name="banner-actions" class="gacha-toolbar gb-toolbar">
+                            <ui:Button name="details" tooltip="View banner rates and fighter pool" class="gb-detail-btn">
+                                <ui:Label text="Detail" picking-mode="Ignore" class="gb-detail-label"/>
+                            </ui:Button>
+
+                            <ui:VisualElement class="gacha-pull-actions gb-pull-actions">
+                                <!-- 1x Single Pull Pill (Figma Group 6 37:521 — #C8C8C8 + moving 120° hatch) -->
+                                <ui:Button name="summon-one" class="gb-pull-btn gb-single-pull">
+                                    <ui:VisualElement picking-mode="Ignore" class="gb-pull-surface gb-single-surface">
+                                        <nav:ScrollingDiagonalHatchElement
+                                            name="summon-one-hatch"
+                                            angle-degrees="120"
+                                            spacing="20"
+                                            thickness="12"
+                                            corner-radius="33"
+                                            line-color="#FFFFFF"
+                                            line-opacity="0.18"
+                                            scroll-speed="24"
+                                            class="gb-fill"/>
+                                    </ui:VisualElement>
+                                    <ui:VisualElement picking-mode="Ignore" class="gb-pull-content">
+                                        <ui:VisualElement picking-mode="Ignore" class="gb-pull-diamond"/>
+                                        <ui:Label name="summon-one-count" text="1x" picking-mode="Ignore" class="gb-pull-count"/>
+                                        <ui:VisualElement picking-mode="Ignore" class="gb-pull-spacer"/>
+                                        <ui:Label name="summon-one-price" text="160" picking-mode="Ignore" class="gb-pull-price"/>
+                                    </ui:VisualElement>
+                                    <ui:VisualElement picking-mode="Ignore" class="gb-pull-border"/>
+                                </ui:Button>
+
+                                <!-- 10x Ten Pull Pill (Figma Group 5 37:520 — #D4DC20 lime + moving 120° hatch) -->
+                                <ui:Button name="summon-ten" class="gb-pull-btn gb-ten-pull">
+                                    <ui:VisualElement picking-mode="Ignore" class="gb-pull-surface gb-ten-surface">
+                                        <nav:ScrollingDiagonalHatchElement
+                                            name="summon-ten-hatch"
+                                            angle-degrees="120"
+                                            spacing="20"
+                                            thickness="12"
+                                            corner-radius="33"
+                                            line-color="#FFFFFF"
+                                            line-opacity="0.20"
+                                            scroll-speed="32"
+                                            class="gb-fill"/>
+                                    </ui:VisualElement>
+                                    <ui:VisualElement picking-mode="Ignore" class="gb-pull-content">
+                                        <ui:VisualElement picking-mode="Ignore" class="gb-pull-diamond"/>
+                                        <ui:Label name="summon-ten-count" text="10x" picking-mode="Ignore" class="gb-pull-count"/>
+                                        <ui:VisualElement picking-mode="Ignore" class="gb-pull-spacer"/>
+                                        <ui:Label name="summon-ten-price" text="1600" picking-mode="Ignore" class="gb-pull-price"/>
+                                    </ui:VisualElement>
+                                    <ui:VisualElement picking-mode="Ignore" class="gb-pull-border"/>
+                                </ui:Button>
+                            </ui:VisualElement>
                         </ui:VisualElement>
                     </ui:VisualElement>
-                    <ui:VisualElement name="banner-actions" class="gacha-toolbar">
-                        <ui:Button name="details" text="DETAILS  ›" class="action-button gacha-details-button"/>
-                        <ui:VisualElement class="gacha-pull-actions">
-                            <ui:Button name="summon-one" class="action-button gacha-pull-button single-pull">
-                                <ui:VisualElement picking-mode="Ignore" class="pull-diamond"/>
-                                <ui:Label name="summon-one-label" picking-mode="Ignore" class="condensed-heavy"/>
-                            </ui:Button>
-                            <ui:Button name="summon-ten" class="action-button primary-action gacha-pull-button ten-pull">
-                                <ui:VisualElement picking-mode="Ignore" class="pull-diamond"/>
-                                <ui:Label name="summon-ten-label" picking-mode="Ignore" class="condensed-heavy"/>
-                            </ui:Button>
-                        </ui:VisualElement>
-                    </ui:VisualElement>
-                    <ui:Label name="notice" class="gacha-notice body-copy" style="display: none;"/>
                 </ui:VisualElement>
             </ui:VisualElement>
+
+            <!-- Layer 3: Overlapping Top-Left Circular X Back Button (Figma back btn 37:427) -->
+            <ui:Button name="back" tooltip="Back to Home" class="gb-close-btn">
+                <ui:VisualElement picking-mode="Ignore" class="gb-close-inner">
+                    <ui:Label text="X" picking-mode="Ignore" class="gb-close-glyph"/>
+                </ui:VisualElement>
+            </ui:Button>
+
+            <!-- Layer 4: Shared Persistent Figma Top_Header (37:393) -->
+            <ui:VisualElement name="account-header" class="mm-top-header gb-top-header">
+                <ui:VisualElement name="header-display" class="gb-header-display">
+                    <ui:Button name="account-back" text="‹" tooltip="Back" class="gb-back-btn" style="display: none;"/>
+                    <ui:Label name="section-title" text="SUMMON" class="gb-section-title" style="display: none;"/>
+
+                    <ui:Button name="player-level-badge" tooltip="Player Level (Coming Soon)" class="gb-level-badge">
+                        <ui:VisualElement picking-mode="Ignore" class="gb-level-pill"/>
+                        <ui:Label name="player-level-prefix" text="LV" picking-mode="Ignore" class="gb-level-prefix"/>
+                        <ui:Label name="player-level-value" text="10" picking-mode="Ignore" class="gb-level-value"/>
+                    </ui:Button>
+
+                    <ui:VisualElement name="player-profile-pill" class="account-profile gb-profile-pill">
+                        <ui:Label name="account-name" text="Display Name" class="gb-profile-name"/>
+                    </ui:VisualElement>
+
+                    <ui:Button name="account-diamond-channel" tooltip="Diamond balance" class="gb-currency-pill">
+                        <ui:VisualElement picking-mode="Ignore" class="gb-currency-icon gb-diamond-icon"/>
+                        <ui:Label name="account-wallet" text="9,999,999" picking-mode="Ignore" class="gb-currency-value"/>
+                    </ui:Button>
+
+                    <ui:Button name="account-coin-channel" tooltip="Coin balance" class="gb-currency-pill">
+                        <ui:VisualElement picking-mode="Ignore" class="gb-currency-icon gb-coin-icon"/>
+                        <ui:Label name="account-coins" text="9,999,999" picking-mode="Ignore" class="gb-currency-value"/>
+                    </ui:Button>
+                </ui:VisualElement>
+
+                <ui:VisualElement picking-mode="Ignore" class="gb-header-spacer"/>
+
+                <ui:VisualElement name="header-navigator" class="gb-header-navigator">
+                    <ui:Button name="backpack" tooltip="Backpack — Artifacts, materials and character dupes" class="gb-circle-btn">
+                        <ui:VisualElement picking-mode="Ignore" class="gb-circle-icon gb-backpack-icon"/>
+                    </ui:Button>
+                    <ui:Button name="codex" tooltip="Codex — Browse all fighters by series and rarity" class="gb-circle-btn">
+                        <ui:VisualElement picking-mode="Ignore" class="gb-circle-icon gb-codex-icon"/>
+                    </ui:Button>
+                    <ui:Button name="settings" tooltip="Settings (Coming Soon)" class="gb-circle-btn">
+                        <ui:VisualElement picking-mode="Ignore" class="gb-circle-icon gb-settings-icon"/>
+                    </ui:Button>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- Lightweight Placeholder Toast -->
+            <ui:VisualElement name="gb-toast" picking-mode="Ignore" class="gb-toast" style="display: none;">
+                <ui:Label name="gb-toast-label" picking-mode="Ignore" text="" class="gb-toast-label"/>
+            </ui:VisualElement>
         </ui:VisualElement>
-        <ui:VisualElement name="details-overlay" class="modal-scrim" style="display: none;">
-            <ui:VisualElement class="modal-dialog">
+
+        <!-- Rates & Details / Pity Selector Modal -->
+        <ui:VisualElement name="details-overlay" class="modal-scrim gb-details-scrim" style="display: none;">
+            <ui:VisualElement class="modal-dialog gb-details-dialog">
                 <ui:VisualElement class="modal-toolbar">
-                    <ui:Label name="details-title" text="RATES &amp; DETAILS" class="modal-title"/>
-                    <ui:Button name="details-close" text="CLOSE" class="action-button"/>
+                    <ui:Label name="details-title" text="RATES &amp; DETAILS" class="modal-title gb-details-title"/>
+                    <ui:Button name="details-close" text="CLOSE" class="action-button gb-details-close"/>
                 </ui:VisualElement>
                 <ui:ScrollView name="details-panel" mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" class="modal-scroll gacha-details-panel" style="display: none;"/>
             </ui:VisualElement>

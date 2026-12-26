@@ -19,7 +19,7 @@ namespace FightingAllstar.Core.Content
                     Explosion = true, StatusRecipeId = "status.debuff.ignite", StatusDuration = 4 } },
             new StatusRecipeDefinition { Id = GlacialWaltzRecipeId, NameKey = "Glacial Waltz", Polarity = StatusPolarity.Buff,
                 Behavior = StatusBehavior.Triggered, DefaultDuration = 2, Stacking = StatusStackingPolicy.RefreshDuration,
-                SourceOnlyDamageReductionBp = 3000, SkipApplyingTurnEnd = true,
+                SkipApplyingTurnEnd = true,
                 Retaliation = new TriggeredElementalAttackDefinition { Element = ElementId.Cryo, ReceivedDamageCoefficientBp = 1500,
                     SelfHealDamageBp = 3000 } },
             new StatusRecipeDefinition { Id = "status.buff.melody-loop", NameKey = "Melody Loop", Polarity = StatusPolarity.Neutral,
@@ -54,13 +54,13 @@ namespace FightingAllstar.Core.Content
             new StatusRecipeDefinition { Id = "status.reaction.charged", NameKey = "Electro-Charged", Polarity = StatusPolarity.Debuff,
                 Behavior = StatusBehavior.DamageOverTime, DefaultDuration = 2, Stacking = StatusStackingPolicy.IgnoreExisting,
                 PeriodicDamage = new PeriodicDamageDefinition { Family = DamageFamily.ElementalReaction,
-                    Element = ElementId.Electro, CoefficientBp = 15000, Scaling = StatusSnapshotScaling.Fixed,
+                    Element = ElementId.Electro, CoefficientBp = 22500, Scaling = StatusSnapshotScaling.Fixed,
                     Timing = StatusTickTiming.TargetTurnEnd } },
             new StatusRecipeDefinition { Id = "status.reaction.burning", NameKey = "Burning", Polarity = StatusPolarity.Debuff,
                 Behavior = StatusBehavior.DamageOverTime, DefaultDuration = 2, Stacking = StatusStackingPolicy.IndependentStacks,
                 MaxStacks = 3, Identity = StatusIdentityScope.Recipe,
                 PeriodicDamage = new PeriodicDamageDefinition { Family = DamageFamily.ElementalReaction,
-                    Element = ElementId.Pyro, CoefficientBp = 30000, Scaling = StatusSnapshotScaling.SourceAttack,
+                    Element = ElementId.Pyro, CoefficientBp = 10000, Scaling = StatusSnapshotScaling.Fixed,
                     Timing = StatusTickTiming.TargetTurnEnd } }
         };
 

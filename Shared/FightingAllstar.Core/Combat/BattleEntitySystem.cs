@@ -17,6 +17,7 @@ namespace FightingAllstar.Core.Combat
         public int MaximumCapacity;
         public long EligibleFromOccurrence;
         public long LastActivationOccurrence;
+        public bool IsUltimateOrigin;
         public BattleEntityInstance Clone()
         {
             var copy = (BattleEntityInstance)MemberwiseClone();
@@ -41,7 +42,7 @@ namespace FightingAllstar.Core.Combat
         }
 
         public static BattleEntityInstance CreateOrReplace(BattleState state, FighterState owner,
-            BattleEntityDefinition definition, string rootActionId = null)
+            BattleEntityDefinition definition, string rootActionId = null, bool isUltimateOrigin = false)
         {
             if (state == null || owner == null || string.IsNullOrWhiteSpace(owner.Id) || !owner.IsAlive || owner.Health <= 0 || definition == null ||
                 state.Winner.HasValue || state.IsDraw || state.Phase == BattlePhase.Complete) return null;
@@ -84,15 +85,18 @@ namespace FightingAllstar.Core.Combat
             // start, while ordinary created entities still use the TargetTurnStart clock.
             var applied = StatusSystem.Apply(owner, owner.Id, owner.Side, marker, markerId, rootActionId,
                 sequence, duration: definition.Duration,
-                skipNextDurationClock: state.Phase == BattlePhase.Setup || owner.Side == state.ActingSide &&
-                    (state.Phase == BattlePhase.TurnStart || state.Phase == BattlePhase.TurnEnd));
+                skipNextDurationClock: owner.Side == state.ActingSide &&
+                    ((state.Phase == BattlePhase.TurnStart && state.CompletedTurnCount > 0) || state.Phase == BattlePhase.TurnEnd));
             if (!applied.Accepted) throw new InvalidOperationException("Structural entity marker was rejected: " + applied.Reason);
             applied.Instance.EntityInstanceId = id;
             var capacity = (int)Math.Min(int.MaxValue, Math.Max(0L,
                 (long)StatusSystem.GetEffectiveStats(owner).Get(definition.CapacitySourceStat) * definition.CapacityCoefficientBp / 10000));
+            var rootCardIsUltimate = !string.IsNullOrEmpty(rootActionId) &&
+                state.Events.FindLast(e => e.Kind == BattleEventKind.CardPlayed && e.CardId == rootActionId)?.Card?.Kind == CardKind.Ultimate;
             var entity = new BattleEntityInstance { Id = id, OwnerFighterId = owner.Id, Side = owner.Side,
                 MarkerStatusInstanceId = markerId, Definition = definition.Clone(), SpawnOrder = sequence,
-                Capacity = capacity, MaximumCapacity = capacity, EligibleFromOccurrence = state.EntityTurnOccurrence + 1 };
+                Capacity = capacity, MaximumCapacity = capacity, EligibleFromOccurrence = state.EntityTurnOccurrence + 1,
+                IsUltimateOrigin = isUltimateOrigin || definition.IsUltimateOrigin || rootCardIsUltimate };
             state.Entities.Add(entity);
             var statusEvent = Emit(state, BattleEventKind.StatusApplied, entity, rootActionId);
             statusEvent.TargetId = owner.Id;

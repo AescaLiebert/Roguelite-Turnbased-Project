@@ -13,11 +13,13 @@ MonoBehaviour:
   m_Name: IncreaseCritChance
   m_EditorClassIdentifier: Assembly-CSharp::FightingAllstar.Presentation.Combat.StatusVisualData
   id: status.increase.crit-chance
-  displayName: Increase Crit Chance
+  displayName: CRIT Chance Up
   icon: {fileID: 21300000, guid: 9fb69b36610829645904d9c81c1f364c, type: 3}
   actorVisualEffect: 2
+  shieldVisualProfile: {fileID: 0}
   polarity: 0
   keywords:
   - Increase Crit Chance
   - status.increase.crit-chance
   description: 
+  useRecipeDescription: 0

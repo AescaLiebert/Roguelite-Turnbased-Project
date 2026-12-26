@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using FightingAllstar.Presentation.Navigation;
+using FightingAllstar.Services.Multiplayer;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -36,9 +38,33 @@ namespace FightingAllstar.Presentation
             if (coins != null) coins.text = inventory == null ? "—" : inventory.Coins.ToString("N0");
             wallet.style.fontSize = wallet.text.Length > 9 ? 19 : 25;
             if (coins != null) coins.style.fontSize = coins.text.Length > 9 ? 19 : 25;
+            var accountName = root.Q<Label>("account-name");
+            var auth = MultiplayerClientHub.Auth;
+            var profile = MultiplayerClientHub.Profile.CurrentProfile;
+            if (accountName != null)
+            {
+                accountName.text = auth.IsSignedIn
+                    ? (profile?.DisplayName ?? auth.DisplayName)
+                    : "Sign In";
+            }
             var caption = root.Q<Label>("account-caption");
-            if (caption != null) caption.text = inventory == null || (inventory.SubjectId ?? "").StartsWith("guest:", StringComparison.Ordinal)
-                ? "LOCAL PLAYER" : "PLAYER";
+            if (caption != null)
+            {
+                if (profile?.PvpStats != null)
+                {
+                    var tier = MultiplayerProfileClientService.GetRankTierName(profile.PvpStats.Rating);
+                    caption.text = $"{tier.ToUpperInvariant()} · {profile.PvpStats.Rating:N0} ELO";
+                }
+                else if (auth.IsSignedIn)
+                {
+                    caption.text = auth.ProviderLabel.ToUpperInvariant();
+                }
+                else
+                {
+                    caption.text = inventory == null || (inventory.SubjectId ?? "").StartsWith("guest:", StringComparison.Ordinal)
+                        ? "LOCAL PLAYER" : "PLAYER";
+                }
+            }
         }
 
         private sealed class Binding
@@ -63,6 +89,15 @@ namespace FightingAllstar.Presentation
                     FightingAllstar.Core.Content.ItemCatalog.Find(FightingAllstar.Core.Content.ItemCatalog.Diamond), anchor: diamonds);
                 if (coins != null) coins.clicked += () => ItemRewardView.Show(root,
                     FightingAllstar.Core.Content.ItemCatalog.Find(FightingAllstar.Core.Content.ItemCatalog.Coin), anchor: coins);
+                var profilePill = header.Q(className: "account-profile");
+                if (profilePill != null)
+                {
+                    profilePill.pickingMode = PickingMode.Position;
+                    profilePill.tooltip = "Account, Sign-In & Local Resources";
+                    var nameLabel = profilePill.Q<Label>("account-name");
+                    if (nameLabel != null) nameLabel.pickingMode = PickingMode.Ignore;
+                    profilePill.RegisterCallback<ClickEvent>(_ => FirebaseAccountSignInView.Show(_root));
+                }
                 _resize = evt => Resize(evt.newRect.width, evt.newRect.height);
                 header.RegisterCallback<AttachToPanelEvent>(_ => Subscribe());
                 header.RegisterCallback<DetachFromPanelEvent>(_ => Unsubscribe());
@@ -78,9 +113,18 @@ namespace FightingAllstar.Presentation
             public void ClearBack(object owner) { _backStack.RemoveAll(entry => ReferenceEquals(entry.Owner, owner)); UpdateBack(); }
             private void UpdateBack()
             {
-                if (_backButton == null) return;
-                _backButton.style.display = (CurrentBack?.Action ?? _back) == null ? DisplayStyle.None : DisplayStyle.Flex;
-                _backButton.tooltip = CurrentBack?.Hint ?? "Back";
+                var hasBack = (CurrentBack?.Action ?? _back) != null;
+                if (_backButton != null)
+                {
+                    _backButton.style.display = hasBack ? DisplayStyle.Flex : DisplayStyle.None;
+                    _backButton.tooltip = CurrentBack?.Hint ?? "Back";
+                }
+                var header = _root.Q("account-header");
+                if (header != null && header.ClassListContains("mm-top-header"))
+                {
+                    var section = header.Q<Label>("section-title");
+                    if (section != null) section.style.display = hasBack ? DisplayStyle.Flex : DisplayStyle.None;
+                }
             }
             private void Resize(float width, float height)
             {
@@ -93,6 +137,8 @@ namespace FightingAllstar.Presentation
                 if (!_subscribed)
                 {
                     PlayerInventoryService.InventoryChanged += Changed;
+                    MultiplayerClientHub.Auth.AuthStateChanged += Changed;
+                    MultiplayerClientHub.Profile.ProfileUpdated += OnProfileUpdated;
                     _root.RegisterCallback(_resize); _subscribed = true;
                 }
                 Changed();
@@ -101,8 +147,11 @@ namespace FightingAllstar.Presentation
             {
                 if (!_subscribed) return;
                 PlayerInventoryService.InventoryChanged -= Changed;
+                MultiplayerClientHub.Auth.AuthStateChanged -= Changed;
+                MultiplayerClientHub.Profile.ProfileUpdated -= OnProfileUpdated;
                 _root.UnregisterCallback(_resize); _subscribed = false;
             }
+            private void OnProfileUpdated(FightingAllstar.Contracts.Multiplayer.PlayerProfileView _) => Changed();
             private void Changed() => Refresh(_root);
         }
     }

@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using FightingAllstar.Core.Content;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -13,8 +14,9 @@ namespace FightingAllstar.Presentation.Combat
         private readonly List<GameObject> _bursts = new List<GameObject>();
         private Material _energyMaterial;
         private AudioSource _cueSource;
-        private readonly Dictionary<int, AudioClip> _cues = new Dictionary<int, AudioClip>();
-        private int _cueVariation;
+        private SFXLibrary _sfxLibrary;
+        private readonly Dictionary<SfxCue, float> _lastCue = new Dictionary<SfxCue, float>();
+        private readonly Dictionary<ElementalReactionId, float> _lastReaction = new Dictionary<ElementalReactionId, float>();
 
         public IEnumerator EnterFromSky(string id)
         {
@@ -48,7 +50,7 @@ namespace FightingAllstar.Presentation.Combat
                 view.localScale = Vector3.Lerp(landingScale * .92f, landingScale, fall);
             }, smooth: false);
 
-            PlayCue(2);
+            PlayCue(SfxCue.FighterLanding);
             Pulse(id, new Color(.35f, .85f, 1f));
             TriggerIfPresent(view, "Land");
             yield return Tween(.1f, t => view.localScale = Vector3.Scale(landingScale,
@@ -236,6 +238,7 @@ namespace FightingAllstar.Presentation.Combat
 
         public void ClearAuras()
         {
+            ClearDraftStances();
             ClearElectrifySpreads();
             ClearActorVisualEffects();
             foreach (var aura in _readyAuras.Values) if (aura != null) ActorVisualEffectGeometry.Release(aura);
@@ -248,34 +251,48 @@ namespace FightingAllstar.Presentation.Combat
             foreach (var burst in _bursts) if (burst != null) DestroyShieldVisual(burst);
             _bursts.Clear();
             if (_cueSource != null) _cueSource.Stop();
+            _lastCue.Clear();
+            _lastReaction.Clear();
+            ClearHits();
         }
 
-        public void PlayCue(int kind)
+        public void PlayCue(SfxCue cue)
+        {
+            if (!Application.isPlaying || !isActiveAndEnabled) return;
+            if (_sfxLibrary == null) _sfxLibrary = SFXLibrary.Load();
+            if (_sfxLibrary == null) return;
+            var entry = _sfxLibrary.GetCue(cue);
+            if (!entry.HasClip) return;
+            var now = Time.unscaledTime;
+            if (_lastCue.TryGetValue(cue, out var last) && now - last < (cue == SfxCue.UltimateCutIn ? .95f : .078f)) return;
+            _lastCue[cue] = now;
+            PlayLibraryEntry(entry);
+        }
+
+        public void PlayReaction(ElementalReactionId reaction)
+        {
+            if (!Application.isPlaying || !isActiveAndEnabled) return;
+            if (_sfxLibrary == null) _sfxLibrary = SFXLibrary.Load();
+            if (_sfxLibrary == null) return;
+            var entry = _sfxLibrary.GetReactionSfx(reaction);
+            if (!entry.HasClip) return;
+            var now = Time.unscaledTime;
+            if (_lastReaction.TryGetValue(reaction, out var last) && now - last < .078f) return;
+            _lastReaction[reaction] = now;
+            PlayLibraryEntry(entry);
+        }
+
+        private void PlayLibraryEntry(in SfxEntry entry)
         {
             if (_cueSource == null)
             {
                 _cueSource = gameObject.AddComponent<AudioSource>();
                 _cueSource.playOnAwake = false;
                 _cueSource.spatialBlend = 0;
-                _cueSource.volume = .18f;
+                _cueSource.dopplerLevel = 0;
             }
-            if (!_cues.TryGetValue(kind, out var clip))
-            {
-                const int rate = 22050;
-                var samples = new float[(int)(rate * (kind >= 3 ? .3f : .12f))];
-                for (var i = 0; i < samples.Length; i++)
-                {
-                    var t = i / (float)rate;
-                    var envelope = Mathf.Sin(Mathf.PI * i / samples.Length) * Mathf.Exp(-t * 12);
-                    var frequency = kind >= 10 ? 330 + (kind - 10) * 28 : kind == 0 ? 800 : kind >= 3 ? 440 : 140;
-                    samples[i] = Mathf.Sin(2 * Mathf.PI * (frequency * t + (kind >= 3 ? 700 : -180) * t * t)) * envelope;
-                }
-                clip = AudioClip.Create("Presentation cue " + kind, samples.Length, 1, rate, false);
-                clip.SetData(samples, 0);
-                _cues[kind] = clip;
-            }
-            _cueSource.pitch = 1 + ((_cueVariation++ % 3) - 1) * .055f;
-            _cueSource.PlayOneShot(clip);
+            _sfxLibrary.ApplyChannel(_cueSource, AudioChannel.SFX);
+            entry.PlayOneShot(_cueSource);
         }
 
         private void OnDestroy()
@@ -286,7 +303,7 @@ namespace FightingAllstar.Presentation.Combat
             if (_electrifyWetMesh != null) ActorVisualEffectGeometry.Release(_electrifyWetMesh);
             if (_shieldSurfaceMaterial != null) ActorVisualEffectGeometry.Release(_shieldSurfaceMaterial);
             if (_shieldNodeMaterial != null) ActorVisualEffectGeometry.Release(_shieldNodeMaterial);
-            foreach (var clip in _cues.Values) if (clip != null) ActorVisualEffectGeometry.Release(clip);
+            _sfxLibrary = null;
         }
     }
 }

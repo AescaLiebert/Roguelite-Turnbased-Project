@@ -5,7 +5,7 @@ namespace FightingAllstar.Core.Content
 {
     public enum DamageFamily { Normal, True, Additional, DamageOverTime, Destructive, ElementalReaction, Spread }
     public enum DotType { None, Bleed, Shock, Poison, FrostBite, Corrosion }
-    public enum StatScaling { Attack, Defense, MaxHealth, Fixed, SpecificStat }
+    public enum StatScaling { Attack, Defense, MaxHealth, Fixed, SpecificStat, CurrentHealth }
     public enum SourceProvenance { Supplied, Derived, Proposal, GeneratedStartingValue }
     public enum StatId
     {
@@ -16,17 +16,15 @@ namespace FightingAllstar.Core.Content
         // Append new values to keep numeric IDs in saved stat lines and authored content stable.
         DamageOverTimeDealt, DamageDealt, AdditionalDamageDealt, ShieldEfficiency
     }
-    public enum EffectKind { Damage, ApplyStatus, Heal, Cleanse, RemoveBuffs, RemoveDebuffs, ChangePowerGauge, ModifyCardRank, RemoveStance, None, Summon, TransferStats, ExecuteCommand }
+    public enum EffectKind { Damage, ApplyStatus, Heal, Cleanse, RemoveBuffs, RemoveDebuffs, ChangePowerGauge, ModifyCardRank, RemoveStance, None, Summon, TransferStats, ExecuteCommand, ApplyField }
     public enum StatusPolarity { Buff, Debuff, Neutral }
     public enum StatusColor { Normal, Grey }
     public enum ModifierOperation { Flat, PercentOfBase, PercentagePoints, Multiplier }
-    // Keep the historical names and numeric IDs for authored Unity/JSON compatibility.
-    // FlatDamageReduction now means percentage damage reduction, not flat subtraction.
-    public enum ModifierTarget { Stat, AnyDamageDealt, AnyDamageReceived, FamilyDamageDealt, FamilyDamageReceived, FinalDamageReduction, FlatDamageReduction, StatBundle, UltimateDamageDealt, AttributeAdvantageDamageDealt, ElementalDamageDealt, ElementalResistance, EntityDamageDealt, SingleTargetDamageDealt, DotTypeDamageDealt }
+    // Keep numeric IDs stable for existing authored Unity/JSON assets.
+    public enum ModifierTarget { Stat, DamageDealt, DamageTaken, FinalDamageDealt, FinalDamageTaken, FinalDamageReduction, NormalDamageReduction, StatBundle, UltimateDamageDealt, AttributeAdvantageDamageDealt, ElementalDamageDealt, ElementalResistance, EntityDamageDealt, SingleTargetDamageDealt, DotTypeDamageDealt, ElementalReactionDamageDealt, PowerGaugeGainRate }
     public static class ModifierTargetDisplay
     {
-        public static string Name(ModifierTarget target) => target == ModifierTarget.FlatDamageReduction ? "Damage Reduction" :
-            target == ModifierTarget.FinalDamageReduction ? "Actual Final Damage Reduction" :
+        public static string Name(ModifierTarget target) =>
             target == ModifierTarget.AttributeAdvantageDamageDealt ? "Damage Dealt with Attribute Advantage" :
             target == ModifierTarget.DotTypeDamageDealt ? "Specific DOT Type Dealt" :
             System.Text.RegularExpressions.Regex.Replace(target.ToString(), "([a-z])([A-Z])", "$1 $2");
@@ -183,12 +181,17 @@ namespace FightingAllstar.Core.Content
         public int FamilyReceivedIncreaseBp;
         public int FamilyReceivedDecreaseBp;
         public int AttributeFactorBp = 10000;
-        /// <summary>Normal-formula percentage reduction after variance, before elemental multipliers. 100 bp = 1%.</summary>
-        public int DamageReductionBp;
-        /// <summary>Normal-formula percentage reduction after all multipliers, before the final floor and damage cap.</summary>
+        /// <summary>Final-tier attacker damage dealt increase across all damage families. 100 bp = 1%.</summary>
+        public int FinalDealtIncreaseBp;
+        /// <summary>Final-tier attacker damage dealt decrease across all damage families. 100 bp = 1%.</summary>
+        public int FinalDealtDecreaseBp;
+        /// <summary>Final-tier target damage taken increase across all damage families. 100 bp = 1%.</summary>
+        public int FinalTakenIncreaseBp;
+        /// <summary>Final-tier target damage taken decrease across all damage families. 100 bp = 1%.</summary>
+        public int FinalTakenDecreaseBp;
+        /// <summary>Final-tier target damage reduction across all damage families, before the final floor and damage cap.</summary>
         public int FinalReductionBp;
         public int DamageCap = int.MaxValue;
-        public int FamilySpecificReductionBp;
         public int Shield;
         public bool BypassDefense;
         public bool BypassResistance;
@@ -288,6 +291,8 @@ namespace FightingAllstar.Core.Content
         // Native assets persist the authoritative entity graph in their Studio JSON payload.
         [field: NonSerialized]
         public BattleEntityDefinition Summon { get; set; }
+        [field: NonSerialized]
+        public BattleFieldDefinition Field { get; set; }
         public int StatusDurationOverride;
         public int StatusStackCount = 1;
         public int StatusPotencyBp;
@@ -300,6 +305,7 @@ namespace FightingAllstar.Core.Content
         public StatId HealScalingStat = StatId.Attack;
         public int HealCoefficientBp;
         public int PowerGaugeAmount;
+        public bool DrainGaugePerRankReduced;
         public EffectTargetScope Target = EffectTargetScope.SelectedEnemy;
 
         internal void CopyOperationTo(EffectOperationDefinition copy)
@@ -332,6 +338,7 @@ namespace FightingAllstar.Core.Content
             copy.StatusRecipe = StatusRecipe?.Clone();
             copy.StatTransfer = StatTransfer?.Clone();
             copy.Summon = Summon?.Clone();
+            copy.Field = Field?.Clone();
             copy.StatusDurationOverride = StatusDurationOverride;
             copy.StatusStackCount = StatusStackCount;
             copy.StatusPotencyBp = StatusPotencyBp;
@@ -342,6 +349,7 @@ namespace FightingAllstar.Core.Content
             copy.HealScalingStat = HealScalingStat;
             copy.HealCoefficientBp = HealCoefficientBp;
             copy.PowerGaugeAmount = PowerGaugeAmount;
+            copy.DrainGaugePerRankReduced = DrainGaugePerRankReduced;
             copy.Target = Target;
         }
 
@@ -441,6 +449,9 @@ namespace FightingAllstar.Core.Content
         public int AdditiveSourceStatCoefficientBp;
         public bool ScaleByStatusPotency;
         public int PotencyCoefficientBp = 10000;
+        // Runtime stat transfers snapshot a final stat amount. This keeps other percent modifiers
+        // from scaling that transferred amount a second time.
+        public bool ApplyAfterModifiers;
 
         // Unity drops enum fields when this object is nested past its serialization depth limit
         // (for example Passive Command -> Effect -> Status -> Inline Recipe -> Modifiers).
@@ -454,9 +465,11 @@ namespace FightingAllstar.Core.Content
         public int SerializedElement = -1;
         public int SerializedDotType = -1;
         public DotType DotType;
+        public int SerializedReaction = -1;
+        public ElementalReactionId Reaction;
 
         private ModifierTarget AuthoredTarget => SerializedTarget >= 0 ? (ModifierTarget)SerializedTarget : Target;
-        public bool IsLegacyDotDealt => AuthoredTarget == ModifierTarget.FamilyDamageDealt && ResolvedFamily == DamageFamily.DamageOverTime;
+        public bool IsLegacyDotDealt => AuthoredTarget == ModifierTarget.FinalDamageDealt && ResolvedFamily == DamageFamily.DamageOverTime;
         public ModifierTarget ResolvedTarget => IsLegacyDotDealt ? ModifierTarget.Stat : AuthoredTarget;
         public StatId ResolvedStat => IsLegacyDotDealt ? StatId.DamageOverTimeDealt : SerializedStat >= 0 ? (StatId)SerializedStat : Stat;
         public StatBundleKind ResolvedBundle => SerializedBundle >= 0 ? (StatBundleKind)SerializedBundle : Bundle;
@@ -465,6 +478,7 @@ namespace FightingAllstar.Core.Content
             SerializedOperation >= 0 ? (ModifierOperation)SerializedOperation : Operation;
         public ElementId ResolvedElement => SerializedElement >= 0 ? (ElementId)SerializedElement : Element;
         public DotType ResolvedDotType => SerializedDotType >= 0 ? (DotType)SerializedDotType : DotType;
+        public ElementalReactionId ResolvedReaction => SerializedReaction >= 0 ? (ElementalReactionId)SerializedReaction : Reaction;
 
         public StatModifierDefinition Clone() => (StatModifierDefinition)MemberwiseClone();
     }

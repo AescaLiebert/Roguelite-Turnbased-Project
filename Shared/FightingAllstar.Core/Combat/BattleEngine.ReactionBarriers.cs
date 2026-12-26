@@ -40,6 +40,7 @@ namespace FightingAllstar.Core.Combat
                     state.PendingPassiveEffects.Exists(e => e.RootActionId == rootActionId));
                 ResolveActionReactionBarriers(state, rootActionId);
                 FlushCompletedElementalPassives(state, rootActionId);
+                FinalizeAllPendingDefeats(state, null, null, rootActionId);
             }
         }
 

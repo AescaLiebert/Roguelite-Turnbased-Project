@@ -44,14 +44,15 @@ namespace FightingAllstar.Core.Combat
                     {
                         if (recipient.Health <= 0 || Math.Abs(recipient.FormationSlot - contact.Target.FormationSlot) > 1 ||
                             !context.ReactionDamageRecipients.Add(recipient.Id + ":" + id)) continue;
+                        var reaction = contact.Decision.Reaction;
                         var policy = StatusSystem.BuildDamagePolicy(source, recipient, DamageFamily.ElementalReaction);
-                        ElementalReactionRules.ConfigureReactionDamagePolicy(policy, ElementalReactionId.Superconduct);
+                        ElementalReactionRules.ConfigureReactionDamagePolicy(policy, reaction.Id);
                         policy.CannotCrit = policy.CannotBlock = true;
                         policy.DamageCap = state.ElementalRules.ReactionDamageCap;
-                        ElementalReactionRules.ApplyElementPolicy(policy, ElementId.Cryo, source, recipient, state.ElementalRules);
+                        ElementalReactionRules.ApplyElementPolicy(policy, reaction.OutputElement, source, recipient, state.ElementalRules);
                         ApplyCadenceReactionBonuses(policy, source, context, contact);
                         var damage = DamageResolver.Resolve(new DamagePacket { BaseAmount = ElementalReactionRules.LevelDamage(source, state.ElementalRules),
-                            CoefficientBp = contact.Decision.Reaction.AttackCoefficientBp, Policy = policy },
+                            CoefficientBp = ElementalReactionRules.ScaleReactionCoefficientBp(reaction.AttackCoefficientBp, source, reaction.Id), Policy = policy },
                             StatusSystem.GetEffectiveStats(source), StatusSystem.GetEffectiveStats(recipient),
                             recipient.Health, recipient.Shield, -1, -1);
                         var policyReceipt = CombatPolicySystem.PrepareIncomingDamage(state, source, recipient, damage, policy, card.Id);
@@ -96,9 +97,10 @@ namespace FightingAllstar.Core.Combat
             policy.DamageCap = state.ElementalRules.ReactionDamageCap;
             ElementalReactionRules.ApplyElementPolicy(policy, reaction.OutputElement, source, target, state.ElementalRules);
             ApplyCadenceReactionBonuses(policy, source, context, contact);
+            var scaledCoefficientBp = ElementalReactionRules.ScaleReactionCoefficientBp(reaction.AttackCoefficientBp, source, reaction.Id);
             var damage = DamageResolver.Resolve(new DamagePacket {
                 BaseAmount = ElementalReactionRules.LevelDamage(source, state.ElementalRules),
-                CoefficientBp = reaction.AttackCoefficientBp, Policy = policy },
+                CoefficientBp = scaledCoefficientBp, Policy = policy },
                 StatusSystem.GetEffectiveStats(source), StatusSystem.GetEffectiveStats(target),
                 target.Health, target.Shield, -1, -1);
             var policyReceipt = CombatPolicySystem.PrepareIncomingDamage(state, source, target, damage, policy, card.Id);
@@ -155,13 +157,13 @@ namespace FightingAllstar.Core.Combat
                     if (neighbor.Health <= 0 || Math.Abs(neighbor.FormationSlot - origin.FormationSlot) != 1 ||
                         !neighbor.ElementStatuses.Has(ElementId.Hydro) || !visited.Add(neighbor.Id)) continue;
                     queue.Enqueue(neighbor);
+                    var chargedRule = (state.ElementalRules ?? ElementalRuleSet.CreateDefault())
+                        .GetReactionOrDefault(ElementalReactionId.ElectroCharged).Clone();
                     var spread = new ElementalContactCommit { Target = neighbor, SourceAttack = contact.SourceAttack,
                         ParentEventId = contact.ParentEventId, HitIndex = contact.HitIndex, HitCount = contact.HitCount,
                         CombinedDotDamageDealtSnapshotBp = contact.CombinedDotDamageDealtSnapshotBp,
                         DotDamageSnapshotCaptured = contact.DotDamageSnapshotCaptured,
-                        Decision = new ElementalReactionDecision { IncomingElement = ElementId.Electro,
-                            Reaction = new ElementalReactionDefinition { Id = ElementalReactionId.ElectroCharged,
-                                ExistingElement = ElementId.Hydro, IncomingElement = ElementId.Electro, PreserveFuel = true } } };
+                        Decision = new ElementalReactionDecision { IncomingElement = ElementId.Electro, Reaction = chargedRule } };
                     AddEvent(state, BattleEventKind.ElementalReactionTriggered, source.Id, neighbor.Id, card.Id, 10000, "Electro-Charged spread");
                     var evt = state.Events[state.Events.Count - 1];
                     spread.ReactionEventId = evt.Id;
@@ -223,17 +225,30 @@ namespace FightingAllstar.Core.Combat
             CardState card, ElementalContactCommit contact, ElementalReactionId reaction)
         {
             if (target == null || target.Health <= 0 || source == null) return false;
+            if (BattleFieldSystem.IsImmuneToReaction(state, target, reaction) ||
+                target.Statuses.Instances.Exists(s => s?.Recipe != null &&
+                    (s.Recipe.DebuffImmunity || s.Recipe.ImmuneReactions?.Contains(reaction) == true)))
+            {
+                AddEvent(state, BattleEventKind.StatusImmuned, source.Id, target.Id, card?.Id, 0,
+                    "Immune to elemental reaction: " + reaction);
+                return false;
+            }
             var order = state.Events.Count + 1;
             var instanceId = "reaction:" + order;
-            var fixedDamage = reaction == ElementalReactionId.ElectroCharged
-                ? ElementalReactionRules.LevelDamage(source, state.ElementalRules) : 0;
-            var dotDamageDealtSnapshotBp = reaction == ElementalReactionId.ElectroCharged &&
+            var reactionRule = contact?.Decision?.Reaction?.Id == reaction
+                ? contact.Decision.Reaction
+                : (state.ElementalRules ?? ElementalRuleSet.CreateDefault()).GetReactionOrDefault(reaction);
+            var levelBaseDamage = ElementalReactionRules.LevelDamage(source, state.ElementalRules);
+            var fixedDamage = reaction == ElementalReactionId.ElectroCharged || reaction == ElementalReactionId.Burning
+                ? levelBaseDamage : 0;
+            var dotDamageDealtSnapshotBp = (reaction == ElementalReactionId.ElectroCharged || reaction == ElementalReactionId.Burning) &&
                 contact?.DotDamageSnapshotCaptured == true
                 ? (int)Math.Max(int.MinValue, Math.Min(int.MaxValue, contact.CombinedDotDamageDealtSnapshotBp)) : -1;
             if (!target.ElementStatuses.ApplyReaction(reaction, source.Id, instanceId,
                 contact?.SourceAttack ?? StatusSystem.GetEffectiveStats(source).Attack, fixedDamage,
                 skipNextDurationClock: target.Side == state.ActingSide,
-                dotDamageDealtSnapshotBp: dotDamageDealtSnapshotBp)) return false;
+                dotDamageDealtSnapshotBp: dotDamageDealtSnapshotBp,
+                rule: reactionRule)) return false;
 
             if (contact?.ReactionEventId > 0)
             {

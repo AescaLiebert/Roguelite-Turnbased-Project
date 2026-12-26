@@ -44,6 +44,8 @@ namespace FightingAllstar.Core.Combat
         [Newtonsoft.Json.JsonProperty(NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
         public List<ReflectionDamageContribution> ReflectionContributions;
         public ElementId ReactionExistingElement;
+        public ElementalReactionId ReactionId;
+        public int SkillSlot;
         public string EntityDefinitionId;
         public long ParentEventId;
         public CardCategory CardCategory;
@@ -80,6 +82,8 @@ namespace FightingAllstar.Core.Combat
         public string SourceId;
         public bool StatusOwned;
         public StatusInstance Status;
+        public bool FieldOwned;
+        public BattleFieldInstance Field;
     }
 
     public static partial class CharacterPassiveRuntime
@@ -105,10 +109,13 @@ namespace FightingAllstar.Core.Combat
             var fact = new PassiveFact { Kind = PassiveEventKind.BeforeDamage, ActorId = actor.Id, TargetId = target.Id,
                 RootActionId = state.PassiveSession?.RootId, TurnSide = state.ActingSide, CardOrigin = cardOrigin,
                 IsUltimate = isUltimate, DamageFamily = family, CardCategory = CardRules.GetEffectCategory(card),
-                CardRank = card?.Rank ?? 0, ReactionOrigin = state.PassiveSession?.ReactionDepth > 0 };
+                CardRank = card?.Rank ?? 0, SkillSlot = ResolveSkillSlot(actor, card),
+                ReactionOrigin = state.PassiveSession?.ReactionDepth > 0 };
             var scheduled = ScheduledBindings(state, fact);
             var hasVersionOne = scheduled.Exists(s => s.Binding.Rule.ExecutionVersion == 1 &&
                 s.Binding.Rule.Trigger == PassiveEventKind.BeforeDamage);
+            var hasEligibleVersionOne = hasVersionOne && scheduled.Exists(s => s.Binding.Rule.ExecutionVersion == 1 &&
+                MatchesBeforeDamageEligibility(state, s.Owner, s.Binding, actor, target, family, card, cardOrigin, isUltimate, fact.SkillSlot));
             if (!hasVersionOne)
             {
                 // Shipped version-zero hit modifiers retain their existing composition/rounding order.
@@ -119,23 +126,14 @@ namespace FightingAllstar.Core.Combat
             }
             using (BeginRootResolution(state, fact.RootActionId))
             {
-                if (hasVersionOne) { state.PassiveSession.Fact(); fact.Sequence = ++state.PassiveEventSequence; }
+                if (hasEligibleVersionOne) { state.PassiveSession.Fact(); fact.Sequence = ++state.PassiveEventSequence; }
                 foreach (var entry in scheduled)
                 {
                     var owner = entry.Owner;
                     var binding = entry.Binding;
                     var rule = binding.Rule;
                     var eventStart = state.Events.Count;
-                    if (rule == null || rule.Trigger != PassiveEventKind.BeforeDamage ||
-                        !ReactionAvailable(state, owner, binding) ||
-                        rule.OwnTeamTurnOnly && state.ActingSide != owner.Side ||
-                        rule.CardOriginOnly && !cardOrigin || rule.ExcludeUltimate && isUltimate ||
-                        rule.RequireCritical || rule.RequireBlocked ||
-                        rule.FilterDamageFamily && rule.DamageFamily != family ||
-                        rule.FilterCategory && (card == null ||
-                            !MatchesCategory(rule.Category, CardRules.GetEffectCategory(card), isUltimate) ||
-                            card.Rank < rule.MinimumRank) ||
-                        !Related(owner, actor, rule.ActorRelation) || !Related(owner, target, rule.TargetRelation))
+                    if (!MatchesBeforeDamageEligibility(state, owner, binding, actor, target, family, card, cardOrigin, isUltimate, fact.SkillSlot))
                     {
                         if (rule?.ExecutionVersion == 1 && rule.Trigger == PassiveEventKind.BeforeDamage)
                             Trace(state, fact, owner, rule, false, false, "Eligibility gate or event filter did not match.", eventStart);
@@ -208,10 +206,13 @@ namespace FightingAllstar.Core.Combat
             {
                 previous.Add(fighter.Id, fighter.PassiveContributions);
                 fighter.PassiveContributions = new List<PassiveStatContribution>();
+                fighter.StatReductionImmune = HasStatReductionImmunity(state, fighter);
+                fighter.FieldPowerGaugeGainBp = BattleFieldSystem.GetFieldPowerGaugeGainBp(state, fighter);
             }
             // Fixed, field-count and counter auras form the lower dependency layer.
             foreach (var owner in fighters) AddAuras(state, fighters, owner, false, null, healthRatios, auraEligibility);
             AddEntityAuras(state, fighters, false, null, healthRatios, auraEligibility);
+            AddFieldAuras(state, fighters);
             var lowerLayer = new Dictionary<string, StatBlock>(StringComparer.Ordinal);
             foreach (var fighter in fighters)
                 lowerLayer.Add(fighter.Id, StatusSystem.GetEffectiveStats(fighter));
@@ -295,6 +296,92 @@ namespace FightingAllstar.Core.Combat
             }
         }
 
+        private static bool HasStatReductionImmunity(BattleState state, FighterState fighter)
+        {
+            var policies = fighter?.Definition?.Passive?.Policies;
+            if (policies == null || policies.Count == 0) return false;
+            var context = new CardEffectContext { Battle = state, EffectOwner = fighter, Actor = fighter, SelectedTarget = fighter };
+            foreach (var policy in policies)
+            {
+                if (policy?.Kind != CombatPolicyKind.StatReductionImmunity) continue;
+                if (!IsAvailable(state, fighter, policy.Gate)) continue;
+                if (CardEffectSystem.ConditionsPass(policy.Conditions, context, fighter)) return true;
+            }
+            return false;
+        }
+
+        private static void AddFieldAuras(BattleState state, List<FighterState> fighters)
+        {
+            foreach (var side in new[] { TeamSide.Player, TeamSide.Opponent })
+            {
+                var field = state.Team(side)?.ActiveField;
+                if (!BattleFieldSystem.IsAvailable(state, field) || field.Definition == null) continue;
+                var ruleId = "field:" + field.Id;
+                foreach (var target in fighters)
+                {
+                    if (target == null || !target.IsAlive || target.Health <= 0 || target.IsReserve || target.Side != side) continue;
+                    if (field.Definition.Modifiers != null)
+                        foreach (var def in field.Definition.Modifiers)
+                        {
+                            if (def == null) continue;
+                            var modifier = def.Clone();
+                            if (modifier.AdditiveSourceStatCoefficientBp != 0 && field.SourceStats != null)
+                            {
+                                var sourceVal = field.SourceStats.Get(modifier.AdditiveSourceStat);
+                                var bonus = BigInteger.Divide(new BigInteger(sourceVal) * modifier.AdditiveSourceStatCoefficientBp, 10000);
+                                modifier.Amount = (int)BigInteger.Max(int.MinValue, BigInteger.Min(int.MaxValue, new BigInteger(modifier.Amount) + bonus));
+                                modifier.AdditiveSourceStatCoefficientBp = 0;
+                            }
+                            if (modifier.Amount != 0)
+                                target.PassiveContributions.Add(new PassiveStatContribution
+                                {
+                                    OwnerId = field.OwnerFighterId,
+                                    RuleId = ruleId,
+                                    Modifier = modifier
+                                });
+                        }
+                    if (field.Definition.ElementalModifiers != null)
+                        foreach (var elem in field.Definition.ElementalModifiers)
+                        {
+                            if (elem == null || elem.Element == ElementId.None) continue;
+                            if (elem.DamageDealtBp != 0)
+                                target.PassiveContributions.Add(new PassiveStatContribution
+                                {
+                                    OwnerId = field.OwnerFighterId,
+                                    RuleId = ruleId,
+                                    Modifier = new StatModifierDefinition
+                                    {
+                                        Target = ModifierTarget.ElementalDamageDealt,
+                                        Element = elem.Element,
+                                        Operation = ModifierOperation.PercentagePoints,
+                                        Amount = elem.DamageDealtBp
+                                    }
+                                });
+                            if (elem.ResistanceBp != 0)
+                                target.PassiveContributions.Add(new PassiveStatContribution
+                                {
+                                    OwnerId = field.OwnerFighterId,
+                                    RuleId = ruleId,
+                                    Modifier = new StatModifierDefinition
+                                    {
+                                        Target = ModifierTarget.ElementalResistance,
+                                        Element = elem.Element,
+                                        Operation = ModifierOperation.PercentagePoints,
+                                        Amount = elem.ResistanceBp
+                                    }
+                                });
+                        }
+                }
+            }
+        }
+
+        private static int ResolveSkillSlot(FighterState actor, CardState card)
+        {
+            if (actor?.Definition?.Skills == null || card == null || card.Kind == CardKind.Ultimate || string.IsNullOrEmpty(card.SkillId))
+                return 0;
+            return actor.Definition.Skills.Find(s => s != null && s.Id == card.SkillId)?.Slot ?? 0;
+        }
+
         private static void AddAuraDefinitions(BattleState state, List<FighterState> fighters, FighterState owner,
             List<PassiveAuraDefinition> definitions, string prefix, bool statLayer, StatBlock lowerStats,
             Dictionary<string, int> healthRatios, HashSet<string> auraEligibility)
@@ -317,7 +404,9 @@ namespace FightingAllstar.Core.Combat
                     units = 0;
                     foreach (var subject in fighters)
                         if (subject.IsAlive && subject.Health > 0 && !subject.IsReserve && Related(owner, subject, rule.ScalingRelation))
-                            units += StatusSystem.Count(subject, requiredTag: rule.ScalingKey);
+                            units += string.Equals(rule.ScalingKey, "polarity.debuff", StringComparison.OrdinalIgnoreCase)
+                                ? StatusSystem.Count(subject, StatusPolarity.Debuff)
+                                : StatusSystem.Count(subject, requiredTag: rule.ScalingKey);
                 }
                 else if (healthScaling)
                 {
@@ -378,6 +467,7 @@ namespace FightingAllstar.Core.Combat
             if (state == null || defeated == null) return;
             using var resolution = BeginRootResolution(state, rootActionId);
             BattleEntitySystem.RemoveOwned(state, defeated.Id, rootActionId);
+            BattleFieldSystem.RemoveOwned(state, defeated.Id, rootActionId);
             var cleared = new List<(FighterState Target, List<StatusInstance> Removed)>();
             foreach (var target in Fighters(state))
             {
@@ -432,10 +522,13 @@ namespace FightingAllstar.Core.Combat
             }
             if (cardOrigin && damageOrigin == ElementalDamageOrigin.Card)
                 TurnLedger.RecordAttackContact(state, source, target.Id, rootActionId);
+            var card = cardOrigin
+                ? state.Events.FindLast(item => (item.Kind == BattleEventKind.CardPlayed || item.Kind == BattleEventKind.CounterStarted) && item.CardId == rootActionId)?.Card
+                : null;
             PublishDamageResolved(state, new PassiveFact { Kind = PassiveEventKind.DamageResolved,
                 ActorId = source?.Id, TargetId = target.Id, RootActionId = rootActionId, DamageAmount = damageAmount,
                 CardOrigin = cardOrigin, IsUltimate = isUltimate, DamageFamily = family, DamageElement = damageElement, DamageOrigin = damageOrigin, CardCategory = category,
-                CardRank = cardRank, WasCritical = wasCritical, WasBlocked = wasBlocked,
+                CardRank = cardRank, SkillSlot = ResolveSkillSlot(source, card), WasCritical = wasCritical, WasBlocked = wasBlocked,
                 HitIndex = hitIndex, HitCount = Math.Max(1, hitCount) }, deferUntilActionResolved);
         }
 
@@ -492,7 +585,8 @@ namespace FightingAllstar.Core.Combat
             {
                 // Opt-in contact rules can react between hits (for example a health-threshold barrier).
                 // Existing action/final-hit programs retain their established deferred ordering.
-                Dispatch(state, fact, PassiveDamageTiming.OnContact);
+                if (HasEligibleRule(state, fact, PassiveDamageTiming.OnContact, checkActivation: true))
+                    Dispatch(state, fact, PassiveDamageTiming.OnContact);
                 fact.ContactTimingDispatched = true;
                 var previous = state.PendingPassiveDamageFacts.Find(f => f.RootActionId == rootActionId &&
                     f.ActorId == fact.ActorId && f.TargetId == fact.TargetId && f.DamageFamily == fact.DamageFamily &&
@@ -549,7 +643,8 @@ namespace FightingAllstar.Core.Combat
             foreach (var fact in facts)
             {
                 fact.HitIndex = fact.HitCount;
-                Dispatch(state, fact, PassiveDamageTiming.FinalHit);
+                if (HasEligibleRule(state, fact, PassiveDamageTiming.FinalHit, checkActivation: true))
+                    Dispatch(state, fact, PassiveDamageTiming.FinalHit);
             }
         }
 
@@ -687,31 +782,7 @@ namespace FightingAllstar.Core.Combat
                         var factActor = Find(state, fact.ActorId);
                         var factTarget = Find(state, fact.TargetId);
                         var eventStart = state.Events.Count;
-                        if (
-                            fact.Kind == PassiveEventKind.DamageResolved && !string.IsNullOrEmpty(fact.RootActionId) &&
-                                ImpactDamageTiming(rule) == PassiveDamageTiming.AfterAction && timingFilter != PassiveDamageTiming.AfterAction ||
-                            fact.ContactTimingDispatched && ImpactDamageTiming(rule) == PassiveDamageTiming.OnContact ||
-                            timingFilter.HasValue && ImpactDamageTiming(rule) != timingFilter.Value ||
-                            state.ActiveImpactContext != null && !timingFilter.HasValue && fact.Kind == PassiveEventKind.DamageResolved && fact.CardOrigin &&
-                                ImpactDamageTiming(rule) == PassiveDamageTiming.FinalHit ||
-                            !(fact.Kind == PassiveEventKind.BeforeDefeat && owner.Id == fact.TargetId && owner.IsAlive
-                                ? binding.StatusOwned || GateAvailableAtPendingDefeat(state, owner, rule.Gate)
-                                : ReactionAvailable(state, owner, binding)) ||
-                            fact.Kind == PassiveEventKind.DamageResolved &&
-                                ImpactDamageTiming(rule) == PassiveDamageTiming.FinalHit && fact.HitIndex < fact.HitCount ||
-                            rule.OwnTeamTurnOnly && fact.TurnSide != owner.Side || rule.CardOriginOnly && !fact.CardOrigin ||
-                            rule.ExcludeUltimate && fact.IsUltimate || rule.RequireGaugeLoss && GaugeDeltaInBp(fact) >= 0 ||
-                            rule.RequireCritical && !fact.WasCritical || rule.RequireBlocked && !fact.WasBlocked ||
-                            rule.RequiredDamageElement != ElementId.None && rule.RequiredDamageElement != fact.DamageElement ||
-                            rule.RequiredReactionElement != ElementId.None && rule.RequiredReactionElement != fact.DamageElement &&
-                                rule.RequiredReactionElement != fact.ReactionExistingElement ||
-                            !string.IsNullOrEmpty(rule.RequiredEntityDefinitionId) && rule.RequiredEntityDefinitionId != fact.EntityDefinitionId ||
-                            rule.FilterDamageFamily && rule.DamageFamily != fact.DamageFamily ||
-                            rule.FilterDamageOrigin && rule.DamageOrigin != fact.DamageOrigin ||
-                            rule.FilterCategory && (!MatchesCategory(rule.Category, fact.CardCategory, fact.IsUltimate) ||
-                                fact.CardRank < rule.MinimumRank) ||
-                            !Related(owner, factActor, rule.ActorRelation) ||
-                            !Related(owner, factTarget, rule.TargetRelation))
+                        if (!MatchesFactEligibility(state, owner, binding, fact, factActor, factTarget, timingFilter))
                         {
                             Trace(state, fact, owner, rule, false, false, "Eligibility gate or event filter did not match.", eventStart);
                             continue;
@@ -724,6 +795,7 @@ namespace FightingAllstar.Core.Combat
                         var context = new CardEffectContext { Battle = state, EffectOwner = owner,
                             Actor = factActor ?? owner, SelectedTarget = factTarget ?? owner,
                             RootActionId = fact.RootActionId,
+                            SourceStatsOverride = binding.Field?.SourceStats?.Clone(),
                             Provenance = new EffectProvenance { Origin = binding.StatusOwned ? EffectOrigin.SkillGrantedStatus : EffectOrigin.CharacterPassive,
                                 AbilityId = binding.Status?.Snapshot?.GrantingAbilityId, Rank = binding.Status?.Snapshot?.GrantingRank ?? 0,
                                 Tier = binding.Status?.Snapshot?.GrantingTier ?? 0, EffectId = rule.Id, StatusInstanceId = binding.Status?.InstanceId },
@@ -871,7 +943,7 @@ namespace FightingAllstar.Core.Combat
             if (fact.Kind != PassiveEventKind.BeforeDefeat && fact.Kind != PassiveEventKind.BeforeDamageCommit)
                 throw new ArgumentOutOfRangeException(nameof(fact), "Unsupported interception fact.");
             if (fact.Kind == PassiveEventKind.BeforeDamageCommit &&
-                !ScheduledBindings(state, fact).Exists(s => s.Binding.Rule.Trigger == fact.Kind)) return;
+                !HasEligibleRule(state, fact, null, checkActivation: true)) return;
             using (BeginRootResolution(state, fact.RootActionId))
             {
                 var frozen = fact.Clone();
@@ -879,6 +951,80 @@ namespace FightingAllstar.Core.Combat
                 if (!state.PassiveSession.IsDraining) { Dispatch(state, frozen); return; }
                 ProcessFact(state, frozen);
             }
+        }
+
+        private static bool MatchesBeforeDamageEligibility(BattleState state, FighterState owner, ReactionBinding binding,
+            FighterState actor, FighterState target, DamageFamily family, CardState card, bool cardOrigin,
+            bool isUltimate, int skillSlot)
+        {
+            var rule = binding.Rule;
+            return rule != null && rule.Trigger == PassiveEventKind.BeforeDamage &&
+                ReactionAvailable(state, owner, binding) &&
+                (!rule.OwnTeamTurnOnly || state.ActingSide == owner.Side) &&
+                (!rule.CardOriginOnly || cardOrigin) && (!rule.ExcludeUltimate || !isUltimate) &&
+                !rule.RequireCritical && !rule.RequireBlocked &&
+                (!rule.FilterDamageFamily || rule.DamageFamily == family) &&
+                (!rule.FilterCategory || card != null &&
+                    MatchesCategory(rule.Category, CardRules.GetEffectCategory(card), isUltimate) &&
+                    card.Rank >= rule.MinimumRank) &&
+                (rule.RequiredSkillSlot <= 0 || rule.RequiredSkillSlot == skillSlot) &&
+                Related(owner, actor, rule.ActorRelation) && Related(owner, target, rule.TargetRelation);
+        }
+
+        private static bool MatchesFactEligibility(BattleState state, FighterState owner, ReactionBinding binding,
+            PassiveFact fact, FighterState factActor, FighterState factTarget, PassiveDamageTiming? timingFilter)
+        {
+            var rule = binding.Rule;
+            if (rule == null) return false;
+            if (fact.Kind == PassiveEventKind.DamageResolved && !string.IsNullOrEmpty(fact.RootActionId) &&
+                ImpactDamageTiming(rule) == PassiveDamageTiming.AfterAction && timingFilter != PassiveDamageTiming.AfterAction) return false;
+            if (fact.ContactTimingDispatched && ImpactDamageTiming(rule) == PassiveDamageTiming.OnContact) return false;
+            if (timingFilter.HasValue && ImpactDamageTiming(rule) != timingFilter.Value) return false;
+            if (state.ActiveImpactContext != null && !timingFilter.HasValue && fact.Kind == PassiveEventKind.DamageResolved &&
+                fact.CardOrigin && ImpactDamageTiming(rule) == PassiveDamageTiming.FinalHit) return false;
+            var available = fact.Kind == PassiveEventKind.BeforeDefeat && owner.Id == fact.TargetId && owner.IsAlive
+                ? binding.StatusOwned || GateAvailableAtPendingDefeat(state, owner, rule.Gate)
+                : ReactionAvailable(state, owner, binding);
+            if (!available) return false;
+            if (fact.Kind == PassiveEventKind.DamageResolved &&
+                ImpactDamageTiming(rule) == PassiveDamageTiming.FinalHit && fact.HitIndex < fact.HitCount) return false;
+            if (rule.OwnTeamTurnOnly && fact.TurnSide != owner.Side || rule.CardOriginOnly && !fact.CardOrigin ||
+                rule.ExcludeUltimate && fact.IsUltimate || rule.RequireGaugeLoss && GaugeDeltaInBp(fact) >= 0 ||
+                rule.RequireCritical && !fact.WasCritical || rule.RequireBlocked && !fact.WasBlocked ||
+                rule.RequiredDamageElement != ElementId.None && rule.RequiredDamageElement != fact.DamageElement ||
+                rule.RequiredReactionElement != ElementId.None && rule.RequiredReactionElement != fact.DamageElement &&
+                    rule.RequiredReactionElement != fact.ReactionExistingElement ||
+                rule.RequiredReaction != ElementalReactionId.None && rule.RequiredReaction != fact.ReactionId ||
+                rule.RequiredSkillSlot > 0 && rule.RequiredSkillSlot != fact.SkillSlot ||
+                !string.IsNullOrEmpty(rule.RequiredEntityDefinitionId) && rule.RequiredEntityDefinitionId != fact.EntityDefinitionId ||
+                rule.FilterDamageFamily && rule.DamageFamily != fact.DamageFamily ||
+                rule.FilterDamageOrigin && rule.DamageOrigin != fact.DamageOrigin ||
+                rule.FilterCategory && (!MatchesCategory(rule.Category, fact.CardCategory, fact.IsUltimate) ||
+                    fact.CardRank < rule.MinimumRank)) return false;
+            return Related(owner, factActor, rule.ActorRelation) && Related(owner, factTarget, rule.TargetRelation);
+        }
+
+        private static bool HasEligibleRule(BattleState state, PassiveFact incoming, PassiveDamageTiming? timingFilter,
+            bool checkActivation)
+        {
+            var probe = incoming.ReactionOrigin || state.PassiveSession?.ReactionDepth > 0;
+            foreach (var scheduled in ScheduledBindings(state, incoming))
+            {
+                var rule = scheduled.Binding.Rule;
+                if (rule == null || rule.Trigger != incoming.Kind) continue;
+                var fact = BindReflectionActor(state, incoming, scheduled.Owner, rule.ActorRelation);
+                if (fact == null) continue;
+                if (probe && !fact.ReactionOrigin)
+                {
+                    fact = fact.Clone();
+                    fact.ReactionOrigin = true;
+                }
+                if (!MatchesFactEligibility(state, scheduled.Owner, scheduled.Binding, fact,
+                    Find(state, fact.ActorId), Find(state, fact.TargetId), timingFilter)) continue;
+                if (checkActivation && !CanActivate(state, scheduled.Owner, scheduled.Binding, fact, out _)) continue;
+                return true;
+            }
+            return false;
         }
 
         private static FighterState Find(BattleState state, string id) => string.IsNullOrEmpty(id) ? null :
@@ -908,6 +1054,7 @@ namespace FightingAllstar.Core.Combat
                 return false;
             // The presence of the live status instance is the gate for a status-owned reaction.
             // Passive gates remain applicable to reactions authored on the character passive.
+            if (binding.FieldOwned) return BattleFieldSystem.IsAvailable(state, binding.Field);
             return binding.StatusOwned || IsAvailable(state, owner, binding.Rule.Gate);
         }
 

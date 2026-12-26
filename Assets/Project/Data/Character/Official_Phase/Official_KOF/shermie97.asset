@@ -1,0 +1,81 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee29a43cb258c704eb29ebc05fba9245, type: 3}
+  m_Name: shermie97
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterObject
+  definitionId: fighter.official.shermie97
+  runtimeReady: 1
+  familyId: family.shermie
+  seriesId: series.kof97
+  role: 
+  mainPhase: 3
+  subPhase: 1
+  traitIds:
+  - trait.women
+  - trait.kof
+  - trait.orochi-blood
+  - trait.csy-band
+  - trait.rival-team
+  passiveSourceDescription: "\u0E25\u0E14\u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48\u0E19\u0E31\u0E01\u0E2A\u0E39\u0E49\u0E40\u0E1E\u0E28\u0E2B\u0E0D\u0E34\u0E07\u0E23\u0E31\u0E1A 20%"
+  passiveSourceType: 2
+  passiveRestriction: 1
+  passiveDefinition: {fileID: 11400000, guid: 95b91984380f3b62bfb092e4cf7891b4, type: 2}
+  studioSchema: 1
+  studioMetadataJson: "{\"CategoryId\":3005,\"MainPhase\":3,\"SubPhase\":1,\"SchemaVersion\":1,\"RuntimeReady\":true,\"Id\":\"fighter.official.shermie97\",\"SourceId\":\"notion:60530f172dc148efab622aa6bc98b156\",\"SourceRecord\":0,\"DisplayName\":\"Shermie97\",\"FamilyId\":\"family.shermie\",\"Role\":\"\",\"SeriesId\":\"series.kof97\",\"AttributeId\":\"attribute.green\",\"RarityId\":\"rarity.ssr\",\"TraitIds\":[\"trait.women\",\"trait.kof\",\"trait.orochi-blood\",\"trait.csy-band\",\"trait.rival-team\"],\"BaseStats\":{\"Attack\":475,\"Defense\":360,\"MaxHealth\":6300,\"CombatClass\":3750,\"HasDerivedCombatClass\":false,\"CombatClassReferenceValue\":0,\"CombatClassFlatBonus\":0,\"ConstellationCombatClassBonus\":0,\"CombatClassReferenceScore\":0,\"CombatClassGrowthScore\":0,\"PierceBp\":4500,\"ResistanceBp\":2000,\"RegenerationBp\":1000,\"CritChanceBp\":2000,\"CritDamageBp\":10500,\"CritResistanceBp\":6000,\"CritDefenseBp\":5000,\"RecoveryBp\":11000,\"BlockChanceBp\":0,\"BlockPowerBp\":0,\"LifeStealBp\":1000,\"EvadeBp\":0,\"PerceptionBp\":10000,\"ControlBp\":10000,\"AvoidanceBp\":10000,\"ReflectDamageBp\":0,\"DamageOverTimeDealtBp\":0,\"DamageDealtBp\":0,\"AdditionalDamageDealtBp\":0,\"ShieldEfficiencyBp\":0,\"ElementalModifiers\":[]},\"StatGrowth\":{\"AttackBp\":2135,\"DefenseBp\":2135,\"HealthBp\":2135,\"CombatClassBp\":0},\"ArtifactLoadout\":[],\"Skills\":[],\"PassiveId\":\"fighter.official.shermie97.passive\",\"PassiveSource\":{\"SourceType\":\"Off-Field\",\"Description\":\"\u0E25\u0E14\u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48\u0E19\u0E31\u0E01\u0E2A\u0E39\u0E49\u0E40\u0E1E\u0E28\u0E2B\u0E0D\u0E34\u0E07\u0E23\u0E31\u0E1A 20%\",\"Restriction\":\"All\",\"Provenance\":\"Notion:7DS-Clone-Database\",\"Wording\":{\"Text\":\"Reduce <color=#60A5FA><b>Women allies</b></color> Damage Taken by <color=#fbbf24><b>30%</b></color>.\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},\"Passive\":null,\"HolyRelicSource\":{\"Description\":\"[Holy Relic : \u0E25\u0E14\u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48\u0E17\u0E35\u0E21 \\\"New Face\\\" \u0E44\u0E14\u0E49\u0E23\u0E31\u0E1A -20%]\",\"EnabledInPrototype\":false,\"Provenance\":\"Notion:7DS-Clone-Database\"},\"ReviewNotes\":[],\"SourceTraits\":[],\"SourceStats\":[],\"UltimateTiers\":[],\"HasUltimateCardSettings\":true,\"UltimateCategory\":5,\"UltimateTargetScope\":1,\"UltimateDamageAnimation\":{\"HitCount\":7,\"Range\":0,\"Reaction\":3,\"ReactionTiming\":0,\"ResolvedHitCount\":7},\"StatsProvenance\":0}"
+  studioBundleHash: studio-bundle-v1:49fd7dd4bf17b46676b9521805b4c68eace1e1a7212f94c26a092c2fc9d53b5f
+  studioAuthoringJson: "{\"SchemaVersion\":5,\"Id\":\"studio.native.d7eb93a49ae4ab23d405978caf7c8560\",\"Name\":\"Shermie97\",\"SourceCharacterId\":\"fighter.official.shermie97\",\"LegacyCharacter\":null,\"AuthoredCharacter\":null,\"OwnsOpeningGauge\":false,\"ReplacedNativeReactionIds\":[],\"NativeReactionOrder\":[],\"CompatibilityReasons\":{},\"Parameters\":[],\"Rules\":[],\"Conditions\":[],\"Actions\":[],\"Modules\":[],\"Resources\":[],\"Statuses\":[],\"Policies\":[],\"AbilityVariants\":[],\"AbilityOverrides\":[],\"Description\":{\"SchemaVersion\":1,\"Id\":\"description.default\",\"OwnerId\":\"studio.native.d7eb93a49ae4ab23d405978caf7c8560\",\"DefaultLocale\":\"en\",\"Locales\":[{\"Locale\":\"en\",\"ReviewState\":\"Draft\",\"ReviewedTextHash\":\"\",\"ReviewedGameplayHash\":\"\",\"Blocks\":[{\"Id\":\"paragraph.main\",\"Kind\":0,\"StyleId\":\"\",\"Source\":\"\u0E25\u0E14\u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48\u0E19\u0E31\u0E01\u0E2A\u0E39\u0E49\u0E40\u0E1E\u0E28\u0E2B\u0E0D\u0E34\u0E07\u0E23\u0E31\u0E1A 20%\",\"MechanicIds\":[],\"HasFallback\":true,\"Branches\":[],\"DetachedSnippetOrigins\":[]}]}],\"Bindings\":[]},\"Presentation\":{\"Id\":\"presentation.default\",\"ActorAssetGuid\":null,\"ActionClipGuid\":null,\"ReactionClipGuid\":null,\"DurationMilliseconds\":1000}}"
+  studioLibraryJson: "{\"SchemaVersion\":1,\"Terms\":[{\"Id\":\"keyword.power-gauge\",\"Revision\":1,\"Category\":\"Resource\",\"GameplayDefinitionId\":\"\",\"StyleId\":\"style.keyword\",\"Names\":[{\"Locale\":\"en\",\"Text\":\"Power Gauge\"},{\"Locale\":\"th\",\"Text\":\"\u0E40\u0E01\u0E08\u0E1E\u0E25\u0E31\u0E07\"}],\"Definitions\":[{\"Locale\":\"en\",\"Text\":\"Resource used to activate an ultimate.\"},{\"Locale\":\"th\",\"Text\":\"\u0E17\u0E23\u0E31\u0E1E\u0E22\u0E32\u0E01\u0E23\u0E17\u0E35\u0E48\u0E43\u0E0A\u0E49\u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E2D\u0E2D\u0E01\u0E17\u0E48\u0E32\u0E44\u0E21\u0E49\u0E15\u0E32\u0E22\"}],\"Aliases\":[],\"Deprecated\":false,\"Tooltip\":null}],\"Styles\":[{\"Id\":\"style.keyword\",\"Revision\":1,\"Name\":\"Keyword\",\"Color\":\"#70D6FF\",\"Bold\":true,\"Italic\":false},{\"Id\":\"style.value\",\"Revision\":1,\"Name\":\"Bound value\",\"Color\":\"#FFD580\",\"Bold\":true,\"Italic\":false}],\"Snippets\":[{\"Id\":\"snippet.opening-gauge\",\"Name\":\"\",\"Category\":\"Wording\",\"UsageNotes\":\"\",\"Revision\":1,\"Inputs\":[{\"Id\":\"amount\",\"Kind\":0},{\"Id\":\"resource\",\"Kind\":1}],\"Templates\":[{\"Locale\":\"en\",\"Text\":\"At battle start, active allies gain {{value:$amount|integer}} {{term:$resource}}.\"},{\"Locale\":\"th\",\"Text\":\"\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E40\u0E23\u0E34\u0E48\u0E21\u0E15\u0E48\u0E2D\u0E2A\u0E39\u0E49 \u0E40\u0E1E\u0E34\u0E48\u0E21{{term:$resource}} {{value:$amount|integer}} \u0E08\u0E38\u0E14\u0E43\u0E2B\u0E49\u0E1E\u0E31\u0E19\u0E18\u0E21\u0E34\u0E15\u0E23\u0E17\u0E35\u0E48\u0E2D\u0E22\u0E39\u0E48\u0E43\u0E19\u0E2A\u0E19\u0E32\u0E21\u0E41\u0E25\u0E30\u0E22\u0E31\u0E07\u0E21\u0E35\u0E0A\u0E35\u0E27\u0E34\u0E15\"}]}]}"
+  id: 3005
+  fighterName: Shermie97
+  fighterPic: {fileID: 21300000, guid: aa17e1bf9d0725d41a0c002ba2e170f7, type: 3}
+  fighterIcon: {fileID: 21300000, guid: b319a8c0a384ac542b9ec4b530ea896e, type: 3}
+  fighterFull: {fileID: 21300000, guid: aa17e1bf9d0725d41a0c002ba2e170f7, type: 3}
+  fighterPassive: {fileID: 0}
+  fighterCard1: {fileID: 0}
+  fighterCard2: {fileID: 0}
+  fighterUltimate: {fileID: 0}
+  fighter3DPrefab: {fileID: 413966902510188558, guid: e90363883aa40f44caa193cce3ffdb5b, type: 3}
+  fighter3DMesh: {fileID: 0}
+  fighter3DMaterial: {fileID: 2100000, guid: 41982caedd8dd434b84f06981063272c, type: 2}
+  fighterModelYawOffset: 0
+  Skill1: {fileID: 11400000, guid: 663079fe39a5afc9000230d732eb9b83, type: 2}
+  Skill2: {fileID: 11400000, guid: 9e4f4294563e577d723bd75ab61235e1, type: 2}
+  Ultimate: {fileID: 11400000, guid: 6bbaa314021d4843f5fb4c1a7277d9a1, type: 2}
+  FighterAttribute: 1
+  FighterRarity: 2
+  fighterLevel: 1
+  fighterAwakening: 0
+  fighterUltimateLevel: 1
+  LevelGrowth:
+    AttackBp: 2135
+    DefenseBp: 2135
+    HealthBp: 2135
+  Classpower: 3750
+  attack: 475
+  defense: 360
+  health: 6300
+  SecondaryStats:
+    PierceRate: 45
+    Resistance: 20
+    Regenerate: 10
+    CritChance: 20
+    CritDmg: 105
+    CritResistance: 60
+    CritDefense: 50
+    RecoveryRate: 110
+    BlockChance: 0
+    BlockPower: 0
+    LifeSteal: 10
+    AvoidanceRate: 100
+    EvadeRate: 0
+    ControlRate: 100
+    PerceptionRate: 100

@@ -33,6 +33,7 @@ namespace FightingAllstar.Core.Combat
         public int ActualHealthDamage;
         public int ActualShieldDamage;
         public DamageFamily DamageFamily;
+        public StatBlock SourceStatsOverride;
         // Opt-in observer used only by diagnostics. It does not enter battle authority.
         public List<PassiveConditionTrace> ConditionTrace;
     }
@@ -58,7 +59,8 @@ namespace FightingAllstar.Core.Combat
                 ? left.Order.CompareTo(right.Order) : string.CompareOrdinal(left.Id, right.Id));
 
             foreach (var operation in operations)
-                foreach (var target in operation.Kind == CardEffectOperationKind.Summon
+                foreach (var target in operation.Kind == CardEffectOperationKind.Summon ||
+                    operation.Kind == CardEffectOperationKind.ApplyField
                     ? new List<FighterState> { context.EffectOwner ?? context.Actor }
                     : operation.TargetQuery != null ? TargetQuerySystem.Resolve(operation.TargetQuery, context) : ResolveTargets(operation.Target, context))
                     if (AllConditionsPass(operation.Conditions, context, target))
@@ -76,7 +78,9 @@ namespace FightingAllstar.Core.Combat
             {
                 EffectValueSource.ActualHealthDamage => context?.ActualHealthDamage ?? 0,
                 EffectValueSource.ActualShieldDamage => context?.ActualShieldDamage ?? 0,
-                EffectValueSource.SourceAttack => context?.Actor == null ? 0 : StatusSystem.GetEffectiveStats(context.Actor).Attack,
+                EffectValueSource.SourceAttack => context?.SourceStatsOverride != null
+                    ? context.SourceStatsOverride.Attack
+                    : (context?.Actor == null ? 0 : StatusSystem.GetEffectiveStats(context.Actor).Attack),
                 EffectValueSource.TargetMaxHealth => target == null ? 0 : StatusSystem.GetEffectiveStats(target).MaxHealth,
                 EffectValueSource.TargetMissingHealth => target == null ? 0 :
                     Math.Max(0, StatusSystem.GetEffectiveStats(target).MaxHealth - target.Health),
@@ -84,9 +88,21 @@ namespace FightingAllstar.Core.Combat
             };
             var resolved = Math.Max(0L, basis) * Math.Max(0, value.CoefficientBp) / 10000;
             var valueOwner = context?.EffectOwner ?? context?.Actor;
-            if (value.AdditiveSourceStatCoefficientBp > 0 && valueOwner != null)
-                resolved += (long)Math.Max(0, StatusSystem.GetEffectiveStats(valueOwner).Get(value.AdditiveSourceStat)) *
-                    value.AdditiveSourceStatCoefficientBp / 10000;
+            if (value.AdditiveSourceStatCoefficientBp > 0 && (context?.SourceStatsOverride != null || valueOwner != null))
+            {
+                var statValue = context?.SourceStatsOverride != null
+                    ? context.SourceStatsOverride.Get(value.AdditiveSourceStat)
+                    : StatusSystem.GetEffectiveStats(valueOwner).Get(value.AdditiveSourceStat);
+                resolved += (long)Math.Max(0, statValue) * value.AdditiveSourceStatCoefficientBp / 10000;
+            }
+            if (value.UseMultiplyByOwnerStat && (context?.SourceStatsOverride != null || valueOwner != null))
+            {
+                var multStat = context?.SourceStatsOverride != null
+                    ? context.SourceStatsOverride.Get(value.MultiplyByOwnerStat)
+                    : StatusSystem.GetEffectiveStats(valueOwner).Get(value.MultiplyByOwnerStat);
+                var factorBp = Math.Max(0L, (long)value.MultiplyByOwnerStatBaseBp + Math.Max(0, multStat));
+                resolved = resolved * factorBp / 10000;
+            }
             return (int)Math.Min(Math.Max(0, value.MaximumAmount), Math.Min(int.MaxValue, resolved));
         }
 
@@ -95,19 +111,21 @@ namespace FightingAllstar.Core.Combat
         {
             if (recipe == null) throw new ArgumentNullException(nameof(recipe));
             var calculation = AttackEffectSystem.Prepare(attackEffect, battle, source, target, recipe.Family, dotType: recipe.DotType);
-            return CreateDamagePacket(recipe, calculation);
+            return CreateDamagePacket(recipe, calculation, source, target);
         }
 
-        internal static DamagePacket CreateDamagePacket(DamageEffectRecipe recipe, AttackEffectCalculation calculation)
+        internal static DamagePacket CreateDamagePacket(DamageEffectRecipe recipe, AttackEffectCalculation calculation,
+            FighterState source = null, FighterState target = null)
         {
-            var stats = recipe.StatSource == DamageStatSource.Target || recipe.ScaleFromTargetMaxHealth
-                ? calculation.Defender : calculation.Attacker;
+            var useTarget = recipe.StatSource == DamageStatSource.Target || recipe.ScaleFromTargetMaxHealth;
+            var stats = useTarget ? calculation.Defender : calculation.Attacker;
             var scaling = recipe.ScaleFromTargetMaxHealth ? StatScaling.MaxHealth : recipe.Scaling;
             var baseAmount = scaling switch
             {
                 StatScaling.Attack => stats.Attack,
                 StatScaling.Defense => stats.Defense,
                 StatScaling.MaxHealth => stats.MaxHealth,
+                StatScaling.CurrentHealth => Math.Max(0, (useTarget ? target : source)?.Health ?? 0),
                 StatScaling.SpecificStat => stats.Get(recipe.ScalingStat),
                 _ => recipe.FixedAmount
             };
@@ -201,6 +219,13 @@ namespace FightingAllstar.Core.Combat
                 case EffectConditionKind.TargetHasElementalAura:
                     return Enum.TryParse<ElementId>(condition.StringValue, true, out var aura) &&
                         aura != ElementId.None && subject?.ElementStatuses?.Has(aura) == true;
+                case EffectConditionKind.TeamHasField:
+                {
+                    var field = BattleFieldSystem.ActiveFieldFor(context.Battle, subject ?? context.EffectOwner ?? source);
+                    if (field == null) return false;
+                    return string.IsNullOrWhiteSpace(condition.StringValue) ||
+                        string.Equals(field.Definition?.Id, condition.StringValue, StringComparison.Ordinal);
+                }
                 case EffectConditionKind.SourceHasStatusTag:
                     return StatusSystem.Count(source, requiredTag: condition.Tag) >= Math.Max(1, condition.Threshold);
                 case EffectConditionKind.TargetHasStatusTag:

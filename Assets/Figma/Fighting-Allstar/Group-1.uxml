@@ -1,0 +1,9 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="Group-1.uss" />
+    <ui:VisualElement class="group-1">
+        <ui:VisualElement class="group-1__e" />
+        <ui:VisualElement class="group-1__e-2" />
+        <ui:Label name="text-0" text="PLAY" class="unity-label group-1__e-3" />
+        <ui:VisualElement class="group-1__e-4" />
+    </ui:VisualElement>
+</ui:UXML>

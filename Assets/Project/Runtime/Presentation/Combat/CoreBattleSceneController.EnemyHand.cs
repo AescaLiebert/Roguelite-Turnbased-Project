@@ -155,20 +155,29 @@ namespace FightingAllstar.Presentation.Combat
 
         private void UpdateEnemyCardBack(VisualElement view, CardState card)
         {
+            var isHidden = FightingAllstar.Services.Multiplayer.BattleViewHydrator.IsHiddenPlaceholderCard(card);
             var energy = view.Q<CardEnergyElement>("card-energy");
-            if (energy != null) { energy.Ultimate = card?.Kind == CardKind.Ultimate; energy.MarkDirtyRepaint(); }
-            var rank = Mathf.Clamp(card?.Rank ?? 1, 1, 3);
-            view.EnableInClassList("rank-one", rank == 1);
-            view.EnableInClassList("rank-two", rank == 2);
-            view.EnableInClassList("rank-three", rank == 3);
+            if (energy != null) { energy.Ultimate = !isHidden && card?.Kind == CardKind.Ultimate; energy.MarkDirtyRepaint(); }
+            var rank = isHidden ? 1 : Mathf.Clamp(card?.Rank ?? 1, 1, 3);
+            view.EnableInClassList("rank-one", !isHidden && rank == 1);
+            view.EnableInClassList("rank-two", !isHidden && rank == 2);
+            view.EnableInClassList("rank-three", !isHidden && rank == 3);
             var badge = view.Q<Label>("enemy-card-rank-badge");
-            if (badge != null) badge.text = rank == 3 ? "III" : rank == 2 ? "II" : "I";
+            if (badge != null)
+            {
+                badge.text = isHidden ? string.Empty : (rank == 3 ? "III" : rank == 2 ? "II" : "I");
+                badge.style.display = isHidden ? DisplayStyle.None : DisplayStyle.Flex;
+            }
             var pips = view.Q<Label>("enemy-card-rank-pips");
-            if (pips != null) pips.text = new string('◆', rank);
+            if (pips != null)
+            {
+                pips.text = isHidden ? string.Empty : new string('◆', rank);
+                pips.style.display = isHidden ? DisplayStyle.None : DisplayStyle.Flex;
+            }
             var frame = view.Q<Image>("enemy-card-rank-frame");
             if (frame != null)
             {
-                frame.image = RankFrameTexture(rank);
+                frame.image = isHidden ? null : RankFrameTexture(rank);
                 frame.scaleMode = ScaleMode.StretchToFill;
                 frame.style.display = frame.image == null ? DisplayStyle.None : DisplayStyle.Flex;
             }
@@ -199,7 +208,8 @@ namespace FightingAllstar.Presentation.Combat
 
         private static bool IsCardDisabledByStatus(CardState card, FighterState owner)
         {
-            if (card == null || owner == null) return false;
+            if (card == null || owner == null ||
+                FightingAllstar.Services.Multiplayer.BattleViewHydrator.IsHiddenPlaceholderCard(card)) return false;
             var hasEffect = AbilityVariantSystem.TryResolve(owner, card, out var effect);
             return StatusSystem.IsCardUseBlocked(owner, CardRules.GetEffectCategory(card), card.Rank,
                 card.Kind == CardKind.Ultimate, hasEffect && effect.Sequence != null && effect.Sequence.Count > 0);
@@ -244,7 +254,7 @@ namespace FightingAllstar.Presentation.Combat
                 if (pair.Value == null || !before.TryGetValue(pair.Key, out var start)) continue;
                 offsets[pair.Value] = start - new Vector2(pair.Value.style.left.value.value, 0);
             }
-            _stage?.PlayCue(0);
+            _stage?.PlayCue(SfxCue.CardUiInteract);
             yield return BattleStagePresenter.Tween(.12f, t =>
             {
                 foreach (var pair in offsets)
@@ -264,13 +274,24 @@ namespace FightingAllstar.Presentation.Combat
         private IEnumerator AnimateEnemyCardUse(BattleEvent item)
         {
             var before = CaptureHandPositions(TeamSide.Opponent);
-            _enemyHandCardViews.TryGetValue(item.CardId ?? string.Empty, out var view);
+            var lookupId = item.CardId ?? string.Empty;
+            string consumedHiddenId = null;
+            if (!_enemyHandCardViews.TryGetValue(lookupId, out var view) && _onlineMode && _displayState?.Opponent?.Hand != null)
+            {
+                var hidden = _displayState.Opponent.Hand.FindLast(
+                    FightingAllstar.Services.Multiplayer.BattleViewHydrator.IsHiddenPlaceholderCard);
+                if (hidden != null)
+                {
+                    consumedHiddenId = hidden.Id;
+                    _enemyHandCardViews.TryGetValue(consumedHiddenId, out view);
+                }
+            }
             if (view != null)
             {
                 view.BringToFront();
                 var visualRoot = battleDocument?.rootVisualElement;
                 var destination = visualRoot == null ? new Vector2(0, 130) : visualRoot.worldBound.center - view.worldBound.center;
-                _stage?.PlayCue(2);
+                _stage?.PlayCue(SfxCue.CardRemoved);
                 yield return BattleStagePresenter.Tween(.24f, t =>
                 {
                     view.style.translate = new Translate(destination.x * t, destination.y * t - 18 * Mathf.Sin(t * Mathf.PI));
@@ -279,6 +300,8 @@ namespace FightingAllstar.Presentation.Combat
                 });
             }
             BattlePlaybackState.Apply(_displayState, item);
+            if (!string.IsNullOrEmpty(consumedHiddenId))
+                _displayState.Opponent.Hand.RemoveAll(c => c.Id == consumedHiddenId);
             RenderEnemyHand();
             yield return ReflowHand(before, null, TeamSide.Opponent);
         }

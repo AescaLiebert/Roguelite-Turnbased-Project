@@ -13,10 +13,13 @@ MonoBehaviour:
   m_Name: IncreaseHP-Related
   m_EditorClassIdentifier: Assembly-CSharp::FightingAllstar.Presentation.Combat.StatusVisualData
   id: status.increase.hp.related
-  displayName: Increase HP Related
+  displayName: HP-Related UP
   icon: {fileID: 21300000, guid: 7ed590ebf21b2794089f6795a9bbf14b, type: 3}
+  actorVisualEffect: 0
+  shieldVisualProfile: {fileID: 0}
   polarity: 0
   keywords:
   - Increase HP Related
   - status.increase.hp.related
   description: 
+  useRecipeDescription: 0

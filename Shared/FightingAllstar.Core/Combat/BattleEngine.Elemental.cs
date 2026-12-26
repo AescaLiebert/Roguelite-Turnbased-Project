@@ -85,16 +85,19 @@ namespace FightingAllstar.Core.Combat
                     var instanceId = string.IsNullOrEmpty(status.InstanceId)
                         ? "legacy-reaction:" + fighter.Id + ":" + status.RecipeId + ":" + status.AppliedOrder
                         : status.InstanceId;
+                    var reactionRule = (state.ElementalRules ?? ElementalRuleSet.CreateDefault()).GetReactionOrDefault(reaction);
                     fighter.ElementStatuses.AddLegacyReaction(new ElementalReactionStatusInstance {
                         InstanceId = instanceId, Reaction = reaction, SourceFighterId = status.SourceFighterId,
                         RemainingDuration = status.RemainingDuration,
                         SourceAttackSnapshot = status.Snapshot?.SourceAttack ?? 0,
-                        FixedDamageSnapshot = status.Snapshot?.FixedAmount ?? 0,
-                        DamageCoefficientBp = periodic?.CoefficientBp ??
-                            (reaction == ElementalReactionId.Burning ? 30000 : reaction == ElementalReactionId.ElectroCharged ? 15000 : 0),
-                        DamageElement = periodic?.Element ?? (reaction == ElementalReactionId.Superconduct ? ElementId.Cryo :
-                            reaction == ElementalReactionId.ElectroCharged ? ElementId.Electro : ElementId.Pyro),
-                        NonElementalDamageTakenBp = status.Recipe?.PhysicalDamageReceivedBp ?? 0,
+                        FixedDamageSnapshot = reaction == ElementalReactionId.Burning
+                            ? ElementalReactionRules.LevelDamage(FindFighter(state, status.SourceFighterId), state.ElementalRules)
+                            : status.Snapshot?.FixedAmount ?? 0,
+                        DamageCoefficientBp = reaction == ElementalReactionId.Superconduct ? 0 :
+                            reaction == ElementalReactionId.Burning ? reactionRule.AttackCoefficientBp :
+                            periodic?.CoefficientBp ?? reactionRule.AttackCoefficientBp,
+                        DamageElement = periodic?.Element ?? reactionRule.OutputElement,
+                        NonElementalDamageTakenBp = status.Recipe?.PhysicalDamageReceivedBp ?? reactionRule.NonElementalDamageTakenBp,
                         SkipNextDurationClock = status.SkipNextDurationClock
                     });
                     fighter.Statuses.Instances.Remove(status);
@@ -129,7 +132,27 @@ namespace FightingAllstar.Core.Combat
             if (target.Side != source.Side && state.Team(source.Side).ElementalReactionsEnabled)
                 contact.Decision = ElementalReactionRules.Evaluate(state.ElementalRules, target, element);
             packet.Policy.AmplificationBp = contact.Decision?.Reaction.AmplificationBp ?? 10000;
+            if (contact.Decision != null)
+                ElementalReactionRules.ApplyAmplificationDotScaling(packet.Policy,
+                    AmplificationDotDealtBp(state, source, target, contact.Decision), contact.Decision.Reaction.Id, source);
             return contact;
+        }
+
+        private static long AmplificationDotDealtBp(BattleState state, FighterState trigger,
+            FighterState target, ElementalReactionDecision decision)
+        {
+            long total = Math.Max(0, StatusSystem.GetExplicitFamilyDamageDealtBp(trigger, DamageFamily.DamageOverTime));
+            if (state == null || target?.ElementStatuses?.Instances == null || decision?.SourceInstanceIds == null) return total;
+            foreach (var instance in target.ElementStatuses.Instances)
+            {
+                if (instance == null || !decision.SourceInstanceIds.Contains(instance.InstanceId)) continue;
+                var snapshot = instance.DotDamageDealtSnapshotBp;
+                if (snapshot < 0)
+                    snapshot = StatusSystem.GetExplicitFamilyDamageDealtBp(FindFighter(state, instance.SourceFighterId),
+                        DamageFamily.DamageOverTime);
+                total += Math.Max(0, snapshot);
+            }
+            return total;
         }
 
         private static void CommitElementalHitBatch(BattleState state, FighterState source, CardState card,
@@ -163,6 +186,9 @@ namespace FightingAllstar.Core.Combat
                 ResolveSwirl(state, source, card, contact, resolution.Elemental, rng, pendingDefeats);
             ResolvePendingShatters(state, source, card, resolution.Elemental, pendingDefeats);
             resolution.Elemental.Pending.Clear();
+            // Ordinary reaction outputs from this contact are complete. Dispatch their
+            // passive events here instead of waiting for the card's AfterAction window.
+            if (!resolution.DeferEntityFollowUps) FlushCompletedElementalPassives(state, card.Id);
             if (!resolution.Elemental.DeferOutputs) FlushEntityReactionFollowUps(state, rng, pendingDefeats);
         }
 
@@ -170,9 +196,7 @@ namespace FightingAllstar.Core.Combat
         private static void QueueShatter(BattleState state, FighterState target, BattleEvent hit, ElementalActionContext context)
         {
             if (state.ElementalRules == null || context == null) return;
-            var reaction = (state.ElementalRules.Reactions.Find(r => r.Id == ElementalReactionId.Shatter) ??
-                ElementalRuleSet.CreateDefault().Reactions.Find(r => r.Id == ElementalReactionId.Shatter)).Clone();
-            reaction.AttackCoefficientBp = ElementalRuleSet.ShatterCoefficientBp;
+            var reaction = state.ElementalRules.GetReactionOrDefault(ElementalReactionId.Shatter).Clone();
             context.PendingShatters.Add(new ElementalContactCommit { Target = target,
                 ParentEventId = hit.Id, HitIndex = hit.HitIndex, HitCount = hit.HitCount,
                 Decision = new ElementalReactionDecision { Reaction = reaction } });
@@ -249,6 +273,7 @@ namespace FightingAllstar.Core.Combat
                     ParentEventId = reaction.Id,
                     TurnSide = state.ActingSide, DamageElement = decision.IncomingElement,
                     ReactionExistingElement = decision.Reaction.ExistingElement,
+                    ReactionId = decision.Reaction.Id,
                     ReactionOrigin = state.PassiveSession?.ReactionDepth > 0 });
             if (decision.IncomingElement == ElementId.Electro || decision.Reaction.ExistingElement == ElementId.Electro)
                 QueueEntityReactionFollowUps(state, source, contact.Target, card.Id, reaction.Id);
@@ -288,16 +313,18 @@ namespace FightingAllstar.Core.Combat
                 {
                     if (recipient.Health <= 0 || Math.Abs(recipient.FormationSlot - contact.Target.FormationSlot) > 1 ||
                         !context.OverloadRecipients.Add(recipient.Id)) continue;
+                    var reaction = contact.Decision.Reaction;
                     var policy = StatusSystem.BuildDamagePolicy(source, recipient, DamageFamily.ElementalReaction);
-                    ElementalReactionRules.ConfigureReactionDamagePolicy(policy, ElementalReactionId.Overload);
+                    ElementalReactionRules.ConfigureReactionDamagePolicy(policy, reaction.Id);
                     policy.ExplosionFactorBp = TeamExplosionFactor(state, source);
                     policy.CannotCrit = policy.CannotBlock = true;
                     policy.DamageCap = state.ElementalRules.ReactionDamageCap;
-                    ElementalReactionRules.ApplyElementPolicy(policy, ElementId.Pyro, source, recipient, state.ElementalRules);
+                    ElementalReactionRules.ApplyElementPolicy(policy, reaction.OutputElement, source, recipient, state.ElementalRules);
                     ApplyCadenceReactionBonuses(policy, source, context, contact);
-                    policy.ShieldEfficiencyBp = (int)((long)policy.ShieldEfficiencyBp * 8000 / 10000);
+                    var shieldEfficiency = reaction.ShieldEfficiencyBp > 0 ? reaction.ShieldEfficiencyBp : 10000;
+                    policy.ShieldEfficiencyBp = (int)((long)policy.ShieldEfficiencyBp * shieldEfficiency / 10000);
                     var damage = DamageResolver.Resolve(new DamagePacket { BaseAmount = ElementalReactionRules.LevelDamage(source, state.ElementalRules),
-                        CoefficientBp = contact.Decision.Reaction.AttackCoefficientBp, Policy = policy },
+                        CoefficientBp = ElementalReactionRules.ScaleReactionCoefficientBp(reaction.AttackCoefficientBp, source, reaction.Id), Policy = policy },
                         StatusSystem.GetEffectiveStats(source), StatusSystem.GetEffectiveStats(recipient), recipient.Health, recipient.Shield, -1, -1);
                     var policyReceipt = CombatPolicySystem.PrepareIncomingDamage(state, source, recipient, damage, policy, card.Id);
                     if (!recipient.CannotDie) recipient.Health = damage.RemainingHealth;
@@ -343,14 +370,20 @@ namespace FightingAllstar.Core.Combat
                 var alreadyReacted = childDecision != null && context.ReactionReceipts.Contains(recipient.Id + ":" + childDecision.Reaction.Id);
                 if (alreadyReacted) childDecision = null;
                 var policy = StatusSystem.BuildDamagePolicy(source, recipient, DamageFamily.ElementalReaction);
+                ElementalReactionRules.ConfigureReactionDamagePolicy(policy, ElementalReactionId.Swirl);
                 policy.CannotCrit = policy.CannotBlock = true;
                 policy.DamageCap = state.ElementalRules.ReactionDamageCap;
                 policy.AmplificationBp = childDecision?.Reaction.AmplificationBp ?? 10000;
+                if (childDecision != null)
+                    ElementalReactionRules.ApplyAmplificationDotScaling(policy,
+                        AmplificationDotDealtBp(state, source, recipient, childDecision), childDecision.Reaction.Id, source);
                 policy.ExplosionFactorBp = TeamSwirlFactor(state, source);
                 ElementalReactionRules.ApplyElementPolicy(policy, decision.Reaction.OutputElement, source, recipient, state.ElementalRules);
                 ApplyCadenceReactionBonuses(policy, source, context, contact);
-                var damage = DamageResolver.Resolve(new DamagePacket { BaseAmount = contact.SourceAttack,
-                    CoefficientBp = decision.Reaction.AttackCoefficientBp, Policy = policy },
+                var damage = DamageResolver.Resolve(new DamagePacket {
+                    BaseAmount = ElementalReactionRules.LevelDamage(source, state.ElementalRules),
+                    CoefficientBp = ElementalReactionRules.ScaleReactionCoefficientBp(decision.Reaction.AttackCoefficientBp, source, ElementalReactionId.Swirl),
+                    Policy = policy },
                     StatusSystem.GetEffectiveStats(source), StatusSystem.GetEffectiveStats(recipient),
                     recipient.Health, recipient.Shield, -1, -1);
                 var policyReceipt = CombatPolicySystem.PrepareIncomingDamage(state, source, recipient, damage, policy, card.Id);

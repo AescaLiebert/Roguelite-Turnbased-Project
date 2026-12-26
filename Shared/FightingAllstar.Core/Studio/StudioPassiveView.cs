@@ -19,6 +19,12 @@ namespace FightingAllstar.Core.Studio
     public static class StudioPassiveView
     {
         private static string Words(object value) => Regex.Replace(value?.ToString() ?? "", "([a-z])([A-Z])", "$1 $2");
+        private static string ReactionModifierLabel(ElementalReactionId reaction) => reaction switch
+        {
+            ElementalReactionId.Melt or ElementalReactionId.ReverseMelt => "Melt (includes Reverse Melt)",
+            ElementalReactionId.Vaporize or ElementalReactionId.ReverseVaporize => "Vaporize (includes Reverse Vaporize)",
+            _ => Words(reaction)
+        };
         public static string Availability(PassiveGate gate) => gate == null ? "Missing availability" :
             (gate.Presence == PassivePresence.LivingActive ? "On-Field" : gate.Presence == PassivePresence.LivingReserve ? "Off-Field" : "Both positions") +
             " · " + (gate.Modes == BattleModeMask.PvP ? "PVP" : gate.Modes == BattleModeMask.PvE ? "PVE" : "ALL") +
@@ -49,12 +55,16 @@ namespace FightingAllstar.Core.Studio
             var target = modifier.ResolvedTarget;
             var label = target == ModifierTarget.Stat ? (modifier.ResolvedStat == StatId.DamageOverTimeDealt ? "DOT Dealt" : Words(modifier.ResolvedStat)) :
                 target == ModifierTarget.StatBundle ? Words(modifier.ResolvedBundle) + " bundle" :
+                target == ModifierTarget.ElementalReactionDamageDealt ? (modifier.ResolvedReaction == ElementalReactionId.None
+                    ? "Reaction damage dealt · choose reaction" : ReactionModifierLabel(modifier.ResolvedReaction) + " damage dealt") :
                 target == ModifierTarget.ElementalDamageDealt ? Words(modifier.ResolvedElement) + " damage dealt" :
                 target == ModifierTarget.ElementalResistance ? Words(modifier.ResolvedElement) + " resistance" :
                 target == ModifierTarget.EntityDamageDealt ? modifier.EntityDefinitionId + " damage dealt" :
                 target == ModifierTarget.DotTypeDamageDealt ? StandardDotRules.Name(modifier.ResolvedDotType) + " DOT Dealt" :
-                target == ModifierTarget.FamilyDamageDealt ? Words(modifier.ResolvedFamily) + " damage dealt" :
-                target == ModifierTarget.FamilyDamageReceived ? Words(modifier.ResolvedFamily) + " damage received" : ModifierTargetDisplay.Name(target);
+                target == ModifierTarget.DamageDealt ? (modifier.ResolvedFamily == DamageFamily.Normal ? "Damage Dealt" : Words(modifier.ResolvedFamily) + " damage dealt") :
+                target == ModifierTarget.DamageTaken ? (modifier.ResolvedFamily == DamageFamily.Normal ? "Damage Taken" : Words(modifier.ResolvedFamily) + " damage taken") :
+                target == ModifierTarget.NormalDamageReduction ? (modifier.ResolvedFamily == DamageFamily.Normal ? "Normal Damage Reduction" : Words(modifier.ResolvedFamily) + " damage reduction") :
+                ModifierTargetDisplay.Name(target);
             var flat = target == ModifierTarget.Stat && modifier.ResolvedOperation == ModifierOperation.Flat;
             var amount = flat ? modifier.Amount.ToString(System.Globalization.CultureInfo.InvariantCulture) :
                 (modifier.Amount / 100m).ToString("0.##", System.Globalization.CultureInfo.InvariantCulture) + "%";
@@ -134,7 +144,11 @@ namespace FightingAllstar.Core.Studio
             if (!string.IsNullOrEmpty(support.AfterAttackStatusRecipeId)) Add("after-attack", "After-attack status", "After a damaging attack → surviving contacted targets receive " + support.AfterAttackStatusRecipeId +
                 (support.RequiresElementalTeam ? "; requires an elemental team." : "."));
             if (support.DamageHealLowestAllyBp != 0) Add("recovery", "Damage-based ally recovery", "After attack → heal the lowest-HP active ally other than self by " + Percent(support.DamageHealLowestAllyBp) + " of committed damage.");
-            if (support.ExplosionMultiplierBp > 10000) Add("explosion", "Team Explosion multiplier", "Team Explosion factor → " + Percent(support.ExplosionMultiplierBp) + "; strongest provider wins.");
+            if (support.ExplosionMultiplierBp > 10000) output.Add(new StudioPassiveMechanicView {
+                Id = "compatibility.support.explosion", Name = "Team Explosion, Overload & Spread", Kind = "Team damage bonus",
+                Availability = Availability(new PassiveGate { Presence = support.Presence }),
+                Summary = "Damage bonus +" + Percent(support.ExplosionMultiplierBp - 10000) + ". Strongest provider wins.",
+                State = "Editable" });
             if (support.SwirlStrengthBp != 0) Add("swirl", "Team Swirl strength", "Team Swirl factor gains " + Percent(support.SwirlStrengthBp) + ".", support.SwirlPresence);
             if (support.AttackCadence != 0) Add("cadence", "Attack cadence", support.CadenceTrigger == CombatSupportCadenceTrigger.IncomingAttack
                 ? "After every " + support.AttackCadence + " incoming attacks → the next attack gains " + Percent(support.CadenceDamageBp) + " damage dealt and " + Percent(support.CadenceDotBp) + " DOT damage dealt."

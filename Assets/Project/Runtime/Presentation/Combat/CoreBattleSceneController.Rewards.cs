@@ -17,7 +17,7 @@ namespace FightingAllstar.Presentation.Combat
 
         private bool TryPresentDungeonBattleResult()
         {
-            if (_battleLab || _trainingMode || LocalEncounterContext.IsPreview || _snapshot == null)
+            if (_onlineMode || _battleLab || _trainingMode || LocalEncounterContext.IsPreview || _snapshot == null)
                 return false;
             if (_rewardSequence != null || _battleRunResultApplied)
                 return true;

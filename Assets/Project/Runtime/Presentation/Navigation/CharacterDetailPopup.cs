@@ -126,7 +126,12 @@ namespace FightingAllstar.Presentation.Navigation
             var art = Resources.Load<CharacterKitArtSO>("UI/CharacterKitArt");
             Header(copy, details.Title, details.Statuses, null, art?.PassiveConditions(details.SourceType, details.Restriction));
             copy.Add(Label(details.FormattedDescription, "hub-tooltip-description", true));
-            if (!string.IsNullOrEmpty(details.Keywords)) copy.Add(Label(details.Keywords, "hub-tooltip-keywords", true));
+            if (!string.IsNullOrEmpty(details.Keywords))
+            {
+                var passiveKeywords = Label(details.Keywords, "hub-tooltip-keywords", true);
+                passiveKeywords.AddToClassList("hub-passive-keywords");
+                copy.Add(passiveKeywords);
+            }
         }
 
         internal static VisualElement CardFace(CharacterObject character, int slot, int rank, CharacterKitArtSO art)

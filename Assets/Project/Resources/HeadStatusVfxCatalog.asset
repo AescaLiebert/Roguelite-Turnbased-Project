@@ -1,0 +1,128 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee3b0aa5b6a38024d851c5c6fb528060, type: 3}
+  m_Name: HeadStatusVfxCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::FightingAllstar.Presentation.VFX.HeadStatusVfxCatalog
+  headStatusVfxAsset: {fileID: 8926484042661614526, guid: 2d585f77a41d43e4598d2b41370dfa6e, type: 3}
+  buffBurstSfx: {fileID: 8300000, guid: 6846c7ba4f54b014b8080b9029d1b596, type: 3}
+  debuffBurstSfx: {fileID: 8300000, guid: c530034358d4dc547b386be1cb20fd4a, type: 3}
+  presets:
+  - kind: 25
+    displayTitle: Increase Basic Stat
+    prefab: {fileID: 6513852502205080665, guid: ab43c619455afef46a18790eaf97c004, type: 3}
+    iconTexture: {fileID: 2800000, guid: 0a65542574c9c8449a3abe450ac020ff, type: 3}
+    coreColor: {r: 1.9, g: 2.45, b: 3.1, a: 1}
+    midColor: {r: 0.14, g: 0.78, b: 1.95, a: 1}
+    rimColor: {r: 0.05, g: 0.42, b: 1.48, a: 1}
+    inkColor: {r: 0.02, g: 0.06, b: 0.18, a: 1}
+    scale: 1.08
+    intensity: 1.05
+    directionSign: 1
+  - kind: 27
+    displayTitle: Damage Dealt / Taken Reduction
+    prefab: {fileID: 8879470264984690908, guid: 4e8f059de7c33d6418bd036f1378e13f, type: 3}
+    iconTexture: {fileID: 2800000, guid: 7224c594eb04fff4bad461c6df9410f9, type: 3}
+    coreColor: {r: 2.05, g: 1.45, b: 2.75, a: 1}
+    midColor: {r: 0.68, g: 0.24, b: 1.5, a: 1}
+    rimColor: {r: 0.38, g: 0.1, b: 0.96, a: 1}
+    inkColor: {r: 0.05, g: 0.02, b: 0.12, a: 1}
+    scale: 1.05
+    intensity: 1
+    directionSign: 1
+  - kind: 2
+    displayTitle: Increase Attack-Related Stat
+    prefab: {fileID: 2777207440895199887, guid: 7a68bf153e3d94942870bdd094c902ba, type: 3}
+    iconTexture: {fileID: 2800000, guid: b29292c0a58a68149aa7f32d8474220c, type: 3}
+    coreColor: {r: 2.85, g: 2.25, b: 0.65, a: 1}
+    midColor: {r: 1.92, g: 0.54, b: 0.06, a: 1}
+    rimColor: {r: 1.42, g: 0.15, b: 0.03, a: 1}
+    inkColor: {r: 0.1, g: 0.02, b: 0.01, a: 1}
+    scale: 1.06
+    intensity: 1.08
+    directionSign: 1
+  - kind: 4
+    displayTitle: Increase Defense-Related Stat
+    prefab: {fileID: 1340405124046853228, guid: 9920b6398145468419431204d6f47c52, type: 3}
+    iconTexture: {fileID: 2800000, guid: ac0bd45cc336b334891c0d850188e0eb, type: 3}
+    coreColor: {r: 2.85, g: 2.55, b: 0.85, a: 1}
+    midColor: {r: 1.85, g: 1.25, b: 0.1, a: 1}
+    rimColor: {r: 1.3, g: 0.68, b: 0.03, a: 1}
+    inkColor: {r: 0.12, g: 0.06, b: 0.01, a: 1}
+    scale: 1.05
+    intensity: 1.05
+    directionSign: 1
+  - kind: 6
+    displayTitle: Increase HP-Related Stat
+    prefab: {fileID: 1473356653550605034, guid: d27520758cfebf34d9d96aeefe42419d, type: 3}
+    iconTexture: {fileID: 2800000, guid: fba84abf9ecef504bba769d7d499035f, type: 3}
+    coreColor: {r: 2.15, g: 2.85, b: 0.9, a: 1}
+    midColor: {r: 0.36, g: 1.65, b: 0.18, a: 1}
+    rimColor: {r: 0.1, g: 0.96, b: 0.16, a: 1}
+    inkColor: {r: 0.03, g: 0.12, b: 0.03, a: 1}
+    scale: 1.05
+    intensity: 1.05
+    directionSign: 1
+  - kind: 3
+    displayTitle: Decrease Attack-Related Stat
+    prefab: {fileID: 0}
+    iconTexture: {fileID: 2800000, guid: b29292c0a58a68149aa7f32d8474220c, type: 3}
+    coreColor: {r: 2.2, g: 1.4, b: 2.55, a: 1}
+    midColor: {r: 1.15, g: 0.24, b: 1.35, a: 1}
+    rimColor: {r: 0.52, g: 0.06, b: 0.65, a: 1}
+    inkColor: {r: 0.06, g: 0.02, b: 0.1, a: 1}
+    scale: 0.98
+    intensity: 0.95
+    directionSign: -1
+  - kind: 5
+    displayTitle: Decrease Defense-Related Stat
+    prefab: {fileID: 0}
+    iconTexture: {fileID: 2800000, guid: ac0bd45cc336b334891c0d850188e0eb, type: 3}
+    coreColor: {r: 2.2, g: 1.4, b: 2.55, a: 1}
+    midColor: {r: 1.15, g: 0.24, b: 1.35, a: 1}
+    rimColor: {r: 0.52, g: 0.06, b: 0.65, a: 1}
+    inkColor: {r: 0.06, g: 0.02, b: 0.1, a: 1}
+    scale: 0.98
+    intensity: 0.95
+    directionSign: -1
+  - kind: 7
+    displayTitle: Decrease HP-Related Stat
+    prefab: {fileID: 0}
+    iconTexture: {fileID: 2800000, guid: fba84abf9ecef504bba769d7d499035f, type: 3}
+    coreColor: {r: 2.2, g: 1.4, b: 2.55, a: 1}
+    midColor: {r: 1.15, g: 0.24, b: 1.35, a: 1}
+    rimColor: {r: 0.52, g: 0.06, b: 0.65, a: 1}
+    inkColor: {r: 0.06, g: 0.02, b: 0.1, a: 1}
+    scale: 0.98
+    intensity: 0.95
+    directionSign: -1
+  - kind: 26
+    displayTitle: Decrease Basic Stat
+    prefab: {fileID: 0}
+    iconTexture: {fileID: 2800000, guid: 0a65542574c9c8449a3abe450ac020ff, type: 3}
+    coreColor: {r: 2.2, g: 1.4, b: 2.55, a: 1}
+    midColor: {r: 1.15, g: 0.24, b: 1.35, a: 1}
+    rimColor: {r: 0.52, g: 0.06, b: 0.65, a: 1}
+    inkColor: {r: 0.06, g: 0.02, b: 0.1, a: 1}
+    scale: 1
+    intensity: 0.95
+    directionSign: -1
+  - kind: 28
+    displayTitle: Decrease Damage / Take More Damage
+    prefab: {fileID: 0}
+    iconTexture: {fileID: 2800000, guid: 7224c594eb04fff4bad461c6df9410f9, type: 3}
+    coreColor: {r: 2.2, g: 1.4, b: 2.55, a: 1}
+    midColor: {r: 1.15, g: 0.24, b: 1.35, a: 1}
+    rimColor: {r: 0.52, g: 0.06, b: 0.65, a: 1}
+    inkColor: {r: 0.06, g: 0.02, b: 0.1, a: 1}
+    scale: 0.98
+    intensity: 0.95
+    directionSign: -1

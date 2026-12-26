@@ -15,7 +15,7 @@ internal static partial class BattlePlaybackChecks
 
     private static BattleState PriorityBattle()
     {
-        var state = BattleEngine.Create("taunt-priority", new[] { Fighter("attacker", 100000, 1000) }, null,
+        var state = BattleEngine.Create("taunt-priority", new[] { Fighter("attacker", 100000, 1000), Fighter("ally", 100000, 1000) }, null,
             new[] { Fighter("first", 100000), Fighter("second", 100000), Fighter("third", 100000), Fighter("reserve", 100000) }, null, 8642);
         state.Player.Hand.Clear();
         var owner = state.Player.Fighters[0];

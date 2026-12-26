@@ -222,7 +222,7 @@ namespace FightingAllstar.Core.Combat
 
         private static void ApplySharedDamageSettings(EffectOperationDefinition operation, EffectTargetScope target, DamageAttackDefinition animation)
         {
-            if (operation?.Kind != EffectKind.Damage || operation.DamageRecipe != null) return;
+            if (operation?.Kind != EffectKind.Damage || operation.DamageRecipe != null || operation.Target == EffectTargetScope.Self) return;
             operation.Target = target;
             if (animation != null) operation.Attack = animation.Clone();
         }

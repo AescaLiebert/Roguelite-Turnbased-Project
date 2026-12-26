@@ -1,19 +1,21 @@
 rules_version = '2';
 
 // ===============================================================
-// Assumed Data Model — Fighting Allstar (Phase F + Team META Tierlist)
+// Assumed Data Model — Fighting Allstar (Phase F + Team META Tierlist + Phase 1-2 Multiplayer)
 // ===============================================================
 //
 // Authority Architecture:
 //   All game mutations (profiles, economy, battles, runs, receipts, grants,
-//   desktop login sessions, META usage harvesting, ML-Agents AI evaluations,
-//   and published META tierlists) are performed EXCLUSIVELY by the trusted
-//   ASP.NET Core backend / CI pipeline using the Firebase Admin SDK (IAM
-//   bypasses Firestore Security Rules).
-//   Clients MUST NEVER write directly to ANY Firestore collection.
+//   desktop login sessions, PvP matchmaking queues & tickets, Live Mode
+//   Friendly Match rooms, per-recipient battle views, META usage harvesting,
+//   ML-Agents AI evaluations, and published META tierlists) are performed
+//   EXCLUSIVELY by the trusted stateless ASP.NET Core Cloud Run backend / CI
+//   pipeline using the Firebase Admin SDK (IAM bypasses Firestore Security Rules).
+//   Clients MUST NEVER write directly to ANY Firestore collection or subcollection.
 //   Private game state and PII are served strictly through authenticated
 //   backend HTTP APIs (/v1/bootstrap, /v1/profile, /v1/matches/{id}, etc.)
-//   with recipient-specific privacy projections.
+//   and least-privilege, `get`-only Firestore real-time listener projections
+//   (matchmaking_tickets/{uid}, friendly_rooms/{roomCode}, matches/{matchId}/views/{uid}).
 //
 // ---------------------------------------------------------------
 // Collection: meta_tierlists
@@ -85,11 +87,101 @@ rules_version = '2';
 //
 // ---------------------------------------------------------------
 // Collection: matches
-// Document ID: {matchId}
-// Subcollections: receipts, event batches, turn logs (all server-only)
-// Access Policy: Strictly server-only (`allow read, write: if false;`).
+// Document ID: {matchId} (e.g. pvp_<32-hex>, frd_<32-hex>; 4..96 chars, no '..')
+// Subcollections:
+//   - views/{uid}: Recipient-only read-only redacted BattleView projection (see below)
+//   - receipts, event_batches, turn_logs, and all other subcollections: Strictly server-only
+// Access Policy (matches/{matchId}): Strictly server-only (`allow read, write: if false;`).
 //   Contains both players' private hands, authoritative BattleState, RNG keys
 //   and counters, absolute turn deadlines, and full unredacted event logs.
+//
+// ---------------------------------------------------------------
+// Subcollection: matches/{matchId}/views
+// Document ID: {uid} (Firebase Auth UID of the match participant)
+// Access Policy:
+//   - Authenticated single-document `get` ONLY when `request.auth.uid == uid`,
+//     `matchId` passes `isValidMatchId(matchId)`, and (when present)
+//     `recipientSubjectId == request.auth.uid`.
+//   - `list`, `create`, `update`, `delete` DENIED (server-only via Admin SDK).
+//   - All nested subcollections beneath `views/{uid}` DENIED.
+//   - Contains ZERO PII and ZERO opponent private hand or RNG seed data.
+// Fields (FirestoreDocumentCodec.BuildViewDocument / redacted BattleView):
+//   - schemaVersion: int (required, 1)
+//   - matchId: string (required, matches parent {matchId})
+//   - recipientSubjectId: string (required, immutable, matches document {uid})
+//   - recipientSide: string (required, 'Player' | 'Opponent')
+//   - matchMode: string (required, 'PvP' | 'Friendly' | 'PvE')
+//   - stageScene: string (required, e.g. 'Battle' | 'BattleTeyvat')
+//   - revision: int (required, monotonic battle revision)
+//   - latestEventId: int (required, monotonic event cursor)
+//   - turnNumber: int (required, >= 1)
+//   - actingSide: string (required, 'Player' | 'Opponent')
+//   - phase: string (required, battle phase)
+//   - turnDeadlineUnixSeconds: int (required, server unix sec)
+//   - winner: string | null (optional, winning side)
+//   - isDraw: bool (required)
+//   - completionReason: string | null (optional, Normal | DrawTurnLimit | Surrender | TimeoutForfeit)
+//   - viewJson: string (required, serialized redacted BattleView)
+//   - updatedAtUnixSeconds: int (required, server clock timestamp)
+//
+// ---------------------------------------------------------------
+// Collection: matchmaking_queues
+// Document ID: {queueId} (e.g. pvp)
+// Access Policy: Strictly server-only (`allow read, write: if false;`).
+//   Transactional PvP matchmaking index holding queued players' validated real
+//   inventory loadouts and combat class ratings for atomic pairing.
+// Fields:
+//   - schemaVersion: int (required, 1)
+//   - entries: map<string, string> (uid -> serialized PvpQueuedTicketRecord)
+//   - updatedAtUnixSeconds: int (required, server clock timestamp)
+//
+// ---------------------------------------------------------------
+// Collection: matchmaking_tickets
+// Document ID: {uid} (Firebase Auth UID of the queued player)
+// Access Policy:
+//   - Authenticated single-document `get` ONLY when `request.auth.uid == uid`
+//     (and when present, `subjectId == request.auth.uid`).
+//   - `list`, `create`, `update`, `delete` DENIED (server-only via Admin SDK).
+//   - All subcollections beneath `matchmaking_tickets/{uid}` DENIED.
+//   - Contains ZERO PII (sanitized display names and match routing metadata only).
+// Fields (FirestoreDocumentCodec.BuildTicketDocument / MatchmakingTicketView):
+//   - schemaVersion: int (required, 1)
+//   - ticketId: string (required, e.g. pvp_<32-hex>)
+//   - subjectId: string (required, immutable, matches document {uid})
+//   - mode: string (required, 'PvP')
+//   - status: string (required, 'Searching' | 'Matched' | 'Cancelled' | 'Expired')
+//   - matchId: string | null (populated when status == 'Matched')
+//   - stageScene: string (required, allowed battle stage)
+//   - opponentSubjectId: string | null (populated when matched)
+//   - opponentDisplayName: string | null (sanitized <=32 char display name)
+//   - expiresAtUnixSeconds: int (required, heartbeat TTL unix sec)
+//   - updatedAtUnixSeconds: int (required, server clock timestamp)
+//   - ticketJson: string (required, serialized MatchmakingTicketView)
+//
+// ---------------------------------------------------------------
+// Collection: friendly_rooms
+// Document ID: {roomCode} (strictly 6 uppercase chars from ABCDEFGHJKLMNPQRSTUVWXYZ23456789)
+// Access Policy:
+//   - Authenticated single-document `get` ONLY when `roomCode` passes
+//     `isValidRoomCode(roomCode)`, document exists (`resource != null`),
+//     `memberUids` is a list of size 1..2, and `request.auth.uid in resource.data.memberUids`.
+//   - `list`, `create`, `update`, `delete` DENIED (server-only via Admin SDK).
+//   - All subcollections beneath `friendly_rooms/{roomCode}` DENIED.
+//   - Contains ZERO PII (sanitized display names, sandbox teams, ready flags, stage, match IDs).
+// Fields (FirestoreDocumentCodec.BuildFriendlyRoomDocument / FriendlyRoomView):
+//   - schemaVersion: int (required, 1)
+//   - roomCode: string (required, immutable, matches document {roomCode})
+//   - status: string (required, 'Open' | 'InBattle' | 'Closed')
+//   - stageScene: string (required, allowed battle stage)
+//   - hostSubjectId: string (required, immutable host UID)
+//   - guestSubjectId: string | null (optional guest UID)
+//   - memberUids: list<string> (required, 1..2 active member UIDs governing read access)
+//   - activeMatchId: string | null (populated while status == 'InBattle')
+//   - lastCompletedMatchId: string | null (last finished friendly match ID)
+//   - revision: int (required, monotonic room revision)
+//   - expiresAtUnixSeconds: int (required, room TTL unix sec)
+//   - updatedAtUnixSeconds: int (required, server clock timestamp)
+//   - roomViewJson: string (required, serialized FriendlyRoomView with live teams & ready state)
 //
 // ---------------------------------------------------------------
 // Collection: runs
@@ -136,6 +228,11 @@ service cloud.firestore {
              request.auth.uid.size() > 0;
     }
 
+    // Verify the caller is authenticated and owns the specified UID-keyed document.
+    function isOwner(uid) {
+      return isAuthenticated() && request.auth.uid == uid;
+    }
+
     // Domain validator for Team META Tierlist bucket document IDs.
     // Enforces exact TeamMetaKeyRules.BuildBucketKey format:
     //   meta:<seriesKey>:<phase>:<subPhase>:<mode>:<contentVersion>
@@ -149,6 +246,27 @@ service cloud.firestore {
              bucketKey.size() <= 128 &&
              !bucketKey.matches('.*\\.\\..*') &&
              bucketKey.matches('^meta:[a-z0-9][a-z0-9._-]{0,63}:[0-9]{1,2}:[0-9]{1,2}:(route|series-boss):[a-z0-9][a-z0-9._-]{0,31}$');
+    }
+
+    // Domain validator for Live Mode Friendly Match room codes.
+    // Enforces exact MultiplayerConstants.RoomCodeAlphabet (excludes ambiguous 0/O/1/I)
+    // and fixed 6-character length.
+    function isValidRoomCode(roomCode) {
+      return roomCode is string &&
+             roomCode.size() == 6 &&
+             roomCode.matches('^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{6}$');
+    }
+
+    // Domain validator for authoritative battle match IDs (e.g., pvp_<guid>, frd_<guid>).
+    // - Length bounded (4..96) to prevent oversized ID probing.
+    // - Rejects dot-dot segments as defense-in-depth against path traversal patterns.
+    // - Restricts to safe ASCII identifier characters starting with an alphanumeric char.
+    function isValidMatchId(matchId) {
+      return matchId is string &&
+             matchId.size() >= 4 &&
+             matchId.size() <= 96 &&
+             !matchId.matches('.*\\.\\..*') &&
+             matchId.matches('^[a-zA-Z0-9][a-zA-Z0-9._-]{3,95}$');
     }
 
     // ===============================================================
@@ -194,8 +312,10 @@ service cloud.firestore {
     // ===============================================================
     // Phase F Server-Authoritative Game State Collections
     // ===============================================================
-    // All collections below are strictly server-only via Firebase Admin SDK.
-    // Clients interact exclusively through authenticated backend HTTP endpoints.
+    // All collections below are strictly server-only via Firebase Admin SDK
+    // (except per-recipient redacted BattleView `get` listeners under
+    // matches/{matchId}/views/{uid}). Clients perform all mutations
+    // exclusively through authenticated backend HTTP endpoints.
 
     // Player profiles, wallet balances, owned roster, constellations, and entitlements.
     // Server-only enforcement: client reads use authenticated GET /v1/profile & /v1/bootstrap.
@@ -208,9 +328,29 @@ service cloud.firestore {
     }
 
     // Authoritative battle state, private hands, RNG keys/counters, and event batches.
+    // Parent match document and all internal subcollections remain strictly server-only;
+    // only per-recipient redacted BattleView projections under views/{uid} allow owner get.
     match /matches/{matchId} {
       allow read, write: if false;
 
+      // Per-recipient redacted BattleView listener documents written exclusively by the server.
+      match /views/{uid} {
+        allow get: if isOwner(uid) &&
+                      isValidMatchId(matchId) &&
+                      (resource == null ||
+                       !('recipientSubjectId' in resource.data) ||
+                       resource.data.recipientSubjectId == request.auth.uid);
+
+        allow list, create, update, delete: if false;
+
+        // Explicitly lock down any subcollections nested under a battle view document.
+        match /{nestedSubpath=**} {
+          allow read, write: if false;
+        }
+      }
+
+      // Explicitly lock down all other subcollections beneath a match document
+      // (e.g., receipts, event_batches, turn_logs).
       match /{subpath=**} {
         allow read, write: if false;
       }
@@ -246,6 +386,53 @@ service cloud.firestore {
     // Windows desktop browser OAuth login broker sessions and one-use redemption codes.
     match /desktop_sessions/{sessionId} {
       allow read, write: if false;
+
+      match /{subpath=**} {
+        allow read, write: if false;
+      }
+    }
+
+    // ===============================================================
+    // Phase 1-2 Multiplayer Matchmaking & Friendly Match Collections
+    // ===============================================================
+    // All writes are strictly server-only via Firebase Admin SDK.
+    // Clients receive real-time pushes via least-privilege `get`-only listeners.
+
+    // Server-only PvP matchmaking queue index (e.g., matchmaking_queues/pvp).
+    match /matchmaking_queues/{queueId} {
+      allow read, write: if false;
+
+      match /{subpath=**} {
+        allow read, write: if false;
+      }
+    }
+
+    // Per-user real-time matchmaking ticket listener (Searching / Matched / Cancelled / Expired).
+    match /matchmaking_tickets/{uid} {
+      allow get: if isOwner(uid) &&
+                    (resource == null ||
+                     !('subjectId' in resource.data) ||
+                     resource.data.subjectId == request.auth.uid);
+
+      allow list, create, update, delete: if false;
+
+      match /{subpath=**} {
+        allow read, write: if false;
+      }
+    }
+
+    // Live Mode Friendly Match lobby rooms readable only by active Host/Guest members.
+    match /friendly_rooms/{roomCode} {
+      allow get: if isAuthenticated() &&
+                    isValidRoomCode(roomCode) &&
+                    resource != null &&
+                    'memberUids' in resource.data &&
+                    resource.data.memberUids is list &&
+                    resource.data.memberUids.size() >= 1 &&
+                    resource.data.memberUids.size() <= 2 &&
+                    request.auth.uid in resource.data.memberUids;
+
+      allow list, create, update, delete: if false;
 
       match /{subpath=**} {
         allow read, write: if false;

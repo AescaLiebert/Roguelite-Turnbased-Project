@@ -17,7 +17,9 @@ internal static partial class BattlePlaybackChecks
 
     public static void Main(string[] args)
     {
+        if (args.Contains("--late-game-punishment")) { LateGamePunishmentChecks(); Console.WriteLine("PASS: " + _assertions + " late game punishment assertions."); return; }
         if (args.Contains("--stat-transfer")) { StatTransferChecks(); Console.WriteLine("PASS: " + _assertions + " stat transfer assertions."); return; }
+        if (args.Contains("--counter-improvements")) { CounterImprovementChecks(); ConditionalEffectAndCounterChecks(); Console.WriteLine("PASS: " + _assertions + " total counter improvement & conditional counter assertions."); return; }
         if (args.Contains("--final-damage-defeat")) { FinalDamageDefeatChecks(); Console.WriteLine("PASS: " + _assertions + " final-damage defeat assertions."); return; }
         if (args.Contains("--owner-defeat-statuses")) { OwnerDefeatStatusChecks(); Console.WriteLine("PASS: " + _assertions + " owner defeat status assertions."); return; }
         if (args.Contains("--card-rank-change"))
@@ -41,6 +43,7 @@ internal static partial class BattlePlaybackChecks
         if (args.Contains("--deck-feedback")) { DeckFeedbackQueueChecks(); Console.WriteLine("PASS: " + _assertions + " deck feedback assertions."); return; }
         if (args.Contains("--fizzle-bypass")) { FizzledGaugeAndCleanseBypassChecks(); Console.WriteLine("PASS: " + _assertions + " fizzle & cleanse bypass assertions."); return; }
         if (args.Contains("--elemental-ai")) { ElementalAiChecks(); ElementalAcceptanceChecks(); EnemyAiPlannerTacticalChecks(); Console.WriteLine("PASS: " + _assertions + " total G–H and existing tactical AI assertions."); return; }
+        if (args.Contains("--transformative-rules")) { TransformativeRuleSetChecks(); return; }
         if (args.Contains("--elemental")) { ElementalSliceChecks(); ElementalExpansionChecks(); GenshinKitChecks(); return; }
         if (args.Contains("--standard-dot")) { YuriUltShockTriggeringDamageChecks(); ElementalExpansionChecks(); Console.WriteLine("PASS: centralized DOT regression checks."); return; }
         if (args.Contains("--team-family")) { TeamFamilyRuleChecks(); Console.WriteLine("PASS: " + _assertions + " team family assertions."); return; }

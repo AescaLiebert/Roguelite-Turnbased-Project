@@ -136,7 +136,6 @@ namespace FightingAllstar.EditorTools
                 {
                     CharacterInventoryView.Show(_document.rootVisualElement);
                     var root = _document.rootVisualElement;
-                    root.Q<TextField>("inventory-search").value = _inventory.GetOwnedDefinitions().First(c => c.DefinitionId == "fighter.kyo94").FighterName;
                     Call(root.Q("character-inventory").userData, "Select", _inventory.GetOwnedDefinitions().First(c => c.DefinitionId == "fighter.kyo94"));
                     Call(root.Q("character-hub").userData, "SelectTab", name.Substring("CharacterHub".Length).ToLowerInvariant());
                     SettleHub(root);
@@ -203,6 +202,12 @@ namespace FightingAllstar.EditorTools
                 var size = Sizes[_index / Screens.Length]; var name = Screens[_index % Screens.Length];
                 Render(size, name);
                 var root = _document.rootVisualElement;
+                if (_hubOnly)
+                {
+                    CheckHub(root, size, name);
+                    RecordPreview(name, size, "inspector layout, navigation and return to inventory");
+                    return;
+                }
                 var header = root.Q("account-header");
                 Check(header != null && Math.Abs(header.worldBound.height - 84) < 1, "Header height changed across screens.");
                 Check(Math.Abs(header.worldBound.width - size.x) < 1 && Math.Abs(header.worldBound.y) < 1, "Header is not docked to the viewport.");
@@ -224,7 +229,6 @@ namespace FightingAllstar.EditorTools
                     if (_menuRefactor) CheckMenu(root, size);
                 }
                 if (name == "CharacterInventory") CheckInventory(root, size);
-                if (_hubOnly) CheckHub(root, size, name);
                 if (name == "DungeonEntry")
                 {
                     if (_menuRefactor) CheckDifficulty(root, size);
@@ -296,15 +300,20 @@ namespace FightingAllstar.EditorTools
                     Check(root.Q("loadout-play").worldBound.yMax <= size.y, "Enter battle is outside the viewport.");
                     if (_dungeonOnly) CheckDefeatedCollection(root, size);
                 }
-                Results.Add("PASS " + name + " " + size.x + "x" + size.y + ": viewport layout, shared live account header, character grid/scroll checks.");
-                _index++;
-                if (_index < Screens.Length * Sizes.Length) Build();
-                else
-                {
-                    File.WriteAllLines(Folder + "/Verification.txt", Results.Concat(new[] { "Isolated fixture. No account, formation, run or scene saved." })); Cleanup();
-                }
+                RecordPreview(name, size, "viewport layout, shared live account header, character grid/scroll checks");
             }
             catch (Exception ex) { Fail(ex); }
+        }
+
+        private static void RecordPreview(string name, Vector2Int size, string checks)
+        {
+            Results.Add("PASS " + name + " " + size.x + "x" + size.y + ": " + checks + ".");
+            _index++;
+            if (_index < Screens.Length * Sizes.Length) Build();
+            else
+            {
+                File.WriteAllLines(Folder + "/Verification.txt", Results.Concat(new[] { "Isolated fixture. No account, formation, run or scene saved." })); Cleanup();
+            }
         }
 
         private static void CheckMenu(VisualElement root, Vector2Int size)
@@ -315,7 +324,7 @@ namespace FightingAllstar.EditorTools
             Check(battle.resolvedStyle.backgroundColor.r > .7f && battle.resolvedStyle.backgroundColor.g < .2f,
                 "Shared primary button stylesheet failed to load.");
             Check(root.Q(className: "arena-background").resolvedStyle.backgroundImage.texture != null, "Main Menu background reference is missing.");
-            Check(root.Query<Button>("training").ToList().Count == 1 && root.Q<Button>("backpack") != null, "Practice and Backpack need separate bindings.");
+            Check(root.Query<Button>("codex").ToList().Count == 1 && root.Q<Button>("backpack") != null, "Codex and Backpack need separate bindings.");
             Check(root.Q<Label>("account-coins").text == "123,456" && root.Q("account-items-button") == null, "Coin channel is missing or old header Items remains.");
             Check(root.Q("account-header").resolvedStyle.backgroundColor.a < .5f, "Header is not translucent.");
             var catalog = CharacterObjectCatalogBuilder.Load(null);
@@ -429,7 +438,9 @@ namespace FightingAllstar.EditorTools
                 var flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
                 panel.GetType().GetMethod("Update", flags, null, Type.EmptyTypes, null)?.Invoke(panel, null);
                 panel.GetType().GetMethod("Update", flags, null, Type.EmptyTypes, null)?.Invoke(panel, null);
-                panel.GetType().GetMethod("Repaint", flags, null, new[] { typeof(Event) }, null)?.Invoke(panel, new object[] { new Event { type = EventType.Repaint } });
+                var repaint = panel.GetType().GetMethod("Repaint", flags, null, Type.EmptyTypes, null);
+                if (repaint != null) repaint.Invoke(panel, null);
+                else panel.GetType().GetMethod("Repaint", flags, null, new[] { typeof(Event) }, null)?.Invoke(panel, new object[] { new Event { type = EventType.Repaint } });
                 panel.GetType().GetMethod("Render", flags, null, Type.EmptyTypes, null)?.Invoke(panel, null);
                 if (!capture) return;
                 RenderTexture.active = _target; pixels = new Texture2D(size.x, size.y, TextureFormat.RGBA32, false);
@@ -511,23 +522,85 @@ namespace FightingAllstar.EditorTools
         private static void CheckHub(VisualElement root, Vector2Int size, string name)
         {
             var hub = root.Q("character-hub");
-            Check(hub.worldBound.y >= 84 && hub.worldBound.yMax <= size.y + 1, "Hub overlaps the header or viewport.");
+            var viewport = root.worldBound;
+            Check(hub.worldBound.height > 0 && viewport.Contains(hub.worldBound.center) &&
+                hub.worldBound.yMax <= viewport.yMax + 1, "Inspector outside viewport.");
             Check(root.Q("inventory-detail-icon") == null, "Inventory preview still exists.");
             var selected = name.Substring("CharacterHub".Length).ToLowerInvariant();
             foreach (var tab in new[] { "kit", "upgrade", "constellation", "artifacts" })
                 Check(root.Q("hub-page-" + tab).style.display == (tab == selected ? DisplayStyle.Flex : DisplayStyle.None), "Incorrect hub tab visibility.");
             Check(root.Q("hub-stats").childCount == 4 && root.Q("hub-kit-icons").childCount == 4, "Kit needs basic stats, three cards and passive icon.");
-            Check(root.Q("hub-level-materials").childCount == 1 && root.Q("hub-break-materials").childCount == 4, "Upgrade costs must show Coins and three matching materials.");
-            Check(!root.Q<Button>("hub-limit-break").enabledSelf, "Limit break enabled below the cap.");
-            var close = root.Q<Button>("hub-close").worldBound;
-            Check(close.height >= 44 && close.xMin >= 0 && close.xMax <= size.x && close.yMax <= size.y, "Hub back action is clipped.");
+            Check(hub.Q<Button>("hub-upgrade-action") != null && !string.IsNullOrWhiteSpace(hub.Q<Label>("hub-upgrade-coin-cost").text), "Missing upgrade action or cost.");
+            Check(hub.Q<Image>("hub-art").sprite != null && hub.Q("hub-position") == null, "Missing character or unexpected navigation label.");
+            foreach (var button in hub.Query<Button>(className: "hub-tab").ToList().Concat(new[] {hub.Q<Button>("hub-close"), hub.Q<Button>("hub-previous"), hub.Q<Button>("hub-next")}))
+            {
+                var bounds = button.worldBound;
+                Check(bounds.height >= 44 && bounds.xMin >= 0 && bounds.xMax <= viewport.xMax + 1 &&
+                      bounds.yMax <= viewport.yMax + 1, button.name + " clipped: " + bounds);
+                if (selected == "artifacts")
+                    foreach (var slot in hub.Query<Button>(className: "artifact-equipment-slot").ToList())
+                        Check(!bounds.Overlaps(slot.worldBound), button.name + " overlaps " + slot.name);
+            }
+            if (selected == "artifacts")
+            {
+                var slots = hub.Query<Button>(className: "artifact-equipment-slot").ToList();
+                Check(slots.Count == 6, "Artifact stage needs six slots.");
+                for (int i = 0; i < slots.Count; i++)
+                    for (int j = i + 1; j < slots.Count; j++)
+                        Check(!slots[i].worldBound.Overlaps(slots[j].worldBound), slots[i].name + " overlaps " + slots[j].name);
+            }
             var before = JsonUtility.ToJson(_inventory.Snapshot);
+            if (selected == "kit" && size.x == 1920) CheckHubMotion(root, hub, size);
+            var original = hub.Q<Image>("hub-art").sprite;
+            Call(hub.userData, "Step", 1);
+            Check(hub.Q("hub-page-" + selected).style.display == DisplayStyle.Flex, "Fighter switch changed the page.");
+            Call(hub.userData, "Step", -1);
+            Check(hub.Q<Image>("hub-art").sprite == original, "Previous fighter failed.");
             Call(hub.userData, "Close");
             Check(root.Q("character-inventory").style.display == DisplayStyle.Flex, "Back did not return to the grid.");
             Call(root.Q("character-inventory").userData, "Select", _inventory.GetOwnedDefinitions().First(c => c.DefinitionId == "fighter.kyo94"));
             Call(hub.userData, "SelectTab", selected); SettleHub(root);
             Check(JsonUtility.ToJson(_inventory.Snapshot) == before, "Inspection changed the account.");
         }
+        private static void CheckHubMotion(VisualElement root, VisualElement hub, Vector2Int size)
+        {
+            var binding = hub.userData;
+            var motion = binding.GetType().GetField("_motion", Private).GetValue(binding);
+            // Drive the real navigation callbacks at fixed points without starting a game.
+            Action<float> sample = null;
+            Set(motion, "_timeline", new Action<int, Action<float>>((_, frame) => sample = frame));
+            Call(binding, "Close");
+            sample(1);
+            Call(root.Q("character-inventory").userData, "Select", _inventory.GetOwnedDefinitions().First(c => c.DefinitionId == "fighter.kyo94"));
+            sample(.48f);
+            Render(size, "CharacterHubReveal");
+            var cutout = hub.Q<Image>("hub-cutout");
+            Check((cutout.image != null || cutout.sprite != null) && cutout.style.opacity.value > .95f &&
+                Vector2.Distance(cutout.worldBound.center, hub.worldBound.center) < 2, "Missing centered silhouette.");
+            sample(1);
+            var current = "kit";
+            foreach (var next in new[] { "upgrade", "constellation", "artifacts", "kit" })
+            {
+                Call(binding, "SelectTab", next);
+                sample(.19f);
+                Check(hub.Q("hub-page-" + current)[0].style.opacity.value < 1, current + " did not exit.");
+                sample(.45f);
+                var block = hub.Q("hub-page-" + next)[0];
+                Check(block.style.opacity.value > 0 && block.style.opacity.value < 1, next + " did not enter.");
+                sample(1);
+                Check(block.style.opacity.value == 1, next + " did not settle.");
+                current = next;
+            }
+            Call(binding, "SelectTab", "upgrade");
+            sample(.1f);
+            var interrupted = sample;
+            Call(binding, "SelectTab", "kit");
+            sample(1);
+            interrupted(1);
+            Check(hub.Q("hub-page-kit").style.display == DisplayStyle.Flex, "Interrupted tap restored an old page.");
+            Set(motion, "_timeline", null);
+        }
+
         private static void CheckInventory(VisualElement root, Vector2Int size)
         {
             var panel = root.Q("character-inventory");

@@ -1,0 +1,14 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:VisualElement name="codex-page" class="codex-page">
+        <ui:VisualElement name="codex-toolbar" class="codex-toolbar">
+            <ui:VisualElement class="codex-heading-copy">
+                <ui:Label text="FIGHTER CODEX" class="codex-title heavy" />
+                <ui:Label name="codex-summary" text="0 / 0 OWNED" class="codex-summary condensed" />
+            </ui:VisualElement>
+            <ui:Button name="codex-close" text="CLOSE  ×" class="action-button codex-close" />
+        </ui:VisualElement>
+        <ui:VisualElement name="codex-frame" class="codex-frame">
+            <ui:TabView name="codex-tab-view" class="codex-tab-view" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

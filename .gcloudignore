@@ -1,0 +1,19 @@
+# Restrict gcloud builds submit upload context to Shared/ and Server/ C# projects only.
+# Prevents uploading multi-GB Unity Assets/, Library/, Builds/, and Temp/ directories.
+*
+!Shared/
+!Shared/FightingAllstar.Contracts/
+!Shared/FightingAllstar.Contracts/**
+!Shared/FightingAllstar.Core/
+!Shared/FightingAllstar.Core/**
+!Server/
+!Server/FightingAllstar.Server.Application/
+!Server/FightingAllstar.Server.Application/**
+!Server/FightingAllstar.Server.Api/
+!Server/FightingAllstar.Server.Api/**
+
+**/bin/
+**/obj/
+**/Temp/
+**/*.user
+**/*.log

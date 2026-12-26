@@ -156,6 +156,7 @@ namespace FightingAllstar.Presentation.Navigation
             {
                 var details = _details;
                 var piece = _selected == null ? null : Inventory.FindArtifact(_selected);
+                details.EnableInClassList("artifact-empty-slot", piece == null);
                 var presentation = piece?.Clone(); if (presentation != null) presentation.EquippedCharacterId = string.Empty;
                 var key = CharacterId + ":" + (presentation == null ? "empty:" + _slot : JsonUtility.ToJson(presentation));
                 var rebuild = key != _inspectionKey;

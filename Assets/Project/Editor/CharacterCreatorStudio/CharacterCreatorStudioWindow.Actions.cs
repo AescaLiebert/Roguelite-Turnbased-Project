@@ -224,7 +224,9 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 {
                     BasisPointPercentControl(parent, "Damage dealt healed (%)", node.Command.ScalingCoefficientBp,
                         v => node.Command.ScalingCoefficientBp = v);
-                    Body(parent, "Recovery combines the configured damage-dealt share and the added source-stat term in one heal.", "studio-subtle");
+                    BasisPointPercentControl(parent, "Heal value multiplier (%)", op.Value.CoefficientBp,
+                        v => op.Value.CoefficientBp = v);
+                    Body(parent, "Recovery combines the configured damage-dealt share × heal value multiplier and the added source-stat term in one heal.", "studio-subtle");
                 }
                 else
                 {
@@ -235,6 +237,13 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 IntControl(parent, "Maximum healing", op.Value.MaximumAmount, v => op.Value.MaximumAmount = v);
                 EnumControl(parent, "Add source stat", op.Value.AdditiveSourceStat, v => op.Value.AdditiveSourceStat = (StatId)v);
                 BasisPointPercentControl(parent, "Added source stat (%)", op.Value.AdditiveSourceStatCoefficientBp, v => op.Value.AdditiveSourceStatCoefficientBp = v);
+                ToggleControl(parent, "Multiply by owner stat", op.Value.UseMultiplyByOwnerStat, v => op.Value.UseMultiplyByOwnerStat = v, true);
+                if (op.Value.UseMultiplyByOwnerStat)
+                {
+                    EnumControl(parent, "Multiplier stat", op.Value.MultiplyByOwnerStat, v => op.Value.MultiplyByOwnerStat = (StatId)v);
+                    BasisPointPercentControl(parent, "Multiplier base (%)", op.Value.MultiplyByOwnerStatBaseBp, v => op.Value.MultiplyByOwnerStatBaseBp = v);
+                    Body(parent, "Multiplies the resolved heal by (base% + owner's stat%).", "studio-subtle");
+                }
             }
             else if (op.Kind == CardEffectOperationKind.ApplyStatus) DrawStatusApplication(parent, op.Status);
             else if (op.Kind == CardEffectOperationKind.Summon)
@@ -272,6 +281,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 if (damage.Scaling == StatScaling.SpecificStat) EnumControl(parent, "Specific stat", damage.ScalingStat, v => damage.ScalingStat = (StatId)v);
                 IntControl(parent, "Damage coefficient (bp)", damage.CoefficientBp, v => damage.CoefficientBp = v);
                 if (!eventDamage) IntControl(parent, "Fixed damage", damage.FixedAmount, v => damage.FixedAmount = v);
+                IntControl(parent, "Chance (basis points)", damage.ProcChanceBp, v => damage.ProcChanceBp = v);
                 ToggleControl(parent, "Cannot crit", damage.CannotCrit, v => damage.CannotCrit = v);
                 ToggleControl(parent, "Cannot block", damage.CannotBlock, v => damage.CannotBlock = v);
                 ToggleControl(parent, "Delayed after-action follow-up", damage.AfterActionFollowUp, v => damage.AfterActionFollowUp = v);
@@ -374,9 +384,8 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             IntControl(parent, "True damage bonus (bp)", p.TrueDamageBonusBp, v => p.TrueDamageBonusBp = v);
             ToggleControl(parent, "Bypass defense", p.BypassDefense, v => p.BypassDefense = v);
             ToggleControl(parent, "Bypass resistance", p.BypassResistance, v => p.BypassResistance = v);
-            ToggleControl(parent, "Bypass generic reduction", p.BypassGenericReduction, v => p.BypassGenericReduction = v);
-            ToggleControl(parent, "Bypass actual final damage reduction", p.BypassFinalReduction, v => p.BypassFinalReduction = v);
-            ToggleControl(parent, "Bypass damage reduction", p.BypassFlatReduction, v => p.BypassFlatReduction = v);
+            ToggleControl(parent, "Bypass normal damage reduction", p.BypassGenericReduction, v => p.BypassGenericReduction = v);
+            ToggleControl(parent, "Bypass final damage reduction", p.BypassFinalReduction, v => p.BypassFinalReduction = v);
             ToggleControl(parent, "Bypass shield", p.BypassShield, v => p.BypassShield = v);
             ToggleControl(parent, "Bypass bypassable cap", p.BypassDamageCap, v => p.BypassDamageCap = v);
             ToggleControl(parent, "Bypass bypassable fatal save", p.BypassFatalSave, v => p.BypassFatalSave = v);

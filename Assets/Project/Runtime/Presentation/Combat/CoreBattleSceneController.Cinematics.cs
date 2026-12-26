@@ -14,6 +14,7 @@ namespace FightingAllstar.Presentation.Combat
         private bool _damageTotalActionOpen;
         private float _damageTotalLastImpact;
         private VisualElement _ultimateOverlay;
+        private LateGameWarningView _lateGameWarningOverlay;
         private bool _ultimateHudHidden;
 
         private static bool HasQueuedExecution(IReadOnlyList<BattleEvent> events, int index)
@@ -43,7 +44,7 @@ namespace FightingAllstar.Presentation.Combat
             if (_tray != null) _tray.style.opacity = cinematic ? 0 : 1;
             if (_topRightControls != null) _topRightControls.style.opacity = cinematic ? 0 : 1;
             var root = battleDocument?.rootVisualElement;
-            foreach (var name in new[] { "enemy-deck-field", "enemy-plan-field", "phase-container", "ultimate-ready-sidebar" })
+            foreach (var name in new[] { "enemy-deck-field", "enemy-plan-field", "phase-container" })
             {
                 var element = root?.Q<VisualElement>(name);
                 if (element != null) element.style.opacity = cinematic ? 0 : 1;
@@ -119,12 +120,58 @@ namespace FightingAllstar.Presentation.Combat
             }
         }
 
+        private IEnumerator PresentLateGameWarning(BattleEvent item)
+        {
+            // Only show the flashy warning on Turn 10 start; later turns deal damage silently.
+            if (item == null || item.Amount > 0) yield break;
+            RefreshLateGameHud();
+            var round = item.HitIndex > 0
+                ? item.HitIndex
+                : LateGamePunishmentRules.GetRoundNumber((_displayState ?? _snapshot)?.CompletedTurnCount ?? 0);
+
+            _stage?.PlayLateGameWarningCue(true);
+            Coroutine cameraPulse = null;
+            if (_stage != null)
+                cameraPulse = _stage.StartCoroutine(_stage.PlayLateGameWarningCameraPulse(true));
+
+            if (_effectsLayer == null)
+            {
+                if (cameraPulse != null) yield return cameraPulse;
+                yield break;
+            }
+
+            _lateGameWarningOverlay?.RemoveFromHierarchy();
+            var overlay = new LateGameWarningView(round, 0, isEscalation: false);
+            _lateGameWarningOverlay = overlay;
+            _effectsLayer.Add(overlay);
+            overlay.BringToFront();
+
+            try
+            {
+                yield return BattleStagePresenter.Tween(overlay.Duration, t =>
+                {
+                    var width = Mathf.Max(1f, _effectsLayer.resolvedStyle.width);
+                    var height = Mathf.Max(1f, _effectsLayer.resolvedStyle.height);
+                    overlay.Apply(t * overlay.Duration, width, height);
+                }, smooth: false);
+            }
+            finally
+            {
+                overlay.RemoveFromHierarchy();
+                if (_lateGameWarningOverlay == overlay) _lateGameWarningOverlay = null;
+            }
+
+            if (cameraPulse != null) yield return cameraPulse;
+        }
+
         private void ClearCinematicHud()
         {
             ResetDamageTotal();
             ClearKoVisualElements();
             _ultimateOverlay?.RemoveFromHierarchy();
             _ultimateOverlay = null;
+            _lateGameWarningOverlay?.RemoveFromHierarchy();
+            _lateGameWarningOverlay = null;
             if (_executionOverlay != null) _executionOverlay.style.visibility = StyleKeyword.Null;
             SetUltimateHud(false);
         }

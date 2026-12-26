@@ -19,20 +19,19 @@ MonoBehaviour:
   - Wording:
       rid: -2
     level: 0
-    description: Inflict Power Strike damage equal to 450% of the hero's Attack on
-      all enemies.
+    description: Inflict Power Strike damage equal to 450% of the hero's Attack on all enemies.
     skillType: 0
     runtimeEffect:
       DamageProfile:
         Id: 
         ExplicitTrueDamage: 0
         GuaranteedCritical: 0
+        CannotBlock: 0
         TrueDamageBonusBp: 2000
         BypassDefense: 0
         BypassResistance: 0
         BypassGenericReduction: 0
         BypassFinalReduction: 0
-        BypassFlatReduction: 0
         BypassShield: 0
         BypassConstruct: 0
         BypassDamageCap: 0
@@ -60,9 +59,11 @@ MonoBehaviour:
         Timing: 0
         RatioBp: 0
         IncludeAdditionalDamage: 0
+        Conditions: []
       Id: 
       Kind: 0
       Family: 0
+      DotType: 0
       Scaling: 0
       ScalingStat: 0
       Magnitude: 0
@@ -78,13 +79,13 @@ MonoBehaviour:
         PhysicalDamageReceivedBp: 0
         PhysicalDamageDealtBp: 0
         CardDisableImmunityMask: 0
-        SourceOnlyDamageReductionBp: 0
         SkipApplyingTurnEnd: 0
         NaturalExpiryAttack:
           Spread:
             Timing: 0
             RatioBp: 0
             IncludeAdditionalDamage: 0
+            Conditions: []
           Attack:
             HitCount: 1
             Range: 0
@@ -104,6 +105,7 @@ MonoBehaviour:
             Timing: 0
             RatioBp: 0
             IncludeAdditionalDamage: 0
+            Conditions: []
           Attack:
             HitCount: 1
             Range: 0
@@ -143,6 +145,7 @@ MonoBehaviour:
         PeriodicDamage:
           Element: 0
           Family: 3
+          DotType: 0
           Timing: 2
           Scaling: 1
           CoefficientBp: 10000
@@ -161,6 +164,10 @@ MonoBehaviour:
         StanceChildren: []
         RecoverDamageTakenBp: 0
         CounterEnabled: 0
+        CounterTriggersOnAllyAttacked: 0
+        AllyDamageRedirectReductionBp: 0
+        OwnerRedirectedDamageBp: 0
+        DisableBlock: 0
         CounterCategory: 0
         CounterTarget: 1
         CounterConditions: []
@@ -169,6 +176,7 @@ MonoBehaviour:
             Timing: 0
             RatioBp: 0
             IncludeAdditionalDamage: 0
+            Conditions: []
           Attack:
             HitCount: 1
             Range: 0
@@ -177,6 +185,7 @@ MonoBehaviour:
           Kind: 0
           Target: 1
           Family: 0
+          DotType: 0
           Scaling: 0
           CoefficientBp: 10000
           Magnitude: 0
@@ -192,14 +201,19 @@ MonoBehaviour:
           StatusStackCount: 1
           StatusPotencyBp: 0
           PowerGaugeAmount: 0
+          CounterAnimation:
+            Style: 0
+            TriggerName: Counter
+            StepIn: 1
           Sequence: []
         SurviveLethalCharges: 0
         IgnoreCritResistanceBp: 0
         IgnoreCritDefenseBp: 0
         ImmuneStatusTags: []
+        ImmuneReactions: 
       StatTransfer:
         CoefficientBp: 5000
-        Stats: 0000000001000000
+        Stats: 0000000001000000i
         SourceStatus:
           DamageInfusionElement: 0
           StructuralEntityMarker: 0
@@ -208,13 +222,13 @@ MonoBehaviour:
           PhysicalDamageReceivedBp: 0
           PhysicalDamageDealtBp: 0
           CardDisableImmunityMask: 0
-          SourceOnlyDamageReductionBp: 0
           SkipApplyingTurnEnd: 0
           NaturalExpiryAttack:
             Spread:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -234,6 +248,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -273,6 +288,7 @@ MonoBehaviour:
           PeriodicDamage:
             Element: 0
             Family: 3
+            DotType: 0
             Timing: 2
             Scaling: 1
             CoefficientBp: 10000
@@ -291,6 +307,10 @@ MonoBehaviour:
           StanceChildren: []
           RecoverDamageTakenBp: 0
           CounterEnabled: 0
+          CounterTriggersOnAllyAttacked: 0
+          AllyDamageRedirectReductionBp: 0
+          OwnerRedirectedDamageBp: 0
+          DisableBlock: 0
           CounterCategory: 0
           CounterTarget: 1
           CounterConditions: []
@@ -299,6 +319,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -307,6 +328,7 @@ MonoBehaviour:
             Kind: 0
             Target: 1
             Family: 0
+            DotType: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -322,11 +344,16 @@ MonoBehaviour:
             StatusStackCount: 1
             StatusPotencyBp: 0
             PowerGaugeAmount: 0
+            CounterAnimation:
+              Style: 0
+              TriggerName: Counter
+              StepIn: 1
             Sequence: []
           SurviveLethalCharges: 0
           IgnoreCritResistanceBp: 0
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
+          ImmuneReactions: 
         TargetStatus:
           DamageInfusionElement: 0
           StructuralEntityMarker: 0
@@ -335,13 +362,13 @@ MonoBehaviour:
           PhysicalDamageReceivedBp: 0
           PhysicalDamageDealtBp: 0
           CardDisableImmunityMask: 0
-          SourceOnlyDamageReductionBp: 0
           SkipApplyingTurnEnd: 0
           NaturalExpiryAttack:
             Spread:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -361,6 +388,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -400,6 +428,7 @@ MonoBehaviour:
           PeriodicDamage:
             Element: 0
             Family: 3
+            DotType: 0
             Timing: 2
             Scaling: 1
             CoefficientBp: 10000
@@ -418,6 +447,10 @@ MonoBehaviour:
           StanceChildren: []
           RecoverDamageTakenBp: 0
           CounterEnabled: 0
+          CounterTriggersOnAllyAttacked: 0
+          AllyDamageRedirectReductionBp: 0
+          OwnerRedirectedDamageBp: 0
+          DisableBlock: 0
           CounterCategory: 0
           CounterTarget: 1
           CounterConditions: []
@@ -426,6 +459,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -434,6 +468,7 @@ MonoBehaviour:
             Kind: 0
             Target: 1
             Family: 0
+            DotType: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -449,11 +484,16 @@ MonoBehaviour:
             StatusStackCount: 1
             StatusPotencyBp: 0
             PowerGaugeAmount: 0
+            CounterAnimation:
+              Style: 0
+              TriggerName: Counter
+              StepIn: 1
             Sequence: []
           SurviveLethalCharges: 0
           IgnoreCritResistanceBp: 0
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
+          ImmuneReactions: 
       StatusDurationOverride: 0
       StatusStackCount: 1
       StatusPotencyBp: 0
@@ -466,10 +506,14 @@ MonoBehaviour:
         CoefficientBp: 10000
         AdditiveSourceStat: 1
         AdditiveSourceStatCoefficientBp: 0
+        UseMultiplyByOwnerStat: 0
+        MultiplyByOwnerStat: 20
+        MultiplyByOwnerStatBaseBp: 10000
         MaximumAmount: 2147483647
       HealScalingStat: 0
       HealCoefficientBp: 0
       PowerGaugeAmount: 0
+      DrainGaugePerRankReduced: 0
       Target: 1
       TargetingRules: []
       AttributeAdvantageDamageBonusBp: 0
@@ -478,20 +522,19 @@ MonoBehaviour:
   - Wording:
       rid: -2
     level: 1
-    description: Inflict Power Strike damage equal to 500% of the hero's Attack on
-      all enemies.
+    description: Inflict Power Strike damage equal to 500% of the hero's Attack on all enemies.
     skillType: 0
     runtimeEffect:
       DamageProfile:
         Id: 
         ExplicitTrueDamage: 0
         GuaranteedCritical: 0
+        CannotBlock: 0
         TrueDamageBonusBp: 2000
         BypassDefense: 0
         BypassResistance: 0
         BypassGenericReduction: 0
         BypassFinalReduction: 0
-        BypassFlatReduction: 0
         BypassShield: 0
         BypassConstruct: 0
         BypassDamageCap: 0
@@ -519,9 +562,11 @@ MonoBehaviour:
         Timing: 0
         RatioBp: 0
         IncludeAdditionalDamage: 0
+        Conditions: []
       Id: 
       Kind: 0
       Family: 0
+      DotType: 0
       Scaling: 0
       ScalingStat: 0
       Magnitude: 0
@@ -537,13 +582,13 @@ MonoBehaviour:
         PhysicalDamageReceivedBp: 0
         PhysicalDamageDealtBp: 0
         CardDisableImmunityMask: 0
-        SourceOnlyDamageReductionBp: 0
         SkipApplyingTurnEnd: 0
         NaturalExpiryAttack:
           Spread:
             Timing: 0
             RatioBp: 0
             IncludeAdditionalDamage: 0
+            Conditions: []
           Attack:
             HitCount: 1
             Range: 0
@@ -563,6 +608,7 @@ MonoBehaviour:
             Timing: 0
             RatioBp: 0
             IncludeAdditionalDamage: 0
+            Conditions: []
           Attack:
             HitCount: 1
             Range: 0
@@ -602,6 +648,7 @@ MonoBehaviour:
         PeriodicDamage:
           Element: 0
           Family: 3
+          DotType: 0
           Timing: 2
           Scaling: 1
           CoefficientBp: 10000
@@ -620,6 +667,10 @@ MonoBehaviour:
         StanceChildren: []
         RecoverDamageTakenBp: 0
         CounterEnabled: 0
+        CounterTriggersOnAllyAttacked: 0
+        AllyDamageRedirectReductionBp: 0
+        OwnerRedirectedDamageBp: 0
+        DisableBlock: 0
         CounterCategory: 0
         CounterTarget: 1
         CounterConditions: []
@@ -628,6 +679,7 @@ MonoBehaviour:
             Timing: 0
             RatioBp: 0
             IncludeAdditionalDamage: 0
+            Conditions: []
           Attack:
             HitCount: 1
             Range: 0
@@ -636,6 +688,7 @@ MonoBehaviour:
           Kind: 0
           Target: 1
           Family: 0
+          DotType: 0
           Scaling: 0
           CoefficientBp: 10000
           Magnitude: 0
@@ -651,14 +704,19 @@ MonoBehaviour:
           StatusStackCount: 1
           StatusPotencyBp: 0
           PowerGaugeAmount: 0
+          CounterAnimation:
+            Style: 0
+            TriggerName: Counter
+            StepIn: 1
           Sequence: []
         SurviveLethalCharges: 0
         IgnoreCritResistanceBp: 0
         IgnoreCritDefenseBp: 0
         ImmuneStatusTags: []
+        ImmuneReactions: 
       StatTransfer:
         CoefficientBp: 5000
-        Stats: 0000000001000000
+        Stats: 0000000001000000i
         SourceStatus:
           DamageInfusionElement: 0
           StructuralEntityMarker: 0
@@ -667,13 +725,13 @@ MonoBehaviour:
           PhysicalDamageReceivedBp: 0
           PhysicalDamageDealtBp: 0
           CardDisableImmunityMask: 0
-          SourceOnlyDamageReductionBp: 0
           SkipApplyingTurnEnd: 0
           NaturalExpiryAttack:
             Spread:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -693,6 +751,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -732,6 +791,7 @@ MonoBehaviour:
           PeriodicDamage:
             Element: 0
             Family: 3
+            DotType: 0
             Timing: 2
             Scaling: 1
             CoefficientBp: 10000
@@ -750,6 +810,10 @@ MonoBehaviour:
           StanceChildren: []
           RecoverDamageTakenBp: 0
           CounterEnabled: 0
+          CounterTriggersOnAllyAttacked: 0
+          AllyDamageRedirectReductionBp: 0
+          OwnerRedirectedDamageBp: 0
+          DisableBlock: 0
           CounterCategory: 0
           CounterTarget: 1
           CounterConditions: []
@@ -758,6 +822,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -766,6 +831,7 @@ MonoBehaviour:
             Kind: 0
             Target: 1
             Family: 0
+            DotType: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -781,11 +847,16 @@ MonoBehaviour:
             StatusStackCount: 1
             StatusPotencyBp: 0
             PowerGaugeAmount: 0
+            CounterAnimation:
+              Style: 0
+              TriggerName: Counter
+              StepIn: 1
             Sequence: []
           SurviveLethalCharges: 0
           IgnoreCritResistanceBp: 0
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
+          ImmuneReactions: 
         TargetStatus:
           DamageInfusionElement: 0
           StructuralEntityMarker: 0
@@ -794,13 +865,13 @@ MonoBehaviour:
           PhysicalDamageReceivedBp: 0
           PhysicalDamageDealtBp: 0
           CardDisableImmunityMask: 0
-          SourceOnlyDamageReductionBp: 0
           SkipApplyingTurnEnd: 0
           NaturalExpiryAttack:
             Spread:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -820,6 +891,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -859,6 +931,7 @@ MonoBehaviour:
           PeriodicDamage:
             Element: 0
             Family: 3
+            DotType: 0
             Timing: 2
             Scaling: 1
             CoefficientBp: 10000
@@ -877,6 +950,10 @@ MonoBehaviour:
           StanceChildren: []
           RecoverDamageTakenBp: 0
           CounterEnabled: 0
+          CounterTriggersOnAllyAttacked: 0
+          AllyDamageRedirectReductionBp: 0
+          OwnerRedirectedDamageBp: 0
+          DisableBlock: 0
           CounterCategory: 0
           CounterTarget: 1
           CounterConditions: []
@@ -885,6 +962,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -893,6 +971,7 @@ MonoBehaviour:
             Kind: 0
             Target: 1
             Family: 0
+            DotType: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -908,11 +987,16 @@ MonoBehaviour:
             StatusStackCount: 1
             StatusPotencyBp: 0
             PowerGaugeAmount: 0
+            CounterAnimation:
+              Style: 0
+              TriggerName: Counter
+              StepIn: 1
             Sequence: []
           SurviveLethalCharges: 0
           IgnoreCritResistanceBp: 0
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
+          ImmuneReactions: 
       StatusDurationOverride: 0
       StatusStackCount: 1
       StatusPotencyBp: 0
@@ -925,10 +1009,14 @@ MonoBehaviour:
         CoefficientBp: 10000
         AdditiveSourceStat: 1
         AdditiveSourceStatCoefficientBp: 0
+        UseMultiplyByOwnerStat: 0
+        MultiplyByOwnerStat: 20
+        MultiplyByOwnerStatBaseBp: 10000
         MaximumAmount: 2147483647
       HealScalingStat: 0
       HealCoefficientBp: 0
       PowerGaugeAmount: 0
+      DrainGaugePerRankReduced: 0
       Target: 1
       TargetingRules: []
       AttributeAdvantageDamageBonusBp: 0
@@ -937,20 +1025,19 @@ MonoBehaviour:
   - Wording:
       rid: -2
     level: 2
-    description: Inflict Power Strike damage equal to 550% of the hero's Attack on
-      all enemies.
+    description: Inflict Power Strike damage equal to 550% of the hero's Attack on all enemies.
     skillType: 0
     runtimeEffect:
       DamageProfile:
         Id: 
         ExplicitTrueDamage: 0
         GuaranteedCritical: 0
+        CannotBlock: 0
         TrueDamageBonusBp: 2000
         BypassDefense: 0
         BypassResistance: 0
         BypassGenericReduction: 0
         BypassFinalReduction: 0
-        BypassFlatReduction: 0
         BypassShield: 0
         BypassConstruct: 0
         BypassDamageCap: 0
@@ -978,9 +1065,11 @@ MonoBehaviour:
         Timing: 0
         RatioBp: 0
         IncludeAdditionalDamage: 0
+        Conditions: []
       Id: 
       Kind: 0
       Family: 0
+      DotType: 0
       Scaling: 0
       ScalingStat: 0
       Magnitude: 0
@@ -996,13 +1085,13 @@ MonoBehaviour:
         PhysicalDamageReceivedBp: 0
         PhysicalDamageDealtBp: 0
         CardDisableImmunityMask: 0
-        SourceOnlyDamageReductionBp: 0
         SkipApplyingTurnEnd: 0
         NaturalExpiryAttack:
           Spread:
             Timing: 0
             RatioBp: 0
             IncludeAdditionalDamage: 0
+            Conditions: []
           Attack:
             HitCount: 1
             Range: 0
@@ -1022,6 +1111,7 @@ MonoBehaviour:
             Timing: 0
             RatioBp: 0
             IncludeAdditionalDamage: 0
+            Conditions: []
           Attack:
             HitCount: 1
             Range: 0
@@ -1061,6 +1151,7 @@ MonoBehaviour:
         PeriodicDamage:
           Element: 0
           Family: 3
+          DotType: 0
           Timing: 2
           Scaling: 1
           CoefficientBp: 10000
@@ -1079,6 +1170,10 @@ MonoBehaviour:
         StanceChildren: []
         RecoverDamageTakenBp: 0
         CounterEnabled: 0
+        CounterTriggersOnAllyAttacked: 0
+        AllyDamageRedirectReductionBp: 0
+        OwnerRedirectedDamageBp: 0
+        DisableBlock: 0
         CounterCategory: 0
         CounterTarget: 1
         CounterConditions: []
@@ -1087,6 +1182,7 @@ MonoBehaviour:
             Timing: 0
             RatioBp: 0
             IncludeAdditionalDamage: 0
+            Conditions: []
           Attack:
             HitCount: 1
             Range: 0
@@ -1095,6 +1191,7 @@ MonoBehaviour:
           Kind: 0
           Target: 1
           Family: 0
+          DotType: 0
           Scaling: 0
           CoefficientBp: 10000
           Magnitude: 0
@@ -1110,14 +1207,19 @@ MonoBehaviour:
           StatusStackCount: 1
           StatusPotencyBp: 0
           PowerGaugeAmount: 0
+          CounterAnimation:
+            Style: 0
+            TriggerName: Counter
+            StepIn: 1
           Sequence: []
         SurviveLethalCharges: 0
         IgnoreCritResistanceBp: 0
         IgnoreCritDefenseBp: 0
         ImmuneStatusTags: []
+        ImmuneReactions: 
       StatTransfer:
         CoefficientBp: 5000
-        Stats: 0000000001000000
+        Stats: 0000000001000000i
         SourceStatus:
           DamageInfusionElement: 0
           StructuralEntityMarker: 0
@@ -1126,13 +1228,13 @@ MonoBehaviour:
           PhysicalDamageReceivedBp: 0
           PhysicalDamageDealtBp: 0
           CardDisableImmunityMask: 0
-          SourceOnlyDamageReductionBp: 0
           SkipApplyingTurnEnd: 0
           NaturalExpiryAttack:
             Spread:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -1152,6 +1254,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -1191,6 +1294,7 @@ MonoBehaviour:
           PeriodicDamage:
             Element: 0
             Family: 3
+            DotType: 0
             Timing: 2
             Scaling: 1
             CoefficientBp: 10000
@@ -1209,6 +1313,10 @@ MonoBehaviour:
           StanceChildren: []
           RecoverDamageTakenBp: 0
           CounterEnabled: 0
+          CounterTriggersOnAllyAttacked: 0
+          AllyDamageRedirectReductionBp: 0
+          OwnerRedirectedDamageBp: 0
+          DisableBlock: 0
           CounterCategory: 0
           CounterTarget: 1
           CounterConditions: []
@@ -1217,6 +1325,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -1225,6 +1334,7 @@ MonoBehaviour:
             Kind: 0
             Target: 1
             Family: 0
+            DotType: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -1240,11 +1350,16 @@ MonoBehaviour:
             StatusStackCount: 1
             StatusPotencyBp: 0
             PowerGaugeAmount: 0
+            CounterAnimation:
+              Style: 0
+              TriggerName: Counter
+              StepIn: 1
             Sequence: []
           SurviveLethalCharges: 0
           IgnoreCritResistanceBp: 0
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
+          ImmuneReactions: 
         TargetStatus:
           DamageInfusionElement: 0
           StructuralEntityMarker: 0
@@ -1253,13 +1368,13 @@ MonoBehaviour:
           PhysicalDamageReceivedBp: 0
           PhysicalDamageDealtBp: 0
           CardDisableImmunityMask: 0
-          SourceOnlyDamageReductionBp: 0
           SkipApplyingTurnEnd: 0
           NaturalExpiryAttack:
             Spread:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -1279,6 +1394,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -1318,6 +1434,7 @@ MonoBehaviour:
           PeriodicDamage:
             Element: 0
             Family: 3
+            DotType: 0
             Timing: 2
             Scaling: 1
             CoefficientBp: 10000
@@ -1336,6 +1453,10 @@ MonoBehaviour:
           StanceChildren: []
           RecoverDamageTakenBp: 0
           CounterEnabled: 0
+          CounterTriggersOnAllyAttacked: 0
+          AllyDamageRedirectReductionBp: 0
+          OwnerRedirectedDamageBp: 0
+          DisableBlock: 0
           CounterCategory: 0
           CounterTarget: 1
           CounterConditions: []
@@ -1344,6 +1465,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -1352,6 +1474,7 @@ MonoBehaviour:
             Kind: 0
             Target: 1
             Family: 0
+            DotType: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -1367,11 +1490,16 @@ MonoBehaviour:
             StatusStackCount: 1
             StatusPotencyBp: 0
             PowerGaugeAmount: 0
+            CounterAnimation:
+              Style: 0
+              TriggerName: Counter
+              StepIn: 1
             Sequence: []
           SurviveLethalCharges: 0
           IgnoreCritResistanceBp: 0
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
+          ImmuneReactions: 
       StatusDurationOverride: 0
       StatusStackCount: 1
       StatusPotencyBp: 0
@@ -1384,10 +1512,14 @@ MonoBehaviour:
         CoefficientBp: 10000
         AdditiveSourceStat: 1
         AdditiveSourceStatCoefficientBp: 0
+        UseMultiplyByOwnerStat: 0
+        MultiplyByOwnerStat: 20
+        MultiplyByOwnerStatBaseBp: 10000
         MaximumAmount: 2147483647
       HealScalingStat: 0
       HealCoefficientBp: 0
       PowerGaugeAmount: 0
+      DrainGaugePerRankReduced: 0
       Target: 1
       TargetingRules: []
       AttributeAdvantageDamageBonusBp: 0
@@ -1396,20 +1528,19 @@ MonoBehaviour:
   - Wording:
       rid: -2
     level: 3
-    description: Inflict Power Strike damage equal to 600% of the hero's Attack on
-      all enemies.
+    description: Inflict Power Strike damage equal to 600% of the hero's Attack on all enemies.
     skillType: 0
     runtimeEffect:
       DamageProfile:
         Id: 
         ExplicitTrueDamage: 0
         GuaranteedCritical: 0
+        CannotBlock: 0
         TrueDamageBonusBp: 2000
         BypassDefense: 0
         BypassResistance: 0
         BypassGenericReduction: 0
         BypassFinalReduction: 0
-        BypassFlatReduction: 0
         BypassShield: 0
         BypassConstruct: 0
         BypassDamageCap: 0
@@ -1437,9 +1568,11 @@ MonoBehaviour:
         Timing: 0
         RatioBp: 0
         IncludeAdditionalDamage: 0
+        Conditions: []
       Id: 
       Kind: 0
       Family: 0
+      DotType: 0
       Scaling: 0
       ScalingStat: 0
       Magnitude: 0
@@ -1455,13 +1588,13 @@ MonoBehaviour:
         PhysicalDamageReceivedBp: 0
         PhysicalDamageDealtBp: 0
         CardDisableImmunityMask: 0
-        SourceOnlyDamageReductionBp: 0
         SkipApplyingTurnEnd: 0
         NaturalExpiryAttack:
           Spread:
             Timing: 0
             RatioBp: 0
             IncludeAdditionalDamage: 0
+            Conditions: []
           Attack:
             HitCount: 1
             Range: 0
@@ -1481,6 +1614,7 @@ MonoBehaviour:
             Timing: 0
             RatioBp: 0
             IncludeAdditionalDamage: 0
+            Conditions: []
           Attack:
             HitCount: 1
             Range: 0
@@ -1520,6 +1654,7 @@ MonoBehaviour:
         PeriodicDamage:
           Element: 0
           Family: 3
+          DotType: 0
           Timing: 2
           Scaling: 1
           CoefficientBp: 10000
@@ -1538,6 +1673,10 @@ MonoBehaviour:
         StanceChildren: []
         RecoverDamageTakenBp: 0
         CounterEnabled: 0
+        CounterTriggersOnAllyAttacked: 0
+        AllyDamageRedirectReductionBp: 0
+        OwnerRedirectedDamageBp: 0
+        DisableBlock: 0
         CounterCategory: 0
         CounterTarget: 1
         CounterConditions: []
@@ -1546,6 +1685,7 @@ MonoBehaviour:
             Timing: 0
             RatioBp: 0
             IncludeAdditionalDamage: 0
+            Conditions: []
           Attack:
             HitCount: 1
             Range: 0
@@ -1554,6 +1694,7 @@ MonoBehaviour:
           Kind: 0
           Target: 1
           Family: 0
+          DotType: 0
           Scaling: 0
           CoefficientBp: 10000
           Magnitude: 0
@@ -1569,14 +1710,19 @@ MonoBehaviour:
           StatusStackCount: 1
           StatusPotencyBp: 0
           PowerGaugeAmount: 0
+          CounterAnimation:
+            Style: 0
+            TriggerName: Counter
+            StepIn: 1
           Sequence: []
         SurviveLethalCharges: 0
         IgnoreCritResistanceBp: 0
         IgnoreCritDefenseBp: 0
         ImmuneStatusTags: []
+        ImmuneReactions: 
       StatTransfer:
         CoefficientBp: 5000
-        Stats: 0000000001000000
+        Stats: 0000000001000000i
         SourceStatus:
           DamageInfusionElement: 0
           StructuralEntityMarker: 0
@@ -1585,13 +1731,13 @@ MonoBehaviour:
           PhysicalDamageReceivedBp: 0
           PhysicalDamageDealtBp: 0
           CardDisableImmunityMask: 0
-          SourceOnlyDamageReductionBp: 0
           SkipApplyingTurnEnd: 0
           NaturalExpiryAttack:
             Spread:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -1611,6 +1757,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -1650,6 +1797,7 @@ MonoBehaviour:
           PeriodicDamage:
             Element: 0
             Family: 3
+            DotType: 0
             Timing: 2
             Scaling: 1
             CoefficientBp: 10000
@@ -1668,6 +1816,10 @@ MonoBehaviour:
           StanceChildren: []
           RecoverDamageTakenBp: 0
           CounterEnabled: 0
+          CounterTriggersOnAllyAttacked: 0
+          AllyDamageRedirectReductionBp: 0
+          OwnerRedirectedDamageBp: 0
+          DisableBlock: 0
           CounterCategory: 0
           CounterTarget: 1
           CounterConditions: []
@@ -1676,6 +1828,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -1684,6 +1837,7 @@ MonoBehaviour:
             Kind: 0
             Target: 1
             Family: 0
+            DotType: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -1699,11 +1853,16 @@ MonoBehaviour:
             StatusStackCount: 1
             StatusPotencyBp: 0
             PowerGaugeAmount: 0
+            CounterAnimation:
+              Style: 0
+              TriggerName: Counter
+              StepIn: 1
             Sequence: []
           SurviveLethalCharges: 0
           IgnoreCritResistanceBp: 0
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
+          ImmuneReactions: 
         TargetStatus:
           DamageInfusionElement: 0
           StructuralEntityMarker: 0
@@ -1712,13 +1871,13 @@ MonoBehaviour:
           PhysicalDamageReceivedBp: 0
           PhysicalDamageDealtBp: 0
           CardDisableImmunityMask: 0
-          SourceOnlyDamageReductionBp: 0
           SkipApplyingTurnEnd: 0
           NaturalExpiryAttack:
             Spread:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -1738,6 +1897,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -1777,6 +1937,7 @@ MonoBehaviour:
           PeriodicDamage:
             Element: 0
             Family: 3
+            DotType: 0
             Timing: 2
             Scaling: 1
             CoefficientBp: 10000
@@ -1795,6 +1956,10 @@ MonoBehaviour:
           StanceChildren: []
           RecoverDamageTakenBp: 0
           CounterEnabled: 0
+          CounterTriggersOnAllyAttacked: 0
+          AllyDamageRedirectReductionBp: 0
+          OwnerRedirectedDamageBp: 0
+          DisableBlock: 0
           CounterCategory: 0
           CounterTarget: 1
           CounterConditions: []
@@ -1803,6 +1968,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -1811,6 +1977,7 @@ MonoBehaviour:
             Kind: 0
             Target: 1
             Family: 0
+            DotType: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -1826,11 +1993,16 @@ MonoBehaviour:
             StatusStackCount: 1
             StatusPotencyBp: 0
             PowerGaugeAmount: 0
+            CounterAnimation:
+              Style: 0
+              TriggerName: Counter
+              StepIn: 1
             Sequence: []
           SurviveLethalCharges: 0
           IgnoreCritResistanceBp: 0
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
+          ImmuneReactions: 
       StatusDurationOverride: 0
       StatusStackCount: 1
       StatusPotencyBp: 0
@@ -1843,10 +2015,14 @@ MonoBehaviour:
         CoefficientBp: 10000
         AdditiveSourceStat: 1
         AdditiveSourceStatCoefficientBp: 0
+        UseMultiplyByOwnerStat: 0
+        MultiplyByOwnerStat: 20
+        MultiplyByOwnerStatBaseBp: 10000
         MaximumAmount: 2147483647
       HealScalingStat: 0
       HealCoefficientBp: 0
       PowerGaugeAmount: 0
+      DrainGaugePerRankReduced: 0
       Target: 1
       TargetingRules: []
       AttributeAdvantageDamageBonusBp: 0
@@ -1855,20 +2031,19 @@ MonoBehaviour:
   - Wording:
       rid: -2
     level: 4
-    description: Inflict Power Strike damage equal to 650% of the hero's Attack on
-      all enemies.
+    description: Inflict Power Strike damage equal to 650% of the hero's Attack on all enemies.
     skillType: 0
     runtimeEffect:
       DamageProfile:
         Id: 
         ExplicitTrueDamage: 0
         GuaranteedCritical: 0
+        CannotBlock: 0
         TrueDamageBonusBp: 2000
         BypassDefense: 0
         BypassResistance: 0
         BypassGenericReduction: 0
         BypassFinalReduction: 0
-        BypassFlatReduction: 0
         BypassShield: 0
         BypassConstruct: 0
         BypassDamageCap: 0
@@ -1896,9 +2071,11 @@ MonoBehaviour:
         Timing: 0
         RatioBp: 0
         IncludeAdditionalDamage: 0
+        Conditions: []
       Id: 
       Kind: 0
       Family: 0
+      DotType: 0
       Scaling: 0
       ScalingStat: 0
       Magnitude: 0
@@ -1914,13 +2091,13 @@ MonoBehaviour:
         PhysicalDamageReceivedBp: 0
         PhysicalDamageDealtBp: 0
         CardDisableImmunityMask: 0
-        SourceOnlyDamageReductionBp: 0
         SkipApplyingTurnEnd: 0
         NaturalExpiryAttack:
           Spread:
             Timing: 0
             RatioBp: 0
             IncludeAdditionalDamage: 0
+            Conditions: []
           Attack:
             HitCount: 1
             Range: 0
@@ -1940,6 +2117,7 @@ MonoBehaviour:
             Timing: 0
             RatioBp: 0
             IncludeAdditionalDamage: 0
+            Conditions: []
           Attack:
             HitCount: 1
             Range: 0
@@ -1979,6 +2157,7 @@ MonoBehaviour:
         PeriodicDamage:
           Element: 0
           Family: 3
+          DotType: 0
           Timing: 2
           Scaling: 1
           CoefficientBp: 10000
@@ -1997,6 +2176,10 @@ MonoBehaviour:
         StanceChildren: []
         RecoverDamageTakenBp: 0
         CounterEnabled: 0
+        CounterTriggersOnAllyAttacked: 0
+        AllyDamageRedirectReductionBp: 0
+        OwnerRedirectedDamageBp: 0
+        DisableBlock: 0
         CounterCategory: 0
         CounterTarget: 1
         CounterConditions: []
@@ -2005,6 +2188,7 @@ MonoBehaviour:
             Timing: 0
             RatioBp: 0
             IncludeAdditionalDamage: 0
+            Conditions: []
           Attack:
             HitCount: 1
             Range: 0
@@ -2013,6 +2197,7 @@ MonoBehaviour:
           Kind: 0
           Target: 1
           Family: 0
+          DotType: 0
           Scaling: 0
           CoefficientBp: 10000
           Magnitude: 0
@@ -2028,14 +2213,19 @@ MonoBehaviour:
           StatusStackCount: 1
           StatusPotencyBp: 0
           PowerGaugeAmount: 0
+          CounterAnimation:
+            Style: 0
+            TriggerName: Counter
+            StepIn: 1
           Sequence: []
         SurviveLethalCharges: 0
         IgnoreCritResistanceBp: 0
         IgnoreCritDefenseBp: 0
         ImmuneStatusTags: []
+        ImmuneReactions: 
       StatTransfer:
         CoefficientBp: 5000
-        Stats: 0000000001000000
+        Stats: 0000000001000000i
         SourceStatus:
           DamageInfusionElement: 0
           StructuralEntityMarker: 0
@@ -2044,13 +2234,13 @@ MonoBehaviour:
           PhysicalDamageReceivedBp: 0
           PhysicalDamageDealtBp: 0
           CardDisableImmunityMask: 0
-          SourceOnlyDamageReductionBp: 0
           SkipApplyingTurnEnd: 0
           NaturalExpiryAttack:
             Spread:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -2070,6 +2260,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -2109,6 +2300,7 @@ MonoBehaviour:
           PeriodicDamage:
             Element: 0
             Family: 3
+            DotType: 0
             Timing: 2
             Scaling: 1
             CoefficientBp: 10000
@@ -2127,6 +2319,10 @@ MonoBehaviour:
           StanceChildren: []
           RecoverDamageTakenBp: 0
           CounterEnabled: 0
+          CounterTriggersOnAllyAttacked: 0
+          AllyDamageRedirectReductionBp: 0
+          OwnerRedirectedDamageBp: 0
+          DisableBlock: 0
           CounterCategory: 0
           CounterTarget: 1
           CounterConditions: []
@@ -2135,6 +2331,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -2143,6 +2340,7 @@ MonoBehaviour:
             Kind: 0
             Target: 1
             Family: 0
+            DotType: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -2158,11 +2356,16 @@ MonoBehaviour:
             StatusStackCount: 1
             StatusPotencyBp: 0
             PowerGaugeAmount: 0
+            CounterAnimation:
+              Style: 0
+              TriggerName: Counter
+              StepIn: 1
             Sequence: []
           SurviveLethalCharges: 0
           IgnoreCritResistanceBp: 0
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
+          ImmuneReactions: 
         TargetStatus:
           DamageInfusionElement: 0
           StructuralEntityMarker: 0
@@ -2171,13 +2374,13 @@ MonoBehaviour:
           PhysicalDamageReceivedBp: 0
           PhysicalDamageDealtBp: 0
           CardDisableImmunityMask: 0
-          SourceOnlyDamageReductionBp: 0
           SkipApplyingTurnEnd: 0
           NaturalExpiryAttack:
             Spread:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -2197,6 +2400,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -2236,6 +2440,7 @@ MonoBehaviour:
           PeriodicDamage:
             Element: 0
             Family: 3
+            DotType: 0
             Timing: 2
             Scaling: 1
             CoefficientBp: 10000
@@ -2254,6 +2459,10 @@ MonoBehaviour:
           StanceChildren: []
           RecoverDamageTakenBp: 0
           CounterEnabled: 0
+          CounterTriggersOnAllyAttacked: 0
+          AllyDamageRedirectReductionBp: 0
+          OwnerRedirectedDamageBp: 0
+          DisableBlock: 0
           CounterCategory: 0
           CounterTarget: 1
           CounterConditions: []
@@ -2262,6 +2471,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -2270,6 +2480,7 @@ MonoBehaviour:
             Kind: 0
             Target: 1
             Family: 0
+            DotType: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -2285,11 +2496,16 @@ MonoBehaviour:
             StatusStackCount: 1
             StatusPotencyBp: 0
             PowerGaugeAmount: 0
+            CounterAnimation:
+              Style: 0
+              TriggerName: Counter
+              StepIn: 1
             Sequence: []
           SurviveLethalCharges: 0
           IgnoreCritResistanceBp: 0
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
+          ImmuneReactions: 
       StatusDurationOverride: 0
       StatusStackCount: 1
       StatusPotencyBp: 0
@@ -2302,10 +2518,14 @@ MonoBehaviour:
         CoefficientBp: 10000
         AdditiveSourceStat: 1
         AdditiveSourceStatCoefficientBp: 0
+        UseMultiplyByOwnerStat: 0
+        MultiplyByOwnerStat: 20
+        MultiplyByOwnerStatBaseBp: 10000
         MaximumAmount: 2147483647
       HealScalingStat: 0
       HealCoefficientBp: 0
       PowerGaugeAmount: 0
+      DrainGaugePerRankReduced: 0
       Target: 1
       TargetingRules: []
       AttributeAdvantageDamageBonusBp: 0
@@ -2314,20 +2534,19 @@ MonoBehaviour:
   - Wording:
       rid: -2
     level: 5
-    description: Inflict Power Strike damage equal to 700% of the hero's Attack on
-      all enemies.
+    description: Inflict Power Strike damage equal to 700% of the hero's Attack on all enemies.
     skillType: 0
     runtimeEffect:
       DamageProfile:
         Id: 
         ExplicitTrueDamage: 0
         GuaranteedCritical: 0
+        CannotBlock: 0
         TrueDamageBonusBp: 2000
         BypassDefense: 0
         BypassResistance: 0
         BypassGenericReduction: 0
         BypassFinalReduction: 0
-        BypassFlatReduction: 0
         BypassShield: 0
         BypassConstruct: 0
         BypassDamageCap: 0
@@ -2355,9 +2574,11 @@ MonoBehaviour:
         Timing: 0
         RatioBp: 0
         IncludeAdditionalDamage: 0
+        Conditions: []
       Id: 
       Kind: 0
       Family: 0
+      DotType: 0
       Scaling: 0
       ScalingStat: 0
       Magnitude: 0
@@ -2373,13 +2594,13 @@ MonoBehaviour:
         PhysicalDamageReceivedBp: 0
         PhysicalDamageDealtBp: 0
         CardDisableImmunityMask: 0
-        SourceOnlyDamageReductionBp: 0
         SkipApplyingTurnEnd: 0
         NaturalExpiryAttack:
           Spread:
             Timing: 0
             RatioBp: 0
             IncludeAdditionalDamage: 0
+            Conditions: []
           Attack:
             HitCount: 1
             Range: 0
@@ -2399,6 +2620,7 @@ MonoBehaviour:
             Timing: 0
             RatioBp: 0
             IncludeAdditionalDamage: 0
+            Conditions: []
           Attack:
             HitCount: 1
             Range: 0
@@ -2438,6 +2660,7 @@ MonoBehaviour:
         PeriodicDamage:
           Element: 0
           Family: 3
+          DotType: 0
           Timing: 2
           Scaling: 1
           CoefficientBp: 10000
@@ -2456,6 +2679,10 @@ MonoBehaviour:
         StanceChildren: []
         RecoverDamageTakenBp: 0
         CounterEnabled: 0
+        CounterTriggersOnAllyAttacked: 0
+        AllyDamageRedirectReductionBp: 0
+        OwnerRedirectedDamageBp: 0
+        DisableBlock: 0
         CounterCategory: 0
         CounterTarget: 1
         CounterConditions: []
@@ -2464,6 +2691,7 @@ MonoBehaviour:
             Timing: 0
             RatioBp: 0
             IncludeAdditionalDamage: 0
+            Conditions: []
           Attack:
             HitCount: 1
             Range: 0
@@ -2472,6 +2700,7 @@ MonoBehaviour:
           Kind: 0
           Target: 1
           Family: 0
+          DotType: 0
           Scaling: 0
           CoefficientBp: 10000
           Magnitude: 0
@@ -2487,14 +2716,19 @@ MonoBehaviour:
           StatusStackCount: 1
           StatusPotencyBp: 0
           PowerGaugeAmount: 0
+          CounterAnimation:
+            Style: 0
+            TriggerName: Counter
+            StepIn: 1
           Sequence: []
         SurviveLethalCharges: 0
         IgnoreCritResistanceBp: 0
         IgnoreCritDefenseBp: 0
         ImmuneStatusTags: []
+        ImmuneReactions: 
       StatTransfer:
         CoefficientBp: 5000
-        Stats: 0000000001000000
+        Stats: 0000000001000000i
         SourceStatus:
           DamageInfusionElement: 0
           StructuralEntityMarker: 0
@@ -2503,13 +2737,13 @@ MonoBehaviour:
           PhysicalDamageReceivedBp: 0
           PhysicalDamageDealtBp: 0
           CardDisableImmunityMask: 0
-          SourceOnlyDamageReductionBp: 0
           SkipApplyingTurnEnd: 0
           NaturalExpiryAttack:
             Spread:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -2529,6 +2763,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -2568,6 +2803,7 @@ MonoBehaviour:
           PeriodicDamage:
             Element: 0
             Family: 3
+            DotType: 0
             Timing: 2
             Scaling: 1
             CoefficientBp: 10000
@@ -2586,6 +2822,10 @@ MonoBehaviour:
           StanceChildren: []
           RecoverDamageTakenBp: 0
           CounterEnabled: 0
+          CounterTriggersOnAllyAttacked: 0
+          AllyDamageRedirectReductionBp: 0
+          OwnerRedirectedDamageBp: 0
+          DisableBlock: 0
           CounterCategory: 0
           CounterTarget: 1
           CounterConditions: []
@@ -2594,6 +2834,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -2602,6 +2843,7 @@ MonoBehaviour:
             Kind: 0
             Target: 1
             Family: 0
+            DotType: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -2617,11 +2859,16 @@ MonoBehaviour:
             StatusStackCount: 1
             StatusPotencyBp: 0
             PowerGaugeAmount: 0
+            CounterAnimation:
+              Style: 0
+              TriggerName: Counter
+              StepIn: 1
             Sequence: []
           SurviveLethalCharges: 0
           IgnoreCritResistanceBp: 0
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
+          ImmuneReactions: 
         TargetStatus:
           DamageInfusionElement: 0
           StructuralEntityMarker: 0
@@ -2630,13 +2877,13 @@ MonoBehaviour:
           PhysicalDamageReceivedBp: 0
           PhysicalDamageDealtBp: 0
           CardDisableImmunityMask: 0
-          SourceOnlyDamageReductionBp: 0
           SkipApplyingTurnEnd: 0
           NaturalExpiryAttack:
             Spread:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -2656,6 +2903,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -2695,6 +2943,7 @@ MonoBehaviour:
           PeriodicDamage:
             Element: 0
             Family: 3
+            DotType: 0
             Timing: 2
             Scaling: 1
             CoefficientBp: 10000
@@ -2713,6 +2962,10 @@ MonoBehaviour:
           StanceChildren: []
           RecoverDamageTakenBp: 0
           CounterEnabled: 0
+          CounterTriggersOnAllyAttacked: 0
+          AllyDamageRedirectReductionBp: 0
+          OwnerRedirectedDamageBp: 0
+          DisableBlock: 0
           CounterCategory: 0
           CounterTarget: 1
           CounterConditions: []
@@ -2721,6 +2974,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -2729,6 +2983,7 @@ MonoBehaviour:
             Kind: 0
             Target: 1
             Family: 0
+            DotType: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -2744,11 +2999,16 @@ MonoBehaviour:
             StatusStackCount: 1
             StatusPotencyBp: 0
             PowerGaugeAmount: 0
+            CounterAnimation:
+              Style: 0
+              TriggerName: Counter
+              StepIn: 1
             Sequence: []
           SurviveLethalCharges: 0
           IgnoreCritResistanceBp: 0
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
+          ImmuneReactions: 
       StatusDurationOverride: 0
       StatusStackCount: 1
       StatusPotencyBp: 0
@@ -2761,35 +3021,21 @@ MonoBehaviour:
         CoefficientBp: 10000
         AdditiveSourceStat: 1
         AdditiveSourceStatCoefficientBp: 0
+        UseMultiplyByOwnerStat: 0
+        MultiplyByOwnerStat: 20
+        MultiplyByOwnerStatBaseBp: 10000
         MaximumAmount: 2147483647
       HealScalingStat: 0
       HealCoefficientBp: 0
       PowerGaugeAmount: 0
+      DrainGaugePerRankReduced: 0
       Target: 1
       TargetingRules: []
       AttributeAdvantageDamageBonusBp: 0
       Batches: []
       Sequence: []
   studioSchema: 1
-  studioDefinitionJson: "[{\"Category\":0,\"Tier\":0,\"SourceLabel\":\"SCII Seong
-    Mi-Na \xB7 Dragon's Fury\",\"Description\":\"Inflict Power Strike damage equal
-    to 450% of the hero's Attack on all enemies.\",\"SourceDescription\":\"Deals
-    450% ATK Power Strike damage to all enemies.\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[],\"DamageProfile\":{\"Id\":\"\",\"ExplicitTrueDamage\":false,\"GuaranteedCritical\":false,\"TrueDamageBonusBp\":2000,\"BypassDefense\":false,\"BypassResistance\":false,\"BypassGenericReduction\":false,\"BypassFinalReduction\":false,\"BypassFlatReduction\":false,\"BypassShield\":false,\"BypassConstruct\":false,\"BypassDamageCap\":false,\"BypassFatalSave\":false},\"Explosion\":false,\"ConsumeTargetRecipeId\":\"\",\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":\"\",\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":2,\"Range\":0,\"Reaction\":2,\"ReactionTiming\":0,\"ResolvedHitCount\":2},\"Spread\":{\"Timing\":0,\"RatioBp\":0,\"IncludeAdditionalDamage\":false,\"IsConfigured\":false},\"Id\":\"fighter.scii-seong.ultimate.c0\",\"Kind\":0,\"Family\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":45000,\"KeywordFactorBp\":10000,\"KeywordId\":\"attack.power-strike\",\"Conditions\":[],\"StatusRecipe\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SourceOnlyDamageReductionBp\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"\",\"NameKey\":\"\",\"Polarity\":0,\"Color\":0,\"Behavior\":0,\"Stacking\":0,\"Identity\":0,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[],\"Modifiers\":[],\"PeriodicDamage\":{\"Element\":0,\"Family\":3,\"Timing\":2,\"Scaling\":1,\"CoefficientBp\":10000,\"FixedAmount\":0,\"ConsumeOnTrigger\":false},\"PeriodicHealing\":{\"Timing\":1,\"Scaling\":0,\"CoefficientBp\":10000,\"FixedAmount\":0},\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":{\"Sequence\":[],\"Spread\":{\"Timing\":0,\"RatioBp\":0,\"IncludeAdditionalDamage\":false,\"IsConfigured\":false},\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Kind\":0,\"Target\":1,\"Family\":0,\"Scaling\":0,\"CoefficientBp\":10000,\"Magnitude\":0,\"KeywordId\":\"\",\"Timing\":3,\"HealSource\":3,\"HealAmount\":0,\"HealCoefficientBp\":10000,\"StatusRecipeId\":\"\",\"StatusPolarity\":1,\"StatusApplyChanceBp\":10000,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"PowerGaugeAmount\":0},\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"HasTaunt\":false,\"Reactions\":[]},\"StatTransfer\":{\"CoefficientBp\":5000,\"Stats\":[0,1],\"SourceStatus\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SourceOnlyDamageReductionBp\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"\",\"NameKey\":\"\",\"Polarity\":0,\"Color\":0,\"Behavior\":1,\"Stacking\":1,\"Identity\":0,\"DurationClock\":0,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[],\"Modifiers\":[],\"PeriodicDamage\":{\"Element\":0,\"Family\":3,\"Timing\":2,\"Scaling\":1,\"CoefficientBp\":10000,\"FixedAmount\":0,\"ConsumeOnTrigger\":false},\"PeriodicHealing\":{\"Timing\":1,\"Scaling\":0,\"CoefficientBp\":10000,\"FixedAmount\":0},\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":{\"Sequence\":[],\"Spread\":{\"Timing\":0,\"RatioBp\":0,\"IncludeAdditionalDamage\":false,\"IsConfigured\":false},\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Kind\":0,\"Target\":1,\"Family\":0,\"Scaling\":0,\"CoefficientBp\":10000,\"Magnitude\":0,\"KeywordId\":\"\",\"Timing\":3,\"HealSource\":3,\"HealAmount\":0,\"HealCoefficientBp\":10000,\"StatusRecipeId\":\"\",\"StatusPolarity\":1,\"StatusApplyChanceBp\":10000,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"PowerGaugeAmount\":0},\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"HasTaunt\":false,\"Reactions\":[]},\"TargetStatus\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SourceOnlyDamageReductionBp\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"\",\"NameKey\":\"\",\"Polarity\":1,\"Color\":0,\"Behavior\":1,\"Stacking\":1,\"Identity\":0,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[],\"Modifiers\":[],\"PeriodicDamage\":{\"Element\":0,\"Family\":3,\"Timing\":2,\"Scaling\":1,\"CoefficientBp\":10000,\"FixedAmount\":0,\"ConsumeOnTrigger\":false},\"PeriodicHealing\":{\"Timing\":1,\"Scaling\":0,\"CoefficientBp\":10000,\"FixedAmount\":0},\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":{\"Sequence\":[],\"Spread\":{\"Timing\":0,\"RatioBp\":0,\"IncludeAdditionalDamage\":false,\"IsConfigured\":false},\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Kind\":0,\"Target\":1,\"Family\":0,\"Scaling\":0,\"CoefficientBp\":10000,\"Magnitude\":0,\"KeywordId\":\"\",\"Timing\":3,\"HealSource\":3,\"HealAmount\":0,\"HealCoefficientBp\":10000,\"StatusRecipeId\":\"\",\"StatusPolarity\":1,\"StatusApplyChanceBp\":10000,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"PowerGaugeAmount\":0},\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"HasTaunt\":false,\"Reactions\":[]}},\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":2,\"Summon\":null},\"Provenance\":0,\"Wording\":null},{\"Category\":0,\"Tier\":1,\"SourceLabel\":\"SCII
-    Seong Mi-Na \xB7 Dragon's Fury\",\"Description\":\"Inflict Power Strike damage
-    equal to 500% of the hero's Attack on all enemies.\",\"SourceDescription\":\"Deals
-    500% ATK Power Strike damage to all enemies.\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[],\"DamageProfile\":{\"Id\":\"\",\"ExplicitTrueDamage\":false,\"GuaranteedCritical\":false,\"TrueDamageBonusBp\":2000,\"BypassDefense\":false,\"BypassResistance\":false,\"BypassGenericReduction\":false,\"BypassFinalReduction\":false,\"BypassFlatReduction\":false,\"BypassShield\":false,\"BypassConstruct\":false,\"BypassDamageCap\":false,\"BypassFatalSave\":false},\"Explosion\":false,\"ConsumeTargetRecipeId\":\"\",\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":\"\",\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":2,\"Range\":0,\"Reaction\":2,\"ReactionTiming\":0,\"ResolvedHitCount\":2},\"Spread\":{\"Timing\":0,\"RatioBp\":0,\"IncludeAdditionalDamage\":false,\"IsConfigured\":false},\"Id\":\"fighter.scii-seong.ultimate.c1\",\"Kind\":0,\"Family\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":50000,\"KeywordFactorBp\":10000,\"KeywordId\":\"attack.power-strike\",\"Conditions\":[],\"StatusRecipe\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SourceOnlyDamageReductionBp\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"\",\"NameKey\":\"\",\"Polarity\":0,\"Color\":0,\"Behavior\":0,\"Stacking\":0,\"Identity\":0,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[],\"Modifiers\":[],\"PeriodicDamage\":{\"Element\":0,\"Family\":3,\"Timing\":2,\"Scaling\":1,\"CoefficientBp\":10000,\"FixedAmount\":0,\"ConsumeOnTrigger\":false},\"PeriodicHealing\":{\"Timing\":1,\"Scaling\":0,\"CoefficientBp\":10000,\"FixedAmount\":0},\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":{\"Sequence\":[],\"Spread\":{\"Timing\":0,\"RatioBp\":0,\"IncludeAdditionalDamage\":false,\"IsConfigured\":false},\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Kind\":0,\"Target\":1,\"Family\":0,\"Scaling\":0,\"CoefficientBp\":10000,\"Magnitude\":0,\"KeywordId\":\"\",\"Timing\":3,\"HealSource\":3,\"HealAmount\":0,\"HealCoefficientBp\":10000,\"StatusRecipeId\":\"\",\"StatusPolarity\":1,\"StatusApplyChanceBp\":10000,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"PowerGaugeAmount\":0},\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"HasTaunt\":false,\"Reactions\":[]},\"StatTransfer\":{\"CoefficientBp\":5000,\"Stats\":[0,1],\"SourceStatus\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SourceOnlyDamageReductionBp\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"\",\"NameKey\":\"\",\"Polarity\":0,\"Color\":0,\"Behavior\":1,\"Stacking\":1,\"Identity\":0,\"DurationClock\":0,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[],\"Modifiers\":[],\"PeriodicDamage\":{\"Element\":0,\"Family\":3,\"Timing\":2,\"Scaling\":1,\"CoefficientBp\":10000,\"FixedAmount\":0,\"ConsumeOnTrigger\":false},\"PeriodicHealing\":{\"Timing\":1,\"Scaling\":0,\"CoefficientBp\":10000,\"FixedAmount\":0},\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":{\"Sequence\":[],\"Spread\":{\"Timing\":0,\"RatioBp\":0,\"IncludeAdditionalDamage\":false,\"IsConfigured\":false},\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Kind\":0,\"Target\":1,\"Family\":0,\"Scaling\":0,\"CoefficientBp\":10000,\"Magnitude\":0,\"KeywordId\":\"\",\"Timing\":3,\"HealSource\":3,\"HealAmount\":0,\"HealCoefficientBp\":10000,\"StatusRecipeId\":\"\",\"StatusPolarity\":1,\"StatusApplyChanceBp\":10000,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"PowerGaugeAmount\":0},\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"HasTaunt\":false,\"Reactions\":[]},\"TargetStatus\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SourceOnlyDamageReductionBp\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"\",\"NameKey\":\"\",\"Polarity\":1,\"Color\":0,\"Behavior\":1,\"Stacking\":1,\"Identity\":0,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[],\"Modifiers\":[],\"PeriodicDamage\":{\"Element\":0,\"Family\":3,\"Timing\":2,\"Scaling\":1,\"CoefficientBp\":10000,\"FixedAmount\":0,\"ConsumeOnTrigger\":false},\"PeriodicHealing\":{\"Timing\":1,\"Scaling\":0,\"CoefficientBp\":10000,\"FixedAmount\":0},\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":{\"Sequence\":[],\"Spread\":{\"Timing\":0,\"RatioBp\":0,\"IncludeAdditionalDamage\":false,\"IsConfigured\":false},\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Kind\":0,\"Target\":1,\"Family\":0,\"Scaling\":0,\"CoefficientBp\":10000,\"Magnitude\":0,\"KeywordId\":\"\",\"Timing\":3,\"HealSource\":3,\"HealAmount\":0,\"HealCoefficientBp\":10000,\"StatusRecipeId\":\"\",\"StatusPolarity\":1,\"StatusApplyChanceBp\":10000,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"PowerGaugeAmount\":0},\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"HasTaunt\":false,\"Reactions\":[]}},\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":2,\"Summon\":null},\"Provenance\":0,\"Wording\":null},{\"Category\":0,\"Tier\":2,\"SourceLabel\":\"SCII
-    Seong Mi-Na \xB7 Dragon's Fury\",\"Description\":\"Inflict Power Strike damage
-    equal to 550% of the hero's Attack on all enemies.\",\"SourceDescription\":\"Deals
-    550% ATK Power Strike damage to all enemies.\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[],\"DamageProfile\":{\"Id\":\"\",\"ExplicitTrueDamage\":false,\"GuaranteedCritical\":false,\"TrueDamageBonusBp\":2000,\"BypassDefense\":false,\"BypassResistance\":false,\"BypassGenericReduction\":false,\"BypassFinalReduction\":false,\"BypassFlatReduction\":false,\"BypassShield\":false,\"BypassConstruct\":false,\"BypassDamageCap\":false,\"BypassFatalSave\":false},\"Explosion\":false,\"ConsumeTargetRecipeId\":\"\",\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":\"\",\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":2,\"Range\":0,\"Reaction\":2,\"ReactionTiming\":0,\"ResolvedHitCount\":2},\"Spread\":{\"Timing\":0,\"RatioBp\":0,\"IncludeAdditionalDamage\":false,\"IsConfigured\":false},\"Id\":\"fighter.scii-seong.ultimate.c2\",\"Kind\":0,\"Family\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":55000,\"KeywordFactorBp\":10000,\"KeywordId\":\"attack.power-strike\",\"Conditions\":[],\"StatusRecipe\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SourceOnlyDamageReductionBp\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"\",\"NameKey\":\"\",\"Polarity\":0,\"Color\":0,\"Behavior\":0,\"Stacking\":0,\"Identity\":0,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[],\"Modifiers\":[],\"PeriodicDamage\":{\"Element\":0,\"Family\":3,\"Timing\":2,\"Scaling\":1,\"CoefficientBp\":10000,\"FixedAmount\":0,\"ConsumeOnTrigger\":false},\"PeriodicHealing\":{\"Timing\":1,\"Scaling\":0,\"CoefficientBp\":10000,\"FixedAmount\":0},\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":{\"Sequence\":[],\"Spread\":{\"Timing\":0,\"RatioBp\":0,\"IncludeAdditionalDamage\":false,\"IsConfigured\":false},\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Kind\":0,\"Target\":1,\"Family\":0,\"Scaling\":0,\"CoefficientBp\":10000,\"Magnitude\":0,\"KeywordId\":\"\",\"Timing\":3,\"HealSource\":3,\"HealAmount\":0,\"HealCoefficientBp\":10000,\"StatusRecipeId\":\"\",\"StatusPolarity\":1,\"StatusApplyChanceBp\":10000,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"PowerGaugeAmount\":0},\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"HasTaunt\":false,\"Reactions\":[]},\"StatTransfer\":{\"CoefficientBp\":5000,\"Stats\":[0,1],\"SourceStatus\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SourceOnlyDamageReductionBp\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"\",\"NameKey\":\"\",\"Polarity\":0,\"Color\":0,\"Behavior\":1,\"Stacking\":1,\"Identity\":0,\"DurationClock\":0,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[],\"Modifiers\":[],\"PeriodicDamage\":{\"Element\":0,\"Family\":3,\"Timing\":2,\"Scaling\":1,\"CoefficientBp\":10000,\"FixedAmount\":0,\"ConsumeOnTrigger\":false},\"PeriodicHealing\":{\"Timing\":1,\"Scaling\":0,\"CoefficientBp\":10000,\"FixedAmount\":0},\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":{\"Sequence\":[],\"Spread\":{\"Timing\":0,\"RatioBp\":0,\"IncludeAdditionalDamage\":false,\"IsConfigured\":false},\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Kind\":0,\"Target\":1,\"Family\":0,\"Scaling\":0,\"CoefficientBp\":10000,\"Magnitude\":0,\"KeywordId\":\"\",\"Timing\":3,\"HealSource\":3,\"HealAmount\":0,\"HealCoefficientBp\":10000,\"StatusRecipeId\":\"\",\"StatusPolarity\":1,\"StatusApplyChanceBp\":10000,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"PowerGaugeAmount\":0},\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"HasTaunt\":false,\"Reactions\":[]},\"TargetStatus\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SourceOnlyDamageReductionBp\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"\",\"NameKey\":\"\",\"Polarity\":1,\"Color\":0,\"Behavior\":1,\"Stacking\":1,\"Identity\":0,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[],\"Modifiers\":[],\"PeriodicDamage\":{\"Element\":0,\"Family\":3,\"Timing\":2,\"Scaling\":1,\"CoefficientBp\":10000,\"FixedAmount\":0,\"ConsumeOnTrigger\":false},\"PeriodicHealing\":{\"Timing\":1,\"Scaling\":0,\"CoefficientBp\":10000,\"FixedAmount\":0},\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":{\"Sequence\":[],\"Spread\":{\"Timing\":0,\"RatioBp\":0,\"IncludeAdditionalDamage\":false,\"IsConfigured\":false},\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Kind\":0,\"Target\":1,\"Family\":0,\"Scaling\":0,\"CoefficientBp\":10000,\"Magnitude\":0,\"KeywordId\":\"\",\"Timing\":3,\"HealSource\":3,\"HealAmount\":0,\"HealCoefficientBp\":10000,\"StatusRecipeId\":\"\",\"StatusPolarity\":1,\"StatusApplyChanceBp\":10000,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"PowerGaugeAmount\":0},\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"HasTaunt\":false,\"Reactions\":[]}},\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":2,\"Summon\":null},\"Provenance\":0,\"Wording\":null},{\"Category\":0,\"Tier\":3,\"SourceLabel\":\"SCII
-    Seong Mi-Na \xB7 Dragon's Fury\",\"Description\":\"Inflict Power Strike damage
-    equal to 600% of the hero's Attack on all enemies.\",\"SourceDescription\":\"Deals
-    600% ATK Power Strike damage to all enemies.\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[],\"DamageProfile\":{\"Id\":\"\",\"ExplicitTrueDamage\":false,\"GuaranteedCritical\":false,\"TrueDamageBonusBp\":2000,\"BypassDefense\":false,\"BypassResistance\":false,\"BypassGenericReduction\":false,\"BypassFinalReduction\":false,\"BypassFlatReduction\":false,\"BypassShield\":false,\"BypassConstruct\":false,\"BypassDamageCap\":false,\"BypassFatalSave\":false},\"Explosion\":false,\"ConsumeTargetRecipeId\":\"\",\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":\"\",\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":2,\"Range\":0,\"Reaction\":2,\"ReactionTiming\":0,\"ResolvedHitCount\":2},\"Spread\":{\"Timing\":0,\"RatioBp\":0,\"IncludeAdditionalDamage\":false,\"IsConfigured\":false},\"Id\":\"fighter.scii-seong.ultimate.c3\",\"Kind\":0,\"Family\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":60000,\"KeywordFactorBp\":10000,\"KeywordId\":\"attack.power-strike\",\"Conditions\":[],\"StatusRecipe\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SourceOnlyDamageReductionBp\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"\",\"NameKey\":\"\",\"Polarity\":0,\"Color\":0,\"Behavior\":0,\"Stacking\":0,\"Identity\":0,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[],\"Modifiers\":[],\"PeriodicDamage\":{\"Element\":0,\"Family\":3,\"Timing\":2,\"Scaling\":1,\"CoefficientBp\":10000,\"FixedAmount\":0,\"ConsumeOnTrigger\":false},\"PeriodicHealing\":{\"Timing\":1,\"Scaling\":0,\"CoefficientBp\":10000,\"FixedAmount\":0},\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":{\"Sequence\":[],\"Spread\":{\"Timing\":0,\"RatioBp\":0,\"IncludeAdditionalDamage\":false,\"IsConfigured\":false},\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Kind\":0,\"Target\":1,\"Family\":0,\"Scaling\":0,\"CoefficientBp\":10000,\"Magnitude\":0,\"KeywordId\":\"\",\"Timing\":3,\"HealSource\":3,\"HealAmount\":0,\"HealCoefficientBp\":10000,\"StatusRecipeId\":\"\",\"StatusPolarity\":1,\"StatusApplyChanceBp\":10000,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"PowerGaugeAmount\":0},\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"HasTaunt\":false,\"Reactions\":[]},\"StatTransfer\":{\"CoefficientBp\":5000,\"Stats\":[0,1],\"SourceStatus\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SourceOnlyDamageReductionBp\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"\",\"NameKey\":\"\",\"Polarity\":0,\"Color\":0,\"Behavior\":1,\"Stacking\":1,\"Identity\":0,\"DurationClock\":0,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[],\"Modifiers\":[],\"PeriodicDamage\":{\"Element\":0,\"Family\":3,\"Timing\":2,\"Scaling\":1,\"CoefficientBp\":10000,\"FixedAmount\":0,\"ConsumeOnTrigger\":false},\"PeriodicHealing\":{\"Timing\":1,\"Scaling\":0,\"CoefficientBp\":10000,\"FixedAmount\":0},\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":{\"Sequence\":[],\"Spread\":{\"Timing\":0,\"RatioBp\":0,\"IncludeAdditionalDamage\":false,\"IsConfigured\":false},\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Kind\":0,\"Target\":1,\"Family\":0,\"Scaling\":0,\"CoefficientBp\":10000,\"Magnitude\":0,\"KeywordId\":\"\",\"Timing\":3,\"HealSource\":3,\"HealAmount\":0,\"HealCoefficientBp\":10000,\"StatusRecipeId\":\"\",\"StatusPolarity\":1,\"StatusApplyChanceBp\":10000,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"PowerGaugeAmount\":0},\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"HasTaunt\":false,\"Reactions\":[]},\"TargetStatus\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SourceOnlyDamageReductionBp\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"\",\"NameKey\":\"\",\"Polarity\":1,\"Color\":0,\"Behavior\":1,\"Stacking\":1,\"Identity\":0,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[],\"Modifiers\":[],\"PeriodicDamage\":{\"Element\":0,\"Family\":3,\"Timing\":2,\"Scaling\":1,\"CoefficientBp\":10000,\"FixedAmount\":0,\"ConsumeOnTrigger\":false},\"PeriodicHealing\":{\"Timing\":1,\"Scaling\":0,\"CoefficientBp\":10000,\"FixedAmount\":0},\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":{\"Sequence\":[],\"Spread\":{\"Timing\":0,\"RatioBp\":0,\"IncludeAdditionalDamage\":false,\"IsConfigured\":false},\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Kind\":0,\"Target\":1,\"Family\":0,\"Scaling\":0,\"CoefficientBp\":10000,\"Magnitude\":0,\"KeywordId\":\"\",\"Timing\":3,\"HealSource\":3,\"HealAmount\":0,\"HealCoefficientBp\":10000,\"StatusRecipeId\":\"\",\"StatusPolarity\":1,\"StatusApplyChanceBp\":10000,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"PowerGaugeAmount\":0},\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"HasTaunt\":false,\"Reactions\":[]}},\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":2,\"Summon\":null},\"Provenance\":0,\"Wording\":null},{\"Category\":0,\"Tier\":4,\"SourceLabel\":\"SCII
-    Seong Mi-Na \xB7 Dragon's Fury\",\"Description\":\"Inflict Power Strike damage
-    equal to 650% of the hero's Attack on all enemies.\",\"SourceDescription\":\"Deals
-    650% ATK Power Strike damage to all enemies.\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[],\"DamageProfile\":{\"Id\":\"\",\"ExplicitTrueDamage\":false,\"GuaranteedCritical\":false,\"TrueDamageBonusBp\":2000,\"BypassDefense\":false,\"BypassResistance\":false,\"BypassGenericReduction\":false,\"BypassFinalReduction\":false,\"BypassFlatReduction\":false,\"BypassShield\":false,\"BypassConstruct\":false,\"BypassDamageCap\":false,\"BypassFatalSave\":false},\"Explosion\":false,\"ConsumeTargetRecipeId\":\"\",\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":\"\",\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":2,\"Range\":0,\"Reaction\":2,\"ReactionTiming\":0,\"ResolvedHitCount\":2},\"Spread\":{\"Timing\":0,\"RatioBp\":0,\"IncludeAdditionalDamage\":false,\"IsConfigured\":false},\"Id\":\"fighter.scii-seong.ultimate.c4\",\"Kind\":0,\"Family\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":65000,\"KeywordFactorBp\":10000,\"KeywordId\":\"attack.power-strike\",\"Conditions\":[],\"StatusRecipe\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SourceOnlyDamageReductionBp\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"\",\"NameKey\":\"\",\"Polarity\":0,\"Color\":0,\"Behavior\":0,\"Stacking\":0,\"Identity\":0,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[],\"Modifiers\":[],\"PeriodicDamage\":{\"Element\":0,\"Family\":3,\"Timing\":2,\"Scaling\":1,\"CoefficientBp\":10000,\"FixedAmount\":0,\"ConsumeOnTrigger\":false},\"PeriodicHealing\":{\"Timing\":1,\"Scaling\":0,\"CoefficientBp\":10000,\"FixedAmount\":0},\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":{\"Sequence\":[],\"Spread\":{\"Timing\":0,\"RatioBp\":0,\"IncludeAdditionalDamage\":false,\"IsConfigured\":false},\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Kind\":0,\"Target\":1,\"Family\":0,\"Scaling\":0,\"CoefficientBp\":10000,\"Magnitude\":0,\"KeywordId\":\"\",\"Timing\":3,\"HealSource\":3,\"HealAmount\":0,\"HealCoefficientBp\":10000,\"StatusRecipeId\":\"\",\"StatusPolarity\":1,\"StatusApplyChanceBp\":10000,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"PowerGaugeAmount\":0},\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"HasTaunt\":false,\"Reactions\":[]},\"StatTransfer\":{\"CoefficientBp\":5000,\"Stats\":[0,1],\"SourceStatus\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SourceOnlyDamageReductionBp\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"\",\"NameKey\":\"\",\"Polarity\":0,\"Color\":0,\"Behavior\":1,\"Stacking\":1,\"Identity\":0,\"DurationClock\":0,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[],\"Modifiers\":[],\"PeriodicDamage\":{\"Element\":0,\"Family\":3,\"Timing\":2,\"Scaling\":1,\"CoefficientBp\":10000,\"FixedAmount\":0,\"ConsumeOnTrigger\":false},\"PeriodicHealing\":{\"Timing\":1,\"Scaling\":0,\"CoefficientBp\":10000,\"FixedAmount\":0},\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":{\"Sequence\":[],\"Spread\":{\"Timing\":0,\"RatioBp\":0,\"IncludeAdditionalDamage\":false,\"IsConfigured\":false},\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Kind\":0,\"Target\":1,\"Family\":0,\"Scaling\":0,\"CoefficientBp\":10000,\"Magnitude\":0,\"KeywordId\":\"\",\"Timing\":3,\"HealSource\":3,\"HealAmount\":0,\"HealCoefficientBp\":10000,\"StatusRecipeId\":\"\",\"StatusPolarity\":1,\"StatusApplyChanceBp\":10000,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"PowerGaugeAmount\":0},\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"HasTaunt\":false,\"Reactions\":[]},\"TargetStatus\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SourceOnlyDamageReductionBp\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"\",\"NameKey\":\"\",\"Polarity\":1,\"Color\":0,\"Behavior\":1,\"Stacking\":1,\"Identity\":0,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[],\"Modifiers\":[],\"PeriodicDamage\":{\"Element\":0,\"Family\":3,\"Timing\":2,\"Scaling\":1,\"CoefficientBp\":10000,\"FixedAmount\":0,\"ConsumeOnTrigger\":false},\"PeriodicHealing\":{\"Timing\":1,\"Scaling\":0,\"CoefficientBp\":10000,\"FixedAmount\":0},\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":{\"Sequence\":[],\"Spread\":{\"Timing\":0,\"RatioBp\":0,\"IncludeAdditionalDamage\":false,\"IsConfigured\":false},\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Kind\":0,\"Target\":1,\"Family\":0,\"Scaling\":0,\"CoefficientBp\":10000,\"Magnitude\":0,\"KeywordId\":\"\",\"Timing\":3,\"HealSource\":3,\"HealAmount\":0,\"HealCoefficientBp\":10000,\"StatusRecipeId\":\"\",\"StatusPolarity\":1,\"StatusApplyChanceBp\":10000,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"PowerGaugeAmount\":0},\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"HasTaunt\":false,\"Reactions\":[]}},\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":2,\"Summon\":null},\"Provenance\":0,\"Wording\":null},{\"Category\":0,\"Tier\":5,\"SourceLabel\":\"SCII
-    Seong Mi-Na \xB7 Dragon's Fury\",\"Description\":\"Inflict Power Strike damage
-    equal to 700% of the hero's Attack on all enemies.\",\"SourceDescription\":\"Deals
-    700% ATK Power Strike damage to all enemies.\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[],\"DamageProfile\":{\"Id\":\"\",\"ExplicitTrueDamage\":false,\"GuaranteedCritical\":false,\"TrueDamageBonusBp\":2000,\"BypassDefense\":false,\"BypassResistance\":false,\"BypassGenericReduction\":false,\"BypassFinalReduction\":false,\"BypassFlatReduction\":false,\"BypassShield\":false,\"BypassConstruct\":false,\"BypassDamageCap\":false,\"BypassFatalSave\":false},\"Explosion\":false,\"ConsumeTargetRecipeId\":\"\",\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":\"\",\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":2,\"Range\":0,\"Reaction\":2,\"ReactionTiming\":0,\"ResolvedHitCount\":2},\"Spread\":{\"Timing\":0,\"RatioBp\":0,\"IncludeAdditionalDamage\":false,\"IsConfigured\":false},\"Id\":\"fighter.scii-seong.ultimate.c5\",\"Kind\":0,\"Family\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":70000,\"KeywordFactorBp\":10000,\"KeywordId\":\"attack.power-strike\",\"Conditions\":[],\"StatusRecipe\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SourceOnlyDamageReductionBp\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"\",\"NameKey\":\"\",\"Polarity\":0,\"Color\":0,\"Behavior\":0,\"Stacking\":0,\"Identity\":0,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[],\"Modifiers\":[],\"PeriodicDamage\":{\"Element\":0,\"Family\":3,\"Timing\":2,\"Scaling\":1,\"CoefficientBp\":10000,\"FixedAmount\":0,\"ConsumeOnTrigger\":false},\"PeriodicHealing\":{\"Timing\":1,\"Scaling\":0,\"CoefficientBp\":10000,\"FixedAmount\":0},\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":{\"Sequence\":[],\"Spread\":{\"Timing\":0,\"RatioBp\":0,\"IncludeAdditionalDamage\":false,\"IsConfigured\":false},\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Kind\":0,\"Target\":1,\"Family\":0,\"Scaling\":0,\"CoefficientBp\":10000,\"Magnitude\":0,\"KeywordId\":\"\",\"Timing\":3,\"HealSource\":3,\"HealAmount\":0,\"HealCoefficientBp\":10000,\"StatusRecipeId\":\"\",\"StatusPolarity\":1,\"StatusApplyChanceBp\":10000,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"PowerGaugeAmount\":0},\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"HasTaunt\":false,\"Reactions\":[]},\"StatTransfer\":{\"CoefficientBp\":5000,\"Stats\":[0,1],\"SourceStatus\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SourceOnlyDamageReductionBp\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"\",\"NameKey\":\"\",\"Polarity\":0,\"Color\":0,\"Behavior\":1,\"Stacking\":1,\"Identity\":0,\"DurationClock\":0,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[],\"Modifiers\":[],\"PeriodicDamage\":{\"Element\":0,\"Family\":3,\"Timing\":2,\"Scaling\":1,\"CoefficientBp\":10000,\"FixedAmount\":0,\"ConsumeOnTrigger\":false},\"PeriodicHealing\":{\"Timing\":1,\"Scaling\":0,\"CoefficientBp\":10000,\"FixedAmount\":0},\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":{\"Sequence\":[],\"Spread\":{\"Timing\":0,\"RatioBp\":0,\"IncludeAdditionalDamage\":false,\"IsConfigured\":false},\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Kind\":0,\"Target\":1,\"Family\":0,\"Scaling\":0,\"CoefficientBp\":10000,\"Magnitude\":0,\"KeywordId\":\"\",\"Timing\":3,\"HealSource\":3,\"HealAmount\":0,\"HealCoefficientBp\":10000,\"StatusRecipeId\":\"\",\"StatusPolarity\":1,\"StatusApplyChanceBp\":10000,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"PowerGaugeAmount\":0},\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"HasTaunt\":false,\"Reactions\":[]},\"TargetStatus\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SourceOnlyDamageReductionBp\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"\",\"NameKey\":\"\",\"Polarity\":1,\"Color\":0,\"Behavior\":1,\"Stacking\":1,\"Identity\":0,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[],\"Modifiers\":[],\"PeriodicDamage\":{\"Element\":0,\"Family\":3,\"Timing\":2,\"Scaling\":1,\"CoefficientBp\":10000,\"FixedAmount\":0,\"ConsumeOnTrigger\":false},\"PeriodicHealing\":{\"Timing\":1,\"Scaling\":0,\"CoefficientBp\":10000,\"FixedAmount\":0},\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":{\"Sequence\":[],\"Spread\":{\"Timing\":0,\"RatioBp\":0,\"IncludeAdditionalDamage\":false,\"IsConfigured\":false},\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Kind\":0,\"Target\":1,\"Family\":0,\"Scaling\":0,\"CoefficientBp\":10000,\"Magnitude\":0,\"KeywordId\":\"\",\"Timing\":3,\"HealSource\":3,\"HealAmount\":0,\"HealCoefficientBp\":10000,\"StatusRecipeId\":\"\",\"StatusPolarity\":1,\"StatusApplyChanceBp\":10000,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"PowerGaugeAmount\":0},\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"HasTaunt\":false,\"Reactions\":[]}},\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":2,\"Summon\":null},\"Provenance\":0,\"Wording\":null}]"
+  studioDefinitionJson: "[{\"Category\":0,\"Tier\":0,\"SourceLabel\":\"SCII Seong Mi-Na \xB7 Dragon's Fury\",\"Description\":\"Inflict Power Strike damage equal to 450% of the hero's Attack on all enemies.\",\"SourceDescription\":\"Deals 450% ATK Power Strike damage to all enemies.\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[],\"DamageProfile\":{\"Id\":\"\",\"ExplicitTrueDamage\":false,\"GuaranteedCritical\":false,\"CannotBlock\":false,\"TrueDamageBonusBp\":2000,\"BypassDefense\":false,\"BypassResistance\":false,\"BypassGenericReduction\":false,\"BypassFinalReduction\":false,\"BypassShield\":false,\"BypassConstruct\":false,\"BypassDamageCap\":false,\"BypassFatalSave\":false},\"Explosion\":false,\"ConsumeTargetRecipeId\":\"\",\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":\"\",\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":2,\"Range\":0,\"Reaction\":2,\"ReactionTiming\":0,\"ResolvedHitCount\":2},\"Spread\":{\"Timing\":0,\"RatioBp\":0,\"IncludeAdditionalDamage\":false,\"Conditions\":[],\"IsConfigured\":false},\"Id\":\"fighter.scii-seong.ultimate.c0\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":45000,\"KeywordFactorBp\":10000,\"KeywordId\":\"attack.power-strike\",\"Conditions\":[],\"StatusRecipe\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"\",\"NameKey\":\"\",\"Polarity\":0,\"Color\":0,\"Behavior\":0,\"Stacking\":0,\"Identity\":0,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[],\"Modifiers\":[],\"PeriodicDamage\":{\"Element\":0,\"Family\":3,\"DotType\":0,\"Timing\":2,\"Scaling\":1,\"CoefficientBp\":10000,\"FixedAmount\":0,\"ConsumeOnTrigger\":false},\"PeriodicHealing\":{\"Timing\":1,\"Scaling\":0,\"CoefficientBp\":10000,\"FixedAmount\":0},\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterTriggersOnAllyAttacked\":false,\"AllyDamageRedirectReductionBp\":0,\"OwnerRedirectedDamageBp\":0,\"DisableBlock\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":{\"CounterAnimation\":{\"Style\":0,\"TriggerName\":\"Counter\",\"StepIn\":true},\"Sequence\":[],\"Spread\":{\"Timing\":0,\"RatioBp\":0,\"IncludeAdditionalDamage\":false,\"Conditions\":[],\"IsConfigured\":false},\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Kind\":0,\"Target\":1,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"CoefficientBp\":10000,\"Magnitude\":0,\"KeywordId\":\"\",\"Timing\":3,\"HealSource\":3,\"HealAmount\":0,\"HealCoefficientBp\":10000,\"StatusRecipeId\":\"\",\"StatusPolarity\":1,\"StatusApplyChanceBp\":10000,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"PowerGaugeAmount\":0},\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"ImmuneReactions\":[],\"HasTaunt\":false,\"Reactions\":[]},\"StatTransfer\":{\"CoefficientBp\":5000,\"Stats\":[0,1],\"SourceStatus\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"\",\"NameKey\":\"\",\"Polarity\":0,\"Color\":0,\"Behavior\":1,\"Stacking\":1,\"Identity\":0,\"DurationClock\":0,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[],\"Modifiers\":[],\"PeriodicDamage\":{\"Element\":0,\"Family\":3,\"DotType\":0,\"Timing\":2,\"Scaling\":1,\"CoefficientBp\":10000,\"FixedAmount\":0,\"ConsumeOnTrigger\":false},\"PeriodicHealing\":{\"Timing\":1,\"Scaling\":0,\"CoefficientBp\":10000,\"FixedAmount\":0},\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterTriggersOnAllyAttacked\":false,\"AllyDamageRedirectReductionBp\":0,\"OwnerRedirectedDamageBp\":0,\"DisableBlock\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":{\"CounterAnimation\":{\"Style\":0,\"TriggerName\":\"Counter\",\"StepIn\":true},\"Sequence\":[],\"Spread\":{\"Timing\":0,\"RatioBp\":0,\"IncludeAdditionalDamage\":false,\"Conditions\":[],\"IsConfigured\":false},\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Kind\":0,\"Target\":1,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"CoefficientBp\":10000,\"Magnitude\":0,\"KeywordId\":\"\",\"Timing\":3,\"HealSource\":3,\"HealAmount\":0,\"HealCoefficientBp\":10000,\"StatusRecipeId\":\"\",\"StatusPolarity\":1,\"StatusApplyChanceBp\":10000,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"PowerGaugeAmount\":0},\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"ImmuneReactions\":[],\"HasTaunt\":false,\"Reactions\":[]},\"TargetStatus\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"\",\"NameKey\":\"\",\"Polarity\":1,\"Color\":0,\"Behavior\":1,\"Stacking\":1,\"Identity\":0,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[],\"Modifiers\":[],\"PeriodicDamage\":{\"Element\":0,\"Family\":3,\"DotType\":0,\"Timing\":2,\"Scaling\":1,\"CoefficientBp\":10000,\"FixedAmount\":0,\"ConsumeOnTrigger\":false},\"PeriodicHealing\":{\"Timing\":1,\"Scaling\":0,\"CoefficientBp\":10000,\"FixedAmount\":0},\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterTriggersOnAllyAttacked\":false,\"AllyDamageRedirectReductionBp\":0,\"OwnerRedirectedDamageBp\":0,\"DisableBlock\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":{\"CounterAnimation\":{\"Style\":0,\"TriggerName\":\"Counter\",\"StepIn\":true},\"Sequence\":[],\"Spread\":{\"Timing\":0,\"RatioBp\":0,\"IncludeAdditionalDamage\":false,\"Conditions\":[],\"IsConfigured\":false},\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Kind\":0,\"Target\":1,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"CoefficientBp\":10000,\"Magnitude\":0,\"KeywordId\":\"\",\"Timing\":3,\"HealSource\":3,\"HealAmount\":0,\"HealCoefficientBp\":10000,\"StatusRecipeId\":\"\",\"StatusPolarity\":1,\"StatusApplyChanceBp\":10000,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"PowerGaugeAmount\":0},\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"ImmuneReactions\":[],\"HasTaunt\":false,\"Reactions\":[]}},\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":2,\"Summon\":null,\"Field\":null},\"Provenance\":0,\"Wording\":null},{\"Category\":0,\"Tier\":1,\"SourceLabel\":\"SCII Seong Mi-Na \xB7 Dragon's Fury\",\"Description\":\"Inflict Power Strike damage equal to 500% of the hero's Attack on all enemies.\",\"SourceDescription\":\"Deals 500% ATK Power Strike damage to all enemies.\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[],\"DamageProfile\":{\"Id\":\"\",\"ExplicitTrueDamage\":false,\"GuaranteedCritical\":false,\"CannotBlock\":false,\"TrueDamageBonusBp\":2000,\"BypassDefense\":false,\"BypassResistance\":false,\"BypassGenericReduction\":false,\"BypassFinalReduction\":false,\"BypassShield\":false,\"BypassConstruct\":false,\"BypassDamageCap\":false,\"BypassFatalSave\":false},\"Explosion\":false,\"ConsumeTargetRecipeId\":\"\",\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":\"\",\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":2,\"Range\":0,\"Reaction\":2,\"ReactionTiming\":0,\"ResolvedHitCount\":2},\"Spread\":{\"Timing\":0,\"RatioBp\":0,\"IncludeAdditionalDamage\":false,\"Conditions\":[],\"IsConfigured\":false},\"Id\":\"fighter.scii-seong.ultimate.c1\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":50000,\"KeywordFactorBp\":10000,\"KeywordId\":\"attack.power-strike\",\"Conditions\":[],\"StatusRecipe\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"\",\"NameKey\":\"\",\"Polarity\":0,\"Color\":0,\"Behavior\":0,\"Stacking\":0,\"Identity\":0,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[],\"Modifiers\":[],\"PeriodicDamage\":{\"Element\":0,\"Family\":3,\"DotType\":0,\"Timing\":2,\"Scaling\":1,\"CoefficientBp\":10000,\"FixedAmount\":0,\"ConsumeOnTrigger\":false},\"PeriodicHealing\":{\"Timing\":1,\"Scaling\":0,\"CoefficientBp\":10000,\"FixedAmount\":0},\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterTriggersOnAllyAttacked\":false,\"AllyDamageRedirectReductionBp\":0,\"OwnerRedirectedDamageBp\":0,\"DisableBlock\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":{\"CounterAnimation\":{\"Style\":0,\"TriggerName\":\"Counter\",\"StepIn\":true},\"Sequence\":[],\"Spread\":{\"Timing\":0,\"RatioBp\":0,\"IncludeAdditionalDamage\":false,\"Conditions\":[],\"IsConfigured\":false},\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Kind\":0,\"Target\":1,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"CoefficientBp\":10000,\"Magnitude\":0,\"KeywordId\":\"\",\"Timing\":3,\"HealSource\":3,\"HealAmount\":0,\"HealCoefficientBp\":10000,\"StatusRecipeId\":\"\",\"StatusPolarity\":1,\"StatusApplyChanceBp\":10000,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"PowerGaugeAmount\":0},\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"ImmuneReactions\":[],\"HasTaunt\":false,\"Reactions\":[]},\"StatTransfer\":{\"CoefficientBp\":5000,\"Stats\":[0,1],\"SourceStatus\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"\",\"NameKey\":\"\",\"Polarity\":0,\"Color\":0,\"Behavior\":1,\"Stacking\":1,\"Identity\":0,\"DurationClock\":0,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[],\"Modifiers\":[],\"PeriodicDamage\":{\"Element\":0,\"Family\":3,\"DotType\":0,\"Timing\":2,\"Scaling\":1,\"CoefficientBp\":10000,\"FixedAmount\":0,\"ConsumeOnTrigger\":false},\"PeriodicHealing\":{\"Timing\":1,\"Scaling\":0,\"CoefficientBp\":10000,\"FixedAmount\":0},\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterTriggersOnAllyAttacked\":false,\"AllyDamageRedirectReductionBp\":0,\"OwnerRedirectedDamageBp\":0,\"DisableBlock\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":{\"CounterAnimation\":{\"Style\":0,\"TriggerName\":\"Counter\",\"StepIn\":true},\"Sequence\":[],\"Spread\":{\"Timing\":0,\"RatioBp\":0,\"IncludeAdditionalDamage\":false,\"Conditions\":[],\"IsConfigured\":false},\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Kind\":0,\"Target\":1,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"CoefficientBp\":10000,\"Magnitude\":0,\"KeywordId\":\"\",\"Timing\":3,\"HealSource\":3,\"HealAmount\":0,\"HealCoefficientBp\":10000,\"StatusRecipeId\":\"\",\"StatusPolarity\":1,\"StatusApplyChanceBp\":10000,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"PowerGaugeAmount\":0},\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"ImmuneReactions\":[],\"HasTaunt\":false,\"Reactions\":[]},\"TargetStatus\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"\",\"NameKey\":\"\",\"Polarity\":1,\"Color\":0,\"Behavior\":1,\"Stacking\":1,\"Identity\":0,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[],\"Modifiers\":[],\"PeriodicDamage\":{\"Element\":0,\"Family\":3,\"DotType\":0,\"Timing\":2,\"Scaling\":1,\"CoefficientBp\":10000,\"FixedAmount\":0,\"ConsumeOnTrigger\":false},\"PeriodicHealing\":{\"Timing\":1,\"Scaling\":0,\"CoefficientBp\":10000,\"FixedAmount\":0},\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterTriggersOnAllyAttacked\":false,\"AllyDamageRedirectReductionBp\":0,\"OwnerRedirectedDamageBp\":0,\"DisableBlock\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":{\"CounterAnimation\":{\"Style\":0,\"TriggerName\":\"Counter\",\"StepIn\":true},\"Sequence\":[],\"Spread\":{\"Timing\":0,\"RatioBp\":0,\"IncludeAdditionalDamage\":false,\"Conditions\":[],\"IsConfigured\":false},\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Kind\":0,\"Target\":1,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"CoefficientBp\":10000,\"Magnitude\":0,\"KeywordId\":\"\",\"Timing\":3,\"HealSource\":3,\"HealAmount\":0,\"HealCoefficientBp\":10000,\"StatusRecipeId\":\"\",\"StatusPolarity\":1,\"StatusApplyChanceBp\":10000,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"PowerGaugeAmount\":0},\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"ImmuneReactions\":[],\"HasTaunt\":false,\"Reactions\":[]}},\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":2,\"Summon\":null,\"Field\":null},\"Provenance\":0,\"Wording\":null},{\"Category\":0,\"Tier\":2,\"SourceLabel\":\"SCII Seong Mi-Na \xB7 Dragon's Fury\",\"Description\":\"Inflict Power Strike damage equal to 550% of the hero's Attack on all enemies.\",\"SourceDescription\":\"Deals 550% ATK Power Strike damage to all enemies.\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[],\"DamageProfile\":{\"Id\":\"\",\"ExplicitTrueDamage\":false,\"GuaranteedCritical\":false,\"CannotBlock\":false,\"TrueDamageBonusBp\":2000,\"BypassDefense\":false,\"BypassResistance\":false,\"BypassGenericReduction\":false,\"BypassFinalReduction\":false,\"BypassShield\":false,\"BypassConstruct\":false,\"BypassDamageCap\":false,\"BypassFatalSave\":false},\"Explosion\":false,\"ConsumeTargetRecipeId\":\"\",\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":\"\",\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":2,\"Range\":0,\"Reaction\":2,\"ReactionTiming\":0,\"ResolvedHitCount\":2},\"Spread\":{\"Timing\":0,\"RatioBp\":0,\"IncludeAdditionalDamage\":false,\"Conditions\":[],\"IsConfigured\":false},\"Id\":\"fighter.scii-seong.ultimate.c2\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":55000,\"KeywordFactorBp\":10000,\"KeywordId\":\"attack.power-strike\",\"Conditions\":[],\"StatusRecipe\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"\",\"NameKey\":\"\",\"Polarity\":0,\"Color\":0,\"Behavior\":0,\"Stacking\":0,\"Identity\":0,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[],\"Modifiers\":[],\"PeriodicDamage\":{\"Element\":0,\"Family\":3,\"DotType\":0,\"Timing\":2,\"Scaling\":1,\"CoefficientBp\":10000,\"FixedAmount\":0,\"ConsumeOnTrigger\":false},\"PeriodicHealing\":{\"Timing\":1,\"Scaling\":0,\"CoefficientBp\":10000,\"FixedAmount\":0},\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterTriggersOnAllyAttacked\":false,\"AllyDamageRedirectReductionBp\":0,\"OwnerRedirectedDamageBp\":0,\"DisableBlock\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":{\"CounterAnimation\":{\"Style\":0,\"TriggerName\":\"Counter\",\"StepIn\":true},\"Sequence\":[],\"Spread\":{\"Timing\":0,\"RatioBp\":0,\"IncludeAdditionalDamage\":false,\"Conditions\":[],\"IsConfigured\":false},\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Kind\":0,\"Target\":1,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"CoefficientBp\":10000,\"Magnitude\":0,\"KeywordId\":\"\",\"Timing\":3,\"HealSource\":3,\"HealAmount\":0,\"HealCoefficientBp\":10000,\"StatusRecipeId\":\"\",\"StatusPolarity\":1,\"StatusApplyChanceBp\":10000,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"PowerGaugeAmount\":0},\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"ImmuneReactions\":[],\"HasTaunt\":false,\"Reactions\":[]},\"StatTransfer\":{\"CoefficientBp\":5000,\"Stats\":[0,1],\"SourceStatus\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"\",\"NameKey\":\"\",\"Polarity\":0,\"Color\":0,\"Behavior\":1,\"Stacking\":1,\"Identity\":0,\"DurationClock\":0,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[],\"Modifiers\":[],\"PeriodicDamage\":{\"Element\":0,\"Family\":3,\"DotType\":0,\"Timing\":2,\"Scaling\":1,\"CoefficientBp\":10000,\"FixedAmount\":0,\"ConsumeOnTrigger\":false},\"PeriodicHealing\":{\"Timing\":1,\"Scaling\":0,\"CoefficientBp\":10000,\"FixedAmount\":0},\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterTriggersOnAllyAttacked\":false,\"AllyDamageRedirectReductionBp\":0,\"OwnerRedirectedDamageBp\":0,\"DisableBlock\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":{\"CounterAnimation\":{\"Style\":0,\"TriggerName\":\"Counter\",\"StepIn\":true},\"Sequence\":[],\"Spread\":{\"Timing\":0,\"RatioBp\":0,\"IncludeAdditionalDamage\":false,\"Conditions\":[],\"IsConfigured\":false},\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Kind\":0,\"Target\":1,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"CoefficientBp\":10000,\"Magnitude\":0,\"KeywordId\":\"\",\"Timing\":3,\"HealSource\":3,\"HealAmount\":0,\"HealCoefficientBp\":10000,\"StatusRecipeId\":\"\",\"StatusPolarity\":1,\"StatusApplyChanceBp\":10000,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"PowerGaugeAmount\":0},\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"ImmuneReactions\":[],\"HasTaunt\":false,\"Reactions\":[]},\"TargetStatus\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"\",\"NameKey\":\"\",\"Polarity\":1,\"Color\":0,\"Behavior\":1,\"Stacking\":1,\"Identity\":0,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[],\"Modifiers\":[],\"PeriodicDamage\":{\"Element\":0,\"Family\":3,\"DotType\":0,\"Timing\":2,\"Scaling\":1,\"CoefficientBp\":10000,\"FixedAmount\":0,\"ConsumeOnTrigger\":false},\"PeriodicHealing\":{\"Timing\":1,\"Scaling\":0,\"CoefficientBp\":10000,\"FixedAmount\":0},\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterTriggersOnAllyAttacked\":false,\"AllyDamageRedirectReductionBp\":0,\"OwnerRedirectedDamageBp\":0,\"DisableBlock\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":{\"CounterAnimation\":{\"Style\":0,\"TriggerName\":\"Counter\",\"StepIn\":true},\"Sequence\":[],\"Spread\":{\"Timing\":0,\"RatioBp\":0,\"IncludeAdditionalDamage\":false,\"Conditions\":[],\"IsConfigured\":false},\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Kind\":0,\"Target\":1,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"CoefficientBp\":10000,\"Magnitude\":0,\"KeywordId\":\"\",\"Timing\":3,\"HealSource\":3,\"HealAmount\":0,\"HealCoefficientBp\":10000,\"StatusRecipeId\":\"\",\"StatusPolarity\":1,\"StatusApplyChanceBp\":10000,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"PowerGaugeAmount\":0},\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"ImmuneReactions\":[],\"HasTaunt\":false,\"Reactions\":[]}},\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":2,\"Summon\":null,\"Field\":null},\"Provenance\":0,\"Wording\":null},{\"Category\":0,\"Tier\":3,\"SourceLabel\":\"SCII Seong Mi-Na \xB7 Dragon's Fury\",\"Description\":\"Inflict Power Strike damage equal to 600% of the hero's Attack on all enemies.\",\"SourceDescription\":\"Deals 600% ATK Power Strike damage to all enemies.\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[],\"DamageProfile\":{\"Id\":\"\",\"ExplicitTrueDamage\":false,\"GuaranteedCritical\":false,\"CannotBlock\":false,\"TrueDamageBonusBp\":2000,\"BypassDefense\":false,\"BypassResistance\":false,\"BypassGenericReduction\":false,\"BypassFinalReduction\":false,\"BypassShield\":false,\"BypassConstruct\":false,\"BypassDamageCap\":false,\"BypassFatalSave\":false},\"Explosion\":false,\"ConsumeTargetRecipeId\":\"\",\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":\"\",\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":2,\"Range\":0,\"Reaction\":2,\"ReactionTiming\":0,\"ResolvedHitCount\":2},\"Spread\":{\"Timing\":0,\"RatioBp\":0,\"IncludeAdditionalDamage\":false,\"Conditions\":[],\"IsConfigured\":false},\"Id\":\"fighter.scii-seong.ultimate.c3\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":60000,\"KeywordFactorBp\":10000,\"KeywordId\":\"attack.power-strike\",\"Conditions\":[],\"StatusRecipe\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"\",\"NameKey\":\"\",\"Polarity\":0,\"Color\":0,\"Behavior\":0,\"Stacking\":0,\"Identity\":0,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[],\"Modifiers\":[],\"PeriodicDamage\":{\"Element\":0,\"Family\":3,\"DotType\":0,\"Timing\":2,\"Scaling\":1,\"CoefficientBp\":10000,\"FixedAmount\":0,\"ConsumeOnTrigger\":false},\"PeriodicHealing\":{\"Timing\":1,\"Scaling\":0,\"CoefficientBp\":10000,\"FixedAmount\":0},\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterTriggersOnAllyAttacked\":false,\"AllyDamageRedirectReductionBp\":0,\"OwnerRedirectedDamageBp\":0,\"DisableBlock\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":{\"CounterAnimation\":{\"Style\":0,\"TriggerName\":\"Counter\",\"StepIn\":true},\"Sequence\":[],\"Spread\":{\"Timing\":0,\"RatioBp\":0,\"IncludeAdditionalDamage\":false,\"Conditions\":[],\"IsConfigured\":false},\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Kind\":0,\"Target\":1,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"CoefficientBp\":10000,\"Magnitude\":0,\"KeywordId\":\"\",\"Timing\":3,\"HealSource\":3,\"HealAmount\":0,\"HealCoefficientBp\":10000,\"StatusRecipeId\":\"\",\"StatusPolarity\":1,\"StatusApplyChanceBp\":10000,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"PowerGaugeAmount\":0},\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"ImmuneReactions\":[],\"HasTaunt\":false,\"Reactions\":[]},\"StatTransfer\":{\"CoefficientBp\":5000,\"Stats\":[0,1],\"SourceStatus\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"\",\"NameKey\":\"\",\"Polarity\":0,\"Color\":0,\"Behavior\":1,\"Stacking\":1,\"Identity\":0,\"DurationClock\":0,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[],\"Modifiers\":[],\"PeriodicDamage\":{\"Element\":0,\"Family\":3,\"DotType\":0,\"Timing\":2,\"Scaling\":1,\"CoefficientBp\":10000,\"FixedAmount\":0,\"ConsumeOnTrigger\":false},\"PeriodicHealing\":{\"Timing\":1,\"Scaling\":0,\"CoefficientBp\":10000,\"FixedAmount\":0},\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterTriggersOnAllyAttacked\":false,\"AllyDamageRedirectReductionBp\":0,\"OwnerRedirectedDamageBp\":0,\"DisableBlock\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":{\"CounterAnimation\":{\"Style\":0,\"TriggerName\":\"Counter\",\"StepIn\":true},\"Sequence\":[],\"Spread\":{\"Timing\":0,\"RatioBp\":0,\"IncludeAdditionalDamage\":false,\"Conditions\":[],\"IsConfigured\":false},\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Kind\":0,\"Target\":1,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"CoefficientBp\":10000,\"Magnitude\":0,\"KeywordId\":\"\",\"Timing\":3,\"HealSource\":3,\"HealAmount\":0,\"HealCoefficientBp\":10000,\"StatusRecipeId\":\"\",\"StatusPolarity\":1,\"StatusApplyChanceBp\":10000,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"PowerGaugeAmount\":0},\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"ImmuneReactions\":[],\"HasTaunt\":false,\"Reactions\":[]},\"TargetStatus\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"\",\"NameKey\":\"\",\"Polarity\":1,\"Color\":0,\"Behavior\":1,\"Stacking\":1,\"Identity\":0,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[],\"Modifiers\":[],\"PeriodicDamage\":{\"Element\":0,\"Family\":3,\"DotType\":0,\"Timing\":2,\"Scaling\":1,\"CoefficientBp\":10000,\"FixedAmount\":0,\"ConsumeOnTrigger\":false},\"PeriodicHealing\":{\"Timing\":1,\"Scaling\":0,\"CoefficientBp\":10000,\"FixedAmount\":0},\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterTriggersOnAllyAttacked\":false,\"AllyDamageRedirectReductionBp\":0,\"OwnerRedirectedDamageBp\":0,\"DisableBlock\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":{\"CounterAnimation\":{\"Style\":0,\"TriggerName\":\"Counter\",\"StepIn\":true},\"Sequence\":[],\"Spread\":{\"Timing\":0,\"RatioBp\":0,\"IncludeAdditionalDamage\":false,\"Conditions\":[],\"IsConfigured\":false},\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Kind\":0,\"Target\":1,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"CoefficientBp\":10000,\"Magnitude\":0,\"KeywordId\":\"\",\"Timing\":3,\"HealSource\":3,\"HealAmount\":0,\"HealCoefficientBp\":10000,\"StatusRecipeId\":\"\",\"StatusPolarity\":1,\"StatusApplyChanceBp\":10000,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"PowerGaugeAmount\":0},\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"ImmuneReactions\":[],\"HasTaunt\":false,\"Reactions\":[]}},\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":2,\"Summon\":null,\"Field\":null},\"Provenance\":0,\"Wording\":null},{\"Category\":0,\"Tier\":4,\"SourceLabel\":\"SCII Seong Mi-Na \xB7 Dragon's Fury\",\"Description\":\"Inflict Power Strike damage equal to 650% of the hero's Attack on all enemies.\",\"SourceDescription\":\"Deals 650% ATK Power Strike damage to all enemies.\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[],\"DamageProfile\":{\"Id\":\"\",\"ExplicitTrueDamage\":false,\"GuaranteedCritical\":false,\"CannotBlock\":false,\"TrueDamageBonusBp\":2000,\"BypassDefense\":false,\"BypassResistance\":false,\"BypassGenericReduction\":false,\"BypassFinalReduction\":false,\"BypassShield\":false,\"BypassConstruct\":false,\"BypassDamageCap\":false,\"BypassFatalSave\":false},\"Explosion\":false,\"ConsumeTargetRecipeId\":\"\",\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":\"\",\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":2,\"Range\":0,\"Reaction\":2,\"ReactionTiming\":0,\"ResolvedHitCount\":2},\"Spread\":{\"Timing\":0,\"RatioBp\":0,\"IncludeAdditionalDamage\":false,\"Conditions\":[],\"IsConfigured\":false},\"Id\":\"fighter.scii-seong.ultimate.c4\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":65000,\"KeywordFactorBp\":10000,\"KeywordId\":\"attack.power-strike\",\"Conditions\":[],\"StatusRecipe\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"\",\"NameKey\":\"\",\"Polarity\":0,\"Color\":0,\"Behavior\":0,\"Stacking\":0,\"Identity\":0,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[],\"Modifiers\":[],\"PeriodicDamage\":{\"Element\":0,\"Family\":3,\"DotType\":0,\"Timing\":2,\"Scaling\":1,\"CoefficientBp\":10000,\"FixedAmount\":0,\"ConsumeOnTrigger\":false},\"PeriodicHealing\":{\"Timing\":1,\"Scaling\":0,\"CoefficientBp\":10000,\"FixedAmount\":0},\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterTriggersOnAllyAttacked\":false,\"AllyDamageRedirectReductionBp\":0,\"OwnerRedirectedDamageBp\":0,\"DisableBlock\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":{\"CounterAnimation\":{\"Style\":0,\"TriggerName\":\"Counter\",\"StepIn\":true},\"Sequence\":[],\"Spread\":{\"Timing\":0,\"RatioBp\":0,\"IncludeAdditionalDamage\":false,\"Conditions\":[],\"IsConfigured\":false},\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Kind\":0,\"Target\":1,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"CoefficientBp\":10000,\"Magnitude\":0,\"KeywordId\":\"\",\"Timing\":3,\"HealSource\":3,\"HealAmount\":0,\"HealCoefficientBp\":10000,\"StatusRecipeId\":\"\",\"StatusPolarity\":1,\"StatusApplyChanceBp\":10000,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"PowerGaugeAmount\":0},\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"ImmuneReactions\":[],\"HasTaunt\":false,\"Reactions\":[]},\"StatTransfer\":{\"CoefficientBp\":5000,\"Stats\":[0,1],\"SourceStatus\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"\",\"NameKey\":\"\",\"Polarity\":0,\"Color\":0,\"Behavior\":1,\"Stacking\":1,\"Identity\":0,\"DurationClock\":0,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[],\"Modifiers\":[],\"PeriodicDamage\":{\"Element\":0,\"Family\":3,\"DotType\":0,\"Timing\":2,\"Scaling\":1,\"CoefficientBp\":10000,\"FixedAmount\":0,\"ConsumeOnTrigger\":false},\"PeriodicHealing\":{\"Timing\":1,\"Scaling\":0,\"CoefficientBp\":10000,\"FixedAmount\":0},\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterTriggersOnAllyAttacked\":false,\"AllyDamageRedirectReductionBp\":0,\"OwnerRedirectedDamageBp\":0,\"DisableBlock\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":{\"CounterAnimation\":{\"Style\":0,\"TriggerName\":\"Counter\",\"StepIn\":true},\"Sequence\":[],\"Spread\":{\"Timing\":0,\"RatioBp\":0,\"IncludeAdditionalDamage\":false,\"Conditions\":[],\"IsConfigured\":false},\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Kind\":0,\"Target\":1,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"CoefficientBp\":10000,\"Magnitude\":0,\"KeywordId\":\"\",\"Timing\":3,\"HealSource\":3,\"HealAmount\":0,\"HealCoefficientBp\":10000,\"StatusRecipeId\":\"\",\"StatusPolarity\":1,\"StatusApplyChanceBp\":10000,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"PowerGaugeAmount\":0},\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"ImmuneReactions\":[],\"HasTaunt\":false,\"Reactions\":[]},\"TargetStatus\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"\",\"NameKey\":\"\",\"Polarity\":1,\"Color\":0,\"Behavior\":1,\"Stacking\":1,\"Identity\":0,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[],\"Modifiers\":[],\"PeriodicDamage\":{\"Element\":0,\"Family\":3,\"DotType\":0,\"Timing\":2,\"Scaling\":1,\"CoefficientBp\":10000,\"FixedAmount\":0,\"ConsumeOnTrigger\":false},\"PeriodicHealing\":{\"Timing\":1,\"Scaling\":0,\"CoefficientBp\":10000,\"FixedAmount\":0},\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterTriggersOnAllyAttacked\":false,\"AllyDamageRedirectReductionBp\":0,\"OwnerRedirectedDamageBp\":0,\"DisableBlock\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":{\"CounterAnimation\":{\"Style\":0,\"TriggerName\":\"Counter\",\"StepIn\":true},\"Sequence\":[],\"Spread\":{\"Timing\":0,\"RatioBp\":0,\"IncludeAdditionalDamage\":false,\"Conditions\":[],\"IsConfigured\":false},\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Kind\":0,\"Target\":1,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"CoefficientBp\":10000,\"Magnitude\":0,\"KeywordId\":\"\",\"Timing\":3,\"HealSource\":3,\"HealAmount\":0,\"HealCoefficientBp\":10000,\"StatusRecipeId\":\"\",\"StatusPolarity\":1,\"StatusApplyChanceBp\":10000,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"PowerGaugeAmount\":0},\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"ImmuneReactions\":[],\"HasTaunt\":false,\"Reactions\":[]}},\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":2,\"Summon\":null,\"Field\":null},\"Provenance\":0,\"Wording\":null},{\"Category\":0,\"Tier\":5,\"SourceLabel\":\"SCII Seong Mi-Na \xB7 Dragon's Fury\",\"Description\":\"Inflict Power Strike damage equal to 700% of the hero's Attack on all enemies.\",\"SourceDescription\":\"Deals 700% ATK Power Strike damage to all enemies.\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[],\"DamageProfile\":{\"Id\":\"\",\"ExplicitTrueDamage\":false,\"GuaranteedCritical\":false,\"CannotBlock\":false,\"TrueDamageBonusBp\":2000,\"BypassDefense\":false,\"BypassResistance\":false,\"BypassGenericReduction\":false,\"BypassFinalReduction\":false,\"BypassShield\":false,\"BypassConstruct\":false,\"BypassDamageCap\":false,\"BypassFatalSave\":false},\"Explosion\":false,\"ConsumeTargetRecipeId\":\"\",\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":\"\",\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":2,\"Range\":0,\"Reaction\":2,\"ReactionTiming\":0,\"ResolvedHitCount\":2},\"Spread\":{\"Timing\":0,\"RatioBp\":0,\"IncludeAdditionalDamage\":false,\"Conditions\":[],\"IsConfigured\":false},\"Id\":\"fighter.scii-seong.ultimate.c5\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":70000,\"KeywordFactorBp\":10000,\"KeywordId\":\"attack.power-strike\",\"Conditions\":[],\"StatusRecipe\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"\",\"NameKey\":\"\",\"Polarity\":0,\"Color\":0,\"Behavior\":0,\"Stacking\":0,\"Identity\":0,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[],\"Modifiers\":[],\"PeriodicDamage\":{\"Element\":0,\"Family\":3,\"DotType\":0,\"Timing\":2,\"Scaling\":1,\"CoefficientBp\":10000,\"FixedAmount\":0,\"ConsumeOnTrigger\":false},\"PeriodicHealing\":{\"Timing\":1,\"Scaling\":0,\"CoefficientBp\":10000,\"FixedAmount\":0},\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterTriggersOnAllyAttacked\":false,\"AllyDamageRedirectReductionBp\":0,\"OwnerRedirectedDamageBp\":0,\"DisableBlock\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":{\"CounterAnimation\":{\"Style\":0,\"TriggerName\":\"Counter\",\"StepIn\":true},\"Sequence\":[],\"Spread\":{\"Timing\":0,\"RatioBp\":0,\"IncludeAdditionalDamage\":false,\"Conditions\":[],\"IsConfigured\":false},\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Kind\":0,\"Target\":1,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"CoefficientBp\":10000,\"Magnitude\":0,\"KeywordId\":\"\",\"Timing\":3,\"HealSource\":3,\"HealAmount\":0,\"HealCoefficientBp\":10000,\"StatusRecipeId\":\"\",\"StatusPolarity\":1,\"StatusApplyChanceBp\":10000,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"PowerGaugeAmount\":0},\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"ImmuneReactions\":[],\"HasTaunt\":false,\"Reactions\":[]},\"StatTransfer\":{\"CoefficientBp\":5000,\"Stats\":[0,1],\"SourceStatus\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"\",\"NameKey\":\"\",\"Polarity\":0,\"Color\":0,\"Behavior\":1,\"Stacking\":1,\"Identity\":0,\"DurationClock\":0,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[],\"Modifiers\":[],\"PeriodicDamage\":{\"Element\":0,\"Family\":3,\"DotType\":0,\"Timing\":2,\"Scaling\":1,\"CoefficientBp\":10000,\"FixedAmount\":0,\"ConsumeOnTrigger\":false},\"PeriodicHealing\":{\"Timing\":1,\"Scaling\":0,\"CoefficientBp\":10000,\"FixedAmount\":0},\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterTriggersOnAllyAttacked\":false,\"AllyDamageRedirectReductionBp\":0,\"OwnerRedirectedDamageBp\":0,\"DisableBlock\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":{\"CounterAnimation\":{\"Style\":0,\"TriggerName\":\"Counter\",\"StepIn\":true},\"Sequence\":[],\"Spread\":{\"Timing\":0,\"RatioBp\":0,\"IncludeAdditionalDamage\":false,\"Conditions\":[],\"IsConfigured\":false},\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Kind\":0,\"Target\":1,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"CoefficientBp\":10000,\"Magnitude\":0,\"KeywordId\":\"\",\"Timing\":3,\"HealSource\":3,\"HealAmount\":0,\"HealCoefficientBp\":10000,\"StatusRecipeId\":\"\",\"StatusPolarity\":1,\"StatusApplyChanceBp\":10000,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"PowerGaugeAmount\":0},\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"ImmuneReactions\":[],\"HasTaunt\":false,\"Reactions\":[]},\"TargetStatus\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"\",\"NameKey\":\"\",\"Polarity\":1,\"Color\":0,\"Behavior\":1,\"Stacking\":1,\"Identity\":0,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[],\"Modifiers\":[],\"PeriodicDamage\":{\"Element\":0,\"Family\":3,\"DotType\":0,\"Timing\":2,\"Scaling\":1,\"CoefficientBp\":10000,\"FixedAmount\":0,\"ConsumeOnTrigger\":false},\"PeriodicHealing\":{\"Timing\":1,\"Scaling\":0,\"CoefficientBp\":10000,\"FixedAmount\":0},\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterTriggersOnAllyAttacked\":false,\"AllyDamageRedirectReductionBp\":0,\"OwnerRedirectedDamageBp\":0,\"DisableBlock\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":{\"CounterAnimation\":{\"Style\":0,\"TriggerName\":\"Counter\",\"StepIn\":true},\"Sequence\":[],\"Spread\":{\"Timing\":0,\"RatioBp\":0,\"IncludeAdditionalDamage\":false,\"Conditions\":[],\"IsConfigured\":false},\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Kind\":0,\"Target\":1,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"CoefficientBp\":10000,\"Magnitude\":0,\"KeywordId\":\"\",\"Timing\":3,\"HealSource\":3,\"HealAmount\":0,\"HealCoefficientBp\":10000,\"StatusRecipeId\":\"\",\"StatusPolarity\":1,\"StatusApplyChanceBp\":10000,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"PowerGaugeAmount\":0},\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"ImmuneReactions\":[],\"HasTaunt\":false,\"Reactions\":[]}},\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":2,\"Summon\":null,\"Field\":null},\"Provenance\":0,\"Wording\":null}]"
   hasStudioCardSettings: 1
   studioCategory: 0
   studioTargetScope: 3

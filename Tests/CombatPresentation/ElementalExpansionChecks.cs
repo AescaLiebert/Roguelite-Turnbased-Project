@@ -8,7 +8,7 @@ internal static partial class BattlePlaybackChecks
 {
     private static void DotBonus(FighterState source, int amount) => StatusSystem.Apply(source, source.Id, source.Side,
         new StatusRecipeDefinition { Id = "fixture.dot-bonus", Polarity = StatusPolarity.Buff, DefaultDuration = 10,
-            Modifiers = new List<StatModifierDefinition> { new StatModifierDefinition { Target = ModifierTarget.FamilyDamageDealt,
+            Modifiers = new List<StatModifierDefinition> { new StatModifierDefinition { Target = ModifierTarget.DamageDealt,
                 Family = DamageFamily.DamageOverTime, Amount = amount } } }, "dot-bonus", "fixture", 1);
 
     private static void ElementalExpansionChecks()

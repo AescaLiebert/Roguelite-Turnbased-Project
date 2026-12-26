@@ -1,0 +1,81 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee29a43cb258c704eb29ebc05fba9245, type: 3}
+  m_Name: bennett
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterObject
+  definitionId: fighter.official.bennett
+  runtimeReady: 1
+  familyId: family.bennett
+  seriesId: series.genshin-impact
+  role: Supporter
+  mainPhase: 3
+  subPhase: 1
+  traitIds:
+  - trait.male
+  - trait.genshin-impact
+  - trait.region.mondstadt
+  - trait.genshin-pyro
+  - trait.fire-elements
+  passiveSourceDescription: "\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E44\u0E21\u0E48\u0E2A\u0E32\u0E21\u0E32\u0E23\u0E16\u0E16\u0E39\u0E01\u0E25\u0E14\u0E2A\u0E41\u0E15\u0E17\u0E44\u0E14\u0E49 \u0E40\u0E21\u0E37\u0E48\u0E2D\u0E08\u0E31\u0E14\u0E17\u0E35\u0E21\u0E17\u0E35\u0E48\u0E21\u0E35\u0E18\u0E32\u0E15\u0E38 Pyro \u0E15\u0E31\u0E49\u0E07\u0E41\u0E15\u0E48 2 \u0E04\u0E19\u0E02\u0E36\u0E49\u0E19\u0E44\u0E1B\u0E08\u0E30\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E2D\u0E31\u0E15\u0E23\u0E32\u0E1F\u0E37\u0E49\u0E19\u0E1F\u0E39 +15% \u0E41\u0E25\u0E30\u0E2D\u0E31\u0E15\u0E23\u0E32\u0E40\u0E08\u0E32\u0E30\u0E40\u0E01\u0E23\u0E32\u0E30 +20% \u0E43\u0E2B\u0E49\u0E1E\u0E27\u0E01\u0E1E\u0E49\u0E2D\u0E07\n\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E21\u0E35\u0E40\u0E01\u0E08\u0E15\u0E31\u0E49\u0E07\u0E41\u0E15\u0E48 4 \u0E08\u0E38\u0E14\u0E02\u0E36\u0E49\u0E19\u0E44\u0E1B\u0E08\u0E30\u0E44\u0E21\u0E48\u0E2A\u0E32\u0E21\u0E32\u0E23\u0E16\u0E16\u0E39\u0E01\u0E25\u0E14\u0E40\u0E01\u0E08\u0E44\u0E14\u0E49\u0E41\u0E25\u0E30\u0E25\u0E14\u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48\u0E17\u0E35\u0E21 Pyro \u0E44\u0E14\u0E49\u0E23\u0E31\u0E1A -18%\n\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E2D\u0E22\u0E39\u0E48\u0E43\u0E19 \"Inspiration Field\" \u0E08\u0E30\u0E44\u0E14\u0E49\u0E23\u0E31\u0E1A\u0E2D\u0E31\u0E15\u0E23\u0E32\u0E40\u0E23\u0E48\u0E07\u0E40\u0E01\u0E08 +50%\n[Gnosis Reaction: \u0E40\u0E21\u0E37\u0E48\u0E2D\u0E08\u0E31\u0E14\u0E17\u0E35\u0E21\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14\u0E40\u0E1B\u0E47\u0E19 \"Genshin Impact\" (\u0E23\u0E27\u0E21\u0E16\u0E36\u0E07 SUB) \u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E17\u0E35\u0E48\u0E40\u0E1B\u0E47\u0E19\u0E14\u0E2D\u0E17\u0E08\u0E30\u0E40\u0E01\u0E34\u0E14\u0E1B\u0E0F\u0E34\u0E01\u0E34\u0E23\u0E34\u0E22\u0E32\u0E44\u0E14\u0E49]"
+  passiveSourceType: 1
+  passiveRestriction: 1
+  passiveDefinition: {fileID: 11400000, guid: f454a74806d9b5277683e19c9d008c7a, type: 2}
+  studioSchema: 1
+  studioMetadataJson: "{\"CategoryId\":3002,\"MainPhase\":3,\"SubPhase\":1,\"SchemaVersion\":1,\"RuntimeReady\":true,\"Id\":\"fighter.official.bennett\",\"SourceId\":\"notion:3f5c743aca6c8055bfbadb4f19d1085e\",\"SourceRecord\":0,\"DisplayName\":\"Bennett\",\"FamilyId\":\"family.bennett\",\"Role\":\"Supporter\",\"SeriesId\":\"series.genshin-impact\",\"AttributeId\":\"attribute.red\",\"RarityId\":\"rarity.sr\",\"TraitIds\":[\"trait.male\",\"trait.genshin-impact\",\"trait.region.mondstadt\",\"trait.genshin-pyro\",\"trait.fire-elements\"],\"BaseStats\":{\"Attack\":350,\"Defense\":180,\"MaxHealth\":5000,\"CombatClass\":3010,\"HasDerivedCombatClass\":false,\"CombatClassReferenceValue\":0,\"CombatClassFlatBonus\":0,\"ConstellationCombatClassBonus\":0,\"CombatClassReferenceScore\":0,\"CombatClassGrowthScore\":0,\"PierceBp\":500,\"ResistanceBp\":2000,\"RegenerationBp\":2000,\"CritChanceBp\":1000,\"CritDamageBp\":13000,\"CritResistanceBp\":1500,\"CritDefenseBp\":2000,\"RecoveryBp\":11000,\"BlockChanceBp\":700,\"BlockPowerBp\":500,\"LifeStealBp\":300,\"EvadeBp\":800,\"PerceptionBp\":10000,\"ControlBp\":10000,\"AvoidanceBp\":10000,\"ReflectDamageBp\":0,\"DamageOverTimeDealtBp\":0,\"DamageDealtBp\":0,\"AdditionalDamageDealtBp\":0,\"ShieldEfficiencyBp\":0,\"ElementalModifiers\":[]},\"StatGrowth\":{\"AttackBp\":2635,\"DefenseBp\":2635,\"HealthBp\":2635,\"CombatClassBp\":0},\"ArtifactLoadout\":[],\"Skills\":[],\"PassiveId\":\"fighter.official.bennett.passive\",\"PassiveSource\":{\"SourceType\":\"On-Field\",\"Description\":\"\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E44\u0E21\u0E48\u0E2A\u0E32\u0E21\u0E32\u0E23\u0E16\u0E16\u0E39\u0E01\u0E25\u0E14\u0E2A\u0E41\u0E15\u0E17\u0E44\u0E14\u0E49 \u0E40\u0E21\u0E37\u0E48\u0E2D\u0E08\u0E31\u0E14\u0E17\u0E35\u0E21\u0E17\u0E35\u0E48\u0E21\u0E35\u0E18\u0E32\u0E15\u0E38 Pyro \u0E15\u0E31\u0E49\u0E07\u0E41\u0E15\u0E48 2 \u0E04\u0E19\u0E02\u0E36\u0E49\u0E19\u0E44\u0E1B\u0E08\u0E30\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E2D\u0E31\u0E15\u0E23\u0E32\u0E1F\u0E37\u0E49\u0E19\u0E1F\u0E39 +15% \u0E41\u0E25\u0E30\u0E2D\u0E31\u0E15\u0E23\u0E32\u0E40\u0E08\u0E32\u0E30\u0E40\u0E01\u0E23\u0E32\u0E30 +20% \u0E43\u0E2B\u0E49\u0E1E\u0E27\u0E01\u0E1E\u0E49\u0E2D\u0E07\\n\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E21\u0E35\u0E40\u0E01\u0E08\u0E15\u0E31\u0E49\u0E07\u0E41\u0E15\u0E48 4 \u0E08\u0E38\u0E14\u0E02\u0E36\u0E49\u0E19\u0E44\u0E1B\u0E08\u0E30\u0E44\u0E21\u0E48\u0E2A\u0E32\u0E21\u0E32\u0E23\u0E16\u0E16\u0E39\u0E01\u0E25\u0E14\u0E40\u0E01\u0E08\u0E44\u0E14\u0E49\u0E41\u0E25\u0E30\u0E25\u0E14\u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48\u0E17\u0E35\u0E21 Pyro \u0E44\u0E14\u0E49\u0E23\u0E31\u0E1A -18%\\n\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E2D\u0E22\u0E39\u0E48\u0E43\u0E19 \\\"Inspiration Field\\\" \u0E08\u0E30\u0E44\u0E14\u0E49\u0E23\u0E31\u0E1A\u0E2D\u0E31\u0E15\u0E23\u0E32\u0E40\u0E23\u0E48\u0E07\u0E40\u0E01\u0E08 +50%\\n[Gnosis Reaction: \u0E40\u0E21\u0E37\u0E48\u0E2D\u0E08\u0E31\u0E14\u0E17\u0E35\u0E21\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14\u0E40\u0E1B\u0E47\u0E19 \\\"Genshin Impact\\\" (\u0E23\u0E27\u0E21\u0E16\u0E36\u0E07 SUB) \u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E17\u0E35\u0E48\u0E40\u0E1B\u0E47\u0E19\u0E14\u0E2D\u0E17\u0E08\u0E30\u0E40\u0E01\u0E34\u0E14\u0E1B\u0E0F\u0E34\u0E01\u0E34\u0E23\u0E34\u0E22\u0E32\u0E44\u0E14\u0E49]\",\"Restriction\":\"All\",\"Provenance\":\"Notion:7DS-Clone-Database\",\"Wording\":{\"Text\":\"\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E44\u0E21\u0E48\u0E2A\u0E32\u0E21\u0E32\u0E23\u0E16\u0E16\u0E39\u0E01\u0E25\u0E14\u0E2A\u0E41\u0E15\u0E17\u0E44\u0E14\u0E49 \\n\\n\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E08\u0E31\u0E14\u0E17\u0E35\u0E21\u0E17\u0E35\u0E48\u0E21\u0E35\u0E18\u0E32\u0E15\u0E38 <color=#FF9D00><b>Pyro</b></color> \u0E15\u0E31\u0E49\u0E07\u0E41\u0E15\u0E48 <color=#60A5FA><b></b></color>\u0E08\u0E30\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E2D\u0E31\u0E15\u0E23\u0E32\u0E1F\u0E37\u0E49\u0E19\u0E1F\u0E39 <color=#fbbf24><b>+15%</b></color> \u0E41\u0E25\u0E30\u0E2D\u0E31\u0E15\u0E23\u0E32\u0E40\u0E08\u0E32\u0E30\u0E40\u0E01\u0E23\u0E32\u0E30 <color=#fbbf24><b>+20%</b></color> \u0E43\u0E2B\u0E49\u0E1E\u0E27\u0E01\u0E1E\u0E49\u0E2D\u0E07\\n\\n<color=#60A5FA>\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E21\u0E35\u0E40\u0E01\u0E08\u0E15\u0E31\u0E49\u0E07\u0E41\u0E15\u0E48 <color=#FBBF24>4 \u0E08\u0E38\u0E14\u0E02\u0E36\u0E49\u0E19\u0E44\u0E1B</color></color>\u0E08\u0E30\u0E44\u0E21\u0E48\u0E2A\u0E32\u0E21\u0E32\u0E23\u0E16\u0E16\u0E39\u0E01\u0E25\u0E14\u0E40\u0E01\u0E08\u0E44\u0E14\u0E49\u0E41\u0E25\u0E30<color=#60A5FA>\u0E25\u0E14\u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48\u0E17\u0E35\u0E21</color> <color=#FF9D00><b>Pyro</b></color> \u0E44\u0E14\u0E49\u0E23\u0E31\u0E1A <color=#fbbf24><b>-18%</b></color>\\n\\n\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E2D\u0E22\u0E39\u0E48\u0E43\u0E19 <color=#60A5FA><b>Inspiration Field</b></color> \u0E08\u0E30\u0E44\u0E14\u0E49\u0E23\u0E31\u0E1A\u0E2D\u0E31\u0E15\u0E23\u0E32\u0E40\u0E23\u0E48\u0E07\u0E40\u0E01\u0E08 +<color=#fbbf24><b>50%</b></color>\\n<color=#808080><i><size=85%><color=#808080>\u203B Inspiration Field: \u0E17\u0E35\u0E21\u0E15\u0E49\u0E32\u0E19\u0E17\u0E32\u0E19\u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E40\u0E1C\u0E32\u0E44\u0E2B\u0E21\u0E49 \u0E40\u0E1E\u0E34\u0E48\u0E21\u0E1E\u0E25\u0E31\u0E07\u0E42\u0E08\u0E21\u0E15\u0E35\u0E17\u0E35\u0E21 <color=#fbbf24><b>70%</b></color> \u0E02\u0E2D\u0E07\u0E1E\u0E25\u0E31\u0E07\u0E42\u0E08\u0E21\u0E15\u0E35 Bennett \u0E41\u0E25\u0E30 <color=#79E5A2>\u0E1F\u0E37\u0E49\u0E19\u0E1F\u0E39 HP <color=#fbbf24><b>50%</b> </color>\u0E43\u0E2B\u0E49\u0E17\u0E35\u0E21\u0E17\u0E38\u0E01\u0E04\u0E23\u0E31\u0E49\u0E07\u0E01\u0E48\u0E2D\u0E19\u0E40\u0E23\u0E34\u0E48\u0E21 ACTION \u0E02\u0E2D\u0E07\u0E1E\u0E25\u0E31\u0E07\u0E42\u0E08\u0E21\u0E15\u0E35 Bennett </color></color></size></i></color>\\n\\n<color=#fbbf24>[Gnosis Reaction: \u0E40\u0E21\u0E37\u0E48\u0E2D\u0E08\u0E31\u0E14\u0E17\u0E35\u0E21\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14\u0E40\u0E1B\u0E47\u0E19 \\\"Genshin Impact\\\" <color=#60A5FA>(\u0E23\u0E27\u0E21\u0E16\u0E36\u0E07 SUB)</color> \u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E17\u0E35\u0E48\u0E40\u0E1B\u0E47\u0E19\u0E14\u0E2D\u0E17\u0E08\u0E30\u0E40\u0E01\u0E34\u0E14\u0E1B\u0E0F\u0E34\u0E01\u0E34\u0E23\u0E34\u0E22\u0E32\u0E44\u0E14\u0E49]</color>\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},\"Passive\":null,\"HolyRelicSource\":{\"Description\":\"[Holy Relic: \u0E40\u0E21\u0E37\u0E48\u0E2D\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E40\u0E01\u0E08 5 \u0E08\u0E38\u0E14 \u0E40\u0E1E\u0E34\u0E48\u0E21\u0E14\u0E32\u0E40\u0E21\u0E08 Pyro \u0E17\u0E35\u0E21 +15% \u0E40\u0E21\u0E37\u0E48\u0E2D\u0E17\u0E35\u0E21\u0E2D\u0E22\u0E39\u0E48\u0E43\u0E19 Inspiration Field \u0E17\u0E38\u0E01\u0E04\u0E23\u0E31\u0E49\u0E07\u0E17\u0E35\u0E48\u0E42\u0E08\u0E21\u0E15\u0E35\u0E08\u0E30\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E40\u0E1B\u0E47\u0E19 Pyro]\",\"EnabledInPrototype\":false,\"Provenance\":\"Notion:7DS-Clone-Database\"},\"ReviewNotes\":[],\"SourceTraits\":[],\"SourceStats\":[],\"UltimateTiers\":[],\"HasUltimateCardSettings\":true,\"UltimateCategory\":2,\"UltimateTargetScope\":0,\"UltimateDamageAnimation\":null,\"StatsProvenance\":0}"
+  studioBundleHash: studio-bundle-v1:55f6ae6dcc02e80635d3e701eec4936a644a9895bca85e695a1933f7c020a721
+  studioAuthoringJson: "{\"SchemaVersion\":5,\"Id\":\"studio.native.dc687bc1563efc76ccde20997cae0a39\",\"Name\":\"Bennett\",\"SourceCharacterId\":\"fighter.official.bennett\",\"LegacyCharacter\":null,\"AuthoredCharacter\":null,\"OwnsOpeningGauge\":false,\"ReplacedNativeReactionIds\":[],\"NativeReactionOrder\":[],\"CompatibilityReasons\":{},\"Parameters\":[],\"Rules\":[],\"Conditions\":[],\"Actions\":[],\"Modules\":[],\"Resources\":[],\"Statuses\":[],\"Policies\":[],\"AbilityVariants\":[],\"AbilityOverrides\":[],\"Description\":{\"SchemaVersion\":1,\"Id\":\"description.default\",\"OwnerId\":\"studio.native.dc687bc1563efc76ccde20997cae0a39\",\"DefaultLocale\":\"en\",\"Locales\":[{\"Locale\":\"en\",\"ReviewState\":\"Draft\",\"ReviewedTextHash\":\"\",\"ReviewedGameplayHash\":\"\",\"Blocks\":[{\"Id\":\"paragraph.main\",\"Kind\":0,\"StyleId\":\"\",\"Source\":\"\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E44\u0E21\u0E48\u0E2A\u0E32\u0E21\u0E32\u0E23\u0E16\u0E16\u0E39\u0E01\u0E25\u0E14\u0E2A\u0E41\u0E15\u0E17\u0E44\u0E14\u0E49 \u0E40\u0E21\u0E37\u0E48\u0E2D\u0E08\u0E31\u0E14\u0E17\u0E35\u0E21\u0E17\u0E35\u0E48\u0E21\u0E35\u0E18\u0E32\u0E15\u0E38 Pyro \u0E15\u0E31\u0E49\u0E07\u0E41\u0E15\u0E48 2 \u0E04\u0E19\u0E02\u0E36\u0E49\u0E19\u0E44\u0E1B\u0E08\u0E30\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E2D\u0E31\u0E15\u0E23\u0E32\u0E1F\u0E37\u0E49\u0E19\u0E1F\u0E39 +15% \u0E41\u0E25\u0E30\u0E2D\u0E31\u0E15\u0E23\u0E32\u0E40\u0E08\u0E32\u0E30\u0E40\u0E01\u0E23\u0E32\u0E30 +20% \u0E43\u0E2B\u0E49\u0E1E\u0E27\u0E01\u0E1E\u0E49\u0E2D\u0E07\\n\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E21\u0E35\u0E40\u0E01\u0E08\u0E15\u0E31\u0E49\u0E07\u0E41\u0E15\u0E48 4 \u0E08\u0E38\u0E14\u0E02\u0E36\u0E49\u0E19\u0E44\u0E1B\u0E08\u0E30\u0E44\u0E21\u0E48\u0E2A\u0E32\u0E21\u0E32\u0E23\u0E16\u0E16\u0E39\u0E01\u0E25\u0E14\u0E40\u0E01\u0E08\u0E44\u0E14\u0E49\u0E41\u0E25\u0E30\u0E25\u0E14\u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48\u0E17\u0E35\u0E21 Pyro \u0E44\u0E14\u0E49\u0E23\u0E31\u0E1A -18%\\n\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E2D\u0E22\u0E39\u0E48\u0E43\u0E19 \\\"Inspiration Field\\\" \u0E08\u0E30\u0E44\u0E14\u0E49\u0E23\u0E31\u0E1A\u0E2D\u0E31\u0E15\u0E23\u0E32\u0E40\u0E23\u0E48\u0E07\u0E40\u0E01\u0E08 +50%\\n[Gnosis Reaction: \u0E40\u0E21\u0E37\u0E48\u0E2D\u0E08\u0E31\u0E14\u0E17\u0E35\u0E21\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14\u0E40\u0E1B\u0E47\u0E19 \\\"Genshin Impact\\\" (\u0E23\u0E27\u0E21\u0E16\u0E36\u0E07 SUB) \u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E17\u0E35\u0E48\u0E40\u0E1B\u0E47\u0E19\u0E14\u0E2D\u0E17\u0E08\u0E30\u0E40\u0E01\u0E34\u0E14\u0E1B\u0E0F\u0E34\u0E01\u0E34\u0E23\u0E34\u0E22\u0E32\u0E44\u0E14\u0E49]\",\"MechanicIds\":[],\"HasFallback\":true,\"Branches\":[],\"DetachedSnippetOrigins\":[]}]}],\"Bindings\":[]},\"Presentation\":{\"Id\":\"presentation.default\",\"ActorAssetGuid\":null,\"ActionClipGuid\":null,\"ReactionClipGuid\":null,\"DurationMilliseconds\":1000}}"
+  studioLibraryJson: "{\"SchemaVersion\":1,\"Terms\":[{\"Id\":\"keyword.power-gauge\",\"Revision\":1,\"Category\":\"Resource\",\"GameplayDefinitionId\":\"\",\"StyleId\":\"style.keyword\",\"Names\":[{\"Locale\":\"en\",\"Text\":\"Power Gauge\"},{\"Locale\":\"th\",\"Text\":\"\u0E40\u0E01\u0E08\u0E1E\u0E25\u0E31\u0E07\"}],\"Definitions\":[{\"Locale\":\"en\",\"Text\":\"Resource used to activate an ultimate.\"},{\"Locale\":\"th\",\"Text\":\"\u0E17\u0E23\u0E31\u0E1E\u0E22\u0E32\u0E01\u0E23\u0E17\u0E35\u0E48\u0E43\u0E0A\u0E49\u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E2D\u0E2D\u0E01\u0E17\u0E48\u0E32\u0E44\u0E21\u0E49\u0E15\u0E32\u0E22\"}],\"Aliases\":[],\"Deprecated\":false,\"Tooltip\":null}],\"Styles\":[{\"Id\":\"style.keyword\",\"Revision\":1,\"Name\":\"Keyword\",\"Color\":\"#70D6FF\",\"Bold\":true,\"Italic\":false},{\"Id\":\"style.value\",\"Revision\":1,\"Name\":\"Bound value\",\"Color\":\"#FFD580\",\"Bold\":true,\"Italic\":false}],\"Snippets\":[{\"Id\":\"snippet.opening-gauge\",\"Name\":\"\",\"Category\":\"Wording\",\"UsageNotes\":\"\",\"Revision\":1,\"Inputs\":[{\"Id\":\"amount\",\"Kind\":0},{\"Id\":\"resource\",\"Kind\":1}],\"Templates\":[{\"Locale\":\"en\",\"Text\":\"At battle start, active allies gain {{value:$amount|integer}} {{term:$resource}}.\"},{\"Locale\":\"th\",\"Text\":\"\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E40\u0E23\u0E34\u0E48\u0E21\u0E15\u0E48\u0E2D\u0E2A\u0E39\u0E49 \u0E40\u0E1E\u0E34\u0E48\u0E21{{term:$resource}} {{value:$amount|integer}} \u0E08\u0E38\u0E14\u0E43\u0E2B\u0E49\u0E1E\u0E31\u0E19\u0E18\u0E21\u0E34\u0E15\u0E23\u0E17\u0E35\u0E48\u0E2D\u0E22\u0E39\u0E48\u0E43\u0E19\u0E2A\u0E19\u0E32\u0E21\u0E41\u0E25\u0E30\u0E22\u0E31\u0E07\u0E21\u0E35\u0E0A\u0E35\u0E27\u0E34\u0E15\"}]}]}"
+  id: 3002
+  fighterName: Bennett
+  fighterPic: {fileID: 21300000, guid: 859e82a62ea5564409b3b5f40eff8090, type: 3}
+  fighterIcon: {fileID: 21300000, guid: f395c8bb12a32b342a6b7297bbeb1414, type: 3}
+  fighterFull: {fileID: 21300000, guid: 859e82a62ea5564409b3b5f40eff8090, type: 3}
+  fighterPassive: {fileID: 0}
+  fighterCard1: {fileID: 0}
+  fighterCard2: {fileID: 0}
+  fighterUltimate: {fileID: 0}
+  fighter3DPrefab: {fileID: 413966902510188558, guid: e90363883aa40f44caa193cce3ffdb5b, type: 3}
+  fighter3DMesh: {fileID: 0}
+  fighter3DMaterial: {fileID: 2100000, guid: 8f5761c34bf678f489259bdbed882077, type: 2}
+  fighterModelYawOffset: 0
+  Skill1: {fileID: 11400000, guid: a72a3a04244986ab60e0d9fc0d2f1cad, type: 2}
+  Skill2: {fileID: 11400000, guid: 924aef92ca6b294bdd977f1d76260537, type: 2}
+  Ultimate: {fileID: 11400000, guid: e19150f20ca0d63b67bf975d24c5b185, type: 2}
+  FighterAttribute: 0
+  FighterRarity: 1
+  fighterLevel: 1
+  fighterAwakening: 0
+  fighterUltimateLevel: 1
+  LevelGrowth:
+    AttackBp: 2635
+    DefenseBp: 2635
+    HealthBp: 2635
+  Classpower: 3010
+  attack: 350
+  defense: 180
+  health: 5000
+  SecondaryStats:
+    PierceRate: 5
+    Resistance: 20
+    Regenerate: 20
+    CritChance: 10
+    CritDmg: 130
+    CritResistance: 15
+    CritDefense: 20
+    RecoveryRate: 110
+    BlockChance: 7
+    BlockPower: 5
+    LifeSteal: 3
+    AvoidanceRate: 100
+    EvadeRate: 8
+    ControlRate: 100
+    PerceptionRate: 100

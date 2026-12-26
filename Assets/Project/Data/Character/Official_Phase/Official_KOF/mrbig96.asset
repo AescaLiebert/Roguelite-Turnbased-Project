@@ -1,0 +1,80 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee29a43cb258c704eb29ebc05fba9245, type: 3}
+  m_Name: mrbig96
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterObject
+  definitionId: fighter.official.mrbig96
+  runtimeReady: 1
+  familyId: family.mrbig
+  seriesId: series.kof96
+  role: 
+  mainPhase: 3
+  subPhase: 1
+  traitIds:
+  - trait.male
+  - trait.kof
+  - trait.art-of-fighting
+  - trait.south-town
+  passiveSourceDescription: "\u0E25\u0E14\u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E44\u0E14\u0E49\u0E23\u0E31\u0E1A 45%\n\u0E28\u0E31\u0E15\u0E23\u0E39\u0E17\u0E35\u0E48\u0E15\u0E34\u0E14\u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E44\u0E1F\u0E0A\u0E4A\u0E2D\u0E15\u0E08\u0E30\u0E16\u0E39\u0E01\u0E25\u0E14\u0E2D\u0E31\u0E15\u0E23\u0E32\u0E15\u0E49\u0E32\u0E19\u0E17\u0E32\u0E19\u0E04\u0E23\u0E34 40%"
+  passiveSourceType: 1
+  passiveRestriction: 1
+  passiveDefinition: {fileID: 11400000, guid: 2453ef3f65294da93bca0caa4254c51f, type: 2}
+  studioSchema: 1
+  studioMetadataJson: "{\"CategoryId\":3009,\"MainPhase\":3,\"SubPhase\":1,\"SchemaVersion\":1,\"RuntimeReady\":true,\"Id\":\"fighter.official.mrbig96\",\"SourceId\":\"notion:127518129d1847dc8813fefa6afe1fb7\",\"SourceRecord\":0,\"DisplayName\":\"Mr.Big96\",\"FamilyId\":\"family.mrbig\",\"Role\":\"\",\"SeriesId\":\"series.kof96\",\"AttributeId\":\"attribute.yellow\",\"RarityId\":\"rarity.ssr\",\"TraitIds\":[\"trait.male\",\"trait.kof\",\"trait.art-of-fighting\",\"trait.south-town\"],\"BaseStats\":{\"Attack\":480,\"Defense\":330,\"MaxHealth\":6300,\"CombatClass\":3840,\"HasDerivedCombatClass\":false,\"CombatClassReferenceValue\":0,\"CombatClassFlatBonus\":0,\"ConstellationCombatClassBonus\":0,\"CombatClassReferenceScore\":0,\"CombatClassGrowthScore\":0,\"PierceBp\":4000,\"ResistanceBp\":500,\"RegenerationBp\":1500,\"CritChanceBp\":3000,\"CritDamageBp\":17000,\"CritResistanceBp\":4000,\"CritDefenseBp\":1500,\"RecoveryBp\":10000,\"BlockChanceBp\":0,\"BlockPowerBp\":0,\"LifeStealBp\":1700,\"EvadeBp\":1000,\"PerceptionBp\":10000,\"ControlBp\":10000,\"AvoidanceBp\":10000,\"ReflectDamageBp\":0,\"DamageOverTimeDealtBp\":0,\"DamageDealtBp\":0,\"AdditionalDamageDealtBp\":0,\"ShieldEfficiencyBp\":0,\"ElementalModifiers\":[]},\"StatGrowth\":{\"AttackBp\":2135,\"DefenseBp\":2135,\"HealthBp\":2135,\"CombatClassBp\":0},\"ArtifactLoadout\":[],\"Skills\":[],\"PassiveId\":\"fighter.official.mrbig96.passive\",\"PassiveSource\":{\"SourceType\":\"On-Field\",\"Description\":\"\u0E25\u0E14\u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E44\u0E14\u0E49\u0E23\u0E31\u0E1A 45%\\n\u0E28\u0E31\u0E15\u0E23\u0E39\u0E17\u0E35\u0E48\u0E15\u0E34\u0E14\u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E44\u0E1F\u0E0A\u0E4A\u0E2D\u0E15\u0E08\u0E30\u0E16\u0E39\u0E01\u0E25\u0E14\u0E2D\u0E31\u0E15\u0E23\u0E32\u0E15\u0E49\u0E32\u0E19\u0E17\u0E32\u0E19\u0E04\u0E23\u0E34 40%\",\"Restriction\":\"All\",\"Provenance\":\"Notion:7DS-Clone-Database\",\"Wording\":{\"Text\":\"<color=#60A5FA>Decrease own Damage Taken by</color> <color=#FBBF24><b>45%</b></color>\\n\\nEnemy affect by <color=#60A5FA>Shock</color> debuff will get Decrease Crit Resistance by <color=#FBBF24><b>40%</b></color>\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},\"Passive\":null,\"HolyRelicSource\":{\"Description\":\"[Holy Relic : \u0E40\u0E1E\u0E34\u0E48\u0E21\u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48\u0E17\u0E35\u0E21\u0E17\u0E33\u0E44\u0E14\u0E49\u0E01\u0E31\u0E1A\u0E28\u0E31\u0E15\u0E23\u0E39\u0E17\u0E35\u0E48\u0E15\u0E34\u0E14\u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E44\u0E1F\u0E0A\u0E4A\u0E2D\u0E15 20%]\",\"EnabledInPrototype\":false,\"Provenance\":\"Notion:7DS-Clone-Database\"},\"ReviewNotes\":[],\"SourceTraits\":[],\"SourceStats\":[],\"UltimateTiers\":[],\"HasUltimateCardSettings\":true,\"UltimateCategory\":5,\"UltimateTargetScope\":1,\"UltimateDamageAnimation\":{\"HitCount\":7,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":7},\"StatsProvenance\":0}"
+  studioBundleHash: studio-bundle-v1:3ccbeacdd34d8346924cd3515d1f95c134358bcf34a8a5731bfd42eaa2d1b779
+  studioAuthoringJson: "{\"SchemaVersion\":5,\"Id\":\"studio.native.10ed41e02acf736421cc9542be7c1117\",\"Name\":\"Mr.Big96\",\"SourceCharacterId\":\"fighter.official.mrbig96\",\"LegacyCharacter\":null,\"AuthoredCharacter\":null,\"OwnsOpeningGauge\":false,\"ReplacedNativeReactionIds\":[],\"NativeReactionOrder\":[],\"CompatibilityReasons\":{},\"Parameters\":[],\"Rules\":[],\"Conditions\":[],\"Actions\":[],\"Modules\":[],\"Resources\":[],\"Statuses\":[],\"Policies\":[],\"AbilityVariants\":[],\"AbilityOverrides\":[],\"Description\":{\"SchemaVersion\":1,\"Id\":\"description.default\",\"OwnerId\":\"studio.native.10ed41e02acf736421cc9542be7c1117\",\"DefaultLocale\":\"en\",\"Locales\":[{\"Locale\":\"en\",\"ReviewState\":\"Draft\",\"ReviewedTextHash\":\"\",\"ReviewedGameplayHash\":\"\",\"Blocks\":[{\"Id\":\"paragraph.main\",\"Kind\":0,\"StyleId\":\"\",\"Source\":\"\u0E25\u0E14\u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E44\u0E14\u0E49\u0E23\u0E31\u0E1A 45%\\n\u0E28\u0E31\u0E15\u0E23\u0E39\u0E17\u0E35\u0E48\u0E15\u0E34\u0E14\u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E44\u0E1F\u0E0A\u0E4A\u0E2D\u0E15\u0E08\u0E30\u0E16\u0E39\u0E01\u0E25\u0E14\u0E2D\u0E31\u0E15\u0E23\u0E32\u0E15\u0E49\u0E32\u0E19\u0E17\u0E32\u0E19\u0E04\u0E23\u0E34 40%\",\"MechanicIds\":[],\"HasFallback\":true,\"Branches\":[],\"DetachedSnippetOrigins\":[]}]}],\"Bindings\":[]},\"Presentation\":{\"Id\":\"presentation.default\",\"ActorAssetGuid\":null,\"ActionClipGuid\":null,\"ReactionClipGuid\":null,\"DurationMilliseconds\":1000}}"
+  studioLibraryJson: "{\"SchemaVersion\":1,\"Terms\":[{\"Id\":\"keyword.power-gauge\",\"Revision\":1,\"Category\":\"Resource\",\"GameplayDefinitionId\":\"\",\"StyleId\":\"style.keyword\",\"Names\":[{\"Locale\":\"en\",\"Text\":\"Power Gauge\"},{\"Locale\":\"th\",\"Text\":\"\u0E40\u0E01\u0E08\u0E1E\u0E25\u0E31\u0E07\"}],\"Definitions\":[{\"Locale\":\"en\",\"Text\":\"Resource used to activate an ultimate.\"},{\"Locale\":\"th\",\"Text\":\"\u0E17\u0E23\u0E31\u0E1E\u0E22\u0E32\u0E01\u0E23\u0E17\u0E35\u0E48\u0E43\u0E0A\u0E49\u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E2D\u0E2D\u0E01\u0E17\u0E48\u0E32\u0E44\u0E21\u0E49\u0E15\u0E32\u0E22\"}],\"Aliases\":[],\"Deprecated\":false,\"Tooltip\":null}],\"Styles\":[{\"Id\":\"style.keyword\",\"Revision\":1,\"Name\":\"Keyword\",\"Color\":\"#70D6FF\",\"Bold\":true,\"Italic\":false},{\"Id\":\"style.value\",\"Revision\":1,\"Name\":\"Bound value\",\"Color\":\"#FFD580\",\"Bold\":true,\"Italic\":false}],\"Snippets\":[{\"Id\":\"snippet.opening-gauge\",\"Name\":\"\",\"Category\":\"Wording\",\"UsageNotes\":\"\",\"Revision\":1,\"Inputs\":[{\"Id\":\"amount\",\"Kind\":0},{\"Id\":\"resource\",\"Kind\":1}],\"Templates\":[{\"Locale\":\"en\",\"Text\":\"At battle start, active allies gain {{value:$amount|integer}} {{term:$resource}}.\"},{\"Locale\":\"th\",\"Text\":\"\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E40\u0E23\u0E34\u0E48\u0E21\u0E15\u0E48\u0E2D\u0E2A\u0E39\u0E49 \u0E40\u0E1E\u0E34\u0E48\u0E21{{term:$resource}} {{value:$amount|integer}} \u0E08\u0E38\u0E14\u0E43\u0E2B\u0E49\u0E1E\u0E31\u0E19\u0E18\u0E21\u0E34\u0E15\u0E23\u0E17\u0E35\u0E48\u0E2D\u0E22\u0E39\u0E48\u0E43\u0E19\u0E2A\u0E19\u0E32\u0E21\u0E41\u0E25\u0E30\u0E22\u0E31\u0E07\u0E21\u0E35\u0E0A\u0E35\u0E27\u0E34\u0E15\"}]}]}"
+  id: 3009
+  fighterName: Mr.Big96
+  fighterPic: {fileID: 21300000, guid: 285ff67da34bc7a4e894e6e01fc7feee, type: 3}
+  fighterIcon: {fileID: 21300000, guid: b14048507086af14a8c3bb3c7b0c76ff, type: 3}
+  fighterFull: {fileID: 21300000, guid: 285ff67da34bc7a4e894e6e01fc7feee, type: 3}
+  fighterPassive: {fileID: 0}
+  fighterCard1: {fileID: 0}
+  fighterCard2: {fileID: 0}
+  fighterUltimate: {fileID: 0}
+  fighter3DPrefab: {fileID: 413966902510188558, guid: e90363883aa40f44caa193cce3ffdb5b, type: 3}
+  fighter3DMesh: {fileID: 0}
+  fighter3DMaterial: {fileID: 2100000, guid: 29d1fb22498d0544ab5166f5c38ac16c, type: 2}
+  fighterModelYawOffset: 0
+  Skill1: {fileID: 11400000, guid: 4f28a1027335b22f73ba3827b0341291, type: 2}
+  Skill2: {fileID: 11400000, guid: 719990bd590af6e331a4265a21410a70, type: 2}
+  Ultimate: {fileID: 11400000, guid: 779dd4290961e56f59aa53f9a410e9eb, type: 2}
+  FighterAttribute: 3
+  FighterRarity: 2
+  fighterLevel: 1
+  fighterAwakening: 0
+  fighterUltimateLevel: 1
+  LevelGrowth:
+    AttackBp: 2135
+    DefenseBp: 2135
+    HealthBp: 2135
+  Classpower: 3840
+  attack: 480
+  defense: 330
+  health: 6300
+  SecondaryStats:
+    PierceRate: 40
+    Resistance: 5
+    Regenerate: 15
+    CritChance: 30
+    CritDmg: 170
+    CritResistance: 40
+    CritDefense: 15
+    RecoveryRate: 100
+    BlockChance: 0
+    BlockPower: 0
+    LifeSteal: 17
+    AvoidanceRate: 100
+    EvadeRate: 10
+    ControlRate: 100
+    PerceptionRate: 100

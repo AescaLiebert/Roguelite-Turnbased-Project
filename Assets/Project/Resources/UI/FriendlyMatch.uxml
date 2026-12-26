@@ -1,0 +1,44 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="FriendlyMatchStyles.uss"/>
+    <ui:VisualElement name="friendly-screen" class="friendly-screen friendly-battle-lab">
+        <ui:VisualElement class="friendly-header">
+            <ui:Button name="friendly-back" text="‹  Game Modes" class="friendly-back"/>
+            <ui:VisualElement class="friendly-header-copy">
+                <ui:VisualElement class="friendly-title-row">
+                    <ui:Label text="Friendly Match" class="friendly-title"/>
+                    <ui:Label text="Battle Lab" class="friendly-lab-tag"/>
+                </ui:VisualElement>
+                <ui:VisualElement class="friendly-title-accent" picking-mode="Ignore"/>
+            </ui:VisualElement>
+            <ui:Button name="friendly-reset" text="Reset Teams" class="friendly-secondary"/>
+        </ui:VisualElement>
+        <ui:VisualElement class="friendly-body">
+            <ui:VisualElement name="friendly-fighter-stage" class="friendly-fighter-stage">
+                <ui:VisualElement name="friendly-fighter-art" class="friendly-fighter-art" picking-mode="Ignore">
+                    <ui:Image name="hero-shadow" class="friendly-fighter-portrait friendly-shadow" picking-mode="Ignore"/>
+                    <ui:Image name="hero-art" class="friendly-fighter-portrait" picking-mode="Ignore"/>
+                </ui:VisualElement>
+                <ui:VisualElement name="friendly-inspector-pane" class="friendly-inspector-pane">
+                    <ui:ScrollView name="friendly-inspector-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Auto" class="friendly-scroll">
+                        <ui:VisualElement name="friendly-slot-inspector" class="friendly-slot-inspector"/>
+                    </ui:ScrollView>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="friendly-teams-pane">
+                <ui:ScrollView name="friendly-teams-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Auto" class="friendly-scroll">
+                    <ui:VisualElement name="friendly-allies" class="friendly-team-card friendly-ally-tray"/>
+                    <ui:VisualElement name="friendly-enemies" class="friendly-team-card friendly-opponent-tray"/>
+                </ui:ScrollView>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="friendly-launch-bar">
+            <ui:Button name="friendly-toggle-rules" text="Match Rules" class="friendly-secondary"/>
+            <ui:VisualElement class="friendly-footer-space">
+                <ui:VisualElement name="friendly-rules-row" class="friendly-rules-row" style="display: none;"/>
+                <ui:Label name="friendly-status" class="friendly-status"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="friendly-arena-host" class="friendly-arena-host"/>
+            <ui:Button name="friendly-launch" text="Start Friendly Match  ›" class="friendly-launch"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

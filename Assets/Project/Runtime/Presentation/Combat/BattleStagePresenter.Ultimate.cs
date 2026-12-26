@@ -18,7 +18,7 @@ namespace FightingAllstar.Presentation.Combat
             var area = _execution.Area;
             var side = _teams.TryGetValue(_execution.SourceId, out var sourceSide) ? sourceSide : TeamSide.Player;
             var shot = area ? PlanningShot(side) : _execution.WindUpShot;
-            PlayCue(3);
+            PlayCue(SfxCue.UltimateLeadIn);
             UltimateLeadInActive = true;
             try
             {
@@ -69,7 +69,7 @@ namespace FightingAllstar.Presentation.Combat
                     aura.transform.localScale = Vector3.one * (1f + t * .7f);
                 });
                 Pulse(_execution.SourceId, new Color(.6f, .95f, 1f));
-                PlayCue(4);
+                PlayCue(SfxCue.UltimateReveal);
                 yield return Tween(.4f, t =>
                 {
                     source.rotation = pose.rotation * Quaternion.Euler(-12f * Mathf.Sin(t * Mathf.PI), 0, 0);

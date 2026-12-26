@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2dff930a7384ce2a32f7c75b849d0c4, type: 3}
+  m_Name: xiangfei99_Passive
+  m_EditorClassIdentifier: Assembly-CSharp::PassiveDefinitionSO
+  statusVisuals: []
+  definition:
+    BattleTraitGrants: []
+    Policies: []
+    Support:
+      Presence: 1
+      ExplosionMultiplierBp: 10000
+      SwirlStrengthBp: 0
+      SwirlPresence: 2
+      OpeningTeamGauge: 0
+      DamageHealLowestAllyBp: 0
+      BonusAgainstRecipeId: 
+      BonusCritChanceBp: 0
+      BonusDamageBp: 0
+      AttackerGaugeAgainstRecipeId: 
+      AttackerGaugeGainBp: 0
+      AfterAttackStatusRecipeId: 
+      RequiresElementalTeam: 0
+      AttackCadence: 0
+      CadenceTrigger: 0
+      CadenceDamageBp: 0
+      CadenceDotBp: 0
+    Id: fighter.official.xiangfei99.passive
+    Auras: []
+    Reactions: []
+    Triggers: []
+  studioSchema: 1
+  studioDefinitionJson: '{"BattleTraitGrants":[],"Policies":[],"Support":null,"Id":"fighter.official.xiangfei99.passive","Auras":[],"Reactions":[{"ExecutionVersion":1,"Phase":1,"Priority":0,"EventResourceKey":null,"EventStatusRecipeId":null,"FilterRemovalReason":false,"RemovalReason":0,"Id":"team-block-damage-reduction","Gate":{"MinimumTier":0,"MaximumTier":5,"Modes":3,"Presence":0,"AllowDefeatedOwner":false},"Trigger":16,"DamageTiming":0,"OwnTeamTurnOnly":false,"ActorRelation":0,"TargetRelation":2,"CardOriginOnly":false,"ExcludeUltimate":false,"RequireGaugeLoss":false,"RequireCritical":false,"RequireBlocked":true,"AllowReactionOrigin":false,"FilterDamageFamily":false,"FilterDamageOrigin":false,"DamageOrigin":0,"RequiredDamageElement":0,"RequiredReactionElement":0,"RequiredReaction":0,"RequiredSkillSlot":0,"RequiredEntityDefinitionId":null,"DamageFamily":0,"FilterCategory":false,"Category":0,"MinimumRank":0,"LimitScope":0,"MaximumActivations":1,"CooldownOwnerTurns":0,"Conditions":[{"Kind":0,"RecipeId":null,"Tag":null,"StringValue":null,"Threshold":0,"Negate":false,"Logic":0,"Subject":0,"RosterFilter":{"Relation":2,"IncludeOwner":true,"IncludeReserve":true,"AttributeId":null,"TraitId":null,"SeriesId":null,"FamilyId":null},"InitialRoster":false,"Children":[]}],"Commands":[],"ElseCommands":[],"Actions":[{"Id":"team-block-damage-reduction.commands","Kind":0,"Conditions":[],"Commands":[],"Target":0,"MaximumTargets":16,"Query":null,"ResourceKey":null,"Amount":1,"ResourceCap":2147483647,"StatusRecipeId":null,"StatusOwnerOnly":true,"RequireFullAmount":true,"RemovalReason":5,"ResultBinding":null,"Children":[{"Id":"team-block-damage-reduction.commands.command","Kind":3,"Conditions":[],"Commands":[{"Kind":2,"CounterKey":null,"CounterCap":2147483647,"ValueSource":0,"ValueBinding":null,"EffectBinding":0,"Amount":1,"ScalingStat":0,"ScalingCoefficientBp":10000,"Effect":{"TargetQuery":null,"Id":"team-block-damage-reduction.commands.command.effect","Order":0,"Window":0,"Kind":10,"Target":6,"Conditions":[],"Damage":null,"Status":null,"StatTransfer":null,"RemovePolarity":0,"RemoveRecipeId":null,"RemoveTag":null,"RemoveAll":true,"Magnitude":5000,"StatusDurationOverride":0,"Value":null,"Summon":null,"Field":null},"SkillId":null,"VariantId":null,"VariantUnlocked":false}],"Target":0,"MaximumTargets":16,"Query":null,"ResourceKey":null,"Amount":1,"ResourceCap":2147483647,"StatusRecipeId":null,"StatusOwnerOnly":true,"RequireFullAmount":true,"RemovalReason":5,"ResultBinding":null,"Children":[],"ElseChildren":[]}],"ElseChildren":[]}]}],"Triggers":[]}'

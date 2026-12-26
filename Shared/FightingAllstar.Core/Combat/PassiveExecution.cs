@@ -140,6 +140,27 @@ namespace FightingAllstar.Core.Combat
                             Binding = new ReactionBinding { Rule = rule, StatusOwned = true, Status = removed.Status,
                                 SourceId = StatusBindingSource(removed.Status, rule) } });
             }
+            foreach (var side in new[] { TeamSide.Player, TeamSide.Opponent })
+            {
+                var field = state.Team(side)?.ActiveField;
+                if (!BattleFieldSystem.IsAvailable(state, field) || field.Definition?.Reactions == null) continue;
+                var fieldOwner = BattleFieldSystem.FindOwner(state, field);
+                if (fieldOwner == null) continue;
+                foreach (var rule in field.Definition.Reactions)
+                    if (rule != null)
+                        result.Add(new ScheduledReaction
+                        {
+                            Owner = fieldOwner,
+                            OriginalOrder = result.Count,
+                            Binding = new ReactionBinding
+                            {
+                                Rule = rule,
+                                FieldOwned = true,
+                                Field = field,
+                                SourceId = "field:" + field.Id
+                            }
+                        });
+            }
             result.Sort((a, b) =>
             {
                 var ar = a.Binding.Rule; var br = b.Binding.Rule;
@@ -203,13 +224,13 @@ namespace FightingAllstar.Core.Combat
 
         public static void NotifyAction(BattleState state, PassiveEventKind kind, FighterState actor, FighterState target,
             string rootActionId, bool cardOrigin = true, bool isUltimate = false,
-            CardCategory category = CardCategory.Attack, int rank = 1)
+            CardCategory category = CardCategory.Attack, int rank = 1, int skillSlot = 0)
         {
             if (kind != PassiveEventKind.BeforeAction && kind != PassiveEventKind.AfterAction)
                 throw new ArgumentOutOfRangeException(nameof(kind));
             EmitFact(state, new PassiveFact { Kind = kind, TurnSide = state.ActingSide, ActorId = actor?.Id,
                 TargetId = target?.Id, RootActionId = rootActionId, CardOrigin = cardOrigin,
-                IsUltimate = isUltimate, CardCategory = category, CardRank = rank, VersionedLifecycleOnly = true });
+                IsUltimate = isUltimate, CardCategory = category, CardRank = rank, SkillSlot = skillSlot, VersionedLifecycleOnly = true });
         }
 
         public static void NotifyStatusApplied(BattleState state, FighterState source, FighterState target,
@@ -459,23 +480,36 @@ namespace FightingAllstar.Core.Combat
                         any |= ExecuteActions(state, owner, context, success ? node.Children : node.ElseChildren, depth + 1);
                         break;
                     case PassiveActionKind.ConsumeStatusLayers:
-                        var targetState = context.SelectedTarget ?? owner;
-                        var snapshots = targetState.Statuses.ConsumeLayers(node.StatusRecipeId, node.Amount,
-                            node.StatusOwnerOnly ? owner.Id : null, node.RequireFullAmount, node.RemovalReason);
+                        var targetLimit = Math.Max(0, Math.Min(32, node.MaximumTargets));
+                        var targetQuery = node.Query?.Clone() ?? new TargetQueryDefinition {
+                            BaseScope = node.Target, Anchor = TargetQueryAnchor.Owner, Limit = targetLimit };
+                        targetQuery.Limit = Math.Min(Math.Max(0, targetQuery.Limit), targetLimit);
+                        var statusTargets = TargetQuerySystem.Resolve(targetQuery, context);
+                        selectedTargets = statusTargets.ConvertAll(target => target.Id);
+                        var snapshots = new List<StatusRemovalSnapshot>();
                         var consumed = 0;
-                        foreach (var snapshot in snapshots) if (snapshot.Status.RecipeId == node.StatusRecipeId) consumed += snapshot.RemovedLayers;
+                        foreach (var targetState in statusTargets)
+                        {
+                            var targetSnapshots = targetState.Statuses.ConsumeLayers(node.StatusRecipeId, node.Amount,
+                                node.StatusOwnerOnly ? owner.Id : null, node.RequireFullAmount, node.RemovalReason);
+                            var targetConsumed = 0;
+                            foreach (var snapshot in targetSnapshots)
+                                if (snapshot.Status.RecipeId == node.StatusRecipeId) targetConsumed += snapshot.RemovedLayers;
+                            if (targetConsumed <= 0) continue;
+                            snapshots.AddRange(targetSnapshots);
+                            consumed += targetConsumed;
+                            var item = Emit(state, BattleEventKind.StatusRemoved, owner.Id, targetState.Id,
+                                context.RootActionId, targetConsumed, "Stack Consumed");
+                            item.StatusesAfter = targetState.Statuses.Instances.ConvertAll(s => s.Clone());
+                            NotifyStatusRemoved(state, owner, targetState, targetSnapshots, context.RootActionId);
+                        }
                         success = consumed > 0;
-                        outcome = success ? "Consumed " + consumed + " layers" : "No matching layers"; branch = success ? "Success" : "Failure";
+                        outcome = success ? "Consumed " + consumed + " layers" :
+                            statusTargets.Count == 0 ? "No target matched" : "No matching layers";
+                        branch = success ? "Success" : "Failure";
                         if (!string.IsNullOrEmpty(node.ResultBinding)) context.Values[node.ResultBinding] = consumed;
                         var savedSnapshot = context.RemovedStatus;
                         context.RemovedStatus = snapshots.Count > 0 ? snapshots[0].Clone() : null;
-                        if (snapshots.Count > 0)
-                        {
-                            var item = Emit(state, BattleEventKind.StatusRemoved, owner.Id, targetState.Id,
-                                context.RootActionId, consumed, "Stack Consumed");
-                            item.StatusesAfter = targetState.Statuses.Instances.ConvertAll(s => s.Clone());
-                            NotifyStatusRemoved(state, owner, targetState, snapshots, context.RootActionId);
-                        }
                         any |= ExecuteActions(state, owner, context, success ? node.Children : node.ElseChildren, depth + 1);
                         context.RemovedStatus = savedSnapshot;
                         break;

@@ -36,7 +36,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             if (!includeAssetSave) return;
             Section(_inspector, "SOURCE & OWNERSHIP");
             Body(_inspector, _document.SourceCharacterId, "studio-code");
-            Body(_inspector, _draft.IsDirectSession ? "Unsaved edits stay in memory until Save character or Ctrl+S commits this CharacterObject and its four referenced data SOs." : "Compatibility draft: edits remain separate until saved or published.", "studio-subtle");
+            Body(_inspector, _draft.IsDirectSession ? "Live SO mode: edits apply immediately to this CharacterObject and its four data SOs (even during Play Mode). Use Ctrl+S or Unity Save Project to write to disk." : "Compatibility draft: edits remain separate until saved or published.", "studio-subtle");
             Button(_inspector, "Create new character", () => ShowWorkspace("bundle"));
             Button(_inspector, "Test in Battle Lab", () => ShowWorkspace("lab"));
         }
@@ -89,15 +89,6 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             });
             buildIconVisual.SetEnabled(source != null && !PreReleaseIconMeshBuilder.IsExcludedCharacter(source));
             buildIconVisual.name = "studio-build-icon-material";
-            var buildRosterVisuals = Button(_host, "Build all pre-release icon materials", () =>
-            {
-                var report = PreReleaseIconMeshBuilder.BuildAll();
-                RecordKitSourcePreviewChange(source);
-                Rebuild();
-                SetStatus(report);
-            });
-            buildRosterVisuals.name = "studio-build-all-icon-materials";
-
             var identityColumns = new VisualElement(); identityColumns.AddToClassList("studio-kit-columns"); _host.Add(identityColumns);
             var identity = Node(identityColumns, "CHARACTER IDENTITY");
             identity.AddToClassList("studio-kit-column");
@@ -703,10 +694,10 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 fields.Clear();
                 EnumControl(fields, "Modifier target", m.ResolvedTarget, v => {
                     m.Target = (ModifierTarget)v; m.SerializedTarget = -1;
-                    if (m.Target == ModifierTarget.FamilyDamageDealt && m.ResolvedFamily == DamageFamily.DamageOverTime)
-                    { m.Family = DamageFamily.Normal; m.SerializedFamily = -1; }
                     if (m.Target != ModifierTarget.Stat && m.Target != ModifierTarget.StatBundle)
                     { m.Operation = ModifierOperation.PercentagePoints; m.SerializedOperation = -1; }
+                    if (m.Target == ModifierTarget.FinalDamageDealt || m.Target == ModifierTarget.FinalDamageTaken || m.Target == ModifierTarget.FinalDamageReduction)
+                    { m.Family = DamageFamily.Normal; m.SerializedFamily = -1; }
                     if (m.Target == ModifierTarget.StatBundle && m.ResolvedBundle == StatBundleKind.None)
                     { m.Bundle = StatBundleKind.BasicStats; m.SerializedBundle = -1; }
                     render();
@@ -739,17 +730,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                     fields[fields.childCount - 1].name = "studio-modifier-bundle";
                     Body(fields, "Primary stats use % of base; other bundle members use percentage points.", "studio-subtle");
                 }
-                if (target == ModifierTarget.FamilyDamageDealt)
-                {
-                    var families = Enum.GetValues(typeof(DamageFamily)).Cast<DamageFamily>()
-                        .Where(family => family != DamageFamily.DamageOverTime).ToList();
-                    var names = families.Select(family => ObjectNames.NicifyVariableName(family.ToString())).ToList();
-                    var index = families.IndexOf(m.ResolvedFamily);
-                    ChoiceControl(fields, "Damage family", names, index < 0 ? null : names[index], v => {
-                        m.Family = families[names.IndexOf(v)]; m.SerializedFamily = -1;
-                    });
-                }
-                if (target == ModifierTarget.FamilyDamageReceived)
+                if (target == ModifierTarget.DamageDealt || target == ModifierTarget.DamageTaken || target == ModifierTarget.NormalDamageReduction)
                 {
                     EnumControl(fields, "Damage family", m.ResolvedFamily, v => { m.Family = (DamageFamily)v; m.SerializedFamily = -1; });
                     fields[fields.childCount - 1].name = "studio-modifier-family";
@@ -762,6 +743,8 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                         m.DotType = types[names.IndexOf(v)]; m.SerializedDotType = -1;
                     });
                 }
+                if (target == ModifierTarget.ElementalReactionDamageDealt)
+                    ReactionModifierControl(fields, m);
                 var flat = target == ModifierTarget.Stat && m.ResolvedOperation == ModifierOperation.Flat;
                 if (target == ModifierTarget.ElementalDamageDealt || target == ModifierTarget.ElementalResistance)
                     EnumControl(fields, "Element", m.ResolvedElement, v => { m.Element = (ElementId)v; m.SerializedElement = -1; });
@@ -769,7 +752,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                     TextControl(fields, "Entity definition ID", m.EntityDefinitionId, v => m.EntityDefinitionId = v);
                 if (!m.ScaleByStatusPotency)
                 {
-                    if (target == ModifierTarget.FlatDamageReduction || target == ModifierTarget.FinalDamageReduction)
+                    if (target == ModifierTarget.NormalDamageReduction || target == ModifierTarget.FinalDamageReduction)
                         BasisPointPercentControl(fields, "Amount (%)", m.Amount, v => m.Amount = v);
                     else IntControl(fields, flat ? "Amount (flat units)" : "Amount (100 bp = 1%)", m.Amount, v => m.Amount = v);
                 }
@@ -792,10 +775,10 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
 
         private void DrawReductionStageHelp(VisualElement parent, ModifierTarget target)
         {
-            if (target == ModifierTarget.FlatDamageReduction)
-                Body(parent, "Reduces damage by a percentage after variance, before elemental multipliers. 30% leaves 70% damage.", "studio-subtle");
-            else if (target == ModifierTarget.FinalDamageReduction)
-                Body(parent, "Last formula reduction, after all multipliers and before rounding and the damage cap. Applies to Normal, Destructive and explicit True damage unless bypassed.", "studio-subtle");
+            if (target == ModifierTarget.DamageDealt || target == ModifierTarget.DamageTaken || target == ModifierTarget.NormalDamageReduction)
+                Body(parent, "Normal tier: (1 + Damage Dealt) × (1 + Damage Taken - Normal Damage Reduction). Defaults to Normal damage family; change Damage family to target another family.", "studio-subtle");
+            else if (target == ModifierTarget.FinalDamageDealt || target == ModifierTarget.FinalDamageTaken || target == ModifierTarget.FinalDamageReduction)
+                Body(parent, "Final tier gate: (1 + Final Damage Dealt) × (1 + Final Damage Taken - Final Damage Reduction). Applies to all damage families as the last formula stage before rounding and DamageCap.", "studio-subtle");
         }
 
         private void KitWording(VisualElement parent, string label, string value, Action<string> setter)

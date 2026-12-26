@@ -78,16 +78,16 @@ namespace FightingAllstar.Presentation.Combat
                     _directionalPulse = false;
                     Phase = grantFeedback ? ShieldVisualPhase.Entering : ShieldVisualPhase.Active;
                     geometry.gameObject.SetActive(!_hidden);
-                    if (grantFeedback) { Sound(profile.EntrySound); Burst(10, false); }
+                    if (grantFeedback) { Sound(SFXLibrary.Load()?.shieldEntry ?? default); Burst(10, false); }
                     if (!_hidden && Application.isPlaying) motes.Play(false);
                 }
                 else if (grantFeedback && capacity > previous)
                 {
-                    _directionalPulse = false; Pulse(now, profile.RefreshDuration, .75f); Sound(profile.RefreshSound); Burst(3, false);
+                    _directionalPulse = false; Pulse(now, profile.RefreshDuration, .75f); Sound(SFXLibrary.Load()?.shieldRefresh ?? default); Burst(3, false);
                 }
                 else if (damageFeedback && capacity < previous)
                 {
-                    _directionalPulse = true; Pulse(now, profile.HitDuration, 1.15f); Sound(profile.HitSound); Burst(2, false);
+                    _directionalPulse = true; Pulse(now, profile.HitDuration, 1.15f); Sound(SFXLibrary.Load()?.shieldHit ?? default); Burst(2, false);
                 }
             }
             else if (previous > 0)
@@ -96,7 +96,8 @@ namespace FightingAllstar.Presentation.Combat
                 _directionalPulse = false;
                 Phase = damageFeedback ? ShieldVisualPhase.Breaking : ShieldVisualPhase.Expiring;
                 if (Application.isPlaying) motes.Stop(false, ParticleSystemStopBehavior.StopEmitting);
-                Sound(damageFeedback ? profile.BreakSound : profile.ExpirySound);
+                var sfx = SFXLibrary.Load();
+                Sound(sfx != null ? (damageFeedback ? sfx.shieldBreak : sfx.shieldExpiry) : default);
                 Burst(damageFeedback ? 18 : 5, damageFeedback);
             }
             EvaluateAt(now);
@@ -240,11 +241,11 @@ namespace FightingAllstar.Presentation.Combat
             if (motes != null) motes.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
             if (fragments != null) fragments.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
         }
-        private void Sound(AudioClip clip)
+        private void Sound(SfxEntry entry)
         {
-            if (_hidden || !Application.isPlaying || clip == null || audioSource == null) return;
-            audioSource.pitch = 1 + ((_audioVariation++ % 3) - 1) * .035f;
-            audioSource.PlayOneShot(clip, profile.Volume);
+            if (_hidden || !Application.isPlaying || !entry.HasClip || audioSource == null) return;
+            SFXLibrary.Load()?.ApplyChannel(audioSource, AudioChannel.SFX);
+            entry.PlayOneShot(audioSource, ((_audioVariation++ % 3) - 1) * .035f);
         }
         private static void ReleaseObject(UnityEngine.Object target)
         { if (Application.isPlaying) Destroy(target); else DestroyImmediate(target); }

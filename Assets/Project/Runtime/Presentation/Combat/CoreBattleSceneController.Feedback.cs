@@ -10,8 +10,6 @@ namespace FightingAllstar.Presentation.Combat
 {
     public sealed partial class CoreBattleSceneController
     {
-        private VisualElement _readySidebar;
-        private readonly Dictionary<string, VisualElement> _readyTags = new Dictionary<string, VisualElement>();
         private CardState _pendingGaugeCard;
 
         private void ShowPowerGauge(CoreFighterHud hud, FighterState fighter)
@@ -60,16 +58,9 @@ namespace FightingAllstar.Presentation.Combat
 
         private void SyncUltimateReady()
         {
-            if (_stage == null || _effectsLayer == null) return;
+            if (_stage == null) return;
             var state = _displayState ?? _snapshot;
             if (state == null) return;
-            if (_readySidebar == null || _readySidebar.parent == null)
-            {
-                _readyTags.Clear();
-                _readySidebar = new VisualElement { name = "ultimate-ready-sidebar", pickingMode = PickingMode.Ignore };
-                _readySidebar.AddToClassList("ultimate-ready-sidebar");
-                _effectsLayer.Add(_readySidebar);
-            }
             foreach (var fighter in state.Player.Fighters)
             {
                 var hasCard = state.Player.Hand.Any(c => c.OwnerFighterId == fighter.Id && c.Kind == CardKind.Ultimate);
@@ -79,30 +70,7 @@ namespace FightingAllstar.Presentation.Combat
                     hasCard |= _executionEvents.Skip(_executionIndex).Any(e => e.Kind == BattleEventKind.CardPlayed &&
                         e.SourceId == fighter.Id && e.Card?.Kind == CardKind.Ultimate);
                 var active = _hudRevealed && state.Phase != BattlePhase.Complete && fighter.IsAlive && !fighter.IsReserve;
-                var gaugeFull = fighter.PowerGauge >= CardRules.UltimateGaugeCost;
                 _stage.SetUltimateReady(fighter.Id, active && hasCard);
-                if (!active || !hasCard)
-                {
-                    if (_readyTags.TryGetValue(fighter.Id, out var old)) old.RemoveFromHierarchy();
-                    _readyTags.Remove(fighter.Id);
-                    continue;
-                }
-                var caption = gaugeFull ? "Ultimate Ready" : "Ultimate Drawn";
-                if (_readyTags.TryGetValue(fighter.Id, out var existing))
-                {
-                    existing.Q<Label>().text = caption;
-                    continue;
-                }
-                var tag = new VisualElement { pickingMode = PickingMode.Ignore };
-                tag.AddToClassList("ultimate-ready-tag");
-                var icon = new Image { sprite = LoadCharacter(fighter.Definition.Id)?.FighterIcon, pickingMode = PickingMode.Ignore };
-                icon.AddToClassList("ultimate-ready-icon");
-                tag.Add(icon);
-                var title = new Label(caption) { pickingMode = PickingMode.Ignore };
-                tag.Add(title);
-                _readySidebar.Add(tag);
-                _readyTags[fighter.Id] = tag;
-                StartCoroutine(RevealReadyTag(tag));
             }
             if (state.Opponent?.Fighters != null)
             {
@@ -118,24 +86,14 @@ namespace FightingAllstar.Presentation.Combat
             }
         }
 
-        private IEnumerator RevealReadyTag(VisualElement tag)
-        {
-            _stage.PlayCue(3);
-            yield return BattleStagePresenter.Tween(.24f, t =>
-            {
-                tag.style.translate = new Translate(-230 * (1 - t), 0);
-                tag.style.opacity = t;
-            });
-        }
-
         private IEnumerator UltimateCutIn(BattleEvent item)
         {
             SetUltimateHud(true);
             var fighter = _displayState.Player.FindFighter(item.SourceId) ?? _displayState.Opponent.FindFighter(item.SourceId);
+            _stage?.PlayCue(SfxCue.UltimateCutIn);
             if (_effectsLayer == null) yield break;
             var character = fighter == null ? null : LoadCharacter(fighter.Definition.Id);
-                        var art = character?.FighterFull != null ? character.FighterFull :
-                character?.FighterPic != null ? character.FighterPic : character?.FighterIcon;
+            var art = BattleSplash.Art(character);
             var accent = UltimateAccent(character?.FighterAttribute ?? FighterAttribute.Purple);
             var overlay = new UltimateCutInView(art, character?.Ultimate?.ultimateName ?? "Ultimate Move",
                 character?.FighterName ?? fighter?.Definition.DisplayName ?? "", accent);
@@ -143,7 +101,6 @@ namespace FightingAllstar.Presentation.Combat
             _effectsLayer.Add(overlay);
             var executionVisibility = _executionOverlay?.style.visibility;
             if (_executionOverlay != null) _executionOverlay.style.visibility = Visibility.Hidden;
-            _stage?.PlayCue(4);
             try
             {
                 yield return BattleStagePresenter.Tween(UltimateCutInView.Duration, t =>
@@ -195,7 +152,7 @@ namespace FightingAllstar.Presentation.Combat
                 if (!before.TryGetValue(pair.Key, out var start)) continue;
                 offsets[pair.Value] = start - new Vector2(pair.Value.style.left.value.value, 0);
             }
-            _stage.PlayCue(0);
+            _stage.PlayCue(SfxCue.CardUiInteract);
             yield return BattleStagePresenter.Tween(.12f, t =>
             {
                 foreach (var pair in offsets)
@@ -218,7 +175,7 @@ namespace FightingAllstar.Presentation.Combat
             flash.style.left = position.x - (width + 8) * .5f;
             flash.style.top = position.y - (height + 8) * .5f;
             _effectsLayer.Add(flash);
-            _stage?.PlayCue(3);
+            _stage?.PlayCue(SfxCue.CardRankUp);
             yield return BattleStagePresenter.Tween(.18f, t =>
             {
                 flash.style.scale = new Scale(new Vector3(1 + t * .45f, 1 + t * .2f, 1));
@@ -227,25 +184,44 @@ namespace FightingAllstar.Presentation.Combat
             flash.RemoveFromHierarchy();
         }
 
-        private IEnumerator MergeFlash(VisualElement view, int rank, bool upward = true)
+        private IEnumerator PlayCardRankVfx(VisualElement view, bool upward, bool playCue = false)
         {
-            if (_effectsLayer == null) yield break;
-            var flash = new VisualElement { pickingMode = PickingMode.Ignore };
-            flash.AddToClassList("merge-flash");
-            var position = _effectsLayer.WorldToLocal(view.worldBound.center);
-            flash.style.left = position.x - 55;
-            flash.style.top = position.y - 83;
-            _effectsLayer.Add(flash);
-            _stage.PlayCue(upward ? 3 : 2);
-            StartCoroutine(CardCaption(view, (upward ? "RANK " : "RANK ") + (rank >= 3 ? "III" : rank == 2 ? "II" : "I")));
-            yield return BattleStagePresenter.Tween(.3f, t =>
+            if (_effectsLayer == null || view == null) yield break;
+            if (view.worldBound.width <= 1f || view.worldBound.height <= 1f) yield return null;
+            if (_effectsLayer == null || view.panel == null) yield break;
+
+            var bounds = view.worldBound;
+            var width = bounds.width > 1f ? bounds.width : CardWidth;
+            var height = bounds.height > 1f ? bounds.height : CardHeight;
+            var vfx = new CardRankVfxElement(width, height, upward);
+            var local = _effectsLayer.WorldToLocal(bounds.position);
+            vfx.style.left = local.x - vfx.PadX;
+            vfx.style.top = local.y - vfx.PadY;
+            _effectsLayer.Add(vfx);
+            if (playCue) _stage?.PlayCue(upward ? SfxCue.CardRankUp : SfxCue.CardRankDown);
+
+            try
             {
-                flash.style.scale = new Scale(new Vector3(1 + t * .5f, 1 + t * .45f, 1));
-                flash.style.opacity = (1 - t) * (1 - t);
-                view.style.scale = new Scale(Vector3.one * (1 + .14f * Mathf.Sin(t * Mathf.PI)));
-            });
-            view.style.scale = new Scale(Vector3.one);
-            flash.RemoveFromHierarchy();
+                yield return BattleStagePresenter.Tween(CardRankVfxElement.Duration, t =>
+                {
+                    if (view.panel != null && view.worldBound.width > 1f && view.worldBound.height > 1f)
+                    {
+                        var live = view.worldBound;
+                        var pos = _effectsLayer.WorldToLocal(live.position);
+                        vfx.style.left = pos.x - vfx.PadX;
+                        vfx.style.top = pos.y - vfx.PadY;
+                    }
+                    vfx.Progress = t;
+                    var kick = Mathf.Sin(Mathf.Clamp01(t / 0.42f) * Mathf.PI);
+                    var scale = upward ? 1f + 0.11f * kick : 1f - 0.07f * kick;
+                    view.style.scale = new Scale(Vector3.one * scale);
+                }, smooth: false);
+            }
+            finally
+            {
+                if (view != null) view.style.scale = new Scale(Vector3.one);
+                vfx.RemoveFromHierarchy();
+            }
         }
 
         private string FeedbackName(BattleEvent item)

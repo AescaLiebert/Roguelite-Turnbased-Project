@@ -56,7 +56,6 @@ namespace FightingAllstar.Presentation.Combat
         private readonly List<VisualElement> _actionSlots = new List<VisualElement>();
         private readonly List<VisualElement> _actionContents = new List<VisualElement>();
         private readonly List<Label> _actionMarkers = new List<Label>();
-        private readonly List<Label> _actionTargetBadges = new List<Label>();
         private sealed class ActionSlotCardEntry
         {
             public VisualElement View;
@@ -97,6 +96,9 @@ namespace FightingAllstar.Presentation.Combat
             HandleTargetSelectionInput();
             UpdateTargetVisual();
             UpdateTauntVisuals();
+            UpdateAllyTargetPicker();
+            if (_onlineMode) TickOnlineTurnTimer();
+            else TickOfflineFriendlyTurnTimer();
         }
 
         private void EnsureTargetReticle()
@@ -143,9 +145,12 @@ namespace FightingAllstar.Presentation.Combat
 
         private void Start()
         {
-            _battleLab = BattleLabContext.IsReady && SceneManager.GetActiveScene().name == "Training";
-            if (_battleLab) EnableLabBackgroundSimulation();
-            _trainingMode = _battleLab ? BattleLabContext.Mode == FightingAllstar.Core.Studio.BattleLabMode.TrainingBattle : SceneManager.GetActiveScene().name == "Training";
+            if (TryStartOnlineBattle()) return;
+            var sceneName = SceneManager.GetActiveScene().name;
+            _battleLab = BattleLabContext.IsReady && (sceneName == "Training" ||
+                BattleLabContext.IsFriendlyMatch && (sceneName == "Battle" || sceneName == "BattleTeyvat"));
+            if (_battleLab && !BattleLabContext.IsFriendlyMatch) EnableLabBackgroundSimulation();
+            _trainingMode = _battleLab ? BattleLabContext.Mode == FightingAllstar.Core.Studio.BattleLabMode.TrainingBattle : sceneName == "Training";
             FightingAllstar.Core.Combat.AI.EnemyAiPlanner.LogCallback = msg => Debug.Log(msg, this);
             BindBattleHud();
             if (_battleLab) BindLabControls(); else if (_trainingMode) BindTrainingControls();
@@ -181,7 +186,7 @@ namespace FightingAllstar.Presentation.Combat
                     ? RunBattleBridge.CreateLocalBattle(encounter, seed, firstSide, training: _trainingMode,
                         mode: _trainingMode ? TrainingContext.PassiveMode : BattleModeMask.PvE)
                     : RunBattleBridge.CreateLocalBattle(encounter, firstSide));
-                var expertOpponent = DungeonDifficulty.Level(encounter.DifficultyBonusPercent) >= 4;
+                var expertOpponent = _battleLab ? BattleLabContext.ExpertOpponent : DungeonDifficulty.Level(encounter.DifficultyBonusPercent) >= 4;
                 _session = new LocalBattleSession(initialState, passiveOpponent: _battleLab && _trainingMode,
                     expertOpponent: expertOpponent);
                 // LocalBattleSession may already have resolved an enemy-first turn. Display the opening state first.
@@ -219,14 +224,17 @@ namespace FightingAllstar.Presentation.Combat
             var openingPresenter = FindFirstObjectByType<BattleOpeningPresenter>(FindObjectsInactive.Include);
             openingPresenter?.HideCoreIntro();
             StartCoroutine(CompareCombatClass(playerCC, opponentCC, playerFirst,
-                LoadOpeningIcon(encounter.PlayerTeam), LoadOpeningIcon(encounter.EnemyTeam)));
+                LoadOpeningArt(encounter.PlayerTeam), LoadOpeningArt(encounter.EnemyTeam)));
         }
 
-        private static Sprite LoadOpeningIcon(IReadOnlyList<EncounterFighterSnapshot> team)
+        private static Sprite LoadOpeningArt(IReadOnlyList<EncounterFighterSnapshot> team)
         {
             if (team == null || team.Count == 0) return null;
-            var first = team.OrderBy(fighter => fighter.IsReserve).ThenBy(fighter => fighter.FormationSlot).First();
-            return LoadCharacter(first.DefinitionId)?.FighterIcon;
+            // FormationSlot is zero-based. An empty POS 1 falls back to the first occupied active slot.
+            var first = team.Where(fighter => fighter != null && !fighter.IsReserve)
+                .OrderBy(fighter => fighter.FormationSlot).FirstOrDefault();
+            var character = LoadCharacter(first?.DefinitionId ?? first?.Definition?.Id);
+            return character != null ? character.FighterIcon ?? character.FighterPic ?? character.FighterFull : null;
         }
 
         private static void EnsureFighterAttributes(EncounterProjection encounter)
@@ -291,6 +299,10 @@ namespace FightingAllstar.Presentation.Combat
                 view.transform.position += Vector3.up * groundOffset;
                 _fighterGroundOffsets[fighter.Id] = groundOffset;
                 view.name = "CoreFighter_" + fighter.Id;
+                var draftStance = view.GetComponent<ActorDraftStanceController>() ?? view.AddComponent<ActorDraftStanceController>();
+                draftStance.Configure(fighter.Definition?.Id, labVisual?.Profile,
+                    character?.IdleAnimationClip, character?.StanceReadyAnimationClip, character?.UltStanceReadyAnimationClip,
+                    UltimateAccent(character?.FighterAttribute ?? FighterAttribute.Purple));
                 WireOpponentTarget(view, fighter.Id);
                 if (fighter.IsReserve) view.SetActive(false);
                 _fighterViews[fighter.Id] = view;
@@ -481,7 +493,6 @@ namespace FightingAllstar.Presentation.Combat
             _actionSlotCardEntries.Clear();
             foreach (var contents in _actionContents) contents.Clear();
             foreach (var marker in _actionMarkers) marker.style.display = DisplayStyle.Flex;
-            foreach (var badge in _actionTargetBadges) badge.style.display = DisplayStyle.None;
             if (_snapshot == null) return;
 
             var actions = _draft == null ? new List<PlannedAction>() : _draft.Actions.ToList();
@@ -507,10 +518,6 @@ namespace FightingAllstar.Presentation.Combat
                 {
                     _actionMarkers[index].text = (actionIndex + 1).ToString();
                     _actionMarkers[index].RemoveFromClassList("move-marker");
-                }
-                if (index < _actionTargetBadges.Count)
-                {
-                    _actionTargetBadges[index].style.display = DisplayStyle.None;
                 }
                 if (actionIndex >= visibleSlotCount) continue;
                 if (actionIndex >= actions.Count)
@@ -546,13 +553,6 @@ namespace FightingAllstar.Presentation.Combat
                         });
                     _actionMarkers[index].style.display = DisplayStyle.None;
 
-                    if (index < _actionTargetBadges.Count && !string.IsNullOrEmpty(actions[actionIndex].TargetFighterId))
-                    {
-                        var targetFighter = _snapshot.Opponent.FindFighter(actions[actionIndex].TargetFighterId);
-                        var posLabel = targetFighter != null ? "Pos " + (targetFighter.FormationSlot + 1) : ShortId(actions[actionIndex].TargetFighterId);
-                        _actionTargetBadges[index].text = posLabel;
-                        _actionTargetBadges[index].style.display = DisplayStyle.Flex;
-                    }
                 }
             }
         }
@@ -596,7 +596,28 @@ namespace FightingAllstar.Presentation.Combat
             UpdateTargetVisual();
         }
 
-        private VisualElement _allyPicker;
+        private AllyTargetPickerView _allyPicker;
+
+        private void DismissAllyTargetPicker()
+        {
+            if (_allyPicker != null)
+            {
+                _allyPicker.RemoveFromHierarchy();
+                _allyPicker = null;
+            }
+            if (_tray != null && _hudRevealed)
+                _tray.style.visibility = Visibility.Visible;
+        }
+
+        private void UpdateAllyTargetPicker()
+        {
+            if (_allyPicker == null) return;
+            _allyPicker.UpdateProjection(world =>
+            {
+                var ok = TryProjectCombatText(world, out var point, out var layerSize);
+                return (ok, point, layerSize);
+            }, Time.unscaledTime);
+        }
 
         private void QueueCard(string cardId) => QueueCardTarget(cardId, null);
 
@@ -608,30 +629,53 @@ namespace FightingAllstar.Presentation.Combat
             if (card == null) return;
             if (card.TargetScope == EffectTargetScope.SelectedAlly && allyId == null)
             {
-                ScreenMotion.Remove(_allyPicker);
-                _allyPicker = new VisualElement { name = "ally-target-picker" };
-                _allyPicker.AddToClassList("ally-target-picker");
-                _allyPicker.Add(new Label("Choose an ally"));
+                DismissAllyTargetPicker();
+                HideTooltip();
+                var cardOwner = _snapshot.Player.FindFighter(card.OwnerFighterId);
+                var cardCharacter = cardOwner == null ? null : LoadCharacter(cardOwner.Definition?.Id);
+                var skillTypeSprite = LoadSkillTypeSprite(GetCardSkillType(card, cardOwner));
+                var title = GetCardTitle(card, cardOwner, cardCharacter);
+                var (desc, _, _) = ExtractCardDetails(card, cardOwner, cardCharacter);
+
+                var allyEntries = new List<AllyTargetPickerView.AllyEntry>();
                 foreach (var ally in _snapshot.Player.LivingActive())
                 {
-                    var id = ally.Id;
-                    var button = new Button(() => { ScreenMotion.Remove(_allyPicker); _allyPicker = null; QueueCardTarget(cardId, id); });
-                    button.AddToClassList("ally-choice");
-                    var portrait = new Image { sprite = LoadCharacter(ally.Definition.Id)?.FighterIcon };
-                    portrait.style.width = 48; portrait.style.height = 48;
-                    button.Add(portrait);
-                    var copy = new VisualElement();
-                    copy.AddToClassList("ally-choice-copy");
-                    copy.Add(new Label(ally.Definition.DisplayName));
-                    copy.Add(new Label(ally.Health + " / " + StatusSystem.GetEffectiveStats(ally).MaxHealth + " HP"));
-                    button.Add(copy);
-                    _allyPicker.Add(button);
+                    _fighterViews.TryGetValue(ally.Id, out var view);
+                    allyEntries.Add(new AllyTargetPickerView.AllyEntry
+                    {
+                        FighterId = ally.Id,
+                        DisplayName = ally.Definition?.DisplayName ?? ally.Id,
+                        Portrait = LoadCharacter(ally.Definition?.Id)?.FighterIcon,
+                        WorldTarget = view != null ? view.transform : null
+                    });
                 }
-                _allyPicker.Add(new Button(() => { ScreenMotion.Remove(_allyPicker); _allyPicker = null; }) { text = "Cancel" });
-                _effectsLayer.Add(_allyPicker); ScreenMotion.ShowModal(_allyPicker);
+
+                VisualElement cardPreview = null;
+                if (cardTemplate != null)
+                {
+                    var previewHost = new VisualElement { pickingMode = PickingMode.Ignore };
+                    cardPreview = AddCardButton(previewHost, card, cardOwner, null, null, null);
+                    cardPreview?.RemoveFromHierarchy();
+                }
+
+                _allyPicker = new AllyTargetPickerView(
+                    allyEntries,
+                    skillTypeSprite,
+                    title,
+                    desc,
+                    cardPreview,
+                    selectedId =>
+                    {
+                        DismissAllyTargetPicker();
+                        QueueCardTarget(cardId, selectedId);
+                    },
+                    DismissAllyTargetPicker);
+                if (_tray != null) _tray.style.visibility = Visibility.Hidden;
+                _effectsLayer?.Add(_allyPicker);
+                UpdateAllyTargetPicker();
                 return;
             }
-            ScreenMotion.Remove(_allyPicker); _allyPicker = null;
+            DismissAllyTargetPicker();
             var target = card.TargetScope == EffectTargetScope.SelectedAlly ? _snapshot.Player.FindFighter(allyId) :
                 card.TargetScope == EffectTargetScope.Self || card.TargetScope == EffectTargetScope.AllAllies ?
                     _snapshot.Player.FindFighter(card.OwnerFighterId) :
@@ -650,7 +694,9 @@ namespace FightingAllstar.Presentation.Combat
                 return;
             }
             _tooltipCardId = null;
-            _draftCards.Add(_draft.LastEvents[0].Card.Clone());
+            var queuedCard = _draft.LastEvents[0].Card.Clone();
+            _draftCards.Add(queuedCard);
+            ApplyPlayerDraftStance(queuedCard.OwnerFighterId, flashModel: true);
             StartCoroutine(AnimateDraft(_draft.LastEvents.Select(e => e.Clone()).ToList()));
         }
 
@@ -783,9 +829,10 @@ namespace FightingAllstar.Presentation.Combat
         private void ResetDraft()
         {
             if (!CanPlan) return;
-            _allyPicker?.RemoveFromHierarchy(); _allyPicker = null;
+            DismissAllyTargetPicker();
             _draft?.Reset();
             _draftCards.Clear();
+            _stage?.ResetDraftStances(TeamSide.Player);
             _passiveActivationActionsPresented.Clear();
             _tooltipCardId = null;
             Debug.Log("Action field reset.", this);
@@ -793,9 +840,34 @@ namespace FightingAllstar.Presentation.Combat
             UpdateTargetVisual();
         }
 
+        private void ApplyPlayerDraftStance(string fighterId, bool flashModel)
+        {
+            if (_stage == null || string.IsNullOrEmpty(fighterId)) return;
+            var stance = ResolveDraftStance(fighterId, _draftCards);
+            _stage.SetDraftStance(fighterId, stance, flashModel);
+        }
+
+        private static ActorDraftStance ResolveDraftStance(string fighterId, IEnumerable<CardState> queuedCards)
+        {
+            if (string.IsNullOrEmpty(fighterId) || queuedCards == null) return ActorDraftStance.Idle;
+            var hasSkill = false;
+            foreach (var card in queuedCards)
+            {
+                if (card == null || card.OwnerFighterId != fighterId) continue;
+                if (card.Kind == CardKind.Ultimate) return ActorDraftStance.UltimateReady;
+                hasSkill = true;
+            }
+            return hasSkill ? ActorDraftStance.SkillReady : ActorDraftStance.Idle;
+        }
+
         private void CommitDraft()
         {
             if (_session == null || _isPlayingEvents) return;
+            if (_onlineMode)
+            {
+                CommitOnlineDraft();
+                return;
+            }
             var previousEventId = _snapshot.Events.Count == 0 ? 0 : _snapshot.Events[_snapshot.Events.Count - 1].Id;
             var actions = _draft == null ? 0 : _draft.Actions.Count;
             var plan = _draft == null
@@ -822,8 +894,7 @@ namespace FightingAllstar.Presentation.Combat
 
         private IEnumerator PlayEvents(IReadOnlyList<BattleEvent> events)
         {
-            _allyPicker?.RemoveFromHierarchy();
-            _allyPicker = null;
+            DismissAllyTargetPicker();
             _isPlayingEvents = true;
             _beforeActionWindow = false;
             SetControls(false);
@@ -891,7 +962,9 @@ namespace FightingAllstar.Presentation.Combat
                     continue;
                 }
 
-                if (_beforeActionWindow) PresentBeforeActionEvent(item);
+                if (item.Kind == BattleEventKind.FieldCreated || item.Kind == BattleEventKind.FieldRemoved)
+                    _stage.PresentField(item);
+                else if (_beforeActionWindow) PresentBeforeActionEvent(item);
                 else yield return PresentEvent(item);
                 RecordLabPresented(item);
             }
@@ -905,6 +978,7 @@ namespace FightingAllstar.Presentation.Combat
             _suppressDraftCardPlayback = false;
             _executionIndex = -1;
             _snapshot = _session.GetSnapshot();
+            if (_onlineMode && TryDrainOnlineUpdates()) yield break;
             if (_snapshot.Phase == BattlePhase.Complete)
             {
                 _displayState = _snapshot.Clone();
@@ -912,7 +986,9 @@ namespace FightingAllstar.Presentation.Combat
             }
             else
             {
-                SetPhase(BattlePresentationPhase.Planning);
+                SetPhase(_onlineMode && _snapshot.ActingSide != TeamSide.Player
+                    ? BattlePresentationPhase.EnemyPlanning
+                    : BattlePresentationPhase.Planning);
                 RefreshView();
                 UpdateTargetVisual();
             }
@@ -920,6 +996,7 @@ namespace FightingAllstar.Presentation.Combat
 
         private void FinishBattle()
         {
+            if (_onlineMode) { FinishOnlineBattle(); return; }
             if (_battleLab) { BattleLabContext.Exit(); return; }
             if (_trainingMode) { ExitTraining(); return; }
             if (ExitPreview()) return;
@@ -930,6 +1007,7 @@ namespace FightingAllstar.Presentation.Combat
 
         private void SurrenderRun()
         {
+            if (_onlineMode) { SurrenderOnlineBattle(); return; }
             if (_battleLab) { BattleLabContext.Exit(); return; }
             if (_trainingMode) { ExitTraining(); return; }
             if (ExitPreview()) return;
@@ -966,7 +1044,6 @@ namespace FightingAllstar.Presentation.Combat
                 {
                     billboard.gameObject.SetActive(visible && _hudRevealed);
                     billboard.SetCoreHealth(fighter.Health, StatusSystem.GetEffectiveStats(fighter).MaxHealth);
-                    billboard.SetArtifactState(fighter);
                     billboard.SetPowerGaugeVisible(!fighter.PowerGaugeDisabled);
                     billboard.SetShield(fighter.Shield, StatusSystem.GetEffectiveStats(fighter).MaxHealth);
                     ShowPowerGauge(billboard, fighter);
@@ -975,6 +1052,8 @@ namespace FightingAllstar.Presentation.Combat
                 }
             }
             _stage?.Entities?.Sync(display);
+            // Mid-playback reserve changes refresh the views with a pre-action field snapshot.
+            if (!_isPlayingEvents) _stage?.SyncFields(display);
         }
 
         private void PositionView(FighterState fighter, GameObject view)
@@ -1022,20 +1101,10 @@ namespace FightingAllstar.Presentation.Combat
             _actionSlots.Clear();
             _actionContents.Clear();
             _actionMarkers.Clear();
-            _actionTargetBadges.Clear();
             for (var index = 0; index < 3; index++)
             {
                 var slot = root.Q<VisualElement>("action-slot-" + index);
-                if (slot != null)
-                {
-                    _actionSlots.Add(slot);
-                    var badge = new Label { name = "action-target-" + index };
-                    badge.AddToClassList("action-target-badge");
-                    badge.style.display = DisplayStyle.None;
-                    badge.pickingMode = PickingMode.Ignore;
-                    slot.Add(badge);
-                    _actionTargetBadges.Add(badge);
-                }
+                if (slot != null) _actionSlots.Add(slot);
                 var contents = root.Q<VisualElement>("action-content-" + index);
                 if (contents != null) _actionContents.Add(contents);
                 var marker = root.Q<Label>("action-marker-" + index);
@@ -1088,10 +1157,6 @@ namespace FightingAllstar.Presentation.Combat
             if (isHandCard)
             {
                 button.Add(new CardEnergyElement { name = "card-merge-hint", Foreground = true });
-                var mergeBadge = new Label { name = "card-merge-badge", pickingMode = PickingMode.Ignore };
-                mergeBadge.AddToClassList("card-merge-badge");
-                mergeBadge.style.display = DisplayStyle.None;
-                button.Add(mergeBadge);
             }
             UpdateCardButton(cardTree, card, owner, disableBypassed);
             button.SetEnabled(onTap != null);

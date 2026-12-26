@@ -1,0 +1,80 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee29a43cb258c704eb29ebc05fba9245, type: 3}
+  m_Name: tizoc03
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterObject
+  definitionId: fighter.official.tizoc03
+  runtimeReady: 1
+  familyId: family.tizoc
+  seriesId: series.kof2003
+  role: 
+  mainPhase: 3
+  subPhase: 2
+  traitIds:
+  - trait.male
+  - trait.kof
+  - trait.fatal-fury
+  - trait.mexico
+  passiveSourceDescription: "\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E04\u0E27\u0E32\u0E21\u0E2A\u0E32\u0E21\u0E32\u0E23\u0E16\u0E14\u0E49\u0E32\u0E19\u0E1E\u0E25\u0E31\u0E07\u0E0A\u0E35\u0E27\u0E34\u0E15\u0E17\u0E35\u0E21\u0E2A\u0E35\u0E40\u0E2B\u0E25\u0E37\u0E2D\u0E07 20%"
+  passiveSourceType: 2
+  passiveRestriction: 1
+  passiveDefinition: {fileID: 11400000, guid: 804bc1423f54769b691b8e55bb654d1b, type: 2}
+  studioSchema: 1
+  studioMetadataJson: "{\"CategoryId\":3106,\"MainPhase\":3,\"SubPhase\":2,\"SchemaVersion\":1,\"RuntimeReady\":true,\"Id\":\"fighter.official.tizoc03\",\"SourceId\":\"notion:88a3fa5eac2541faa71329314750561d\",\"SourceRecord\":0,\"DisplayName\":\"Tizoc 2003\",\"FamilyId\":\"family.tizoc\",\"Role\":\"\",\"SeriesId\":\"series.kof2003\",\"AttributeId\":\"attribute.yellow\",\"RarityId\":\"rarity.sr\",\"TraitIds\":[\"trait.male\",\"trait.kof\",\"trait.fatal-fury\",\"trait.mexico\"],\"BaseStats\":{\"Attack\":255,\"Defense\":335,\"MaxHealth\":3700,\"CombatClass\":2910,\"HasDerivedCombatClass\":false,\"CombatClassReferenceValue\":0,\"CombatClassFlatBonus\":0,\"ConstellationCombatClassBonus\":0,\"CombatClassReferenceScore\":0,\"CombatClassGrowthScore\":0,\"PierceBp\":500,\"ResistanceBp\":1500,\"RegenerationBp\":4000,\"CritChanceBp\":4500,\"CritDamageBp\":15000,\"CritResistanceBp\":1500,\"CritDefenseBp\":6500,\"RecoveryBp\":10000,\"BlockChanceBp\":800,\"BlockPowerBp\":2000,\"LifeStealBp\":1800,\"EvadeBp\":1000,\"PerceptionBp\":10000,\"ControlBp\":10000,\"AvoidanceBp\":10000,\"ReflectDamageBp\":0,\"DamageOverTimeDealtBp\":0,\"DamageDealtBp\":0,\"AdditionalDamageDealtBp\":0,\"ShieldEfficiencyBp\":0,\"ElementalModifiers\":[]},\"StatGrowth\":{\"AttackBp\":2635,\"DefenseBp\":2635,\"HealthBp\":2635,\"CombatClassBp\":0},\"ArtifactLoadout\":[],\"Skills\":[],\"PassiveId\":\"fighter.official.tizoc03.passive\",\"PassiveSource\":{\"SourceType\":\"Off-Field\",\"Description\":\"\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E04\u0E27\u0E32\u0E21\u0E2A\u0E32\u0E21\u0E32\u0E23\u0E16\u0E14\u0E49\u0E32\u0E19\u0E1E\u0E25\u0E31\u0E07\u0E0A\u0E35\u0E27\u0E34\u0E15\u0E17\u0E35\u0E21\u0E2A\u0E35\u0E40\u0E2B\u0E25\u0E37\u0E2D\u0E07 20%\",\"Restriction\":\"All\",\"Provenance\":\"Notion:7DS-Clone-Database\",\"Wording\":null},\"Passive\":null,\"HolyRelicSource\":{\"Description\":\"\",\"EnabledInPrototype\":false,\"Provenance\":\"Notion:7DS-Clone-Database\"},\"ReviewNotes\":[],\"SourceTraits\":[],\"SourceStats\":[],\"UltimateTiers\":[],\"HasUltimateCardSettings\":true,\"UltimateCategory\":0,\"UltimateTargetScope\":3,\"UltimateDamageAnimation\":{\"HitCount\":1,\"Range\":0,\"Reaction\":3,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"StatsProvenance\":0}"
+  studioBundleHash: studio-bundle-v1:02bd2d86027e585b6a56deea1149bddd4cd3f6d46f3274c35c4a4a23791387ee
+  studioAuthoringJson: "{\"SchemaVersion\":5,\"Id\":\"studio.native.4c9c76a503c1f0cee0d50ba94ca81d70\",\"Name\":\"Tizoc 2003\",\"SourceCharacterId\":\"fighter.official.tizoc03\",\"LegacyCharacter\":null,\"AuthoredCharacter\":null,\"OwnsOpeningGauge\":false,\"ReplacedNativeReactionIds\":[],\"NativeReactionOrder\":[],\"CompatibilityReasons\":{},\"Parameters\":[],\"Rules\":[],\"Conditions\":[],\"Actions\":[],\"Modules\":[],\"Resources\":[],\"Statuses\":[],\"Policies\":[],\"AbilityVariants\":[],\"AbilityOverrides\":[],\"Description\":{\"SchemaVersion\":1,\"Id\":\"description.default\",\"OwnerId\":\"studio.native.4c9c76a503c1f0cee0d50ba94ca81d70\",\"DefaultLocale\":\"en\",\"Locales\":[{\"Locale\":\"en\",\"ReviewState\":\"Draft\",\"ReviewedTextHash\":\"\",\"ReviewedGameplayHash\":\"\",\"Blocks\":[{\"Id\":\"paragraph.main\",\"Kind\":0,\"StyleId\":\"\",\"Source\":\"\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E04\u0E27\u0E32\u0E21\u0E2A\u0E32\u0E21\u0E32\u0E23\u0E16\u0E14\u0E49\u0E32\u0E19\u0E1E\u0E25\u0E31\u0E07\u0E0A\u0E35\u0E27\u0E34\u0E15\u0E17\u0E35\u0E21\u0E2A\u0E35\u0E40\u0E2B\u0E25\u0E37\u0E2D\u0E07 20%\",\"MechanicIds\":[],\"HasFallback\":true,\"Branches\":[],\"DetachedSnippetOrigins\":[]}]}],\"Bindings\":[]},\"Presentation\":{\"Id\":\"presentation.default\",\"ActorAssetGuid\":null,\"ActionClipGuid\":null,\"ReactionClipGuid\":null,\"DurationMilliseconds\":1000}}"
+  studioLibraryJson: "{\"SchemaVersion\":1,\"Terms\":[{\"Id\":\"keyword.power-gauge\",\"Revision\":1,\"Category\":\"Resource\",\"GameplayDefinitionId\":\"\",\"StyleId\":\"style.keyword\",\"Names\":[{\"Locale\":\"en\",\"Text\":\"Power Gauge\"},{\"Locale\":\"th\",\"Text\":\"\u0E40\u0E01\u0E08\u0E1E\u0E25\u0E31\u0E07\"}],\"Definitions\":[{\"Locale\":\"en\",\"Text\":\"Resource used to activate an ultimate.\"},{\"Locale\":\"th\",\"Text\":\"\u0E17\u0E23\u0E31\u0E1E\u0E22\u0E32\u0E01\u0E23\u0E17\u0E35\u0E48\u0E43\u0E0A\u0E49\u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E2D\u0E2D\u0E01\u0E17\u0E48\u0E32\u0E44\u0E21\u0E49\u0E15\u0E32\u0E22\"}],\"Aliases\":[],\"Deprecated\":false,\"Tooltip\":null}],\"Styles\":[{\"Id\":\"style.keyword\",\"Revision\":1,\"Name\":\"Keyword\",\"Color\":\"#70D6FF\",\"Bold\":true,\"Italic\":false},{\"Id\":\"style.value\",\"Revision\":1,\"Name\":\"Bound value\",\"Color\":\"#FFD580\",\"Bold\":true,\"Italic\":false}],\"Snippets\":[{\"Id\":\"snippet.opening-gauge\",\"Name\":\"\",\"Category\":\"Wording\",\"UsageNotes\":\"\",\"Revision\":1,\"Inputs\":[{\"Id\":\"amount\",\"Kind\":0},{\"Id\":\"resource\",\"Kind\":1}],\"Templates\":[{\"Locale\":\"en\",\"Text\":\"At battle start, active allies gain {{value:$amount|integer}} {{term:$resource}}.\"},{\"Locale\":\"th\",\"Text\":\"\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E40\u0E23\u0E34\u0E48\u0E21\u0E15\u0E48\u0E2D\u0E2A\u0E39\u0E49 \u0E40\u0E1E\u0E34\u0E48\u0E21{{term:$resource}} {{value:$amount|integer}} \u0E08\u0E38\u0E14\u0E43\u0E2B\u0E49\u0E1E\u0E31\u0E19\u0E18\u0E21\u0E34\u0E15\u0E23\u0E17\u0E35\u0E48\u0E2D\u0E22\u0E39\u0E48\u0E43\u0E19\u0E2A\u0E19\u0E32\u0E21\u0E41\u0E25\u0E30\u0E22\u0E31\u0E07\u0E21\u0E35\u0E0A\u0E35\u0E27\u0E34\u0E15\"}]}]}"
+  id: 3106
+  fighterName: Tizoc 2003
+  fighterPic: {fileID: 21300000, guid: a6613194dd6a47244a74954f43fb3cf2, type: 3}
+  fighterIcon: {fileID: 21300000, guid: 827485b01ce5d624aa4adcf1490a8ad8, type: 3}
+  fighterFull: {fileID: 21300000, guid: a6613194dd6a47244a74954f43fb3cf2, type: 3}
+  fighterPassive: {fileID: 0}
+  fighterCard1: {fileID: 0}
+  fighterCard2: {fileID: 0}
+  fighterUltimate: {fileID: 0}
+  fighter3DPrefab: {fileID: 413966902510188558, guid: e90363883aa40f44caa193cce3ffdb5b, type: 3}
+  fighter3DMesh: {fileID: 0}
+  fighter3DMaterial: {fileID: 2100000, guid: 4ba1ead3cff2d7c4f8435751fdd75797, type: 2}
+  fighterModelYawOffset: 0
+  Skill1: {fileID: 11400000, guid: fa8c0311bddd331d665ea82b3f0505e1, type: 2}
+  Skill2: {fileID: 11400000, guid: 570d7c0f119931c19279e20c5b273567, type: 2}
+  Ultimate: {fileID: 11400000, guid: 1396909cc583d028dd5f27e6ef46b315, type: 2}
+  FighterAttribute: 3
+  FighterRarity: 1
+  fighterLevel: 1
+  fighterAwakening: 0
+  fighterUltimateLevel: 1
+  LevelGrowth:
+    AttackBp: 2635
+    DefenseBp: 2635
+    HealthBp: 2635
+  Classpower: 2910
+  attack: 255
+  defense: 335
+  health: 3700
+  SecondaryStats:
+    PierceRate: 5
+    Resistance: 15
+    Regenerate: 40
+    CritChance: 45
+    CritDmg: 150
+    CritResistance: 15
+    CritDefense: 65
+    RecoveryRate: 100
+    BlockChance: 8
+    BlockPower: 20
+    LifeSteal: 18
+    AvoidanceRate: 100
+    EvadeRate: 10
+    ControlRate: 100
+    PerceptionRate: 100

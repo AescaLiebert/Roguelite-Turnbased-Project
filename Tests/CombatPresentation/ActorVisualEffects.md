@@ -1,5 +1,23 @@
 # Actor Visual Effects
 
+## Tekken Rage Art
+
+The live self buff drives the effect. Paul has a named rule. Other current Tekken fighters use Studio IDs, so the presenter matches their active attack contribution to the authored self aura with the 3999 basis point health condition. Older passive Rage Art status recipes are also supported. Combat determines activation and expiry.
+
+The opening reference at 3.34–3.95 s shows uneven red strokes growing outward from the upper body. The starting values are a 0.54 s sweep with 0.041 s between strokes. Scrub **Tekken / Rage Art** in **Fighting Allstar → Preview Actor Visual Effects**. Confirm the first stroke appears across the torso, the following strokes expand past the silhouette, and the loop leaves the face and HUD legible. If the opening obscures an attack, shorten the outer strokes' fade. The Sound-generated activation cue plays once in battle. No playback delay or camera change is added.
+
+**Fighting Allstar → Validation → Tekken Rage Art** loads the six passive definitions, simulates contribution changes, tests suppression and cleanup, and captures frames in `Logs/ActorVisualEffectEvidence`. In battle, take repeated hits below the threshold, overlap a four-piece bonus, skip the action, then heal and cross the threshold again. Expect a fresh burst and sound only on reactivation. Verify each aura can end independently.
+
+## Artifact activation
+
+The displayed fighter's four-piece bonus drives a pair of wisps and rising sparks below the health bar. Striker uses crimson slivers, Bulwark uses gold hollow diamonds and Lifebloom uses green leaves. The colors match the equipment art and the shapes give a second way to identify the set. The existing hit and heal feedback keeps priority. The effect adds no playback delay, camera movement or sound.
+
+Use **Fighting Allstar → Preview Actor Visual Effects** to scrub each artifact. **Fighting Allstar → Validation → Artifact Auras** exercises the stage with three and four pieces, HP changes, cinematic suppression, repeated updates, reserves and defeat. It saves activation and idle frames to `Logs/ActorVisualEffectEvidence/artifact-auras.png`.
+
+Starting value for the opening pulse is **0.58 s**. From both planning cameras, take a hit from 20% to 19% HP, take another hit, then heal to 20%. Expect one pulse, a steady drift and a clean stop. Repeat with a shield and ultimate ready, skip playback and swap fighters. Ask an observer to identify the affected fighter and set while reading the damage. If the aura competes with hit feedback, lower that set's alpha in `ActorVisualEffectSettings`. If the silhouette hides the sparks, move them farther out in `ArtifactAura.shader`.
+
+## Status effects
+
 The battle presenter owns a shared AVE entry point for status state and status grants. Brian's procedural barrier implementation lives in `BattleStagePresenter.ActorVisualEffects.cs`; any actor with shield receives the same barrier, activation, absorption and break visuals. Existing stance and readiness effects retain their behavior.
 
 `SyncActorVisualEffects` consumes the displayed fighter snapshot. Stun is identified by its recipe ID or `control.stun` tag, and shows three orbiting stars with a slight bowed, wavering model pose. At that team's turn entry, stunned actors flinch simultaneously. Discarding a blocked stunned actor's card also flinches. An optional Animator bool `Stunned` and trigger `StunFlinch` are supported; the procedural pose works without authored animation clips. Cleanse, expiry, defeat and reserve disable restore the model pose. Seal and other card restrictions do not masquerade as stun.

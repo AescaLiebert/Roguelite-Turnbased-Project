@@ -42,7 +42,16 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             foreach (var element in ownership) assetActions.Add(element);
             var editor = new VisualElement(); editor.AddToClassList("studio-ability-editor"); _host.Add(editor);
 
-            if (ultimate) BuildUltimateLevelDuplication(editor, character, tier);
+            if (ultimate)
+            {
+                BuildUltimateLevelDuplication(editor, character, tier);
+                BuildExternalUltimateCopy(editor, character, source?.Ultimate);
+            }
+            else if (skill != null)
+            {
+                BuildSkillRankDuplication(editor, skill, rank);
+                BuildExternalSkillCopy(editor, skill, slot == 1 ? source?.Skill1 : source?.Skill2);
+            }
 
             if (!ultimate && skill == null) { Body(editor, "Missing skill slot.", "studio-error"); return; }
             if ((ultimate && tier == null) || (!ultimate && rank == null))
@@ -284,6 +293,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 Button(p, "+ Ignore Taunt rule", () => Edit("Add targeting rule", () => root.TargetingRules.Add(
                     new CardTargetingRuleDefinition { Id = "targeting." + Guid.NewGuid().ToString("N") }), true));
             });
+            DrawChanceBatches(parent, root, path + ".batches");
             var tools = Row(parent);
             Button(tools, "Collapse all actions", () => rootVisualElement.Query<Foldout>(className: "studio-ability-action-fold").ForEach(f => f.value = false));
             Button(tools, "Expand all actions", () => rootVisualElement.Query<Foldout>(className: "studio-ability-action-fold").ForEach(f => f.value = true));
@@ -312,7 +322,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                     Command = new PassiveCommandDefinition { Kind = PassiveCommandKind.IncreaseCurrentDamageDealtPercent, Amount = 0 } }
             }), true)).name = "studio-kit-add-hit-command";
             KitFold(parent, "Advanced card rules", path + ".advanced", p => KitMembers(p, root, path, 0,
-                "Sequence", "TargetingRules", "Command", "Attack", "Kind", "Target", "Scaling", "ScalingStat", "CoefficientBp", "Magnitude", "Family", "DamageElement", "KeywordId", "StatusRecipe", "StatTransfer", "StatusStackCount", "StatusApplyChanceBp", "StatusDurationOverride", "HealValue", "HealCoefficientBp", "HealScalingStat", "PowerGaugeAmount", "Conditions"));
+                "Sequence", "Batches", "TargetingRules", "Command", "Attack", "Kind", "Target", "Scaling", "ScalingStat", "CoefficientBp", "Magnitude", "Family", "DamageElement", "KeywordId", "StatusRecipe", "StatTransfer", "StatusStackCount", "StatusApplyChanceBp", "StatusDurationOverride", "HealValue", "HealCoefficientBp", "HealScalingStat", "PowerGaugeAmount", "Conditions"));
         }
 
         private VisualElement AbilityFlowNode(VisualElement parent, string title, string tone, string key, EffectOperationDefinition effect)
@@ -332,9 +342,13 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             node.name = "studio-kit-step-" + index;
             if (step.Effect?.Kind == EffectKind.ExecuteCommand)
                 Body(node, "Before each damage calculation · owned by this ability", "studio-subtle");
-            else ChoiceControl(node, "Run", Enum.GetValues(typeof(CardEffectTiming)).Cast<CardEffectTiming>()
-                .Where(t => t != CardEffectTiming.BeforeDamage).Select(t => t.ToString()).ToList(), step.Timing.ToString(),
-                v => step.Timing = (CardEffectTiming)Enum.Parse(typeof(CardEffectTiming), v), true);
+            else
+            {
+                ChoiceControl(node, "Run", Enum.GetValues(typeof(CardEffectTiming)).Cast<CardEffectTiming>()
+                    .Where(t => t != CardEffectTiming.BeforeDamage).Select(t => t.ToString()).ToList(), step.Timing.ToString(),
+                    v => step.Timing = (CardEffectTiming)Enum.Parse(typeof(CardEffectTiming), v), true);
+                DrawStepChanceBatch(node, root, step);
+            }
             DrawAbilityOperation(node, step.Effect, path + ".step" + index, false);
             var controls = Row(node);
             var previous = Button(controls, "↑ Earlier", () => MoveAbilityStep(root, step, -1));
@@ -342,6 +356,87 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             var next = Button(controls, "↓ Later", () => MoveAbilityStep(root, step, 1));
             next.SetEnabled(root.Sequence.Skip(index + 1).Any(s => s?.Timing == step.Timing));
             Button(controls, "Remove", () => Edit("Remove action", () => root.Sequence.Remove(step), true));
+        }
+
+        private void DrawChanceBatches(VisualElement parent, EffectDefinition root, string path)
+        {
+            var count = root.Batches?.Count(b => b != null) ?? 0;
+            KitFold(parent, "Chance batches (" + count + ")", path, p =>
+            {
+                Body(p, "Steps assigned to the same batch share one roll per recipient (skipping each step's status Apply chance (%)). If a batch includes a harmful step against an enemy, linked Self/Ally steps share that enemy's roll and wait for a hit.", "studio-subtle");
+                var batches = root.Batches ?? new List<CardEffectBatchDefinition>();
+                for (var i = 0; i < batches.Count; i++)
+                {
+                    var batch = batches[i];
+                    if (batch == null) continue;
+                    var box = Node(p, string.IsNullOrWhiteSpace(batch.Id) ? "CHANCE BATCH" : "BATCH · " + batch.Id);
+                    box.name = path + "." + (string.IsNullOrWhiteSpace(batch.Id) ? i.ToString() : batch.Id);
+                    var idField = new TextField("Batch ID") { value = batch.Id ?? "", isDelayed = true };
+                    idField.RegisterValueChangedCallback(e =>
+                    {
+                        var previousId = batch.Id;
+                        var nextId = e.newValue?.Trim();
+                        if (string.Equals(previousId, nextId, StringComparison.Ordinal)) return;
+                        if (string.IsNullOrEmpty(nextId) || batches.Any(other => other != null && other != batch && string.Equals(other.Id, nextId, StringComparison.Ordinal)))
+                        {
+                            idField.SetValueWithoutNotify(previousId ?? "");
+                            SetStatus("Batch ID must be non-empty and unique on this card.");
+                            return;
+                        }
+                        Edit("Rename chance batch", () =>
+                        {
+                            batch.Id = nextId;
+                            if (!string.IsNullOrEmpty(previousId) && root.Sequence != null)
+                                foreach (var step in root.Sequence)
+                                    if (step != null && step.BatchId == previousId) step.BatchId = nextId;
+                        }, true);
+                    });
+                    box.Add(idField);
+                    BasisPointPercentControl(box, "Shared chance (%)", batch.ApplyChanceBp,
+                        v => batch.ApplyChanceBp = Mathf.Clamp(v, 0, 10000));
+                    var assigned = !string.IsNullOrEmpty(batch.Id)
+                        ? root.Sequence?.Count(s => s != null && s.BatchId == batch.Id) ?? 0 : 0;
+                    Body(box, "Assigned steps: " + assigned, "studio-subtle");
+                    Button(box, "Remove batch", () => Edit("Remove chance batch", () =>
+                    {
+                        var removedId = batch.Id;
+                        root.Batches?.Remove(batch);
+                        if (!string.IsNullOrEmpty(removedId) && root.Sequence != null)
+                            foreach (var step in root.Sequence)
+                                if (step != null && step.BatchId == removedId) step.BatchId = null;
+                    }, true));
+                }
+                Button(p, "+ Add chance batch", () => Edit("Add chance batch", () =>
+                {
+                    if (root.Batches == null) root.Batches = new List<CardEffectBatchDefinition>();
+                    var next = 1;
+                    while (root.Batches.Any(b => b != null && b.Id == "batch." + next)) next++;
+                    root.Batches.Add(new CardEffectBatchDefinition { Id = "batch." + next, ApplyChanceBp = 10000 });
+                    _kitAbilityOpenFolds.Add(path);
+                }, true)).name = "studio-kit-add-batch";
+            });
+        }
+
+        private void DrawStepChanceBatch(VisualElement node, EffectDefinition root, CardEffectStep step)
+        {
+            const string none = "None";
+            var batches = root.Batches?.Where(b => b != null && !string.IsNullOrWhiteSpace(b.Id)).ToList() ?? new List<CardEffectBatchDefinition>();
+            var choices = new List<string> { none };
+            foreach (var batch in batches)
+                if (!choices.Contains(batch.Id)) choices.Add(batch.Id);
+            var hasBatch = !string.IsNullOrWhiteSpace(step.BatchId);
+            var selected = hasBatch ? batches.FirstOrDefault(b => b.Id == step.BatchId) : null;
+            if (hasBatch && selected == null)
+            {
+                choices.Add(step.BatchId);
+                Body(node, "Missing batch '" + step.BatchId + "' — runtime skips this step until reassigned or cleared.", "studio-warning");
+            }
+            var current = hasBatch ? step.BatchId : none;
+            var field = new PopupField<string>("Chance batch", choices, Math.Max(0, choices.IndexOf(current))) { name = "studio-step-batch" };
+            field.RegisterValueChangedCallback(e => Edit("Edit Chance batch", () => step.BatchId = e.newValue == none ? null : e.newValue, true));
+            node.Add(field);
+            if (selected != null)
+                KitLiveLabel(node, () => "Uses batch '" + selected.Id + "' roll (" + (selected.ApplyChanceBp / 100f).ToString("0.##") + "%). Individual status Apply chance (%) is skipped.", "studio-subtle");
         }
 
         private void MoveAbilityStep(EffectDefinition root, CardEffectStep step, int offset)
@@ -399,7 +494,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                     BasisPointPercentControl(parent, "Damage (%)", effect.CoefficientBp, v => effect.CoefficientBp = v);
                 }
                 EnumControl(parent, "Element", effect.DamageElement, v => effect.DamageElement = (ElementId)v);
-                if (primary) DrawSpreadSettings(parent, effect.Spread, value => effect.Spread = value);
+                if (primary) DrawSpreadSettings(parent, effect.Spread, value => effect.Spread = value, path);
                 var keywordRecipes = StandardEffectDatabase.CreateAttackEffects();
                 var keywords = new List<string> { "None" }; keywords.AddRange(keywordRecipes.Select(r => CombatTextCatalog.CanonicalKeyword(r.Id)).Distinct());
                 ChoiceControl(parent, "Keyword", keywords, string.IsNullOrEmpty(effect.KeywordId) ? "None" : CombatTextCatalog.CanonicalKeyword(effect.KeywordId), v =>
@@ -443,6 +538,13 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                     IntControl(parent, "Fixed recovery", effect.HealValue.FixedAmount, v => effect.HealValue.FixedAmount = v);
                     EnumControl(parent, "Add source stat", effect.HealValue.AdditiveSourceStat, v => effect.HealValue.AdditiveSourceStat = (StatId)v);
                     BasisPointPercentControl(parent, "Added source stat (%)", effect.HealValue.AdditiveSourceStatCoefficientBp, v => effect.HealValue.AdditiveSourceStatCoefficientBp = v);
+                    ToggleControl(parent, "Multiply by owner stat", effect.HealValue.UseMultiplyByOwnerStat, v => effect.HealValue.UseMultiplyByOwnerStat = v, true);
+                    if (effect.HealValue.UseMultiplyByOwnerStat)
+                    {
+                        EnumControl(parent, "Multiplier stat", effect.HealValue.MultiplyByOwnerStat, v => effect.HealValue.MultiplyByOwnerStat = (StatId)v);
+                        BasisPointPercentControl(parent, "Multiplier base (%)", effect.HealValue.MultiplyByOwnerStatBaseBp, v => effect.HealValue.MultiplyByOwnerStatBaseBp = v);
+                        Body(parent, "Multiplies the resolved heal by (base% + owner's stat%).", "studio-subtle");
+                    }
                 }
                 else
                 {
@@ -450,8 +552,14 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                     BasisPointPercentControl(parent, "Recovery (%)", effect.HealCoefficientBp, v => effect.HealCoefficientBp = v);
                 }
             }
+            else if (effect.Kind == EffectKind.Cleanse || effect.Kind == EffectKind.RemoveDebuffs || effect.Kind == EffectKind.RemoveBuffs)
+                DrawRemovalFilter(parent, effect);
             else if (effect.Kind == EffectKind.ChangePowerGauge) IntControl(parent, "Power Gauge change", effect.PowerGaugeAmount, v => effect.PowerGaugeAmount = v);
-            else if (effect.Kind == EffectKind.ModifyCardRank) IntControl(parent, "Rank change", effect.Magnitude, v => effect.Magnitude = v);
+            else if (effect.Kind == EffectKind.ModifyCardRank)
+            {
+                IntControl(parent, "Rank change", effect.Magnitude, v => effect.Magnitude = v);
+                ToggleControl(parent, "Drain gauge per rank reduced", effect.DrainGaugePerRankReduced, v => effect.DrainGaugePerRankReduced = v);
+            }
             else if (effect.Kind == EffectKind.TransferStats) DrawStatusFields(parent, effect, path, "StatTransfer");
             else if (effect.Kind == EffectKind.Summon)
                 DrawStatusFields(parent, effect, path, "Summon");
@@ -462,6 +570,35 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                     "StatusPotencyBp", "StatusApplyChanceBonusStat", "StatusApplyChanceBonusCoefficientBp"));
             else if (effect.Kind == EffectKind.Damage)
                 DrawAbilityAdvancedDamage(parent, effect, path);
+        }
+
+        private void DrawRemovalFilter(VisualElement parent, EffectOperationDefinition effect)
+        {
+            var polarity = effect.Kind == EffectKind.RemoveBuffs ? StatusPolarity.Buff : StatusPolarity.Debuff;
+            const string any = "Any (non-grey)";
+            var currentId = string.IsNullOrWhiteSpace(effect.StatusRecipe?.Id) ? null : effect.StatusRecipe.Id;
+            var ids = _document.Statuses.Select(s => s.Definition)
+                .Concat(StandardEffectDatabase.CreateStatusRecipes())
+                .Where(s => s != null && !string.IsNullOrWhiteSpace(s.Id) && s.Polarity == polarity)
+                .Select(s => s.Id).Distinct(StringComparer.Ordinal).ToList();
+            var choices = new List<string> { any };
+            choices.AddRange(ids);
+            if (currentId != null && !choices.Contains(currentId)) choices.Add(currentId);
+            var picker = new PopupField<string>("Only remove recipe", choices, Math.Max(0, choices.IndexOf(currentId ?? any)));
+            picker.RegisterValueChangedCallback(e => Edit("Edit removal filter", () =>
+            {
+                effect.StatusRecipe = e.newValue == any ? null : new StatusRecipeDefinition { Id = e.newValue, Polarity = polarity };
+            }, true));
+            parent.Add(picker);
+            var custom = new TextField("Custom recipe ID (empty = any)") { value = currentId ?? "", isDelayed = true };
+            custom.RegisterValueChangedCallback(e => Edit("Edit removal filter", () =>
+            {
+                var next = e.newValue?.Trim();
+                effect.StatusRecipe = string.IsNullOrEmpty(next) ? null : new StatusRecipeDefinition { Id = next, Polarity = polarity };
+            }, true));
+            parent.Add(custom);
+            Body(parent, "Matches status recipe ID only (not tags). Leave empty to remove all non-grey " +
+                (polarity == StatusPolarity.Buff ? "buffs." : "debuffs."), "studio-subtle");
         }
 
         private void DrawAbilityAdvancedDamage(VisualElement parent, EffectOperationDefinition effect, string path)
@@ -516,11 +653,11 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             if ((behavior & StatusBehavior.Barrier) != 0)
                 KitFold(parent, "Barrier", path + ".barrier", p => DrawStatusFields(p, status, path,
                     "BarrierSourceStat", "BarrierCoefficientBp", "BarrierMaxHealthCapBp", "BarrierDurationPolicy", "BarrierAmountPolicy"));
-            if ((behavior & StatusBehavior.Disable) != 0)
-                KitFold(parent, "Disable cards", path + ".disable", p => DrawStatusFields(p, status, path, "DisableMask"));
+            if ((behavior & StatusBehavior.Disable) != 0 || status.DisableBlock)
+                KitFold(parent, "Disable cards", path + ".disable", p => DrawStatusFields(p, status, path, "DisableMask", "DisableBlock"));
             if (!stance)
                 KitFold(parent, "Protection & immunity", path + ".immunity", p => DrawStatusFields(p, status, path,
-                    "DebuffImmunity", "AdditionalDamageImmunity", "DamageImmunity", "CardDisableImmunityMask"));
+                    "DebuffImmunity", "AdditionalDamageImmunity", "DamageImmunity", "CardDisableImmunityMask", "ImmuneStatusTags"));
             if (stance)
                 DrawStanceSettings(parent, status, path, status.HasTaunt, v => {
                     status.Taunt = false;
@@ -532,8 +669,10 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                     if (!stance) DrawStatusCounter(p, status, path);
                 });
             if ((behavior & (StatusBehavior.Stance | StatusBehavior.Triggered)) != 0)
-                KitFold(parent, "Special combat rules", path + ".combat", p => DrawStatusFields(p, status, path,
-                    "SurviveLethalCharges", "IgnoreCritResistanceBp", "IgnoreCritDefenseBp", "ImmuneStatusTags", "SourceOnlyDamageReductionBp"));
+                KitFold(parent, "Special combat rules", path + ".combat", p => {
+                    DrawStatusFields(p, status, path, "SurviveLethalCharges", "IgnoreCritResistanceBp", "IgnoreCritDefenseBp");
+                    if (stance) DrawStatusFields(p, status, path, "ImmuneStatusTags");
+                });
             KitFold(parent, "Lifetime & status rules", path + ".lifetime", p => DrawStatusFields(p, status, path,
                 "Identity", "BreakRule", "SkipApplyingTurnEnd", "BypassDebuffImmunity", "Tags"));
             KitFold(parent, "Power gauge rules", path + ".gauge", p => DrawStatusFields(p, status, path,
@@ -551,6 +690,11 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                     EnumControl(box, "Stat", modifier.ResolvedStat, v => { modifier.Stat = (StatId)v; modifier.SerializedStat = -1; }, true);
                 if (modifier.ResolvedTarget == ModifierTarget.StatBundle)
                     EnumControl(box, "Stat group", modifier.ResolvedBundle, v => { modifier.Bundle = (StatBundleKind)v; modifier.SerializedBundle = -1; });
+                if (modifier.ResolvedTarget == ModifierTarget.DamageDealt || modifier.ResolvedTarget == ModifierTarget.DamageTaken ||
+                    modifier.ResolvedTarget == ModifierTarget.NormalDamageReduction)
+                    EnumControl(box, "Damage family", modifier.ResolvedFamily, v => { modifier.Family = (DamageFamily)v; modifier.SerializedFamily = -1; });
+                if (modifier.ResolvedTarget == ModifierTarget.ElementalReactionDamageDealt)
+                    ReactionModifierControl(box, modifier);
                 if (modifier.ResolvedTarget == ModifierTarget.Stat)
                     EnumControl(box, "Change by", modifier.ResolvedOperation, v => { modifier.Operation = (ModifierOperation)v; modifier.SerializedOperation = -1; }, true);
                 var percentage = modifier.ResolvedTarget != ModifierTarget.Stat || modifier.ResolvedOperation != ModifierOperation.Flat ||
@@ -560,7 +704,8 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 if (modifier.ResolvedTarget == ModifierTarget.Stat && modifier.ResolvedStat != StatId.MaxHealth)
                     BasisPointPercentControl(box, "Missing HP per unit (0 = constant)", modifier.MissingHealthStepBp,
                         v => modifier.MissingHealthStepBp = v);
-                if (modifier.ResolvedTarget == ModifierTarget.Stat && modifier.ResolvedOperation == ModifierOperation.Flat)
+                if (modifier.ResolvedTarget == ModifierTarget.Stat &&
+                    (modifier.ResolvedOperation == ModifierOperation.Flat || modifier.ResolvedOperation == ModifierOperation.PercentagePoints))
                 {
                     EnumControl(box, "Added source stat", modifier.AdditiveSourceStat, v => modifier.AdditiveSourceStat = (StatId)v, true);
                     BasisPointPercentControl(box, "Added source stat (%)", modifier.AdditiveSourceStatCoefficientBp,

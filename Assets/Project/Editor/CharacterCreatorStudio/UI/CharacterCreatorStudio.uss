@@ -268,6 +268,13 @@
 .studio-native-passive-entry .studio-ability-game-title { margin-left: 0; font-size: 12px; }
 .studio-native-passive-badges { width: auto; max-width: 92px; flex-grow: 0; justify-content: flex-end; }
 .studio-native-passive-copy .studio-ability-game-description { border-top-width: 0; padding-top: 2px; }
+.studio-native-passive-copy .studio-ability-game-keywords { color: #808080; -unity-font-style: italic; font-size: 11px; }
+.studio-passive-preview .studio-live-keywords { color: #808080; -unity-font-style: italic; font-size: 11px; border-left-color: #808080; }
+.studio-shell .studio-tag-keyword { color: #60A5FA; border-bottom-width: 2px; border-bottom-color: #60A5FA; }
+.studio-shell .studio-tag-number { color: #FBBF24; border-bottom-width: 2px; border-bottom-color: #FBBF24; }
+.studio-shell .studio-tag-regenerate { color: #79E5A2; border-bottom-width: 2px; border-bottom-color: #79E5A2; }
+.studio-shell .studio-tag-constellation { color: #FF6577; border-bottom-width: 2px; border-bottom-color: #FF6577; }
+.studio-shell .studio-tag-note { color: #A0A0A0; -unity-font-style: italic; border-bottom-width: 2px; border-bottom-color: #808080; }
 #studio-passive-availability { width: 100%; white-space: normal; }
 #studio-native-wording-editor { min-width: 0; }
 #studio-native-wording-editor .unity-base-field { flex-direction: column; min-width: 0; }

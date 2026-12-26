@@ -6,14 +6,21 @@ namespace FightingAllstar.Presentation.Combat
     public sealed class ActorVisualEffectSettings : ScriptableObject
     {
         [Header("Starting values — validate at the planning camera and during area grants")]
-        [Range(.5f, 1.2f)] public float GrantDuration = .95f;
+        [Range(.4f, 1.5f)] public float GrantDuration = 0.65f;
         [Range(.3f, .8f)] public float StunFlinchDuration = .45f;
-        [Range(.4f, 1.5f)] public float IconSize = .9f;
-        public Color AttackUp = new Color(1f, .58f, .13f);
-        public Color DefenseUp = new Color(.18f, .8f, 1f);
-        public Color HealthUp = new Color(.25f, 1f, .58f);
+        [Range(.4f, 1.8f)] public float IconSize = 1.05f;
+        public Color AttackUp = new Color(1f, .42f, .08f);
+        public Color DefenseUp = new Color(1f, .82f, .15f);
+        public Color HealthUp = new Color(.36f, .92f, .24f);
+        public Color BasicStatUp = new Color(.14f, .64f, 1f);
+        public Color DamageModUp = new Color(.52f, .24f, .86f);
         public Color StatDown = new Color(.8f, .35f, .92f);
         public Color Stun = new Color(1f, .85f, .18f);
+
+        [Header("Artifact activation — alpha controls intensity")]
+        public Color Striker = new Color(1f, .13f, .23f, .9f);
+        public Color Bulwark = new Color(1f, .69f, .13f, .9f);
+        public Color Lifebloom = new Color(.25f, 1f, .56f, .9f);
 
         [Header("Persistent debuffs — starting values; test simultaneous status readability")]
         [Range(.3f, 1f)] public float DebuffEnterDuration = .7f;

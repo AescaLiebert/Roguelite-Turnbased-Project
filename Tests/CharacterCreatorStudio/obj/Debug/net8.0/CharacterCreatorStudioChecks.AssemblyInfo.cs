@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CharacterCreatorStudioChecks")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4632cac2a26a8a13e0bfc89feaba708f67493fbf")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+60efbbe39422f1bf584b15e0c2bf2b1cc94bdc3a")]
 [assembly: System.Reflection.AssemblyProductAttribute("CharacterCreatorStudioChecks")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CharacterCreatorStudioChecks")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -35,7 +35,7 @@ namespace FightingAllstar.Presentation.Combat
             var elapsed = 0f;
             // Reuse the established feedback duration; no additional gameplay or playback timer.
             var duration = Mathf.Max(.05f, final ? reactionDuration : .28f);
-            PlayCue(final ? 12 : 3);
+            PlayCue(final ? SfxCue.SpreadFinalBurst : SfxCue.SpreadPulse);
             try
             {
                 while (root != null && root.activeSelf && elapsed < duration)

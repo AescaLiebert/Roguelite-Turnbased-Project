@@ -123,6 +123,8 @@ namespace FightingAllstar.Core.Content
             errors.AddRange(EffectRecipeValidator.ValidateValue(effect.HealValue));
             if (effect.Summon != null && effect.Kind != EffectKind.Summon)
                 errors.Add(source + ": an entity payload requires the Summon operation kind.");
+            if (effect.Field != null && effect.Kind != EffectKind.ApplyField)
+                errors.Add(source + ": a field payload requires the ApplyField operation kind.");
             if (!Enum.IsDefined(typeof(EffectKind), effect.Kind) || !Enum.IsDefined(typeof(EffectTargetScope), effect.Target) ||
                 !Enum.IsDefined(typeof(StatScaling), effect.Scaling) || !Enum.IsDefined(typeof(DamageFamily), effect.Family) ||
                 !Enum.IsDefined(typeof(StatId), effect.ScalingStat) ||
@@ -144,6 +146,12 @@ namespace FightingAllstar.Core.Content
                 if (effect.Summon == null) errors.Add(source + ": Summon requires an entity definition.");
                 else foreach (var error in effect.Summon.Validate()) errors.Add(source + ": " + error);
                 if (effect.Target != EffectTargetScope.Self) errors.Add(source + ": Summon is owned by its acting fighter and must target Self.");
+            }
+            if (effect.Kind == EffectKind.ApplyField)
+            {
+                if (effect.Field == null) errors.Add(source + ": ApplyField requires a field definition.");
+                else foreach (var error in effect.Field.Validate()) errors.Add(source + ": " + error);
+                if (effect.Target != EffectTargetScope.Self) errors.Add(source + ": ApplyField is owned by its acting fighter and must target Self.");
             }
             if (effect.Kind == EffectKind.Damage && (effect.Magnitude < 0 || effect.Attack == null || effect.Attack.HitCount < 1))
                 errors.Add(source + ": damage requires a nonnegative amount and positive hit count.");

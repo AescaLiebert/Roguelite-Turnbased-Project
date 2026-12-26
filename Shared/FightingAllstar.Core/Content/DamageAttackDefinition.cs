@@ -6,6 +6,16 @@ namespace FightingAllstar.Core.Content
     public enum AttackRange { Close, Long }
     public enum HitReaction { Hit, None, KnockBack, KnockDown, KnockUp }
     public enum HitReactionTiming { LastHit, FirstHit, EveryHit }
+    public enum CounterAnimationStyle { QuickStrike, Slash, Thrust, HeavyBlow, EnergyBurst }
+
+    [Serializable]
+    public sealed class CounterAnimationDefinition
+    {
+        public CounterAnimationStyle Style = CounterAnimationStyle.QuickStrike;
+        public string TriggerName = "Counter";
+        public bool StepIn = true;
+        public CounterAnimationDefinition Clone() => (CounterAnimationDefinition)MemberwiseClone();
+    }
 
     [Serializable]
     public sealed class DamageAttackDefinition

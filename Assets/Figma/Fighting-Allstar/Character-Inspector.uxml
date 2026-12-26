@@ -1,0 +1,104 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="Character-Inspector.uss" />
+    <ui:VisualElement class="character-inspector" style="overflow: hidden;">
+        <ui:VisualElement style="width: 1920px; height: 1080px; position: absolute; left: 50%; margin-left: -960px; top: 50%; margin-top: -540px; background-image: url(&quot;project://database/Assets/Figma/Fighting-Allstar/images/img-1x01n0d1dhnj710fpgqk513r13qj-4481853.png?fileID=2800000&amp;guid=faa59eb31e559a245be7605a2306b3d5&amp;type=3#img-1x01n0d1dhnj710fpgqk513r13qj-4481853&quot;); -unity-background-scale-mode: scale-to-fit;" />
+        <ui:VisualElement style="width: 1024px; height: 1024px; position: absolute; left: 68px; top: 56px;">
+            <ui:VisualElement style="width: 1024px; height: 1024px; position: absolute; left: 0px; top: 0px;" />
+            <ui:VisualElement style="width: 984px; height: 1019px; background-color: rgba(80, 120, 207, 0.50); position: absolute; left: -31px; top: 5px;" />
+        </ui:VisualElement>
+        <ui:VisualElement style="width: 1024px; height: 1024px; position: absolute; left: 102px; top: 56px; background-image: url(&quot;project://database/Assets/Figma/Fighting-Allstar/images/img-01i7fex153eiux16v38in1erizqn-2706691.png?fileID=2800000&amp;guid=bb73b7ad3f6678245824915263aa7ce0&amp;type=3#img-01i7fex153eiux16v38in1erizqn-2706691&quot;); -unity-background-scale-mode: scale-and-crop;" />
+        <ui:VisualElement style="display: none; width: 1893px; height: 100px; position: absolute; left: 0px; top: 0px;">
+            <ui:VisualElement style="display: flex; align-items: center; gap: 25px; flex-direction: row; position: absolute; left: 1615px; top: 11px;">
+                <ui:VisualElement style="width: 76px; height: 76px; flex-shrink: 0;">
+                    <ui:VisualElement style="width: 76px; height: 76px; border-radius: 76px; border-width: 5px; border-color: #505050; background-color: #000; box-shadow: 0px 0px 4px 3px rgba(0, 0, 0, 0.25); position: absolute; left: 0px; top: 0px;" />
+                    <ui:VisualElement style="width: 71px; height: 65px; position: absolute; left: 2px; top: 4px; background-image: url(&quot;project://database/Assets/Figma/Fighting-Allstar/images/img-0j9ut6n0giwbaq1vxax530i68el9-549143.png?fileID=2800000&amp;guid=0301d6040ce05c2428d82db88dc9685d&amp;type=3#img-0j9ut6n0giwbaq1vxax530i68el9-549143&quot;); -unity-background-scale-mode: scale-and-crop;" />
+                </ui:VisualElement>
+                <ui:VisualElement style="width: 76px; height: 76px; flex-shrink: 0;">
+                    <ui:VisualElement style="width: 76px; height: 76px; border-radius: 76px; border-width: 5px; border-color: #505050; background-color: #000; box-shadow: 0px 0px 4px 3px rgba(0, 0, 0, 0.25); position: absolute; left: 0px; top: 0px;" />
+                    <ui:VisualElement style="width: 71px; height: 71px; position: absolute; left: 2px; top: 4px; background-image: url(&quot;project://database/Assets/Figma/Fighting-Allstar/images/img-1hcneh40fcw9ek02acwxt1ey7fh2-529559.png?fileID=2800000&amp;guid=ef07e6bbaf2b8424b9ad7caf907f9475&amp;type=3#img-1hcneh40fcw9ek02acwxt1ey7fh2-529559&quot;); -unity-background-scale-mode: scale-and-crop;" />
+                </ui:VisualElement>
+                <ui:VisualElement style="width: 76px; height: 76px; flex-shrink: 0;">
+                    <ui:VisualElement style="width: 76px; height: 76px; border-radius: 76px; border-width: 5px; border-color: #505050; background-color: #000; box-shadow: 0px 0px 4px 3px rgba(0, 0, 0, 0.25); position: absolute; left: 0px; top: 0px;" />
+                    <ui:VisualElement style="width: 44.129px; height: 44.129px; position: absolute; left: 16px; top: 16px;">
+                        <ui:VisualElement style="width: 44.129px; height: 44.129px; position: absolute; left: 0px; top: 0px; background-image: url(&quot;project://database/Assets/Figma/Fighting-Allstar/images/img-1gtr4tr1pqv7bv0qk09dt001mrio-149.png?fileID=2800000&amp;guid=bddb84876d35bef4f8e78a6c9ad7cfeb&amp;type=3#img-1gtr4tr1pqv7bv0qk09dt001mrio-149&quot;); -unity-background-scale-mode: scale-to-fit;" />
+                        <ui:VisualElement style="width: 19.963px; height: 19.963px; position: absolute; left: 12px; top: 12px; background-image: url(&quot;project://database/Assets/Figma/Fighting-Allstar/images/img-1gtr4tr1pqv7bv0qk09dt001mrio-149.png?fileID=2800000&amp;guid=bddb84876d35bef4f8e78a6c9ad7cfeb&amp;type=3#img-1gtr4tr1pqv7bv0qk09dt001mrio-149&quot;); -unity-background-scale-mode: scale-to-fit;" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement style="display: flex; width: 851px; height: 100px; padding: 15px 10px; justify-content: center; align-items: center; gap: 20px; overflow: hidden; flex-direction: row; position: absolute; left: 0px; top: 0px;">
+                <ui:VisualElement style="width: 75px; height: 78.391px; flex-shrink: 0; border-radius: 20px;">
+                    <ui:VisualElement style="width: 75px; height: 65px; border-radius: 20px; border-width: 4px; border-color: #505050; background-color: #000; position: absolute; left: 0px; top: 5px;" />
+                    <ui:Label text="10" class="unity-label" style="color: #FFF; text-shadow: 0px 3px 0px #000; -unity-text-outline-width: 2px; -unity-text-outline-color: #000; font-size: 48px; -unity-text-align: middle-center; white-space: nowrap; position: absolute; left: 10px; top: 20px;" />
+                    <ui:Label text="LV" class="unity-label" style="width: 24px; height: 24px; color: #FFF; text-shadow: 0px 3px 0px #000; -unity-text-outline-width: 2px; -unity-text-outline-color: #000; font-size: 20px; -unity-text-align: middle-center; white-space: normal; position: absolute; left: 25px; top: 0px;" />
+                </ui:VisualElement>
+                <ui:VisualElement style="width: 198px; height: 65px; flex-shrink: 0; border-radius: 20px;">
+                    <ui:VisualElement style="width: 198px; height: 65px; border-radius: 20px; border-width: 4px; border-color: #505050; background-color: #000; position: absolute; left: 0px; top: 0px;" />
+                    <ui:Label text="Display Name" class="unity-label" style="color: #FFF; font-size: 24px; -unity-text-align: middle-center; white-space: nowrap; position: absolute; left: 11px; top: 18px;" />
+                </ui:VisualElement>
+                <ui:VisualElement style="width: 230px; height: 66px; flex-shrink: 0;">
+                    <ui:VisualElement style="width: 230px; height: 65px; border-radius: 20px; border-width: 4px; border-color: #505050; background-color: #000; position: absolute; left: 0px; top: 0px;" />
+                    <ui:Label text="9,999,999" class="unity-label" style="color: #FFF; font-size: 24px; white-space: nowrap; position: absolute; left: 88px; top: 20px;" />
+                    <ui:VisualElement style="width: 66px; height: 66px; position: absolute; left: 4px; top: 0px; background-image: url(&quot;project://database/Assets/Figma/Fighting-Allstar/images/img-1mr4a3a1i3otob13kgwqv1izsy1i-659693.png?fileID=2800000&amp;guid=887c72ba7af1cfa48bd7e07bee3a9a2e&amp;type=3#img-1mr4a3a1i3otob13kgwqv1izsy1i-659693&quot;); -unity-background-scale-mode: scale-and-crop;" />
+                </ui:VisualElement>
+                <ui:VisualElement style="width: 230px; height: 65px; flex-shrink: 0;">
+                    <ui:VisualElement style="width: 230px; height: 65px; border-radius: 20px; border-width: 4px; border-color: #505050; background-color: #000; position: absolute; left: 0px; top: 0px;" />
+                    <ui:Label text="9,999,999" class="unity-label" style="color: #FFF; font-size: 24px; white-space: nowrap; position: absolute; left: 88px; top: 20px;" />
+                    <ui:VisualElement style="width: 65px; height: 65px; position: absolute; left: 4px; top: 0px; background-image: url(&quot;project://database/Assets/Figma/Fighting-Allstar/images/img-1bvzp0g0copasn1qatpax06dhygf-1038588.png?fileID=2800000&amp;guid=d9080c4ee3047e64db9e9e0570ca11c4&amp;type=3#img-1bvzp0g0copasn1qatpax06dhygf-1038588&quot;); -unity-background-scale-mode: scale-and-crop;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement style="width: 101px; height: 101px; position: absolute; left: 51px; top: 303px;">
+            <ui:VisualElement style="width: 101px; height: 101px; border-radius: 101px; border-width: 3px; border-color: #505050; background-color: #35304C; box-shadow: 5px 4px 6.9px 0px rgba(0, 0, 0, 0.25); position: absolute; left: 0px; top: 0px;" />
+            <ui:VisualElement style="width: 101px; height: 101px; border-radius: 101px; border-width: 6px; border-color: #1E1E20; background-color: #1E1E20; box-shadow: 5px 4px 6.9px 0px rgba(0, 0, 0, 0.25); position: absolute; left: 0px; top: 0px;" />
+        </ui:VisualElement>
+        <ui:VisualElement style="width: 101px; height: 101px; position: absolute; left: 51px; top: 443px;">
+            <ui:VisualElement style="width: 101px; height: 101px; border-radius: 101px; border-width: 3px; border-color: #505050; background-color: #35304C; box-shadow: 5px 4px 6.9px 0px rgba(0, 0, 0, 0.25); position: absolute; left: 0px; top: 0px;" />
+            <ui:VisualElement style="width: 101px; height: 101px; border-radius: 101px; border-width: 6px; border-color: #1E1E20; background-color: #1E1E20; box-shadow: 5px 4px 6.9px 0px rgba(0, 0, 0, 0.25); position: absolute; left: 0px; top: 0px;" />
+        </ui:VisualElement>
+        <ui:VisualElement style="width: 101px; height: 101px; position: absolute; left: 51px; top: 583px;">
+            <ui:VisualElement style="width: 101px; height: 101px; border-radius: 101px; border-width: 3px; border-color: #505050; background-color: #35304C; box-shadow: 5px 4px 6.9px 0px rgba(0, 0, 0, 0.25); position: absolute; left: 0px; top: 0px;" />
+            <ui:VisualElement style="width: 101px; height: 101px; border-radius: 101px; border-width: 6px; border-color: #1E1E20; background-color: #1E1E20; box-shadow: 5px 4px 6.9px 0px rgba(0, 0, 0, 0.25); position: absolute; left: 0px; top: 0px;" />
+        </ui:VisualElement>
+        <ui:VisualElement style="width: 101px; height: 101px; position: absolute; left: 46px; top: 723px;">
+            <ui:VisualElement style="width: 101px; height: 101px; border-radius: 101px; border-width: 3px; border-color: #505050; background-color: #35304C; box-shadow: 5px 4px 6.9px 0px rgba(0, 0, 0, 0.25); position: absolute; left: 0px; top: 0px;" />
+            <ui:VisualElement style="width: 101px; height: 101px; border-radius: 101px; border-width: 6px; border-color: #1E1E20; background-color: #1E1E20; box-shadow: 5px 4px 6.9px 0px rgba(0, 0, 0, 0.25); position: absolute; left: 0px; top: 0px;" />
+        </ui:VisualElement>
+        <ui:VisualElement style="width: 83px; height: 83px; position: absolute; left: 38px; top: 31px;">
+            <ui:VisualElement style="width: 83px; height: 83px; border-radius: 83px; border-width: 8px; border-color: #1E1E20; background-color: #35304C; box-shadow: 5px 4px 6.9px 0px rgba(0, 0, 0, 0.25); position: absolute; left: 0px; top: 0px;" />
+            <ui:Label text="X" class="unity-label" style="color: #FFF; -unity-font-definition: url(&quot;project://database/Assets/Project/Art/UI/CharacterInventory/Aloevera-ExtraBold.otf?fileID=12800000&amp;guid=53a7c05d97972d44d82c11ebfd69c794&amp;type=3#Aloevera-ExtraBold&quot;); font-size: 48px; -unity-font-style: bold; white-space: nowrap; position: absolute; left: 24px; top: 12px;" />
+        </ui:VisualElement>
+        <ui:VisualElement style="width: 230px; height: 65px; position: absolute; left: 169px; top: 38px;">
+            <ui:VisualElement style="width: 230px; height: 65px; border-radius: 20px; border-width: 4px; border-color: #505050; background-color: #000; position: absolute; left: 0px; top: 0px;" />
+            <ui:Label text="9,999,999" class="unity-label" style="color: #FFF; font-size: 24px; white-space: nowrap; position: absolute; left: 88px; top: 20px;" />
+            <ui:VisualElement style="width: 65px; height: 65px; position: absolute; left: 4px; top: 0px; background-image: url(&quot;project://database/Assets/Figma/Fighting-Allstar/images/img-1bvzp0g0copasn1qatpax06dhygf-1038588.png?fileID=2800000&amp;guid=d9080c4ee3047e64db9e9e0570ca11c4&amp;type=3#img-1bvzp0g0copasn1qatpax06dhygf-1038588&quot;); -unity-background-scale-mode: scale-and-crop;" />
+        </ui:VisualElement>
+        <ui:VisualElement style="width: 769px; height: 385px; border-radius: 57px; filter: drop-shadow(0px 4px 2px rgba(0, 0, 0, 0.25)); position: absolute; left: 1092px; top: 743px;" />
+        <ui:Label text="V." class="unity-label" style="color: #C8C8C8; font-size: 96px; white-space: nowrap; position: absolute; left: 1149px; top: 86px;" />
+        <ui:Label text="1 / 10" class="unity-label" style="color: #C8C8C8; font-size: 96px; white-space: nowrap; position: absolute; left: 1254px; top: 86px;" />
+        <ui:Label text="L" class="unity-label" style="color: #C8C8C8; font-size: 160px; white-space: nowrap; position: absolute; left: 1092px; top: 56px;" />
+        <ui:VisualElement style="width: 769px; height: 270px; border-radius: 57px; position: absolute; left: 1092px; top: 464px;">
+            <ui:Label text="CC" class="unity-label" style="color: #C8C8C8; font-size: 48px; white-space: nowrap; position: absolute; left: 32px; top: 14px;" />
+            <ui:Label text="540" class="unity-label" style="color: #C8C8C8; font-size: 32px; white-space: nowrap; position: absolute; left: 644px; top: 91px;" />
+            <ui:Label text="210" class="unity-label" style="color: #C8C8C8; font-size: 32px; white-space: nowrap; position: absolute; left: 656px; top: 148px;" />
+            <ui:Label text="7,000" class="unity-label" style="color: #C8C8C8; font-size: 32px; white-space: nowrap; position: absolute; left: 613px; top: 205px;" />
+            <ui:Label text="3710" class="unity-label" style="color: #C8C8C8; font-size: 48px; white-space: nowrap; position: absolute; left: 606px; top: 14px;" />
+            <ui:Label text="ATK" class="unity-label" style="color: #C8C8C8; font-size: 32px; white-space: nowrap; position: absolute; left: 32px; top: 100px;" />
+            <ui:Label text="DEF" class="unity-label" style="color: #C8C8C8; font-size: 32px; white-space: nowrap; position: absolute; left: 32px; top: 157px;" />
+            <ui:Label text="HP" class="unity-label" style="color: #C8C8C8; font-size: 32px; white-space: nowrap; position: absolute; left: 32px; top: 214px;" />
+            <ui:VisualElement style="width: 748px; height: 0px; -unity-background-image-tint-color: #FFF; position: absolute; left: 7px; top: 76px; background-image: url(&quot;project://database/Assets/Figma/Fighting-Allstar/images/img-1895f9961aa4125ea856f8dda9d1cf5c-175.svg?fileID=7388822144124034973&amp;guid=69306578b0cc3874faee8e64dbc7adea&amp;type=3#img-1895f9961aa4125ea856f8dda9d1cf5c-175&quot;); -unity-background-scale-mode: scale-to-fit;" />
+            <ui:VisualElement style="width: 769px; height: 270px; border-radius: 57px; filter: drop-shadow(0px 4px 2px rgba(0, 0, 0, 0.25)); position: absolute; left: 0px; top: 0px;" />
+        </ui:VisualElement>
+        <ui:VisualElement style="width: 769px; height: 242px; position: absolute; left: 1092px; top: 222px;">
+            <ui:VisualElement style="width: 769px; height: 242px; border-radius: 57px; border-width: 9px; border-color: #1E1E20; background-color: #C8C8C8; box-shadow: 0px 4px 4px 20px rgba(0, 0, 0, 0.25); position: absolute; left: 0px; top: 0px;" />
+            <ui:VisualElement style="width: 177px; height: 43px; border-radius: 57px; background-color: #DFBF56; box-shadow: 0px 2px 4px 5px rgba(0, 0, 0, 0.25); position: absolute; left: 34px; top: 113px;" />
+            <ui:VisualElement style="width: 171px; height: 43px; border-radius: 57px; background-color: #C8C8C8; box-shadow: 0px 2px 4px 5px rgba(0, 0, 0, 0.25); position: absolute; left: 355px; top: 113px;" />
+            <ui:VisualElement style="width: 121px; height: 43px; border-radius: 57px; background-color: #C8C8C8; box-shadow: 0px 2px 4px 5px rgba(0, 0, 0, 0.25); position: absolute; left: 222px; top: 113px;" />
+            <ui:VisualElement style="width: 70px; height: 70px; position: absolute; left: 34px; top: 31px; background-image: url(&quot;project://database/Assets/Figma/Fighting-Allstar/images/img-04dpl3o0k5ren50ujrixq0ps1v3a-176844.png?fileID=2800000&amp;guid=b315baa6e7a03164ca4db0dc3b33f50d&amp;type=3#img-04dpl3o0k5ren50ujrixq0ps1v3a-176844&quot;); -unity-background-scale-mode: scale-and-crop;" />
+            <ui:Label text="[Soul Calibur II] Taki" class="unity-label" style="color: #1E1E20; font-size: 36px; white-space: nowrap; position: absolute; left: 122px; top: 46px;" />
+            <ui:Label text="SEASON2-META" class="unity-label" style="width: 140px; height: 18px; color: #1E1E20; font-size: 16px; white-space: normal; position: absolute; left: 54px; top: 126px;" />
+            <ui:Label text="WOMEN" class="unity-label" style="width: 74px; height: 18px; color: #1E1E20; font-size: 16px; white-space: normal; position: absolute; left: 245px; top: 126px;" />
+            <ui:Label text="SOUL CALIBUR" class="unity-label" style="width: 132px; height: 18px; color: #1E1E20; font-size: 16px; white-space: normal; position: absolute; left: 375px; top: 126px;" />
+        </ui:VisualElement>
+        <ui:VisualElement style="width: 606px; height: 287px; position: absolute; left: 1170px; top: 772px; background-image: url(&quot;project://database/Assets/Figma/Fighting-Allstar/images/img-1qog81c18vjieo13bxavz01x9la7-24100.png?fileID=2800000&amp;guid=759f259d35c72d144b1d2fcdda1d51a1&amp;type=3#img-1qog81c18vjieo13bxavz01x9la7-24100&quot;); -unity-background-scale-mode: scale-and-crop;" />
+    </ui:VisualElement>
+</ui:UXML>

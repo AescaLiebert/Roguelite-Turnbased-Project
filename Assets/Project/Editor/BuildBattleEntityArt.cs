@@ -82,11 +82,20 @@ public static class BuildBattleEntityArt
             profile.absorbHit=imported.FirstOrDefault(c=>c.name=="AbsorbHit");profile.capacityBreak=imported.FirstOrDefault(c=>c.name=="Break");profile.despawn=imported.FirstOrDefault(c=>c.name=="Despawn");
             if(profile.spawn==null||profile.idle==null||profile.despawn==null||entity!="JadeScreen"&&profile.attack==null||entity=="JadeScreen"&&(profile.absorbHit==null||profile.capacityBreak==null))
                 throw new InvalidOperationException("Missing required imported clip: "+entity+" / "+string.Join(",",imported.Select(c=>c.name)));
-            profile.spawnSound=Sound(path,entity,"spawn",.32f,entity=="Oz"?640:330);
-            profile.attackSound=Sound(path,entity,"attack",.65f,entity=="Oz"?900:110);
-            profile.absorbSound=Sound(path,entity,"absorb",.22f,1400);
-            profile.breakSound=Sound(path,entity,"break",.55f,1900);
-            profile.despawnSound=Sound(path,entity,"despawn",.30f,440);
+            var sfx = SFXLibrary.Load();
+            if (sfx != null)
+            {
+                var idx = sfx.entities.FindIndex(e => e.definitionId == profile.definitionId);
+                var set = idx >= 0 ? sfx.entities[idx] : new EntitySfxSet { definitionId = profile.definitionId };
+                if (!set.spawn.HasClip) set.spawn = new SfxEntry(Sound(path, entity, "spawn"), 1f, 1f);
+                if (!set.attack.HasClip) set.attack = new SfxEntry(Sound(path, entity, "attack"), 1f, 1f);
+                if (!set.absorb.HasClip) set.absorb = new SfxEntry(Sound(path, entity, "absorb"), 1f, 1f);
+                if (!set.capacityBreak.HasClip) set.capacityBreak = new SfxEntry(Sound(path, entity, "break"), 1f, 1f);
+                if (!set.despawn.HasClip) set.despawn = new SfxEntry(Sound(path, entity, "despawn"), 1f, 1f);
+                if (idx >= 0) sfx.entities[idx] = set; else sfx.entities.Add(set);
+                EditorUtility.SetDirty(sfx);
+                SFXLibrary.ClearCache();
+            }
             EditorUtility.SetDirty(profile);
             const string catalogPath="Assets/Project/Resources/BattleEntityPresentationCatalog.asset";
             var catalog=AssetDatabase.LoadAssetAtPath<BattleEntityPresentationCatalog>(catalogPath);
@@ -112,23 +121,6 @@ public static class BuildBattleEntityArt
         material.renderQueue=transparent?3000:2000;material.SetOverrideTag("RenderType",transparent?"Transparent":"Opaque");EditorUtility.SetDirty(material);return material;
     }
 
-    private static AudioClip Sound(string folder,string entity,string cue,float duration,float frequency)
-    {
-        var dir=folder+"Audio/";Directory.CreateDirectory(dir);var path=dir+entity+"_"+cue+".wav";
-        var count=(int)(22050*duration);var random=new System.Random(271);
-        using(var file=new BinaryWriter(File.Create(path)))
-        {
-            file.Write(System.Text.Encoding.ASCII.GetBytes("RIFF"));file.Write(36+count*2);file.Write(System.Text.Encoding.ASCII.GetBytes("WAVEfmt "));
-            file.Write(16);file.Write((short)1);file.Write((short)1);file.Write(22050);file.Write(44100);file.Write((short)2);file.Write((short)16);
-            file.Write(System.Text.Encoding.ASCII.GetBytes("data"));file.Write(count*2);
-            for(var i=0;i<count;i++)
-            {
-                var t=i/22050.0;var env=Math.Sin(Math.PI*i/count)*Math.Exp(-t*5);
-                var tone=Math.Sin(2*Math.PI*frequency*t*(1-.3*t));var noise=random.NextDouble()*2-1;
-                var value=entity=="Guoba"&&cue=="attack" ? noise*.65+tone*.15 : tone*.45+Math.Sin(t*frequency*3.17)*.2+noise*.07;
-                file.Write((short)(value*env*12000));
-            }
-        }
-        AssetDatabase.ImportAsset(path);return AssetDatabase.LoadAssetAtPath<AudioClip>(path);
-    }
+    private static AudioClip Sound(string folder, string entity, string cue)
+        => AssetDatabase.LoadAssetAtPath<AudioClip>(folder + "Audio/" + entity + "_" + cue + ".wav");
 }

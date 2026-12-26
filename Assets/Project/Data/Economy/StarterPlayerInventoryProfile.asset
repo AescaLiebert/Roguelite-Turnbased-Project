@@ -15,46 +15,106 @@ MonoBehaviour:
   profile:
     schemaVersion: 1
     subjectId: guest:local-development
-    diamonds: 9999999
-    featuredGuaranteeProgress: 10
+    diamonds: 9854499
+    bannerPity:
+    - bannerId: a742caf9d72a4d4e8dbf25a7f7d62b45
+      pulls: 21
+      pending: 000000000000000000000000000000000000000000000000i
+    featuredGuaranteeProgress: 0
     selectorEntitlements: 0
     duplicateTokens: 0
-    characterDupeTokens: []
+    characterDupeTokens:
+    - characterDefinitionId: fighter.ryo94
+      amount: 28
+    - characterDefinitionId: fighter.chang94
+      amount: 24
+    - characterDefinitionId: fighter.goro94
+      amount: 28
+    - characterDefinitionId: fighter.yuri94
+      amount: 19
+    - characterDefinitionId: fighter.ralf94
+      amount: 22
+    - characterDefinitionId: fighter.kensou94
+      amount: 24
+    - characterDefinitionId: fighter.chin94
+      amount: 32
+    - characterDefinitionId: fighter.heavyd94
+      amount: 12
+    - characterDefinitionId: fighter.lucky94
+      amount: 24
+    - characterDefinitionId: fighter.andy94
+      amount: 23
+    - characterDefinitionId: fighter.kyo94
+      amount: 12
+    - characterDefinitionId: fighter.amber
+      amount: 26
+    - characterDefinitionId: fighter.benimaru94
+      amount: 26
+    - characterDefinitionId: fighter.lisa
+      amount: 8
+    - characterDefinitionId: fighter.joe94
+      amount: 17
+    - characterDefinitionId: fighter.choi94
+      amount: 14
+    - characterDefinitionId: fighter.pre-release.rugal94
+      amount: 3
+    - characterDefinitionId: fighter.clark94
+      amount: 4
+    - characterDefinitionId: fighter.brian94
+      amount: 10
+    - characterDefinitionId: fighter.barbara
+      amount: 10
+    - characterDefinitionId: fighter.joe96
+      amount: 4
+    - characterDefinitionId: fighter.shingo97
+      amount: 8
+    - characterDefinitionId: fighter.pre-release.razor
+      amount: 7
+    - characterDefinitionId: fighter.kaeya
+      amount: 6
+    - characterDefinitionId: fighter.pre-release.andy96
+      amount: 5
+    - characterDefinitionId: fighter.pre-release.noelle
+      amount: 7
+    - characterDefinitionId: fighter.king94
+      amount: 4
+    - characterDefinitionId: fighter.mai94
+      amount: 5
     artifactAutoSelectRarity: 1
     characters:
     - instanceId: c7054f6821e242c1a26f3494c7995031
       definitionId: fighter.kyo94
       constellationTier: 0
-      constellationCrests: 0
+      constellationCrests: 5
       level: 1
       levelCap: 10
     - instanceId: c0615b4bb5a04e0d912baf4420020134
       definitionId: fighter.benimaru94
-      constellationTier: 0
+      constellationTier: 5
       constellationCrests: 0
       level: 1
       levelCap: 10
     - instanceId: 27dcfa49aaa944a4a8a195e798e9b40d
       definitionId: fighter.goro94
       constellationTier: 0
-      constellationCrests: 0
+      constellationCrests: 5
       level: 1
       levelCap: 10
     - instanceId: ff27ce9d0b3a4783996f0121958c96af
       definitionId: fighter.lucky94
       constellationTier: 0
-      constellationCrests: 0
+      constellationCrests: 5
       level: 1
       levelCap: 10
     - instanceId: a204243dca4a49ea99bea1fd277b32d5
       definitionId: fighter.heavyd94
       constellationTier: 0
-      constellationCrests: 0
+      constellationCrests: 5
       level: 1
       levelCap: 10
     - instanceId: 1dc2962bd458467bb30a72f500931d29
       definitionId: fighter.lisa
-      constellationTier: 0
+      constellationTier: 5
       constellationCrests: 0
       level: 1
       levelCap: 10
@@ -62,31 +122,301 @@ MonoBehaviour:
       definitionId: fighter.lumine-anemo
       constellationTier: 0
       constellationCrests: 0
-      level: 1
+      level: 10
       levelCap: 10
     - instanceId: f57d7b83825c45ffa8569911860303b3
       definitionId: fighter.ryo94
-      constellationTier: 1
+      constellationTier: 5
       constellationCrests: 0
       level: 1
       levelCap: 10
     - instanceId: 01701109a0fb452a9e8cf027d10fd40a
       definitionId: fighter.amber
-      constellationTier: 1
+      constellationTier: 5
       constellationCrests: 0
-      level: 1
+      level: 10
       levelCap: 10
     - instanceId: 77eb134f19b14354b356a7e2d735c1cf
       definitionId: fighter.yuri94
       constellationTier: 0
-      constellationCrests: 0
+      constellationCrests: 5
       level: 1
       levelCap: 10
     - instanceId: f60e9ca25f884b0ab3642d49099d4fb2
       definitionId: fighter.brian94
+      constellationTier: 5
+      constellationCrests: 0
+      level: 1
+      levelCap: 10
+    - instanceId: dcfbb381154b4f178b84d7ea3e0b3a97
+      definitionId: fighter.chang94
+      constellationTier: 0
+      constellationCrests: 5
+      level: 1
+      levelCap: 10
+    - instanceId: 8ed567ee70ad4fde8b9b118a70e14ae1
+      definitionId: fighter.choi94
+      constellationTier: 0
+      constellationCrests: 5
+      level: 1
+      levelCap: 10
+    - instanceId: c227246b831b47fa8b28c2606ee39c45
+      definitionId: fighter.joe94
+      constellationTier: 0
+      constellationCrests: 5
+      level: 1
+      levelCap: 10
+    - instanceId: b82a582b82354f1cb9a59bc6cf1f9d2d
+      definitionId: fighter.pre-release.kazuya-mishima
       constellationTier: 0
       constellationCrests: 0
       level: 1
+      levelCap: 10
+    - instanceId: fc4f7750fbe34032b213e95470a0b06f
+      definitionId: fighter.kensou94
+      constellationTier: 0
+      constellationCrests: 5
+      level: 1
+      levelCap: 10
+    - instanceId: ba9f47e80efa45e28c124ee58666b23f
+      definitionId: fighter.mai94
+      constellationTier: 0
+      constellationCrests: 5
+      level: 1
+      levelCap: 10
+    - instanceId: 74af973ebd7d466e9c8ff1ba75bc26a9
+      definitionId: fighter.chin94
+      constellationTier: 0
+      constellationCrests: 5
+      level: 1
+      levelCap: 10
+    - instanceId: 6bc4682f2d4941a3916157efc4630cf0
+      definitionId: fighter.shingo97
+      constellationTier: 0
+      constellationCrests: 5
+      level: 1
+      levelCap: 10
+    - instanceId: 20876771fcb341edab615ec5871c134a
+      definitionId: fighter.andy94
+      constellationTier: 5
+      constellationCrests: 0
+      level: 1
+      levelCap: 10
+    - instanceId: 75e6c7d48bfd472a87ac845084ef7162
+      definitionId: fighter.barbara
+      constellationTier: 5
+      constellationCrests: 0
+      level: 10
+      levelCap: 10
+    - instanceId: fb43b5604d9f4dc6b3e8e62003d16c2a
+      definitionId: fighter.pre-release.rugal94
+      constellationTier: 0
+      constellationCrests: 5
+      level: 1
+      levelCap: 10
+    - instanceId: 6b05a89db3604945a405cf7aca4c87ee
+      definitionId: fighter.pre-release.armorking
+      constellationTier: 0
+      constellationCrests: 0
+      level: 1
+      levelCap: 10
+    - instanceId: 866117c4c894436b804166392bed6d84
+      definitionId: fighter.pre-release.jin
+      constellationTier: 0
+      constellationCrests: 0
+      level: 10
+      levelCap: 10
+    - instanceId: 14f0b865ae9648b2a2b6c8fb4a4a1da9
+      definitionId: fighter.ralf94
+      constellationTier: 0
+      constellationCrests: 5
+      level: 1
+      levelCap: 10
+    - instanceId: 3fa1a8af0e4e424fa3c9cf8563a72996
+      definitionId: fighter.pre-release.ningguang
+      constellationTier: 0
+      constellationCrests: 0
+      level: 10
+      levelCap: 10
+    - instanceId: c9484f1c2d9e48f2a40066a7c4afe3f2
+      definitionId: fighter.kaeya
+      constellationTier: 5
+      constellationCrests: 0
+      level: 1
+      levelCap: 10
+    - instanceId: 4b320cbddfb54e4b86c4a419da756d78
+      definitionId: fighter.king94
+      constellationTier: 0
+      constellationCrests: 5
+      level: 1
+      levelCap: 10
+    - instanceId: 8e005b5b4d7247ffb24fd06ba50cbb74
+      definitionId: fighter.clark94
+      constellationTier: 0
+      constellationCrests: 5
+      level: 1
+      levelCap: 10
+    - instanceId: d5fc5ffb487b45d3835ae1e824543d22
+      definitionId: fighter.pre-release.noelle
+      constellationTier: 5
+      constellationCrests: 0
+      level: 10
+      levelCap: 10
+    - instanceId: 3ea36ac4298740f48464c0f3821427cd
+      definitionId: fighter.pre-release.andy96
+      constellationTier: 5
+      constellationCrests: 0
+      level: 1
+      levelCap: 10
+    - instanceId: 4fb6e9cd16ee440baec32dde0cc990e6
+      definitionId: fighter.pre-release.razor
+      constellationTier: 5
+      constellationCrests: 0
+      level: 10
+      levelCap: 10
+    - instanceId: 662e64bd86a0470c984ce42c00e289cb
+      definitionId: fighter.pre-release.fischl
+      constellationTier: 0
+      constellationCrests: 0
+      level: 10
+      levelCap: 10
+    - instanceId: bd476465a5804bf48480a0b18d15e6ee
+      definitionId: fighter.leona96
+      constellationTier: 0
+      constellationCrests: 0
+      level: 1
+      levelCap: 10
+    - instanceId: e257c52c71e8486b9cc445bc7f596231
+      definitionId: fighter.joe96
+      constellationTier: 0
+      constellationCrests: 5
+      level: 1
+      levelCap: 10
+    - instanceId: c79a0f88944947a48fa1200ffac17485
+      definitionId: fighter.robert94
+      constellationTier: 0
+      constellationCrests: 0
+      level: 1
+      levelCap: 10
+    - instanceId: 2793a29d5217430c85c7a474a249f9d7
+      definitionId: fighter.pre-release.kensou98
+      constellationTier: 0
+      constellationCrests: 2
+      level: 1
+      levelCap: 10
+    - instanceId: 8e5492b7122348ccb726c42485dab40e
+      definitionId: fighter.pre-release.saisyu95
+      constellationTier: 0
+      constellationCrests: 0
+      level: 1
+      levelCap: 10
+    - instanceId: f435bad2d8d54570b55659e8b3009553
+      definitionId: fighter.pre-release.king97
+      constellationTier: 0
+      constellationCrests: 0
+      level: 1
+      levelCap: 10
+    - instanceId: 93526abb777143b78c499e7f099c0b42
+      definitionId: fighter.iori95
+      constellationTier: 0
+      constellationCrests: 0
+      level: 1
+      levelCap: 10
+    - instanceId: e85eed1c55134268a75740f92ad513ef
+      definitionId: fighter.yuri98
+      constellationTier: 0
+      constellationCrests: 0
+      level: 1
+      levelCap: 10
+    - instanceId: 0f21188f0f6e4d9696e219edb057c613
+      definitionId: fighter.athena94
+      constellationTier: 0
+      constellationCrests: 1
+      level: 1
+      levelCap: 10
+    - instanceId: edd784178b434c26bbf5f2af2d5a6a6e
+      definitionId: fighter.pre-release.vice96
+      constellationTier: 0
+      constellationCrests: 0
+      level: 1
+      levelCap: 10
+    - instanceId: 0f4a9a85c39f4bc3a1a963a0c355ff36
+      definitionId: fighter.pre-release.kasumi96
+      constellationTier: 0
+      constellationCrests: 2
+      level: 1
+      levelCap: 10
+    - instanceId: 5daecaf28e26418fa9c8b4de47b886ff
+      definitionId: fighter.pre-release.yamazaki97
+      constellationTier: 0
+      constellationCrests: 0
+      level: 1
+      levelCap: 10
+    - instanceId: 9a680e70deeb4d9cb06a16438818fe09
+      definitionId: fighter.pre-release.mature96
+      constellationTier: 0
+      constellationCrests: 1
+      level: 1
+      levelCap: 10
+    - instanceId: c78d9525b9954074a7bf5dd911c38a7e
+      definitionId: fighter.pre-release.goro95
+      constellationTier: 0
+      constellationCrests: 0
+      level: 1
+      levelCap: 10
+    - instanceId: ac10e6ba0cb043568eeb55b5231f43b7
+      definitionId: fighter.pre-release.chizuru96
+      constellationTier: 0
+      constellationCrests: 1
+      level: 1
+      levelCap: 10
+    - instanceId: b60bb3879935401f89c77dd098dda4fa
+      definitionId: fighter.kyo98
+      constellationTier: 0
+      constellationCrests: 1
+      level: 1
+      levelCap: 10
+    - instanceId: c2bc8231e4b142d0bfd699093e53b57b
+      definitionId: fighter.pre-release.billy97
+      constellationTier: 0
+      constellationCrests: 0
+      level: 1
+      levelCap: 10
+    - instanceId: f6911784a83d46edb805afb67fbc40b1
+      definitionId: fighter.mai95
+      constellationTier: 2
+      constellationCrests: 0
+      level: 10
+      levelCap: 10
+    - instanceId: 20584238b9714594b46f170212337ecf
+      definitionId: fighter.pre-release.ralf98
+      constellationTier: 0
+      constellationCrests: 0
+      level: 1
+      levelCap: 10
+    - instanceId: d7eb569447264e1ea7908889766b9015
+      definitionId: fighter.benimaru99
+      constellationTier: 0
+      constellationCrests: 0
+      level: 1
+      levelCap: 10
+    - instanceId: 0f9e864b92254eb88685066e642097d5
+      definitionId: fighter.pre-release.mary97
+      constellationTier: 0
+      constellationCrests: 0
+      level: 10
+      levelCap: 10
+    - instanceId: 37c0a2de5f1f40dfbd345624e5c3a13f
+      definitionId: fighter.pre-release.heidern95
+      constellationTier: 0
+      constellationCrests: 0
+      level: 1
+      levelCap: 10
+    - instanceId: a0e87053e606453688fafc2f3418caa0
+      definitionId: fighter.pre-release.clark98
+      constellationTier: 0
+      constellationCrests: 0
+      level: 10
       levelCap: 10
     formation:
     - 
@@ -96,16 +426,36 @@ MonoBehaviour:
     dungeonFormations: []
     claimedRunRewards: []
     items:
-      Coins: 600
+      Coins: 180225
       Materials:
       - ItemId: material.phase.1
-        Amount: 2
+        Amount: 6
       - ItemId: material.subphase.4
-        Amount: 1
+        Amount: 12
       - ItemId: material.artifact-dust
-        Amount: 2
+        Amount: 24
       - ItemId: material.series.series.kof
+        Amount: 13
+      - ItemId: material.phase.2
+        Amount: 15
+      - ItemId: material.subphase.0
+        Amount: 4
+      - ItemId: material.subphase.3
+        Amount: 15
+      - ItemId: material.subphase.1
+        Amount: 2
+      - ItemId: material.subphase.2
         Amount: 1
+      - ItemId: material.phase.9
+        Amount: 2
+      - ItemId: material.phase.6
+        Amount: 1
+      - ItemId: material.phase.5
+        Amount: 2
+      - ItemId: material.series.series.genshin-impact
+        Amount: 12
+      - ItemId: material.series.series.tekken
+        Amount: 4
       Artifacts:
       - InstanceId: 63078798b5a34c75890f2aa4f31a8aa7:reward:r1n1:artifact:0
         ItemId: artifact.striker.goblet
@@ -119,11 +469,40 @@ MonoBehaviour:
         Set: 0
         Slot: 3
         Favourite: 0
-        EquippedCharacterId: 
+        EquippedCharacterId: d5fc5ffb487b45d3835ae1e824543d22
         MainStat:
           Stat: 13
           Percent: 1
           Value: 465
         Substats: []
+      - InstanceId: 5c7d512ef7ce44f0b39c2b0afec76000:reward:r1n1:artifact:0
+        ItemId: artifact.bulwark.goblet
+        SourceRunId: 5c7d512ef7ce44f0b39c2b0afec76000
+        SourceNodeId: r1n1
+        Rarity: 1
+        SchemaVersion: 3
+        Seed: -673598750
+        Level: 1
+        Experience: 100
+        Set: 1
+        Slot: 3
+        Favourite: 0
+        EquippedCharacterId: 0f21188f0f6e4d9696e219edb057c613
+        MainStat:
+          Stat: 11
+          Percent: 1
+          Value: 301
+        Substats: []
       ClaimedReceiptIds:
       - 63078798b5a34c75890f2aa4f31a8aa7:reward:r1n1
+      - 5c7d512ef7ce44f0b39c2b0afec76000:reward:r1n1
+      - 396942a5f3314b85b0b27c1ae744b6d2:reward:r1n1
+      - pity-b748d9eac8a4415abfd757a8c9e30d26
+      - pity-a71828de594e4e92af29507b0cacc120
+      - pity-abd5f23414ba4d408dd207ae93fb451a
+      - 522c633f45fa4ac0b590bcf748671d15:reward:r1n1
+      - 522c633f45fa4ac0b590bcf748671d15:reward:r2n2
+      - 6535b6372d1a484682ec22f51bad4a0a:reward:r1n1
+      - 6535b6372d1a484682ec22f51bad4a0a:reward:r2n0
+      - 6535b6372d1a484682ec22f51bad4a0a:reward:r3n0
+      - bdcc8aa6fc354462a5c18e486c117b73:reward:r1n0

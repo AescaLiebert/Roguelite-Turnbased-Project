@@ -93,6 +93,7 @@ namespace FightingAllstar.Presentation.Combat
             yield return RecoverAttacker();
             EndExecutionContext();
             if (!TryView(sourceId, out var source) || !source.gameObject.activeInHierarchy) yield break;
+            SuspendDraftStanceForExecution(sourceId);
             var actor = source.GetComponent<ActorCardPresentation>() ?? source.gameObject.AddComponent<ActorCardPresentation>();
             _execution = new CardExecution { SourceId = sourceId, Actor = actor, Rank = Mathf.Clamp(rank, 1, 3),
                 Ultimate = ultimate, Category = category, Area = area,
@@ -179,7 +180,6 @@ namespace FightingAllstar.Presentation.Combat
             var authored = actor.Enter(ActorCardPhase.WindUp);
             if (!cameraPrepared) yield return WaitForCameraTransition();
             if (!authored) TriggerIfPresent(source, ultimate ? "Ultimate" : "Charge");
-            PlayCue(ultimate ? 4 : 3);
             if (_execution.Portrait) Pulse(sourceId, ultimate ? new Color(1f, .55f, .08f) : new Color(.6f, .8f, 1f));
             var scale = source.localScale;
             var rotation = source.rotation;

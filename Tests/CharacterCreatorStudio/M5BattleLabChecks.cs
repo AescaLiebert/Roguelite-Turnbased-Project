@@ -22,7 +22,7 @@ namespace CharacterCreatorStudio.Checks
             var real = BattleLabSimulation.Create(config, out var encounter);
             Check(real.Mode == BattleModeMask.PvP && !real.IsTraining && !real.Player.TrainingDeck && !real.Player.Fighters[0].CannotDie && !real.Opponent.Fighters[0].CannotDie, "Normal Battle uses PvP passives and normal defeat/deck rules.");
             Check(real.CapturePassiveTrace && real.PassiveTrace.Count > 0, "Opening passive facts are captured through the production engine.");
-            Check(real.ActionBudget == 2 && real.Player.Hand.Count > 0, "Real 1v1 uses the normal action budget and dealt hand.");
+            Check(real.ActionBudget == 1 && real.Player.Hand.Count > 0, "Real 1v1 uses the normal action budget (1 for 1 active) and dealt hand.");
             Check(encounter.PlayerTeam[0].FighterId == real.Player.Fighters[0].Id && encounter.EnemyTeam[0].FighterId == real.Opponent.Fighters[0].Id, "3D encounter identities match authoritative state.");
             Check(SnapshotJson.Serialize(config) == bytes, "Creation preserves source setup and definitions.");
             var reset = BattleLabSimulation.Create(config, out _);

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("FightingAllstar.Server.Application")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a6491b7bd980bafd837bd83d321fafb82893eda0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+60efbbe39422f1bf584b15e0c2bf2b1cc94bdc3a")]
 [assembly: System.Reflection.AssemblyProductAttribute("FightingAllstar.Server.Application")]
 [assembly: System.Reflection.AssemblyTitleAttribute("FightingAllstar.Server.Application")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

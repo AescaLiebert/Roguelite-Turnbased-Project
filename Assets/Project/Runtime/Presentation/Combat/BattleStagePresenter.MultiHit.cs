@@ -75,7 +75,7 @@ namespace FightingAllstar.Presentation.Combat
             // window fixed. The approach and recovery still run once for the action.
             var duration = heavy ? .42f : _templateHits > 3 ? TemplateStrikeDuration : finisher ? .23f : .2f;
             TriggerIfPresent(source, "Attack");
-            PlayCue(0);
+            PlayCue(SfxCue.MultiHitSwing);
             var begin = source.position;
             var rotation = source.rotation;
             yield return Tween(duration, t =>

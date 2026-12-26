@@ -24,7 +24,7 @@ internal static partial class BattlePlaybackChecks
         Check(PassiveRuleValidator.Validate(passive).Count == 0, "Kensou's saved passive validates.");
         Check(reaction.Trigger == PassiveEventKind.AfterAction && reaction.FilterCategory && reaction.Category == CardCategory.Ultimate &&
             operation.Target == EffectTargetScope.AllAllies && recipe.DefaultDuration == 3 &&
-            recipe.Modifiers.Single().ResolvedTarget == ModifierTarget.FlatDamageReduction && recipe.Modifiers.Single().Amount == 3500,
+            recipe.Modifiers.Single().ResolvedTarget == ModifierTarget.NormalDamageReduction && recipe.Modifiers.Single().Amount == 3500,
             "The Ultimate reaction grants 35% damage reduction to allies for three turns.");
 
         var kensou = Fighter("fighter.pre-release.kensou98", 100000, 1000);
@@ -43,7 +43,7 @@ internal static partial class BattlePlaybackChecks
             "Using Kensou's Ultimate grants the three-turn reduction status to both living allies.");
         Check(next.Events.Count(e => e.Kind == BattleEventKind.StatusApplied && e.StatusRecipeId == recipe.Id) == 2,
             "The passive emits one status application for each ally.");
-        Check(StatusSystem.BuildDamagePolicy(next.Opponent.Fighters[0], next.Player.Fighters[0], DamageFamily.Normal).DamageReductionBp == 3500,
+        Check(StatusSystem.BuildDamagePolicy(next.Opponent.Fighters[0], next.Player.Fighters[0], DamageFamily.Normal).IncomingDecreaseBp == 3500,
             "The granted status contributes 35% incoming damage reduction.");
         Console.WriteLine("PASS: " + _assertions + " Kensou98 passive assertions.");
     }

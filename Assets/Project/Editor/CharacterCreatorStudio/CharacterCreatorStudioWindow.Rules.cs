@@ -18,7 +18,10 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             if (rule.Trigger == PassiveEventKind.EntityHit)
                 TextControl(parent, "Required entity definition ID", s.RequiredEntityDefinitionId, v => s.RequiredEntityDefinitionId = v);
             if (rule.Trigger == PassiveEventKind.ElementalReactionTriggered)
+            {
+                EnumControl(parent, "Required reaction · None = any", s.RequiredReaction, v => s.RequiredReaction = (ElementalReactionId)v);
                 EnumControl(parent, "Required reaction element · None = any", s.RequiredReactionElement, v => s.RequiredReactionElement = (ElementId)v);
+            }
             if (rule.Trigger == PassiveEventKind.DamageResolved)
             {
                 EnumControl(parent, "Required damage element · None = any", s.RequiredDamageElement, v => s.RequiredDamageElement = (ElementId)v);
@@ -200,6 +203,43 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 p.Add(field); return;
             }
             var f = new EnumField(label, value); f.RegisterValueChangedCallback(e => Edit("Edit " + label, () => setter(e.newValue), rebuild)); p.Add(f);
+        }
+
+        private void ReactionModifierControl(VisualElement parent, StatModifierDefinition modifier)
+        {
+            var reactions = Enum.GetValues(typeof(ElementalReactionId)).Cast<ElementalReactionId>()
+                .Where(reaction => reaction != ElementalReactionId.None && reaction != ElementalReactionId.ReverseMelt &&
+                    reaction != ElementalReactionId.ReverseVaporize).ToList();
+            string ReactionName(ElementalReactionId reaction) => reaction switch
+            {
+                ElementalReactionId.Melt => "Melt (includes Reverse Melt)",
+                ElementalReactionId.Vaporize => "Vaporize (includes Reverse Vaporize)",
+                _ => ObjectNames.NicifyVariableName(reaction.ToString())
+            };
+            var names = reactions.Select(ReactionName).ToList();
+            const string select = "Select reaction…";
+            var currentReaction = modifier.ResolvedReaction switch
+            {
+                ElementalReactionId.ReverseMelt => ElementalReactionId.Melt,
+                ElementalReactionId.ReverseVaporize => ElementalReactionId.Vaporize,
+                _ => modifier.ResolvedReaction
+            };
+            var currentIndex = reactions.IndexOf(currentReaction);
+            var choices = new List<string> { select };
+            choices.AddRange(names);
+            var selected = currentIndex >= 0 ? names[currentIndex] : select;
+            var field = new PopupField<string>("Reaction to modify", choices, selected);
+            field.RegisterValueChangedCallback(e =>
+            {
+                var index = names.IndexOf(e.newValue);
+                if (index < 0) return;
+                Edit("Edit reaction modifier", () =>
+                {
+                    modifier.Reaction = reactions[index];
+                    modifier.SerializedReaction = -1;
+                });
+            });
+            parent.Add(field);
         }
 
         private void DamageFamilyControl(VisualElement parent, DamageFamily family, DotType dotType,

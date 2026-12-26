@@ -168,7 +168,7 @@ namespace FightingAllstar.Core.Content
                 step.Timing = CardEffectTiming.BeforeAction;
                 status.DamageInfusionElement = ElementId.Geo;
                 status.Modifiers ??= new List<StatModifierDefinition>();
-                status.Modifiers.RemoveAll(m => m.ResolvedTarget == ModifierTarget.AnyDamageDealt);
+                status.Modifiers.RemoveAll(m => m.ResolvedTarget == ModifierTarget.DamageDealt);
                 var attackFromDefense = status.Modifiers.FirstOrDefault(m => m.ResolvedTarget == ModifierTarget.Stat &&
                     m.ResolvedStat == StatId.Attack && m.AdditiveSourceStat == StatId.Defense && m.AdditiveSourceStatCoefficientBp != 0);
                 if (attackFromDefense == null)

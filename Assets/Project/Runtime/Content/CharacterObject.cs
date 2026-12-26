@@ -161,6 +161,11 @@ public static class CharacterPassiveMetadata
         [Tooltip("Visual yaw correction beneath the battle actor root. Current sample models face -Z; use 0 for models authored facing +Z.")]
         [SerializeField] private float fighterModelYawOffset = 180f;
 
+        [Header("Draft Stance Animations")]
+        [SerializeField] private AnimationClip idleAnimationClip;
+        [SerializeField] private AnimationClip stanceReadyAnimationClip;
+        [SerializeField] private AnimationClip ultStanceReadyAnimationClip;
+
         [Header("Card Data")]
         public SkillCardSO Skill1;
         public SkillCardSO Skill2;
@@ -213,6 +218,9 @@ public static class CharacterPassiveMetadata
         public float FighterModelYawOffset => fighterModelYawOffset;
         public Mesh Fighter3DMesh => fighter3DMesh;
         public Material Fighter3DMaterial => fighter3DMaterial;
+        public AnimationClip IdleAnimationClip => idleAnimationClip;
+        public AnimationClip StanceReadyAnimationClip => stanceReadyAnimationClip;
+        public AnimationClip UltStanceReadyAnimationClip => ultStanceReadyAnimationClip;
         public int FighterLevel => fighterLevel;
 
         // Implement IEquatable for more robust comparison

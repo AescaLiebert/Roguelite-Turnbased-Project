@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Pyronado_SlashArc
+  m_Shader: {fileID: 4800000, guid: 57090a2f4d548ed4b8a72f5666c32b40, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 3008
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _FlameMask:
+        m_Texture: {fileID: 2800000, guid: cce34efbda8b689498fb6bcedceceaa5, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _GlowRamp:
+        m_Texture: {fileID: 2800000, guid: 0e7ec75fe4a485343ab5a3a1dae463ae, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Age: 0
+    - _Dissolve: 0
+    - _DstBlend: 10
+    - _Mode: 1
+    - _PuffAge: 0
+    - _Reveal: 1
+    - _Seed: 0
+    - _SpinSpeed: 3.6
+    - _SpiralTwist: 1.4
+    - _SrcBlend: 1
+    - _SubMode: 0
+    - _Surge: 0
+    - _Visibility: 1
+    m_Colors:
+    - _ContrastColor: {r: 0.06, g: 0.01, b: 0.008, a: 1}
+    - _CoreColor: {r: 2.15, g: 1.85, b: 0.78, a: 1}
+    - _MidColor: {r: 1.38, g: 0.5, b: 0.05, a: 1}
+    - _RimColor: {r: 0.88, g: 0.085, b: 0.018, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

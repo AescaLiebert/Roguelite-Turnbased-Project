@@ -184,7 +184,7 @@ namespace FightingAllstar.Presentation.Combat
             var textContent = passive.FormattedDescription;
             if (!string.IsNullOrWhiteSpace(passive.Keywords))
             {
-                textContent += "\n<size=15>" + passive.Keywords + "</size>";
+                textContent += "\n<size=15><color=" + CombatColors.PassiveNoteGray + "><i>" + passive.Keywords + "</i></color></size>";
             }
 
             var text = Text(row, textContent, 19);
@@ -372,7 +372,7 @@ namespace FightingAllstar.Presentation.Combat
             var typeIcon=Picture(cardHeader,"Skill icon",tooltip?.CardTypeIcon);Place(typeIcon,8,12,32,32);
             if(tooltip?.CardTypeIcon==null)typeIcon.gameObject.SetActive(false);
             var statusBadges=tooltip?.Statuses??new List<CoreBattleSceneController.StatusBadgeData>();
-            var headerTitle=Text(cardHeader,tooltip?.Title??CardName(slot),20);headerTitle.enableWordWrapping=true;headerTitle.enableAutoSizing=true;headerTitle.fontSizeMin=14;headerTitle.fontSizeMax=20;
+            var headerTitle=Text(cardHeader,tooltip?.Title??CardName(slot),20);headerTitle.textWrappingMode=TextWrappingModes.Normal;headerTitle.enableAutoSizing=true;headerTitle.fontSizeMin=14;headerTitle.fontSizeMax=20;
             Stretch(headerTitle.rectTransform,52,12,Mathf.Max(14,statusBadges.Count*34+8),12);headerTitle.alignment=TextAlignmentOptions.MidlineLeft;
             for(int i=0;i<statusBadges.Count;i++)
             {
@@ -383,10 +383,10 @@ namespace FightingAllstar.Presentation.Combat
             var divider=Box(content,"Tooltip divider",new Color(.88f,.70f,.38f,.6f));Height(divider,1);
             var descriptionText=tooltip?.Description;
             if(string.IsNullOrWhiteSpace(descriptionText))descriptionText=exists?(slot==0?ultimate?.Description:skillRank?.Description):"No card data is authored for this level.";
-            var description=Text(content,descriptionText,17,new Color(.94f,.92f,.88f));description.richText=true;description.enableWordWrapping=true;description.margin=new Vector4(3,2,3,4);var descElement=description.gameObject.AddComponent<LayoutElement>();descElement.minHeight=76;
+            var description=Text(content,descriptionText,17,new Color(.94f,.92f,.88f));description.richText=true;description.textWrappingMode=TextWrappingModes.Normal;description.margin=new Vector4(3,2,3,4);var descElement=description.gameObject.AddComponent<LayoutElement>();descElement.minHeight=76;
             if(!string.IsNullOrWhiteSpace(tooltip?.Keywords))
             {
-                var keywords=Text(content,tooltip.Keywords,15,new Color(.34f,.74f,.93f));keywords.fontStyle=FontStyles.Bold;keywords.enableWordWrapping=true;var kwElement=keywords.gameObject.AddComponent<LayoutElement>();kwElement.minHeight=40;
+                var keywords=Text(content,tooltip.Keywords,15,new Color(.34f,.74f,.93f));keywords.fontStyle=FontStyles.Bold;keywords.textWrappingMode=TextWrappingModes.Normal;var kwElement=keywords.gameObject.AddComponent<LayoutElement>();kwElement.minHeight=40;
             }
         }
         private void CardPreview(RectTransform parent,int slot,int rank,CharacterKitArtSO art,CharacterObject character)
@@ -418,7 +418,9 @@ namespace FightingAllstar.Presentation.Combat
             if (r.EvadeAttacks) parts.Add("Evades attacks.");
             if (r.DisableMask != CardCategoryMask.None) parts.Add("Disables: " + Label(r.DisableMask.ToString()) + ".");
             if (r.RecoverDamageTakenBp != 0) parts.Add("Recovers " + (r.RecoverDamageTakenBp / 100d).ToString("0.##") + "% of damage received at own turn start.");
-            if (r.CounterEnabled) parts.Add("Counters after the attack finishes: " + Label(r.CounterCategory.ToString()) + ".");
+            if (r.CounterEnabled) parts.Add((r.CounterTriggersOnAllyAttacked
+                ? "Team-wide counter when any ally is attacked: "
+                : "Counters when attacked: ") + Label(r.CounterCategory.ToString()) + ".");
             parts.AddRange(StatusReactionText.Describe(r));
             if (r.SurviveLethalCharges > 0) parts.Add("Survives lethal damage " + r.SurviveLethalCharges + " time(s).");
             if (r.ImmuneStatusTags.Count > 0) parts.Add("Immune to: " + string.Join(", ", r.ImmuneStatusTags) + ".");

@@ -1031,9 +1031,9 @@ namespace FightingAllstar.Core.Meta
         private static bool IsOffensiveStatOrTarget(StatModifierDefinition mod)
         {
             var t = mod.ResolvedTarget;
-            if (t == ModifierTarget.AnyDamageDealt || t == ModifierTarget.UltimateDamageDealt ||
+            if (t == ModifierTarget.DamageDealt || t == ModifierTarget.UltimateDamageDealt ||
                 t == ModifierTarget.AttributeAdvantageDamageDealt || t == ModifierTarget.ElementalDamageDealt ||
-                t == ModifierTarget.SingleTargetDamageDealt || t == ModifierTarget.FamilyDamageDealt ||
+                t == ModifierTarget.SingleTargetDamageDealt || t == ModifierTarget.FinalDamageDealt ||
                 t == ModifierTarget.EntityDamageDealt || t == ModifierTarget.DotTypeDamageDealt)
                 return true;
             if (t == ModifierTarget.StatBundle)
@@ -1060,10 +1060,10 @@ namespace FightingAllstar.Core.Meta
         private static bool IsDefensiveStatOrTarget(StatModifierDefinition mod)
         {
             var t = mod.ResolvedTarget;
-            if (t == ModifierTarget.FinalDamageReduction || t == ModifierTarget.FlatDamageReduction ||
+            if (t == ModifierTarget.FinalDamageReduction || t == ModifierTarget.NormalDamageReduction ||
                 t == ModifierTarget.ElementalResistance ||
-                (t == ModifierTarget.AnyDamageReceived && mod.Amount < 0) ||
-                (t == ModifierTarget.FamilyDamageReceived && mod.Amount < 0))
+                (t == ModifierTarget.DamageTaken && mod.Amount < 0) ||
+                (t == ModifierTarget.FinalDamageTaken && mod.Amount < 0))
                 return true;
             if (t == ModifierTarget.StatBundle)
                 return mod.ResolvedBundle == StatBundleKind.DefenseRelated ||

@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d18464f9867b6e1449cc0bab9451b8c0, type: 3}
+  m_Name: PyronadoPresentation
+  m_EditorClassIdentifier: Assembly-CSharp::FightingAllstar.Presentation.Combat.BattleEntityPresentationProfile
+  definitionId: summon.pyronado
+  prefab: {fileID: 849656528143475944, guid: 24a2baf6d9b5f164b954d25a03c381ec, type: 3}
+  portrait: {fileID: 0}
+  statusVisualData: {fileID: 11400000, guid: 62456b6c6a9d2b144b1699c4fb7349e5, type: 2}
+  teamFront: 0
+  followFormation: 0
+  groundToFormation: 1
+  placement: 0
+  usableTeamWidth: 0
+  placementOffset: {x: 0, y: 0, z: 0}
+  modelScale: 2.5
+  modelYaw: 0
+  presentationBounds:
+    m_Center: {x: 0, y: 0.85, z: 0}
+    m_Extent: {x: 1.6, y: 0.85, z: 1.6}
+  spawn: {fileID: 7400000, guid: 1b8bb61b6edcfc8409fb69769df8b2f2, type: 2}
+  idle: {fileID: 7400000, guid: abbe56bc17f892b439c8e14ff9e29ef5, type: 2}
+  attack: {fileID: 7400000, guid: e49865fe375c9544cb0182f6da098a2d, type: 2}
+  absorbHit: {fileID: 0}
+  capacityBreak: {fileID: 0}
+  despawn: {fileID: 7400000, guid: 64b063d18da85f648a538b12499cd8e3, type: 2}
+  revealTime: 0.3
+  emitTime: 0.48
+  effectColor: {r: 1, g: 0.36, b: 0.05, a: 1}
+  spawnSound: {fileID: 8300000, guid: 00a3c85660b1cb74fa3e7fbdcee5c027, type: 3}
+  attackSound: {fileID: 8300000, guid: 4b0c27fc54569f6439d747bac03735e2, type: 3}
+  absorbSound: {fileID: 0}
+  breakSound: {fileID: 0}
+  despawnSound: {fileID: 8300000, guid: b3fa50ee6f3c61b47a714aa8d47958c1, type: 3}

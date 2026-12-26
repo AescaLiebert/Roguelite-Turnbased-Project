@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee29a43cb258c704eb29ebc05fba9245, type: 3}
+  m_Name: k-dash99
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterObject
+  definitionId: fighter.official.k-dash99
+  runtimeReady: 1
+  familyId: family.k-dash
+  seriesId: series.kof99
+  role: 
+  mainPhase: 3
+  subPhase: 1
+  traitIds:
+  - trait.male
+  - trait.kof
+  - trait.hero-team
+  - trait.nests
+  - trait.k-team
+  - trait.fire-elements
+  passiveSourceDescription: "\u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48\u0E2A\u0E23\u0E49\u0E32\u0E07\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E02\u0E36\u0E49\u0E19\u0E15\u0E32\u0E21\u0E2A\u0E31\u0E14\u0E2A\u0E48\u0E27\u0E19\u0E1E\u0E25\u0E31\u0E07\u0E0A\u0E35\u0E27\u0E34\u0E15\u0E17\u0E35\u0E48\u0E25\u0E14\u0E25\u0E07 (\u0E2A\u0E39\u0E07\u0E2A\u0E38\u0E14 50%)\n[\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48\u0E1E\u0E27\u0E01\u0E1E\u0E49\u0E2D\u0E07 \"\u0E17\u0E35\u0E21\u0E44\u0E1F\" \u0E17\u0E33\u0E44\u0E14\u0E49 30%]"
+  passiveSourceType: 1
+  passiveRestriction: 1
+  passiveDefinition: {fileID: 11400000, guid: 4d290e5aebe65ea7a722e435c5f341df, type: 2}
+  studioSchema: 1
+  studioMetadataJson: "{\"CategoryId\":3012,\"MainPhase\":3,\"SubPhase\":1,\"SchemaVersion\":1,\"RuntimeReady\":true,\"Id\":\"fighter.official.k-dash99\",\"SourceId\":\"notion:c2018dbbd2a44d39adc9eae7116261cf\",\"SourceRecord\":0,\"DisplayName\":\"K' Dash 99\",\"FamilyId\":\"family.k-dash\",\"Role\":\"\",\"SeriesId\":\"series.kof99\",\"AttributeId\":\"attribute.red\",\"RarityId\":\"rarity.ssr\",\"TraitIds\":[\"trait.male\",\"trait.kof\",\"trait.hero-team\",\"trait.nests\",\"trait.k-team\",\"trait.fire-elements\"],\"BaseStats\":{\"Attack\":460,\"Defense\":320,\"MaxHealth\":6100,\"CombatClass\":3840,\"HasDerivedCombatClass\":false,\"CombatClassReferenceValue\":0,\"CombatClassFlatBonus\":0,\"ConstellationCombatClassBonus\":0,\"CombatClassReferenceScore\":0,\"CombatClassGrowthScore\":0,\"PierceBp\":3500,\"ResistanceBp\":500,\"RegenerationBp\":1500,\"CritChanceBp\":2500,\"CritDamageBp\":16000,\"CritResistanceBp\":5000,\"CritDefenseBp\":1000,\"RecoveryBp\":11000,\"BlockChanceBp\":0,\"BlockPowerBp\":0,\"LifeStealBp\":3000,\"EvadeBp\":0,\"PerceptionBp\":10000,\"ControlBp\":10000,\"AvoidanceBp\":10000,\"ReflectDamageBp\":0,\"DamageOverTimeDealtBp\":0,\"DamageDealtBp\":0,\"AdditionalDamageDealtBp\":0,\"ShieldEfficiencyBp\":0,\"ElementalModifiers\":[]},\"StatGrowth\":{\"AttackBp\":2135,\"DefenseBp\":2135,\"HealthBp\":2135,\"CombatClassBp\":0},\"ArtifactLoadout\":[],\"Skills\":[],\"PassiveId\":\"fighter.official.k-dash99.passive\",\"PassiveSource\":{\"SourceType\":\"On-Field\",\"Description\":\"\u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48\u0E2A\u0E23\u0E49\u0E32\u0E07\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E02\u0E36\u0E49\u0E19\u0E15\u0E32\u0E21\u0E2A\u0E31\u0E14\u0E2A\u0E48\u0E27\u0E19\u0E1E\u0E25\u0E31\u0E07\u0E0A\u0E35\u0E27\u0E34\u0E15\u0E17\u0E35\u0E48\u0E25\u0E14\u0E25\u0E07 (\u0E2A\u0E39\u0E07\u0E2A\u0E38\u0E14 50%)\\n[\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48\u0E1E\u0E27\u0E01\u0E1E\u0E49\u0E2D\u0E07 \\\"\u0E17\u0E35\u0E21\u0E44\u0E1F\\\" \u0E17\u0E33\u0E44\u0E14\u0E49 30%]\",\"Restriction\":\"All\",\"Provenance\":\"Notion:7DS-Clone-Database\",\"Wording\":{\"Text\":\"Increase own Damage Dealt <color=#FBBF24><b>1%</b></color> based on every <color=#FBBF24><b>1%</b></color> diminished HP <color=#808080><b>(Maximum 50%)</b></color>\\n\\n[Increase <color=#60A5FA><b>Fire Element allies</b></color> Damage Dealt by <color=#FBBF24><b>30%</b></color>]\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},\"Passive\":null,\"HolyRelicSource\":{\"Description\":\"[Holy Relic : \u0E2B\u0E32\u0E01\u0E28\u0E31\u0E15\u0E23\u0E39\u0E21\u0E35 HP 100% \u0E01\u0E32\u0E23\u0E42\u0E08\u0E21\u0E15\u0E35\u0E02\u0E2D\u0E07\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E08\u0E30\u0E15\u0E34\u0E14\u0E04\u0E23\u0E34 100% \u0E41\u0E25\u0E30\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48\u0E2A\u0E23\u0E49\u0E32\u0E07 +50%]\",\"EnabledInPrototype\":false,\"Provenance\":\"Notion:7DS-Clone-Database\"},\"ReviewNotes\":[],\"SourceTraits\":[],\"SourceStats\":[],\"UltimateTiers\":[],\"HasUltimateCardSettings\":true,\"UltimateCategory\":0,\"UltimateTargetScope\":1,\"UltimateDamageAnimation\":{\"HitCount\":4,\"Range\":0,\"Reaction\":4,\"ReactionTiming\":0,\"ResolvedHitCount\":4},\"StatsProvenance\":0}"
+  studioBundleHash: studio-bundle-v1:d3f3d5d09552d343b965054dec4232faef8c11236286f67b0a4047bc7806e01b
+  studioAuthoringJson: "{\"SchemaVersion\":5,\"Id\":\"studio.native.079beb43a35b1afa377967ce34a55006\",\"Name\":\"K' Dash 99\",\"SourceCharacterId\":\"fighter.official.k-dash99\",\"LegacyCharacter\":null,\"AuthoredCharacter\":null,\"OwnsOpeningGauge\":false,\"ReplacedNativeReactionIds\":[],\"NativeReactionOrder\":[],\"CompatibilityReasons\":{},\"Parameters\":[],\"Rules\":[],\"Conditions\":[],\"Actions\":[],\"Modules\":[],\"Resources\":[],\"Statuses\":[],\"Policies\":[],\"AbilityVariants\":[],\"AbilityOverrides\":[],\"Description\":{\"SchemaVersion\":1,\"Id\":\"description.default\",\"OwnerId\":\"studio.native.079beb43a35b1afa377967ce34a55006\",\"DefaultLocale\":\"en\",\"Locales\":[{\"Locale\":\"en\",\"ReviewState\":\"Draft\",\"ReviewedTextHash\":\"\",\"ReviewedGameplayHash\":\"\",\"Blocks\":[{\"Id\":\"paragraph.main\",\"Kind\":0,\"StyleId\":\"\",\"Source\":\"\u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48\u0E2A\u0E23\u0E49\u0E32\u0E07\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E02\u0E36\u0E49\u0E19\u0E15\u0E32\u0E21\u0E2A\u0E31\u0E14\u0E2A\u0E48\u0E27\u0E19\u0E1E\u0E25\u0E31\u0E07\u0E0A\u0E35\u0E27\u0E34\u0E15\u0E17\u0E35\u0E48\u0E25\u0E14\u0E25\u0E07 (\u0E2A\u0E39\u0E07\u0E2A\u0E38\u0E14 50%)\\n[\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48\u0E1E\u0E27\u0E01\u0E1E\u0E49\u0E2D\u0E07 \\\"\u0E17\u0E35\u0E21\u0E44\u0E1F\\\" \u0E17\u0E33\u0E44\u0E14\u0E49 30%]\",\"MechanicIds\":[],\"HasFallback\":true,\"Branches\":[],\"DetachedSnippetOrigins\":[]}]}],\"Bindings\":[]},\"Presentation\":{\"Id\":\"presentation.default\",\"ActorAssetGuid\":null,\"ActionClipGuid\":null,\"ReactionClipGuid\":null,\"DurationMilliseconds\":1000}}"
+  studioLibraryJson: "{\"SchemaVersion\":1,\"Terms\":[{\"Id\":\"keyword.power-gauge\",\"Revision\":1,\"Category\":\"Resource\",\"GameplayDefinitionId\":\"\",\"StyleId\":\"style.keyword\",\"Names\":[{\"Locale\":\"en\",\"Text\":\"Power Gauge\"},{\"Locale\":\"th\",\"Text\":\"\u0E40\u0E01\u0E08\u0E1E\u0E25\u0E31\u0E07\"}],\"Definitions\":[{\"Locale\":\"en\",\"Text\":\"Resource used to activate an ultimate.\"},{\"Locale\":\"th\",\"Text\":\"\u0E17\u0E23\u0E31\u0E1E\u0E22\u0E32\u0E01\u0E23\u0E17\u0E35\u0E48\u0E43\u0E0A\u0E49\u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E2D\u0E2D\u0E01\u0E17\u0E48\u0E32\u0E44\u0E21\u0E49\u0E15\u0E32\u0E22\"}],\"Aliases\":[],\"Deprecated\":false,\"Tooltip\":null}],\"Styles\":[{\"Id\":\"style.keyword\",\"Revision\":1,\"Name\":\"Keyword\",\"Color\":\"#70D6FF\",\"Bold\":true,\"Italic\":false},{\"Id\":\"style.value\",\"Revision\":1,\"Name\":\"Bound value\",\"Color\":\"#FFD580\",\"Bold\":true,\"Italic\":false}],\"Snippets\":[{\"Id\":\"snippet.opening-gauge\",\"Name\":\"\",\"Category\":\"Wording\",\"UsageNotes\":\"\",\"Revision\":1,\"Inputs\":[{\"Id\":\"amount\",\"Kind\":0},{\"Id\":\"resource\",\"Kind\":1}],\"Templates\":[{\"Locale\":\"en\",\"Text\":\"At battle start, active allies gain {{value:$amount|integer}} {{term:$resource}}.\"},{\"Locale\":\"th\",\"Text\":\"\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E40\u0E23\u0E34\u0E48\u0E21\u0E15\u0E48\u0E2D\u0E2A\u0E39\u0E49 \u0E40\u0E1E\u0E34\u0E48\u0E21{{term:$resource}} {{value:$amount|integer}} \u0E08\u0E38\u0E14\u0E43\u0E2B\u0E49\u0E1E\u0E31\u0E19\u0E18\u0E21\u0E34\u0E15\u0E23\u0E17\u0E35\u0E48\u0E2D\u0E22\u0E39\u0E48\u0E43\u0E19\u0E2A\u0E19\u0E32\u0E21\u0E41\u0E25\u0E30\u0E22\u0E31\u0E07\u0E21\u0E35\u0E0A\u0E35\u0E27\u0E34\u0E15\"}]}]}"
+  id: 3012
+  fighterName: K' Dash 99
+  fighterPic: {fileID: 21300000, guid: 32e37da52d2b5964b955d954d841057d, type: 3}
+  fighterIcon: {fileID: 21300000, guid: 128abba0c6c34414a835161443caacb1, type: 3}
+  fighterFull: {fileID: 21300000, guid: 32e37da52d2b5964b955d954d841057d, type: 3}
+  fighterPassive: {fileID: 0}
+  fighterCard1: {fileID: 0}
+  fighterCard2: {fileID: 0}
+  fighterUltimate: {fileID: 0}
+  fighter3DPrefab: {fileID: 413966902510188558, guid: e90363883aa40f44caa193cce3ffdb5b, type: 3}
+  fighter3DMesh: {fileID: 0}
+  fighter3DMaterial: {fileID: 2100000, guid: 06fd6b10dd1d2c24296bc7d92522b586, type: 2}
+  fighterModelYawOffset: 0
+  Skill1: {fileID: 11400000, guid: a69ada29a35a48fe3f14e03290c4a549, type: 2}
+  Skill2: {fileID: 11400000, guid: ba34129964b9b0a83085b730fa1dcee9, type: 2}
+  Ultimate: {fileID: 11400000, guid: f6e667238c201af0a73b5d16ac5ab5cf, type: 2}
+  FighterAttribute: 0
+  FighterRarity: 2
+  fighterLevel: 1
+  fighterAwakening: 0
+  fighterUltimateLevel: 1
+  LevelGrowth:
+    AttackBp: 2135
+    DefenseBp: 2135
+    HealthBp: 2135
+  Classpower: 3840
+  attack: 460
+  defense: 320
+  health: 6100
+  SecondaryStats:
+    PierceRate: 35
+    Resistance: 5
+    Regenerate: 15
+    CritChance: 25
+    CritDmg: 160
+    CritResistance: 50
+    CritDefense: 10
+    RecoveryRate: 110
+    BlockChance: 0
+    BlockPower: 0
+    LifeSteal: 30
+    AvoidanceRate: 100
+    EvadeRate: 0
+    ControlRate: 100
+    PerceptionRate: 100

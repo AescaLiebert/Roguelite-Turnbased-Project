@@ -17,23 +17,20 @@ MonoBehaviour:
   statusVisuals: []
   ranks:
   - Wording:
-      rid: 1001
-    description: "\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 Geo 350% \u0E40\u0E1E\u0E34\u0E48\u0E21\u0E14\u0E32\u0E40\u0E21\u0E08\u0E15\u0E48\u0E2D
-      \u201CStar Jade\" \u0E17\u0E35\u0E48\u0E15\u0E19\u0E40\u0E2D\u0E07 +30% \xD7
-      \u0E04\u0E48\u0E32 DOT Dealt \u0E17\u0E35\u0E48\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E21\u0E35
-      \u0E40\u0E40\u0E25\u0E30\u0E25\u0E1A\u0E40\u0E40\u0E2A\u0E15\u0E14\u0E31\u0E07\u0E01\u0E25\u0E48\u0E32\u0E27\u0E2D\u0E2D\u0E01\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14"
+      rid: 1000
+    description: "\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 Geo 350% \u0E40\u0E1E\u0E34\u0E48\u0E21\u0E14\u0E32\u0E40\u0E21\u0E08\u0E15\u0E48\u0E2D \u201CStar Jade\" \u0E17\u0E35\u0E48\u0E15\u0E19\u0E40\u0E2D\u0E07 +30% \xD7 \u0E04\u0E48\u0E32 DOT Dealt \u0E17\u0E35\u0E48\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E21\u0E35 \u0E40\u0E40\u0E25\u0E30\u0E25\u0E1A\u0E40\u0E40\u0E2A\u0E15\u0E14\u0E31\u0E07\u0E01\u0E25\u0E48\u0E32\u0E27\u0E2D\u0E2D\u0E01\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14"
     skillType: 0
     runtimeEffect:
       DamageProfile:
         Id: 
         ExplicitTrueDamage: 0
         GuaranteedCritical: 0
+        CannotBlock: 0
         TrueDamageBonusBp: 2000
         BypassDefense: 0
         BypassResistance: 0
         BypassGenericReduction: 0
         BypassFinalReduction: 0
-        BypassFlatReduction: 0
         BypassShield: 0
         BypassConstruct: 0
         BypassDamageCap: 0
@@ -61,9 +58,11 @@ MonoBehaviour:
         Timing: 0
         RatioBp: 0
         IncludeAdditionalDamage: 0
+        Conditions: []
       Id: 
       Kind: 0
       Family: 0
+      DotType: 0
       Scaling: 0
       ScalingStat: 0
       Magnitude: 0
@@ -79,13 +78,13 @@ MonoBehaviour:
         PhysicalDamageReceivedBp: 0
         PhysicalDamageDealtBp: 0
         CardDisableImmunityMask: 0
-        SourceOnlyDamageReductionBp: 0
         SkipApplyingTurnEnd: 0
         NaturalExpiryAttack:
           Spread:
             Timing: 0
             RatioBp: 0
             IncludeAdditionalDamage: 0
+            Conditions: []
           Attack:
             HitCount: 1
             Range: 0
@@ -105,6 +104,7 @@ MonoBehaviour:
             Timing: 0
             RatioBp: 0
             IncludeAdditionalDamage: 0
+            Conditions: []
           Attack:
             HitCount: 1
             Range: 0
@@ -144,6 +144,7 @@ MonoBehaviour:
         PeriodicDamage:
           Element: 0
           Family: 3
+          DotType: 0
           Timing: 2
           Scaling: 1
           CoefficientBp: 10000
@@ -162,6 +163,10 @@ MonoBehaviour:
         StanceChildren: []
         RecoverDamageTakenBp: 0
         CounterEnabled: 0
+        CounterTriggersOnAllyAttacked: 0
+        AllyDamageRedirectReductionBp: 0
+        OwnerRedirectedDamageBp: 0
+        DisableBlock: 0
         CounterCategory: 0
         CounterTarget: 1
         CounterConditions: []
@@ -170,6 +175,7 @@ MonoBehaviour:
             Timing: 0
             RatioBp: 0
             IncludeAdditionalDamage: 0
+            Conditions: []
           Attack:
             HitCount: 1
             Range: 0
@@ -178,6 +184,7 @@ MonoBehaviour:
           Kind: 0
           Target: 1
           Family: 0
+          DotType: 0
           Scaling: 0
           CoefficientBp: 10000
           Magnitude: 0
@@ -193,14 +200,19 @@ MonoBehaviour:
           StatusStackCount: 1
           StatusPotencyBp: 0
           PowerGaugeAmount: 0
+          CounterAnimation:
+            Style: 0
+            TriggerName: Counter
+            StepIn: 1
           Sequence: []
         SurviveLethalCharges: 0
         IgnoreCritResistanceBp: 0
         IgnoreCritDefenseBp: 0
         ImmuneStatusTags: []
+        ImmuneReactions: 
       StatTransfer:
         CoefficientBp: 5000
-        Stats: 0000000001000000
+        Stats: 0000000001000000i
         SourceStatus:
           DamageInfusionElement: 0
           StructuralEntityMarker: 0
@@ -209,13 +221,13 @@ MonoBehaviour:
           PhysicalDamageReceivedBp: 0
           PhysicalDamageDealtBp: 0
           CardDisableImmunityMask: 0
-          SourceOnlyDamageReductionBp: 0
           SkipApplyingTurnEnd: 0
           NaturalExpiryAttack:
             Spread:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -235,6 +247,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -274,6 +287,7 @@ MonoBehaviour:
           PeriodicDamage:
             Element: 0
             Family: 3
+            DotType: 0
             Timing: 2
             Scaling: 1
             CoefficientBp: 10000
@@ -292,6 +306,10 @@ MonoBehaviour:
           StanceChildren: []
           RecoverDamageTakenBp: 0
           CounterEnabled: 0
+          CounterTriggersOnAllyAttacked: 0
+          AllyDamageRedirectReductionBp: 0
+          OwnerRedirectedDamageBp: 0
+          DisableBlock: 0
           CounterCategory: 0
           CounterTarget: 1
           CounterConditions: []
@@ -300,6 +318,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -308,6 +327,7 @@ MonoBehaviour:
             Kind: 0
             Target: 1
             Family: 0
+            DotType: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -323,11 +343,16 @@ MonoBehaviour:
             StatusStackCount: 1
             StatusPotencyBp: 0
             PowerGaugeAmount: 0
+            CounterAnimation:
+              Style: 0
+              TriggerName: Counter
+              StepIn: 1
             Sequence: []
           SurviveLethalCharges: 0
           IgnoreCritResistanceBp: 0
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
+          ImmuneReactions: 
         TargetStatus:
           DamageInfusionElement: 0
           StructuralEntityMarker: 0
@@ -336,13 +361,13 @@ MonoBehaviour:
           PhysicalDamageReceivedBp: 0
           PhysicalDamageDealtBp: 0
           CardDisableImmunityMask: 0
-          SourceOnlyDamageReductionBp: 0
           SkipApplyingTurnEnd: 0
           NaturalExpiryAttack:
             Spread:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -362,6 +387,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -401,6 +427,7 @@ MonoBehaviour:
           PeriodicDamage:
             Element: 0
             Family: 3
+            DotType: 0
             Timing: 2
             Scaling: 1
             CoefficientBp: 10000
@@ -419,6 +446,10 @@ MonoBehaviour:
           StanceChildren: []
           RecoverDamageTakenBp: 0
           CounterEnabled: 0
+          CounterTriggersOnAllyAttacked: 0
+          AllyDamageRedirectReductionBp: 0
+          OwnerRedirectedDamageBp: 0
+          DisableBlock: 0
           CounterCategory: 0
           CounterTarget: 1
           CounterConditions: []
@@ -427,6 +458,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -435,6 +467,7 @@ MonoBehaviour:
             Kind: 0
             Target: 1
             Family: 0
+            DotType: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -450,11 +483,16 @@ MonoBehaviour:
             StatusStackCount: 1
             StatusPotencyBp: 0
             PowerGaugeAmount: 0
+            CounterAnimation:
+              Style: 0
+              TriggerName: Counter
+              StepIn: 1
             Sequence: []
           SurviveLethalCharges: 0
           IgnoreCritResistanceBp: 0
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
+          ImmuneReactions: 
       StatusDurationOverride: 0
       StatusStackCount: 1
       StatusPotencyBp: 0
@@ -467,33 +505,34 @@ MonoBehaviour:
         CoefficientBp: 10000
         AdditiveSourceStat: 1
         AdditiveSourceStatCoefficientBp: 0
+        UseMultiplyByOwnerStat: 0
+        MultiplyByOwnerStat: 20
+        MultiplyByOwnerStatBaseBp: 10000
         MaximumAmount: 2147483647
       HealScalingStat: 0
       HealCoefficientBp: 0
       PowerGaugeAmount: 0
+      DrainGaugePerRankReduced: 0
       Target: 1
       TargetingRules: []
       AttributeAdvantageDamageBonusBp: 0
       Batches: []
       Sequence: []
   - Wording:
-      rid: 1002
-    description: "\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 Geo 350% \u0E40\u0E1E\u0E34\u0E48\u0E21\u0E14\u0E32\u0E40\u0E21\u0E08\u0E15\u0E48\u0E2D
-      \u201CStar Jade\" \u0E17\u0E35\u0E48\u0E15\u0E19\u0E40\u0E2D\u0E07 +30% \xD7
-      \u0E04\u0E48\u0E32 DOT Dealt \u0E17\u0E35\u0E48\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E21\u0E35
-      \u0E40\u0E40\u0E25\u0E30\u0E25\u0E1A\u0E40\u0E40\u0E2A\u0E15\u0E14\u0E31\u0E07\u0E01\u0E25\u0E48\u0E32\u0E27\u0E2D\u0E2D\u0E01\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14"
+      rid: 1004
+    description: "\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 Geo 350% \u0E40\u0E1E\u0E34\u0E48\u0E21\u0E14\u0E32\u0E40\u0E21\u0E08\u0E15\u0E48\u0E2D \u201CStar Jade\" \u0E17\u0E35\u0E48\u0E15\u0E19\u0E40\u0E2D\u0E07 +30% \xD7 \u0E04\u0E48\u0E32 DOT Dealt \u0E17\u0E35\u0E48\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E21\u0E35 \u0E40\u0E40\u0E25\u0E30\u0E25\u0E1A\u0E40\u0E40\u0E2A\u0E15\u0E14\u0E31\u0E07\u0E01\u0E25\u0E48\u0E32\u0E27\u0E2D\u0E2D\u0E01\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14"
     skillType: 0
     runtimeEffect:
       DamageProfile:
         Id: 
         ExplicitTrueDamage: 0
         GuaranteedCritical: 0
+        CannotBlock: 0
         TrueDamageBonusBp: 2000
         BypassDefense: 0
         BypassResistance: 0
         BypassGenericReduction: 0
         BypassFinalReduction: 0
-        BypassFlatReduction: 0
         BypassShield: 0
         BypassConstruct: 0
         BypassDamageCap: 0
@@ -521,9 +560,11 @@ MonoBehaviour:
         Timing: 0
         RatioBp: 0
         IncludeAdditionalDamage: 0
+        Conditions: []
       Id: 
       Kind: 0
       Family: 0
+      DotType: 0
       Scaling: 0
       ScalingStat: 0
       Magnitude: 0
@@ -539,13 +580,13 @@ MonoBehaviour:
         PhysicalDamageReceivedBp: 0
         PhysicalDamageDealtBp: 0
         CardDisableImmunityMask: 0
-        SourceOnlyDamageReductionBp: 0
         SkipApplyingTurnEnd: 0
         NaturalExpiryAttack:
           Spread:
             Timing: 0
             RatioBp: 0
             IncludeAdditionalDamage: 0
+            Conditions: []
           Attack:
             HitCount: 1
             Range: 0
@@ -565,6 +606,7 @@ MonoBehaviour:
             Timing: 0
             RatioBp: 0
             IncludeAdditionalDamage: 0
+            Conditions: []
           Attack:
             HitCount: 1
             Range: 0
@@ -604,6 +646,7 @@ MonoBehaviour:
         PeriodicDamage:
           Element: 0
           Family: 3
+          DotType: 0
           Timing: 2
           Scaling: 1
           CoefficientBp: 10000
@@ -622,6 +665,10 @@ MonoBehaviour:
         StanceChildren: []
         RecoverDamageTakenBp: 0
         CounterEnabled: 0
+        CounterTriggersOnAllyAttacked: 0
+        AllyDamageRedirectReductionBp: 0
+        OwnerRedirectedDamageBp: 0
+        DisableBlock: 0
         CounterCategory: 0
         CounterTarget: 1
         CounterConditions: []
@@ -630,6 +677,7 @@ MonoBehaviour:
             Timing: 0
             RatioBp: 0
             IncludeAdditionalDamage: 0
+            Conditions: []
           Attack:
             HitCount: 1
             Range: 0
@@ -638,6 +686,7 @@ MonoBehaviour:
           Kind: 0
           Target: 1
           Family: 0
+          DotType: 0
           Scaling: 0
           CoefficientBp: 10000
           Magnitude: 0
@@ -653,14 +702,19 @@ MonoBehaviour:
           StatusStackCount: 1
           StatusPotencyBp: 0
           PowerGaugeAmount: 0
+          CounterAnimation:
+            Style: 0
+            TriggerName: Counter
+            StepIn: 1
           Sequence: []
         SurviveLethalCharges: 0
         IgnoreCritResistanceBp: 0
         IgnoreCritDefenseBp: 0
         ImmuneStatusTags: []
+        ImmuneReactions: 
       StatTransfer:
         CoefficientBp: 5000
-        Stats: 0000000001000000
+        Stats: 0000000001000000i
         SourceStatus:
           DamageInfusionElement: 0
           StructuralEntityMarker: 0
@@ -669,13 +723,13 @@ MonoBehaviour:
           PhysicalDamageReceivedBp: 0
           PhysicalDamageDealtBp: 0
           CardDisableImmunityMask: 0
-          SourceOnlyDamageReductionBp: 0
           SkipApplyingTurnEnd: 0
           NaturalExpiryAttack:
             Spread:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -695,6 +749,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -734,6 +789,7 @@ MonoBehaviour:
           PeriodicDamage:
             Element: 0
             Family: 3
+            DotType: 0
             Timing: 2
             Scaling: 1
             CoefficientBp: 10000
@@ -752,6 +808,10 @@ MonoBehaviour:
           StanceChildren: []
           RecoverDamageTakenBp: 0
           CounterEnabled: 0
+          CounterTriggersOnAllyAttacked: 0
+          AllyDamageRedirectReductionBp: 0
+          OwnerRedirectedDamageBp: 0
+          DisableBlock: 0
           CounterCategory: 0
           CounterTarget: 1
           CounterConditions: []
@@ -760,6 +820,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -768,6 +829,7 @@ MonoBehaviour:
             Kind: 0
             Target: 1
             Family: 0
+            DotType: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -783,11 +845,16 @@ MonoBehaviour:
             StatusStackCount: 1
             StatusPotencyBp: 0
             PowerGaugeAmount: 0
+            CounterAnimation:
+              Style: 0
+              TriggerName: Counter
+              StepIn: 1
             Sequence: []
           SurviveLethalCharges: 0
           IgnoreCritResistanceBp: 0
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
+          ImmuneReactions: 
         TargetStatus:
           DamageInfusionElement: 0
           StructuralEntityMarker: 0
@@ -796,13 +863,13 @@ MonoBehaviour:
           PhysicalDamageReceivedBp: 0
           PhysicalDamageDealtBp: 0
           CardDisableImmunityMask: 0
-          SourceOnlyDamageReductionBp: 0
           SkipApplyingTurnEnd: 0
           NaturalExpiryAttack:
             Spread:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -822,6 +889,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -861,6 +929,7 @@ MonoBehaviour:
           PeriodicDamage:
             Element: 0
             Family: 3
+            DotType: 0
             Timing: 2
             Scaling: 1
             CoefficientBp: 10000
@@ -879,6 +948,10 @@ MonoBehaviour:
           StanceChildren: []
           RecoverDamageTakenBp: 0
           CounterEnabled: 0
+          CounterTriggersOnAllyAttacked: 0
+          AllyDamageRedirectReductionBp: 0
+          OwnerRedirectedDamageBp: 0
+          DisableBlock: 0
           CounterCategory: 0
           CounterTarget: 1
           CounterConditions: []
@@ -887,6 +960,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -895,6 +969,7 @@ MonoBehaviour:
             Kind: 0
             Target: 1
             Family: 0
+            DotType: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -910,11 +985,16 @@ MonoBehaviour:
             StatusStackCount: 1
             StatusPotencyBp: 0
             PowerGaugeAmount: 0
+            CounterAnimation:
+              Style: 0
+              TriggerName: Counter
+              StepIn: 1
             Sequence: []
           SurviveLethalCharges: 0
           IgnoreCritResistanceBp: 0
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
+          ImmuneReactions: 
       StatusDurationOverride: 0
       StatusStackCount: 1
       StatusPotencyBp: 0
@@ -927,33 +1007,34 @@ MonoBehaviour:
         CoefficientBp: 10000
         AdditiveSourceStat: 1
         AdditiveSourceStatCoefficientBp: 0
+        UseMultiplyByOwnerStat: 0
+        MultiplyByOwnerStat: 20
+        MultiplyByOwnerStatBaseBp: 10000
         MaximumAmount: 2147483647
       HealScalingStat: 0
       HealCoefficientBp: 0
       PowerGaugeAmount: 0
+      DrainGaugePerRankReduced: 0
       Target: 1
       TargetingRules: []
       AttributeAdvantageDamageBonusBp: 0
       Batches: []
       Sequence: []
   - Wording:
-      rid: 1003
-    description: "\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 Geo 350% \u0E40\u0E1E\u0E34\u0E48\u0E21\u0E14\u0E32\u0E40\u0E21\u0E08\u0E15\u0E48\u0E2D
-      \u201CStar Jade\" \u0E17\u0E35\u0E48\u0E15\u0E19\u0E40\u0E2D\u0E07 +30% \xD7
-      \u0E04\u0E48\u0E32 DOT Dealt \u0E17\u0E35\u0E48\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E21\u0E35
-      \u0E40\u0E40\u0E25\u0E30\u0E25\u0E1A\u0E40\u0E40\u0E2A\u0E15\u0E14\u0E31\u0E07\u0E01\u0E25\u0E48\u0E32\u0E27\u0E2D\u0E2D\u0E01\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14"
+      rid: 1005
+    description: "\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 Geo 350% \u0E40\u0E1E\u0E34\u0E48\u0E21\u0E14\u0E32\u0E40\u0E21\u0E08\u0E15\u0E48\u0E2D \u201CStar Jade\" \u0E17\u0E35\u0E48\u0E15\u0E19\u0E40\u0E2D\u0E07 +30% \xD7 \u0E04\u0E48\u0E32 DOT Dealt \u0E17\u0E35\u0E48\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E21\u0E35 \u0E40\u0E40\u0E25\u0E30\u0E25\u0E1A\u0E40\u0E40\u0E2A\u0E15\u0E14\u0E31\u0E07\u0E01\u0E25\u0E48\u0E32\u0E27\u0E2D\u0E2D\u0E01\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14"
     skillType: 0
     runtimeEffect:
       DamageProfile:
         Id: 
         ExplicitTrueDamage: 0
         GuaranteedCritical: 0
+        CannotBlock: 0
         TrueDamageBonusBp: 2000
         BypassDefense: 0
         BypassResistance: 0
         BypassGenericReduction: 0
         BypassFinalReduction: 0
-        BypassFlatReduction: 0
         BypassShield: 0
         BypassConstruct: 0
         BypassDamageCap: 0
@@ -981,9 +1062,11 @@ MonoBehaviour:
         Timing: 0
         RatioBp: 0
         IncludeAdditionalDamage: 0
+        Conditions: []
       Id: 
       Kind: 0
       Family: 0
+      DotType: 0
       Scaling: 0
       ScalingStat: 0
       Magnitude: 0
@@ -999,13 +1082,13 @@ MonoBehaviour:
         PhysicalDamageReceivedBp: 0
         PhysicalDamageDealtBp: 0
         CardDisableImmunityMask: 0
-        SourceOnlyDamageReductionBp: 0
         SkipApplyingTurnEnd: 0
         NaturalExpiryAttack:
           Spread:
             Timing: 0
             RatioBp: 0
             IncludeAdditionalDamage: 0
+            Conditions: []
           Attack:
             HitCount: 1
             Range: 0
@@ -1025,6 +1108,7 @@ MonoBehaviour:
             Timing: 0
             RatioBp: 0
             IncludeAdditionalDamage: 0
+            Conditions: []
           Attack:
             HitCount: 1
             Range: 0
@@ -1064,6 +1148,7 @@ MonoBehaviour:
         PeriodicDamage:
           Element: 0
           Family: 3
+          DotType: 0
           Timing: 2
           Scaling: 1
           CoefficientBp: 10000
@@ -1082,6 +1167,10 @@ MonoBehaviour:
         StanceChildren: []
         RecoverDamageTakenBp: 0
         CounterEnabled: 0
+        CounterTriggersOnAllyAttacked: 0
+        AllyDamageRedirectReductionBp: 0
+        OwnerRedirectedDamageBp: 0
+        DisableBlock: 0
         CounterCategory: 0
         CounterTarget: 1
         CounterConditions: []
@@ -1090,6 +1179,7 @@ MonoBehaviour:
             Timing: 0
             RatioBp: 0
             IncludeAdditionalDamage: 0
+            Conditions: []
           Attack:
             HitCount: 1
             Range: 0
@@ -1098,6 +1188,7 @@ MonoBehaviour:
           Kind: 0
           Target: 1
           Family: 0
+          DotType: 0
           Scaling: 0
           CoefficientBp: 10000
           Magnitude: 0
@@ -1113,14 +1204,19 @@ MonoBehaviour:
           StatusStackCount: 1
           StatusPotencyBp: 0
           PowerGaugeAmount: 0
+          CounterAnimation:
+            Style: 0
+            TriggerName: Counter
+            StepIn: 1
           Sequence: []
         SurviveLethalCharges: 0
         IgnoreCritResistanceBp: 0
         IgnoreCritDefenseBp: 0
         ImmuneStatusTags: []
+        ImmuneReactions: 
       StatTransfer:
         CoefficientBp: 5000
-        Stats: 0000000001000000
+        Stats: 0000000001000000i
         SourceStatus:
           DamageInfusionElement: 0
           StructuralEntityMarker: 0
@@ -1129,13 +1225,13 @@ MonoBehaviour:
           PhysicalDamageReceivedBp: 0
           PhysicalDamageDealtBp: 0
           CardDisableImmunityMask: 0
-          SourceOnlyDamageReductionBp: 0
           SkipApplyingTurnEnd: 0
           NaturalExpiryAttack:
             Spread:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -1155,6 +1251,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -1194,6 +1291,7 @@ MonoBehaviour:
           PeriodicDamage:
             Element: 0
             Family: 3
+            DotType: 0
             Timing: 2
             Scaling: 1
             CoefficientBp: 10000
@@ -1212,6 +1310,10 @@ MonoBehaviour:
           StanceChildren: []
           RecoverDamageTakenBp: 0
           CounterEnabled: 0
+          CounterTriggersOnAllyAttacked: 0
+          AllyDamageRedirectReductionBp: 0
+          OwnerRedirectedDamageBp: 0
+          DisableBlock: 0
           CounterCategory: 0
           CounterTarget: 1
           CounterConditions: []
@@ -1220,6 +1322,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -1228,6 +1331,7 @@ MonoBehaviour:
             Kind: 0
             Target: 1
             Family: 0
+            DotType: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -1243,11 +1347,16 @@ MonoBehaviour:
             StatusStackCount: 1
             StatusPotencyBp: 0
             PowerGaugeAmount: 0
+            CounterAnimation:
+              Style: 0
+              TriggerName: Counter
+              StepIn: 1
             Sequence: []
           SurviveLethalCharges: 0
           IgnoreCritResistanceBp: 0
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
+          ImmuneReactions: 
         TargetStatus:
           DamageInfusionElement: 0
           StructuralEntityMarker: 0
@@ -1256,13 +1365,13 @@ MonoBehaviour:
           PhysicalDamageReceivedBp: 0
           PhysicalDamageDealtBp: 0
           CardDisableImmunityMask: 0
-          SourceOnlyDamageReductionBp: 0
           SkipApplyingTurnEnd: 0
           NaturalExpiryAttack:
             Spread:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -1282,6 +1391,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -1321,6 +1431,7 @@ MonoBehaviour:
           PeriodicDamage:
             Element: 0
             Family: 3
+            DotType: 0
             Timing: 2
             Scaling: 1
             CoefficientBp: 10000
@@ -1339,6 +1450,10 @@ MonoBehaviour:
           StanceChildren: []
           RecoverDamageTakenBp: 0
           CounterEnabled: 0
+          CounterTriggersOnAllyAttacked: 0
+          AllyDamageRedirectReductionBp: 0
+          OwnerRedirectedDamageBp: 0
+          DisableBlock: 0
           CounterCategory: 0
           CounterTarget: 1
           CounterConditions: []
@@ -1347,6 +1462,7 @@ MonoBehaviour:
               Timing: 0
               RatioBp: 0
               IncludeAdditionalDamage: 0
+              Conditions: []
             Attack:
               HitCount: 1
               Range: 0
@@ -1355,6 +1471,7 @@ MonoBehaviour:
             Kind: 0
             Target: 1
             Family: 0
+            DotType: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -1370,11 +1487,16 @@ MonoBehaviour:
             StatusStackCount: 1
             StatusPotencyBp: 0
             PowerGaugeAmount: 0
+            CounterAnimation:
+              Style: 0
+              TriggerName: Counter
+              StepIn: 1
             Sequence: []
           SurviveLethalCharges: 0
           IgnoreCritResistanceBp: 0
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
+          ImmuneReactions: 
       StatusDurationOverride: 0
       StatusStackCount: 1
       StatusPotencyBp: 0
@@ -1387,85 +1509,44 @@ MonoBehaviour:
         CoefficientBp: 10000
         AdditiveSourceStat: 1
         AdditiveSourceStatCoefficientBp: 0
+        UseMultiplyByOwnerStat: 0
+        MultiplyByOwnerStat: 20
+        MultiplyByOwnerStatBaseBp: 10000
         MaximumAmount: 2147483647
       HealScalingStat: 0
       HealCoefficientBp: 0
       PowerGaugeAmount: 0
+      DrainGaugePerRankReduced: 0
       Target: 1
       TargetingRules: []
       AttributeAdvantageDamageBonusBp: 0
       Batches: []
       Sequence: []
   studioSchema: 1
-  studioDefinitionJson: "{\"Id\":\"fighter.pre-release.ningguang.skill.2\",\"Slot\":2,\"Category\":0,\"TargetScope\":3,\"DamageAnimation\":{\"HitCount\":3,\"Range\":1,\"Reaction\":4,\"ReactionTiming\":0,\"ResolvedHitCount\":3},\"SourceTarget\":\"SelectedEnemy\",\"SourceType\":\"Attack\",\"SourceEffectTags\":null,\"Ranks\":[{\"Rank\":1,\"HasCardKind\":false,\"Category\":0,\"TargetScope\":3,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":\"status.jade-star\",\"SourceStackDamageBp\":2000,\"SourceStackDotScaleBp\":10000,\"ConsumeSourceStacks\":true,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":7,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":3,\"Range\":1,\"Reaction\":4,\"ReactionTiming\":0,\"ResolvedHitCount\":3},\"Spread\":null,\"Id\":\"fighter.pre-release.ningguang.skill2.r1\",\"Kind\":0,\"Family\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":15000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":3,\"Summon\":null},\"DescriptionKey\":null,\"Description\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08
-    Geo 350% \u0E40\u0E1E\u0E34\u0E48\u0E21\u0E14\u0E32\u0E40\u0E21\u0E08\u0E15\u0E48\u0E2D
-    \u201CStar Jade\\\" \u0E17\u0E35\u0E48\u0E15\u0E19\u0E40\u0E2D\u0E07 +30% \xD7
-    \u0E04\u0E48\u0E32 DOT Dealt \u0E17\u0E35\u0E48\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E21\u0E35
-    \u0E40\u0E40\u0E25\u0E30\u0E25\u0E1A\u0E40\u0E40\u0E2A\u0E15\u0E14\u0E31\u0E07\u0E01\u0E25\u0E48\u0E32\u0E27\u0E2D\u0E2D\u0E01\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14\",\"SourceDescription\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08
-    Geo 350% \u0E40\u0E1E\u0E34\u0E48\u0E21\u0E14\u0E32\u0E40\u0E21\u0E08\u0E15\u0E48\u0E2D
-    \u201CStar Jade\\\" \u0E17\u0E35\u0E48\u0E15\u0E19\u0E40\u0E2D\u0E07 +30% \xD7
-    \u0E04\u0E48\u0E32 DOT Dealt \u0E17\u0E35\u0E48\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E21\u0E35
-    \u0E40\u0E40\u0E25\u0E30\u0E25\u0E1A\u0E40\u0E40\u0E2A\u0E15\u0E14\u0E31\u0E07\u0E01\u0E25\u0E48\u0E32\u0E27\u0E2D\u0E2D\u0E01\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14\",\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict
-    <color=#F2CD70>Geo</color> damage equal to <color=#fbbf24><b>150%</b></color>
-    of the hero's <color=#60a5fa><b>Attack</b></color> on all enemies, <color=#A3A3A3>Increase
-    Damage Dealt +20% per Star Jade\xD7 (100% + own DOT Dealt), then Remove all Star
-    Jade stacks</color>\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Rank\":2,\"HasCardKind\":false,\"Category\":0,\"TargetScope\":3,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":\"status.jade-star\",\"SourceStackDamageBp\":2000,\"SourceStackDotScaleBp\":10000,\"ConsumeSourceStacks\":true,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":7,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":3,\"Range\":1,\"Reaction\":4,\"ReactionTiming\":0,\"ResolvedHitCount\":3},\"Spread\":null,\"Id\":\"fighter.pre-release.ningguang.skill2.r2\",\"Kind\":0,\"Family\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":24000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":3,\"Summon\":null},\"DescriptionKey\":null,\"Description\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08
-    Geo 350% \u0E40\u0E1E\u0E34\u0E48\u0E21\u0E14\u0E32\u0E40\u0E21\u0E08\u0E15\u0E48\u0E2D
-    \u201CStar Jade\\\" \u0E17\u0E35\u0E48\u0E15\u0E19\u0E40\u0E2D\u0E07 +30% \xD7
-    \u0E04\u0E48\u0E32 DOT Dealt \u0E17\u0E35\u0E48\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E21\u0E35
-    \u0E40\u0E40\u0E25\u0E30\u0E25\u0E1A\u0E40\u0E40\u0E2A\u0E15\u0E14\u0E31\u0E07\u0E01\u0E25\u0E48\u0E32\u0E27\u0E2D\u0E2D\u0E01\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14\",\"SourceDescription\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08
-    Geo 350% \u0E40\u0E1E\u0E34\u0E48\u0E21\u0E14\u0E32\u0E40\u0E21\u0E08\u0E15\u0E48\u0E2D
-    \u201CStar Jade\\\" \u0E17\u0E35\u0E48\u0E15\u0E19\u0E40\u0E2D\u0E07 +30% \xD7
-    \u0E04\u0E48\u0E32 DOT Dealt \u0E17\u0E35\u0E48\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E21\u0E35
-    \u0E40\u0E40\u0E25\u0E30\u0E25\u0E1A\u0E40\u0E40\u0E2A\u0E15\u0E14\u0E31\u0E07\u0E01\u0E25\u0E48\u0E32\u0E27\u0E2D\u0E2D\u0E01\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14\",\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict
-    <color=#F2CD70>Geo</color> damage equal to <color=#fbbf24><b>240%</b></color>
-    of the hero's <color=#60a5fa><b>Attack</b></color> on all enemies, <color=#A3A3A3>Increase
-    Damage Dealt +20% per Star Jade\xD7 (100% + own DOT Dealt), then Remove all Star
-    Jade stacks</color>\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Rank\":3,\"HasCardKind\":false,\"Category\":0,\"TargetScope\":3,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":\"status.jade-star\",\"SourceStackDamageBp\":2000,\"SourceStackDotScaleBp\":10000,\"ConsumeSourceStacks\":true,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":7,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":3,\"Range\":1,\"Reaction\":4,\"ReactionTiming\":0,\"ResolvedHitCount\":3},\"Spread\":null,\"Id\":\"fighter.pre-release.ningguang.skill2.r3\",\"Kind\":0,\"Family\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":35000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":3,\"Summon\":null},\"DescriptionKey\":null,\"Description\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08
-    Geo 350% \u0E40\u0E1E\u0E34\u0E48\u0E21\u0E14\u0E32\u0E40\u0E21\u0E08\u0E15\u0E48\u0E2D
-    \u201CStar Jade\\\" \u0E17\u0E35\u0E48\u0E15\u0E19\u0E40\u0E2D\u0E07 +30% \xD7
-    \u0E04\u0E48\u0E32 DOT Dealt \u0E17\u0E35\u0E48\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E21\u0E35
-    \u0E40\u0E40\u0E25\u0E30\u0E25\u0E1A\u0E40\u0E40\u0E2A\u0E15\u0E14\u0E31\u0E07\u0E01\u0E25\u0E48\u0E32\u0E27\u0E2D\u0E2D\u0E01\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14\",\"SourceDescription\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08
-    Geo 350% \u0E40\u0E1E\u0E34\u0E48\u0E21\u0E14\u0E32\u0E40\u0E21\u0E08\u0E15\u0E48\u0E2D
-    \u201CStar Jade\\\" \u0E17\u0E35\u0E48\u0E15\u0E19\u0E40\u0E2D\u0E07 +30% \xD7
-    \u0E04\u0E48\u0E32 DOT Dealt \u0E17\u0E35\u0E48\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E21\u0E35
-    \u0E40\u0E40\u0E25\u0E30\u0E25\u0E1A\u0E40\u0E40\u0E2A\u0E15\u0E14\u0E31\u0E07\u0E01\u0E25\u0E48\u0E32\u0E27\u0E2D\u0E2D\u0E01\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14\",\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict
-    <color=#F2CD70>Geo</color> damage equal to <color=#fbbf24><b>350%</b></color>
-    of the hero's <color=#60a5fa><b>Attack</b></color> on all enemies, <color=#A3A3A3>Increase
-    Damage Dealt +20% per Star Jade\xD7 (100% + own DOT Dealt), then Remove all Star
-    Jade stacks</color>\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}}],\"Variants\":[],\"ValueOverrides\":[]}"
+  studioDefinitionJson: "{\"Id\":\"fighter.pre-release.ningguang.skill.2\",\"Slot\":2,\"Category\":0,\"HasAuthoredCategory\":true,\"TargetScope\":3,\"DamageAnimation\":{\"HitCount\":3,\"Range\":1,\"Reaction\":4,\"ReactionTiming\":0,\"ResolvedHitCount\":3},\"SourceTarget\":\"SelectedEnemy\",\"SourceType\":\"Attack\",\"SourceEffectTags\":null,\"Ranks\":[{\"Rank\":1,\"HasCardKind\":false,\"Category\":0,\"TargetScope\":3,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":\"status.jade-star\",\"SourceStackDamageBp\":2000,\"SourceStackDotScaleBp\":10000,\"ConsumeSourceStacks\":true,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":7,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":3,\"Range\":1,\"Reaction\":4,\"ReactionTiming\":0,\"ResolvedHitCount\":3},\"Spread\":null,\"Id\":\"fighter.pre-release.ningguang.skill2.r1\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":15000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":3,\"Summon\":null,\"Field\":null},\"DescriptionKey\":null,\"Description\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 Geo 350% \u0E40\u0E1E\u0E34\u0E48\u0E21\u0E14\u0E32\u0E40\u0E21\u0E08\u0E15\u0E48\u0E2D \u201CStar Jade\\\" \u0E17\u0E35\u0E48\u0E15\u0E19\u0E40\u0E2D\u0E07 +30% \xD7 \u0E04\u0E48\u0E32 DOT Dealt \u0E17\u0E35\u0E48\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E21\u0E35 \u0E40\u0E40\u0E25\u0E30\u0E25\u0E1A\u0E40\u0E40\u0E2A\u0E15\u0E14\u0E31\u0E07\u0E01\u0E25\u0E48\u0E32\u0E27\u0E2D\u0E2D\u0E01\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14\",\"SourceDescription\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 Geo 350% \u0E40\u0E1E\u0E34\u0E48\u0E21\u0E14\u0E32\u0E40\u0E21\u0E08\u0E15\u0E48\u0E2D \u201CStar Jade\\\" \u0E17\u0E35\u0E48\u0E15\u0E19\u0E40\u0E2D\u0E07 +30% \xD7 \u0E04\u0E48\u0E32 DOT Dealt \u0E17\u0E35\u0E48\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E21\u0E35 \u0E40\u0E40\u0E25\u0E30\u0E25\u0E1A\u0E40\u0E40\u0E2A\u0E15\u0E14\u0E31\u0E07\u0E01\u0E25\u0E48\u0E32\u0E27\u0E2D\u0E2D\u0E01\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14\",\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict <color=#F2CD70>Geo</color> damage equal to <color=#fbbf24><b>150%</b></color> of the hero's <color=#60a5fa><b>Attack</b></color> on all enemies, <color=#A3A3A3>Increase Damage Dealt +20% per Star Jade\xD7 (100% + own DOT Dealt), then Remove all Star Jade stacks</color>\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Rank\":2,\"HasCardKind\":false,\"Category\":0,\"TargetScope\":3,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":\"status.jade-star\",\"SourceStackDamageBp\":2000,\"SourceStackDotScaleBp\":10000,\"ConsumeSourceStacks\":true,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":7,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":3,\"Range\":1,\"Reaction\":4,\"ReactionTiming\":0,\"ResolvedHitCount\":3},\"Spread\":null,\"Id\":\"fighter.pre-release.ningguang.skill2.r2\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":24000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":3,\"Summon\":null,\"Field\":null},\"DescriptionKey\":null,\"Description\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 Geo 350% \u0E40\u0E1E\u0E34\u0E48\u0E21\u0E14\u0E32\u0E40\u0E21\u0E08\u0E15\u0E48\u0E2D \u201CStar Jade\\\" \u0E17\u0E35\u0E48\u0E15\u0E19\u0E40\u0E2D\u0E07 +30% \xD7 \u0E04\u0E48\u0E32 DOT Dealt \u0E17\u0E35\u0E48\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E21\u0E35 \u0E40\u0E40\u0E25\u0E30\u0E25\u0E1A\u0E40\u0E40\u0E2A\u0E15\u0E14\u0E31\u0E07\u0E01\u0E25\u0E48\u0E32\u0E27\u0E2D\u0E2D\u0E01\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14\",\"SourceDescription\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 Geo 350% \u0E40\u0E1E\u0E34\u0E48\u0E21\u0E14\u0E32\u0E40\u0E21\u0E08\u0E15\u0E48\u0E2D \u201CStar Jade\\\" \u0E17\u0E35\u0E48\u0E15\u0E19\u0E40\u0E2D\u0E07 +30% \xD7 \u0E04\u0E48\u0E32 DOT Dealt \u0E17\u0E35\u0E48\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E21\u0E35 \u0E40\u0E40\u0E25\u0E30\u0E25\u0E1A\u0E40\u0E40\u0E2A\u0E15\u0E14\u0E31\u0E07\u0E01\u0E25\u0E48\u0E32\u0E27\u0E2D\u0E2D\u0E01\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14\",\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict <color=#F2CD70>Geo</color> damage equal to <color=#fbbf24><b>240%</b></color> of the hero's <color=#60a5fa><b>Attack</b></color> on all enemies, <color=#A3A3A3>Increase Damage Dealt +20% per Star Jade\xD7 (100% + own DOT Dealt), then Remove all Star Jade stacks</color>\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Rank\":3,\"HasCardKind\":false,\"Category\":0,\"TargetScope\":3,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":\"status.jade-star\",\"SourceStackDamageBp\":2000,\"SourceStackDotScaleBp\":10000,\"ConsumeSourceStacks\":true,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":7,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":3,\"Range\":1,\"Reaction\":4,\"ReactionTiming\":0,\"ResolvedHitCount\":3},\"Spread\":null,\"Id\":\"fighter.pre-release.ningguang.skill2.r3\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":35000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":3,\"Summon\":null,\"Field\":null},\"DescriptionKey\":null,\"Description\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 Geo 350% \u0E40\u0E1E\u0E34\u0E48\u0E21\u0E14\u0E32\u0E40\u0E21\u0E08\u0E15\u0E48\u0E2D \u201CStar Jade\\\" \u0E17\u0E35\u0E48\u0E15\u0E19\u0E40\u0E2D\u0E07 +30% \xD7 \u0E04\u0E48\u0E32 DOT Dealt \u0E17\u0E35\u0E48\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E21\u0E35 \u0E40\u0E40\u0E25\u0E30\u0E25\u0E1A\u0E40\u0E40\u0E2A\u0E15\u0E14\u0E31\u0E07\u0E01\u0E25\u0E48\u0E32\u0E27\u0E2D\u0E2D\u0E01\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14\",\"SourceDescription\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 Geo 350% \u0E40\u0E1E\u0E34\u0E48\u0E21\u0E14\u0E32\u0E40\u0E21\u0E08\u0E15\u0E48\u0E2D \u201CStar Jade\\\" \u0E17\u0E35\u0E48\u0E15\u0E19\u0E40\u0E2D\u0E07 +30% \xD7 \u0E04\u0E48\u0E32 DOT Dealt \u0E17\u0E35\u0E48\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E21\u0E35 \u0E40\u0E40\u0E25\u0E30\u0E25\u0E1A\u0E40\u0E40\u0E2A\u0E15\u0E14\u0E31\u0E07\u0E01\u0E25\u0E48\u0E32\u0E27\u0E2D\u0E2D\u0E01\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14\",\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict <color=#F2CD70>Geo</color> damage equal to <color=#fbbf24><b>350%</b></color> of the hero's <color=#60a5fa><b>Attack</b></color> on all enemies, <color=#A3A3A3>Increase Damage Dealt +20% per Star Jade\xD7 (100% + own DOT Dealt), then Remove all Star Jade stacks</color>\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}}],\"Variants\":[],\"ValueOverrides\":[]}"
   references:
     version: 2
     RefIds:
-    - rid: 1001
+    - rid: 1000
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
-        Text: "Inflict <color=#F2CD70>Geo</color> damage equal to <color=#fbbf24><b>150%</b></color>
-          of the hero's <color=#60a5fa><b>Attack</b></color> on all enemies, <color=#A3A3A3>Increase
-          Damage Dealt +20% per Star Jade\xD7 (100% + own DOT Dealt), then Remove
-          all Star Jade stacks</color>"
+        Text: "Inflict <color=#F2CD70>Geo</color> damage equal to <color=#fbbf24><b>150%</b></color> of the hero's <color=#60a5fa><b>Attack</b></color> on all enemies, <color=#A3A3A3>Increase Damage Dealt +20% per Star Jade\xD7 (100% + own DOT Dealt), then Remove all Star Jade stacks</color>"
         AutoHighlight: 0
         AutomaticKeywords: 1
         KeywordNotes: 
         Highlights: []
-    - rid: 1002
+    - rid: 1004
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
-        Text: "Inflict <color=#F2CD70>Geo</color> damage equal to <color=#fbbf24><b>240%</b></color>
-          of the hero's <color=#60a5fa><b>Attack</b></color> on all enemies, <color=#A3A3A3>Increase
-          Damage Dealt +20% per Star Jade\xD7 (100% + own DOT Dealt), then Remove
-          all Star Jade stacks</color>"
+        Text: "Inflict <color=#F2CD70>Geo</color> damage equal to <color=#fbbf24><b>240%</b></color> of the hero's <color=#60a5fa><b>Attack</b></color> on all enemies, <color=#A3A3A3>Increase Damage Dealt +20% per Star Jade\xD7 (100% + own DOT Dealt), then Remove all Star Jade stacks</color>"
         AutoHighlight: 0
         AutomaticKeywords: 1
         KeywordNotes: 
         Highlights: []
-    - rid: 1003
+    - rid: 1005
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
-        Text: "Inflict <color=#F2CD70>Geo</color> damage equal to <color=#fbbf24><b>350%</b></color>
-          of the hero's <color=#60a5fa><b>Attack</b></color> on all enemies, <color=#A3A3A3>Increase
-          Damage Dealt +20% per Star Jade\xD7 (100% + own DOT Dealt), then Remove
-          all Star Jade stacks</color>"
+        Text: "Inflict <color=#F2CD70>Geo</color> damage equal to <color=#fbbf24><b>350%</b></color> of the hero's <color=#60a5fa><b>Attack</b></color> on all enemies, <color=#A3A3A3>Increase Damage Dealt +20% per Star Jade\xD7 (100% + own DOT Dealt), then Remove all Star Jade stacks</color>"
         AutoHighlight: 0
         AutomaticKeywords: 1
         KeywordNotes: 

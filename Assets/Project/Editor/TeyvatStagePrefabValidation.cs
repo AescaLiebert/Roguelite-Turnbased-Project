@@ -359,11 +359,11 @@ namespace FightingAllstar.EditorTools
                 foreach (var value in species)
                 {
                     writer.Write(value != null); if (value == null) continue;
-                    writer.Write(value.name ?? ""); writer.Write(value.meshLOD0 == null ? 0 : value.meshLOD0.GetInstanceID()); writer.Write(value.meshLOD1 == null ? 0 : value.meshLOD1.GetInstanceID());
+                    writer.Write(value.name ?? ""); writer.Write(value.meshLOD0 == null ? 0UL : EntityId.ToULong(value.meshLOD0.GetEntityId())); writer.Write(value.meshLOD1 == null ? 0UL : EntityId.ToULong(value.meshLOD1.GetEntityId()));
                     foreach (var materials in new[] { value.materialsLOD0, value.materialsLOD1 })
                     {
                         writer.Write(materials == null ? -1 : materials.Length);
-                        if (materials != null) foreach (var material in materials) writer.Write(material == null ? 0 : material.GetInstanceID());
+                        if (materials != null) foreach (var material in materials) writer.Write(material == null ? 0UL : EntityId.ToULong(material.GetEntityId()));
                     }
                 }
                 var cells = data.cells ?? Array.Empty<TeyvatMeadowData.Cell>();

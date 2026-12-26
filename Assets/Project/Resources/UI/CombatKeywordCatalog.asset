@@ -1,0 +1,270 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2db816564bb85534b80f951ecc25b7a0, type: 3}
+  m_Name: CombatKeywordCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::FightingAllstar.Presentation.Combat.CombatKeywordCatalogSO
+  entries:
+  - name: Charge
+    explanation: Ignores the target's Defense.
+    aliases: []
+    enabled: 1
+  - name: Shatter
+    explanation: Ignores the target's Resistance.
+    aliases: []
+    enabled: 1
+  - name: Rupture
+    explanation: Deals 2x times damage to targets with Buffs.
+    aliases: []
+    enabled: 1
+  - name: Detonate
+    explanation: Increases damage dealt by 20% per Power Gauge orb on the target.
+    aliases: []
+    enabled: 1
+  - name: Blaze
+    explanation: Increases damage dealt by 25% per Ignite stack on the target.
+    aliases: []
+    enabled: 1
+  - name: Depletes
+    explanation: Decreases the target's Power Gauge.
+    aliases: []
+    enabled: 1
+  - name: Fills
+    explanation: Increases the hero's Power Gauge.
+    aliases: []
+    enabled: 1
+  - name: Clash
+    explanation: Increases damage dealt by 20% per Power Gauge orb on the hero. At 4 or more orbs, removes 1 orb from the target.
+    aliases: []
+    enabled: 1
+  - name: Co-Destruction
+    explanation: Increases damage dealt by 20% per Debuff stack on the target.
+    aliases:
+    - CoDestruction
+    enabled: 1
+  - name: Sever
+    explanation: 3x own Crit Chance.
+    aliases: []
+    enabled: 1
+  - name: Spike
+    explanation: 2x own Crit Damage.
+    aliases: []
+    enabled: 1
+  - name: Breakthrough
+    explanation: Ignores the target's Defense-related stats.
+    aliases: []
+    enabled: 1
+  - name: Pierce
+    explanation: 3x own Pierce Rate.
+    aliases: []
+    enabled: 1
+  - name: Weakpoint
+    explanation: Deals 3x times damage to targets with Debuffs.
+    aliases:
+    - Weak Point
+    enabled: 1
+  - name: Flood
+    explanation: Increases damage dealt by 0.8% for every 1% of the hero's remaining HP
+    aliases: []
+    enabled: 1
+  - name: Power Strike
+    explanation: Increases damage dealt based on the target's Resistance.
+    aliases:
+    - PowerStrike
+    enabled: 1
+  - name: Cleave
+    explanation: Increases damage dealt by 75% of the hero's Crit Damage above 100%. <color=#808080>This attack cannot critically hit</color>
+    aliases: []
+    enabled: 1
+  - name: Quell
+    explanation: Increases damage dealt by 50% per Stance on the hero.
+    aliases: []
+    enabled: 1
+  - name: Amplify
+    explanation: Increases damage dealt by 30% per Buffs on the hero.
+    aliases: []
+    enabled: 1
+  - name: Secret Technique
+    explanation: Increases damage dealt by 20% per card belonging to the hero in hand.
+    aliases:
+    - SecretTechnique
+    enabled: 1
+  - name: Absorb Energy
+    explanation: Removes 3 Power Gauge orbs from the target, deals additional damage equal to 30% of their Max HP, and heals the hero by the additional damage dealt.
+    aliases:
+    - AbsorbEnergy
+    enabled: 1
+  - name: DOT Burst
+    explanation: Deals additional damage per DOT Debuff on the target.
+    aliases:
+    - DotBurst
+    enabled: 1
+  - name: DOT Explosion
+    explanation: Deals additional damage based on the target's DOT Debuffs, then consume those Debuffs.
+    aliases:
+    - DotExplosion
+    enabled: 1
+  - name: Abyss
+    explanation: Deals damage over time at the start of the affected enemy's turn.
+    aliases: []
+    enabled: 1
+  - name: Despair
+    explanation: Heals a portion of the hero's missing HP on a critical hit.
+    aliases: []
+    enabled: 1
+  - name: Wave
+    explanation: Reduces damage dealt for each enemy on the field.
+    aliases: []
+    enabled: 1
+  - name: Ignite
+    explanation: Increases damage taken by 10% per stack.
+    aliases:
+    - Ignites
+    enabled: 1
+  - name: Poison
+    explanation: Deals DOT equal to 45% of damage dealt at the end of the affected target's turn.
+    aliases: []
+    enabled: 1
+  - name: Bleed
+    explanation: Deals DOT equal to 70% of damage dealt at the end of the affected target's turn.
+    aliases:
+    - Bleeding
+    enabled: 1
+  - name: Shock
+    explanation: Deals DOT equal to 45% of damage dealt at the end of the affected target's turn.
+    aliases: []
+    enabled: 1
+  - name: Explosion
+    explanation: Deals delayed damage based on damage dealt.
+    aliases:
+    - Explodes
+    enabled: 1
+  - name: Stun
+    explanation: Prevents all actions for the duration.
+    aliases:
+    - Stuns
+    enabled: 1
+  - name: Paralyze
+    explanation: Prevents all actions for the duration.
+    aliases:
+    - Paralysis
+    enabled: 1
+  - name: Freeze
+    explanation: Prevents all actions for the duration. Effect is removed when target is attacked
+    aliases:
+    - Frozen
+    enabled: 1
+  - name: Frost Bite
+    explanation: Pierce -15% and Power Gauge acceleration -50% while active. Deals DOT equal to 64% of damage dealt at the end of the affected target's turn.
+    aliases: []
+    enabled: 1
+  - name: Dissolve
+    explanation: Removes Power Gauge orbs at the affected enemy's turn end.
+    aliases: []
+    enabled: 1
+  - name: Conductive
+    explanation: Defense -20%
+    aliases: []
+    enabled: 1
+  - name: Baron Bunny
+    explanation: Explodes with Pyro damage then applies Ignite for 3 turns.
+    aliases: []
+    enabled: 1
+  - name: Glacial Waltz
+    explanation: "Kaeya grant <color=#fbbf24><b>-30%</b></color> Damage Taken. When got attacked, Reflect <color=#9CEBEF>Cryo</color> damage equal to <color=#fbbf24><b>15%</b></color> of HP lost and \n<color=#79E5A2>heals 30% of reflected damage</color>"
+    aliases: []
+    enabled: 1
+  - name: Melody Loop
+    explanation: "Attack <color=#fbbf24><b>+7%</b></color>, \n<color=#79E5A2>Heals 6% of Barbara's Max HP at the start of each ally's turn</color>"
+    aliases: []
+    enabled: 1
+  - name: Wolf Witin
+    explanation: Increase Basic 25%, Grant Disable Immunity
+    aliases:
+    - Wolf Witin
+    enabled: 1
+  - name: Ultimate Seal
+    explanation: Prevents using Ult cards for the duration.
+    aliases: []
+    enabled: 1
+  - name: Disable Attack
+    explanation: Prevents using Attack cards.
+    aliases:
+    - Disable Attack Card
+    - Disable Attack Skills
+    enabled: 1
+  - name: Disable Debuff
+    explanation: Prevents using Debuff cards.
+    aliases:
+    - Disable Debuff Card
+    - Disable Debuff Skills
+    enabled: 1
+  - name: Disable Buff
+    explanation: Prevents using Buff cards.
+    aliases:
+    - Disable Buff Card
+    - Disable Buff Skills
+    enabled: 1
+  - name: Disable Recovery
+    explanation: Prevents all HP recovery.
+    aliases:
+    - Infect
+    enabled: 1
+  - name: Disable Healing Card
+    explanation: Prevents using Recovery cards.
+    aliases:
+    - Disable Healing Skills
+    enabled: 1
+  - name: Disable Stance
+    explanation: Prevents using or receiving Stances.
+    aliases:
+    - Disable Stance Card
+    - Disable Stance Skills
+    enabled: 1
+  - name: Disable Ultimate
+    explanation: Prevents using Ultimate cards.
+    aliases: []
+    enabled: 1
+  - name: Cleanse
+    explanation: Removes eligible Debuffs.
+    aliases: []
+    enabled: 1
+  - name: Rejuvenation
+    explanation: <color=#79E5A2>At turn start, heals an additional 60% of HP recovered per stack.</color>
+    aliases:
+    - Rejuvenates
+    enabled: 1
+  - name: Debuff Immunity
+    explanation: Prevents receiving Debuffs.
+    aliases: []
+    enabled: 1
+  - name: Barrier
+    explanation: Absorbs incoming damage.
+    aliases: []
+    enabled: 1
+  - name: Taunt
+    explanation: Forces enemies to target the hero with single-target attacks.
+    aliases: []
+    enabled: 1
+  - name: Evade
+    explanation: Evades attacks for the duration. <color=#808080>(except ultimate)</color>
+    aliases:
+    - Evades
+    enabled: 1
+  - name: Extort
+    explanation: Decreases the target's stats and increases the hero's stats by the stolen amount.
+    aliases: []
+    enabled: 1
+  - name: Orochi Frenzy
+    explanation: Increase Damage Dealt toward Attribute Advantage <color=#FBBF24>+60%</color> and Increase ATK <color=#FBBF24>0.8%</color> based on Dimished HP
+    aliases:
+    - Orochi Frenzy
+    enabled: 1

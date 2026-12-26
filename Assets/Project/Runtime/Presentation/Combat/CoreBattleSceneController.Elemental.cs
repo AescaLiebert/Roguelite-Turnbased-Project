@@ -15,7 +15,7 @@ namespace FightingAllstar.Presentation.Combat
         {
             if (evt.ImpactBatchId > 0)
             {
-                _stage.PlayCue(10 + (int)evt.ElementalReaction);
+                _stage.PlayReaction(evt.ElementalReaction);
                 _stage.Pulse(evt.TargetId, GenshinCombatTextStyle.ReactionColor(evt.ElementalReaction));
                 if (ShouldShowReactionCaption(evt))
                     FloatText(evt.TargetId, GenshinCombatTextStyle.ReactionName(evt.ElementalReaction) + (evt.ReactionOutputBlocked ? " · Immune" : ""), "reaction",
@@ -61,7 +61,7 @@ namespace FightingAllstar.Presentation.Combat
             }, false);
             group.RemoveFromHierarchy();
             if (evt.ImpactBatchId > 0) yield break;
-            _stage.PlayCue(10 + (int)evt.ElementalReaction);
+            _stage.PlayReaction(evt.ElementalReaction);
             _stage.Pulse(evt.TargetId, GenshinCombatTextStyle.ReactionColor(evt.ElementalReaction));
             if (ShouldShowReactionCaption(evt))
                 FloatText(evt.TargetId, GenshinCombatTextStyle.ReactionName(evt.ElementalReaction) + (evt.ReactionOutputBlocked ? " · Immune" : ""), "reaction",

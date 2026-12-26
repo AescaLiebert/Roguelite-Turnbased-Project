@@ -98,7 +98,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             Bind("studio-save", SaveDraft);
             Bind("studio-undo", Undo.PerformUndo);
             Bind("studio-redo", Undo.PerformRedo);
-            Bind("studio-duplicate", () => { if (_draft.IsDirectSession) ShowWorkspace("bundle"); else LoadDraft(StudioDraftRepository.Duplicate(_draft)); });
+            Bind("studio-duplicate", () => { if (_draft == null) return; if (_draft.IsDirectSession) ShowWorkspace("bundle"); else LoadDraft(StudioDraftRepository.Duplicate(_draft)); });
             Bind("studio-validate", () => { Compile(); Rebuild(); SetStatus("Validation completed for the current draft revision."); });
             Bind("studio-run", () => ShowWorkspace("lab"));
             foreach (var evidence in new[] { "problems", "trace", "state" })
@@ -119,15 +119,9 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             rootVisualElement.schedule.Execute(() => SetExecutionEvidenceCollapsed(_executionEvidenceCollapsed)).StartingIn(1);
             Guard(() =>
             {
-                if (_draft == null)
-                {
-                    var path = string.IsNullOrEmpty(_nativeCharacterPath) ? EditorPrefs.GetString(PreferenceKey + ".character", "") : _nativeCharacterPath;
-                    var source = AssetDatabase.LoadAssetAtPath<CharacterObject>(path) ?? CharacterObjectRegistrySO.LoadAll().FirstOrDefault(c => c != null);
-                    if (source != null) _draft = StudioProductionBridge.OpenSource(source);
-                }
                 ReadDraft(); Rebuild();
-                SetStatus(_page == "stats" ? StatTableStatus :
-                    "Edit the CharacterObject and its four native data assets from the kit outline. Use Save character or Ctrl+S to save; unsaved edits stay in memory.");
+                SetStatus(_page == "stats" ? StatTableStatus : _draft == null ? "Select a CharacterObject to open." :
+                    "Live SO editing active — edits apply directly to the CharacterObject and its four data SOs (works in Edit & Play Mode). Press Ctrl+S to write to disk.");
             });
         }
 
@@ -175,7 +169,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             if (source == null) { SetStatus("Select a CharacterObject first."); return; }
             var session = StudioProductionBridge.OpenSource(source);
             LoadDraft(session);
-            SetStatus("Editing " + source.FighterName + ". Press Ctrl+S to save changes to the CharacterObject and its four data assets.");
+            SetStatus("Editing " + source.FighterName + " (live SO mode — edits apply immediately in Edit & Play Mode; Ctrl+S writes to disk).");
         }
 
         public void ShowWorkspace(string page)
@@ -213,17 +207,23 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             Guard(() =>
             {
                 if (_draft == null) { SetStatus("Open a character before saving."); return; }
-                if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling)
-                { SetStatus("Return to Edit Mode and wait for compilation before saving the character."); return; }
-                StudioDraftRepository.Save(_draft);
+                if (EditorApplication.isCompiling)
+                { SetStatus("Wait for script compilation to finish before saving."); return; }
                 if (_draft.IsDirectSession && _draft.SourceCharacter != null)
                 {
+                    StudioProductionBridge.FlushDirectAssets(_draft, _document, _library, _compiled);
                     _kitTrackedSource = _draft.SourceCharacter;
                     _kitSavedSourceFingerprint = StudioProductionBridge.SourceFingerprint(_draft.SourceCharacter);
                     _kitSourceArtDirty = false;
+                    RefreshSaveState();
+                    SetStatus("CharacterObject and its four data SOs written to disk.");
+                    return;
                 }
+                if (EditorApplication.isPlayingOrWillChangePlaymode)
+                { SetStatus("Return to Edit Mode before saving a compatibility draft."); return; }
+                StudioDraftRepository.Save(_draft);
                 ReadDraft(); Rebuild();
-                SetStatus(_draft.IsDirectSession ? "CharacterObject and its four data assets saved." : "Compatibility draft saved.");
+                SetStatus("Compatibility draft saved.");
             });
         }
 
@@ -243,9 +243,15 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 change();
                 StudioDraftRepository.Edit(_draft, _document, _library, label);
                 Compile();
+                string liveWarning = null;
+                if (_draft != null && _draft.IsDirectSession && _draft.SourceCharacter != null)
+                {
+                    StudioProductionBridge.TryLiveApplyToSource(_draft, _document, _library, _compiled, label, out liveWarning);
+                }
                 RefreshSemanticSummaries();
                 if (rebuild) QueueRebuild();
                 else { RefreshSaveState(); RefreshProblems(); RefreshDescriptionPreview(); RefreshKitSummaries(); }
+                if (!string.IsNullOrEmpty(liveWarning)) SetStatus(liveWarning);
             });
         }
 
@@ -271,7 +277,8 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 rootVisualElement.Q<Button>("studio-tab-" + page)?.EnableInClassList("studio-active", page == _page || page == "scenario" && _page == "lab");
             if (_document == null)
             {
-                Body(_host, "The draft could not be read. Its original serialized source was preserved.", "studio-error");
+                if (_draft != null)
+                    Body(_host, "The draft could not be read. Its original serialized source was preserved.", "studio-error");
                 return;
             }
             BuildKitOutline();
@@ -321,9 +328,15 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             var current = StudioDraftRepository.Revision(_draft.DocumentJson, _draft.LibraryJson);
             if (_draft.IsDirectSession)
             {
-                var state = current == _draft.SavedRevision && !_kitSourceArtDirty ? " · Saved" : " · Unsaved changes · Save character or Ctrl+S";
+                string state;
+                if (_compiled?.Success != true)
+                    state = " · Compile errors (SOs kept at last valid state)";
+                else if (StudioProductionBridge.HasDirtyDirectAssets(_draft.SourceCharacter) || _kitSourceArtDirty)
+                    state = " · Live on SOs (dirty — Ctrl+S writes to disk)";
+                else
+                    state = " · Live on SOs · Saved";
                 _saveState.text = (_document?.EditingCharacter?.DisplayName ?? _document?.Name) + state;
-                _saveState.tooltip = "Use Save character or Ctrl+S to commit changes to this CharacterObject and its four data assets.";
+                _saveState.tooltip = "Edits apply immediately to the CharacterObject and its four data SOs (works in Edit & Play Mode). Press Ctrl+S or Unity File > Save to write dirty assets to disk.";
             }
             else
             {
@@ -331,7 +344,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 _saveState.tooltip = "Use Save character or Ctrl+S to save these compatibility assets.";
             }
             var save = rootVisualElement.Q<Button>("studio-save");
-            if (save != null) save.SetEnabled(!EditorApplication.isPlayingOrWillChangePlaymode && !EditorApplication.isCompiling);
+            if (save != null) save.SetEnabled(!EditorApplication.isCompiling && (_draft.IsDirectSession || !EditorApplication.isPlayingOrWillChangePlaymode));
             var duplicate = rootVisualElement.Q<Button>("studio-duplicate"); if (duplicate != null) duplicate.text = _draft.IsDirectSession ? "Create new character" : "Duplicate draft";
             rootVisualElement.Q<Button>("studio-run")?.SetEnabled(_compiled?.Success == true);
         }
@@ -494,7 +507,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 if (string.IsNullOrEmpty(_nativeCharacterPath)) return;
                 var source = AssetDatabase.LoadAssetAtPath<CharacterObject>(_nativeCharacterPath); if (source == null) return;
                 var session = StudioProductionBridge.OpenSource(source);
-                LoadDraft(session); SetStatus("Native editing session reopened from saved assets. Unsaved changes from before the reload were discarded.");
+                LoadDraft(session); SetStatus("Live SO session synchronized with " + source.FighterName + ".");
             };
         }
         private void BeforeReload() { DisposePreviews(); }

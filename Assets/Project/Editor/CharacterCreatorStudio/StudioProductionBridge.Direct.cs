@@ -67,6 +67,175 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             character.SetStudioAuthoring(Remap(SnapshotJson.Serialize(embedded)), Remap(SnapshotJson.Serialize(library)));
         }
 
+        private static CharacterObject _verifiedDirectOwner;
+        private static Object[] _verifiedDirectChildren;
+
+        public static bool HasDirtyDirectAssets(CharacterObject source)
+        {
+            if (source == null) return false;
+            return EditorUtility.IsDirty(source) ||
+                (source.Skill1 != null && EditorUtility.IsDirty(source.Skill1)) ||
+                (source.Skill2 != null && EditorUtility.IsDirty(source.Skill2)) ||
+                (source.Ultimate != null && EditorUtility.IsDirty(source.Ultimate)) ||
+                (source.PassiveDefinition != null && EditorUtility.IsDirty(source.PassiveDefinition));
+        }
+
+        private static bool ValidateDirectAssetOwnership(CharacterObject source, out Object[] objects, out string error)
+        {
+            objects = null; error = null;
+            if (source == null) { error = "Open a native character first."; return false; }
+            var targets = new Object[] { source.Skill1, source.Skill2, source.Ultimate, source.PassiveDefinition, source };
+            if (targets.Any(o => o == null || !EditorUtility.IsPersistent(o)) || targets.Distinct().Count() != 5)
+            {
+                error = "The character must reference five distinct, saved native assets.";
+                return false;
+            }
+            var cached = _verifiedDirectOwner == source && _verifiedDirectChildren != null &&
+                _verifiedDirectChildren.Length == 4 &&
+                _verifiedDirectChildren[0] == source.Skill1 &&
+                _verifiedDirectChildren[1] == source.Skill2 &&
+                _verifiedDirectChildren[2] == source.Ultimate &&
+                _verifiedDirectChildren[3] == source.PassiveDefinition;
+            if (!cached)
+            {
+                foreach (var other in CharacterObjectRegistrySO.LoadAll().Where(c => c != source))
+                {
+                    if (new Object[] { other.Skill1, other.Skill2, other.Ultimate, other.PassiveDefinition }
+                        .Any(o => o != null && targets.Contains(o)))
+                    {
+                        error = "A data asset is shared by another character. Give this character its own data asset before editing it.";
+                        return false;
+                    }
+                }
+                _verifiedDirectOwner = source;
+                _verifiedDirectChildren = new Object[] { source.Skill1, source.Skill2, source.Ultimate, source.PassiveDefinition };
+            }
+            objects = targets;
+            return true;
+        }
+
+        /// <summary>
+        /// Immediately applies the compiled character definition to the five native ScriptableObjects
+        /// with Unity Undo and SetDirty, matching normal Inspector SO editing.
+        /// Works in both Edit Mode and Play Mode without ForceUpdate reimports or full-catalog reloads.
+        /// </summary>
+        public static bool TryLiveApplyToSource(
+            StudioDraftAsset session,
+            StudioDocument doc,
+            DescriptionLibrary library,
+            StudioCompileResult compiled,
+            string undoLabel,
+            out string warning)
+        {
+            warning = null;
+            var source = session?.SourceCharacter;
+            if (session == null || !session.IsDirectSession || source == null) return false;
+            if (doc == null || library == null) return false;
+            if (compiled == null || !compiled.Success || compiled.Character == null)
+            {
+                warning = "Compile errors present — SOs kept at last valid state until fixed.";
+                return false;
+            }
+            var definition = compiled.Character;
+            if (definition.Id != source.DefinitionId || definition.CategoryId != source.ID)
+            {
+                warning = "Identity changed; use Create new character to publish under a new ID.";
+                return false;
+            }
+            if (!ValidateDirectAssetOwnership(source, out var objects, out warning))
+                return false;
+
+            Undo.RecordObjects(objects, string.IsNullOrWhiteSpace(undoLabel) ? "Edit character SO" : undoLabel);
+            ApplyLiveInPlace(source, definition, compiled.Hashes.Bundle);
+            EmbedAuthoring(source, doc, library, doc.SourceCharacterId);
+            foreach (var obj in objects) EditorUtility.SetDirty(obj);
+            session.ImportedSourceHash = SourceFingerprint(source);
+            session.SavedRevision = StudioDraftRepository.Revision(session.DocumentJson, session.LibraryJson);
+            return true;
+        }
+
+        /// <summary>
+        /// Writes any dirty native character SOs to disk (works in Edit Mode and Play Mode).
+        /// </summary>
+        public static void FlushDirectAssets(
+            StudioDraftAsset session,
+            StudioDocument doc,
+            DescriptionLibrary library,
+            StudioCompileResult compiled)
+        {
+            var source = session?.SourceCharacter;
+            if (session == null || !session.IsDirectSession || source == null)
+                throw new InvalidOperationException("Open a native character to save its asset set.");
+            if (compiled == null || !compiled.Success)
+                throw new InvalidOperationException(compiled == null ? "Character has not compiled." : string.Join("\n", compiled.Diagnostics));
+            if (!TryLiveApplyToSource(session, doc, library, compiled, "Save character SOs", out var warning) && !string.IsNullOrEmpty(warning))
+                throw new InvalidOperationException(warning);
+            var objects = new Object[] { source.Skill1, source.Skill2, source.Ultimate, source.PassiveDefinition, source };
+            foreach (var obj in objects)
+            {
+                if (obj == null) continue;
+                EditorUtility.SetDirty(obj);
+                AssetDatabase.SaveAssetIfDirty(obj);
+            }
+            session.ImportedSourceHash = SourceFingerprint(source);
+            session.SavedRevision = StudioDraftRepository.Revision(session.DocumentJson, session.LibraryJson);
+        }
+
+        private static void ApplyLiveInPlace(CharacterObject character, CharacterDefinition d, string hash)
+        {
+            var a = character.Skill1;
+            var b = character.Skill2;
+            var ultimate = character.Ultimate;
+            var passive = character.PassiveDefinition;
+
+            var data = new SerializedObject(character);
+            data.Update();
+            data.FindProperty("definitionId").stringValue = d.Id;
+            data.FindProperty("runtimeReady").boolValue = true;
+            data.FindProperty("id").intValue = d.CategoryId;
+            data.FindProperty("fighterName").stringValue = d.DisplayName;
+            data.FindProperty("familyId").stringValue = d.FamilyId ?? "";
+            data.FindProperty("seriesId").stringValue = d.SeriesId ?? "";
+            data.FindProperty("role").stringValue = d.Role ?? "";
+            data.FindProperty("mainPhase").intValue = (int)d.MainPhase;
+            data.FindProperty("subPhase").intValue = (int)d.SubPhase;
+            var traits = data.FindProperty("traitIds");
+            traits.arraySize = d.TraitIds.Count;
+            for (var i = 0; i < traits.arraySize; i++) traits.GetArrayElementAtIndex(i).stringValue = d.TraitIds[i];
+            data.FindProperty("passiveSourceDescription").stringValue = d.PassiveSource?.Description ?? "";
+            data.FindProperty("passiveSourceType").intValue = (int)CharacterPassiveMetadata.ParseSourceType(d.PassiveSource?.SourceType);
+            data.FindProperty("passiveRestriction").intValue = (int)CharacterPassiveMetadata.ParseRestriction(d.PassiveSource?.Restriction);
+            data.ApplyModifiedPropertiesWithoutUndo();
+
+            character.attack = d.BaseStats.Attack;
+            character.defense = d.BaseStats.Defense;
+            character.health = d.BaseStats.MaxHealth;
+            character.Classpower = d.BaseStats.CombatClass;
+            character.LevelGrowth = d.StatGrowth?.Clone();
+            character.FighterAttribute = Parse<FighterAttribute>(d.AttributeId, "attribute.");
+            character.FighterRarity = Parse<FighterRarity>(d.RarityId, "rarity.");
+            var s = d.BaseStats;
+            character.SecondaryStats = new CharacterSecondaryStats
+            {
+                PierceRate = s.PierceBp / 100f, Resistance = s.ResistanceBp / 100f, Regenerate = s.RegenerationBp / 100f,
+                CritChance = s.CritChanceBp / 100f, CritDmg = s.CritDamageBp / 100f, CritResistance = s.CritResistanceBp / 100f,
+                CritDefense = s.CritDefenseBp / 100f, RecoveryRate = s.RecoveryBp / 100f, BlockChance = s.BlockChanceBp / 100f,
+                BlockPower = s.BlockPowerBp / 100f, LifeSteal = s.LifeStealBp / 100f, AvoidanceRate = s.AvoidanceBp / 100f,
+                EvadeRate = s.EvadeBp / 100f, ControlRate = s.ControlBp / 100f, PerceptionRate = s.PerceptionBp / 100f
+            };
+            character.SetStudioMetadata(d, hash);
+
+            if (string.IsNullOrWhiteSpace(a.cardName)) a.cardName = d.DisplayName + " · Skill 1";
+            if (string.IsNullOrWhiteSpace(b.cardName)) b.cardName = d.DisplayName + " · Skill 2";
+            if (string.IsNullOrWhiteSpace(ultimate.ultimateName)) ultimate.ultimateName = d.DisplayName + " · Ultimate";
+            a.SetStudioDefinition(d.Skills.Single(x => x.Slot == 1));
+            b.SetStudioDefinition(d.Skills.Single(x => x.Slot == 2));
+            if (d.HasUltimateCardSettings) ultimate.SetStudioCardSettings(d.UltimateCategory, d.UltimateTargetScope, d.UltimateDamageAnimation);
+            else ultimate.ClearStudioCardSettings();
+            ultimate.SetStudioDefinition(d.UltimateTiers);
+            passive.SetStudioDefinition(d.Passive);
+        }
+
         public static void SaveSource(StudioDraftAsset session) => SaveSource(session, true, true);
 
         public static void SaveSource(StudioDraftAsset session, bool rehydrateSession) => SaveSource(session, rehydrateSession, true);

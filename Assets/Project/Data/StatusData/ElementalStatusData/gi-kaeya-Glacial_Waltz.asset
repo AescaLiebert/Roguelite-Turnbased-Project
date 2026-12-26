@@ -14,13 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FightingAllstar.Presentation.Combat.StatusVisualData
   id: status.buff.glacial-waltz
   displayName: Glacial Waltz
-  icon: {fileID: 21300000, guid: a414ed30ee71a9743bc9b7e7807162d6, type: 3}
+  icon: {fileID: 21300000, guid: 1d7fbe586d43b604fb6cc82e251548e5, type: 3}
   actorVisualEffect: 22
   shieldVisualProfile: {fileID: 0}
   polarity: 0
   keywords:
   - Glacial Waltz
   - status.buff.glacial-waltz
-  description: Orbiting Cryo icicles retaliate when attacked. Kaeya also receives
-    damage reduction.
+  description: Orbiting Cryo icicles retaliate when attacked. Kaeya also receives damage reduction.
   useRecipeDescription: 1

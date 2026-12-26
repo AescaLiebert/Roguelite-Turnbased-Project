@@ -1,0 +1,9 @@
+<linker>
+  <!-- Preserve shared multiplayer DTOs, combat core models, and Newtonsoft.Json reflection on iOS/Android IL2CPP builds -->
+  <assembly fullname="FightingAllstar.Contracts" preserve="all" />
+  <assembly fullname="FightingAllstar.Core" preserve="all" />
+  <assembly fullname="Newtonsoft.Json" preserve="all" />
+  <assembly fullname="Assembly-CSharp">
+    <namespace fullname="FightingAllstar.Services.Multiplayer" preserve="all" />
+  </assembly>
+</linker>

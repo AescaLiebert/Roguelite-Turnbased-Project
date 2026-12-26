@@ -125,6 +125,8 @@ namespace FightingAllstar.Core.Content
         public ElementalDamageOrigin DamageOrigin;
         public ElementId RequiredDamageElement;
         public ElementId RequiredReactionElement;
+        public ElementalReactionId RequiredReaction;
+        public int RequiredSkillSlot;
         public string RequiredEntityDefinitionId;
         public DamageFamily DamageFamily;
         public bool FilterCategory;
@@ -191,6 +193,11 @@ namespace FightingAllstar.Core.Content
                 if (!Enum.IsDefined(typeof(ElementId), rule.RequiredReactionElement) ||
                     rule.RequiredReactionElement != ElementId.None && rule.Trigger != PassiveEventKind.ElementalReactionTriggered)
                     errors.Add(rule.Id + ": reaction element filters require an elemental-reaction trigger.");
+                if (!Enum.IsDefined(typeof(ElementalReactionId), rule.RequiredReaction) ||
+                    rule.RequiredReaction != ElementalReactionId.None && rule.Trigger != PassiveEventKind.ElementalReactionTriggered)
+                    errors.Add(rule.Id + ": specific reaction filters require an elemental-reaction trigger.");
+                if (rule.RequiredSkillSlot < 0 || rule.RequiredSkillSlot > 2)
+                    errors.Add(rule.Id + ": required skill slot must be 0 (any), 1, or 2.");
                 if (!string.IsNullOrEmpty(rule.RequiredEntityDefinitionId) && rule.Trigger != PassiveEventKind.EntityHit)
                     errors.Add(rule.Id + ": entity filters require an entity-hit trigger.");
                 if (!Enum.IsDefined(typeof(PassiveEventKind), rule.Trigger) ||
@@ -267,14 +274,14 @@ namespace FightingAllstar.Core.Content
                     var bundleModifier = modifier != null && modifier.ResolvedTarget == ModifierTarget.StatBundle &&
                         Enum.IsDefined(typeof(StatBundleKind), modifier.ResolvedBundle) && modifier.ResolvedBundle != StatBundleKind.None;
                     var damageModifier = modifier != null &&
-                        (modifier.ResolvedTarget == ModifierTarget.AnyDamageDealt || modifier.ResolvedTarget == ModifierTarget.UltimateDamageDealt ||
+                        (modifier.ResolvedTarget == ModifierTarget.DamageDealt || modifier.ResolvedTarget == ModifierTarget.UltimateDamageDealt ||
                          modifier.ResolvedTarget == ModifierTarget.AttributeAdvantageDamageDealt ||
                          modifier.ResolvedTarget == ModifierTarget.SingleTargetDamageDealt ||
-                         modifier.ResolvedTarget == ModifierTarget.AnyDamageReceived ||
-                         modifier.ResolvedTarget == ModifierTarget.FamilyDamageDealt || modifier.ResolvedTarget == ModifierTarget.FamilyDamageReceived) &&
+                         modifier.ResolvedTarget == ModifierTarget.DamageTaken ||
+                         modifier.ResolvedTarget == ModifierTarget.FinalDamageDealt || modifier.ResolvedTarget == ModifierTarget.FinalDamageTaken) &&
                         modifier.ResolvedOperation == ModifierOperation.PercentagePoints;
                     var finalReduction = modifier != null && (modifier.ResolvedTarget == ModifierTarget.FinalDamageReduction ||
-                        modifier.ResolvedTarget == ModifierTarget.FlatDamageReduction) &&
+                        modifier.ResolvedTarget == ModifierTarget.NormalDamageReduction) &&
                         modifier.ResolvedOperation == ModifierOperation.PercentagePoints && modifier.Amount >= 0 && modifier.Amount <= 10000;
                     var elementalModifier = modifier != null &&
                         (modifier.ResolvedTarget == ModifierTarget.ElementalDamageDealt || modifier.ResolvedTarget == ModifierTarget.ElementalResistance) &&
@@ -285,8 +292,13 @@ namespace FightingAllstar.Core.Content
                     var dotTypeModifier = modifier?.ResolvedTarget == ModifierTarget.DotTypeDamageDealt &&
                         modifier.ResolvedDotType != DotType.None && Enum.IsDefined(typeof(DotType), modifier.ResolvedDotType) &&
                         modifier.ResolvedOperation == ModifierOperation.PercentagePoints;
+                    var reactionDamageModifier = modifier?.ResolvedTarget == ModifierTarget.ElementalReactionDamageDealt &&
+                        modifier.ResolvedReaction != ElementalReactionId.None && Enum.IsDefined(typeof(ElementalReactionId), modifier.ResolvedReaction) &&
+                        modifier.ResolvedOperation == ModifierOperation.PercentagePoints;
+                    var gaugeGainModifier = modifier?.ResolvedTarget == ModifierTarget.PowerGaugeGainRate &&
+                        modifier.ResolvedOperation == ModifierOperation.PercentagePoints;
                     if (modifier == null || modifier.ScaleByStatusPotency ||
-                        (!statModifier && !bundleModifier && !damageModifier && !finalReduction && !elementalModifier && !entityModifier && !dotTypeModifier))
+                        (!statModifier && !bundleModifier && !damageModifier && !finalReduction && !elementalModifier && !entityModifier && !dotTypeModifier && !reactionDamageModifier && !gaugeGainModifier))
                         errors.Add(rule.Id + ": aura modifier target or operation is unsupported.");
                 }
             }
@@ -398,6 +410,13 @@ namespace FightingAllstar.Core.Content
                 else errors.AddRange(command.Effect.Summon.Validate());
                 if (command.Effect.Target != EffectTargetScope.Self)
                     errors.Add(rule.Id + ": Summon must target its effect owner.");
+            }
+            if (command.Kind == PassiveCommandKind.ExecuteEffect && command.Effect?.Kind == CardEffectOperationKind.ApplyField)
+            {
+                if (command.Effect.Field == null) errors.Add(rule.Id + ": ApplyField requires a field definition.");
+                else errors.AddRange(command.Effect.Field.Validate());
+                if (command.Effect.Target != EffectTargetScope.Self)
+                    errors.Add(rule.Id + ": ApplyField must target its effect owner.");
             }
             if (command.Kind == PassiveCommandKind.SetAbilityVariant &&
                 (string.IsNullOrWhiteSpace(command.SkillId) || string.IsNullOrWhiteSpace(command.VariantId)))

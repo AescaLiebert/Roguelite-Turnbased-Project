@@ -36,7 +36,8 @@ namespace FightingAllstar.EditorTools
             Check(Mathf.Abs(sphereSize.x - sphereSize.y) < .02f && Mathf.Abs(sphereSize.z - sphereSize.y) < .02f,
                 "The Blender shell has equal width, height and depth: a sphere rather than an oval.");
             Check(ShaderUtil.GetShaderMessages(profile.Material.shader).All(m => m.severity != UnityEditor.Rendering.ShaderCompilerMessageSeverity.Error), "The URP shield shader has no compilation errors.");
-            Check(new[] { profile.EntrySound, profile.HitSound, profile.RefreshSound, profile.ExpirySound, profile.BreakSound }.All(a => a != null), "Entry, hit, refresh, expiry and break have original audio cues.");
+            var sfx = SFXLibrary.Load();
+            Check(sfx != null && new[] { sfx.shieldEntry, sfx.shieldHit, sfx.shieldRefresh, sfx.shieldExpiry, sfx.shieldBreak }.All(a => a.HasClip), "Entry, hit, refresh, expiry and break have original audio cues in SFXLibrary.");
             StatusVisualData.ResetRegistry();
             var statusVisual = StatusVisualData.Get("status.reaction.crystallize", StatusPolarity.Neutral);
             Check(statusVisual?.Id == "status.buff.geo-shield" && statusVisual.ShieldVisualProfile == profile && statusVisual.Icon != null,

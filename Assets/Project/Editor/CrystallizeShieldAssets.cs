@@ -36,8 +36,17 @@ namespace FightingAllstar.EditorTools
             material.SetColor("_Tint", profile.Tint); material.SetColor("_EdgeTint", profile.EdgeTint);
             material.SetFloat("_FaceOpacity", profile.SurfaceOpacity); material.SetFloat("_EdgeOpacity", profile.EdgeOpacity);
             profile.Material = material;
-            profile.EntrySound = Audio("CrystalEntry"); profile.HitSound = Audio("CrystalHit");
-            profile.RefreshSound = Audio("CrystalRefresh"); profile.ExpirySound = Audio("CrystalExpiry"); profile.BreakSound = Audio("CrystalBreak");
+            var sfx = SFXLibrary.Load();
+            if (sfx != null)
+            {
+                if (!sfx.shieldEntry.HasClip) sfx.shieldEntry = new SfxEntry(Audio("CrystalEntry"), .2f, 1f);
+                if (!sfx.shieldHit.HasClip) sfx.shieldHit = new SfxEntry(Audio("CrystalHit"), .2f, 1f);
+                if (!sfx.shieldRefresh.HasClip) sfx.shieldRefresh = new SfxEntry(Audio("CrystalRefresh"), .2f, 1f);
+                if (!sfx.shieldExpiry.HasClip) sfx.shieldExpiry = new SfxEntry(Audio("CrystalExpiry"), .2f, 1f);
+                if (!sfx.shieldBreak.HasClip) sfx.shieldBreak = new SfxEntry(Audio("CrystalBreak"), .2f, 1f);
+                EditorUtility.SetDirty(sfx);
+                SFXLibrary.ClearCache();
+            }
             var scratch = EditorSceneManager.NewPreviewScene();
             try
             {
@@ -86,7 +95,7 @@ namespace FightingAllstar.EditorTools
                 importer.forceToMono = true; importer.SaveAndReimport();
             }
             var clip = AssetDatabase.LoadAssetAtPath<AudioClip>(path);
-            if (clip == null) throw new InvalidOperationException("Run Tools/Crystallize/BuildAudio.py before building: " + path);
+            if (clip == null) throw new InvalidOperationException("Restore the authored shield recording at " + path);
             return clip;
         }
 

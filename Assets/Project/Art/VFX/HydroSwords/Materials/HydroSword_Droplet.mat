@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: HydroSword_Droplet
+  m_Shader: {fileID: 4800000, guid: 933d623b76c1e0c469072690d6715379, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 3011
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _CausticMask:
+        m_Texture: {fileID: 2800000, guid: e39072808ecc1a545a4ce7eebd930ee4, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FlareMask:
+        m_Texture: {fileID: 2800000, guid: b8b2a8cfa09c1a14abb3859d882273d1, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Dissolve: 0
+    - _DstBlend: 10
+    - _Flash: 0
+    - _FlowSpeed: 1
+    - _Intensity: 1
+    - _Mode: 4
+    - _Phase: 0
+    - _Reveal: 1
+    - _Seed: 0
+    - _SrcBlend: 1
+    - _SubMode: 2
+    - _Visibility: 1
+    m_Colors:
+    - _CoreColor: {r: 1.75, g: 2.22, b: 2.45, a: 1}
+    - _MidColor: {r: 0.14, g: 0.92, b: 1.48, a: 1}
+    - _RimColor: {r: 0.025, g: 0.16, b: 0.68, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

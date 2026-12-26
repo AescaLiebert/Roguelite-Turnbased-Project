@@ -18,7 +18,11 @@ namespace FightingAllstar.Core.Content
                 Status(effect, bunny, 1);
                 return effect;
             });
-            AddSkill(amber, 2, CardCategory.Attack, r => Damage(Scale(30000, r), keyword: "attack.weakpoint"));
+            AddSkill(amber, 2, CardCategory.Attack, r => {
+                var shot = Damage(Scale(30000, r), keyword: "attack.weakpoint");
+                shot.Explosion = true;
+                return shot;
+            });
             AddUlt(amber, CardCategory.Attack, c => Damage(Ult(30000, c), EffectTargetScope.AllEnemies, ElementId.Pyro));
 
             var kaeya = Fighter("kaeya", "Kaeya", "blue", "sr", 350, 260, 4800, 3150, 2500, 1500, 2500, 1000, 2000, 1000, 2500);
@@ -35,15 +39,26 @@ namespace FightingAllstar.Core.Content
                 ElementalDamageWithDebuff(effect, ElementId.Cryo, "status.debuff.frost-bite", Turns(3, r));
                 return effect;
             });
-            AddUlt(kaeya, CardCategory.Buff, c => new EffectDefinition { Kind = EffectKind.ApplyStatus,
-                Target = c == 5 ? EffectTargetScope.AllAllies : EffectTargetScope.Self,
-                StatusRecipe = Recipe("status.buff.glacial-waltz") });
+            AddUlt(kaeya, CardCategory.Buff, c => {
+                var effect = new EffectDefinition { Kind = EffectKind.ApplyStatus,
+                    Target = c == 5 ? EffectTargetScope.AllAllies : EffectTargetScope.Self,
+                    StatusRecipe = Recipe("status.buff.glacial-waltz") };
+                effect.Sequence.Add(Step(new EffectDefinition { Id = "status.buff.glacial-waltz.guard.delivery",
+                    Kind = EffectKind.ApplyStatus, Target = EffectTargetScope.Self,
+                    StatusRecipe = new StatusRecipeDefinition { Id = "status.buff.glacial-waltz.guard", NameKey = "Glacial Waltz Guard",
+                        Polarity = StatusPolarity.Buff, Behavior = StatusBehavior.Stat, DefaultDuration = 2,
+                        Stacking = StatusStackingPolicy.RefreshDuration, SkipApplyingTurnEnd = true,
+                        Modifiers = new List<StatModifierDefinition> { new StatModifierDefinition {
+                            Target = ModifierTarget.NormalDamageReduction, Operation = ModifierOperation.PercentagePoints, Amount = 3000 } } } },
+                    CardEffectTiming.AfterAction));
+                return effect;
+            });
 
             var lisa = Fighter("lisa", "Lisa", "purple", "sr", 390, 180, 4200, 3100, 3000, 1000, 3000, 500, 1500, 500, 2000);
             lisa.Passive.Support = new CombatSupportDefinition { AfterAttackStatusRecipeId = "status.debuff.conductive", RequiresElementalTeam = true };
             Aura(lisa, "purple-team", new PassiveTargetFilter { AttributeId = "attribute.purple", IncludeReserve = false },
                 new StatModifierDefinition { Target = ModifierTarget.StatBundle, Bundle = StatBundleKind.AttackRelated, Amount = 1000 },
-                new StatModifierDefinition { Target = ModifierTarget.AnyDamageDealt, Operation = ModifierOperation.PercentagePoints, Amount = 1000 });
+                new StatModifierDefinition { Target = ModifierTarget.DamageDealt, Operation = ModifierOperation.PercentagePoints, Amount = 1000 });
             AddSkill(lisa, 1, CardCategory.AttackDebuff, r => {
                 var effect = Damage(Scale(21000, r), EffectTargetScope.AllEnemies);
                 ElementalDamageWithDebuff(effect, ElementId.Electro, "status.debuff.shock", Turns(4, r));

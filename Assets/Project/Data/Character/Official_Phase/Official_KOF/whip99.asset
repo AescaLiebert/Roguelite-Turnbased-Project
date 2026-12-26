@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee29a43cb258c704eb29ebc05fba9245, type: 3}
+  m_Name: whip99
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterObject
+  definitionId: fighter.official.whip99
+  runtimeReady: 1
+  familyId: family.whip
+  seriesId: series.kof99
+  role: 
+  mainPhase: 3
+  subPhase: 2
+  traitIds:
+  - trait.women
+  - trait.kof
+  - trait.ikari-team
+  - trait.secret-agent
+  - trait.nests
+  - trait.k-team
+  passiveSourceDescription: "\u0E25\u0E14\u0E1B\u0E49\u0E2D\u0E07\u0E01\u0E31\u0E19\u0E04\u0E23\u0E34\u0E41\u0E25\u0E30\u0E15\u0E49\u0E32\u0E19\u0E17\u0E32\u0E19\u0E04\u0E23\u0E34\u0E28\u0E31\u0E15\u0E23\u0E39 30%"
+  passiveSourceType: 2
+  passiveRestriction: 1
+  passiveDefinition: {fileID: 11400000, guid: 38833ee684738605a0475640eaa33066, type: 2}
+  studioSchema: 1
+  studioMetadataJson: "{\"CategoryId\":3111,\"MainPhase\":3,\"SubPhase\":2,\"SchemaVersion\":1,\"RuntimeReady\":true,\"Id\":\"fighter.official.whip99\",\"SourceId\":\"notion:1fa594ec0f6b4e2fb36127eb7395b280\",\"SourceRecord\":0,\"DisplayName\":\"Whip 99\",\"FamilyId\":\"family.whip\",\"Role\":\"\",\"SeriesId\":\"series.kof99\",\"AttributeId\":\"attribute.blue\",\"RarityId\":\"rarity.ssr\",\"TraitIds\":[\"trait.women\",\"trait.kof\",\"trait.ikari-team\",\"trait.secret-agent\",\"trait.nests\",\"trait.k-team\"],\"BaseStats\":{\"Attack\":465,\"Defense\":325,\"MaxHealth\":6800,\"CombatClass\":3810,\"HasDerivedCombatClass\":false,\"CombatClassReferenceValue\":0,\"CombatClassFlatBonus\":0,\"ConstellationCombatClassBonus\":0,\"CombatClassReferenceScore\":0,\"CombatClassGrowthScore\":0,\"PierceBp\":3500,\"ResistanceBp\":1500,\"RegenerationBp\":2000,\"CritChanceBp\":3000,\"CritDamageBp\":14500,\"CritResistanceBp\":500,\"CritDefenseBp\":5000,\"RecoveryBp\":10000,\"BlockChanceBp\":0,\"BlockPowerBp\":0,\"LifeStealBp\":700,\"EvadeBp\":0,\"PerceptionBp\":10000,\"ControlBp\":10000,\"AvoidanceBp\":10000,\"ReflectDamageBp\":0,\"DamageOverTimeDealtBp\":0,\"DamageDealtBp\":0,\"AdditionalDamageDealtBp\":0,\"ShieldEfficiencyBp\":0,\"ElementalModifiers\":[]},\"StatGrowth\":{\"AttackBp\":2135,\"DefenseBp\":2135,\"HealthBp\":2135,\"CombatClassBp\":0},\"ArtifactLoadout\":[],\"Skills\":[],\"PassiveId\":\"fighter.official.whip99.passive\",\"PassiveSource\":{\"SourceType\":\"Off-Field\",\"Description\":\"\u0E25\u0E14\u0E1B\u0E49\u0E2D\u0E07\u0E01\u0E31\u0E19\u0E04\u0E23\u0E34\u0E41\u0E25\u0E30\u0E15\u0E49\u0E32\u0E19\u0E17\u0E32\u0E19\u0E04\u0E23\u0E34\u0E28\u0E31\u0E15\u0E23\u0E39 30%\",\"Restriction\":\"All\",\"Provenance\":\"Notion:7DS-Clone-Database\",\"Wording\":null},\"Passive\":null,\"HolyRelicSource\":{\"Description\":\"[Holy Relic : \u0E40\u0E21\u0E37\u0E48\u0E2D\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E2D\u0E22\u0E39\u0E48\u0E2A\u0E19\u0E32\u0E21\u0E21\u0E32\u0E01\u0E01\u0E27\u0E48\u0E32 3 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\u0E08\u0E30\u0E25\u0E49\u0E32\u0E07\u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14\u0E41\u0E25\u0E30\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E40\u0E01\u0E08\u0E15\u0E19\u0E40\u0E2D\u0E07 5 \u0E08\u0E38\u0E14]\",\"EnabledInPrototype\":false,\"Provenance\":\"Notion:7DS-Clone-Database\"},\"ReviewNotes\":[],\"SourceTraits\":[],\"SourceStats\":[],\"UltimateTiers\":[],\"HasUltimateCardSettings\":true,\"UltimateCategory\":5,\"UltimateTargetScope\":1,\"UltimateDamageAnimation\":{\"HitCount\":1,\"Range\":0,\"Reaction\":2,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"StatsProvenance\":0}"
+  studioBundleHash: studio-bundle-v1:6ab2985a3e1bc9eda7d78dc0afbfda671ea2a108ad92fbba727f28d9802d17cd
+  studioAuthoringJson: "{\"SchemaVersion\":5,\"Id\":\"studio.native.7914b6b41da20be4b534b8f82d418185\",\"Name\":\"Whip 99\",\"SourceCharacterId\":\"fighter.official.whip99\",\"LegacyCharacter\":null,\"AuthoredCharacter\":null,\"OwnsOpeningGauge\":false,\"ReplacedNativeReactionIds\":[],\"NativeReactionOrder\":[],\"CompatibilityReasons\":{},\"Parameters\":[],\"Rules\":[],\"Conditions\":[],\"Actions\":[],\"Modules\":[],\"Resources\":[],\"Statuses\":[],\"Policies\":[],\"AbilityVariants\":[],\"AbilityOverrides\":[],\"Description\":{\"SchemaVersion\":1,\"Id\":\"description.default\",\"OwnerId\":\"studio.native.7914b6b41da20be4b534b8f82d418185\",\"DefaultLocale\":\"en\",\"Locales\":[{\"Locale\":\"en\",\"ReviewState\":\"Draft\",\"ReviewedTextHash\":\"\",\"ReviewedGameplayHash\":\"\",\"Blocks\":[{\"Id\":\"paragraph.main\",\"Kind\":0,\"StyleId\":\"\",\"Source\":\"\u0E25\u0E14\u0E1B\u0E49\u0E2D\u0E07\u0E01\u0E31\u0E19\u0E04\u0E23\u0E34\u0E41\u0E25\u0E30\u0E15\u0E49\u0E32\u0E19\u0E17\u0E32\u0E19\u0E04\u0E23\u0E34\u0E28\u0E31\u0E15\u0E23\u0E39 30%\",\"MechanicIds\":[],\"HasFallback\":true,\"Branches\":[],\"DetachedSnippetOrigins\":[]}]}],\"Bindings\":[]},\"Presentation\":{\"Id\":\"presentation.default\",\"ActorAssetGuid\":null,\"ActionClipGuid\":null,\"ReactionClipGuid\":null,\"DurationMilliseconds\":1000}}"
+  studioLibraryJson: "{\"SchemaVersion\":1,\"Terms\":[{\"Id\":\"keyword.power-gauge\",\"Revision\":1,\"Category\":\"Resource\",\"GameplayDefinitionId\":\"\",\"StyleId\":\"style.keyword\",\"Names\":[{\"Locale\":\"en\",\"Text\":\"Power Gauge\"},{\"Locale\":\"th\",\"Text\":\"\u0E40\u0E01\u0E08\u0E1E\u0E25\u0E31\u0E07\"}],\"Definitions\":[{\"Locale\":\"en\",\"Text\":\"Resource used to activate an ultimate.\"},{\"Locale\":\"th\",\"Text\":\"\u0E17\u0E23\u0E31\u0E1E\u0E22\u0E32\u0E01\u0E23\u0E17\u0E35\u0E48\u0E43\u0E0A\u0E49\u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E2D\u0E2D\u0E01\u0E17\u0E48\u0E32\u0E44\u0E21\u0E49\u0E15\u0E32\u0E22\"}],\"Aliases\":[],\"Deprecated\":false,\"Tooltip\":null}],\"Styles\":[{\"Id\":\"style.keyword\",\"Revision\":1,\"Name\":\"Keyword\",\"Color\":\"#70D6FF\",\"Bold\":true,\"Italic\":false},{\"Id\":\"style.value\",\"Revision\":1,\"Name\":\"Bound value\",\"Color\":\"#FFD580\",\"Bold\":true,\"Italic\":false}],\"Snippets\":[{\"Id\":\"snippet.opening-gauge\",\"Name\":\"\",\"Category\":\"Wording\",\"UsageNotes\":\"\",\"Revision\":1,\"Inputs\":[{\"Id\":\"amount\",\"Kind\":0},{\"Id\":\"resource\",\"Kind\":1}],\"Templates\":[{\"Locale\":\"en\",\"Text\":\"At battle start, active allies gain {{value:$amount|integer}} {{term:$resource}}.\"},{\"Locale\":\"th\",\"Text\":\"\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E40\u0E23\u0E34\u0E48\u0E21\u0E15\u0E48\u0E2D\u0E2A\u0E39\u0E49 \u0E40\u0E1E\u0E34\u0E48\u0E21{{term:$resource}} {{value:$amount|integer}} \u0E08\u0E38\u0E14\u0E43\u0E2B\u0E49\u0E1E\u0E31\u0E19\u0E18\u0E21\u0E34\u0E15\u0E23\u0E17\u0E35\u0E48\u0E2D\u0E22\u0E39\u0E48\u0E43\u0E19\u0E2A\u0E19\u0E32\u0E21\u0E41\u0E25\u0E30\u0E22\u0E31\u0E07\u0E21\u0E35\u0E0A\u0E35\u0E27\u0E34\u0E15\"}]}]}"
+  id: 3111
+  fighterName: Whip 99
+  fighterPic: {fileID: 21300000, guid: a6130af9f8879ed4c84641625fed06e4, type: 3}
+  fighterIcon: {fileID: 21300000, guid: eadb6573851abb94e80f30b64b4d662d, type: 3}
+  fighterFull: {fileID: 21300000, guid: a6130af9f8879ed4c84641625fed06e4, type: 3}
+  fighterPassive: {fileID: 0}
+  fighterCard1: {fileID: 0}
+  fighterCard2: {fileID: 0}
+  fighterUltimate: {fileID: 0}
+  fighter3DPrefab: {fileID: 413966902510188558, guid: e90363883aa40f44caa193cce3ffdb5b, type: 3}
+  fighter3DMesh: {fileID: 0}
+  fighter3DMaterial: {fileID: 2100000, guid: 3b06126709c3b214ea525a72e5d5a24c, type: 2}
+  fighterModelYawOffset: 0
+  Skill1: {fileID: 11400000, guid: 3e5bdf0c4f1310180558346e128d30ae, type: 2}
+  Skill2: {fileID: 11400000, guid: 729b69eb9346175bd876528896fc416b, type: 2}
+  Ultimate: {fileID: 11400000, guid: 97eb54d7388a97d2c6564a3f3aaa279a, type: 2}
+  FighterAttribute: 2
+  FighterRarity: 2
+  fighterLevel: 1
+  fighterAwakening: 0
+  fighterUltimateLevel: 1
+  LevelGrowth:
+    AttackBp: 2135
+    DefenseBp: 2135
+    HealthBp: 2135
+  Classpower: 3810
+  attack: 465
+  defense: 325
+  health: 6800
+  SecondaryStats:
+    PierceRate: 35
+    Resistance: 15
+    Regenerate: 20
+    CritChance: 30
+    CritDmg: 145
+    CritResistance: 5
+    CritDefense: 50
+    RecoveryRate: 100
+    BlockChance: 0
+    BlockPower: 0
+    LifeSteal: 7
+    AvoidanceRate: 100
+    EvadeRate: 0
+    ControlRate: 100
+    PerceptionRate: 100

@@ -293,8 +293,8 @@ namespace FightingAllstar.EditorTools
                         Next(2, .2); break;
                     case 2:
                         Check(views["fixture-b"].Q<CardEnergyElement>("card-merge-hint").MergeReady &&
-                            views["fixture-b"].Q<Label>("card-merge-badge").text == "RANK II",
-                            "Actual merge destination does not show the predicted upgraded rank.");
+                            views["fixture-b"].Q<Label>("card-merge-badge") == null,
+                            "Actual merge destination must highlight merge readiness without a text badge.");
                         Check(views["fixture-a"].resolvedStyle.scale.value.x > 1.15f, "Held card did not enlarge.");
                         Check(Mathf.Abs(views["fixture-spacer"].resolvedStyle.translate.x) > 10, "Passed cards did not slide out of the landing slot.");
                         Capture("01-drag-merge-preview");

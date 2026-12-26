@@ -34,6 +34,63 @@
         <member name="F:FightingAllstar.Contracts.Meta.AiBucketEvaluationBatch.EvalEpoch">
             <summary>Rules/reward/arena evaluation epoch. Mismatched epochs prevent stale pre-change stats from leaking.</summary>
         </member>
+        <member name="T:FightingAllstar.Contracts.Multiplayer.MultiplayerConstants">
+            <summary>Shared constants and validators for PvP matchmaking and Live Mode Friendly Match rooms.</summary>
+        </member>
+        <member name="T:FightingAllstar.Contracts.Multiplayer.JoinPvpQueueRequest">
+            <summary>PvP queue entry request using the player's server-owned inventory.</summary>
+        </member>
+        <member name="F:FightingAllstar.Contracts.Multiplayer.JoinPvpQueueRequest.FormationInstanceIds">
+            <summary>Owned character instance IDs in slot order [POS 1, POS 2, POS 3, SUB]; omit to use saved formation.</summary>
+        </member>
+        <member name="T:FightingAllstar.Contracts.Multiplayer.MatchmakingTicketView">
+            <summary>
+            Client-readable ticket projection stored at matchmaking_tickets/{uid}.
+            Clients listen to their own document via Firestore for instant MatchFound push notifications.
+            </summary>
+        </member>
+        <member name="T:FightingAllstar.Contracts.Multiplayer.FriendlyArtifactStatLineDto">
+            <summary>Sandbox artifact stat line for online Friendly Match (validated against ArtifactRules on the server).</summary>
+        </member>
+        <member name="T:FightingAllstar.Contracts.Multiplayer.FriendlyArtifactDto">
+            <summary>Sandbox artifact configuration for online Friendly Match.</summary>
+        </member>
+        <member name="T:FightingAllstar.Contracts.Multiplayer.FriendlyFighterSlotDto">
+            <summary>
+            Sandbox fighter slot for online Friendly Match.
+            Intentionally excludes Battle Lab Opening State overrides (HP%, Gauge, Shield, Status, FirstTurn).
+            </summary>
+        </member>
+        <member name="T:FightingAllstar.Contracts.Multiplayer.FriendlyTeamConfigDto">
+            <summary>Complete 1-4 fighter sandbox team for online Friendly Match (no Opening State overrides).</summary>
+        </member>
+        <member name="T:FightingAllstar.Contracts.Multiplayer.FriendlyRoomMemberView">
+            <summary>Live Mode member state visible to both players inside a Friendly Match room.</summary>
+        </member>
+        <member name="T:FightingAllstar.Contracts.Multiplayer.FriendlyRoomView">
+            <summary>
+            Client-readable Live Mode Friendly Match room projection stored at friendly_rooms/{roomCode}.
+            Both Host and Guest listen to this document via Firestore; memberUids enforces strict member-only read access.
+            </summary>
+        </member>
+        <member name="T:FightingAllstar.Contracts.Multiplayer.BattleCommandResponse">
+            <summary>Client-side DTO matching BattleCommandResult returned by /v1/matches/{matchId}/* endpoints.</summary>
+        </member>
+        <member name="T:FightingAllstar.Contracts.Multiplayer.PvpStatsView">
+            <summary>Server-owned ranked PvP Elo rating and match record stored inside profiles/{uid}.</summary>
+        </member>
+        <member name="T:FightingAllstar.Contracts.Multiplayer.PvpMatchSettlementView">
+            <summary>
+            Idempotent ranked PvP settlement summary attached to BattleView.Settlement upon battle completion.
+            Always null for Friendly Match (unranked, no rewards).
+            </summary>
+        </member>
+        <member name="T:FightingAllstar.Contracts.Multiplayer.ProfileOwnedFighterView">
+            <summary>Compact server-authoritative fighter summary returned by /v1/profile endpoints.</summary>
+        </member>
+        <member name="T:FightingAllstar.Contracts.Multiplayer.PlayerProfileView">
+            <summary>Client-readable server profile summary returned by /v1/profile and /v1/profile/bootstrap.</summary>
+        </member>
         <member name="T:FightingAllstar.Contracts.Persistence.DocumentSnapshot">
             <summary>Opaque document data keeps provider SDK types outside Core, Contracts, and the Unity client.</summary>
         </member>

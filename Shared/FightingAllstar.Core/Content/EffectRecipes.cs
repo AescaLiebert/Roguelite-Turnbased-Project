@@ -74,12 +74,13 @@ namespace FightingAllstar.Core.Content
         GainDebuffImmunity = 1 << 11,
         GainAdditionalDamageImmunity = 1 << 12,
         GainFatalDamageProtection = 1 << 13,
+        CardEffectsExceptStanceAndRecovery = 1 << 14,
         AllCards = Attack | Debuff | Buff | Recovery | Stance | Ultimate
     }
 
     public enum CardCategory { Attack, Debuff, Buff, Recovery, Stance, AttackDebuff, Ultimate }
     public enum EffectTargetScope { Self, SelectedEnemy, SelectedAlly, AllEnemies, AllAllies, TriggerActor, TriggerTarget, StatusOwner, OperationTarget }
-    public enum CardEffectOperationKind { Damage, ApplyStatus, RemoveStatus, Cleanse, Heal, ChangePowerGauge, RemoveCard, ModifyCardRank, TransferStats, Summon, ReduceCurrentDamage }
+    public enum CardEffectOperationKind { Damage, ApplyStatus, RemoveStatus, Cleanse, Heal, ChangePowerGauge, RemoveCard, ModifyCardRank, TransferStats, Summon, ReduceCurrentDamage, ApplyField }
     public enum CardEffectWindow { BeforeAction, Damaging, Damage, AfterDamage, AfterAction }
     public enum EffectConditionKind
     {
@@ -111,7 +112,7 @@ namespace FightingAllstar.Core.Content
         OwnerCardsPlayedThisTurnAtLeast, OwnerCardsPlayedPreviousTurnAtLeast, OwnerLevelAtLeast,
         OwnerTierAtLeast, CardRankAtLeast, RemovedStatusFromEffectOwner,
         ActionHitAttributeAdvantage,
-        TargetFamilyIs, TargetHasShield, TargetHasElementalAura, ActorAttackedTargetEarlierThisTurn
+        TargetFamilyIs, TargetHasShield, TargetHasElementalAura, ActorAttackedTargetEarlierThisTurn, TeamHasField
     }
     public enum ConditionLogic { Leaf, All, Any, Not }
     public enum ConditionSubject { OperationTarget, Owner, Actor, EventTarget }
@@ -190,6 +191,9 @@ namespace FightingAllstar.Core.Content
         public int RecoverDamageTakenBp;
         public List<StatModifierDefinition> Modifiers = new List<StatModifierDefinition>();
         public bool CounterEnabled;
+        public bool CounterTriggersOnAllyAttacked;
+        public int AllyDamageRedirectReductionBp;
+        public int OwnerRedirectedDamageBp;
         public CardCategory CounterCategory = CardCategory.Attack;
         public EffectTargetScope CounterTarget = EffectTargetScope.SelectedEnemy;
         public List<EffectConditionDefinition> CounterConditions = new List<EffectConditionDefinition>();
@@ -213,7 +217,9 @@ namespace FightingAllstar.Core.Content
             AdditionalDamageImmunity = AdditionalDamageImmunity, EvadeAttacks = EvadeAttacks,
             RecoverDamageTakenBp = RecoverDamageTakenBp,
             Modifiers = Modifiers?.ConvertAll(m => m?.Clone()) ?? new List<StatModifierDefinition>(),
-            CounterEnabled = CounterEnabled, CounterCategory = CounterCategory, CounterTarget = CounterTarget,
+            CounterEnabled = CounterEnabled, CounterTriggersOnAllyAttacked = CounterTriggersOnAllyAttacked,
+            AllyDamageRedirectReductionBp = AllyDamageRedirectReductionBp, OwnerRedirectedDamageBp = OwnerRedirectedDamageBp,
+            CounterCategory = CounterCategory, CounterTarget = CounterTarget,
             CounterConditions = CounterConditions?.ConvertAll(c => c?.Clone()) ?? new List<EffectConditionDefinition>(),
             CounterEffect = CounterEffect?.Clone(),
             Reactions = Reactions?.ConvertAll(r => r?.Clone()) ?? new List<PassiveReactionDefinition>() };
@@ -267,10 +273,12 @@ namespace FightingAllstar.Core.Content
     [Serializable]
     public sealed class CounterEffectDefinition : CounterOperationDefinition
     {
+        public CounterAnimationDefinition CounterAnimation = new CounterAnimationDefinition();
         public List<CounterOperationDefinition> Sequence = new List<CounterOperationDefinition>();
         public CounterEffectDefinition Clone()
         {
             var copy = (CounterEffectDefinition)CloneOperation();
+            copy.CounterAnimation = CounterAnimation?.Clone() ?? new CounterAnimationDefinition();
             copy.Sequence = Sequence?.ConvertAll(s => s?.CloneOperation()) ?? new List<CounterOperationDefinition>();
             return copy;
         }
@@ -295,7 +303,6 @@ namespace FightingAllstar.Core.Content
         public int PhysicalDamageDealtBp;
         // Rejects newly applied card-use restrictions; existing restrictions remain active.
         public CardCategoryMask CardDisableImmunityMask;
-        public int SourceOnlyDamageReductionBp;
         public bool SkipApplyingTurnEnd;
         public TriggeredElementalAttackDefinition NaturalExpiryAttack;
         public TriggeredElementalAttackDefinition Retaliation;
@@ -336,6 +343,10 @@ namespace FightingAllstar.Core.Content
         public List<StanceChildDefinition> StanceChildren = new List<StanceChildDefinition>();
         public int RecoverDamageTakenBp;
         public bool CounterEnabled;
+        public bool CounterTriggersOnAllyAttacked;
+        public int AllyDamageRedirectReductionBp;
+        public int OwnerRedirectedDamageBp;
+        public bool DisableBlock;
         public CardCategory CounterCategory = CardCategory.Attack;
         public EffectTargetScope CounterTarget = EffectTargetScope.SelectedEnemy;
         public List<EffectConditionDefinition> CounterConditions = new List<EffectConditionDefinition>();
@@ -344,6 +355,7 @@ namespace FightingAllstar.Core.Content
         public int IgnoreCritResistanceBp;
         public int IgnoreCritDefenseBp;
         public List<string> ImmuneStatusTags = new List<string>();
+        public List<ElementalReactionId> ImmuneReactions = new List<ElementalReactionId>();
         // Character/status reaction authoring belongs in PassiveDefinition. Keeping this as a
         // property preserves runtime and JSON scenarios without creating the Unity type cycle
         // StatusRecipe -> Reaction -> Command -> InlineRecipe -> StatusRecipe.
@@ -384,6 +396,7 @@ namespace FightingAllstar.Core.Content
             copy.StanceChildren = new List<StanceChildDefinition>();
             if (StanceChildren != null) foreach (var child in StanceChildren) copy.StanceChildren.Add(child?.Clone());
             copy.ImmuneStatusTags = new List<string>(ImmuneStatusTags ?? new List<string>());
+            copy.ImmuneReactions = new List<ElementalReactionId>(ImmuneReactions ?? new List<ElementalReactionId>());
             copy.Reactions = new List<PassiveReactionDefinition>();
             if (Reactions != null) foreach (var reaction in Reactions) copy.Reactions.Add(reaction.Clone());
             return copy;
@@ -432,6 +445,9 @@ namespace FightingAllstar.Core.Content
         // Optional additive term evaluated from the effect owner's current stat, before one recovery event.
         public StatId AdditiveSourceStat = StatId.Defense;
         public int AdditiveSourceStatCoefficientBp;
+        public bool UseMultiplyByOwnerStat;
+        public StatId MultiplyByOwnerStat = StatId.DamageOverTimeDealt;
+        public int MultiplyByOwnerStatBaseBp = 10000;
         public int MaximumAmount = int.MaxValue;
         public bool IsConfigured => Source != EffectValueSource.Fixed || FixedAmount != 0 || AdditiveSourceStatCoefficientBp != 0;
         public EffectValueDefinition Clone() => (EffectValueDefinition)MemberwiseClone();
@@ -459,6 +475,7 @@ namespace FightingAllstar.Core.Content
         public string AttackEffectId;
         public bool CannotCrit;
         public bool CannotBlock;
+        public int ProcChanceBp = 10000;
         // Compatibility for old recipes. New authoring uses StatSource + Scaling.
         public bool ScaleFromTargetMaxHealth;
         public DamageEffectRecipe Clone()
@@ -528,6 +545,8 @@ namespace FightingAllstar.Core.Content
         public DamageEffectRecipe Damage;
         [field: NonSerialized]
         public BattleEntityDefinition Summon { get; set; }
+        [field: NonSerialized]
+        public BattleFieldDefinition Field { get; set; }
         public StatusApplicationRecipe Status;
         public StatTransferRecipeDefinition StatTransfer;
         public StatusPolarity RemovePolarity;
@@ -546,6 +565,7 @@ namespace FightingAllstar.Core.Content
             if (Conditions != null) foreach (var condition in Conditions) copy.Conditions.Add(condition?.Clone());
             copy.Damage = Damage?.Clone();
             copy.Summon = Summon?.Clone();
+            copy.Field = Field?.Clone();
             copy.Status = Status?.Clone();
             copy.StatTransfer = StatTransfer?.Clone();
             copy.Value = Value?.Clone();
@@ -690,6 +710,13 @@ namespace FightingAllstar.Core.Content
                             else errors.AddRange(operation.Summon.Validate());
                             if (operation.Target != EffectTargetScope.Self || operation.TargetQuery != null)
                                 errors.Add(card.Id + "/" + operation.Id + " must summon once for its effect owner.");
+                        }
+                        if (operation.Kind == CardEffectOperationKind.ApplyField)
+                        {
+                            if (operation.Field == null) errors.Add(card.Id + "/" + operation.Id + " is ApplyField but has no field definition.");
+                            else errors.AddRange(operation.Field.Validate());
+                            if (operation.Target != EffectTargetScope.Self || operation.TargetQuery != null)
+                                errors.Add(card.Id + "/" + operation.Id + " must apply field once for its effect owner.");
                         }
                         if (operation.Kind == CardEffectOperationKind.TransferStats)
                             foreach (var error in ValidateStatTransfer(operation.StatTransfer))

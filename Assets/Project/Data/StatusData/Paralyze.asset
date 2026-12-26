@@ -15,8 +15,11 @@ MonoBehaviour:
   id: status.debuff.paralyze
   displayName: Paralyze
   icon: {fileID: 21300000, guid: 04aeb269945be9b4b88ba360c864ea42, type: 3}
+  actorVisualEffect: 0
+  shieldVisualProfile: {fileID: 0}
   polarity: 1
   keywords:
   - Paralyze
   - status.debuff.paralyze
-  description: 
+  description: Prevents all actions for the duration
+  useRecipeDescription: 0

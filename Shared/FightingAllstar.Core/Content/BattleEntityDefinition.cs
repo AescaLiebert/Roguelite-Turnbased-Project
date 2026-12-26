@@ -23,6 +23,7 @@ namespace FightingAllstar.Core.Content
         public TriggeredElementalAttackDefinition TurnEndAttack;
         public EffectTargetScope ActionTarget = EffectTargetScope.AllEnemies;
         public bool ActOnBothSidesTurnEnd;
+        public bool IsUltimateOrigin;
         public int AttackCoefficientPerDotDealtBp;
         public List<StatusRecipeDefinition> OnHitStatuses = new List<StatusRecipeDefinition>();
         public List<PassiveAuraDefinition> Auras = new List<PassiveAuraDefinition>();

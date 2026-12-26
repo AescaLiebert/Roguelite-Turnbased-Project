@@ -30,8 +30,5 @@ namespace FightingAllstar.Presentation.Combat
         [Range(0, 30)] public float OrbitDegreesPerSecond = 8f;
         public AnimationCurve EntryCurve = AnimationCurve.EaseInOut(0, 0, 1, 1);
         public AnimationCurve ExitCurve = AnimationCurve.EaseInOut(0, 0, 1, 1);
-        [Header("Audio")]
-        public AudioClip EntrySound, HitSound, RefreshSound, ExpirySound, BreakSound;
-        [Range(0, 1)] public float Volume = .2f;
     }
 }

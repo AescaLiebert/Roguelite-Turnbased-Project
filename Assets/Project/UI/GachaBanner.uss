@@ -1,71 +1,839 @@
 @import url("project://database/Assets/Project/Resources/UI/ScreenShell.uss?fileID=7433441132597879392&guid=6d1566d098bce684493804ab080e2ee6&type=3#ScreenShell");
-.gacha-background { background-image: url("../Art/UI/DungeonEntry/ArenaBackground.png"); }
-.gacha-layout { flex-direction: row; align-items: stretch; padding: 24px 32px; }
-.banner-navigation { width: 176px; min-width: 0; flex-shrink: 0; margin-right: 24px; padding: 12px; background-color: rgba(6, 16, 29, 0.8); border-width: 1px; border-color: rgba(116, 160, 194, 0.4); }
-.banner-list-heading { font-size: 20px; color: rgb(167, 206, 235); margin-bottom: 12px; }
-.banner-list-scroll { flex-grow: 1; flex-basis: 0; min-height: 0; }
-.banner-list-grid { flex-direction: column; align-items: stretch; }
-.banner-card { flex-shrink: 0; min-height: 116px; padding: 0; margin-bottom: 12px; background-color: rgb(11, 25, 43); border-width: 2px; border-color: rgb(89, 132, 167); }
-.banner-card-art { width: 100%; height: 78px; flex-shrink: 0; }
-.banner-card-title { font-size: 17px; white-space: normal; padding: 6px 8px; color: rgb(230, 239, 247); -unity-text-align: middle-left; }
-.banner-card.selected { border-color: rgb(247, 205, 123); }
-.banner-card:hover, .banner-card:focus { border-color: rgb(240, 224, 183); }
-.banner-list-empty { color: rgb(199, 214, 227); white-space: normal; font-size: 17px; }
-.gacha-content { flex-grow: 1; flex-basis: 0; min-width: 0; min-height: 0; }
-.banner-promotion { flex-grow: 1; flex-basis: 0; min-height: 0; overflow: hidden; background-color: rgba(10, 20, 35, 0.55); border-width: 1px; border-color: rgb(112, 155, 188); }
-.banner-artwork { position: absolute; left: 0; right: 0; top: 0; bottom: 0; -unity-background-scale-mode: scale-and-crop; }
-.banner-hero { position: absolute; right: 0; width: 62%; top: 0; bottom: 0; }
-.pity-track { position: absolute; bottom: 14px; left: 14px; right: 14px; max-width: 474px; padding: 7px 3px 5px; background-color: rgba(6, 16, 30, .48); border-width: 1px; border-color: rgba(187, 216, 235, .35); }
+
+/* ============================================================================
+   Gacha / Summon Screen — Figma gacha Frame (37:391)
+   ============================================================================ */
+
+.gacha-viewport {
+    background-color: #141417;
+}
+
+.gacha-stage {
+    position: relative;
+    overflow: hidden;
+}
+
+.gb-fill {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+}
+
+.gb-bg-layer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-color: #141417;
+    overflow: hidden;
+}
+
+/* ── Shared Persistent Top Header (matches MainMenu & Character 1:1) ───────── */
+
+.gb-top-header {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 100px;
+    flex-direction: row;
+    align-items: center;
+    overflow: hidden;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.gb-header-display {
+    flex-direction: row;
+    align-items: center;
+    height: 100px;
+    padding-left: 26px;
+    padding-right: 12px;
+    flex-shrink: 0;
+}
+
+.gb-header-spacer {
+    flex-grow: 1;
+    min-width: 16px;
+}
+
+.gb-header-navigator {
+    flex-direction: row;
+    align-items: center;
+    padding-right: 27px;
+    flex-shrink: 0;
+}
+
+.gb-back-btn {
+    width: 54px;
+    height: 65px;
+    margin-right: 14px;
+    padding: 0;
+    border-radius: 30px;
+    border-width: 4px;
+    border-color: #505050;
+    background-color: #000000;
+    color: #FFFFFF;
+    font-size: 46px;
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("../Art/UI/MainMenu/BarlowCondensed-ExtraBoldItalic.ttf");
+}
+
+.gb-back-btn:hover {
+    border-color: #CFD807;
+    background-color: #1A1A1A;
+}
+
+.gb-section-title {
+    margin-right: 16px;
+    font-size: 28px;
+    letter-spacing: 1.5px;
+    color: #CFD807;
+    -unity-font-definition: url("../Art/UI/MainMenu/BarlowCondensed-ExtraBoldItalic.ttf");
+}
+
+.gb-level-badge {
+    width: 76px;
+    height: 82px;
+    margin-right: 20px;
+    padding: 0;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    flex-shrink: 0;
+    transition-property: scale;
+    transition-duration: 140ms;
+}
+
+.gb-level-badge:hover { scale: 1.06 1.06; }
+.gb-level-badge:active { scale: 0.95 0.95; }
+
+.gb-level-pill {
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 75px;
+    height: 65px;
+    border-radius: 20px;
+    border-width: 4px;
+    border-color: #505050;
+    background-color: #000000;
+}
+
+.gb-level-badge:hover .gb-level-pill { border-color: #CFD807; }
+
+.gb-level-prefix {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 2px;
+    height: 22px;
+    color: #FFFFFF;
+    font-size: 18px;
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("../Resources/UI/zh-cn.ttf");
+    -unity-text-outline-width: 2px;
+    -unity-text-outline-color: #000000;
+    text-shadow: 0px 3px 0px #000000;
+}
+
+.gb-level-value {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 21px;
+    bottom: 2px;
+    color: #FFFFFF;
+    font-size: 44px;
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("../Resources/UI/zh-cn.ttf");
+    -unity-text-outline-width: 2px;
+    -unity-text-outline-color: #000000;
+    text-shadow: 0px 3px 0px #000000;
+}
+
+.gb-top-header .gb-profile-pill {
+    width: 214px;
+    height: 65px;
+    margin-left: 0;
+    margin-right: 20px;
+    padding: 0 12px;
+    border-radius: 20px;
+    border-width: 4px;
+    border-color: #505050;
+    background-color: #000000;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    overflow: hidden;
+    transition-property: border-color, background-color, scale;
+    transition-duration: 140ms;
+}
+
+.gb-top-header .gb-profile-pill:hover {
+    border-color: #CFD807;
+    background-color: #141418;
+    scale: 1.03 1.03;
+}
+
+.gb-profile-name {
+    color: #FFFFFF;
+    font-size: 22px;
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -unity-font-definition: url("../Resources/UI/zh-cn.ttf");
+}
+
+.gb-currency-pill {
+    width: 230px;
+    height: 65px;
+    margin-right: 20px;
+    padding: 0 18px 0 6px;
+    flex-direction: row;
+    align-items: center;
+    border-radius: 20px;
+    border-width: 4px;
+    border-color: #505050;
+    background-color: #000000;
+    flex-shrink: 0;
+    transition-property: border-color, background-color, scale;
+    transition-duration: 140ms;
+}
+
+.gb-currency-pill:hover {
+    border-color: #CFD807;
+    background-color: #141418;
+    scale: 1.03 1.03;
+}
+
+.gb-currency-pill:active { scale: 0.97 0.97; }
+
+.gb-currency-icon {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.gb-diamond-icon {
+    background-image: url("../../Figma/Fighting-Allstar/images/img-1mr4a3a1i3otob13kgwqv1izsy1i-659693.png");
+}
+
+.gb-coin-icon {
+    background-image: url("../../Figma/Fighting-Allstar/images/img-1bvzp0g0copasn1qatpax06dhygf-1038588.png");
+}
+
+.gb-currency-value {
+    flex-grow: 1;
+    min-width: 0;
+    margin-left: 10px;
+    color: #FFFFFF;
+    font-size: 24px;
+    -unity-text-align: middle-right;
+    white-space: nowrap;
+    -unity-font-definition: url("../Resources/UI/zh-cn.ttf");
+}
+
+.gb-circle-btn {
+    width: 76px;
+    height: 76px;
+    margin-left: 25px;
+    padding: 0;
+    border-radius: 38px;
+    border-width: 5px;
+    border-color: #505050;
+    background-color: #000000;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition-property: border-color, background-color, scale;
+    transition-duration: 140ms;
+}
+
+.gb-circle-btn:hover {
+    border-color: #CFD807;
+    background-color: #1B1B1F;
+    scale: 1.09 1.09;
+}
+
+.gb-circle-btn:active { scale: 0.94 0.94; }
+
+.gb-circle-icon {
+    width: 56px;
+    height: 56px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.gb-backpack-icon {
+    width: 58px;
+    height: 54px;
+    background-image: url("../../Figma/Fighting-Allstar/images/img-0j9ut6n0giwbaq1vxax530i68el9-549143.png");
+}
+
+.gb-codex-icon {
+    width: 58px;
+    height: 58px;
+    background-image: url("../../Figma/Fighting-Allstar/images/img-1hcneh40fcw9ek02acwxt1ey7fh2-529559.png");
+}
+
+.gb-settings-icon {
+    width: 44px;
+    height: 44px;
+    background-image: url("../../Figma/Fighting-Allstar/images/img-da6b4b3a709511abc4c08a26b6a11153-1686.svg");
+    -unity-background-image-tint-color: #FFFFFF;
+}
+
+/* ── Main Light-Grey Rounded Card Shell (Figma backdrop 37:422) ────────────── */
+
+.gb-card-shell {
+    position: absolute;
+    left: 60px;
+    right: 52px;
+    top: 104px;
+    bottom: 28px;
+    padding: 4px;
+    border-radius: 100px;
+    border-width: 5px;
+    border-color: rgba(255, 255, 255, 0.58);
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.gb-card {
+    flex-grow: 1;
+    flex-direction: row;
+    min-width: 0;
+    min-height: 0;
+    background-color: #C8C8C8;
+    border-width: 14px;
+    border-color: #1E1E20;
+    border-radius: 92px;
+    padding: 28px 44px 28px 44px;
+    overflow: hidden;
+}
+
+/* ── Overlapping Top-Left Circular X Back Button (Figma back btn 37:427) ───── */
+
+.gb-close-btn {
+    position: absolute;
+    left: 52px;
+    top: 96px;
+    width: 104px;
+    height: 104px;
+    padding: 4px;
+    margin: 0;
+    border-radius: 52px;
+    border-width: 5px;
+    border-color: rgba(255, 255, 255, 0.62);
+    background-color: #1E1E20;
+    align-items: center;
+    justify-content: center;
+    transition-property: scale, border-color;
+    transition-duration: 140ms;
+    transition-timing-function: ease-out;
+}
+
+.gb-close-btn:hover {
+    scale: 1.07 1.07;
+    border-color: #CFD807;
+}
+
+.gb-close-btn:active { scale: 0.94 0.94; }
+
+.gb-close-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 46px;
+    border-width: 9px;
+    border-color: #1E1E20;
+    background-color: #35304C;
+    align-items: center;
+    justify-content: center;
+}
+
+.gb-close-btn:hover .gb-close-inner { background-color: #463F64; }
+
+.gb-close-glyph {
+    color: #FFFFFF;
+    font-size: 46px;
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("../Art/UI/CharacterInventory/Aloevera-ExtraBold.otf");
+    margin-top: 2px;
+}
+
+/* ── Left Banner Selector Rail (Figma 37:447 & 37:486) ─────────────────────── */
+
+.gb-banner-rail {
+    width: 252px;
+    min-width: 0;
+    flex-shrink: 0;
+    margin-right: 22px;
+    padding-top: 86px;
+    flex-direction: column;
+}
+
+.gb-rail-divider {
+    height: 2px;
+    flex-shrink: 0;
+    margin-bottom: 24px;
+    background-image: url("../Art/UI/CharacterInventory/divider_dashed.svg");
+    -unity-background-scale-mode: stretch-to-fill;
+    opacity: 0.68;
+}
+
+.gb-rail-box {
+    flex-grow: 1;
+    min-height: 0;
+    padding: 12px 10px;
+    background-color: #08121E;
+    border-width: 2px;
+    border-color: #1E1E20;
+    overflow: hidden;
+}
+
+.banner-list-scroll {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-height: 0;
+}
+
+.banner-list-grid {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.banner-card {
+    flex-shrink: 0;
+    min-height: 146px;
+    padding: 0;
+    margin-bottom: 12px;
+    background-color: #0D1B2D;
+    border-width: 3px;
+    border-color: #3C6080;
+    overflow: hidden;
+    transition-property: border-color, scale;
+    transition-duration: 140ms;
+}
+
+.banner-card-art {
+    width: 100%;
+    height: 106px;
+    flex-shrink: 0;
+}
+
+.banner-card-title {
+    font-size: 17px;
+    white-space: normal;
+    padding: 6px 10px;
+    color: #E6EFF7;
+    -unity-text-align: middle-left;
+    -unity-font-definition: url("../Art/UI/MainMenu/BarlowCondensed-SemiBoldItalic.ttf");
+}
+
+.banner-card.selected {
+    border-color: #D4DC20;
+    background-color: #14263C;
+}
+
+.banner-card:hover,
+.banner-card:focus {
+    border-color: #F4F87A;
+}
+
+.banner-list-empty {
+    color: #C7D6E3;
+    white-space: normal;
+    font-size: 17px;
+    padding: 12px;
+}
+
+/* ── Right Showcase & Pity Track (Figma image 59 37:483) ───────────────────── */
+
+.gb-content {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-width: 0;
+    min-height: 0;
+    flex-direction: column;
+}
+
+.gb-promotion {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-height: 0;
+    overflow: hidden;
+    background-color: #0B1421;
+    border-width: 3px;
+    border-color: #1E1E20;
+}
+
+.banner-artwork {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    -unity-background-scale-mode: scale-and-crop;
+}
+
+.banner-hero {
+    position: absolute;
+    right: 0;
+    width: 62%;
+    top: 0;
+    bottom: 0;
+}
+
+/* Pity Track — docked cleanly bottom-left over banner art */
+
+.pity-track {
+    position: absolute;
+    bottom: 14px;
+    left: 14px;
+    right: 14px;
+    max-width: 474px;
+    padding: 7px 3px 5px;
+    background-color: rgba(6, 16, 30, 0.56);
+    border-width: 1px;
+    border-color: rgba(187, 216, 235, 0.38);
+}
+
 .pity-row { flex-direction: row; }
 .pity-slot { flex-grow: 1; flex-basis: 0; min-width: 0; align-items: center; }
-.pity-rail { position: absolute; left: 7.15%; right: 7.15%; bottom: 13px; height: 4px; background-color: rgba(13, 30, 49, .88); }
+.pity-rail { position: absolute; left: 7.15%; right: 7.15%; bottom: 13px; height: 4px; background-color: rgba(13, 30, 49, 0.88); }
 .pity-fill { height: 100%; width: 0; background-color: rgb(250, 195, 88); }
 .pity-total { justify-content: flex-end; }
 .pity-heading { color: rgb(255, 218, 138); font-size: 16px; -unity-text-outline-width: 1px; -unity-text-outline-color: #080f1b; }
-.pity-value { color: white; font-size: 23px; margin-bottom: 1px; padding: 0 6px; background-color: rgba(8, 19, 33, .86); border-radius: 4px; }
-.pity-tile { width: 44px; height: 44px; padding: 0; align-items: center; justify-content: center; border-width: 1px; border-color: rgb(112, 188, 230); background-color: rgba(19, 53, 82, .85); }
-.screen-root .pity-tile:disabled { opacity: .92; }
-.pity-tile.ssr { border-color: rgb(239, 200, 126); background-color: rgba(68, 44, 35, .85); }
+.pity-value { color: white; font-size: 23px; margin-bottom: 1px; padding: 0 6px; background-color: rgba(8, 19, 33, 0.86); border-radius: 4px; }
+.pity-tile { width: 44px; height: 44px; padding: 0; align-items: center; justify-content: center; border-width: 1px; border-color: rgb(112, 188, 230); background-color: rgba(19, 53, 82, 0.85); }
+.screen-root .pity-tile:disabled { opacity: 0.92; }
+.pity-tile.ssr { border-color: rgb(239, 200, 126); background-color: rgba(68, 44, 35, 0.85); }
 .pity-icon { position: absolute; left: 1px; right: 1px; top: 1px; bottom: 1px; }
-.pity-amount { position: absolute; bottom: 0; right: 0; font-size: 12px; color: white; background-color: rgba(4, 11, 23, .88); padding: 0 2px; }
-.pity-mark { font-size: 15px; min-width: 30px; height: 19px; margin-top: 4px; -unity-text-align: middle-center; background-color: rgba(16, 35, 55, .9); color: rgb(226, 241, 250); border-radius: 3px; }
+.pity-amount { position: absolute; bottom: 0; right: 0; font-size: 12px; color: white; background-color: rgba(4, 11, 23, 0.88); padding: 0 2px; }
+.pity-mark { font-size: 15px; min-width: 30px; height: 19px; margin-top: 4px; -unity-text-align: middle-center; background-color: rgba(16, 35, 55, 0.9); color: rgb(226, 241, 250); border-radius: 3px; }
 .pity-status { display: none; position: absolute; left: -2px; right: -2px; top: 30%; height: 17px; -unity-text-align: middle-center; font-size: 12px; }
 .pity-slot.ready .pity-tile { border-color: rgb(255, 222, 121); border-width: 2px; }
 .pity-slot.ready .pity-status { display: flex; top: -4px; background-color: rgb(255, 211, 102); color: rgb(37, 26, 12); }
-.pity-slot.claimed .pity-status { display: flex; color: white; background-color: rgba(3, 12, 24, .88); }
-.pity-slot.claimed .pity-icon { opacity: .5; }
+.pity-slot.claimed .pity-status { display: flex; color: white; background-color: rgba(3, 12, 24, 0.88); }
+.pity-slot.claimed .pity-icon { opacity: 0.5; }
 .pity-slot.ready .pity-mark, .pity-slot.claimed .pity-mark { background-color: rgb(249, 199, 105); color: rgb(25, 28, 40); }
 .pity-tile:hover, .pity-tile:focus { border-color: white; scale: 1.05 1.05; }
-.pity-unowned { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: rgba(0, 0, 0, .65); }
+.pity-unowned { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: rgba(0, 0, 0, 0.65); }
+
+.gacha-notice {
+    position: absolute;
+    right: 16px;
+    top: 16px;
+    max-width: 520px;
+    padding: 10px 18px;
+    border-radius: 18px;
+    border-width: 3px;
+    border-color: #D4DC20;
+    background-color: rgba(14, 14, 18, 0.92);
+    color: #F7E89E;
+    font-size: 18px;
+    white-space: normal;
+    -unity-font-definition: url("../Resources/UI/zh-cn.ttf");
+}
+
+/* ── Bottom Action Row (Detail + 1x 160 + 10x 1600 — Figma 37:527, 521, 520) ── */
+
+.gb-toolbar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    margin-top: 18px;
+    min-height: 95px;
+}
+
+.gb-detail-btn {
+    width: 238px;
+    height: 69px;
+    margin: 0;
+    padding: 0 24px;
+    border-radius: 34px;
+    border-width: 3px;
+    border-color: #434343;
+    background-color: #C8C8C8;
+    align-items: center;
+    justify-content: center;
+    transition-property: background-color, border-color, scale;
+    transition-duration: 140ms;
+    transition-timing-function: ease-out;
+}
+
+.gb-detail-btn:hover {
+    background-color: #DEDEDE;
+    border-color: #1E1E20;
+    scale: 1.03 1.03;
+}
+
+.gb-detail-btn:active { scale: 0.97 0.97; }
+
+.gb-detail-label {
+    color: #2B2B2B;
+    font-size: 40px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("../Art/UI/MainMenu/BarlowCondensed-ExtraBoldItalic.ttf");
+}
+
+.gb-pull-actions {
+    flex-direction: row;
+    align-items: center;
+    margin-left: 16px;
+}
+
+.gb-pull-btn {
+    position: relative;
+    width: 394px;
+    height: 95px;
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    border-radius: 33px;
+    background-color: rgba(0, 0, 0, 0);
+    overflow: hidden;
+    transition-property: scale, translate;
+    transition-duration: 150ms;
+    transition-timing-function: ease-out;
+}
+
+.gb-ten-pull {
+    margin-left: 14px;
+}
+
+.gb-pull-btn:hover {
+    scale: 1.028 1.028;
+    translate: 0px -2px;
+}
+
+.gb-pull-btn:active {
+    scale: 0.975 0.975;
+    translate: 0px 1px;
+}
+
+.gb-pull-surface {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    border-radius: 33px;
+    overflow: hidden;
+}
+
+.gb-single-surface {
+    background-color: #C8C8C8;
+}
+
+.gb-single-pull:hover .gb-single-surface {
+    background-color: #DFDFDF;
+}
+
+.gb-ten-surface {
+    background-color: #D4DC20;
+}
+
+.gb-ten-pull:hover .gb-ten-surface {
+    background-color: #E3EC2C;
+}
+
+.gb-pull-border {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    border-radius: 33px;
+    border-width: 6px;
+    border-color: #434343;
+}
+
+.gb-pull-content {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    flex-direction: row;
+    align-items: center;
+    padding: 0 28px 0 18px;
+}
+
+.gb-pull-diamond {
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+    margin-right: 6px;
+    background-image: url("../../Figma/Fighting-Allstar/images/img-1mr4a3a1i3otob13kgwqv1izsy1i-659693.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.gb-pull-count {
+    color: #2B2B2B;
+    font-size: 62px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
+    -unity-font-definition: url("../Art/UI/MainMenu/BarlowCondensed-ExtraBoldItalic.ttf");
+}
+
+.gb-pull-spacer {
+    flex-grow: 1;
+    min-width: 12px;
+}
+
+.gb-pull-price {
+    color: #2B2B2B;
+    font-size: 62px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-right;
+    -unity-font-definition: url("../Art/UI/MainMenu/BarlowCondensed-ExtraBoldItalic.ttf");
+}
+
+/* ── Details & Pity Selector Modal + Toast ─────────────────────────────────── */
+
+.gb-details-scrim {
+    top: 100px;
+}
+
+.gb-details-dialog {
+    background-color: #16161A;
+    border-width: 4px;
+    border-color: #505050;
+    border-radius: 32px;
+}
+
+.gb-details-title {
+    color: #D4DC20;
+}
+
+.gb-details-close {
+    border-radius: 20px;
+    border-width: 3px;
+    border-color: #505050;
+    background-color: #1E1E20;
+}
+
+.gb-details-close:hover {
+    border-color: #D4DC20;
+    background-color: #2B2B30;
+}
+
+.gacha-details-panel > .unity-scroll-view__content-container > Label {
+    font-size: 22px;
+    white-space: normal;
+    color: #DDE4EC;
+    margin-bottom: 18px;
+}
+
+.gacha-details-panel .character-grid {
+    margin-bottom: 16px;
+}
+
+.gb-toast {
+    position: absolute;
+    right: 28px;
+    top: 118px;
+    padding: 12px 22px;
+    border-radius: 24px;
+    border-width: 3px;
+    border-color: #D4DC20;
+    background-color: rgba(12, 12, 16, 0.94);
+}
+
+.gb-toast-label {
+    color: #FFFFFF;
+    font-size: 20px;
+    -unity-font-definition: url("../Resources/UI/zh-cn.ttf");
+}
+
+.loading-message {
+    position: absolute;
+    left: 25%;
+    right: 25%;
+    top: 45%;
+    padding: 24px;
+    background-color: rgba(14, 16, 22, 0.94);
+    border-width: 3px;
+    border-color: #D4DC20;
+    border-radius: 18px;
+    font-size: 26px;
+    color: #FFFFFF;
+    -unity-text-align: middle-center;
+}
+
+/* ============================================================================
+   Responsive Layouts (Compact <= 1400w / 850h, Narrow <= 850w)
+   ============================================================================ */
+
+.compact-layout .gb-top-header { height: 84px; }
+.compact-layout .gb-header-display { height: 84px; padding-left: 16px; }
+.compact-layout .gb-header-navigator { padding-right: 16px; }
+.compact-layout .gb-level-badge { width: 64px; height: 66px; margin-right: 12px; }
+.compact-layout .gb-level-pill { width: 64px; height: 54px; top: 6px; border-radius: 18px; border-width: 3px; }
+.compact-layout .gb-level-prefix { font-size: 15px; }
+.compact-layout .gb-level-value { font-size: 36px; top: 14px; }
+.compact-layout .gb-top-header .gb-profile-pill { width: 156px; height: 54px; margin-right: 12px; border-width: 3px; }
+.compact-layout .gb-profile-name { font-size: 19px; }
+.compact-layout .gb-currency-pill { width: 184px; height: 54px; margin-right: 12px; border-width: 3px; }
+.compact-layout .gb-currency-icon { width: 44px; height: 44px; }
+.compact-layout .gb-currency-value { font-size: 19px; }
+.compact-layout .gb-circle-btn { width: 60px; height: 60px; margin-left: 14px; border-radius: 30px; border-width: 4px; }
+.compact-layout .gb-backpack-icon, .compact-layout .gb-codex-icon { width: 44px; height: 44px; }
+.compact-layout .gb-settings-icon { width: 34px; height: 34px; }
+
+.compact-layout .gb-card-shell {
+    left: 34px;
+    right: 28px;
+    top: 88px;
+    bottom: 20px;
+    border-radius: 66px;
+    border-width: 4px;
+}
+
+.compact-layout .gb-card {
+    border-radius: 60px;
+    border-width: 10px;
+    padding: 18px 26px 18px 26px;
+}
+
+.compact-layout .gb-close-btn {
+    left: 28px;
+    top: 82px;
+    width: 78px;
+    height: 78px;
+    border-radius: 39px;
+    border-width: 4px;
+}
+
+.compact-layout .gb-close-inner { border-width: 7px; }
+.compact-layout .gb-close-glyph { font-size: 34px; }
+
+.compact-layout .gb-banner-rail {
+    width: 190px;
+    margin-right: 16px;
+    padding-top: 66px;
+}
+
+.compact-layout .banner-card { min-height: 112px; }
+.compact-layout .banner-card-art { height: 78px; }
+
+.compact-layout .gb-toolbar { margin-top: 12px; min-height: 74px; }
+.compact-layout .gb-detail-btn { width: 170px; height: 54px; border-radius: 27px; }
+.compact-layout .gb-detail-label { font-size: 30px; }
+
+.compact-layout .gb-pull-btn { width: 290px; height: 72px; border-radius: 26px; }
+.compact-layout .gb-pull-surface, .compact-layout .gb-pull-border { border-radius: 26px; border-width: 5px; }
+.compact-layout .gb-pull-diamond { width: 44px; height: 44px; }
+.compact-layout .gb-pull-count, .compact-layout .gb-pull-price { font-size: 46px; }
+
+.narrow-layout .gb-top-header .gb-profile-pill { display: none; }
+.narrow-layout .gb-banner-rail { width: 140px; margin-right: 12px; }
+.narrow-layout .gb-toolbar { flex-wrap: wrap; }
+.narrow-layout .gb-pull-actions { width: 100%; margin: 10px 0 0; }
+.narrow-layout .gb-pull-btn { flex-grow: 1; flex-basis: 0; width: auto; min-width: 0; }
 .narrow-layout .pity-track { left: 6px; right: 6px; bottom: 8px; }
-.gacha-toolbar { flex-direction: row; align-items: center; justify-content: space-between; flex-shrink: 0; padding-top: 16px; }
-.gacha-details-button { min-height: 64px; padding: 10px 20px; }
-.gacha-pull-actions { flex-direction: row; margin-left: 12px; }
-.gacha-pull-button { min-height: 72px; min-width: 234px; padding: 12px 20px; flex-direction: row; align-items: center; justify-content: center; margin-left: 12px; }
-.gacha-pull-button Label { font-size: 30px; }
-.single-pull { background-color: rgb(235, 228, 209); border-color: rgb(255, 245, 217); color: rgb(12, 24, 39); }
-.single-pull Label { color: rgb(12, 24, 39); }
-.single-pull:hover { background-color: rgb(255, 243, 210); }
-.pull-diamond { width: 32px; height: 32px; margin-right: 12px; background-image: url("../Art/UI/Currency/Diamond.png"); -unity-background-scale-mode: scale-to-fit; }
-.gacha-notice { flex-shrink: 0; margin-top: 10px; padding: 8px 12px; background-color: rgba(8, 14, 26, 0.9); color: rgb(247, 213, 166); font-size: 17px; }
-.gacha-details-panel > .unity-scroll-view__content-container > Label { font-size: 22px; white-space: normal; color: rgb(187, 214, 233); margin-bottom: 18px; }
-.gacha-details-panel .character-grid { margin-bottom: 16px; }
-.compact-layout .gacha-layout { padding: 18px 20px; }
-.compact-layout .banner-navigation { width: 150px; margin-right: 16px; padding: 10px; }
-.compact-layout .banner-card-art { height: 68px; }
-.compact-layout .gacha-pull-button { min-width: 210px; min-height: 64px; padding: 10px 16px; }
-.compact-layout .gacha-pull-button Label { font-size: 26px; }
-.narrow-layout .gacha-layout { padding: 14px 12px; }
-.narrow-layout .banner-navigation { width: 112px; margin-right: 12px; padding: 6px; }
-.narrow-layout .banner-list-heading { font-size: 17px; }
-.narrow-layout .banner-card { min-height: 100px; }
-.narrow-layout .banner-card-art { height: 60px; }
-.narrow-layout .banner-card-title { font-size: 16px; padding: 5px; }
-.narrow-layout .gacha-toolbar { flex-wrap: wrap; padding-top: 10px; }
-.narrow-layout .gacha-details-button { min-height: 48px; font-size: 21px; }
-.narrow-layout .gacha-pull-actions { width: 100%; margin: 10px 0 0; }
-.narrow-layout .gacha-pull-button { flex-grow: 1; flex-basis: 0; min-width: 0; margin-left: 8px; padding: 10px 8px; }
-.narrow-layout .single-pull { margin-left: 0; }
-.narrow-layout .gacha-pull-button Label { font-size: 24px; white-space: normal; }
-.narrow-layout .pull-diamond { width: 26px; height: 26px; margin-right: 8px; }
-.loading-message { position: absolute; left: 25%; right: 25%; top: 45%; padding: 24px; background-color: rgb(14, 23, 45); font-size: 24px; -unity-text-align: middle-center; }

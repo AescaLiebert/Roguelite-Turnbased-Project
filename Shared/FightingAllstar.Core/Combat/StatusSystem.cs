@@ -343,7 +343,7 @@ namespace FightingAllstar.Core.Combat
             return expired;
         }
 
-        public List<StatusTick> CollectTicks(StatusTickTiming timing)
+        public List<StatusTick> CollectTicks(StatusTickTiming timing, long maximumAppliedOrder = long.MaxValue)
         {
             var ticks = new List<StatusTick>();
             if (Instances == null) return ticks;
@@ -353,7 +353,9 @@ namespace FightingAllstar.Core.Combat
                 StandardDotRules.Normalize(instance.Recipe);
                 if ((instance.Recipe.Behavior & StatusBehavior.DamageOverTime) == 0) continue;
                 var periodic = instance.Recipe.PeriodicDamage;
-                if (periodic == null || periodic.Timing != timing) continue;
+                if (periodic == null || periodic.Timing != timing ||
+                    (timing == StatusTickTiming.TargetTurnStart &&
+                        Math.Max(instance.AppliedOrder, instance.LastAppliedOrder) > maximumAppliedOrder)) continue;
                 var basis = periodic.Scaling switch
                 {
                     StatusSnapshotScaling.TriggeringHealthDamage => instance.Snapshot?.TriggeringHealthDamage ?? 0,
@@ -518,7 +520,7 @@ namespace FightingAllstar.Core.Combat
             long value = Math.Abs((long)recipe.RecoverDamageTakenBp) + Math.Abs((long)recipe.IgnoreCritResistanceBp) +
                 Math.Abs((long)recipe.IgnoreCritDefenseBp) + Math.Max(0, recipe.SurviveLethalCharges);
             value += Math.Abs((long)recipe.EndTurnPowerGaugeLoss) + Math.Abs((long)recipe.PowerGaugeGainBp) +
-                Math.Abs((long)recipe.PhysicalDamageReceivedBp) + Math.Abs((long)recipe.SourceOnlyDamageReductionBp);
+                Math.Abs((long)recipe.PhysicalDamageReceivedBp);
             if (recipe.DebuffImmunity) value++;
             if (recipe.AdditionalDamageImmunity) value++;
             if (recipe.DamageImmunity) value++;
@@ -579,6 +581,11 @@ namespace FightingAllstar.Core.Combat
         private static bool IsStunOrParalyze(StatusRecipeDefinition recipe)
         {
             if (recipe == null || recipe.StructuralEntityMarker) return false;
+            if (recipe.DebuffImmunity || recipe.CardDisableImmunityMask != CardCategoryMask.None ||
+                recipe.ImmuneStatusTags?.Count > 0 ||
+                recipe.Id?.IndexOf(".immune.", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                recipe.Id?.StartsWith("immune.", StringComparison.OrdinalIgnoreCase) == true)
+                return false;
             if (recipe.Tags?.Contains(CombatTags.Stun) == true ||
                 recipe.Tags?.Contains(CombatTags.Paralyze) == true) return true;
             return string.Equals(recipe.Id, "stun", StringComparison.OrdinalIgnoreCase) ||
@@ -720,7 +727,12 @@ namespace FightingAllstar.Core.Combat
                 _ => CardCategoryMask.None
             };
             if (!isUltimate && rank >= 2) requested |= CardCategoryMask.RankTwoOrThree;
-            if (includesCardEffect) requested |= CardCategoryMask.CardEffects;
+            if (includesCardEffect)
+            {
+                requested |= CardCategoryMask.CardEffects;
+                if (category != CardCategory.Stance && category != CardCategory.Recovery)
+                    requested |= CardCategoryMask.CardEffectsExceptStanceAndRecovery;
+            }
             foreach (var status in statuses)
             {
                 if (status?.Recipe == null || (status.Recipe.DisableMask & requested) == 0) continue;
@@ -842,7 +854,7 @@ namespace FightingAllstar.Core.Combat
             foreach (var stat in StatIds)
             {
                 var baseValue = baseStats.Get(stat);
-                long flat = 0, percentOfBase = 0, points = 0, multiplier = 10000;
+                long flat = 0, percentOfBase = 0, points = 0, postModifierFlat = 0, multiplier = 10000;
                 foreach (var status in statuses)
                 {
                     if (status?.Recipe?.Modifiers == null) continue;
@@ -862,6 +874,14 @@ namespace FightingAllstar.Core.Combat
                         }
                         var operation = modifier.ResolvedTarget == ModifierTarget.StatBundle
                             ? StatBundleRules.OperationFor(stat) : modifier.ResolvedOperation;
+                        if (fighter.StatReductionImmune &&
+                            (operation == ModifierOperation.Multiplier ? modifierAmount < 10000 : modifierAmount < 0))
+                            continue;
+                        if (modifier.ApplyAfterModifiers && operation == ModifierOperation.Flat)
+                        {
+                            postModifierFlat += (long)modifierAmount * stacks;
+                            continue;
+                        }
                         switch (operation)
                         {
                             case ModifierOperation.Flat: flat += (long)modifierAmount * stacks; break;
@@ -874,13 +894,13 @@ namespace FightingAllstar.Core.Combat
                         }
                     }
                 }
-                if (flat == 0 && percentOfBase == 0 && points == 0 && multiplier == 10000)
+                if (flat == 0 && percentOfBase == 0 && points == 0 && postModifierFlat == 0 && multiplier == 10000)
                 {
                     effective.Set(stat, Math.Max(0, baseValue));
                     continue;
                 }
                 var value = new BigInteger(baseValue) + flat + BigInteger.Divide(new BigInteger(baseValue) * percentOfBase, 10000);
-                value = BigInteger.Divide(value * multiplier, 10000) + points;
+                value = BigInteger.Divide(value * multiplier, 10000) + points + postModifierFlat;
                 effective.Set(stat, (int)BigInteger.Max(BigInteger.Zero, BigInteger.Min(int.MaxValue, value)));
             }
             ArtifactRules.ApplyConditionalStats(fighter, effective);
@@ -908,13 +928,15 @@ namespace FightingAllstar.Core.Combat
                 e.Definition.CapacityIsShield && BattleEntitySystem.IsAvailable(state, e)) == true);
 
         public static DamagePolicy BuildDamagePolicy(FighterState attacker, FighterState defender,
-            DamageFamily family, bool isUltimate = false, bool isSingleTarget = false, DotType dotType = DotType.None)
+            DamageFamily family, bool isUltimate = false, bool isSingleTarget = false, DotType dotType = DotType.None,
+            bool ignoreOnDamageTaken = false)
         {
             var policy = new DamagePolicy { Family = family, ShieldEfficiencyBp = GetShieldEfficiencyBp(defender),
                 BypassDefense = family == DamageFamily.True, BypassResistance = family == DamageFamily.True,
                 BypassGenericReduction = family == DamageFamily.True, BypassShield = family == DamageFamily.True,
                 BypassDamageCap = family == DamageFamily.Additional || family == DamageFamily.DamageOverTime,
-                BypassSurviveAtOne = family == DamageFamily.Destructive };
+                BypassSurviveAtOne = family == DamageFamily.Destructive,
+                CannotBlock = defender?.Statuses?.Instances?.Exists(s => s?.Recipe?.DisableBlock == true) == true };
             if (family == DamageFamily.Normal || family == DamageFamily.True)
             {
                 var affinity = AttributeRules.GetAffinity(attacker?.Definition?.AttributeId, defender?.Definition?.AttributeId);
@@ -923,7 +945,7 @@ namespace FightingAllstar.Core.Combat
             Accumulate(attacker, family, true, isUltimate, policy,
                 AttributeRules.GetAffinity(attacker?.Definition?.AttributeId, defender?.Definition?.AttributeId) == AttributeAffinity.Advantage,
                 isSingleTarget, dotType);
-            Accumulate(defender, family, false, isUltimate, policy);
+            Accumulate(defender, family, false, isUltimate, policy, ignoreOnDamageTaken: ignoreOnDamageTaken);
             var attackStats = GetEffectiveStats(attacker);
             var globalDamage = Math.Max(0, attackStats.DamageDealtBp);
             if (family == DamageFamily.Normal || family == DamageFamily.True || family == DamageFamily.Destructive)
@@ -940,7 +962,6 @@ namespace FightingAllstar.Core.Combat
             if (defender?.Statuses?.Instances != null) foreach (var status in defender.Statuses.Instances)
             {
                 policy.PhysicalReceivedIncreaseBp += status?.Recipe?.PhysicalDamageReceivedBp ?? 0;
-                if (status?.SourceFighterId == defender.Id) policy.FinalReductionBp += status.Recipe?.SourceOnlyDamageReductionBp ?? 0;
             }
             if (defender?.ElementStatuses?.ReactionStatuses != null)
                 foreach (var status in defender.ElementStatuses.ReactionStatuses)
@@ -957,6 +978,14 @@ namespace FightingAllstar.Core.Combat
             return policy;
         }
 
+        private static bool MatchesNormalTierFamily(DamageFamily modifierFamily, DamageFamily packetFamily, bool isIncoming)
+        {
+            if (modifierFamily == DamageFamily.Normal)
+                return packetFamily == DamageFamily.Normal || packetFamily == DamageFamily.True ||
+                    packetFamily == DamageFamily.Destructive || (isIncoming && packetFamily == DamageFamily.Spread);
+            return modifierFamily == packetFamily;
+        }
+
         // Reaction damage keeps its own reaction bonuses while still respecting defensive
         // modifiers authored specifically to reduce damage-over-time effects.
         private static void AccumulateReceivedFamily(FighterState fighter, DamageFamily family, DamagePolicy policy)
@@ -965,9 +994,17 @@ namespace FightingAllstar.Core.Combat
                 foreach (var contribution in fighter.PassiveContributions)
                 {
                     var modifier = contribution?.Modifier;
-                    if (modifier?.ResolvedTarget != ModifierTarget.FamilyDamageReceived || modifier.ResolvedFamily != family) continue;
-                    if (modifier.Amount >= 0) policy.FamilyReceivedIncreaseBp += modifier.Amount;
-                    else policy.FamilyReceivedDecreaseBp += -modifier.Amount;
+                    if (modifier == null || modifier.ResolvedFamily != family) continue;
+                    if (modifier.ResolvedTarget == ModifierTarget.DamageTaken)
+                    {
+                        if (modifier.Amount >= 0) policy.FamilyReceivedIncreaseBp += modifier.Amount;
+                        else policy.FamilyReceivedDecreaseBp += -modifier.Amount;
+                    }
+                    else if (modifier.ResolvedTarget == ModifierTarget.NormalDamageReduction)
+                    {
+                        if (modifier.Amount >= 0) policy.FamilyReceivedDecreaseBp += modifier.Amount;
+                        else policy.FamilyReceivedIncreaseBp += -modifier.Amount;
+                    }
                 }
             if (fighter?.Statuses?.Instances == null) return;
             foreach (var status in fighter.Statuses.Instances)
@@ -977,18 +1014,28 @@ namespace FightingAllstar.Core.Combat
                 var stacks = status.Recipe.Stacking == StatusStackingPolicy.AddStacks ? Math.Max(1, status.StackCount) : 1;
                 foreach (var modifier in modifiers)
                 {
-                    if (modifier?.ResolvedTarget != ModifierTarget.FamilyDamageReceived || modifier.ResolvedFamily != family) continue;
+                    if (modifier == null || modifier.ResolvedFamily != family) continue;
+                    if (modifier.ResolvedTarget != ModifierTarget.DamageTaken && modifier.ResolvedTarget != ModifierTarget.NormalDamageReduction) continue;
                     var amount = ResolveModifierAmount(modifier, status) * stacks;
-                    if (amount >= 0) policy.FamilyReceivedIncreaseBp += amount;
-                    else policy.FamilyReceivedDecreaseBp += -amount;
+                    if (modifier.ResolvedTarget == ModifierTarget.DamageTaken)
+                    {
+                        if (amount >= 0) policy.FamilyReceivedIncreaseBp += amount;
+                        else policy.FamilyReceivedDecreaseBp += -amount;
+                    }
+                    else
+                    {
+                        if (amount >= 0) policy.FamilyReceivedDecreaseBp += amount;
+                        else policy.FamilyReceivedIncreaseBp += -amount;
+                    }
                 }
             }
         }
 
         private static void Accumulate(FighterState fighter, DamageFamily family, bool dealt,
             bool isUltimate, DamagePolicy policy, bool attributeAdvantage = false, bool isSingleTarget = false,
-            DotType dotType = DotType.None)
+            DotType dotType = DotType.None, bool ignoreOnDamageTaken = false)
         {
+            var isNormalBranch = family == DamageFamily.Normal || family == DamageFamily.True || family == DamageFamily.Destructive;
             if (fighter?.PassiveContributions != null)
                 foreach (var contribution in fighter.PassiveContributions)
                 {
@@ -997,8 +1044,10 @@ namespace FightingAllstar.Core.Combat
                     var amount = modifier.Amount;
                     switch (modifier.ResolvedTarget)
                     {
-                        case ModifierTarget.AnyDamageDealt when dealt:
-                            if (amount >= 0) policy.OutgoingIncreaseBp += amount; else policy.OutgoingDecreaseBp += -amount;
+                        case ModifierTarget.DamageDealt when dealt && MatchesNormalTierFamily(modifier.ResolvedFamily, family, false):
+                            if (isNormalBranch)
+                            { if (amount >= 0) policy.OutgoingIncreaseBp += amount; else policy.OutgoingDecreaseBp += -amount; }
+                            else if (amount >= 0) policy.FamilyDealtIncreaseBp += amount; else policy.FamilyDealtDecreaseBp += -amount;
                             break;
                         case ModifierTarget.AttributeAdvantageDamageDealt when dealt && attributeAdvantage:
                             AddConditionalDamageDealt(policy, family, amount);
@@ -1009,26 +1058,28 @@ namespace FightingAllstar.Core.Combat
                         case ModifierTarget.UltimateDamageDealt when dealt && isUltimate:
                             if (amount >= 0) policy.OutgoingIncreaseBp += amount; else policy.OutgoingDecreaseBp += -amount;
                             break;
-                        case ModifierTarget.AnyDamageReceived when !dealt:
-                            if (amount >= 0) policy.IncomingIncreaseBp += amount; else policy.IncomingDecreaseBp += -amount;
-                            break;
                         case ModifierTarget.DotTypeDamageDealt when dealt && family == DamageFamily.DamageOverTime &&
                             dotType != DotType.None && modifier.ResolvedDotType == dotType:
-                        case ModifierTarget.FamilyDamageDealt when dealt && modifier.ResolvedFamily == family:
-                            if (family == DamageFamily.Normal || family == DamageFamily.True || family == DamageFamily.Destructive)
-                            { if (amount >= 0) policy.OutgoingIncreaseBp += amount; else policy.OutgoingDecreaseBp += -amount; }
-                            else if (amount >= 0) policy.FamilyDealtIncreaseBp += amount; else policy.FamilyDealtDecreaseBp += -amount;
+                            if (amount >= 0) policy.FamilyDealtIncreaseBp += amount; else policy.FamilyDealtDecreaseBp += -amount;
                             break;
-                        case ModifierTarget.FamilyDamageReceived when !dealt && modifier.ResolvedFamily == family:
-                            if (family == DamageFamily.Normal || family == DamageFamily.True || family == DamageFamily.Destructive)
+                        case ModifierTarget.DamageTaken when !dealt && MatchesNormalTierFamily(modifier.ResolvedFamily, family, true):
+                            if (isNormalBranch || family == DamageFamily.Spread)
                             { if (amount >= 0) policy.IncomingIncreaseBp += amount; else policy.IncomingDecreaseBp += -amount; }
                             else if (amount >= 0) policy.FamilyReceivedIncreaseBp += amount; else policy.FamilyReceivedDecreaseBp += -amount;
                             break;
+                        case ModifierTarget.NormalDamageReduction when !dealt && MatchesNormalTierFamily(modifier.ResolvedFamily, family, true):
+                            if (isNormalBranch || family == DamageFamily.Spread)
+                            { if (amount >= 0) policy.IncomingDecreaseBp += amount; else policy.IncomingIncreaseBp += -amount; }
+                            else if (amount >= 0) policy.FamilyReceivedDecreaseBp += amount; else policy.FamilyReceivedIncreaseBp += -amount;
+                            break;
+                        case ModifierTarget.FinalDamageDealt when dealt:
+                            if (amount >= 0) policy.FinalDealtIncreaseBp += amount; else policy.FinalDealtDecreaseBp += -amount;
+                            break;
+                        case ModifierTarget.FinalDamageTaken when !dealt:
+                            if (amount >= 0) policy.FinalTakenIncreaseBp += amount; else policy.FinalTakenDecreaseBp += -amount;
+                            break;
                         case ModifierTarget.FinalDamageReduction when !dealt:
                             policy.FinalReductionBp += amount;
-                            break;
-                        case ModifierTarget.FlatDamageReduction when !dealt:
-                            policy.DamageReductionBp += amount;
                             break;
                     }
                 }
@@ -1036,6 +1087,7 @@ namespace FightingAllstar.Core.Combat
             if (statuses == null) return;
             foreach (var status in statuses)
             {
+                if (ignoreOnDamageTaken && status?.Recipe?.BreakRule == StatusBreakRule.OnDamageTaken) continue;
                 var modifiers = status?.Recipe?.Modifiers;
                 if (modifiers == null) continue;
                 var stacks = status.Recipe.Stacking == StatusStackingPolicy.AddStacks ? Math.Max(1, status.StackCount) : 1;
@@ -1045,30 +1097,36 @@ namespace FightingAllstar.Core.Combat
                     var amount = ResolveModifierAmount(modifier, status) * stacks;
                     switch (modifier.ResolvedTarget)
                     {
-                        case ModifierTarget.AnyDamageDealt when dealt:
-                            if (amount >= 0) policy.OutgoingIncreaseBp += amount; else policy.OutgoingDecreaseBp += -amount; break;
+                        case ModifierTarget.DamageDealt when dealt && MatchesNormalTierFamily(modifier.ResolvedFamily, family, false):
+                            if (isNormalBranch)
+                            { if (amount >= 0) policy.OutgoingIncreaseBp += amount; else policy.OutgoingDecreaseBp += -amount; }
+                            else if (amount >= 0) policy.FamilyDealtIncreaseBp += amount; else policy.FamilyDealtDecreaseBp += -amount;
+                            break;
                         case ModifierTarget.AttributeAdvantageDamageDealt when dealt && attributeAdvantage:
                             AddConditionalDamageDealt(policy, family, amount); break;
                         case ModifierTarget.SingleTargetDamageDealt when dealt && isSingleTarget:
                             AddConditionalDamageDealt(policy, family, amount); break;
                         case ModifierTarget.UltimateDamageDealt when dealt && isUltimate:
                             if (amount >= 0) policy.OutgoingIncreaseBp += amount; else policy.OutgoingDecreaseBp += -amount; break;
-                        case ModifierTarget.AnyDamageReceived when !dealt:
-                            if (amount >= 0) policy.IncomingIncreaseBp += amount; else policy.IncomingDecreaseBp += -amount; break;
                         case ModifierTarget.DotTypeDamageDealt when dealt && family == DamageFamily.DamageOverTime &&
                             dotType != DotType.None && modifier.ResolvedDotType == dotType:
-                        case ModifierTarget.FamilyDamageDealt when dealt && modifier.ResolvedFamily == family:
-                            if (family == DamageFamily.Normal || family == DamageFamily.True || family == DamageFamily.Destructive)
-                            { if (amount >= 0) policy.OutgoingIncreaseBp += amount; else policy.OutgoingDecreaseBp += -amount; }
-                            else if (amount >= 0) policy.FamilyDealtIncreaseBp += amount; else policy.FamilyDealtDecreaseBp += -amount;
-                            break;
-                        case ModifierTarget.FamilyDamageReceived when !dealt && modifier.ResolvedFamily == family:
-                            if (family == DamageFamily.Normal || family == DamageFamily.True || family == DamageFamily.Destructive)
+                            if (amount >= 0) policy.FamilyDealtIncreaseBp += amount; else policy.FamilyDealtDecreaseBp += -amount; break;
+                        case ModifierTarget.DamageTaken when !dealt && MatchesNormalTierFamily(modifier.ResolvedFamily, family, true):
+                            if (isNormalBranch || family == DamageFamily.Spread)
                             { if (amount >= 0) policy.IncomingIncreaseBp += amount; else policy.IncomingDecreaseBp += -amount; }
                             else if (amount >= 0) policy.FamilyReceivedIncreaseBp += amount; else policy.FamilyReceivedDecreaseBp += -amount;
                             break;
-                        case ModifierTarget.FinalDamageReduction when !dealt: policy.FinalReductionBp += amount; break;
-                        case ModifierTarget.FlatDamageReduction when !dealt: policy.DamageReductionBp += amount; break;
+                        case ModifierTarget.NormalDamageReduction when !dealt && MatchesNormalTierFamily(modifier.ResolvedFamily, family, true):
+                            if (isNormalBranch || family == DamageFamily.Spread)
+                            { if (amount >= 0) policy.IncomingDecreaseBp += amount; else policy.IncomingIncreaseBp += -amount; }
+                            else if (amount >= 0) policy.FamilyReceivedDecreaseBp += amount; else policy.FamilyReceivedIncreaseBp += -amount;
+                            break;
+                        case ModifierTarget.FinalDamageDealt when dealt:
+                            if (amount >= 0) policy.FinalDealtIncreaseBp += amount; else policy.FinalDealtDecreaseBp += -amount; break;
+                        case ModifierTarget.FinalDamageTaken when !dealt:
+                            if (amount >= 0) policy.FinalTakenIncreaseBp += amount; else policy.FinalTakenDecreaseBp += -amount; break;
+                        case ModifierTarget.FinalDamageReduction when !dealt:
+                            policy.FinalReductionBp += amount; break;
                     }
                 }
             }
@@ -1085,12 +1143,12 @@ namespace FightingAllstar.Core.Combat
         public static int GetExplicitFamilyDamageDealtBp(FighterState fighter, DamageFamily family)
         {
             var stats = GetEffectiveStats(fighter);
-            if (family == DamageFamily.DamageOverTime) return stats.DamageOverTimeDealtBp;
-            var total = new BigInteger(family == DamageFamily.Additional ? stats.AdditionalDamageDealtBp : 0);
+            var total = new BigInteger(family == DamageFamily.DamageOverTime ? stats.DamageOverTimeDealtBp :
+                family == DamageFamily.Additional ? stats.AdditionalDamageDealtBp : 0);
             if (fighter?.PassiveContributions != null) foreach (var contribution in fighter.PassiveContributions)
             {
                 var modifier = contribution?.Modifier;
-                if (modifier?.ResolvedTarget == ModifierTarget.FamilyDamageDealt && modifier.ResolvedFamily == family)
+                if (modifier?.ResolvedTarget == ModifierTarget.DamageDealt && modifier.ResolvedFamily == family)
                     total += modifier.Amount;
             }
             if (fighter?.Statuses?.Instances != null) foreach (var status in fighter.Statuses.Instances)
@@ -1098,7 +1156,7 @@ namespace FightingAllstar.Core.Combat
                 if (status?.Recipe?.Modifiers == null) continue;
                 var stacks = status.Recipe.Stacking == StatusStackingPolicy.AddStacks ? Math.Max(1, status.StackCount) : 1;
                 foreach (var modifier in status.Recipe.Modifiers)
-                    if (modifier?.ResolvedTarget == ModifierTarget.FamilyDamageDealt && modifier.ResolvedFamily == family)
+                    if (modifier?.ResolvedTarget == ModifierTarget.DamageDealt && modifier.ResolvedFamily == family)
                         total += new BigInteger(ResolveModifierAmount(modifier, status)) * stacks;
             }
             return (int)BigInteger.Max(-int.MaxValue, BigInteger.Min(int.MaxValue, total));

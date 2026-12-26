@@ -15,10 +15,11 @@ MonoBehaviour:
   id: status.grey.increase.attack
   displayName: Increase ATK
   icon: {fileID: 21300000, guid: a4c158d2dcad5324698fe843d58c0112, type: 3}
-  actorVisualEffect: 0
+  actorVisualEffect: 2
   shieldVisualProfile: {fileID: 0}
   polarity: 2
   keywords:
   - Increase ATK
   - status.grey.increase.attack
   description: 
+  useRecipeDescription: 0

@@ -1,0 +1,128 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>FightingAllstar.Server.Application</name>
+    </assembly>
+    <members>
+        <member name="T:FightingAllstar.Server.Application.Battle.BattleCommandSnapshot">
+            <summary>Server-owned match record; subject membership is loaded from trusted persistence, never command JSON.</summary>
+        </member>
+        <member name="T:FightingAllstar.Server.Application.Battle.BattleCommitRequest">
+            <summary>Atomic write payload updating the private authoritative match and both players' redacted BattleViews.</summary>
+        </member>
+        <member name="T:FightingAllstar.Server.Application.Battle.BattleCommitOutcome">
+            <summary>Result of an atomic battle commit, returning the finalized (and if ranked PvP completed, settled) views.</summary>
+        </member>
+        <member name="T:FightingAllstar.Server.Application.Battle.BattleMatchCreationRecord">
+            <summary>Initial authoritative match + dual redacted recipient views created by PvP matchmaking or Friendly Rooms.</summary>
+        </member>
+        <member name="T:FightingAllstar.Server.Application.Battle.IBattleCommandRepository">
+            <summary>
+            Persistence adapter must read match and request receipt consistently and atomically compare the match version
+            while writing the new authoritative state, both per-recipient redacted views, and the idempotency receipt.
+            Receipt keys are scoped by match and authenticated subject.
+            </summary>
+        </member>
+        <member name="T:FightingAllstar.Server.Application.Battle.BattleCommandService">
+            <summary>Applies authenticated battle plans, turn timeouts, and surrenders through the shared Core and stores dual views atomically.</summary>
+        </member>
+        <member name="T:FightingAllstar.Server.Application.IServerClock">
+            <summary>Injectable UTC clock used to enforce verified identity expiry at the application boundary.</summary>
+        </member>
+        <member name="T:FightingAllstar.Server.Application.Meta.TeamMetaAggregationService">
+            <summary>
+            Server-authoritative Team META harvesting, AI win-rate ingestion, and bucket publishing service.
+            Enforces strict Phase/Sub-Phase isolation, verified identity, and per-player daily anti-spam deduplication.
+            </summary>
+        </member>
+        <member name="M:FightingAllstar.Server.Application.Meta.TeamMetaAggregationService.RecordAuthoritativeRunUsageAsync(FightingAllstar.Contracts.Security.VerifiedIdentity,FightingAllstar.Core.Run.DungeonProfile,System.String,System.Collections.Generic.IReadOnlyList{System.String},System.String,System.Int32,System.Threading.CancellationToken)">
+            <summary>
+            Called exclusively by trusted server RunService when a player commits a legal online dungeon run.
+            Deduplicates by (bucketKey, canonicalTeamKey, subjectHash, utcDay) so no player/bot can spam use rate.
+            </summary>
+        </member>
+        <member name="M:FightingAllstar.Server.Application.Meta.TeamMetaAggregationService.IngestAiEvaluationBatchAsync(FightingAllstar.Contracts.Meta.AiBucketEvaluationBatch,System.Threading.CancellationToken)">
+            <summary>Ingests a signed/trusted offline ML-Agents evaluation batch strictly for its declared bucket.</summary>
+        </member>
+        <member name="M:FightingAllstar.Server.Application.Meta.TeamMetaAggregationService.RebuildAndPublishBucketAsync(FightingAllstar.Core.Run.DungeonProfile,System.String,System.Nullable{System.TimeSpan},FightingAllstar.Core.Meta.TeamMetaRankingConfig,System.Threading.CancellationToken)">
+            <summary>
+            Rolls up rolling-window online player usage + latest AI evaluations for ONE isolated bucket
+            and atomically publishes the read-only TeamMetaSnapshot.
+            </summary>
+        </member>
+        <member name="M:FightingAllstar.Server.Application.Meta.TeamMetaAggregationService.GetPublishedTierlistAsync(System.String,System.String,System.Threading.CancellationToken)">
+            <summary>Authenticated read endpoint backing GET /v1/meta/tierlists/{bucketKey}.</summary>
+        </member>
+        <member name="T:FightingAllstar.Server.Application.Meta.TeamUsageEventRecord">
+            <summary>Server-only immutable record of one qualifying online player formation entry.</summary>
+        </member>
+        <member name="T:FightingAllstar.Server.Application.Meta.ITeamMetaRepository">
+            <summary>
+            Provider-neutral persistence seam for Team META Tierlists (Firestore Admin SDK adapter in Phase F).
+            All writes are server-only; clients only ever read published snapshots.
+            </summary>
+        </member>
+        <member name="T:FightingAllstar.Server.Application.Meta.InMemoryTeamMetaRepository">
+            <summary>Thread-safe in-memory implementation for headless tests and local development servers.</summary>
+        </member>
+        <member name="T:FightingAllstar.Server.Application.Multiplayer.CharacterCatalogDocument">
+            <summary>Serialized server-side content catalog exported from Unity authored CharacterObjects.</summary>
+        </member>
+        <member name="T:FightingAllstar.Server.Application.Multiplayer.ICharacterCatalogProvider">
+            <summary>Authoritative server catalog lookup for runtime-ready fighter definitions.</summary>
+        </member>
+        <member name="T:FightingAllstar.Server.Application.Multiplayer.InMemoryCharacterCatalogProvider">
+            <summary>In-memory/JSON-backed catalog returning deep clones so battle mutations never corrupt shared definitions.</summary>
+        </member>
+        <member name="T:FightingAllstar.Server.Application.Multiplayer.OwnedCharacterProfileRecord">
+            <summary>Server-owned fighter instance stored under profiles/{uid}.</summary>
+        </member>
+        <member name="T:FightingAllstar.Server.Application.Multiplayer.PlayerProfileRecord">
+            <summary>Server-owned account profile loaded from Firestore profiles/{uid} for real-inventory PvP.</summary>
+        </member>
+        <member name="T:FightingAllstar.Server.Application.Multiplayer.ValidatedFighterEntry">
+            <summary>Materialized, server-validated fighter entry ready for BattleEngine.Create.</summary>
+        </member>
+        <member name="T:FightingAllstar.Server.Application.Multiplayer.ValidatedTeamLoadout">
+            <summary>Materialized, server-validated 1-4 fighter team loadout with computed Combat Class.</summary>
+        </member>
+        <member name="T:FightingAllstar.Server.Application.Multiplayer.TeamLoadoutValidator">
+            <summary>Validates both real-inventory PvP teams and sandbox Friendly Match teams (strictly without Opening State).</summary>
+        </member>
+        <member name="M:FightingAllstar.Server.Application.Multiplayer.TeamLoadoutValidator.CreateAuthoritativeMatch(System.String,System.String,System.String,System.String,System.String,FightingAllstar.Server.Application.Multiplayer.ValidatedTeamLoadout,System.String,System.String,FightingAllstar.Server.Application.Multiplayer.ValidatedTeamLoadout,System.Int64,System.Int32,System.String,System.Nullable{System.UInt64},System.Nullable{System.UInt64})">
+            <summary>Creates a fresh authoritative PvP/Friendly BattleState with server entropy and dual redacted views.</summary>
+        </member>
+        <member name="T:FightingAllstar.Server.Application.Multiplayer.FriendlyRoomRecord">
+            <summary>Server-internal Friendly Match room state holding Live Mode member teams and validated loadouts.</summary>
+        </member>
+        <member name="T:FightingAllstar.Server.Application.Multiplayer.FriendlyRoomService">
+            <summary>
+            Server-authoritative Live Mode Friendly Match room service.
+            Both players configure custom sandbox teams (levels, constellations, artifacts) and see each other's team live,
+            with Battle Lab Opening State overrides completely excluded.
+            </summary>
+        </member>
+        <member name="T:FightingAllstar.Server.Application.Multiplayer.InMemoryMultiplayerStore">
+            <summary>
+            Thread-safe, atomic in-memory store for headless tests and local development servers.
+            Mirrors the exact transactional semantics of the Firestore production adapters, including dual BattleViews
+            and Friendly Room rematch reset on battle completion.
+            </summary>
+        </member>
+        <member name="T:FightingAllstar.Server.Application.Multiplayer.PlayerProfileService">
+            <summary>Authoritative server profile bootstrap, read, and real-inventory PvP formation management.</summary>
+        </member>
+        <member name="T:FightingAllstar.Server.Application.Multiplayer.PvpSettlementOutcome">
+            <summary>Atomic PvP settlement output written together with the final battle state and grant ledger.</summary>
+        </member>
+        <member name="T:FightingAllstar.Server.Application.Multiplayer.PvpEloRating">
+            <summary>Deterministic Elo rating calculator for server-authoritative ranked PvP matches.</summary>
+        </member>
+        <member name="T:FightingAllstar.Server.Application.Multiplayer.PvpQueuedTicketRecord">
+            <summary>Server-internal queued PvP ticket holding the validated real-inventory loadout for atomic pairing.</summary>
+        </member>
+        <member name="T:FightingAllstar.Server.Application.Multiplayer.PvpMatchmakingService">
+            <summary>Server-authoritative PvP matchmaking backed by each player's verified real inventory.</summary>
+        </member>
+    </members>
+</doc>

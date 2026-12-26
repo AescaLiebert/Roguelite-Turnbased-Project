@@ -89,6 +89,18 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 Button(box, "Remove policy", () => Edit("Remove native policy", () => c.Passive.Policies.Remove(nativePolicy), true));
             }
             if (_document.Policies.Any(p => p.Id == _passiveMechanic)) Button(parent, "Edit selected interception policy", () => ShowWorkspace("resources"));
+            if (mechanic.Id == "compatibility.support.explosion" && c.Passive.Support != null)
+            {
+                var support = c.Passive.Support;
+                var box = Node(parent, "TEAM DAMAGE BONUS"); box.name = "studio-passive-explosion";
+                Body(box, "Applies to Explosion damage, Overload damage, and damage dealt to Spread recipients.", "studio-subtle");
+                BasisPointPercentControl(box, "Damage bonus (%)", support.ExplosionMultiplierBp - 10000,
+                    bonus => support.ExplosionMultiplierBp = (int)Math.Min(int.MaxValue, 10000L + Math.Max(0, bonus)));
+                EnumControl(box, "Support availability", support.Presence, value => support.Presence = (PassivePresence)value, true);
+                Button(box, "Remove this damage bonus", () => Edit("Remove support bonus",
+                    () => StudioPassiveEditing.RemoveSupportClause(_document, mechanic.Id), true));
+                return;
+            }
             if (_passiveMechanic?.StartsWith("compatibility.support.", StringComparison.Ordinal) == true && c.Passive.Support != null)
             {
                 var box = Node(parent, "COMPATIBILITY SUPPORT · READ ONLY"); box.name = "studio-passive-support";
@@ -163,7 +175,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             Section(assets, "SOURCE & OWNERSHIP");
             Body(assets, _document.SourceCharacterId, "studio-code");
             Body(assets, _draft.IsDirectSession
-                ? "Unsaved edits stay in memory until you use Save character or Ctrl+S to commit this CharacterObject and its four referenced data SOs."
+                ? "Live SO mode: edits apply immediately to this CharacterObject and its four data SOs (even during Play Mode). Use Ctrl+S or Unity Save Project to write to disk."
                 : "Compatibility draft: edits remain separate until native publication.", "studio-subtle");
             Button(assets, "Create new character", () => ShowWorkspace("bundle"));
             Button(assets, "Test in Battle Lab", () => ShowWorkspace("lab"));

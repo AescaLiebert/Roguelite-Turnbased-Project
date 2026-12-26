@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace FightingAllstar.Core.Content
 {
-    public enum CombatPolicyKind { IncomingDamageCap, GaugeLossGuard, BeforeDefeat }
+    public enum CombatPolicyKind { IncomingDamageCap, GaugeLossGuard, BeforeDefeat, StatReductionImmunity }
 
     /// <summary>Declarative interception owned by a passive. Caps limit HP-directed loss per committed contact.</summary>
     [Serializable]
@@ -13,11 +13,14 @@ namespace FightingAllstar.Core.Content
         public int Priority;
         public CombatPolicyKind Kind;
         public PassiveGate Gate = new PassiveGate();
+        public PassiveTargetFilter Targets;
         public List<EffectConditionDefinition> Conditions = new List<EffectConditionDefinition>();
         public int MaximumHealthDamageBp = 4900;
         public string ResourceKey;
         public int ResourceCost;
         public int HealMaxHealthBp = 5000;
+        public StatId HealScalingStat = StatId.Defense;
+        public int HealStatCoefficientBp;
         public bool CleanseDebuffs;
         public bool Bypassable = true;
 
@@ -25,6 +28,7 @@ namespace FightingAllstar.Core.Content
         {
             var copy = (CombatPolicyDefinition)MemberwiseClone();
             copy.Gate = Gate?.Clone();
+            copy.Targets = Targets?.Clone();
             copy.Conditions = Conditions?.ConvertAll(c => c?.Clone()) ?? new List<EffectConditionDefinition>();
             return copy;
         }
@@ -37,13 +41,12 @@ namespace FightingAllstar.Core.Content
         public string Id;
         public bool ExplicitTrueDamage;
         public bool GuaranteedCritical;
+        public bool CannotBlock;
         public int TrueDamageBonusBp = 2000;
         public bool BypassDefense;
         public bool BypassResistance;
         public bool BypassGenericReduction;
         public bool BypassFinalReduction;
-        // Serialized name retained: bypasses normal percentage damage reduction.
-        public bool BypassFlatReduction;
         public bool BypassShield;
         public bool BypassConstruct;
         public bool BypassDamageCap;

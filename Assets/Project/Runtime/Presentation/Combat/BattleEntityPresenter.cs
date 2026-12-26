@@ -90,7 +90,7 @@ namespace FightingAllstar.Presentation.Combat
             var view = Ensure(fact.Entity, display);
             if (view == null || view.removing) yield break;
             var token = Push(view, null, view.profile?.spawn, BattleEntityVisualState.Appearing, .8f);
-            Cue(view, view.profile?.spawnSound);
+            Cue(view, sfx => sfx.spawn);
             yield return Wait(view, token, view.profile != null ? view.profile.revealTime : .28f);
             if (!token.cancelled) Emit(view, false);
             yield return Wait(view, token, token.duration);
@@ -105,9 +105,12 @@ namespace FightingAllstar.Presentation.Combat
             // Layers choose the visible pose; every action retains an independent completion clock.
             var token = Push(view, fact.RootActionId, view.profile?.attack, BattleEntityVisualState.Acting, 1.25f);
             if (!string.IsNullOrEmpty(fact.RootActionId)) _actions[fact.RootActionId] = token;
-            Cue(view, view.profile?.attackSound);
+            IReadOnlyList<string> explicitTargets = fact.TargetIds?.Count > 0 ? fact.TargetIds :
+                (!string.IsNullOrEmpty(fact.TargetId) ? new[] { fact.TargetId } : null);
+            view.timeline?.OnAction(ResolveActionTarget(view, explicitTargets), view.presentationTime);
+            Cue(view, sfx => sfx.attack);
             yield return Wait(view, token, view.profile != null ? view.profile.emitTime : .48f);
-            if (!token.cancelled) Emit(view, true);
+            if (!token.cancelled) Emit(view, true, explicitTargets);
         }
 
         public IEnumerator EndAction(BattleEvent fact)
@@ -135,7 +138,7 @@ namespace FightingAllstar.Presentation.Combat
             var hit = view.root.transform.position + Vector3.up * 1.2f;
             if (!string.IsNullOrEmpty(fact.TargetId) && _stage.TryFighterPosition(fact.TargetId, out var target)) hit = target + Vector3.up * 1.2f;
             view.timeline?.OnAbsorb(hit, view.presentationTime);
-            Cue(view, view.profile?.absorbSound);
+            Cue(view, sfx => sfx.absorb);
             view.effectTime = .42f;
             RefreshVisual(view);
             yield break;
@@ -152,7 +155,7 @@ namespace FightingAllstar.Presentation.Combat
             var token = Push(view, null, breaking ? view.profile?.capacityBreak : view.profile?.despawn,
                 breaking ? BattleEntityVisualState.Breaking : BattleEntityVisualState.Despawning, breaking ? .85f : .65f,
                 interruptedEntry, removalVisibility);
-            Cue(view, breaking ? view.profile?.breakSound : view.profile?.despawnSound);
+            Cue(view, breaking ? (System.Func<EntitySfxSet, SfxEntry>)(sfx => sfx.capacityBreak) : sfx => sfx.despawn);
             if (breaking) Emit(view, false);
             yield return Wait(view, token, token.duration);
             // Skip/rebuild can reuse the authoritative ID while this cancelled coroutine
@@ -365,22 +368,47 @@ namespace FightingAllstar.Presentation.Combat
             view.bolt.startWidth = .055f;view.bolt.endWidth = .015f;view.bolt.positionCount = 7;view.bolt.enabled = false;
             view.bolt.startColor = view.profile != null ? view.profile.effectColor : Color.white;view.bolt.endColor = Color.white;
         }
-        private void Emit(EntityView view, bool attack)
+        private Vector3 ResolveActionTarget(EntityView view, IReadOnlyList<string> explicitTargetIds)
+        {
+            var start = view.emit != null ? view.emit.position : view.root.transform.position;
+            var end = start + view.root.transform.forward * 4f;
+            if (_display == null) return end;
+            var total = Vector3.zero;
+            var count = 0;
+            if (explicitTargetIds != null && explicitTargetIds.Count > 0)
+            {
+                foreach (var targetId in explicitTargetIds)
+                    if (_stage.TryFighterPosition(targetId, out var p)) { total += p + Vector3.up; count++; }
+            }
+            if (count == 0)
+            {
+                var targets = _display.OtherTeam(view.entity.Side).LivingActive();
+                foreach (var target in targets)
+                    if (_stage.TryFighterPosition(target.Id, out var p)) { total += p + Vector3.up; count++; }
+            }
+            return count > 0 ? total / count : end;
+        }
+
+        private void Emit(EntityView view, bool attack, IReadOnlyList<string> explicitTargetIds = null)
         {
             if (view.timeline != null && !view.timeline.UsesPresenterEffects) return;
-            var start = view.emit.position;var end = start + view.root.transform.forward * 4;
-            if (attack && _display != null)
-            {
-                var targets = _display.OtherTeam(view.entity.Side).LivingActive();var total = Vector3.zero;var count = 0;
-                foreach (var target in targets) if (_stage.TryFighterPosition(target.Id, out var p)) { total += p+Vector3.up;count++; }
-                if (count > 0) end = total/count;
-            }
+            var start = view.emit.position;
+            var end = attack ? ResolveActionTarget(view, explicitTargetIds) : start + view.root.transform.forward * 4f;
             view.particles.transform.rotation = Quaternion.LookRotation((end-start).normalized, Vector3.up);
             view.particles.Emit(attack ? 26 : 16);view.effectTime = .28f;
             for (var i = 0; i < 7; i++)
                 view.bolt.SetPosition(i, Vector3.Lerp(start,end,i/6f) + view.root.transform.right * (i==0||i==6 ? 0 : (i%2==0 ? .18f : -.18f)));
         }
-        private static void Cue(EntityView view, AudioClip clip) { if (clip != null) view.audio.PlayOneShot(clip); }
+        private static void Cue(EntityView view, System.Func<EntitySfxSet, SfxEntry> selector)
+        {
+            if (view?.audio == null || view.profile == null) return;
+            var library = SFXLibrary.Load();
+            if (library != null && library.TryGetEntitySfx(view.profile.definitionId, out var set))
+            {
+                library.ApplyChannel(view.audio, AudioChannel.SFX);
+                selector(set).PlayOneShot(view.audio);
+            }
+        }
         public void CancelAndSync(BattleState state)
         {
             foreach (var id in new List<string>(_views.Keys)) Release(id);

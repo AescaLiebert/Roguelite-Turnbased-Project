@@ -117,6 +117,7 @@
 .hub-reference-dialog .hub-tooltip-title { color: rgb(246, 231, 205); }
 .hub-reference-dialog .hub-tooltip-description { border-top-color: rgb(143, 125, 96); padding: 16px 0; -unity-text-align: middle-center; }
 .hub-reference-dialog .hub-tooltip-keywords { color: rgb(100, 210, 229); }
+.hub-reference-dialog .hub-tooltip-keywords.hub-passive-keywords { color: #808080; -unity-font-style: italic; font-size: 17px; }
 .compact-layout .hub-reference-dialog .hub-detail-heading { padding: 10px 16px; }
 .compact-layout .hub-reference-dialog .hub-detail-title { font-size: 24px; }
 .compact-layout .hub-reference-preview { padding: 12px 16px; }
@@ -125,4 +126,5 @@
 .compact-layout .hub-reference-copy { padding: 12px 18px; }
 .compact-layout .hub-reference-dialog .hub-tooltip-description { font-size: 19px; }
 .compact-layout .hub-reference-dialog .hub-tooltip-keywords { font-size: 16px; }
+.compact-layout .hub-reference-dialog .hub-tooltip-keywords.hub-passive-keywords { font-size: 14px; }
 

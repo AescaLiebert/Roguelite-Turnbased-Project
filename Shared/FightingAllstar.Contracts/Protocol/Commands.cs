@@ -20,6 +20,18 @@ namespace FightingAllstar.Contracts.Protocol
     }
 
     [Serializable]
+    public sealed class ClaimTurnTimeout
+    {
+        public string Reason;
+    }
+
+    [Serializable]
+    public sealed class SurrenderBattle
+    {
+        public string Reason;
+    }
+
+    [Serializable]
     public sealed class PlannedActionDto
     {
         public bool IsMove;

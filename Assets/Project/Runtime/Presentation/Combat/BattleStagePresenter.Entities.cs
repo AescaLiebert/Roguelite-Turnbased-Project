@@ -11,6 +11,7 @@ namespace FightingAllstar.Presentation.Combat
         private struct TeamFrontFrame
         {
             public Pose pose;
+            public Vector3 rowCenter;
             public float usableWidth;
         }
         private readonly Dictionary<TeamSide,TeamFrontFrame> _entityTeamFronts = new Dictionary<TeamSide,TeamFrontFrame>();
@@ -74,7 +75,7 @@ namespace FightingAllstar.Presentation.Combat
                 var center=centers[side];center+=right*((lo+hi)*.5f-Vector3.Dot(center,right));
                 var position=custom!=null?custom.transform.position:center+direction*1.35f;
                 var half=custom!=null?custom.slotHalfWidth:.9f;var margin=custom!=null?custom.edgeMargin:.4f;
-                _entityTeamFronts[side]=new TeamFrontFrame{pose=new Pose(position,Quaternion.LookRotation(direction,Vector3.up)),usableWidth=hi-lo+2*(half+margin)};
+                _entityTeamFronts[side]=new TeamFrontFrame{pose=new Pose(position,Quaternion.LookRotation(direction,Vector3.up)),rowCenter=center,usableWidth=hi-lo+2*(half+margin)};
             }
         }
 

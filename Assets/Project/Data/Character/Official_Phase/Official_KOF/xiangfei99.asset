@@ -1,0 +1,80 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee29a43cb258c704eb29ebc05fba9245, type: 3}
+  m_Name: xiangfei99
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterObject
+  definitionId: fighter.official.xiangfei99
+  runtimeReady: 1
+  familyId: family.xiangfei
+  seriesId: series.kof99
+  role: 
+  mainPhase: 3
+  subPhase: 2
+  traitIds:
+  - trait.women
+  - trait.kof
+  - trait.women-fighter-team
+  - trait.fatal-fury
+  passiveSourceDescription: "\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E17\u0E35\u0E21\u0E15\u0E34\u0E14\u0E1A\u0E25\u0E4A\u0E2D\u0E01\u0E08\u0E30\u0E25\u0E14\u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48\u0E44\u0E14\u0E49\u0E23\u0E31\u0E1A\u0E19\u0E31\u0E49\u0E19 50%"
+  passiveSourceType: 2
+  passiveRestriction: 1
+  passiveDefinition: {fileID: 11400000, guid: 2bdbebe5a309d3b71a7050ba01f13300, type: 2}
+  studioSchema: 1
+  studioMetadataJson: "{\"CategoryId\":3109,\"MainPhase\":3,\"SubPhase\":2,\"SchemaVersion\":1,\"RuntimeReady\":true,\"Id\":\"fighter.official.xiangfei99\",\"SourceId\":\"notion:aa88dab269b241aaa125c500e647f60f\",\"SourceRecord\":0,\"DisplayName\":\"Xiangfei 99\",\"FamilyId\":\"family.xiangfei\",\"Role\":\"\",\"SeriesId\":\"series.kof99\",\"AttributeId\":\"attribute.red\",\"RarityId\":\"rarity.ssr\",\"TraitIds\":[\"trait.women\",\"trait.kof\",\"trait.women-fighter-team\",\"trait.fatal-fury\"],\"BaseStats\":{\"Attack\":430,\"Defense\":325,\"MaxHealth\":6100,\"CombatClass\":3710,\"HasDerivedCombatClass\":false,\"CombatClassReferenceValue\":0,\"CombatClassFlatBonus\":0,\"ConstellationCombatClassBonus\":0,\"CombatClassReferenceScore\":0,\"CombatClassGrowthScore\":0,\"PierceBp\":1500,\"ResistanceBp\":4000,\"RegenerationBp\":1000,\"CritChanceBp\":4000,\"CritDamageBp\":16500,\"CritResistanceBp\":2700,\"CritDefenseBp\":3000,\"RecoveryBp\":17000,\"BlockChanceBp\":3000,\"BlockPowerBp\":500,\"LifeStealBp\":300,\"EvadeBp\":0,\"PerceptionBp\":10000,\"ControlBp\":10000,\"AvoidanceBp\":10000,\"ReflectDamageBp\":0,\"DamageOverTimeDealtBp\":0,\"DamageDealtBp\":0,\"AdditionalDamageDealtBp\":0,\"ShieldEfficiencyBp\":0,\"ElementalModifiers\":[]},\"StatGrowth\":{\"AttackBp\":2135,\"DefenseBp\":2135,\"HealthBp\":2135,\"CombatClassBp\":0},\"ArtifactLoadout\":[],\"Skills\":[],\"PassiveId\":\"fighter.official.xiangfei99.passive\",\"PassiveSource\":{\"SourceType\":\"Off-Field\",\"Description\":\"\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E17\u0E35\u0E21\u0E15\u0E34\u0E14\u0E1A\u0E25\u0E4A\u0E2D\u0E01\u0E08\u0E30\u0E25\u0E14\u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48\u0E44\u0E14\u0E49\u0E23\u0E31\u0E1A\u0E19\u0E31\u0E49\u0E19 50%\",\"Restriction\":\"All\",\"Provenance\":\"Notion:7DS-Clone-Database\",\"Wording\":null},\"Passive\":null,\"HolyRelicSource\":{\"Description\":\"[Holy Relic : \u0E15\u0E19\u0E40\u0E2D\u0E07\u0E44\u0E21\u0E48\u0E2A\u0E32\u0E21\u0E32\u0E23\u0E16\u0E16\u0E39\u0E01\u0E2B\u0E49\u0E32\u0E21\u0E43\u0E0A\u0E49\u0E01\u0E32\u0E23\u0E4C\u0E14\u0E15\u0E31\u0E49\u0E07\u0E17\u0E48\u0E32\u0E44\u0E14\u0E49]\",\"EnabledInPrototype\":false,\"Provenance\":\"Notion:7DS-Clone-Database\"},\"ReviewNotes\":[],\"SourceTraits\":[],\"SourceStats\":[],\"UltimateTiers\":[],\"HasUltimateCardSettings\":true,\"UltimateCategory\":0,\"UltimateTargetScope\":3,\"UltimateDamageAnimation\":{\"HitCount\":5,\"Range\":0,\"Reaction\":3,\"ReactionTiming\":0,\"ResolvedHitCount\":5},\"StatsProvenance\":0}"
+  studioBundleHash: studio-bundle-v1:60ebf6b2cd831e1dcce67a78783f646b3bcb829674f821e2e271541d1d1e6126
+  studioAuthoringJson: "{\"SchemaVersion\":5,\"Id\":\"studio.native.6acdd54d233a0624755e1c1c3b5d41cf\",\"Name\":\"Xiangfei 99\",\"SourceCharacterId\":\"fighter.official.xiangfei99\",\"LegacyCharacter\":null,\"AuthoredCharacter\":null,\"OwnsOpeningGauge\":false,\"ReplacedNativeReactionIds\":[\"team-block-damage-reduction\"],\"NativeReactionOrder\":[\"team-block-damage-reduction\"],\"CompatibilityReasons\":{},\"Parameters\":[],\"Rules\":[{\"Id\":\"team-block-damage-reduction\",\"Name\":\"team-block-damage-reduction\",\"Enabled\":true,\"Trigger\":16,\"Gate\":{\"MinimumTier\":0,\"MaximumTier\":5,\"Modes\":3,\"Presence\":0,\"AllowDefeatedOwner\":false},\"ConditionRootId\":\"team-block-damage-reduction.eligibility\",\"Target\":4,\"AmountParameterId\":null,\"ActionRootId\":\"team-block-damage-reduction.commands\",\"ElseActionRootId\":null,\"RuntimeVersion\":1,\"Imported\":true,\"StatusId\":null,\"Settings\":{\"ExecutionVersion\":1,\"Phase\":1,\"Priority\":0,\"EventResourceKey\":null,\"EventStatusRecipeId\":null,\"FilterRemovalReason\":false,\"RemovalReason\":0,\"Id\":\"team-block-damage-reduction\",\"Gate\":{\"MinimumTier\":0,\"MaximumTier\":5,\"Modes\":3,\"Presence\":1,\"AllowDefeatedOwner\":false},\"Trigger\":16,\"DamageTiming\":0,\"OwnTeamTurnOnly\":false,\"ActorRelation\":0,\"TargetRelation\":2,\"CardOriginOnly\":false,\"ExcludeUltimate\":false,\"RequireGaugeLoss\":false,\"RequireCritical\":false,\"RequireBlocked\":true,\"AllowReactionOrigin\":false,\"FilterDamageFamily\":false,\"FilterDamageOrigin\":false,\"DamageOrigin\":0,\"RequiredDamageElement\":0,\"RequiredReactionElement\":0,\"RequiredReaction\":0,\"RequiredSkillSlot\":0,\"RequiredEntityDefinitionId\":null,\"DamageFamily\":0,\"FilterCategory\":false,\"Category\":0,\"MinimumRank\":0,\"LimitScope\":0,\"MaximumActivations\":1,\"CooldownOwnerTurns\":0,\"Conditions\":[],\"Commands\":[{\"Kind\":2,\"CounterKey\":null,\"CounterCap\":2147483647,\"ValueSource\":0,\"ValueBinding\":null,\"EffectBinding\":0,\"Amount\":1,\"ScalingStat\":0,\"ScalingCoefficientBp\":10000,\"Effect\":{\"TargetQuery\":null,\"Id\":\"xiangfei-reduce-blocked\",\"Order\":0,\"Window\":0,\"Kind\":10,\"Target\":6,\"Conditions\":[],\"Damage\":null,\"Status\":null,\"StatTransfer\":null,\"RemovePolarity\":0,\"RemoveRecipeId\":null,\"RemoveTag\":null,\"RemoveAll\":true,\"Magnitude\":5000,\"StatusDurationOverride\":0,\"Value\":null,\"Summon\":null,\"Field\":null},\"SkillId\":null,\"VariantId\":null,\"VariantUnlocked\":false}],\"ElseCommands\":[],\"Actions\":[]}}],\"Conditions\":[{\"Id\":\"team-block-damage-reduction.eligibility\",\"Logic\":0,\"Kind\":0,\"Subject\":0,\"Threshold\":0,\"ThresholdParameterId\":null,\"StringValue\":null,\"RecipeId\":null,\"Tag\":null,\"RosterFilter\":{\"Relation\":2,\"IncludeOwner\":true,\"IncludeReserve\":true,\"AttributeId\":null,\"TraitId\":null,\"SeriesId\":null,\"FamilyId\":null},\"InitialRoster\":false,\"Negate\":false,\"Children\":[]}],\"Actions\":[{\"Id\":\"team-block-damage-reduction.commands\",\"Name\":null,\"Kind\":0,\"ConditionRootId\":null,\"Children\":[\"team-block-damage-reduction.commands.command\"],\"ElseChildren\":[],\"ModuleId\":null,\"Command\":{\"Kind\":2,\"CounterKey\":null,\"CounterCap\":2147483647,\"ValueSource\":0,\"ValueBinding\":null,\"EffectBinding\":0,\"Amount\":1,\"ScalingStat\":0,\"ScalingCoefficientBp\":10000,\"Effect\":{\"TargetQuery\":null,\"Id\":null,\"Order\":0,\"Window\":0,\"Kind\":5,\"Target\":0,\"Conditions\":[],\"Damage\":null,\"Status\":null,\"StatTransfer\":null,\"RemovePolarity\":0,\"RemoveRecipeId\":null,\"RemoveTag\":null,\"RemoveAll\":true,\"Magnitude\":1,\"StatusDurationOverride\":0,\"Value\":null,\"Summon\":null,\"Field\":null},\"SkillId\":null,\"VariantId\":null,\"VariantUnlocked\":false},\"AmountParameterId\":null,\"CoefficientParameterId\":null,\"MultiplierParameterId\":null,\"Target\":0,\"MaximumTargets\":16,\"Query\":null,\"ResourceKey\":null,\"Amount\":1,\"ResourceCap\":2147483647,\"StatusRecipeId\":null,\"StatusOwnerOnly\":true,\"RequireFullAmount\":true,\"RemovalReason\":5,\"ResultBinding\":null},{\"Id\":\"team-block-damage-reduction.commands.command\",\"Name\":null,\"Kind\":3,\"ConditionRootId\":null,\"Children\":[],\"ElseChildren\":[],\"ModuleId\":null,\"Command\":{\"Kind\":2,\"CounterKey\":null,\"CounterCap\":2147483647,\"ValueSource\":0,\"ValueBinding\":null,\"EffectBinding\":0,\"Amount\":1,\"ScalingStat\":0,\"ScalingCoefficientBp\":10000,\"Effect\":{\"TargetQuery\":null,\"Id\":\"xiangfei-reduce-blocked\",\"Order\":0,\"Window\":0,\"Kind\":10,\"Target\":6,\"Conditions\":[],\"Damage\":null,\"Status\":null,\"StatTransfer\":null,\"RemovePolarity\":0,\"RemoveRecipeId\":null,\"RemoveTag\":null,\"RemoveAll\":true,\"Magnitude\":5000,\"StatusDurationOverride\":0,\"Value\":null,\"Summon\":null,\"Field\":null},\"SkillId\":null,\"VariantId\":null,\"VariantUnlocked\":false},\"AmountParameterId\":null,\"CoefficientParameterId\":null,\"MultiplierParameterId\":null,\"Target\":0,\"MaximumTargets\":16,\"Query\":null,\"ResourceKey\":null,\"Amount\":1,\"ResourceCap\":2147483647,\"StatusRecipeId\":null,\"StatusOwnerOnly\":true,\"RequireFullAmount\":true,\"RemovalReason\":5,\"ResultBinding\":null}],\"Modules\":[],\"Resources\":[],\"Statuses\":[],\"Policies\":[],\"AbilityVariants\":[],\"AbilityOverrides\":[],\"Description\":{\"SchemaVersion\":1,\"Id\":\"description.default\",\"OwnerId\":\"studio.native.6acdd54d233a0624755e1c1c3b5d41cf\",\"DefaultLocale\":\"en\",\"Locales\":[{\"Locale\":\"en\",\"ReviewState\":\"Draft\",\"ReviewedTextHash\":\"\",\"ReviewedGameplayHash\":\"\",\"Blocks\":[{\"Id\":\"paragraph.main\",\"Kind\":0,\"StyleId\":\"\",\"Source\":\"\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E17\u0E35\u0E21\u0E15\u0E34\u0E14\u0E1A\u0E25\u0E4A\u0E2D\u0E01\u0E08\u0E30\u0E25\u0E14\u0E14\u0E32\u0E40\u0E21\u0E08\u0E17\u0E35\u0E48\u0E44\u0E14\u0E49\u0E23\u0E31\u0E1A\u0E19\u0E31\u0E49\u0E19 50%\",\"MechanicIds\":[],\"HasFallback\":true,\"Branches\":[],\"DetachedSnippetOrigins\":[]}]}],\"Bindings\":[]},\"Presentation\":{\"Id\":\"presentation.default\",\"ActorAssetGuid\":null,\"ActionClipGuid\":null,\"ReactionClipGuid\":null,\"DurationMilliseconds\":1000}}"
+  studioLibraryJson: "{\"SchemaVersion\":1,\"Terms\":[{\"Id\":\"keyword.power-gauge\",\"Revision\":1,\"Category\":\"Resource\",\"GameplayDefinitionId\":\"\",\"StyleId\":\"style.keyword\",\"Names\":[{\"Locale\":\"en\",\"Text\":\"Power Gauge\"},{\"Locale\":\"th\",\"Text\":\"\u0E40\u0E01\u0E08\u0E1E\u0E25\u0E31\u0E07\"}],\"Definitions\":[{\"Locale\":\"en\",\"Text\":\"Resource used to activate an ultimate.\"},{\"Locale\":\"th\",\"Text\":\"\u0E17\u0E23\u0E31\u0E1E\u0E22\u0E32\u0E01\u0E23\u0E17\u0E35\u0E48\u0E43\u0E0A\u0E49\u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E2D\u0E2D\u0E01\u0E17\u0E48\u0E32\u0E44\u0E21\u0E49\u0E15\u0E32\u0E22\"}],\"Aliases\":[],\"Deprecated\":false,\"Tooltip\":null}],\"Styles\":[{\"Id\":\"style.keyword\",\"Revision\":1,\"Name\":\"Keyword\",\"Color\":\"#70D6FF\",\"Bold\":true,\"Italic\":false},{\"Id\":\"style.value\",\"Revision\":1,\"Name\":\"Bound value\",\"Color\":\"#FFD580\",\"Bold\":true,\"Italic\":false}],\"Snippets\":[{\"Id\":\"snippet.opening-gauge\",\"Name\":\"\",\"Category\":\"Wording\",\"UsageNotes\":\"\",\"Revision\":1,\"Inputs\":[{\"Id\":\"amount\",\"Kind\":0},{\"Id\":\"resource\",\"Kind\":1}],\"Templates\":[{\"Locale\":\"en\",\"Text\":\"At battle start, active allies gain {{value:$amount|integer}} {{term:$resource}}.\"},{\"Locale\":\"th\",\"Text\":\"\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E40\u0E23\u0E34\u0E48\u0E21\u0E15\u0E48\u0E2D\u0E2A\u0E39\u0E49 \u0E40\u0E1E\u0E34\u0E48\u0E21{{term:$resource}} {{value:$amount|integer}} \u0E08\u0E38\u0E14\u0E43\u0E2B\u0E49\u0E1E\u0E31\u0E19\u0E18\u0E21\u0E34\u0E15\u0E23\u0E17\u0E35\u0E48\u0E2D\u0E22\u0E39\u0E48\u0E43\u0E19\u0E2A\u0E19\u0E32\u0E21\u0E41\u0E25\u0E30\u0E22\u0E31\u0E07\u0E21\u0E35\u0E0A\u0E35\u0E27\u0E34\u0E15\"}]}]}"
+  id: 3109
+  fighterName: Xiangfei 99
+  fighterPic: {fileID: 21300000, guid: 01b6c5d1afe7c2f48bea27bb3e09415b, type: 3}
+  fighterIcon: {fileID: 21300000, guid: 3de01867e96f2f349b82a4bfe63d0641, type: 3}
+  fighterFull: {fileID: 21300000, guid: 01b6c5d1afe7c2f48bea27bb3e09415b, type: 3}
+  fighterPassive: {fileID: 0}
+  fighterCard1: {fileID: 0}
+  fighterCard2: {fileID: 0}
+  fighterUltimate: {fileID: 0}
+  fighter3DPrefab: {fileID: 413966902510188558, guid: e90363883aa40f44caa193cce3ffdb5b, type: 3}
+  fighter3DMesh: {fileID: 0}
+  fighter3DMaterial: {fileID: 2100000, guid: 0350f10f80b0fbf488aca865bd098f48, type: 2}
+  fighterModelYawOffset: 0
+  Skill1: {fileID: 11400000, guid: d5c670bd431f2c5399889b32c9ad4a6a, type: 2}
+  Skill2: {fileID: 11400000, guid: 29abe1506135029dbf8ea4f6fcdc893d, type: 2}
+  Ultimate: {fileID: 11400000, guid: ef04194e6c5a5ce1f4aa7d1d04d9de0f, type: 2}
+  FighterAttribute: 0
+  FighterRarity: 2
+  fighterLevel: 1
+  fighterAwakening: 0
+  fighterUltimateLevel: 1
+  LevelGrowth:
+    AttackBp: 2135
+    DefenseBp: 2135
+    HealthBp: 2135
+  Classpower: 3710
+  attack: 430
+  defense: 325
+  health: 6100
+  SecondaryStats:
+    PierceRate: 15
+    Resistance: 40
+    Regenerate: 10
+    CritChance: 40
+    CritDmg: 165
+    CritResistance: 27
+    CritDefense: 30
+    RecoveryRate: 170
+    BlockChance: 30
+    BlockPower: 5
+    LifeSteal: 3
+    AvoidanceRate: 100
+    EvadeRate: 0
+    ControlRate: 100
+    PerceptionRate: 100

@@ -27,9 +27,8 @@ namespace FightingAllstar.Core.Combat
             if (family == DamageFamily.Spread)
             {
                 // Copied settled damage: no second offense/crit/defense/element formula.
-                Multiply(ref numerator, ref denominator, Math.Max(0, 10000L - policy.IncomingDecreaseBp), 10000);
-                Multiply(ref numerator, ref denominator, Math.Max(0, 10000L - policy.DamageReductionBp), 10000);
-                Multiply(ref numerator, ref denominator, Math.Max(0, 10000L - policy.FinalReductionBp), 10000);
+                if (!policy.BypassGenericReduction)
+                    Multiply(ref numerator, ref denominator, Math.Max(0, 10000L - policy.IncomingDecreaseBp), 10000);
             }
             else if (normalFormula)
             {
@@ -87,21 +86,47 @@ namespace FightingAllstar.Core.Combat
                     conditionalOutgoing + trueBonus);
                 var finalOffenseNumerator = totalOffenseNumerator * outgoingBp;
 
-                // In-contact with target defense: Target Defense stat subtracted once from finalized attacker's attack
+                // In-contact with target defense: ATK-anchored ratio mitigation ATK / (ATK + DEF)
+                // so low-ATK hits never clamp to zero, while high Card%/Crit/Outgoing multipliers
+                // do not erode the defender's DEF mitigation curve.
                 var scale20 = new BigInteger(10_000_000_000_000_000L) * 10000;
-                var defenseNumerator = new BigInteger(defense) * scale20;
-                numerator = BigInteger.Max(BigInteger.Zero, finalOffenseNumerator - defenseNumerator);
-                denominator = scale20;
-                if (legacyTrue || explicitTrue && policy.BypassGenericReduction)
+                if (finalOffenseNumerator <= 0)
+                {
+                    numerator = BigInteger.Zero;
+                    denominator = BigInteger.One;
+                }
+                else if (defense <= 0)
+                {
+                    numerator = finalOffenseNumerator;
+                    denominator = scale20;
+                }
+                else
+                {
+                    var defenseAnchor = attacker.Attack > 0 ? (long)attacker.Attack : baseAmount;
+                    if (defenseAnchor <= 0)
+                    {
+                        numerator = BigInteger.Zero;
+                        denominator = BigInteger.One;
+                    }
+                    else
+                    {
+                        numerator = finalOffenseNumerator * defenseAnchor;
+                        denominator = scale20 * (defenseAnchor + defense);
+                    }
+                }
+                // Excess Resistance (above attacker Pierce) mitigates damage via 10000 / (10000 + excessResBp),
+                // so high Resistance remains meaningful even against Charge (DEF=0) and is countered by Shatter (RES=0).
+                var excessResistanceBp = Math.Max(0L, resistanceBp - pierceBp);
+                if (excessResistanceBp > 0 && numerator > 0)
+                    Multiply(ref numerator, ref denominator, 10000L, 10000L + excessResistanceBp);
+                if (legacyTrue || policy.BypassGenericReduction)
                     Multiply(ref numerator, ref denominator, Math.Max(0, 10000L + policy.IncomingIncreaseBp + (policy.Element == ElementId.None ? policy.PhysicalReceivedIncreaseBp : 0)), 10000);
-                else if (!policy.BypassGenericReduction)
+                else
                     Multiply(ref numerator, ref denominator,
                         Math.Max(0, 10000L + policy.IncomingIncreaseBp - policy.IncomingDecreaseBp +
                             (policy.Element == ElementId.None ? policy.PhysicalReceivedIncreaseBp : 0)), 10000);
 
                 Multiply(ref numerator, ref denominator, Math.Max(0, packet.VarianceBp), 10000);
-                if (!legacyTrue && profile?.BypassFlatReduction != true)
-                    Multiply(ref numerator, ref denominator, Math.Max(0L, 10000L - Math.Max(0, policy.DamageReductionBp)), 10000);
                 numerator = BigInteger.Max(BigInteger.Zero, numerator);
             }
             else
@@ -113,10 +138,10 @@ namespace FightingAllstar.Core.Combat
                     Multiply(ref numerator, ref denominator, Math.Max(0, packet.CoefficientBp), 10000);
                 Multiply(ref numerator, ref denominator,
                     Math.Max(0, 10000L + policy.FamilyDealtIncreaseBp - policy.FamilyDealtDecreaseBp), 10000);
-                Multiply(ref numerator, ref denominator,
-                    Math.Max(0, 10000L + policy.FamilyReceivedIncreaseBp - policy.FamilyReceivedDecreaseBp), 10000);
-                Multiply(ref numerator, ref denominator,
-                    Math.Max(0, 10000 - policy.FamilySpecificReductionBp), 10000);
+                var familyReceivedNet = policy.BypassGenericReduction
+                    ? 10000L + policy.FamilyReceivedIncreaseBp
+                    : 10000L + policy.FamilyReceivedIncreaseBp - policy.FamilyReceivedDecreaseBp;
+                Multiply(ref numerator, ref denominator, Math.Max(0, familyReceivedNet), 10000);
             }
 
             if (!normalFormula && family != DamageFamily.Spread && policy.Element == ElementId.None)
@@ -128,10 +153,14 @@ namespace FightingAllstar.Core.Combat
             Multiply(ref numerator, ref denominator, Math.Max(0, policy.ElementResistanceFactorBp), 10000);
             Multiply(ref numerator, ref denominator, Math.Max(0, policy.AmplificationBp), 10000);
             Multiply(ref numerator, ref denominator, Math.Max(0, policy.ExplosionFactorBp), 10000);
-            // Actual final reduction is the last formula multiplier, before rounding/capping.
-            // Preserve family/profile eligibility, including the legacy True-damage bypass.
-            if (normalFormula && !legacyTrue && profile?.BypassFinalReduction != true)
-                Multiply(ref numerator, ref denominator, Math.Max(0L, 10000L - Math.Max(0, policy.FinalReductionBp)), 10000);
+            // Final tier gate: applies to all damage families as the last formula stage before rounding and DamageCap.
+            Multiply(ref numerator, ref denominator,
+                Math.Max(0L, 10000L + policy.FinalDealtIncreaseBp - policy.FinalDealtDecreaseBp), 10000);
+            var bypassFinal = legacyTrue || profile?.BypassFinalReduction == true;
+            var finalTakenNet = bypassFinal
+                ? 10000L + policy.FinalTakenIncreaseBp
+                : 10000L + policy.FinalTakenIncreaseBp - policy.FinalTakenDecreaseBp - Math.Max(0, policy.FinalReductionBp);
+            Multiply(ref numerator, ref denominator, Math.Max(0L, finalTakenNet), 10000);
             var unbounded = numerator <= 0 ? BigInteger.Zero : BigInteger.Divide(numerator, denominator);
             var familyIgnoresCap = family == DamageFamily.Additional || family == DamageFamily.DamageOverTime;
             var capped = !policy.BypassDamageCap && !familyIgnoresCap && unbounded >= Math.Max(0, policy.DamageCap);

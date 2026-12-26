@@ -82,8 +82,9 @@ internal static partial class BattlePlaybackChecks
             "Waltz recursively retaliated.");
         var c5 = PlayAuthored(GenshinFixture("kaeya", 5), 1, ultimate: true);
         Check(c5.Player.LivingActive().All(f => f.Statuses.Instances.Any(s => s.RecipeId == "status.buff.glacial-waltz")), "C5 Waltz did not protect all active allies.");
-        Check(StatusSystem.BuildDamagePolicy(c5.Opponent.Fighters[0], c5.Player.Fighters[1], DamageFamily.Normal).FinalReductionBp == 0,
-            "Kaeya's personal damage reduction leaked to allies.");
+        Check(StatusSystem.BuildDamagePolicy(c5.Opponent.Fighters[0], c5.Player.Fighters[0], DamageFamily.Normal).IncomingDecreaseBp == 3000 &&
+            StatusSystem.BuildDamagePolicy(c5.Opponent.Fighters[0], c5.Player.Fighters[1], DamageFamily.Normal).IncomingDecreaseBp == 0,
+            "Kaeya's personal damage reduction applies only to Kaeya and does not leak to allies.");
 
         var lisa = GenshinFixture("lisa");
         var enemy0 = lisa.Opponent.Fighters[0];

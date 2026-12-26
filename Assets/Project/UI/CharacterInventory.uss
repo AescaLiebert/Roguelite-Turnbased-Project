@@ -1,177 +1,510 @@
 @import url("project://database/Assets/Project/Resources/UI/ScreenShell.uss?fileID=7433441132597879392&guid=6d1566d098bce684493804ab080e2ee6&type=3#ScreenShell");
 
+/* ============================================================================
+   Character Inventory — Figma Character Frame (17:265)
+   ============================================================================ */
+
 .inventory-page {
+    position: relative;
+    flex-grow: 1;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    background-color: #141417;
+}
+
+.ci-fill {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+}
+
+.ci-bg-layer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-color: #141417;
+    overflow: hidden;
+}
+
+/* ── Outer Light-Grey Card Shell (Figma backdrop 36:113) ───────────────────── */
+
+.ci-card-shell {
+    position: absolute;
+    left: 60px;
+    right: 52px;
+    top: 104px;
+    bottom: 28px;
+    padding: 4px;
+    border-radius: 100px;
+    border-width: 5px;
+    border-color: rgba(255, 255, 255, 0.58);
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.ci-card {
     flex-grow: 1;
     min-width: 0;
     min-height: 0;
-    padding: 28px 40px;
-    background-color: rgb(8, 18, 30);
-    -unity-font-definition: url("../Art/UI/MainMenu/BarlowCondensed-SemiBoldItalic.ttf");
+    background-color: #C8C8C8;
+    border-width: 14px;
+    border-color: #1E1E20;
+    border-radius: 92px;
+    padding: 26px 44px 24px 44px;
+    overflow: hidden;
 }
 
-.inventory-heading {
+/* ── Top-Left Overlapping Circular X Back Button (Figma back btn 36:103) ───── */
+
+.ci-close-btn {
+    position: absolute;
+    left: 52px;
+    top: 96px;
+    width: 104px;
+    height: 104px;
+    padding: 4px;
+    margin: 0;
+    border-radius: 52px;
+    border-width: 5px;
+    border-color: rgba(255, 255, 255, 0.62);
+    background-color: #1E1E20;
+    align-items: center;
+    justify-content: center;
+    transition-property: scale, border-color;
+    transition-duration: 140ms;
+    transition-timing-function: ease-out;
+}
+
+.ci-close-btn:hover {
+    scale: 1.07 1.07;
+    border-color: #CFD807;
+}
+
+.ci-close-btn:active {
+    scale: 0.94 0.94;
+}
+
+.ci-close-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 46px;
+    border-width: 9px;
+    border-color: #1E1E20;
+    background-color: #35304C;
+    align-items: center;
+    justify-content: center;
+}
+
+.ci-close-btn:hover .ci-close-inner {
+    background-color: #463F64;
+}
+
+.ci-close-glyph {
+    color: #FFFFFF;
+    font-size: 46px;
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("../Art/UI/CharacterInventory/Aloevera-ExtraBold.otf");
+    margin-top: 2px;
+}
+
+/* ── Header Toolbar (CHARACTER Title + Filters + Sort) ─────────────────────── */
+
+.ci-toolbar {
     flex-direction: row;
     align-items: center;
     flex-shrink: 0;
-    margin-bottom: 18px;
+    padding-left: 66px;
+    padding-right: 12px;
+    min-height: 68px;
 }
 
-.inventory-title {
+.ci-title {
+    color: rgba(30, 30, 32, 0.78);
+    font-size: 62px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    -unity-font-definition: url("../Art/UI/MainMenu/GenshinImpactDripFont.ttf");
+    text-shadow: 0px -3px 4px rgba(0, 0, 0, 0.22);
+}
+
+.ci-toolbar-spacer {
     flex-grow: 1;
-    min-width: 0;
-    font-size: 54px;
-    white-space: normal;
+    min-width: 16px;
 }
 
-
-
-.inventory-filters {
+.ci-filters {
     flex-direction: row;
-    flex-wrap: wrap;
-    align-items: flex-end;
+    align-items: center;
     flex-shrink: 0;
 }
 
-.inventory-filters .unity-base-field {
-    flex-grow: 1;
-    flex-basis: 0;
-    min-width: 150px;
-    flex-direction: column;
-    margin-right: 14px;
-    margin-bottom: 10px;
+/* ── Dark Pill Dropdowns (Rarity, Attribute, Season) ───────────────────────── */
+
+.ci-dropdown {
+    margin: 0 18px 0 0;
+    padding: 0;
+    height: 50px;
+    flex-shrink: 0;
 }
 
-.inventory-filters .inventory-search {
-    flex-grow: 2;
-    min-width: 200px;
+.ci-dropdown-rarity {
+    width: 254px;
 }
 
-.inventory-filters .unity-base-field__label {
-    min-width: 0;
-    margin-bottom: 4px;
-    color: rgb(157, 198, 228);
-    font-size: 18px;
+.ci-dropdown-attribute {
+    width: 244px;
 }
 
-.inventory-filters .unity-base-field__input {
-    min-height: 42px;
-    border-radius: 0;
-    border-width: 1px;
-    border-color: rgb(89, 128, 158);
-    background-color: rgb(19, 38, 55);
-    color: rgb(241, 236, 223);
+.ci-dropdown-season {
+    width: 204px;
+}
+
+.ci-dropdown .unity-base-field__label {
+    display: none;
+}
+
+.ci-dropdown .unity-base-popup-field__input {
+    height: 50px;
+    min-height: 50px;
+    margin: 0;
+    padding: 0 16px 0 20px;
+    border-radius: 25px;
+    border-width: 5px;
+    border-color: #464646;
+    background-color: #1E1E20;
+    align-items: center;
+    transition-property: border-color, background-color, scale;
+    transition-duration: 140ms;
+    transition-timing-function: ease-out;
+}
+
+.ci-dropdown:hover .unity-base-popup-field__input {
+    border-color: #CFD807;
+    background-color: #27272B;
+}
+
+.ci-dropdown.filter-active .unity-base-popup-field__input {
+    border-color: #CFD807;
+}
+
+.ci-dropdown .unity-base-popup-field__text {
+    color: #FFFFFF;
     font-size: 20px;
+    -unity-text-align: middle-left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -unity-font-definition: url("../Resources/UI/zh-cn.ttf");
+    margin: 0;
+    padding: 0;
 }
 
-#inventory-reset {
-    min-height: 42px;
-    margin-bottom: 10px;
+.ci-dropdown .unity-base-popup-field__arrow {
+    width: 20px;
+    height: 14px;
+    margin-left: 8px;
+    background-image: url("../Art/UI/CharacterInventory/icon_dropdown_arrow.svg");
+    -unity-background-scale-mode: scale-to-fit;
+    -unity-background-image-tint-color: #FFFFFF;
+    rotate: 180deg;
 }
 
-.inventory-count {
+/* ── Circular Sort Button (Figma sort btn 36:100) ──────────────────────────── */
+
+.ci-sort-btn {
+    width: 50px;
+    height: 50px;
+    margin: 0;
+    padding: 0;
+    border-radius: 25px;
+    border-width: 5px;
+    border-color: #505050;
+    background-color: #1E1E20;
+    align-items: center;
+    justify-content: center;
     flex-shrink: 0;
-    margin: 4px 0 16px;
-    color: rgb(155, 194, 222);
+    transition-property: border-color, background-color, scale;
+    transition-duration: 140ms;
+    transition-timing-function: ease-out;
 }
 
-.inventory-content {
+.ci-sort-btn:hover {
+    border-color: #CFD807;
+    background-color: #29292E;
+    scale: 1.08 1.08;
+}
+
+.ci-sort-btn:active {
+    scale: 0.94 0.94;
+}
+
+.ci-sort-btn.sort-active {
+    border-color: #CFD807;
+}
+
+.ci-sort-icon {
+    width: 22px;
+    height: 28px;
+    background-image: url("../Art/UI/CharacterInventory/icon_sort_arrows.svg");
+    -unity-background-scale-mode: scale-to-fit;
+    -unity-background-image-tint-color: #E2E2E2;
+    transition-property: rotate;
+    transition-duration: 160ms;
+}
+
+.ci-sort-icon.ascending {
+    rotate: 180deg;
+}
+
+/* ── Dashed Divider (Figma divider 36:36) ──────────────────────────────────── */
+
+.ci-divider {
+    height: 2px;
+    flex-shrink: 0;
+    margin: 14px 12px 18px 12px;
+    background-image: url("../Art/UI/CharacterInventory/divider_dashed.svg");
+    -unity-background-scale-mode: stretch-to-fill;
+    opacity: 0.72;
+}
+
+/* ── Character Grid Container (CharacterGrid stays the same) ───────────────── */
+
+.ci-content {
     flex-direction: row;
     flex-grow: 1;
     flex-basis: 0;
     min-width: 0;
     min-height: 0;
+    padding: 0 56px;
 }
 
-.inventory-collection {
-    flex-grow: 1;
-    flex-basis: 0;
-    min-width: 0;
-    min-height: 0;
-    padding: 14px;
-    margin-right: 0;
-}
-
-.inventory-scroll {
+.ci-scroll {
     flex-grow: 1;
     flex-basis: 0;
     min-height: 0;
 }
 
-.inventory-grid {
+.ci-grid {
     justify-content: flex-start;
+    padding-bottom: 18px;
 }
 
 .inventory-grid .character-grid-card {
-    width: 140px;
-    height: 140px;
-    min-height: 140px;
-    padding: 5px;
-    margin: 5px;
+    width: 174px;
+    height: 174px;
+    min-height: 174px;
+    padding: 4px;
+    margin: 9px;
+    align-items: center;
+    justify-content: center;
+    border-width: 2px;
+    border-color: rgba(0, 0, 0, 0);
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.inventory-grid .character-grid-card > .character-icon {
+    width: 100%;
+    height: 100%;
+}
+
+.inventory-grid .character-grid-card:hover {
+    border-color: #CFD807;
+    scale: 1.03 1.03;
 }
 
 .inventory-grid #slot-label {
-    font-size: 12px;
+    font-size: 13px;
     white-space: normal;
     -unity-text-align: middle-center;
 }
 
-.inventory-grid .character-grid-card.selected {
-    border-color: rgb(255, 226, 164);
-    background-color: rgb(34, 52, 67);
+.inventory-grid .grid-empty {
+    color: #2B2B30;
+    font-size: 24px;
+    padding: 40px 24px;
+    -unity-font-definition: url("../Resources/UI/zh-cn.ttf");
 }
 
-.compact-layout .inventory-page {
-    padding: 20px;
+/* ── Sort & Reset Popover ──────────────────────────────────────────────────── */
+
+.ci-sort-scrim {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0);
 }
 
-.compact-layout .inventory-title {
-    font-size: 36px;
+.ci-sort-popover {
+    position: absolute;
+    right: 112px;
+    top: 218px;
+    width: 244px;
+    padding: 12px;
+    border-radius: 22px;
+    border-width: 4px;
+    border-color: #505050;
+    background-color: #1A1A1E;
 }
 
-.compact-layout .inventory-heading {
-    margin-bottom: 10px;
+.ci-popover-heading {
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    color: #9A9AA2;
+    margin: 2px 8px 8px 8px;
+    -unity-font-definition: url("../Resources/UI/zh-cn.ttf");
 }
 
-.compact-layout .inventory-filters .unity-base-field {
-    min-width: 120px;
+.ci-popover-option {
+    height: 38px;
+    min-height: 38px;
+    margin: 2px 0;
+    padding: 0 14px;
+    border-width: 0;
+    border-radius: 14px;
+    background-color: rgba(255, 255, 255, 0);
+    color: #EAEAEF;
+    font-size: 18px;
+    -unity-text-align: middle-left;
+    -unity-font-definition: url("../Resources/UI/zh-cn.ttf");
+}
+
+.ci-popover-option:hover {
+    background-color: rgba(255, 255, 255, 0.10);
+    color: #FFFFFF;
+}
+
+.ci-popover-option.selected {
+    background-color: #CFD807;
+    color: #1E1E20;
+}
+
+.ci-popover-sep {
+    height: 1px;
+    margin: 8px 6px;
+    background-color: rgba(255, 255, 255, 0.16);
+}
+
+.ci-popover-order {
+    color: #CFD807;
+}
+
+.ci-popover-reset {
+    color: #FF8E8E;
+}
+
+/* ============================================================================
+   Responsive Layouts (Compact <= 1400w / 850h, Narrow <= 850w)
+   ============================================================================ */
+
+.compact-layout .ci-card-shell {
+    left: 34px;
+    right: 28px;
+    top: 88px;
+    bottom: 20px;
+    border-radius: 66px;
+    border-width: 4px;
+}
+
+.compact-layout .ci-card {
+    border-radius: 60px;
+    border-width: 10px;
+    padding: 18px 26px 16px 26px;
+}
+
+.compact-layout .ci-close-btn {
+    left: 28px;
+    top: 82px;
+    width: 78px;
+    height: 78px;
+    border-radius: 39px;
+    border-width: 4px;
+}
+
+.compact-layout .ci-close-inner {
+    border-width: 7px;
+}
+
+.compact-layout .ci-close-glyph {
+    font-size: 34px;
+}
+
+.compact-layout .ci-toolbar {
+    padding-left: 52px;
+    min-height: 52px;
+}
+
+.compact-layout .ci-title {
+    font-size: 42px;
+}
+
+.compact-layout .ci-dropdown {
+    height: 42px;
     margin-right: 10px;
 }
 
-.compact-layout .inventory-filters .unity-base-field__label {
+.compact-layout .ci-dropdown-rarity { width: 176px; }
+.compact-layout .ci-dropdown-attribute { width: 172px; }
+.compact-layout .ci-dropdown-season { width: 162px; }
+
+.compact-layout .ci-dropdown .unity-base-popup-field__input {
+    height: 42px;
+    min-height: 42px;
+    border-radius: 21px;
+    border-width: 4px;
+    padding: 0 12px 0 14px;
+}
+
+.compact-layout .ci-dropdown .unity-base-popup-field__text {
     font-size: 16px;
 }
 
-.compact-layout .inventory-filters .unity-base-field__input {
-    min-height: 34px;
-    font-size: 17px;
+.compact-layout .ci-sort-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 21px;
+    border-width: 4px;
 }
 
-.compact-layout #inventory-reset {
-    min-height: 34px;
+.compact-layout .ci-sort-icon {
+    width: 18px;
+    height: 22px;
 }
 
-.compact-layout .inventory-count {
-    margin-bottom: 10px;
-    font-size: 17px;
+.compact-layout .ci-content {
+    padding: 0 20px;
 }
 
-.compact-layout .inventory-collection {
-    margin-right: 0;
-    padding: 8px;
+.compact-layout .inventory-grid .character-grid-card {
+    width: 138px;
+    height: 138px;
+    min-height: 138px;
+    margin: 6px;
 }
 
-.narrow-layout .inventory-content {
+.compact-layout .ci-sort-popover {
+    right: 60px;
+    top: 170px;
+}
+
+.narrow-layout .ci-toolbar {
     flex-direction: column;
+    align-items: flex-start;
+    padding-left: 48px;
 }
 
-.narrow-layout .inventory-collection {
-    margin-right: 0;
-    margin-bottom: 0;
+.narrow-layout .ci-filters {
+    flex-wrap: wrap;
+    margin-top: 8px;
 }
 
-.narrow-layout .inventory-title {
-    font-size: 30px;
-}
-
-.character-grid {
+.narrow-layout .ci-dropdown {
+    margin-bottom: 6px;
 }

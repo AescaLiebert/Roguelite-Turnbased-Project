@@ -212,6 +212,8 @@ public static class ActorVisualEffectPlayChecks
                         "Every card restriction must share the generic symbol: "+mask);
                 Check(ActorVisualEffectRules.PersistentStatus(new StatusRecipeDefinition { Id="status.debuff.disable-recovery",Behavior=StatusBehavior.PreventsRecovery })==ActorVisualEffectKind.None,
                     "Recovery prevention alone must not disable a card.");
+                Check(ActorVisualEffectRules.PersistentStatus(new StatusRecipeDefinition { Id="status.immune.paralyze",Polarity=StatusPolarity.Buff,ImmuneStatusTags=new List<string> { CombatTags.Paralyze } })==ActorVisualEffectKind.None,
+                    "Paralyze immunity buff must not trigger Paralyze AVE.");
                 _stage.SyncActorVisualEffects(_fighter);
                 Check(_effect.ActiveStatusCount==5 && !_effect.IsUnableToAct,"Card restrictions must not masquerade as stun/paralyze.");
                 Check(_effect.ActiveStatusEnterCount==0,"Special snapshot reconciliation must start idle only.");

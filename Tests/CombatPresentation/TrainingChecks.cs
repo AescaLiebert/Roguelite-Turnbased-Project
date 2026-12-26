@@ -50,7 +50,7 @@ internal static partial class BattlePlaybackChecks
         Check(session.GetSnapshot().CompletedTurnCount > 40 && !session.GetSnapshot().IsDraw, "Training inherited the dungeon turn limit.");
         Check(player.BaseStats.MaxHealth == 100000 && dummy.BaseStats.MaxHealth == 100000, "Practice mutated source character data.");
         var normal = BattleEngine.Create("normal", new[] { player }, null, new[] { dummy }, null, 42);
-        Check(!normal.IsTraining && normal.ActionBudget == 2 && normal.Player.Hand.Count == 4 && !normal.Opponent.Fighters[0].PowerGaugeDisabled,
+        Check(!normal.IsTraining && normal.ActionBudget == 1 && normal.Player.Hand.Count == 4 && !normal.Opponent.Fighters[0].PowerGaugeDisabled,
             "Training rules leaked into normal battles.");
         normal.Player.Fighters[0].PowerGauge = 0;
         var gatedUltimate = battle.Player.Hand.First(c => c.Kind == CardKind.Ultimate).Clone();

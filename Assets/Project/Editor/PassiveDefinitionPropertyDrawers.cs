@@ -87,7 +87,7 @@ public sealed class StatModifierDefinitionPropertyDrawer : PropertyDrawer
         if (property.isExpanded)
         {
             EditorGUI.indentLevel++;
-            if (PassiveDrawerFields.EnumValue<ModifierTarget>(property, "Target") == ModifierTarget.FamilyDamageDealt &&
+            if (PassiveDrawerFields.EnumValue<ModifierTarget>(property, "Target") == ModifierTarget.FinalDamageDealt &&
                 PassiveDrawerFields.EnumValue<DamageFamily>(property, "Family") == DamageFamily.DamageOverTime)
             {
                 WriteEnum(property, "Target", "SerializedTarget", (int)ModifierTarget.Stat);
@@ -119,7 +119,7 @@ public sealed class StatModifierDefinitionPropertyDrawer : PropertyDrawer
                 if (child == null) continue;
                 y += Spacing;
                 var rect = new Rect(position.x, y, position.width, EditorGUIUtility.singleLineHeight);
-                var reduction = PassiveDrawerFields.EnumValue<ModifierTarget>(property, "Target") == ModifierTarget.FlatDamageReduction ||
+                var reduction = PassiveDrawerFields.EnumValue<ModifierTarget>(property, "Target") == ModifierTarget.NormalDamageReduction ||
                     PassiveDrawerFields.EnumValue<ModifierTarget>(property, "Target") == ModifierTarget.FinalDamageReduction;
                 var content = name == "Amount"
                     ? new GUIContent(reduction ? "Amount (100 bp = 1%)" : "Amount", reduction ? "Percentage reduction; 3,000 = 30%." : "For Percent Of Base, -2,500 means -25% of the base stat.")
@@ -161,7 +161,7 @@ public sealed class StatModifierDefinitionPropertyDrawer : PropertyDrawer
             selected = stats[EditorGUI.Popup(rect, displayName, System.Math.Max(0, index), labels)];
         }
         else if (typeof(T) == typeof(DamageFamily) &&
-                 PassiveDrawerFields.EnumValue<ModifierTarget>(property, "Target") == ModifierTarget.FamilyDamageDealt)
+                 PassiveDrawerFields.EnumValue<ModifierTarget>(property, "Target") == ModifierTarget.DamageDealt)
         {
             var families = ((DamageFamily[])System.Enum.GetValues(typeof(DamageFamily)))
                 .Where(family => family != DamageFamily.DamageOverTime).ToArray();

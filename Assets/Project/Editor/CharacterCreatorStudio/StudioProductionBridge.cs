@@ -271,6 +271,19 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                     }
                     return true;
                 }
+                bool CounterAnimationIsDefault(JToken value)
+                {
+                    if (value.Type == JTokenType.Null) return true;
+                    if (!(value is JObject animation)) return false;
+                    foreach (var field in animation.Properties())
+                    {
+                        if (field.Name == "Style" && EnumIsDefault(field.Value, (int)CounterAnimationStyle.QuickStrike, CounterAnimationStyle.QuickStrike.ToString())) continue;
+                        if (field.Name == "TriggerName" && (string.IsNullOrEmpty((string)field.Value) || string.Equals((string)field.Value, "Counter", StringComparison.Ordinal))) continue;
+                        if (field.Name == "StepIn" && ((field.Value.Type == JTokenType.Boolean && (bool)field.Value) || (field.Value.Type == JTokenType.Integer && (int)field.Value == 1))) continue;
+                        return false;
+                    }
+                    return true;
+                }
                 var token = JToken.Parse(json);
                 foreach (var property in ((JContainer)token).DescendantsAndSelf().OfType<JObject>().SelectMany(o => o.Properties()).ToArray())
                 {
@@ -308,6 +321,12 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                     if (property.Name == "studioDamageAnimation")
                     {
                         if (!DamageAnimationIsDefault(property.Value)) return null;
+                        property.Remove();
+                        continue;
+                    }
+                    if (property.Name == "CounterAnimation")
+                    {
+                        if (!CounterAnimationIsDefault(property.Value)) return null;
                         property.Remove();
                         continue;
                     }

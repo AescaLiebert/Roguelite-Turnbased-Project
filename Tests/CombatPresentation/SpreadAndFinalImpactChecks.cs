@@ -98,7 +98,7 @@ internal static partial class BattlePlaybackChecks
         var gapNext = PlayKind(gap, CardCategory.Attack, EffectTargetScope.SelectedEnemy, SpreadAttack(SpreadTiming.Final), gap.Opponent.Fighters[0].Id);
         Check(!gapNext.Events.Skip(gap.Events.Count).Any(e => e.DamageOrigin == ElementalDamageOrigin.Spread), "Empty slots must not compress adjacency.");
         var reduced = DamageResolver.Resolve(new DamagePacket { BaseAmount = 100, Policy = new DamagePolicy { Family = DamageFamily.Spread,
-            OutgoingIncreaseBp = 90000, IncomingIncreaseBp = 90000, IncomingDecreaseBp = 2000, DamageReductionBp = 5000, FinalReductionBp = 5000 } },
+            OutgoingIncreaseBp = 90000, IncomingIncreaseBp = 90000, IncomingDecreaseBp = 6000, FinalReductionBp = 5000 } },
             new StatBlock { Attack = 99999, PierceBp = 99999 }, new StatBlock { Defense = 99999, ResistanceBp = 99999 }, 1000, 5, 0, 0);
         Check(reduced.FormulaDamage == 20 && reduced.ShieldLost == 5 && reduced.HealthLost == 15 && !reduced.WasCritical,
             "Copied damage must apply recipient reductions/shields without rerunning offense or defense.");

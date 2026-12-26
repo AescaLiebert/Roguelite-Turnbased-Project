@@ -23,10 +23,31 @@ namespace FightingAllstar.Presentation.Navigation
         private Button _summonOpener;
         private SummonSequenceView _summonSequence;
         private static bool _returnToPlay;
+        private static bool _returnToFriendlyMatch;
+        private static bool _returnToPvp;
+        private static string _returnToOnlineFriendlyRoomCode;
 
         public static void ReturnToPlay()
         {
             _returnToPlay = true;
+            ScreenMotion.LoadScene("MainMenu");
+        }
+
+        public static void ReturnToFriendlyMatch()
+        {
+            _returnToFriendlyMatch = true;
+            ScreenMotion.LoadScene("MainMenu");
+        }
+
+        public static void ReturnToPvp()
+        {
+            _returnToPvp = true;
+            ScreenMotion.LoadScene("MainMenu");
+        }
+
+        public static void ReturnToOnlineFriendlyRoom(string roomCode)
+        {
+            _returnToOnlineFriendlyRoomCode = string.IsNullOrWhiteSpace(roomCode) ? string.Empty : roomCode.Trim().ToUpperInvariant();
             ScreenMotion.LoadScene("MainMenu");
         }
         private void OnEnable()
@@ -70,24 +91,47 @@ namespace FightingAllstar.Presentation.Navigation
                 BindIfPresent("battle", () => ShowPlay(true));
                 BindIfPresent("play-back", () => ShowPlay(false));
                 BindIfPresent("play-dungeon", () => Navigate("Combat"));
+                BindIfPresent("play-pvp", ShowPvpMatchmaking);
+                BindIfPresent("play-friendly", ShowFriendlyMatch);
+                BindIfPresent("play-friendly-online", () => ShowOnlineFriendlyRoom(null));
                 play.RegisterCallback<GeometryChangedEvent>(evt =>
                 {
                     play.EnableInClassList("play-compact", evt.newRect.height <= 780);
-                    play.EnableInClassList("play-stacked", evt.newRect.width < 880);
+                    play.EnableInClassList("play-stacked", evt.newRect.width < 960);
                 });
                 play.RegisterCallback<KeyDownEvent>(evt =>
                 {
-                    if (evt.keyCode != KeyCode.Escape || _busy) return;
+                    if (evt.keyCode != KeyCode.Escape || _busy ||
+                        FriendlyMatchView.IsOpen(_root) ||
+                        PvpMatchmakingView.IsOpen(_root) ||
+                        OnlineFriendlyRoomView.IsOpen(_root) ||
+                        FirebaseAccountSignInView.IsOpen(_root)) return;
                     ShowPlay(false);
                     evt.StopPropagation();
                 });
-                if (_returnToPlay)
+                if (_returnToOnlineFriendlyRoomCode != null)
+                {
+                    var code = _returnToOnlineFriendlyRoomCode;
+                    _returnToOnlineFriendlyRoomCode = null;
+                    ShowOnlineFriendlyRoom(string.IsNullOrEmpty(code) ? null : code);
+                }
+                else if (_returnToPvp)
+                {
+                    _returnToPvp = false;
+                    ShowPvpMatchmaking();
+                }
+                else if (_returnToFriendlyMatch)
+                {
+                    _returnToFriendlyMatch = false;
+                    ShowFriendlyMatch();
+                }
+                else if (_returnToPlay)
                 {
                     _returnToPlay = false;
                     ShowPlay(true);
                 }
             }
-            BindIfPresent("training", () => TrainingCharacterPicker.Show(_root));
+            BindIfPresent("codex", () => CharacterCodexView.Show(_root));
             BindIfPresent("summon", () => Navigate("Scene-Gacha"));
             BindIfPresent("back", () => Navigate("MainMenu"));
             BindFirst(new[] { "summon-one", "summon-single" }, () => Summon(1));
@@ -106,10 +150,14 @@ namespace FightingAllstar.Presentation.Navigation
             CharacterInventoryView.Initialize(_root);
             GachaBannerView.Initialize(_root, OnMilestone);
             GachaBannerView.PopulateBanners(_root, banners, bannerConfiguration, SelectBanner);
-            AccountHeaderView.Bind(_root, _root.Q("gacha-stage") == null ? (System.Action)null : () => Navigate("MainMenu"));
+            var hasDedicatedBack = _root.Q<Button>("back") != null;
+            AccountHeaderView.Bind(_root, _root.Q("gacha-stage") == null || hasDedicatedBack ? (System.Action)null : () => Navigate("MainMenu"));
             Refresh();
+            var menuStage = _root.Q("menu-stage");
+            if (menuStage != null && menuStage.style.display != DisplayStyle.None)
+                GetComponent<MainMenuTimelineDriver>()?.PlayEnter(_root);
         }
-        private void ShowPlay(bool open)
+        private void ShowPlay(bool open, string focusName = null)
         {
             if (_busy) return;
             var play = _root.Q("play-screen");
@@ -117,7 +165,48 @@ namespace FightingAllstar.Presentation.Navigation
             if (play == null || menu == null) return;
             menu.style.display = open ? DisplayStyle.None : DisplayStyle.Flex;
             play.style.display = open ? DisplayStyle.Flex : DisplayStyle.None;
-            _root.Q<Button>(open ? "play-dungeon" : "battle")?.Focus();
+            _root.Q<Button>(focusName ?? (open ? "play-dungeon" : "battle"))?.Focus();
+        }
+        private void ShowFriendlyMatch()
+        {
+            if (_busy) return;
+            var play = _root.Q("play-screen");
+            var menu = _root.Q("menu-stage");
+            if (menu != null) menu.style.display = DisplayStyle.None;
+            if (play != null) play.style.display = DisplayStyle.None;
+            FriendlyMatchView.Show(_root, () => ShowPlay(true, "play-friendly"));
+        }
+
+        private void ShowPvpMatchmaking()
+        {
+            if (_busy) return;
+            var play = _root.Q("play-screen");
+            var menu = _root.Q("menu-stage");
+            if (menu != null) menu.style.display = DisplayStyle.None;
+            if (play != null) play.style.display = DisplayStyle.None;
+            PvpMatchmakingView.Show(_root,
+                onBack: () => ShowPlay(true, "play-pvp"),
+                onOpenCharacters: OpenCharactersFromPvp);
+        }
+
+        private void OpenCharactersFromPvp()
+        {
+            if (_busy) return;
+            var play = _root.Q("play-screen");
+            var menu = _root.Q("menu-stage");
+            if (play != null) play.style.display = DisplayStyle.None;
+            if (menu != null) menu.style.display = DisplayStyle.Flex;
+            CharacterInventoryView.Show(_root);
+        }
+
+        private void ShowOnlineFriendlyRoom(string reconnectRoomCode)
+        {
+            if (_busy) return;
+            var play = _root.Q("play-screen");
+            var menu = _root.Q("menu-stage");
+            if (menu != null) menu.style.display = DisplayStyle.None;
+            if (play != null) play.style.display = DisplayStyle.None;
+            OnlineFriendlyRoomView.Show(_root, () => ShowPlay(true, "play-friendly-online"), reconnectRoomCode);
         }
         private void SelectBanner(SummonBannerConfigurationSO banner)
         {

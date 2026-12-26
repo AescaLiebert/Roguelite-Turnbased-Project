@@ -190,7 +190,12 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 return;
             }
             if (effect.Kind == EffectKind.ChangePowerGauge) { IntControl(parent, "Gauge change", effect.PowerGaugeAmount, value => effect.PowerGaugeAmount = value); return; }
-            if (effect.Kind == EffectKind.ModifyCardRank) { IntControl(parent, "Rank change", effect.Magnitude, value => effect.Magnitude = value); return; }
+            if (effect.Kind == EffectKind.ModifyCardRank)
+            {
+                IntControl(parent, "Rank change", effect.Magnitude, value => effect.Magnitude = value);
+                ToggleControl(parent, "Drain gauge per rank reduced", effect.DrainGaugePerRankReduced, value => effect.DrainGaugePerRankReduced = value);
+                return;
+            }
             if (effect.Kind != EffectKind.Damage) return;
             EnumControl(parent, "Scaling", effect.Scaling, value => effect.Scaling = (StatScaling)value);
             if (effect.Scaling == StatScaling.SpecificStat) EnumControl(parent, "Scaling stat", effect.ScalingStat, value => effect.ScalingStat = (StatId)value);

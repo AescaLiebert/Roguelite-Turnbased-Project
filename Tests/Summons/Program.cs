@@ -71,6 +71,14 @@ internal static partial class Program
                 Console.WriteLine("PASS: " + assertions + " summon passive assertions.");
                 return;
             }
+            if (args.Contains("--fischl-only"))
+            {
+                FischlPassiveChecks();
+                FischlElementContactChecks();
+                PersistedFischlOverloadChecks();
+                Console.WriteLine("PASS: " + assertions + " Fischl & Oz follow-up assertions.");
+                return;
+            }
             if (args.Contains("--crystallize-only"))
             {
                 CrystallizeChecks();

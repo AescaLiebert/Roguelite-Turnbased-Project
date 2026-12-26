@@ -267,6 +267,8 @@ GameObject:
   - component: {fileID: 784001002}
   - component: {fileID: 784001003}
   - component: {fileID: 784001004}
+  - component: {fileID: 784001006}
+  - component: {fileID: 784001005}
   m_Layer: 0
   m_Name: MainMenuUI
   m_TagString: Untagged
@@ -312,6 +314,7 @@ MonoBehaviour:
   m_PivotReferenceSize: 0
   m_Pivot: 0
   m_WorldSpaceCollider: {fileID: 0}
+  m_GenerateAccessibilityHierarchy: 1
 --- !u!114 &784001004
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -326,6 +329,57 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FightingAllstar.Presentation.Navigation.FrontEndController
   bannerConfiguration: {fileID: 11400000, guid: a742caf9d72a4d4e8dbf25a7f7d62b45, type: 2}
   availableBanners: []
+--- !u!114 &784001005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 784001001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 604ec4c302ffab947a409403aae2df37, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FightingAllstar.Presentation.Navigation.MainMenuTimelineDriver
+  enterTimeline: {fileID: 11400000, guid: 370156ba527112244854ccc92c0d16fe, type: 2}
+  playOnInitialize: 1
+--- !u!320 &784001006
+PlayableDirector:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 784001001}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_PlayableAsset: {fileID: 11400000, guid: 370156ba527112244854ccc92c0d16fe, type: 2}
+  m_InitialState: 0
+  m_WrapMode: 2
+  m_DirectorUpdateMode: 2
+  m_InitialTime: 0
+  m_SceneBindings:
+  - key: {fileID: 0}
+    value: {fileID: 784001005}
+  - key: {fileID: 0}
+    value: {fileID: 784001005}
+  - key: {fileID: 0}
+    value: {fileID: 784001005}
+  - key: {fileID: 0}
+    value: {fileID: 784001005}
+  - key: {fileID: 0}
+    value: {fileID: 784001005}
+  - key: {fileID: -5336736896113576890, guid: 370156ba527112244854ccc92c0d16fe, type: 2}
+    value: {fileID: 784001005}
+  - key: {fileID: 6600009275536424754, guid: 370156ba527112244854ccc92c0d16fe, type: 2}
+    value: {fileID: 784001005}
+  - key: {fileID: -1344312703708112099, guid: 370156ba527112244854ccc92c0d16fe, type: 2}
+    value: {fileID: 784001005}
+  - key: {fileID: -2076508062668000345, guid: 370156ba527112244854ccc92c0d16fe, type: 2}
+    value: {fileID: 784001005}
+  - key: {fileID: -5471310374251811695, guid: 370156ba527112244854ccc92c0d16fe, type: 2}
+    value: {fileID: 784001005}
+  m_ExposedReferences:
+    m_References: []
 --- !u!1 &1674183210
 GameObject:
   m_ObjectHideFlags: 0

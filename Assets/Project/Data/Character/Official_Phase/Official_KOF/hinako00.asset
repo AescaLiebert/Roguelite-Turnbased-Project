@@ -1,0 +1,80 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee29a43cb258c704eb29ebc05fba9245, type: 3}
+  m_Name: hinako00
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterObject
+  definitionId: fighter.official.hinako00
+  runtimeReady: 1
+  familyId: family.hinako
+  seriesId: series.kof2000
+  role: 
+  mainPhase: 3
+  subPhase: 2
+  traitIds:
+  - trait.women
+  - trait.kof
+  - trait.japan
+  - trait.women-fighter-team
+  passiveSourceDescription: "\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E17\u0E38\u0E01\u0E2A\u0E41\u0E15\u0E17\u0E43\u0E2B\u0E49\u0E01\u0E31\u0E1A\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E15\u0E48\u0E2D\u0E01\u0E32\u0E23\u0E16\u0E39\u0E01\u0E42\u0E08\u0E21\u0E15\u0E35 3% (\u0E2A\u0E39\u0E07\u0E2A\u0E38\u0E14 30%)\n\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E2D\u0E31\u0E15\u0E23\u0E32\u0E1A\u0E25\u0E4A\u0E2D\u0E01\u0E15\u0E19\u0E40\u0E2D\u0E07 20%"
+  passiveSourceType: 1
+  passiveRestriction: 1
+  passiveDefinition: {fileID: 11400000, guid: a901190437413534c216b9140e251983, type: 2}
+  studioSchema: 1
+  studioMetadataJson: "{\"CategoryId\":3107,\"MainPhase\":3,\"SubPhase\":2,\"SchemaVersion\":1,\"RuntimeReady\":true,\"Id\":\"fighter.official.hinako00\",\"SourceId\":\"notion:e3fe3478f2a1491184387e632be550fd\",\"SourceRecord\":0,\"DisplayName\":\"Hinako 2000\",\"FamilyId\":\"family.hinako\",\"Role\":\"\",\"SeriesId\":\"series.kof2000\",\"AttributeId\":\"attribute.yellow\",\"RarityId\":\"rarity.ssr\",\"TraitIds\":[\"trait.women\",\"trait.kof\",\"trait.japan\",\"trait.women-fighter-team\"],\"BaseStats\":{\"Attack\":535,\"Defense\":400,\"MaxHealth\":7300,\"CombatClass\":3890,\"HasDerivedCombatClass\":false,\"CombatClassReferenceValue\":0,\"CombatClassFlatBonus\":0,\"ConstellationCombatClassBonus\":0,\"CombatClassReferenceScore\":0,\"CombatClassGrowthScore\":0,\"PierceBp\":7000,\"ResistanceBp\":1500,\"RegenerationBp\":2000,\"CritChanceBp\":3500,\"CritDamageBp\":13500,\"CritResistanceBp\":4500,\"CritDefenseBp\":3500,\"RecoveryBp\":11000,\"BlockChanceBp\":2000,\"BlockPowerBp\":3000,\"LifeStealBp\":1300,\"EvadeBp\":0,\"PerceptionBp\":10000,\"ControlBp\":10000,\"AvoidanceBp\":10000,\"ReflectDamageBp\":0,\"DamageOverTimeDealtBp\":0,\"DamageDealtBp\":0,\"AdditionalDamageDealtBp\":0,\"ShieldEfficiencyBp\":0,\"ElementalModifiers\":[]},\"StatGrowth\":{\"AttackBp\":2135,\"DefenseBp\":2135,\"HealthBp\":2135,\"CombatClassBp\":0},\"ArtifactLoadout\":[],\"Skills\":[],\"PassiveId\":\"fighter.official.hinako00.passive\",\"PassiveSource\":{\"SourceType\":\"On-Field\",\"Description\":\"\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E17\u0E38\u0E01\u0E2A\u0E41\u0E15\u0E17\u0E43\u0E2B\u0E49\u0E01\u0E31\u0E1A\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E15\u0E48\u0E2D\u0E01\u0E32\u0E23\u0E16\u0E39\u0E01\u0E42\u0E08\u0E21\u0E15\u0E35 3% (\u0E2A\u0E39\u0E07\u0E2A\u0E38\u0E14 30%)\\n\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E2D\u0E31\u0E15\u0E23\u0E32\u0E1A\u0E25\u0E4A\u0E2D\u0E01\u0E15\u0E19\u0E40\u0E2D\u0E07 20%\",\"Restriction\":\"All\",\"Provenance\":\"Notion:7DS-Clone-Database\",\"Wording\":{\"Text\":\"\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E17\u0E38\u0E01\u0E2A\u0E41\u0E15\u0E17\u0E43\u0E2B\u0E49\u0E01\u0E31\u0E1A\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E15\u0E48\u0E2D\u0E01\u0E32\u0E23\u0E16\u0E39\u0E01\u0E42\u0E08\u0E21\u0E15\u0E35 <color=#fbbf24><b>3%</b></color> (\u0E2A\u0E39\u0E07\u0E2A\u0E38\u0E14 <color=#fbbf24><b>45%</b></color>)\\n\\n\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E2D\u0E31\u0E15\u0E23\u0E32\u0E1A\u0E25\u0E4A\u0E2D\u0E01\u0E15\u0E19\u0E40\u0E2D\u0E07 <color=#fbbf24><b>20%</b></color>.\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},\"Passive\":null,\"HolyRelicSource\":{\"Description\":\"[Holy Relic : \u0E40\u0E1E\u0E34\u0E48\u0E21\u0E2D\u0E31\u0E15\u0E23\u0E32\u0E1A\u0E25\u0E4A\u0E2D\u0E01 20% \u0E40\u0E21\u0E37\u0E48\u0E2D\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E1A\u0E25\u0E4A\u0E2D\u0E01\u0E44\u0E14\u0E49\u0E08\u0E30\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E40\u0E01\u0E08 1 \u0E08\u0E38\u0E14]\",\"EnabledInPrototype\":false,\"Provenance\":\"Notion:7DS-Clone-Database\"},\"ReviewNotes\":[],\"SourceTraits\":[],\"SourceStats\":[],\"UltimateTiers\":[],\"HasUltimateCardSettings\":true,\"UltimateCategory\":5,\"UltimateTargetScope\":1,\"UltimateDamageAnimation\":{\"HitCount\":7,\"Range\":0,\"Reaction\":3,\"ReactionTiming\":0,\"ResolvedHitCount\":7},\"StatsProvenance\":0}"
+  studioBundleHash: studio-bundle-v1:629cc097695d9c47ed3cb7f2a38dc825a00546f4f35982fcea45737231a90238
+  studioAuthoringJson: "{\"SchemaVersion\":5,\"Id\":\"studio.native.731684e8530fe6f148593c76d202b166\",\"Name\":\"Hinako 2000\",\"SourceCharacterId\":\"fighter.official.hinako00\",\"LegacyCharacter\":null,\"AuthoredCharacter\":null,\"OwnsOpeningGauge\":false,\"ReplacedNativeReactionIds\":[\"track-hits-taken\"],\"NativeReactionOrder\":[\"track-hits-taken\"],\"CompatibilityReasons\":{},\"Parameters\":[],\"Rules\":[{\"Id\":\"track-hits-taken\",\"Name\":\"track-hits-taken\",\"Enabled\":true,\"Trigger\":6,\"Gate\":{\"MinimumTier\":0,\"MaximumTier\":5,\"Modes\":3,\"Presence\":1,\"AllowDefeatedOwner\":false},\"ConditionRootId\":\"track-hits-taken.eligibility\",\"Target\":4,\"AmountParameterId\":null,\"ActionRootId\":\"track-hits-taken.commands\",\"ElseActionRootId\":null,\"RuntimeVersion\":1,\"Imported\":true,\"StatusId\":null,\"Settings\":{\"ExecutionVersion\":1,\"Phase\":1,\"Priority\":0,\"EventResourceKey\":null,\"EventStatusRecipeId\":null,\"FilterRemovalReason\":false,\"RemovalReason\":0,\"Id\":\"track-hits-taken\",\"Gate\":{\"MinimumTier\":0,\"MaximumTier\":5,\"Modes\":3,\"Presence\":1,\"AllowDefeatedOwner\":false},\"Trigger\":6,\"DamageTiming\":1,\"OwnTeamTurnOnly\":false,\"ActorRelation\":3,\"TargetRelation\":1,\"CardOriginOnly\":true,\"ExcludeUltimate\":false,\"RequireGaugeLoss\":false,\"RequireCritical\":false,\"RequireBlocked\":false,\"AllowReactionOrigin\":false,\"FilterDamageFamily\":false,\"FilterDamageOrigin\":false,\"DamageOrigin\":0,\"RequiredDamageElement\":0,\"RequiredReactionElement\":0,\"RequiredReaction\":0,\"RequiredSkillSlot\":0,\"RequiredEntityDefinitionId\":null,\"DamageFamily\":0,\"FilterCategory\":false,\"Category\":0,\"MinimumRank\":0,\"LimitScope\":3,\"MaximumActivations\":1,\"CooldownOwnerTurns\":0,\"Conditions\":[],\"Commands\":[{\"Kind\":0,\"CounterKey\":\"hinako_hits_taken\",\"CounterCap\":10,\"ValueSource\":0,\"ValueBinding\":null,\"EffectBinding\":0,\"Amount\":1,\"ScalingStat\":0,\"ScalingCoefficientBp\":10000,\"Effect\":null,\"SkillId\":null,\"VariantId\":null,\"VariantUnlocked\":false}],\"ElseCommands\":[],\"Actions\":[]}}],\"Conditions\":[{\"Id\":\"track-hits-taken.eligibility\",\"Logic\":0,\"Kind\":0,\"Subject\":0,\"Threshold\":0,\"ThresholdParameterId\":null,\"StringValue\":null,\"RecipeId\":null,\"Tag\":null,\"RosterFilter\":{\"Relation\":2,\"IncludeOwner\":true,\"IncludeReserve\":true,\"AttributeId\":null,\"TraitId\":null,\"SeriesId\":null,\"FamilyId\":null},\"InitialRoster\":false,\"Negate\":false,\"Children\":[]}],\"Actions\":[{\"Id\":\"track-hits-taken.commands\",\"Name\":null,\"Kind\":0,\"ConditionRootId\":null,\"Children\":[\"track-hits-taken.commands.command\"],\"ElseChildren\":[],\"ModuleId\":null,\"Command\":{\"Kind\":2,\"CounterKey\":null,\"CounterCap\":2147483647,\"ValueSource\":0,\"ValueBinding\":null,\"EffectBinding\":0,\"Amount\":1,\"ScalingStat\":0,\"ScalingCoefficientBp\":10000,\"Effect\":{\"TargetQuery\":null,\"Id\":null,\"Order\":0,\"Window\":0,\"Kind\":5,\"Target\":0,\"Conditions\":[],\"Damage\":null,\"Status\":null,\"StatTransfer\":null,\"RemovePolarity\":0,\"RemoveRecipeId\":null,\"RemoveTag\":null,\"RemoveAll\":true,\"Magnitude\":1,\"StatusDurationOverride\":0,\"Value\":null,\"Summon\":null,\"Field\":null},\"SkillId\":null,\"VariantId\":null,\"VariantUnlocked\":false},\"AmountParameterId\":null,\"CoefficientParameterId\":null,\"MultiplierParameterId\":null,\"Target\":0,\"MaximumTargets\":16,\"Query\":null,\"ResourceKey\":null,\"Amount\":1,\"ResourceCap\":2147483647,\"StatusRecipeId\":null,\"StatusOwnerOnly\":true,\"RequireFullAmount\":true,\"RemovalReason\":5,\"ResultBinding\":null},{\"Id\":\"track-hits-taken.commands.command\",\"Name\":null,\"Kind\":3,\"ConditionRootId\":null,\"Children\":[],\"ElseChildren\":[],\"ModuleId\":null,\"Command\":{\"Kind\":0,\"CounterKey\":\"hinako_hits_taken\",\"CounterCap\":15,\"ValueSource\":0,\"ValueBinding\":null,\"EffectBinding\":0,\"Amount\":1,\"ScalingStat\":0,\"ScalingCoefficientBp\":10000,\"Effect\":null,\"SkillId\":null,\"VariantId\":null,\"VariantUnlocked\":false},\"AmountParameterId\":null,\"CoefficientParameterId\":null,\"MultiplierParameterId\":null,\"Target\":0,\"MaximumTargets\":16,\"Query\":null,\"ResourceKey\":null,\"Amount\":1,\"ResourceCap\":2147483647,\"StatusRecipeId\":null,\"StatusOwnerOnly\":true,\"RequireFullAmount\":true,\"RemovalReason\":5,\"ResultBinding\":null}],\"Modules\":[],\"Resources\":[],\"Statuses\":[],\"Policies\":[],\"AbilityVariants\":[],\"AbilityOverrides\":[],\"Description\":{\"SchemaVersion\":1,\"Id\":\"description.default\",\"OwnerId\":\"studio.native.731684e8530fe6f148593c76d202b166\",\"DefaultLocale\":\"en\",\"Locales\":[{\"Locale\":\"en\",\"ReviewState\":\"Draft\",\"ReviewedTextHash\":\"\",\"ReviewedGameplayHash\":\"\",\"Blocks\":[{\"Id\":\"paragraph.main\",\"Kind\":0,\"StyleId\":\"\",\"Source\":\"\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E17\u0E38\u0E01\u0E2A\u0E41\u0E15\u0E17\u0E43\u0E2B\u0E49\u0E01\u0E31\u0E1A\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E15\u0E48\u0E2D\u0E01\u0E32\u0E23\u0E16\u0E39\u0E01\u0E42\u0E08\u0E21\u0E15\u0E35 3% (\u0E2A\u0E39\u0E07\u0E2A\u0E38\u0E14 30%)\\n\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E2D\u0E31\u0E15\u0E23\u0E32\u0E1A\u0E25\u0E4A\u0E2D\u0E01\u0E15\u0E19\u0E40\u0E2D\u0E07 20%\",\"MechanicIds\":[],\"HasFallback\":true,\"Branches\":[],\"DetachedSnippetOrigins\":[]}]}],\"Bindings\":[]},\"Presentation\":{\"Id\":\"presentation.default\",\"ActorAssetGuid\":null,\"ActionClipGuid\":null,\"ReactionClipGuid\":null,\"DurationMilliseconds\":1000}}"
+  studioLibraryJson: "{\"SchemaVersion\":1,\"Terms\":[{\"Id\":\"keyword.power-gauge\",\"Revision\":1,\"Category\":\"Resource\",\"GameplayDefinitionId\":\"\",\"StyleId\":\"style.keyword\",\"Names\":[{\"Locale\":\"en\",\"Text\":\"Power Gauge\"},{\"Locale\":\"th\",\"Text\":\"\u0E40\u0E01\u0E08\u0E1E\u0E25\u0E31\u0E07\"}],\"Definitions\":[{\"Locale\":\"en\",\"Text\":\"Resource used to activate an ultimate.\"},{\"Locale\":\"th\",\"Text\":\"\u0E17\u0E23\u0E31\u0E1E\u0E22\u0E32\u0E01\u0E23\u0E17\u0E35\u0E48\u0E43\u0E0A\u0E49\u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E2D\u0E2D\u0E01\u0E17\u0E48\u0E32\u0E44\u0E21\u0E49\u0E15\u0E32\u0E22\"}],\"Aliases\":[],\"Deprecated\":false,\"Tooltip\":null}],\"Styles\":[{\"Id\":\"style.keyword\",\"Revision\":1,\"Name\":\"Keyword\",\"Color\":\"#70D6FF\",\"Bold\":true,\"Italic\":false},{\"Id\":\"style.value\",\"Revision\":1,\"Name\":\"Bound value\",\"Color\":\"#FFD580\",\"Bold\":true,\"Italic\":false}],\"Snippets\":[{\"Id\":\"snippet.opening-gauge\",\"Name\":\"\",\"Category\":\"Wording\",\"UsageNotes\":\"\",\"Revision\":1,\"Inputs\":[{\"Id\":\"amount\",\"Kind\":0},{\"Id\":\"resource\",\"Kind\":1}],\"Templates\":[{\"Locale\":\"en\",\"Text\":\"At battle start, active allies gain {{value:$amount|integer}} {{term:$resource}}.\"},{\"Locale\":\"th\",\"Text\":\"\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E40\u0E23\u0E34\u0E48\u0E21\u0E15\u0E48\u0E2D\u0E2A\u0E39\u0E49 \u0E40\u0E1E\u0E34\u0E48\u0E21{{term:$resource}} {{value:$amount|integer}} \u0E08\u0E38\u0E14\u0E43\u0E2B\u0E49\u0E1E\u0E31\u0E19\u0E18\u0E21\u0E34\u0E15\u0E23\u0E17\u0E35\u0E48\u0E2D\u0E22\u0E39\u0E48\u0E43\u0E19\u0E2A\u0E19\u0E32\u0E21\u0E41\u0E25\u0E30\u0E22\u0E31\u0E07\u0E21\u0E35\u0E0A\u0E35\u0E27\u0E34\u0E15\"}]}]}"
+  id: 3107
+  fighterName: Hinako 2000
+  fighterPic: {fileID: 21300000, guid: d5d47a3ffcdbb234bb091a64035cc876, type: 3}
+  fighterIcon: {fileID: 21300000, guid: 86f8285d1fcd82344b75ffd2b9c38225, type: 3}
+  fighterFull: {fileID: 21300000, guid: d5d47a3ffcdbb234bb091a64035cc876, type: 3}
+  fighterPassive: {fileID: 0}
+  fighterCard1: {fileID: 0}
+  fighterCard2: {fileID: 0}
+  fighterUltimate: {fileID: 0}
+  fighter3DPrefab: {fileID: 413966902510188558, guid: e90363883aa40f44caa193cce3ffdb5b, type: 3}
+  fighter3DMesh: {fileID: 0}
+  fighter3DMaterial: {fileID: 2100000, guid: 611b5c4ba4b09b347a5a1f3b646b22b6, type: 2}
+  fighterModelYawOffset: 0
+  Skill1: {fileID: 11400000, guid: 8d7f1fededff95392e4e807ff35c5dee, type: 2}
+  Skill2: {fileID: 11400000, guid: 6fa5f2d127fba7f64a48b764ed501e3d, type: 2}
+  Ultimate: {fileID: 11400000, guid: 91e31a75fcffd98706756904c96f5ddf, type: 2}
+  FighterAttribute: 3
+  FighterRarity: 2
+  fighterLevel: 1
+  fighterAwakening: 0
+  fighterUltimateLevel: 1
+  LevelGrowth:
+    AttackBp: 2135
+    DefenseBp: 2135
+    HealthBp: 2135
+  Classpower: 3890
+  attack: 535
+  defense: 400
+  health: 7300
+  SecondaryStats:
+    PierceRate: 70
+    Resistance: 15
+    Regenerate: 20
+    CritChance: 35
+    CritDmg: 135
+    CritResistance: 45
+    CritDefense: 35
+    RecoveryRate: 110
+    BlockChance: 20
+    BlockPower: 30
+    LifeSteal: 13
+    AvoidanceRate: 100
+    EvadeRate: 0
+    ControlRate: 100
+    PerceptionRate: 100

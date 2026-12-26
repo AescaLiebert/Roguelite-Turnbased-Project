@@ -59,8 +59,7 @@ public static class BuildJadeScreenBlockout
             profile.revealTime=.28f;profile.effectColor=new Color(1,.72f,.22f);
             if(prior!=null)
             {
-                profile.portrait=prior.portrait;profile.spawnSound=prior.spawnSound;profile.absorbSound=prior.absorbSound;
-                profile.breakSound=prior.breakSound;profile.despawnSound=prior.despawnSound;
+                profile.portrait=prior.portrait;
             }
             var catalog=AssetDatabase.LoadAssetAtPath<BattleEntityPresentationCatalog>("Assets/Project/Resources/BattleEntityPresentationCatalog.asset");
             if(catalog==null)throw new InvalidOperationException("Missing battle entity presentation catalog.");

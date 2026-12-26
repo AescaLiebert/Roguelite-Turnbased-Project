@@ -17,11 +17,8 @@ MonoBehaviour:
   statusVisuals: []
   ranks:
   - Wording:
-      rid: 1000
-    description: "Summon Oz\u2019s \u0E2D\u0E2D\u0E01\u0E21\u0E32 \u0E40\u0E21\u0E37\u0E48\u0E2D\u0E08\u0E1A\u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E08\u0E30\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08
-      Electro \u0E08\u0E32\u0E01 250% \u0E02\u0E2D\u0E07\u0E1E\u0E25\u0E31\u0E07\u0E42\u0E08\u0E21\u0E15\u0E35
-      2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19 \u0E40\u0E40\u0E25\u0E30 \u0E21\u0E2D\u0E1A\u0E2B\u0E25\u0E1A\u0E2B\u0E25\u0E35\u0E01
-      1 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19"
+      rid: 1001
+    description: "Summon Oz\u2019s \u0E2D\u0E2D\u0E01\u0E21\u0E32 \u0E40\u0E21\u0E37\u0E48\u0E2D\u0E08\u0E1A\u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E08\u0E30\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 Electro \u0E08\u0E32\u0E01 250% \u0E02\u0E2D\u0E07\u0E1E\u0E25\u0E31\u0E07\u0E42\u0E08\u0E21\u0E15\u0E35 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19 \u0E40\u0E40\u0E25\u0E30 \u0E21\u0E2D\u0E1A\u0E2B\u0E25\u0E1A\u0E2B\u0E25\u0E35\u0E01 1 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19"
     skillType: 1
     runtimeEffect:
       DamageProfile:
@@ -64,6 +61,7 @@ MonoBehaviour:
       Id: 
       Kind: 0
       Family: 0
+      DotType: 0
       Scaling: 0
       ScalingStat: 0
       Magnitude: 0
@@ -144,6 +142,7 @@ MonoBehaviour:
         PeriodicDamage:
           Element: 0
           Family: 3
+          DotType: 0
           Timing: 2
           Scaling: 1
           CoefficientBp: 10000
@@ -178,6 +177,7 @@ MonoBehaviour:
           Kind: 0
           Target: 1
           Family: 0
+          DotType: 0
           Scaling: 0
           CoefficientBp: 10000
           Magnitude: 0
@@ -200,7 +200,7 @@ MonoBehaviour:
         ImmuneStatusTags: []
       StatTransfer:
         CoefficientBp: 5000
-        Stats: 0000000001000000
+        Stats: 0000000001000000i
         SourceStatus:
           DamageInfusionElement: 0
           StructuralEntityMarker: 0
@@ -274,6 +274,7 @@ MonoBehaviour:
           PeriodicDamage:
             Element: 0
             Family: 3
+            DotType: 0
             Timing: 2
             Scaling: 1
             CoefficientBp: 10000
@@ -308,6 +309,7 @@ MonoBehaviour:
             Kind: 0
             Target: 1
             Family: 0
+            DotType: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -401,6 +403,7 @@ MonoBehaviour:
           PeriodicDamage:
             Element: 0
             Family: 3
+            DotType: 0
             Timing: 2
             Scaling: 1
             CoefficientBp: 10000
@@ -435,6 +438,7 @@ MonoBehaviour:
             Kind: 0
             Target: 1
             Family: 0
+            DotType: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -477,11 +481,8 @@ MonoBehaviour:
       Batches: []
       Sequence: []
   - Wording:
-      rid: 1003
-    description: "Summon Oz\u2019s \u0E2D\u0E2D\u0E01\u0E21\u0E32 \u0E40\u0E21\u0E37\u0E48\u0E2D\u0E08\u0E1A\u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E08\u0E30\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08
-      Electro \u0E08\u0E32\u0E01 250% \u0E02\u0E2D\u0E07\u0E1E\u0E25\u0E31\u0E07\u0E42\u0E08\u0E21\u0E15\u0E35
-      2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19 \u0E40\u0E40\u0E25\u0E30 \u0E21\u0E2D\u0E1A\u0E2B\u0E25\u0E1A\u0E2B\u0E25\u0E35\u0E01
-      1 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19"
+      rid: 1002
+    description: "Summon Oz\u2019s \u0E2D\u0E2D\u0E01\u0E21\u0E32 \u0E40\u0E21\u0E37\u0E48\u0E2D\u0E08\u0E1A\u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E08\u0E30\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 Electro \u0E08\u0E32\u0E01 250% \u0E02\u0E2D\u0E07\u0E1E\u0E25\u0E31\u0E07\u0E42\u0E08\u0E21\u0E15\u0E35 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19 \u0E40\u0E40\u0E25\u0E30 \u0E21\u0E2D\u0E1A\u0E2B\u0E25\u0E1A\u0E2B\u0E25\u0E35\u0E01 1 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19"
     skillType: 1
     runtimeEffect:
       DamageProfile:
@@ -524,6 +525,7 @@ MonoBehaviour:
       Id: 
       Kind: 0
       Family: 0
+      DotType: 0
       Scaling: 0
       ScalingStat: 0
       Magnitude: 0
@@ -604,6 +606,7 @@ MonoBehaviour:
         PeriodicDamage:
           Element: 0
           Family: 3
+          DotType: 0
           Timing: 2
           Scaling: 1
           CoefficientBp: 10000
@@ -638,6 +641,7 @@ MonoBehaviour:
           Kind: 0
           Target: 1
           Family: 0
+          DotType: 0
           Scaling: 0
           CoefficientBp: 10000
           Magnitude: 0
@@ -660,7 +664,7 @@ MonoBehaviour:
         ImmuneStatusTags: []
       StatTransfer:
         CoefficientBp: 5000
-        Stats: 0000000001000000
+        Stats: 0000000001000000i
         SourceStatus:
           DamageInfusionElement: 0
           StructuralEntityMarker: 0
@@ -734,6 +738,7 @@ MonoBehaviour:
           PeriodicDamage:
             Element: 0
             Family: 3
+            DotType: 0
             Timing: 2
             Scaling: 1
             CoefficientBp: 10000
@@ -768,6 +773,7 @@ MonoBehaviour:
             Kind: 0
             Target: 1
             Family: 0
+            DotType: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -861,6 +867,7 @@ MonoBehaviour:
           PeriodicDamage:
             Element: 0
             Family: 3
+            DotType: 0
             Timing: 2
             Scaling: 1
             CoefficientBp: 10000
@@ -895,6 +902,7 @@ MonoBehaviour:
             Kind: 0
             Target: 1
             Family: 0
+            DotType: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -937,11 +945,8 @@ MonoBehaviour:
       Batches: []
       Sequence: []
   - Wording:
-      rid: 1004
-    description: "Summon Oz\u2019s \u0E2D\u0E2D\u0E01\u0E21\u0E32 \u0E40\u0E21\u0E37\u0E48\u0E2D\u0E08\u0E1A\u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E08\u0E30\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08
-      Electro \u0E08\u0E32\u0E01 250% \u0E02\u0E2D\u0E07\u0E1E\u0E25\u0E31\u0E07\u0E42\u0E08\u0E21\u0E15\u0E35
-      2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19 \u0E40\u0E40\u0E25\u0E30 \u0E21\u0E2D\u0E1A\u0E2B\u0E25\u0E1A\u0E2B\u0E25\u0E35\u0E01
-      1 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19"
+      rid: 1005
+    description: "Summon Oz\u2019s \u0E2D\u0E2D\u0E01\u0E21\u0E32 \u0E40\u0E21\u0E37\u0E48\u0E2D\u0E08\u0E1A\u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E08\u0E30\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 Electro \u0E08\u0E32\u0E01 250% \u0E02\u0E2D\u0E07\u0E1E\u0E25\u0E31\u0E07\u0E42\u0E08\u0E21\u0E15\u0E35 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19 \u0E40\u0E40\u0E25\u0E30 \u0E21\u0E2D\u0E1A\u0E2B\u0E25\u0E1A\u0E2B\u0E25\u0E35\u0E01 1 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19"
     skillType: 1
     runtimeEffect:
       DamageProfile:
@@ -984,6 +989,7 @@ MonoBehaviour:
       Id: 
       Kind: 0
       Family: 0
+      DotType: 0
       Scaling: 0
       ScalingStat: 0
       Magnitude: 0
@@ -1064,6 +1070,7 @@ MonoBehaviour:
         PeriodicDamage:
           Element: 0
           Family: 3
+          DotType: 0
           Timing: 2
           Scaling: 1
           CoefficientBp: 10000
@@ -1098,6 +1105,7 @@ MonoBehaviour:
           Kind: 0
           Target: 1
           Family: 0
+          DotType: 0
           Scaling: 0
           CoefficientBp: 10000
           Magnitude: 0
@@ -1120,7 +1128,7 @@ MonoBehaviour:
         ImmuneStatusTags: []
       StatTransfer:
         CoefficientBp: 5000
-        Stats: 0000000001000000
+        Stats: 0000000001000000i
         SourceStatus:
           DamageInfusionElement: 0
           StructuralEntityMarker: 0
@@ -1194,6 +1202,7 @@ MonoBehaviour:
           PeriodicDamage:
             Element: 0
             Family: 3
+            DotType: 0
             Timing: 2
             Scaling: 1
             CoefficientBp: 10000
@@ -1228,6 +1237,7 @@ MonoBehaviour:
             Kind: 0
             Target: 1
             Family: 0
+            DotType: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -1321,6 +1331,7 @@ MonoBehaviour:
           PeriodicDamage:
             Element: 0
             Family: 3
+            DotType: 0
             Timing: 2
             Scaling: 1
             CoefficientBp: 10000
@@ -1355,6 +1366,7 @@ MonoBehaviour:
             Kind: 0
             Target: 1
             Family: 0
+            DotType: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -1397,74 +1409,30 @@ MonoBehaviour:
       Batches: []
       Sequence: []
   studioSchema: 1
-  studioDefinitionJson: "{\"Id\":\"fighter.pre-release.fischl.skill.2\",\"Slot\":2,\"Category\":2,\"TargetScope\":0,\"DamageAnimation\":null,\"SourceTarget\":\"Self\",\"SourceType\":\"Buff\",\"SourceEffectTags\":null,\"Ranks\":[{\"Rank\":1,\"HasCardKind\":false,\"Category\":2,\"TargetScope\":0,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.fischl.skill2.r1\",\"Kind\":10,\"Family\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":0,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":{\"SchemaVersion\":1,\"Id\":\"summon.oz\",\"NameKey\":\"Oz\",\"PresentationKey\":\"summon.oz\",\"Category\":0,\"Placement\":1,\"Duration\":1,\"MarkerRecipe\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SourceOnlyDamageReductionBp\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"summon.oz.marker\",\"NameKey\":\"Oz\",\"Polarity\":0,\"Color\":1,\"Behavior\":16,\"Stacking\":4,\"Identity\":0,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[\"summon.oz\"],\"Modifiers\":[],\"PeriodicDamage\":null,\"PeriodicHealing\":null,\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":null,\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"HasTaunt\":false,\"Reactions\":[]},\"TurnEndAttack\":{\"Spread\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Element\":3,\"DamageBonusBp\":0,\"AttackCoefficientBp\":12000,\"ReceivedDamageCoefficientBp\":0,\"Explosion\":false,\"StatusRecipeId\":null,\"StatusDuration\":0,\"StatusStackCount\":1,\"SelfHealDamageBp\":0,\"IsConfigured\":true},\"ActionTarget\":3,\"ActOnBothSidesTurnEnd\":false,\"AttackCoefficientPerDotDealtBp\":0,\"OnHitStatuses\":[],\"Auras\":[],\"CapacityCoefficientBp\":0,\"CapacityIsShield\":false,\"CapacitySourceStat\":2,\"ProtectionPriority\":0,\"DepletedStatus\":null,\"RewardRemovalCauses\":[1],\"DepletedTargets\":{\"Relation\":2,\"IncludeOwner\":true,\"IncludeReserve\":false,\"AttributeId\":null,\"TraitId\":null,\"SeriesId\":null,\"FamilyId\":null},\"ReactionFollowUp\":null}},\"DescriptionKey\":null,\"Description\":\"Summon
-    Oz\u2019s \u0E2D\u0E2D\u0E01\u0E21\u0E32 \u0E40\u0E21\u0E37\u0E48\u0E2D\u0E08\u0E1A\u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E08\u0E30\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08
-    Electro \u0E08\u0E32\u0E01 250% \u0E02\u0E2D\u0E07\u0E1E\u0E25\u0E31\u0E07\u0E42\u0E08\u0E21\u0E15\u0E35
-    2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19 \u0E40\u0E40\u0E25\u0E30 \u0E21\u0E2D\u0E1A\u0E2B\u0E25\u0E1A\u0E2B\u0E25\u0E35\u0E01
-    1 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\",\"SourceDescription\":\"Summon Oz\u2019s
-    \u0E2D\u0E2D\u0E01\u0E21\u0E32 \u0E40\u0E21\u0E37\u0E48\u0E2D\u0E08\u0E1A\u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E08\u0E30\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08
-    Electro \u0E08\u0E32\u0E01 250% \u0E02\u0E2D\u0E07\u0E1E\u0E25\u0E31\u0E07\u0E42\u0E08\u0E21\u0E15\u0E35
-    2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19 \u0E40\u0E40\u0E25\u0E30 \u0E21\u0E2D\u0E1A\u0E2B\u0E25\u0E1A\u0E2B\u0E25\u0E35\u0E01
-    1 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\",\"Provenance\":0,\"Wording\":{\"Text\":\"Summon
-    <color=#DE97F4>Oz's </color>, At the end of allies turn will deal <color=#DE97F4>Electro</color>
-    Damage equal to <color=#fbbf24><b>120%</b></color> of hero ATK for <color=#FBBF24><b>1
-    turn</b></color>\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Rank\":2,\"HasCardKind\":false,\"Category\":2,\"TargetScope\":0,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":3,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"effect.8b624493a3fb4574a52b7312b9b0fea4\",\"Kind\":1,\"Family\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SourceOnlyDamageReductionBp\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"status.reduce.damage-taken\",\"NameKey\":\"Reduce
-    Damage Taken\",\"Polarity\":0,\"Color\":0,\"Behavior\":1,\"Stacking\":1,\"Identity\":0,\"DurationClock\":0,\"DefaultDuration\":1,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[],\"Modifiers\":[{\"Target\":5,\"Stat\":0,\"Bundle\":0,\"Family\":0,\"Operation\":1,\"Amount\":5000,\"MissingHealthStepBp\":0,\"Element\":0,\"EntityDefinitionId\":null,\"AdditiveSourceStat\":1,\"AdditiveSourceStatCoefficientBp\":0,\"ScaleByStatusPotency\":false,\"PotencyCoefficientBp\":10000,\"SerializedTarget\":-1,\"SerializedStat\":-1,\"SerializedBundle\":-1,\"SerializedFamily\":-1,\"SerializedOperation\":-1,\"SerializedElement\":-1,\"ResolvedTarget\":5,\"ResolvedStat\":0,\"ResolvedBundle\":0,\"ResolvedFamily\":0,\"ResolvedOperation\":1,\"ResolvedElement\":0}],\"PeriodicDamage\":null,\"PeriodicHealing\":null,\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":null,\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"HasTaunt\":false,\"Reactions\":[]},\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":1,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.fischl.skill2.r2\",\"Kind\":10,\"Family\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":0,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":{\"SchemaVersion\":1,\"Id\":\"summon.oz\",\"NameKey\":\"Oz\",\"PresentationKey\":\"summon.oz\",\"Category\":0,\"Placement\":1,\"Duration\":2,\"MarkerRecipe\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SourceOnlyDamageReductionBp\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"summon.oz.marker\",\"NameKey\":\"Oz\",\"Polarity\":0,\"Color\":1,\"Behavior\":16,\"Stacking\":4,\"Identity\":0,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[\"summon.oz\"],\"Modifiers\":[],\"PeriodicDamage\":null,\"PeriodicHealing\":null,\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":null,\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"HasTaunt\":false,\"Reactions\":[]},\"TurnEndAttack\":{\"Spread\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Element\":3,\"DamageBonusBp\":0,\"AttackCoefficientBp\":15000,\"ReceivedDamageCoefficientBp\":0,\"Explosion\":false,\"StatusRecipeId\":null,\"StatusDuration\":0,\"StatusStackCount\":1,\"SelfHealDamageBp\":0,\"IsConfigured\":true},\"ActionTarget\":3,\"ActOnBothSidesTurnEnd\":false,\"AttackCoefficientPerDotDealtBp\":0,\"OnHitStatuses\":[],\"Auras\":[],\"CapacityCoefficientBp\":0,\"CapacityIsShield\":false,\"CapacitySourceStat\":2,\"ProtectionPriority\":0,\"DepletedStatus\":null,\"RewardRemovalCauses\":[1],\"DepletedTargets\":{\"Relation\":2,\"IncludeOwner\":true,\"IncludeReserve\":false,\"AttributeId\":null,\"TraitId\":null,\"SeriesId\":null,\"FamilyId\":null},\"ReactionFollowUp\":null}},\"DescriptionKey\":null,\"Description\":\"Summon
-    Oz\u2019s \u0E2D\u0E2D\u0E01\u0E21\u0E32 \u0E40\u0E21\u0E37\u0E48\u0E2D\u0E08\u0E1A\u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E08\u0E30\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08
-    Electro \u0E08\u0E32\u0E01 250% \u0E02\u0E2D\u0E07\u0E1E\u0E25\u0E31\u0E07\u0E42\u0E08\u0E21\u0E15\u0E35
-    2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19 \u0E40\u0E40\u0E25\u0E30 \u0E21\u0E2D\u0E1A\u0E2B\u0E25\u0E1A\u0E2B\u0E25\u0E35\u0E01
-    1 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\",\"SourceDescription\":\"Summon Oz\u2019s
-    \u0E2D\u0E2D\u0E01\u0E21\u0E32 \u0E40\u0E21\u0E37\u0E48\u0E2D\u0E08\u0E1A\u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E08\u0E30\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08
-    Electro \u0E08\u0E32\u0E01 250% \u0E02\u0E2D\u0E07\u0E1E\u0E25\u0E31\u0E07\u0E42\u0E08\u0E21\u0E15\u0E35
-    2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19 \u0E40\u0E40\u0E25\u0E30 \u0E21\u0E2D\u0E1A\u0E2B\u0E25\u0E1A\u0E2B\u0E25\u0E35\u0E01
-    1 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\",\"Provenance\":0,\"Wording\":{\"Text\":\"Summon
-    <color=#DE97F4>Oz's </color>, At the end of allies turn will deal <color=#DE97F4>Electro</color>
-    Damage equal to <color=#fbbf24><b>150%</b></color> of hero ATK for <color=#FBBF24><b>2
-    turns</b></color>, Then Grant <color=#FBBF24><b>50%</b></color> <color=#60A5FA>Reduce
-    Damage Taken</color>  for <color=#FBBF24><b>1 turn</b></color>\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Rank\":3,\"HasCardKind\":false,\"Category\":2,\"TargetScope\":0,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":3,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.fischl.skill2.evade\",\"Kind\":1,\"Family\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SourceOnlyDamageReductionBp\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"status.buff.evade\",\"NameKey\":\"Evasion\",\"Polarity\":0,\"Color\":0,\"Behavior\":0,\"Stacking\":1,\"Identity\":0,\"DurationClock\":0,\"DefaultDuration\":1,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[],\"Modifiers\":[],\"PeriodicDamage\":null,\"PeriodicHealing\":null,\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":true,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":null,\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"HasTaunt\":false,\"Reactions\":[]},\"StatTransfer\":null,\"StatusDurationOverride\":1,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":0,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.fischl.skill2.r3\",\"Kind\":10,\"Family\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":0,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":{\"SchemaVersion\":1,\"Id\":\"summon.oz\",\"NameKey\":\"Oz\",\"PresentationKey\":\"summon.oz\",\"Category\":0,\"Placement\":1,\"Duration\":2,\"MarkerRecipe\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SourceOnlyDamageReductionBp\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"summon.oz.marker\",\"NameKey\":\"Oz\",\"Polarity\":0,\"Color\":1,\"Behavior\":16,\"Stacking\":4,\"Identity\":0,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[\"summon.oz\"],\"Modifiers\":[],\"PeriodicDamage\":null,\"PeriodicHealing\":null,\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":null,\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"HasTaunt\":false,\"Reactions\":[]},\"TurnEndAttack\":{\"Spread\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Element\":3,\"DamageBonusBp\":0,\"AttackCoefficientBp\":25000,\"ReceivedDamageCoefficientBp\":0,\"Explosion\":false,\"StatusRecipeId\":null,\"StatusDuration\":0,\"StatusStackCount\":1,\"SelfHealDamageBp\":0,\"IsConfigured\":true},\"ActionTarget\":3,\"ActOnBothSidesTurnEnd\":false,\"AttackCoefficientPerDotDealtBp\":0,\"OnHitStatuses\":[],\"Auras\":[],\"CapacityCoefficientBp\":0,\"CapacityIsShield\":false,\"CapacitySourceStat\":2,\"ProtectionPriority\":0,\"DepletedStatus\":null,\"RewardRemovalCauses\":[1],\"DepletedTargets\":{\"Relation\":2,\"IncludeOwner\":true,\"IncludeReserve\":false,\"AttributeId\":null,\"TraitId\":null,\"SeriesId\":null,\"FamilyId\":null},\"ReactionFollowUp\":null}},\"DescriptionKey\":null,\"Description\":\"Summon
-    Oz\u2019s \u0E2D\u0E2D\u0E01\u0E21\u0E32 \u0E40\u0E21\u0E37\u0E48\u0E2D\u0E08\u0E1A\u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E08\u0E30\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08
-    Electro \u0E08\u0E32\u0E01 250% \u0E02\u0E2D\u0E07\u0E1E\u0E25\u0E31\u0E07\u0E42\u0E08\u0E21\u0E15\u0E35
-    2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19 \u0E40\u0E40\u0E25\u0E30 \u0E21\u0E2D\u0E1A\u0E2B\u0E25\u0E1A\u0E2B\u0E25\u0E35\u0E01
-    1 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\",\"SourceDescription\":\"Summon Oz\u2019s
-    \u0E2D\u0E2D\u0E01\u0E21\u0E32 \u0E40\u0E21\u0E37\u0E48\u0E2D\u0E08\u0E1A\u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E08\u0E30\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08
-    Electro \u0E08\u0E32\u0E01 250% \u0E02\u0E2D\u0E07\u0E1E\u0E25\u0E31\u0E07\u0E42\u0E08\u0E21\u0E15\u0E35
-    2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19 \u0E40\u0E40\u0E25\u0E30 \u0E21\u0E2D\u0E1A\u0E2B\u0E25\u0E1A\u0E2B\u0E25\u0E35\u0E01
-    1 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\",\"Provenance\":0,\"Wording\":{\"Text\":\"Summon
-    <color=#DE97F4>Oz's </color>, At the end of allies turn will deal <color=#DE97F4>Electro</color>
-    Damage equal to <color=#fbbf24><b>250%</b></color> of hero ATK and for <color=#FBBF24><b>2
-    turns</b></color> Then Grant <color=#60A5FA><b>Evasion</b></color>  for <color=#FBBF24><b>1
-    turn</b></color>\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}}],\"Variants\":[],\"ValueOverrides\":[]}"
+  studioDefinitionJson: "{\"Id\":\"fighter.pre-release.fischl.skill.2\",\"Slot\":2,\"Category\":2,\"HasAuthoredCategory\":true,\"TargetScope\":0,\"DamageAnimation\":null,\"SourceTarget\":\"Self\",\"SourceType\":\"Buff\",\"SourceEffectTags\":null,\"Ranks\":[{\"Rank\":1,\"HasCardKind\":false,\"Category\":2,\"TargetScope\":0,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.fischl.skill2.r1\",\"Kind\":10,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":0,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":{\"SchemaVersion\":1,\"Id\":\"summon.oz\",\"NameKey\":\"Oz\",\"PresentationKey\":\"summon.oz\",\"Category\":0,\"Placement\":1,\"Duration\":1,\"MarkerRecipe\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SourceOnlyDamageReductionBp\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"summon.oz.marker\",\"NameKey\":\"Oz\",\"Polarity\":0,\"Color\":1,\"Behavior\":16,\"Stacking\":4,\"Identity\":0,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[\"summon.oz\"],\"Modifiers\":[],\"PeriodicDamage\":null,\"PeriodicHealing\":null,\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":null,\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"HasTaunt\":false,\"Reactions\":[]},\"TurnEndAttack\":{\"Spread\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Element\":3,\"DamageBonusBp\":0,\"AttackCoefficientBp\":12000,\"ReceivedDamageCoefficientBp\":0,\"Explosion\":false,\"StatusRecipeId\":null,\"StatusDuration\":0,\"StatusStackCount\":1,\"SelfHealDamageBp\":0,\"IsConfigured\":true},\"ActionTarget\":3,\"ActOnBothSidesTurnEnd\":false,\"AttackCoefficientPerDotDealtBp\":0,\"OnHitStatuses\":[],\"Auras\":[],\"CapacityCoefficientBp\":0,\"CapacityIsShield\":false,\"CapacitySourceStat\":2,\"ProtectionPriority\":0,\"DepletedStatus\":null,\"RewardRemovalCauses\":[1],\"DepletedTargets\":{\"Relation\":2,\"IncludeOwner\":true,\"IncludeReserve\":false,\"AttributeId\":null,\"TraitId\":null,\"SeriesId\":null,\"FamilyId\":null},\"ReactionFollowUp\":null}},\"DescriptionKey\":null,\"Description\":\"Summon Oz\u2019s \u0E2D\u0E2D\u0E01\u0E21\u0E32 \u0E40\u0E21\u0E37\u0E48\u0E2D\u0E08\u0E1A\u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E08\u0E30\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 Electro \u0E08\u0E32\u0E01 250% \u0E02\u0E2D\u0E07\u0E1E\u0E25\u0E31\u0E07\u0E42\u0E08\u0E21\u0E15\u0E35 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19 \u0E40\u0E40\u0E25\u0E30 \u0E21\u0E2D\u0E1A\u0E2B\u0E25\u0E1A\u0E2B\u0E25\u0E35\u0E01 1 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\",\"SourceDescription\":\"Summon Oz\u2019s \u0E2D\u0E2D\u0E01\u0E21\u0E32 \u0E40\u0E21\u0E37\u0E48\u0E2D\u0E08\u0E1A\u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E08\u0E30\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 Electro \u0E08\u0E32\u0E01 250% \u0E02\u0E2D\u0E07\u0E1E\u0E25\u0E31\u0E07\u0E42\u0E08\u0E21\u0E15\u0E35 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19 \u0E40\u0E40\u0E25\u0E30 \u0E21\u0E2D\u0E1A\u0E2B\u0E25\u0E1A\u0E2B\u0E25\u0E35\u0E01 1 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\",\"Provenance\":0,\"Wording\":{\"Text\":\"Summon <color=#DE97F4>Oz's </color>, At the end of allies turn will deal <color=#DE97F4>Electro</color> Damage equal to <color=#fbbf24><b>120%</b></color> of hero ATK for <color=#FBBF24><b>1 turn</b></color>\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Rank\":2,\"HasCardKind\":false,\"Category\":2,\"TargetScope\":0,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":1,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"effect.8b624493a3fb4574a52b7312b9b0fea4\",\"Kind\":1,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SourceOnlyDamageReductionBp\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"status.reduce.damage-taken\",\"NameKey\":\"Reduce Damage Taken\",\"Polarity\":0,\"Color\":0,\"Behavior\":1,\"Stacking\":1,\"Identity\":0,\"DurationClock\":0,\"DefaultDuration\":1,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[],\"Modifiers\":[{\"Target\":5,\"Stat\":0,\"Bundle\":0,\"Family\":0,\"Operation\":1,\"Amount\":5000,\"MissingHealthStepBp\":0,\"Element\":0,\"EntityDefinitionId\":null,\"AdditiveSourceStat\":1,\"AdditiveSourceStatCoefficientBp\":0,\"ScaleByStatusPotency\":false,\"PotencyCoefficientBp\":10000,\"SerializedTarget\":-1,\"SerializedStat\":-1,\"SerializedBundle\":-1,\"SerializedFamily\":-1,\"SerializedOperation\":-1,\"SerializedElement\":-1,\"SerializedDotType\":-1,\"DotType\":0,\"IsLegacyDotDealt\":false,\"ResolvedTarget\":5,\"ResolvedStat\":0,\"ResolvedBundle\":0,\"ResolvedFamily\":0,\"ResolvedOperation\":1,\"ResolvedElement\":0,\"ResolvedDotType\":0}],\"PeriodicDamage\":null,\"PeriodicHealing\":null,\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":null,\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"HasTaunt\":false,\"Reactions\":[]},\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":1,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.fischl.skill2.r2\",\"Kind\":10,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":0,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":{\"SchemaVersion\":1,\"Id\":\"summon.oz\",\"NameKey\":\"Oz\",\"PresentationKey\":\"summon.oz\",\"Category\":0,\"Placement\":1,\"Duration\":2,\"MarkerRecipe\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SourceOnlyDamageReductionBp\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"summon.oz.marker\",\"NameKey\":\"Oz\",\"Polarity\":0,\"Color\":1,\"Behavior\":16,\"Stacking\":4,\"Identity\":0,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[\"summon.oz\"],\"Modifiers\":[],\"PeriodicDamage\":null,\"PeriodicHealing\":null,\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":null,\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"HasTaunt\":false,\"Reactions\":[]},\"TurnEndAttack\":{\"Spread\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Element\":3,\"DamageBonusBp\":0,\"AttackCoefficientBp\":15000,\"ReceivedDamageCoefficientBp\":0,\"Explosion\":false,\"StatusRecipeId\":null,\"StatusDuration\":0,\"StatusStackCount\":1,\"SelfHealDamageBp\":0,\"IsConfigured\":true},\"ActionTarget\":3,\"ActOnBothSidesTurnEnd\":false,\"AttackCoefficientPerDotDealtBp\":0,\"OnHitStatuses\":[],\"Auras\":[],\"CapacityCoefficientBp\":0,\"CapacityIsShield\":false,\"CapacitySourceStat\":2,\"ProtectionPriority\":0,\"DepletedStatus\":null,\"RewardRemovalCauses\":[1],\"DepletedTargets\":{\"Relation\":2,\"IncludeOwner\":true,\"IncludeReserve\":false,\"AttributeId\":null,\"TraitId\":null,\"SeriesId\":null,\"FamilyId\":null},\"ReactionFollowUp\":null}},\"DescriptionKey\":null,\"Description\":\"Summon Oz\u2019s \u0E2D\u0E2D\u0E01\u0E21\u0E32 \u0E40\u0E21\u0E37\u0E48\u0E2D\u0E08\u0E1A\u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E08\u0E30\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 Electro \u0E08\u0E32\u0E01 250% \u0E02\u0E2D\u0E07\u0E1E\u0E25\u0E31\u0E07\u0E42\u0E08\u0E21\u0E15\u0E35 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19 \u0E40\u0E40\u0E25\u0E30 \u0E21\u0E2D\u0E1A\u0E2B\u0E25\u0E1A\u0E2B\u0E25\u0E35\u0E01 1 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\",\"SourceDescription\":\"Summon Oz\u2019s \u0E2D\u0E2D\u0E01\u0E21\u0E32 \u0E40\u0E21\u0E37\u0E48\u0E2D\u0E08\u0E1A\u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E08\u0E30\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 Electro \u0E08\u0E32\u0E01 250% \u0E02\u0E2D\u0E07\u0E1E\u0E25\u0E31\u0E07\u0E42\u0E08\u0E21\u0E15\u0E35 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19 \u0E40\u0E40\u0E25\u0E30 \u0E21\u0E2D\u0E1A\u0E2B\u0E25\u0E1A\u0E2B\u0E25\u0E35\u0E01 1 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\",\"Provenance\":0,\"Wording\":{\"Text\":\"Summon <color=#DE97F4>Oz's </color>, At the end of allies turn will deal <color=#DE97F4>Electro</color> Damage equal to <color=#fbbf24><b>150%</b></color> of hero ATK for <color=#FBBF24><b>2 turns</b></color>, Then Grant <color=#FBBF24><b>50%</b></color> <color=#60A5FA>Reduce Damage Taken</color>  for <color=#FBBF24><b>1 turn</b></color>\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Rank\":3,\"HasCardKind\":false,\"Category\":2,\"TargetScope\":0,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":3,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.fischl.skill2.evade\",\"Kind\":1,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SourceOnlyDamageReductionBp\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"status.buff.evade\",\"NameKey\":\"Evasion\",\"Polarity\":0,\"Color\":0,\"Behavior\":0,\"Stacking\":1,\"Identity\":0,\"DurationClock\":0,\"DefaultDuration\":1,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[],\"Modifiers\":[],\"PeriodicDamage\":null,\"PeriodicHealing\":null,\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":true,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":null,\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"HasTaunt\":false,\"Reactions\":[]},\"StatTransfer\":null,\"StatusDurationOverride\":1,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":0,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.fischl.skill2.r3\",\"Kind\":10,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"Target\":0,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":{\"SchemaVersion\":1,\"Id\":\"summon.oz\",\"NameKey\":\"Oz\",\"PresentationKey\":\"summon.oz\",\"Category\":0,\"Placement\":1,\"Duration\":2,\"MarkerRecipe\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SourceOnlyDamageReductionBp\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"summon.oz.marker\",\"NameKey\":\"Oz\",\"Polarity\":0,\"Color\":1,\"Behavior\":16,\"Stacking\":4,\"Identity\":0,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":0,\"Tags\":[\"summon.oz\"],\"Modifiers\":[],\"PeriodicDamage\":null,\"PeriodicHealing\":null,\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":null,\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"HasTaunt\":false,\"Reactions\":[]},\"TurnEndAttack\":{\"Spread\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Element\":3,\"DamageBonusBp\":0,\"AttackCoefficientBp\":25000,\"ReceivedDamageCoefficientBp\":0,\"Explosion\":false,\"StatusRecipeId\":null,\"StatusDuration\":0,\"StatusStackCount\":1,\"SelfHealDamageBp\":0,\"IsConfigured\":true},\"ActionTarget\":3,\"ActOnBothSidesTurnEnd\":false,\"AttackCoefficientPerDotDealtBp\":0,\"OnHitStatuses\":[],\"Auras\":[],\"CapacityCoefficientBp\":0,\"CapacityIsShield\":false,\"CapacitySourceStat\":2,\"ProtectionPriority\":0,\"DepletedStatus\":null,\"RewardRemovalCauses\":[1],\"DepletedTargets\":{\"Relation\":2,\"IncludeOwner\":true,\"IncludeReserve\":false,\"AttributeId\":null,\"TraitId\":null,\"SeriesId\":null,\"FamilyId\":null},\"ReactionFollowUp\":null}},\"DescriptionKey\":null,\"Description\":\"Summon Oz\u2019s \u0E2D\u0E2D\u0E01\u0E21\u0E32 \u0E40\u0E21\u0E37\u0E48\u0E2D\u0E08\u0E1A\u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E08\u0E30\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 Electro \u0E08\u0E32\u0E01 250% \u0E02\u0E2D\u0E07\u0E1E\u0E25\u0E31\u0E07\u0E42\u0E08\u0E21\u0E15\u0E35 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19 \u0E40\u0E40\u0E25\u0E30 \u0E21\u0E2D\u0E1A\u0E2B\u0E25\u0E1A\u0E2B\u0E25\u0E35\u0E01 1 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\",\"SourceDescription\":\"Summon Oz\u2019s \u0E2D\u0E2D\u0E01\u0E21\u0E32 \u0E40\u0E21\u0E37\u0E48\u0E2D\u0E08\u0E1A\u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\u0E15\u0E19\u0E40\u0E2D\u0E07\u0E08\u0E30\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 Electro \u0E08\u0E32\u0E01 250% \u0E02\u0E2D\u0E07\u0E1E\u0E25\u0E31\u0E07\u0E42\u0E08\u0E21\u0E15\u0E35 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19 \u0E40\u0E40\u0E25\u0E30 \u0E21\u0E2D\u0E1A\u0E2B\u0E25\u0E1A\u0E2B\u0E25\u0E35\u0E01 1 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\",\"Provenance\":0,\"Wording\":{\"Text\":\"Summon <color=#DE97F4>Oz's </color>, At the end of allies turn will deal <color=#DE97F4>Electro</color> Damage equal to <color=#fbbf24><b>250%</b></color> of hero ATK and for <color=#FBBF24><b>2 turns</b></color> Then Grant <color=#60A5FA><b>Evasion</b></color>  for <color=#FBBF24><b>1 turn</b></color>\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}}],\"Variants\":[],\"ValueOverrides\":[]}"
   references:
     version: 2
     RefIds:
-    - rid: 1000
+    - rid: 1001
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
-        Text: Summon <color=#DE97F4>Oz's </color>, At the end of allies turn will
-          deal <color=#DE97F4>Electro</color> Damage equal to <color=#fbbf24><b>120%</b></color>
-          of hero ATK for <color=#FBBF24><b>1 turn</b></color>
+        Text: Summon <color=#DE97F4>Oz's </color>, At the end of allies turn will deal <color=#DE97F4>Electro</color> Damage equal to <color=#fbbf24><b>120%</b></color> of hero ATK for <color=#FBBF24><b>1 turn</b></color>
         AutoHighlight: 0
         AutomaticKeywords: 1
         KeywordNotes: 
         Highlights: []
-    - rid: 1003
+    - rid: 1002
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
-        Text: Summon <color=#DE97F4>Oz's </color>, At the end of allies turn will
-          deal <color=#DE97F4>Electro</color> Damage equal to <color=#fbbf24><b>150%</b></color>
-          of hero ATK for <color=#FBBF24><b>2 turns</b></color>, Then Grant <color=#FBBF24><b>50%</b></color>
-          <color=#60A5FA>Reduce Damage Taken</color>  for <color=#FBBF24><b>1 turn</b></color>
+        Text: Summon <color=#DE97F4>Oz's </color>, At the end of allies turn will deal <color=#DE97F4>Electro</color> Damage equal to <color=#fbbf24><b>150%</b></color> of hero ATK for <color=#FBBF24><b>2 turns</b></color>, Then Grant <color=#FBBF24><b>50%</b></color> <color=#60A5FA>Reduce Damage Taken</color>  for <color=#FBBF24><b>1 turn</b></color>
         AutoHighlight: 0
         AutomaticKeywords: 1
         KeywordNotes: 
         Highlights: []
-    - rid: 1004
+    - rid: 1005
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
-        Text: Summon <color=#DE97F4>Oz's </color>, At the end of allies turn will
-          deal <color=#DE97F4>Electro</color> Damage equal to <color=#fbbf24><b>250%</b></color>
-          of hero ATK and for <color=#FBBF24><b>2 turns</b></color> Then Grant <color=#60A5FA><b>Evasion</b></color> 
-          for <color=#FBBF24><b>1 turn</b></color>
+        Text: Summon <color=#DE97F4>Oz's </color>, At the end of allies turn will deal <color=#DE97F4>Electro</color> Damage equal to <color=#fbbf24><b>250%</b></color> of hero ATK and for <color=#FBBF24><b>2 turns</b></color> Then Grant <color=#60A5FA><b>Evasion</b></color>  for <color=#FBBF24><b>1 turn</b></color>
         AutoHighlight: 0
         AutomaticKeywords: 1
         KeywordNotes: 

@@ -44,7 +44,7 @@ namespace FightingAllstar.Presentation.Combat
             foreach (var pair in desired)
             {
                 profiledCapacity += pair.Value;
-                var key = fighter.Id + "\0" + pair.Key.GetInstanceID();
+                var key = fighter.Id + "\0" + pair.Key.GetEntityId().ToString();
                 if (!_profiledShields.TryGetValue(key, out var slot) || slot.Visual == null)
                 {
                     if (!TryView(fighter.Id, out var view)) continue;
@@ -72,7 +72,7 @@ namespace FightingAllstar.Presentation.Combat
                 {
                     if (!visible)
                     {
-                        var key = fighter.Id + "\0" + slot.Visual.Profile.GetInstanceID();
+                        var key = fighter.Id + "\0" + slot.Visual.Profile.GetEntityId().ToString();
                         _profiledShields.Remove(key); PoolShield(slot.Visual.Profile, slot.Visual);
                     }
                     else slot.Visual.Synchronize(0, false, cause?.Kind == BattleEventKind.DamageApplied, Time.unscaledTime);

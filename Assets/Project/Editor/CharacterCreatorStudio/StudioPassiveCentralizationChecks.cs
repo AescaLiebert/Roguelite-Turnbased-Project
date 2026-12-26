@@ -151,7 +151,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 Field<EnumField>(auraEditor, "Modifier target").value = ModifierTarget.StatBundle;
                 Check(auraEditor.Q<EnumField>("studio-modifier-bundle") != null && auraEditor.Q<EnumField>("studio-modifier-family") == null &&
                     auraEditor.Query<EnumField>().ToList().All(f => f.label != "Stat" && f.label != "Operation"), "Bundle modifiers show only applicable target fields.");
-                Field<EnumField>(auraEditor, "Modifier target").value = ModifierTarget.FamilyDamageDealt;
+                Field<EnumField>(auraEditor, "Modifier target").value = ModifierTarget.DamageDealt;
                 Field<EnumField>(auraEditor, "Damage family").value = DamageFamily.DamageOverTime;
                 Check(auraEditor.Q<EnumField>("studio-modifier-bundle") == null && auraEditor.Q<EnumField>("studio-modifier-family") != null &&
                     root.Q<Label>("passive.summary.native.check.aura").text.Contains("Damage Over Time damage dealt"), "Changing target hides bundle fields and refreshes the family-damage preview.");

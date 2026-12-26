@@ -1,61 +1,919 @@
 @import url("project://database/Assets/Project/Resources/UI/ScreenShell.uss?fileID=7433441132597879392&guid=6d1566d098bce684493804ab080e2ee6&type=3#ScreenShell");
-.arena-background { background-image: url("../Art/UI/MainMenu/ArenaBackground.png"); }
-.hero-stage { left: 18%; right: -4%; top: 0; bottom: -3%; justify-content: center; align-items: center; overflow: hidden; }
-.hero-art { position: absolute; left: 0; right: 0; top: 0; bottom: 0; width: 100%; height: 100%; opacity: .96; }
-.home-body { justify-content: flex-end; align-items: flex-start; padding: 34px 48px; }
-.home-menu { width: 44%; max-width: 760px; min-width: 440px; }
-.route-card { flex-direction: row; min-height: 176px; margin-bottom: 14px; padding: 12px; align-items: center; background-color: rgba(8, 18, 30, .78); }
-.route-art { width: 36%; height: 145px; flex-shrink: 0; overflow: hidden; background-image: url("../Art/UI/DungeonEntry/ArenaBackground.png"); -unity-background-scale-mode: scale-and-crop; justify-content: flex-end; }
-.route-series { font-size: 18px; padding: 5px 8px; background-color: rgba(4, 12, 24, .7); color: rgb(240, 220, 171); white-space: normal; }
-.route-copy { flex-grow: 1; min-width: 0; padding-left: 18px; }
-.route-eyebrow { font-size: 15px; color: rgb(161, 195, 218); letter-spacing: 1px; margin-bottom: 6px; }
-.route-title { font-size: 32px; white-space: normal; margin-bottom: 8px; }
-.route-fact { font-size: 20px; color: rgb(169, 208, 235); white-space: normal; margin-bottom: 5px; }
-.battle-button { min-height: 88px; font-size: 40px; margin-bottom: 2px; }
-.utility-button { flex-direction: row; align-items: center; justify-content: center; min-height: 84px; min-width: 0; margin-top: 12px; }
-.utility-button Label, .inventory-button { font-size: 36px; }
-.summon-button { border-color: rgb(233, 190, 108); color: rgb(252, 220, 162); background-color: rgba(37, 30, 24, .86); }
-.training-button { border-color: rgb(113, 174, 228); color: rgb(183, 218, 251); }
-.backpack-button { border-color: rgb(179, 156, 221); color: rgb(217, 201, 250); font-size: 32px; }
-.inventory-button { border-color: rgb(119, 220, 203); color: rgb(176, 237, 222); padding: 12px 22px; }
-.home-small-actions { flex-direction: row; }
-.home-small-actions .utility-button { flex-grow: 1; flex-basis: 0; }
-.home-small-actions .training-button { margin-right: 12px; }
-.home-small-actions .utility-button Label { font-size: 30px; }
-.inventory-screen { position: absolute; left: 0; right: 0; top: 84px; bottom: 0; }
-.summon-icon, .training-icon { width: 54px; height: 54px; margin-right: 14px; }
-.compact-layout .home-body { padding: 22px 32px; }
-.compact-layout .hero-stage { left: 14%; right: -7%; }
-.compact-layout .home-menu { width: 50%; min-width: 430px; }
-.compact-layout .utility-button { min-height: 64px; margin-top: 10px; }
-.compact-layout .utility-button Label, .compact-layout .inventory-button { font-size: 30px; }
-.compact-layout .battle-button { min-height: 72px; font-size: 34px; }
-.compact-layout .route-card { min-height: 140px; margin-bottom: 10px; }
-.compact-layout .route-art { height: 118px; }
-.compact-layout .route-title { font-size: 27px; }
-.compact-layout .route-fact { font-size: 18px; }
-.compact-layout .home-small-actions .utility-button Label, .compact-layout .backpack-button { font-size: 26px; }
-.compact-layout .summon-icon, .compact-layout .training-icon { width: 42px; height: 42px; margin-right: 10px; }
-.narrow-layout .home-body { padding: 24px; }
-.narrow-layout .hero-stage { left: 0; right: 0; top: 82px; bottom: 28%; }
-.narrow-layout .home-menu { width: 100%; min-width: 0; max-width: none; }
-.narrow-layout .utility-button { min-height: 80px; }
-.narrow-layout .battle-button { min-height: 88px; }
-.narrow-layout .route-art { height: 150px; }
-.narrow-layout .route-title { font-size: 32px; }
-.loading-message { position: absolute; left: 25%; right: 25%; top: 45%; padding: 24px; background-color: rgb(14, 23, 45); font-size: 24px; -unity-text-align: middle-center; }
-.training-overlay { position: absolute; left: 0; right: 0; top: 84px; bottom: 0; background-color: rgba(0, 0, 0, .9); padding: 28px; }
-.training-panel { flex-grow: 1; min-height: 0; background-color: rgb(20, 30, 48); border-width: 1px; border-color: rgb(80, 157, 204); padding: 18px; }
-.training-toolbar { flex-direction: row; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
-.training-toolbar > * { margin-right: 14px; margin-bottom: 6px; }
-#training-title { flex-grow: 1; font-size: 24px; }
-.training-toolbar .unity-base-field { min-width: 190px; }
-.training-toolbar .unity-base-field__label { min-width: 80px; }
-.training-status { margin-bottom: 12px; color: rgb(147, 209, 234); white-space: normal; }
-.training-scroll { flex-grow: 1; min-height: 0; }
-.training-grid { flex-direction: row; flex-wrap: wrap; align-content: flex-start; }
-.training-character { width: 150px; min-height: 178px; margin: 6px; padding: 8px; align-items: center; background-color: rgb(34, 49, 76); border-width: 1px; border-color: rgb(64, 103, 130); }
-.training-character:hover { background-color: rgb(43, 83, 122); }
-.training-character > Label { white-space: normal; -unity-text-align: middle-center; font-size: 16px; }
-.play-view { position: absolute; top: 0; right: 0; bottom: 0; left: 0; }
-#battle.battle-button { -unity-font-definition: resource("UI/zh-cn"); }
+
+/* ============================================================================
+   Main Menu — Figma Fighting Allstar Frame (8:62) + Responsive Auto Layout
+   ============================================================================ */
+
+.menu-viewport {
+    background-color: #141414;
+}
+
+.menu-stage {
+    position: relative;
+    overflow: hidden;
+}
+
+.mm-fill {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+}
+
+.mm-pattern-src {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+    visibility: hidden;
+}
+
+/* ── Background Stack ──────────────────────────────────────────────────────── */
+
+.mm-bg-layer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    overflow: hidden;
+}
+
+.mm-bg-hatch-src {
+    background-image: url("../../Figma/Fighting-Allstar/images/img-1hxe2vc03d1tfh0bzx0qa0zbvfhz-4483396.png");
+}
+
+.mm-bg-spotlight {
+    background-image: url("../../Figma/Fighting-Allstar/images/img-1vsos4315n5uvs0nqyd560h1p5ii-470113.png");
+    -unity-background-scale-mode: scale-and-crop;
+    opacity: 0.94;
+}
+
+.mm-wall-pattern-src {
+    background-image: url("../../Figma/Fighting-Allstar/images/img-1ets1vk0disl2o151vlik06hmx36-525637.png");
+}
+
+.mm-wall-pattern-layer {
+    top: -40px;
+    bottom: -40px;
+}
+
+/* ── Dynamic Character Backdrop Typography (Figma 10:190 & 12:192) ─────────── */
+
+.mm-hero-name-backdrop {
+    position: absolute;
+    left: 4.38%;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    justify-content: center;
+    -unity-text-align: middle-left;
+    white-space: normal;
+    font-size: 250px;
+    color: rgba(196, 196, 196, 0.24);
+    -unity-font-definition: url("../Art/UI/MainMenu/GenshinImpactDripFont.ttf");
+    overflow: hidden;
+}
+
+.mm-hero-lore-backdrop {
+    position: absolute;
+    left: 53.65%;
+    right: 1.56%;
+    top: 43.5%;
+    bottom: 0;
+    justify-content: center;
+    -unity-text-align: middle-center;
+    white-space: normal;
+    font-size: 25px;
+    letter-spacing: 2.5px;
+    color: rgba(196, 196, 196, 0.20);
+    -unity-font-definition: url("../Resources/UI/zh-cn.ttf");
+    overflow: hidden;
+}
+
+/* ── Home Stage & Hero Art + Attribute Shadow (Figma 8:126, 8:122) ─────────── */
+
+.mm-home-screen {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    padding: 0;
+}
+
+.mm-hero-stage {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    overflow: hidden;
+}
+
+.mm-hero-shadow-wrap {
+    position: absolute;
+    left: 38.7%;
+    top: 5.2%;
+    width: 53.33%;
+    height: 94.8%;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.mm-hero-art-wrap {
+    position: absolute;
+    left: 40.52%;
+    top: 5.46%;
+    width: 53.33%;
+    height: 94.8%;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.mm-hero-shadow,
+.mm-hero-art {
+    width: 100%;
+    height: 100%;
+}
+
+/* ── Bottom Bar (Figma Rectangle 2 8:67 — Height 100px, behind hero art & buttons) ── */
+
+.mm-bottom-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 100px;
+    background-color: rgba(16, 16, 18, 0.86);
+    border-top-width: 1px;
+    border-top-color: rgba(165, 203, 207, 0.5);
+    overflow: hidden;
+}
+
+/* ── Top Header (Figma 16:264 — Transparent Floating Auto Layout Row) ──────── */
+
+.mm-top-header {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 100px;
+    flex-direction: row;
+    align-items: center;
+    overflow: hidden;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.mm-header-display {
+    flex-direction: row;
+    align-items: center;
+    height: 100px;
+    padding-left: 26px;
+    padding-right: 12px;
+    flex-shrink: 0;
+}
+
+.mm-header-spacer {
+    flex-grow: 1;
+    min-width: 16px;
+}
+
+.mm-header-navigator {
+    flex-direction: row;
+    align-items: center;
+    padding-right: 27px;
+    flex-shrink: 0;
+}
+
+/* Back button & sub-screen section title (visible only inside CharacterInventory / Hub / Codex) */
+
+.mm-back-btn {
+    width: 54px;
+    height: 65px;
+    margin-right: 14px;
+    padding: 0;
+    border-radius: 30px;
+    border-width: 4px;
+    border-color: #505050;
+    background-color: #000000;
+    color: #FFFFFF;
+    font-size: 46px;
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("../Art/UI/MainMenu/BarlowCondensed-ExtraBoldItalic.ttf");
+    transition-property: border-color, background-color, scale;
+    transition-duration: 140ms;
+    transition-timing-function: ease-out;
+}
+
+.mm-back-btn:hover {
+    border-color: #CFD807;
+    background-color: #1A1A1A;
+    scale: 1.05 1.05;
+}
+
+.mm-back-btn:active {
+    scale: 0.95 0.95;
+}
+
+.mm-section-title {
+    margin-right: 16px;
+    font-size: 28px;
+    letter-spacing: 1.5px;
+    color: #CFD807;
+    -unity-font-definition: url("../Art/UI/MainMenu/BarlowCondensed-ExtraBoldItalic.ttf");
+}
+
+/* Player Level Badge (Figma 16:251) */
+
+.mm-level-badge {
+    width: 76px;
+    height: 82px;
+    margin-right: 20px;
+    padding: 0;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    flex-shrink: 0;
+    transition-property: scale;
+    transition-duration: 140ms;
+}
+
+.mm-level-badge:hover {
+    scale: 1.06 1.06;
+}
+
+.mm-level-badge:active {
+    scale: 0.95 0.95;
+}
+
+.mm-level-pill {
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 75px;
+    height: 65px;
+    border-radius: 30px;
+    border-width: 4px;
+    border-color: #505050;
+    background-color: #000000;
+}
+
+.mm-level-badge:hover .mm-level-pill {
+    border-color: #CFD807;
+}
+
+.mm-level-prefix {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 2px;
+    height: 22px;
+    color: #FFFFFF;
+    font-size: 18px;
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("../Resources/UI/zh-cn.ttf");
+    -unity-text-outline-width: 2px;
+    -unity-text-outline-color: #000000;
+    text-shadow: 0px 3px 0px #000000;
+}
+
+.mm-level-value {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 21px;
+    bottom: 2px;
+    color: #FFFFFF;
+    font-size: 44px;
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("../Resources/UI/zh-cn.ttf");
+    -unity-text-outline-width: 2px;
+    -unity-text-outline-color: #000000;
+    text-shadow: 0px 3px 0px #000000;
+}
+
+/* Display Name Pill (Figma 16:238) */
+
+.mm-top-header .mm-profile-pill {
+    width: 214px;
+    height: 65px;
+    margin-left: 0;
+    margin-right: 20px;
+    padding: 0 12px;
+    border-radius: 30px;
+    border-width: 4px;
+    border-color: #505050;
+    background-color: #000000;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    overflow: hidden;
+    transition-property: border-color, background-color, scale;
+    transition-duration: 140ms;
+    transition-timing-function: ease-out;
+}
+
+.mm-top-header .mm-profile-pill:hover {
+    border-color: #CFD807;
+    background-color: #141418;
+    scale: 1.03 1.03;
+}
+
+.mm-profile-name {
+    color: #FFFFFF;
+    font-size: 22px;
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -unity-font-definition: url("../Resources/UI/zh-cn.ttf");
+}
+
+/* Currency Pills (Figma 16:239 & 16:242) */
+
+.mm-currency-pill {
+    width: 230px;
+    height: 65px;
+    margin-right: 20px;
+    padding: 0 18px 0 6px;
+    flex-direction: row;
+    align-items: center;
+    border-radius: 30px;
+    border-width: 4px;
+    border-color: #505050;
+    background-color: #000000;
+    flex-shrink: 0;
+    transition-property: border-color, background-color, scale;
+    transition-duration: 140ms;
+    transition-timing-function: ease-out;
+}
+
+.mm-currency-pill:hover {
+    border-color: #CFD807;
+    background-color: #141418;
+    scale: 1.03 1.03;
+}
+
+.mm-currency-pill:active {
+    scale: 0.97 0.97;
+}
+
+.mm-currency-icon {
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
+    border-radius: 30px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.mm-diamond-icon {
+    background-image: url("../../Figma/Fighting-Allstar/images/img-1mr4a3a1i3otob13kgwqv1izsy1i-659693.png");
+}
+
+.mm-coin-icon {
+    background-image: url("../../Figma/Fighting-Allstar/images/img-1bvzp0g0copasn1qatpax06dhygf-1038588.png");
+}
+
+.mm-currency-value {
+    flex-grow: 1;
+    min-width: 0;
+    margin-left: 10px;
+    color: #FFFFFF;
+    font-size: 24px;
+    -unity-text-align: middle-right;
+    white-space: nowrap;
+    -unity-font-definition: url("../Resources/UI/zh-cn.ttf");
+}
+
+/* Top-Right Circular Buttons (Figma 16:250: Backpack, Codex, Settings) */
+
+.mm-circle-btn {
+    width: 76px;
+    height: 76px;
+    margin-left: 25px;
+    padding: 0;
+    border-radius: 38px;
+    border-width: 5px;
+    border-color: #505050;
+    background-color: #000000;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition-property: border-color, background-color, scale;
+    transition-duration: 140ms;
+    transition-timing-function: ease-out;
+}
+
+.mm-circle-btn:hover {
+    border-color: #CFD807;
+    background-color: #1B1B1F;
+    scale: 1.09 1.09;
+}
+
+.mm-circle-btn:active {
+    scale: 0.94 0.94;
+}
+
+.mm-circle-icon {
+    width: 56px;
+    height: 56px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.mm-backpack-icon {
+    width: 58px;
+    height: 54px;
+    background-image: url("../../Figma/Fighting-Allstar/images/img-0j9ut6n0giwbaq1vxax530i68el9-549143.png");
+}
+
+.mm-codex-icon {
+    width: 58px;
+    height: 58px;
+    background-image: url("../../Figma/Fighting-Allstar/images/img-1hcneh40fcw9ek02acwxt1ey7fh2-529559.png");
+}
+
+.mm-settings-icon {
+    width: 44px;
+    height: 44px;
+    background-image: url("../../Figma/Fighting-Allstar/images/img-da6b4b3a709511abc4c08a26b6a11153-1686.svg");
+    -unity-background-image-tint-color: #FFFFFF;
+}
+
+/* ── Bottom-Left Primary Actions Cluster (Figma 28:56, 28:77, 28:82) ───────── */
+
+.mm-home-actions {
+    position: absolute;
+    left: 124px;
+    bottom: 85px;
+    width: 698px;
+    flex-direction: column;
+}
+
+.mm-secondary-row {
+    flex-direction: row;
+    margin-top: 25px;
+}
+
+.mm-pill-btn {
+    position: relative;
+    height: 103px;
+    padding: 0;
+    margin: 0;
+    border-width: 0;
+    border-radius: 45px;
+    background-color: rgba(0, 0, 0, 0);
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+    transition-property: scale, translate;
+    transition-duration: 150ms;
+    transition-timing-function: ease-out;
+}
+
+.mm-pill-btn:hover {
+    scale: 1.028 1.028;
+    translate: 4px -2px;
+}
+
+.mm-pill-btn:active {
+    scale: 0.975 0.975;
+    translate: 0px 1px;
+}
+
+.mm-pill-outer-ring {
+    position: absolute;
+    left: -5px;
+    right: -5px;
+    top: -5px;
+    bottom: -5px;
+    border-radius: 50px;
+    border-width: 6px;
+    border-color: #CFCFCF;
+    background-color: rgba(0, 0, 0, 0.35);
+}
+
+.mm-pill-btn:hover .mm-pill-outer-ring {
+    border-color: #FFFFFF;
+}
+
+.mm-pill-surface {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    border-radius: 45px;
+    overflow: hidden;
+}
+
+.mm-play-surface {
+    background-color: #CFD807;
+}
+
+.mm-play-btn:hover .mm-play-surface {
+    background-color: #DEEA12;
+}
+
+.mm-secondary-surface {
+    background-color: #D5D5D5;
+}
+
+.mm-secondary-btn:hover .mm-secondary-surface {
+    background-color: #EAEAEA;
+}
+
+.mm-pill-inner-frame {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    border-radius: 45px;
+    border-width: 6px;
+    border-color: #434343;
+}
+
+.mm-play-btn {
+    width: 100%;
+}
+
+.mm-secondary-btn {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-width: 0;
+}
+
+.mm-summon-btn {
+    margin-right: 26px;
+}
+
+.mm-play-label {
+    color: #2B2B2B;
+    font-size: 92px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("../Art/UI/MainMenu/BarlowCondensed-ExtraBoldItalic.ttf");
+    letter-spacing: 2px;
+}
+
+.mm-secondary-label {
+    color: #2B2B2B;
+    font-size: 64px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("../Art/UI/MainMenu/BarlowCondensed-ExtraBoldItalic.ttf");
+}
+
+/* ── Active Dungeon Resume Card (only shown when a run is in progress) ─────── */
+
+.mm-route-card {
+    flex-direction: row;
+    min-height: 124px;
+    margin-bottom: 18px;
+    padding: 10px;
+    align-items: center;
+    background-color: rgba(14, 16, 22, 0.88);
+    border-width: 3px;
+    border-color: #CFD807;
+    border-radius: 22px;
+}
+
+.route-art {
+    width: 34%;
+    height: 104px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 14px;
+    background-image: url("../Art/UI/DungeonEntry/ArenaBackground.png");
+    -unity-background-scale-mode: scale-and-crop;
+    justify-content: flex-end;
+}
+
+.route-series {
+    font-size: 16px;
+    padding: 4px 8px;
+    background-color: rgba(0, 0, 0, 0.72);
+    color: #CFD807;
+    white-space: normal;
+}
+
+.route-copy {
+    flex-grow: 1;
+    min-width: 0;
+    padding-left: 16px;
+}
+
+.route-eyebrow {
+    font-size: 14px;
+    color: #CFD807;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+}
+
+.route-title {
+    font-size: 28px;
+    color: #FFFFFF;
+    white-space: normal;
+    margin-bottom: 4px;
+}
+
+.route-fact {
+    font-size: 18px;
+    color: #D5D5D5;
+    white-space: normal;
+    margin-bottom: 2px;
+}
+
+/* ── Build Version Stamp (Figma 10:189) ────────────────────────────────────── */
+
+.mm-build-version {
+    position: absolute;
+    left: 17px;
+    bottom: 14px;
+    color: #6B6B6B;
+    font-size: 16px;
+    white-space: nowrap;
+    -unity-font-definition: url("../Resources/UI/zh-cn.ttf");
+}
+
+/* ── Sub-Screens, Timeline Flash Band & Toast ──────────────────────────────── */
+
+.inventory-screen {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100px;
+    bottom: 0;
+}
+
+.inventory-screen-full {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+}
+
+.menu-viewport .modal-scrim {
+    top: 100px;
+}
+
+.play-view {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+}
+
+.loading-message {
+    position: absolute;
+    left: 25%;
+    right: 25%;
+    top: 45%;
+    padding: 24px;
+    background-color: rgba(14, 16, 22, 0.94);
+    border-width: 3px;
+    border-color: #CFD807;
+    border-radius: 18px;
+    font-size: 26px;
+    color: #FFFFFF;
+    -unity-text-align: middle-center;
+}
+
+.mm-intro-flash-band {
+    position: absolute;
+    left: -15%;
+    right: -15%;
+    top: 38%;
+    height: 180px;
+    background-color: #CFD807;
+    opacity: 0;
+    rotate: -12deg;
+}
+
+.mm-toast {
+    position: absolute;
+    right: 28px;
+    top: 118px;
+    padding: 12px 22px;
+    border-radius: 24px;
+    border-width: 3px;
+    border-color: #CFD807;
+    background-color: rgba(12, 12, 16, 0.94);
+}
+
+.mm-toast-label {
+    color: #FFFFFF;
+    font-size: 20px;
+    -unity-font-definition: url("../Resources/UI/zh-cn.ttf");
+}
+
+/* ============================================================================
+   Responsive Layouts (Compact <= 1400w / 850h, Narrow <= 850w)
+   ============================================================================ */
+
+.compact-layout .mm-top-header,
+.compact-layout .mm-bottom-bar {
+    height: 84px;
+}
+
+.compact-layout .inventory-screen,
+.compact-layout .modal-scrim {
+    top: 84px;
+}
+
+.compact-layout .mm-header-display {
+    height: 84px;
+    padding-left: 16px;
+}
+
+.compact-layout .mm-header-navigator {
+    padding-right: 16px;
+}
+
+.compact-layout .mm-level-badge {
+    width: 64px;
+    height: 66px;
+    margin-right: 12px;
+}
+
+.compact-layout .mm-level-pill {
+    width: 64px;
+    height: 54px;
+    top: 6px;
+    border-radius: 26px;
+    border-width: 3px;
+}
+
+.compact-layout .mm-level-prefix {
+    font-size: 15px;
+}
+
+.compact-layout .mm-level-value {
+    font-size: 36px;
+    top: 14px;
+}
+
+.compact-layout .mm-top-header .mm-profile-pill {
+    width: 156px;
+    height: 54px;
+    margin-left: 0;
+    margin-right: 12px;
+    border-width: 3px;
+}
+
+.compact-layout .mm-profile-name {
+    font-size: 19px;
+}
+
+.compact-layout .mm-currency-pill {
+    width: 184px;
+    height: 54px;
+    margin-right: 12px;
+    border-width: 3px;
+}
+
+.compact-layout .mm-currency-icon {
+    width: 44px;
+    height: 44px;
+}
+
+.compact-layout .mm-currency-value {
+    font-size: 19px;
+}
+
+.compact-layout .mm-circle-btn {
+    width: 60px;
+    height: 60px;
+    margin-left: 14px;
+    border-radius: 30px;
+    border-width: 4px;
+}
+
+.compact-layout .mm-backpack-icon,
+.compact-layout .mm-codex-icon {
+    width: 44px;
+    height: 44px;
+}
+
+.compact-layout .mm-settings-icon {
+    width: 34px;
+    height: 34px;
+}
+
+.compact-layout .mm-home-actions {
+    left: 64px;
+    bottom: 54px;
+    width: 520px;
+}
+
+.compact-layout .mm-pill-btn {
+    height: 78px;
+    border-radius: 36px;
+}
+
+.compact-layout .mm-pill-surface,
+.compact-layout .mm-pill-inner-frame {
+    border-radius: 36px;
+    border-width: 5px;
+}
+
+.compact-layout .mm-pill-outer-ring {
+    border-radius: 40px;
+    border-width: 5px;
+}
+
+.compact-layout .mm-play-label {
+    font-size: 68px;
+}
+
+.compact-layout .mm-secondary-label {
+    font-size: 46px;
+}
+
+.compact-layout .mm-secondary-row {
+    margin-top: 16px;
+}
+
+.compact-layout .mm-summon-btn {
+    margin-right: 18px;
+}
+
+.compact-layout .mm-hero-name-backdrop {
+    font-size: 175px;
+}
+
+.compact-layout .mm-hero-lore-backdrop {
+    font-size: 18px;
+}
+
+/* Narrow / Portrait Tablet Layout */
+
+.narrow-layout .mm-top-header .mm-profile-pill {
+    display: none;
+}
+
+.narrow-layout .mm-currency-pill {
+    width: 148px;
+    margin-right: 8px;
+    padding: 0 10px 0 4px;
+}
+
+.narrow-layout .mm-currency-icon {
+    width: 36px;
+    height: 36px;
+}
+
+.narrow-layout .mm-currency-value {
+    font-size: 16px;
+}
+
+.narrow-layout .mm-circle-btn {
+    width: 52px;
+    height: 52px;
+    margin-left: 8px;
+    border-radius: 26px;
+}
+
+.narrow-layout .mm-backpack-icon,
+.narrow-layout .mm-codex-icon {
+    width: 36px;
+    height: 36px;
+}
+
+.narrow-layout .mm-settings-icon {
+    width: 28px;
+    height: 28px;
+}
+
+.narrow-layout .mm-hero-shadow-wrap {
+    left: 10%;
+    top: 10%;
+    width: 78%;
+    height: 62%;
+}
+
+.narrow-layout .mm-hero-art-wrap {
+    left: 13%;
+    top: 10.5%;
+    width: 78%;
+    height: 62%;
+}
+
+.narrow-layout .mm-home-actions {
+    left: 28px;
+    right: 28px;
+    width: auto;
+    bottom: 44px;
+}
+
+.narrow-layout .mm-hero-name-backdrop {
+    font-size: 120px;
+}
+
+.narrow-layout .mm-hero-lore-backdrop {
+    display: none;
+}

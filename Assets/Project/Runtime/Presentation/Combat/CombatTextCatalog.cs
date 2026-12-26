@@ -3,12 +3,14 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 using FightingAllstar.Core.Content;
+using UnityEngine;
 
 namespace FightingAllstar.Presentation.Combat
 {
     /// <summary>
     /// Player-facing vocabulary from source-catalog.json and the combat source contract.
-    /// IDs, spelling aliases, stat names and explanations are separate from icon assets.
+    /// Global keyword terms can be edited via CombatKeywordCatalogSO at Resources/UI/CombatKeywordCatalog.asset;
+    /// DefaultTerms serves as the seed and fallback when no catalog asset is present.
     /// </summary>
     public static class CombatTextCatalog
     {
@@ -18,10 +20,18 @@ namespace FightingAllstar.Presentation.Combat
             public readonly string Explanation;
             public readonly string[] Aliases;
             public Term(string name, string explanation, params string[] aliases)
-            { Name = name; Explanation = explanation; Aliases = aliases; }
+            { Name = name; Explanation = explanation; Aliases = aliases ?? Array.Empty<string>(); }
         }
 
-        public static readonly Term[] Terms =
+        private sealed class CatalogState
+        {
+            public Term[] Terms;
+            public Dictionary<string, Term> Lookup;
+            public Dictionary<string, string> Explanations;
+            public Regex TokenPattern;
+        }
+
+        public static readonly Term[] DefaultTerms =
         {
             new Term("Charge", "Ignores the target's Defense."),
             new Term("Shatter", "As an attack keyword, ignores the target's Resistance. As a reaction, attacking a Frozen target breaks the ice and deals one non-elemental hit at 3x level × 100 reaction damage, with DOT Damage Dealt bonuses."),
@@ -72,7 +82,7 @@ namespace FightingAllstar.Presentation.Combat
             new Term("Overload", "Deals 2x level × 100 Pyro reaction damage with DOT Damage Dealt bonuses to the target and adjacent enemies. Their shields absorb this damage at 80% efficiency.", "Overloaded"),
             new Term("Melt", "Pyro on Cryo doubles the action damage against that target; Cryo on Pyro multiplies it by 1.5. Consumes the auras.", "Reverse Melt"),
             new Term("Vaporize", "Hydro on Pyro doubles the action damage against that target; Pyro on Hydro multiplies it by 1.5. Consumes the auras.", "Reverse Vaporize"),
-            new Term("Burning", "Deals Pyro reaction damage equal to 3x the trigger actor's snapshotted Attack at target turn end for two turns; up to three independent stacks."),
+            new Term("Burning", "Deals level-based Pyro reaction damage (250 base at Lv. 1) at target turn end for two turns; up to three independent stacks."),
             new Term("Card Seal", "Prevents using skill cards for the duration."),
             new Term("Disable Attack", "Prevents using Attack cards.", "Disable Attack Card", "Disable Attack Skills"),
             new Term("Disable Debuff", "Prevents using Debuff cards.", "Disable Debuff Card", "Disable Debuff Skills"),
@@ -91,24 +101,105 @@ namespace FightingAllstar.Presentation.Combat
             new Term("Extort", "Decreases the target's stats and increases the hero's stats by the stolen amount.")
         };
 
-        private static readonly Dictionary<string, Term> Lookup = BuildLookup();
         // Longest match wins: Recovery Rate must never produce a Recovery status;
         // Disable Attack must never contain a separately highlighted Attack stat.
         private static readonly Dictionary<string, string> StatAliases = BuildStats();
-        private static readonly Regex TokenPattern = new Regex(@"(?<![\w])(?:" + string.Join("|",
-            Lookup.Keys.Concat(StatAliases.Keys).Distinct(StringComparer.OrdinalIgnoreCase)
-                .OrderByDescending(s => s.Length).ThenBy(s => s, StringComparer.Ordinal)
-                .Select(Regex.Escape)) + @")(?![\w])", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
         private static readonly Regex ConditionalClausePattern = new Regex(
             @"(^|[.!?,;]\s+|(?:then|and|but)\s+|\r?\n)(If\b(?:[^.!?\r\n]|\.(?=\d))*(?:[!?]|\.(?!\d)|$))",
             RegexOptions.IgnoreCase | RegexOptions.Multiline | RegexOptions.CultureInvariant);
 
-        private static Dictionary<string, Term> BuildLookup()
+        private static CatalogState _state;
+        private static CombatKeywordCatalogSO _overrideCatalog;
+
+        public static Term[] Terms => GetState().Terms;
+        public static IReadOnlyDictionary<string, string> Explanations => GetState().Explanations;
+
+        public static void InvalidateCache()
         {
+            _state = null;
+        }
+
+        public static void SetCatalogOverride(CombatKeywordCatalogSO catalog)
+        {
+            _overrideCatalog = catalog;
+            _state = null;
+        }
+
+        private static CombatKeywordCatalogSO ResolveCatalogAsset()
+        {
+            if (_overrideCatalog != null) return _overrideCatalog;
+            try
+            {
+                var loaded = Resources.Load<CombatKeywordCatalogSO>(CombatKeywordCatalogSO.ResourcePath);
+                if (loaded != null) return loaded;
+            }
+            catch { return null; }
+#if UNITY_EDITOR
+            var guids = UnityEditor.AssetDatabase.FindAssets("t:CombatKeywordCatalogSO");
+            for (var i = 0; i < guids.Length; i++)
+            {
+                var path = UnityEditor.AssetDatabase.GUIDToAssetPath(guids[i]);
+                var asset = UnityEditor.AssetDatabase.LoadAssetAtPath<CombatKeywordCatalogSO>(path);
+                if (asset != null) return asset;
+            }
+#endif
+            return null;
+        }
+
+        private static CatalogState GetState()
+        {
+            if (_state != null) return _state;
+            var catalog = ResolveCatalogAsset();
+            Term[] terms;
+            if (catalog != null && catalog.entries != null && catalog.entries.Count > 0)
+            {
+                terms = catalog.entries
+                    .Where(e => e != null && e.enabled && !string.IsNullOrWhiteSpace(e.name))
+                    .Select(e => new Term(
+                        e.name.Trim(),
+                        e.explanation ?? string.Empty,
+                        (e.aliases ?? Array.Empty<string>())
+                            .Where(a => !string.IsNullOrWhiteSpace(a))
+                            .Select(a => a.Trim())
+                            .ToArray()))
+                    .ToArray();
+            }
+            else
+            {
+                terms = DefaultTerms;
+            }
+
             var lookup = new Dictionary<string, Term>(StringComparer.OrdinalIgnoreCase);
-            foreach (var term in Terms)
-            { lookup[term.Name] = term; foreach (var alias in term.Aliases) lookup[alias] = term; }
-            return lookup;
+            var explanations = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var term in terms)
+            {
+                lookup[term.Name] = term;
+                explanations[term.Name] = term.Explanation;
+                foreach (var alias in term.Aliases)
+                    lookup[alias] = term;
+            }
+
+            var tokens = lookup.Keys.Concat(StatAliases.Keys)
+                .Where(s => !string.IsNullOrEmpty(s))
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .OrderByDescending(s => s.Length)
+                .ThenBy(s => s, StringComparer.Ordinal)
+                .Select(Regex.Escape)
+                .ToArray();
+
+            var pattern = tokens.Length == 0
+                ? new Regex(@"(?!x)x", RegexOptions.CultureInvariant)
+                : new Regex(@"(?<![\w])(?:" + string.Join("|", tokens) + @")(?![\w])",
+                    RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
+            _state = new CatalogState
+            {
+                Terms = terms,
+                Lookup = lookup,
+                Explanations = explanations,
+                TokenPattern = pattern
+            };
+            return _state;
         }
 
         private static Dictionary<string, string> BuildStats()
@@ -140,20 +231,22 @@ namespace FightingAllstar.Presentation.Combat
         {
             var value = (id ?? string.Empty).Trim();
             if (value.StartsWith("attack.", StringComparison.OrdinalIgnoreCase)) value = value.Substring(7);
-            if (Lookup.TryGetValue(value, out var term)) return term.Name;
+            var state = GetState();
+            if (state.Lookup.TryGetValue(value, out var term)) return term.Name;
             var compact = Regex.Replace(value, @"[\s._-]", "");
-            return Terms.FirstOrDefault(t => string.Equals(Regex.Replace(t.Name, @"[\s._-]", ""), compact,
+            return state.Terms.FirstOrDefault(t => string.Equals(Regex.Replace(t.Name, @"[\s._-]", ""), compact,
                 StringComparison.OrdinalIgnoreCase))?.Name ?? value;
         }
 
         public static string Normalize(string text)
         {
             if (string.IsNullOrWhiteSpace(text)) return string.Empty;
+            var state = GetState();
             // Do not rewrite markup or inject terms into an existing rich-text tag.
             return Regex.Replace(text, @"<[^>]+>|[^<]+", part => part.Value.StartsWith("<", StringComparison.Ordinal)
-                ? part.Value : TokenPattern.Replace(part.Value, match => StatAliases.TryGetValue(match.Value, out var stat)
+                ? part.Value : state.TokenPattern.Replace(part.Value, match => StatAliases.TryGetValue(match.Value, out var stat)
                     ? stat : match.Value.Equals("Remove Buffs", StringComparison.OrdinalIgnoreCase) || match.Value.Equals("Removes Buffs", StringComparison.OrdinalIgnoreCase)
-                        ? "Remove Buffs" : Lookup[match.Value].Name));
+                        ? "Remove Buffs" : state.Lookup.TryGetValue(match.Value, out var found) ? found.Name : match.Value));
         }
 
         public static string ColorConditionalClauses(string text)
@@ -166,7 +259,11 @@ namespace FightingAllstar.Presentation.Combat
         public static string Highlight(string text)
         {
             if (string.IsNullOrWhiteSpace(text)) return string.Empty;
+            var state = GetState();
             // One token pass avoids nested partial matches in compound names.
+            // General stat wording is intentionally left unhighlighted while still
+            // matched as a single token so compound stat names (e.g. Pierce Rate)
+            // never partially highlight an embedded keyword.
             var colorStack = new Stack<bool>();
             return Regex.Replace(Normalize(text), @"<[^>]+>|[^<]+", part =>
             {
@@ -178,23 +275,25 @@ namespace FightingAllstar.Presentation.Combat
                         colorStack.Pop();
                     return part.Value;
                 }
-                // Grey is a base style: keywords, stats and values keep their own
+                // Grey is a base style: keywords and values keep their own
                 // colors inside a conditional clause. Preserve any more specific
                 // rich-text color already applied to a span.
                 if (colorStack.Any(isConditional => !isConditional)) return part.Value;
-                return Regex.Replace(TokenPattern.Replace(part.Value, match =>
+                return Regex.Replace(state.TokenPattern.Replace(part.Value, match =>
                 {
-                    var isStat = StatAliases.ContainsKey(match.Value);
-                    return "<color=" + (isStat ? CombatColors.StatBlue : CombatColors.KeywordCyan) + "><b>" + match.Value + "</b></color>";
+                    if (StatAliases.ContainsKey(match.Value)) return match.Value;
+                    return "<color=" + CombatColors.KeywordCyan + "><b>" + match.Value + "</b></color>";
                 }), @"\b\d+(?:\.\d+)?(?:%|\s+turns?\b)", "<color=" + CombatColors.ValueAmber + "><b>$0</b></color>");
             });
         }
 
         public static IEnumerable<Term> FindTerms(string text)
         {
+            var state = GetState();
             var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-            foreach (Match match in TokenPattern.Matches(Regex.Replace(text ?? string.Empty, @"<[^>]+>", "")))
-                if (!StatAliases.ContainsKey(match.Value) && Lookup.TryGetValue(match.Value, out var term) && seen.Add(term.Name)) yield return term;
+            foreach (Match match in state.TokenPattern.Matches(Regex.Replace(text ?? string.Empty, @"<[^>]+>", "")))
+                if (!StatAliases.ContainsKey(match.Value) && state.Lookup.TryGetValue(match.Value, out var term) && seen.Add(term.Name))
+                    yield return term;
         }
     }
 }

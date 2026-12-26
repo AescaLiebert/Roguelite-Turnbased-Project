@@ -246,9 +246,9 @@ namespace FightingAllstar.Core.Combat.AI
             {
                 if (recipe.Modifiers != null && recipe.Modifiers.Any(m =>
                     m.Stat == StatId.Attack || m.Stat == StatId.Pierce || m.Stat == StatId.CritChance ||
-                    m.Stat == StatId.CritDamage || m.Target == ModifierTarget.AnyDamageDealt ||
+                    m.Stat == StatId.CritDamage || m.Target == ModifierTarget.DamageDealt ||
                     m.Target == ModifierTarget.UltimateDamageDealt || m.Target == ModifierTarget.AttributeAdvantageDamageDealt ||
-                    m.Target == ModifierTarget.FamilyDamageDealt))
+                    m.Target == ModifierTarget.FinalDamageDealt))
                 {
                     return true;
                 }
@@ -271,8 +271,8 @@ namespace FightingAllstar.Core.Combat.AI
                 if (recipe.Modifiers != null && recipe.Modifiers.Any(m =>
                     m.Stat == StatId.Defense || m.Stat == StatId.Resistance || m.Stat == StatId.CritDefense ||
                     m.Stat == StatId.CritResistance || m.Stat == StatId.MaxHealth ||
-                    m.Target == ModifierTarget.AnyDamageReceived || m.Target == ModifierTarget.FamilyDamageReceived ||
-                    m.Target == ModifierTarget.FinalDamageReduction || m.Target == ModifierTarget.FlatDamageReduction))
+                    m.Target == ModifierTarget.DamageTaken || m.Target == ModifierTarget.FinalDamageTaken ||
+                    m.Target == ModifierTarget.FinalDamageReduction || m.Target == ModifierTarget.NormalDamageReduction))
                 {
                     return true;
                 }

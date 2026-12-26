@@ -15,11 +15,11 @@ namespace FightingAllstar.Presentation.Combat
         public bool IsParalyzed => _paralyzed;
         public bool IsUnableToAct => _stunned || _paralyzed || _frozen;
         public bool IsExploding => _detonation != null && _detonation.Active;
-        public int ActiveStatusCount { get { var n = ActiveCryoCount; foreach (var effect in _debuffs.Values) if (effect.Active) n++; return n; } }
-        public int ActiveStatusEnterCount { get { var n = ActiveCryoEnterCount; foreach (var effect in _debuffs.Values) if (effect.Active && effect.Entering) n++; return n; } }
+        public int ActiveStatusCount { get { var n = ActiveCryoCount + ActiveHydroCount + ActiveModelStatusCount; foreach (var effect in _debuffs.Values) if (effect.Active) n++; return n; } }
+        public int ActiveStatusEnterCount { get { var n = ActiveCryoEnterCount + ActiveHydroEnterCount + ActiveModelStatusEnterCount; foreach (var effect in _debuffs.Values) if (effect.Active && effect.Entering) n++; return n; } }
         public float DebuffEnterDuration { get { Ensure(); return _settings.DebuffEnterDuration; } }
-        public int ActiveDebuffCount { get { var n = ActiveCryoDebuffCount; foreach (var effect in _debuffs.Values) if (effect.Active && ActorVisualEffectRules.IsPersistentDebuff(effect.Kind)) n++; return n; } }
-        public int ActiveDebuffEnterCount { get { var n = ActiveCryoDebuffEnterCount; foreach (var effect in _debuffs.Values) if (effect.Active && effect.Entering && ActorVisualEffectRules.IsPersistentDebuff(effect.Kind)) n++; return n; } }
+        public int ActiveDebuffCount { get { var n = ActiveCryoDebuffCount + ActiveModelDebuffCount; foreach (var effect in _debuffs.Values) if (effect.Active && ActorVisualEffectRules.IsPersistentDebuff(effect.Kind)) n++; return n; } }
+        public int ActiveDebuffEnterCount { get { var n = ActiveCryoDebuffEnterCount + ActiveModelDebuffEnterCount; foreach (var effect in _debuffs.Values) if (effect.Active && effect.Entering && ActorVisualEffectRules.IsPersistentDebuff(effect.Kind)) n++; return n; } }
 
         /// <summary>Reconcile idle effects with state. Stack count and snapshot refreshes never replay entrances.</summary>
         public void SynchronizeDebuffs(IReadOnlyList<ActorVisualEffectKind> kinds)
@@ -32,8 +32,12 @@ namespace FightingAllstar.Presentation.Combat
             if (kinds != null) foreach (var kind in kinds)
                 if (ActorVisualEffectRules.IsPersistentStatus(kind)) desired.Add(kind);
             SynchronizeCryo(desired);
-            foreach (var kind in desired) if (!ActorVisualEffectRules.IsCryoStatus(kind)) Debuff(kind).SetActive(true);
-            foreach (var pair in _debuffs) if (!desired.Contains(pair.Key)) pair.Value.SetActive(false);
+            SynchronizeHydro(desired);
+            SynchronizeModelStatuses(desired);
+            foreach (var kind in desired)
+                if (!ActorVisualEffectRules.IsCryoStatus(kind) && !ActorVisualEffectRules.IsHydroStatus(kind) && !HasModelStatusAsset(kind))
+                    Debuff(kind).SetActive(true);
+            foreach (var pair in _debuffs) if (!desired.Contains(pair.Key) || HasModelStatusAsset(pair.Key)) pair.Value.SetActive(false);
             var wasParalyzed = _paralyzed;
             _paralyzed = desired.Contains(ActorVisualEffectKind.Paralyze);
             if (_paralyzed && !wasParalyzed) { _paralyzeStarted = Time.unscaledTime; CapturePose(); }
@@ -50,6 +54,8 @@ namespace FightingAllstar.Presentation.Combat
             if (!ActorVisualEffectRules.IsPersistentStatus(kind) || !isActiveAndEnabled) return;
             Ensure();
             if (ActorVisualEffectRules.IsCryoStatus(kind)) { Cryo(kind).Enter(); SetFrozen(kind == ActorVisualEffectKind.Freeze || _frozen); return; }
+            if (ActorVisualEffectRules.IsHydroStatus(kind)) { EnterHydro(kind); return; }
+            if (TryEnterModelStatus(kind)) return;
             Debuff(kind).Enter();
             if (kind == ActorVisualEffectKind.Paralyze && !_paralyzed)
             { _paralyzed = true; _paralyzeStarted = Time.unscaledTime; CapturePose(); }
@@ -85,6 +91,8 @@ namespace FightingAllstar.Presentation.Combat
         {
             foreach (var effect in _debuffs.Values) effect.Evaluate(now, camera);
             EvaluateCryo(now, camera);
+            EvaluateHydro(now, camera);
+            EvaluateModelStatuses(now, camera);
             _detonation?.Evaluate(now, camera);
             if (!_paralyzed || _stunned || _frozen || _hidden || _model == null) return;
             if (!_poseCaptured) CapturePose();
@@ -101,6 +109,8 @@ namespace FightingAllstar.Presentation.Combat
         {
             foreach (var effect in _debuffs.Values) effect.SetActive(false);
             ClearCryo();
+            ClearHydro();
+            ClearModelStatuses();
             if (!preserveImpact) _detonation?.SetActive(false);
             _paralyzed = false;
         }

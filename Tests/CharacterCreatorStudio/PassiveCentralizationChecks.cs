@@ -112,14 +112,14 @@ namespace CharacterCreatorStudio.Checks
             d.AuthoredCharacter = source.Clone(); d.AuthoredCharacter.Passive.Support = null;
             Check(StudioPassiveView.AvailabilitySummary(d) == "No executable mechanics", "Disabled owned rules do not create executable availability badges.");
             Check(!StudioPassiveView.Gates(d, true).Any(), "Disabled imported rules and their replaced native copies do not contribute preview badges.");
-            var familyModifier = new StatModifierDefinition { Target = ModifierTarget.FamilyDamageDealt, Family = DamageFamily.DamageOverTime, Amount = 1250 };
+            var familyModifier = new StatModifierDefinition { Target = ModifierTarget.DamageDealt, Family = DamageFamily.DamageOverTime, Amount = 1250 };
             Check(StudioPassiveView.Modifier(familyModifier).Contains("Damage Over Time damage dealt") && StudioPassiveView.Modifier(familyModifier).Contains("12.5%"),
                 "Family modifier summaries use the family and percentage semantics even when their ignored operation remains Flat.");
             var bundleModifier = new StatModifierDefinition { Target = ModifierTarget.StatBundle, Bundle = StatBundleKind.BasicStats, Amount = 1500 };
             Check(StudioPassiveView.Modifier(bundleModifier).Contains("Basic Stats bundle") && StudioPassiveView.Modifier(bundleModifier).Contains("15%"), "Bundle summaries never report the unrelated Stat field or flat units.");
-            var flatModifier = new StatModifierDefinition { Target = ModifierTarget.FlatDamageReduction, Amount = 250 };
-            Check(StudioPassiveView.Modifier(flatModifier) == "Damage Reduction · 2.5%", "Historical flat-reduction target now uses percentage semantics.");
-            Check(StudioPassiveView.Modifier(new StatModifierDefinition { Target = ModifierTarget.FinalDamageReduction, Amount = 250 }) == "Actual Final Damage Reduction · 2.5%", "Final reduction summary identifies the last formula stage.");
+            var normalReduction = new StatModifierDefinition { Target = ModifierTarget.NormalDamageReduction, Amount = 250 };
+            Check(StudioPassiveView.Modifier(normalReduction) == "Normal Damage Reduction · 2.5%", "Normal damage reduction target uses percentage semantics.");
+            Check(StudioPassiveView.Modifier(new StatModifierDefinition { Target = ModifierTarget.FinalDamageReduction, Amount = 250 }) == "Final Damage Reduction · 2.5%", "Final reduction summary identifies the final gate stage.");
             foreach (var targetKind in Enum.GetValues(typeof(ModifierTarget)).Cast<ModifierTarget>())
             {
                 var modifier = new StatModifierDefinition { Target = targetKind, Stat = StatId.Attack, Amount = 2000 };

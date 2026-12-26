@@ -68,8 +68,8 @@ namespace FightingAllstar.Core.Combat
     public sealed class ElementStatusContainer
     {
         public const int Duration = 3;
-        public const int ReactionDuration = 2;
-        public const int BurningMaxStacks = 3;
+        public const int ReactionDuration = ElementalRuleSet.DefaultReactionDuration;
+        public const int BurningMaxStacks = ElementalRuleSet.DefaultBurningMaxStacks;
         public List<ElementStatusInstance> Instances = new List<ElementStatusInstance>();
         public List<ElementalReactionStatusInstance> ReactionStatuses = new List<ElementalReactionStatusInstance>();
         public static bool CanApply(ElementId element) => element >= ElementId.Pyro && element <= ElementId.Dendro;
@@ -91,24 +91,27 @@ namespace FightingAllstar.Core.Combat
         }
         public bool ApplyReaction(ElementalReactionId reaction, string sourceId, string instanceId,
             int sourceAttackSnapshot, int fixedDamageSnapshot, bool skipNextDurationClock = false,
-            int dotDamageDealtSnapshotBp = -1)
+            int dotDamageDealtSnapshotBp = -1, ElementalReactionDefinition rule = null)
         {
             if (reaction != ElementalReactionId.Superconduct && reaction != ElementalReactionId.ElectroCharged &&
                 reaction != ElementalReactionId.Burning) return false;
             if (ReactionStatuses == null) ReactionStatuses = new List<ElementalReactionStatusInstance>();
             if (ReactionStatuses.Exists(s => s.InstanceId == instanceId)) return false;
-            var burning = reaction == ElementalReactionId.Burning;
-            if (burning ? ReactionStatuses.FindAll(s => s.Reaction == reaction && s.RemainingDuration > 0).Count >= BurningMaxStacks
+            var resolvedRule = rule ?? ElementalRuleSet.CreateDefault().GetReactionOrDefault(reaction);
+            var maxStacks = Math.Max(1, resolvedRule?.MaxStacks ?? 1);
+            if (maxStacks > 1 ? ReactionStatuses.FindAll(s => s.Reaction == reaction && s.RemainingDuration > 0).Count >= maxStacks
                 : HasReaction(reaction)) return false;
+            var duration = resolvedRule?.StatusDuration > 0 ? resolvedRule.StatusDuration : ReactionDuration;
+            var damageCoeff = reaction == ElementalReactionId.Superconduct ? 0 : (resolvedRule?.AttackCoefficientBp ?? 0);
+            var damageElement = resolvedRule?.OutputElement ?? ElementId.None;
+            var nonElementalTakenBp = resolvedRule?.NonElementalDamageTakenBp ?? 0;
             ReactionStatuses.Add(new ElementalReactionStatusInstance {
                 InstanceId = instanceId, Reaction = reaction, SourceFighterId = sourceId,
-                RemainingDuration = ReactionDuration, SourceAttackSnapshot = sourceAttackSnapshot,
+                RemainingDuration = duration, SourceAttackSnapshot = sourceAttackSnapshot,
                 FixedDamageSnapshot = fixedDamageSnapshot, DotDamageDealtSnapshotBp = dotDamageDealtSnapshotBp,
-                DamageCoefficientBp = reaction == ElementalReactionId.Burning ? 30000 :
-                    reaction == ElementalReactionId.ElectroCharged ? 15000 : 0,
-                DamageElement = reaction == ElementalReactionId.Burning ? ElementId.Pyro :
-                    reaction == ElementalReactionId.ElectroCharged ? ElementId.Electro : ElementId.Cryo,
-                NonElementalDamageTakenBp = reaction == ElementalReactionId.Superconduct ? 4000 : 0,
+                DamageCoefficientBp = damageCoeff,
+                DamageElement = damageElement,
+                NonElementalDamageTakenBp = nonElementalTakenBp,
                 SkipNextDurationClock = skipNextDurationClock
             });
             return true;

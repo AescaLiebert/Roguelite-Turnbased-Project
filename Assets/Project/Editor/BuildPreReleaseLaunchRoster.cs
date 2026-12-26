@@ -536,7 +536,7 @@ namespace FightingAllstar.EditorTools
                     return effect;
                 }
                 case "ralf98":
-                    return TauntGuard(source, "skill2", 0, 2, ModifierTarget.AnyDamageDealt, 7500);
+                    return TauntGuard(source, "skill2", 0, 2, ModifierTarget.DamageDealt, 7500);
                 case "mature96":
                 {
                     var effect = new EffectDefinition { Id = source.DefinitionId + ".skill2.team-heal", Kind = EffectKind.Heal,
@@ -716,7 +716,7 @@ namespace FightingAllstar.EditorTools
                     AddAttributeBonus(effect, source, "ultimate-blue-bonus", 60, "attribute.blue");
                     AddStep(effect, ApplyStatus(source, "ultimate-damage-up", "Damage Up", EffectTargetScope.Self,
                         StatRecipe(source, "ultimate-damage-up", "Damage Up", StatusPolarity.Buff, 2,
-                            new StatModifierDefinition { Target = ModifierTarget.AnyDamageDealt, Operation = ModifierOperation.PercentagePoints, Amount = 2000 }), 2), CardEffectTiming.AfterDamage);
+                            new StatModifierDefinition { Target = ModifierTarget.DamageDealt, Operation = ModifierOperation.PercentagePoints, Amount = 2000 }), 2), CardEffectTiming.AfterDamage);
                     return effect;
                 }
                 case "ralf98":
@@ -810,7 +810,7 @@ namespace FightingAllstar.EditorTools
                     var effect = ApplyStatus(source, "ultimate-wolf-within", "Wolf Within", EffectTargetScope.Self,
                         StatRecipe(source, "ultimate-wolf-within", "Wolf Within", StatusPolarity.Buff, 4,
                             BundleModifier(StatBundleKind.BasicStats, ModifierOperation.PercentOfBase, 2500),
-                            new StatModifierDefinition { Target = ModifierTarget.AnyDamageDealt, Operation = ModifierOperation.PercentagePoints, Amount = 3000 }), 4);
+                            new StatModifierDefinition { Target = ModifierTarget.DamageDealt, Operation = ModifierOperation.PercentagePoints, Amount = 3000 }), 4);
                     return effect;
                 }
                 case "noelle":
@@ -819,7 +819,7 @@ namespace FightingAllstar.EditorTools
                     effect.Scaling = StatScaling.Defense;
                     AddStep(effect, ApplyStatus(source, "ultimate-execution-girl", "Execution Girl", EffectTargetScope.Self,
                         StatRecipe(source, "ultimate-execution-girl", "Execution Girl", StatusPolarity.Buff, 3,
-                            new StatModifierDefinition { Target = ModifierTarget.AnyDamageDealt, Operation = ModifierOperation.PercentagePoints, Amount = 2000 })), CardEffectTiming.AfterAction);
+                            new StatModifierDefinition { Target = ModifierTarget.DamageDealt, Operation = ModifierOperation.PercentagePoints, Amount = 2000 })), CardEffectTiming.AfterAction);
                     return effect;
                 }
                 case "yamazaki97":
@@ -836,7 +836,7 @@ namespace FightingAllstar.EditorTools
                     var effect = Attack(source, "ultimate", 500, EffectTargetScope.SelectedEnemy);
                     AddStep(effect, ApplyStatus(source, "ultimate-stance", "Agile Guard", EffectTargetScope.Self,
                         StatRecipe(source, "ultimate-stance", "Agile Guard", StatusPolarity.Buff, 3,
-                            new StatModifierDefinition { Target = ModifierTarget.AnyDamageDealt, Operation = ModifierOperation.PercentagePoints, Amount = 5000 })), CardEffectTiming.AfterDamage);
+                            new StatModifierDefinition { Target = ModifierTarget.DamageDealt, Operation = ModifierOperation.PercentagePoints, Amount = 5000 })), CardEffectTiming.AfterDamage);
                     return effect;
                 }
                 case "kazuya-mishima": return Attack(source, "ultimate", 450, EffectTargetScope.SelectedEnemy);
@@ -852,7 +852,7 @@ namespace FightingAllstar.EditorTools
                     var effect = Attack(source, "ultimate", 500, EffectTargetScope.SelectedEnemy);
                     AddStep(effect, ApplyStatus(source, "ultimate-vulnerability", "Damage Taken Up", EffectTargetScope.SelectedEnemy,
                         StatRecipe(source, "ultimate-vulnerability", "Damage Taken Up", StatusPolarity.Debuff, 2,
-                            new StatModifierDefinition { Target = ModifierTarget.AnyDamageReceived, Operation = ModifierOperation.PercentagePoints, Amount = 4000 })), CardEffectTiming.AfterDamage);
+                            new StatModifierDefinition { Target = ModifierTarget.DamageTaken, Operation = ModifierOperation.PercentagePoints, Amount = 4000 })), CardEffectTiming.AfterDamage);
                     return effect;
                 }
                 case "fischl":
@@ -866,7 +866,7 @@ namespace FightingAllstar.EditorTools
                     var effect = ElementalAttack(source, "ultimate", 500, ElementId.Geo);
                     AddStep(effect, ApplyStatus(source, "ultimate-star-jade", "Star Jade", EffectTargetScope.Self,
                         StatRecipe(source, "ultimate-star-jade", "Star Jade", StatusPolarity.Buff, 99,
-                            new StatModifierDefinition { Target = ModifierTarget.AnyDamageDealt, Operation = ModifierOperation.PercentagePoints, Amount = 300 })), CardEffectTiming.AfterAction);
+                            new StatModifierDefinition { Target = ModifierTarget.DamageDealt, Operation = ModifierOperation.PercentagePoints, Amount = 300 })), CardEffectTiming.AfterAction);
                     return effect;
                 }
                 case "xiangling":
@@ -942,7 +942,7 @@ namespace FightingAllstar.EditorTools
                 case "kyo95":
                 {
                     passive.Auras.Add(Aura(source, "burn-damage", PassivePresence.LivingActive, PassiveRelation.Self,
-                        new StatModifierDefinition { Target = ModifierTarget.FamilyDamageDealt,
+                        new StatModifierDefinition { Target = ModifierTarget.DamageDealt,
                             Family = DamageFamily.ElementalReaction, Operation = ModifierOperation.PercentagePoints, Amount = 5000 }));
                     foreach (var category in new[] { CardCategory.Attack, CardCategory.AttackDebuff })
                     {
@@ -1480,7 +1480,7 @@ namespace FightingAllstar.EditorTools
                     passive.Auras.Add(liyue);
                     const string stacks = "star-jade";
                     passive.Auras.Add(Aura(source, "star-jade-damage", PassivePresence.LivingActive, PassiveRelation.Self,
-                        new StatModifierDefinition { Target = ModifierTarget.AnyDamageDealt, Operation = ModifierOperation.PercentagePoints, Amount = 300 },
+                        new StatModifierDefinition { Target = ModifierTarget.DamageDealt, Operation = ModifierOperation.PercentagePoints, Amount = 300 },
                         scaling: PassiveScaling.OwnerCounter, scalingKey: stacks, maximumUnits: 10));
                     passive.Reactions.Add(new PassiveReactionDefinition
                     {
@@ -1501,7 +1501,7 @@ namespace FightingAllstar.EditorTools
                 case "xiangling":
                 {
                     passive.Auras.Add(Aura(source, "pyro-damage", PassivePresence.LivingActive, PassiveRelation.Self,
-                        new StatModifierDefinition { Target = ModifierTarget.AnyDamageDealt, Operation = ModifierOperation.PercentagePoints, Amount = 2000 }));
+                        new StatModifierDefinition { Target = ModifierTarget.DamageDealt, Operation = ModifierOperation.PercentagePoints, Amount = 2000 }));
                     passive.Reactions.Add(new PassiveReactionDefinition
                     {
                         Id = source.DefinitionId + ".guoba-turn-attack", Trigger = PassiveEventKind.TeamTurnEnded,
@@ -1802,7 +1802,7 @@ namespace FightingAllstar.EditorTools
         }
 
         private static EffectDefinition TauntGuard(SourceFighter source, string key, int damageReductionBp, int duration,
-            ModifierTarget bonusTarget = ModifierTarget.AnyDamageDealt, int bonusBp = 0)
+            ModifierTarget bonusTarget = ModifierTarget.DamageDealt, int bonusBp = 0)
         {
             var recipe = new StatusRecipeDefinition
             {

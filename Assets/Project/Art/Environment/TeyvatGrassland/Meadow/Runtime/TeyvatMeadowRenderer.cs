@@ -414,8 +414,8 @@ namespace FightingAllstar.EnvironmentArt
                     prefix = (prefix ^ (uint)group.speciesIndex) * 1099511628211UL;
                     prefix = (prefix ^ (uint)group.lod) * 1099511628211UL;
                     prefix = (prefix ^ (uint)group.submeshIndex) * 1099511628211UL;
-                    prefix = (prefix ^ (uint)group.mesh.GetInstanceID()) * 1099511628211UL;
-                    prefix = (prefix ^ (uint)group.material.GetInstanceID()) * 1099511628211UL;
+                    prefix = (prefix ^ EntityId.ToULong(group.mesh.GetEntityId())) * 1099511628211UL;
+                    prefix = (prefix ^ EntityId.ToULong(group.material.GetEntityId())) * 1099511628211UL;
                     for (var index = 0; index < group.count; index++)
                     {
                         var hash = prefix;

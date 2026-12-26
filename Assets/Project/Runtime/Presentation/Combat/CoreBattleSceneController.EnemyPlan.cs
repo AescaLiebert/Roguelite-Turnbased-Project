@@ -90,7 +90,7 @@ namespace FightingAllstar.Presentation.Combat
                     back.style.top = 0;
                     back.style.opacity = 0;
                     slot.Insert(0, back);
-                    if (_enemyHandCardViews.TryGetValue(queued.Action.CardId, out var source))
+                    if (!string.IsNullOrEmpty(queued.Action?.CardId) && _enemyHandCardViews.TryGetValue(queued.Action.CardId, out var source))
                     {
                         source.AddToClassList("enemy-card-selected");
                         if (hasDraft) source.style.opacity = 0;
@@ -101,7 +101,7 @@ namespace FightingAllstar.Presentation.Combat
                         var end = _effectsLayer == null ? Vector2.zero : _effectsLayer.WorldToLocal(slot.worldBound.position);
                         ghost.style.left = start.x;
                         ghost.style.top = start.y;
-                        _stage?.PlayCue(0);
+                        _stage?.PlayCue(SfxCue.CardUiInteract);
                         yield return BattleStagePresenter.Tween(.22f, t =>
                         {
                             ghost.style.translate = new Translate((end.x - start.x) * t, (end.y - start.y) * t - 24f * Mathf.Sin(t * Mathf.PI));
@@ -109,6 +109,15 @@ namespace FightingAllstar.Presentation.Combat
                         ghost.RemoveFromHierarchy();
                     }
                     back.style.opacity = 1;
+                    var enemyOwnerId = queued.Card.OwnerFighterId;
+                    if (!string.IsNullOrEmpty(enemyOwnerId))
+                    {
+                        var enemyQueued = new List<CardState>(i + 1);
+                        for (var k = 0; k <= i; k++)
+                            if (!plan.Actions[k].Action.IsMove && plan.Actions[k].Card != null)
+                                enemyQueued.Add(plan.Actions[k].Card);
+                        _stage?.SetDraftStance(enemyOwnerId, ResolveDraftStance(enemyOwnerId, enemyQueued), flashModel: true);
+                    }
                 }
                 if (hasDraft)
                 {
@@ -166,6 +175,20 @@ namespace FightingAllstar.Presentation.Combat
                     StatusSystem.AccumulateCleansedFighters(_displayState.Player, item.Card, item.TargetId, cleansedSoFar);
                 }
             }
+        }
+
+        private VisualElement FindPlannedCardView(string cardId, TeamSide side)
+        {
+            if (string.IsNullOrEmpty(cardId)) return null;
+            if (side == TeamSide.Player)
+                return _actionSlotCardEntries.Find(slot => slot?.Card?.Id == cardId)?.View;
+            if (_executionIndex < 0) return null;
+            for (var index = _executionIndex; index < _executionEvents.Count && index < _enemyPlanSlots.Count; index++)
+            {
+                if (_executionEvents[index]?.CardId == cardId)
+                    return _enemyPlanSlots[index]?.Q<VisualElement>(className: "enemy-hand-card");
+            }
+            return null;
         }
 
         private void RefreshPlannedCardRank(BattleEvent item, FighterState owner)

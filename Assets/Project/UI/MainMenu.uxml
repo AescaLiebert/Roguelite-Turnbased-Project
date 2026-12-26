@@ -1,21 +1,80 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
-    <ui:Template name="AccountHeader" src="project://database/Assets/Project/Resources/UI/AccountHeader.uxml?fileID=9197481963319205126&amp;guid=48842567732fe4840bdbaeeeaa1ebcf8&amp;type=3#AccountHeader"/>
+<ui:UXML xmlns:ui="UnityEngine.UIElements"
+         xmlns:nav="FightingAllstar.Presentation.Navigation"
+         editor-extension-mode="False">
     <ui:Template name="CharacterHub" src="project://database/Assets/Project/UI/CharacterHub.uxml?fileID=9197481963319205126&amp;guid=74baf65dec0f45b79b33f97766ac1989&amp;type=3#CharacterHub"/>
     <ui:Template name="CharacterInventory" src="project://database/Assets/Project/UI/CharacterInventory.uxml?fileID=9197481963319205126&amp;guid=adcd4876974d4a55be5a1828ba65c810&amp;type=3#CharacterInventory"/>
     <ui:Template name="PlayModes" src="project://database/Assets/Project/UI/PlayModes.uxml?fileID=9197481963319205126&amp;guid=4d3ba5a64c80e8743928d791dffe180b&amp;type=3#PlayModes"/>
     <Style src="project://database/Assets/Project/UI/MainMenu.uss?fileID=7433441132597879392&amp;guid=6b0ce8f0cd1b4e5c9c1762f831f4a8d7&amp;type=3#MainMenu"/>
+
     <ui:VisualElement name="menu-viewport" class="screen-root menu-viewport">
         <ui:VisualElement name="menu-stage" class="screen-stage menu-stage">
-            <ui:VisualElement picking-mode="Ignore" class="screen-background arena-background" style="background-image: url(&quot;project://database/Assets/Project/Art/UI/MainMenu-Background.png?fileID=2800000&amp;guid=182edc30b511c6044b83664b0c59729a&amp;type=3#MainMenu-Background&quot;); background-size: contain; top: 0; right: 0; bottom: 0; left: 0;"/>
-            <ui:VisualElement name="hero-stage" picking-mode="Ignore" class="screen-background hero-stage">
-                <ui:Image name="hero-art" picking-mode="Ignore" class="hero-art"/>
+
+            <!-- Layer 1: Full-Bleed Background + Moving Pattern Textures (Figma 8:63, 15:195) -->
+            <ui:VisualElement name="menu-bg-layer" picking-mode="Ignore" class="mm-bg-layer">
+                <ui:VisualElement name="bg-hatch-src" picking-mode="Ignore" class="mm-pattern-src mm-bg-hatch-src"/>
+                <nav:ScrollingTexturePatternElement
+                    name="bg-hatch-pattern"
+                    source-element="bg-hatch-src"
+                    scroll-x="0.009"
+                    scroll-y="0.009"
+                    tile-x="1"
+                    tile-y="1"
+                    mirror-tile="false"
+                    tint-color="#FFFFFFE6"
+                    class="mm-fill"/>
+                <ui:VisualElement name="bg-spotlight" picking-mode="Ignore" class="mm-fill mm-bg-spotlight arena-background"/>
+
+                <!-- Layer 2: Character-Driven Watermark Copy & Monumental Name (Figma 12:192, 10:190) -->
+                <ui:Label name="hero-lore-backdrop" picking-mode="Ignore" text="" class="mm-hero-lore-backdrop"/>
+                <ui:Label name="hero-name-backdrop" picking-mode="Ignore" text="[Soul Calibur II] Taki" class="mm-hero-name-backdrop"/>
+
+                <!-- Layer 3: Moving Seamless Wall Splatter Pattern (Figma 15:195) -->
+                <ui:VisualElement name="bg-wall-pattern-src" picking-mode="Ignore" class="mm-pattern-src mm-wall-pattern-src"/>
+                <nav:ScrollingTexturePatternElement
+                    name="bg-wall-pattern"
+                    source-element="bg-wall-pattern-src"
+                    scroll-x="-0.009"
+                    scroll-y="0.004"
+                    tile-x="1.15"
+                    tile-y="1.15"
+                    mirror-tile="true"
+                    multiply-to-alpha="true"
+                    tint-color="#12121636"
+                    class="mm-fill mm-wall-pattern-layer"/>
             </ui:VisualElement>
-            <ui:Instance template="AccountHeader" class="account-header-instance">
-                <AttributeOverrides element-name="section-title" text="HOME"/>
-            </ui:Instance>
-            <ui:VisualElement name="home-screen" class="screen-body home-body">
-                <ui:VisualElement class="home-menu">
-                    <ui:VisualElement name="route-card" class="route-card surface-panel" style="display: none;">
+
+            <!-- Layer 4: Home Interactive Stage (hidden automatically while CharacterInventory / Codex are open) -->
+            <ui:VisualElement name="home-screen" class="screen-body mm-home-screen">
+
+                <!-- Hero Silhouette Shadow (attribute-tinted) -> Bottom Bar (Figma Rectangle 2 8:67) -> Foreground Hero Art (Figma 8:122) -->
+                <ui:VisualElement name="hero-stage" picking-mode="Ignore" class="mm-hero-stage">
+                    <ui:VisualElement name="hero-shadow-wrap" picking-mode="Ignore" class="mm-hero-shadow-wrap">
+                        <ui:Image name="hero-shadow" picking-mode="Ignore" class="mm-hero-shadow"/>
+                    </ui:VisualElement>
+
+                    <!-- Figma Rectangle 2 (8:67): Bottom diagonal-hatched bar behind hero art & buttons -->
+                    <ui:VisualElement name="bottom-bar" picking-mode="Ignore" class="mm-bottom-bar">
+                        <nav:ScrollingDiagonalHatchElement
+                            name="bottom-bar-hatch"
+                            angle-degrees="128"
+                            spacing="28"
+                            thickness="12"
+                            line-color="#242424"
+                            line-opacity="0.55"
+                            scroll-speed="18"
+                            class="mm-fill"/>
+                    </ui:VisualElement>
+
+                    <ui:VisualElement name="hero-art-wrap" picking-mode="Ignore" class="mm-hero-art-wrap">
+                        <ui:Image name="hero-art" picking-mode="Ignore" class="mm-hero-art"/>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <!-- Bottom-Left Primary Actions Cluster (Figma Group 1 28:56, 28:77, 28:82) -->
+                <ui:VisualElement name="home-actions" class="mm-home-actions">
+
+                    <!-- Optional Active Dungeon Resume Card (hidden when no run is active, preserving Figma look) -->
+                    <ui:VisualElement name="route-card" class="route-card mm-route-card surface-panel" style="display: none;">
                         <ui:VisualElement name="route-art" picking-mode="Ignore" class="route-art">
                             <ui:Label name="route-series" class="route-series condensed"/>
                         </ui:VisualElement>
@@ -26,24 +85,133 @@
                             <ui:Label name="current-dungeon-difficulty" class="route-fact display"/>
                         </ui:VisualElement>
                     </ui:VisualElement>
-                    <ui:Button name="battle" text="Play" tooltip="Choose a game mode" class="action-button primary-action battle-button display-heavy"/>
-                    <ui:Button name="summon" tooltip="Open summon banners" class="action-button utility-button summon-button">
-                        <ui:VisualElement name="summon-icon" picking-mode="Ignore" class="summon-icon"/>
-                        <ui:Label text="SUMMON  ›" picking-mode="Ignore" class="display-heavy"/>
+
+                    <!-- PLAY Pill Button (Figma 28:56 — #CFD807 lime-yellow + moving diagonal hatch) -->
+                    <ui:Button name="battle" tooltip="Choose a game mode" class="mm-pill-btn mm-play-btn">
+                        <ui:VisualElement picking-mode="Ignore" class="mm-pill-outer-ring"/>
+                        <ui:VisualElement picking-mode="Ignore" class="mm-pill-surface mm-play-surface">
+                            <nav:ScrollingDiagonalHatchElement
+                                name="play-hatch"
+                                angle-degrees="128"
+                                spacing="20"
+                                thickness="12"
+                                corner-radius="45"
+                                line-color="#FFFFFF"
+                                line-opacity="0.16"
+                                scroll-speed="32"
+                                class="mm-fill"/>
+                        </ui:VisualElement>
+                        <ui:Label name="battle-label" text="PLAY" picking-mode="Ignore" class="mm-play-label"/>
+                        <ui:VisualElement picking-mode="Ignore" class="mm-pill-inner-frame"/>
                     </ui:Button>
-                    <ui:Button name="character-inventory-open" text="CHARACTERS  ›" tooltip="Browse your owned fighters" class="action-button utility-button inventory-button display-heavy"/>
-                    <ui:VisualElement class="home-small-actions">
-                        <ui:Button name="training" tooltip="Choose a fighter for practice" class="action-button utility-button training-button">
-                            <ui:VisualElement name="training-icon" picking-mode="Ignore" class="training-icon"/>
-                            <ui:Label text="PRACTICE  ›" picking-mode="Ignore" class="display-heavy"/>
+
+                    <!-- Secondary Row: Summon & Character (Figma 28:77 & 28:82 — Auto Layout Row) -->
+                    <ui:VisualElement name="home-secondary-row" class="mm-secondary-row">
+                        <ui:Button name="summon" tooltip="Open summon banners" class="mm-pill-btn mm-secondary-btn mm-summon-btn">
+                            <ui:VisualElement picking-mode="Ignore" class="mm-pill-outer-ring"/>
+                            <ui:VisualElement picking-mode="Ignore" class="mm-pill-surface mm-secondary-surface">
+                                <nav:ScrollingDiagonalHatchElement
+                                    name="summon-hatch"
+                                    angle-degrees="128"
+                                    spacing="12"
+                                    thickness="6"
+                                    corner-radius="45"
+                                    line-color="#FFFFFF"
+                                    line-opacity="0.2"
+                                    scroll-speed="24"
+                                    class="mm-fill"/>
+                            </ui:VisualElement>
+                            <ui:Label text="Summon" picking-mode="Ignore" class="mm-secondary-label"/>
+                            <ui:VisualElement picking-mode="Ignore" class="mm-pill-inner-frame"/>
                         </ui:Button>
-                        <ui:Button name="backpack" text="BACKPACK  ›" tooltip="Browse artifacts, materials and character dupes" class="action-button utility-button backpack-button display-heavy"/>
+
+                        <ui:Button name="character-inventory-open" tooltip="Browse your owned fighters" class="mm-pill-btn mm-secondary-btn mm-character-btn">
+                            <ui:VisualElement picking-mode="Ignore" class="mm-pill-outer-ring"/>
+                            <ui:VisualElement picking-mode="Ignore" class="mm-pill-surface mm-secondary-surface">
+                                <nav:ScrollingDiagonalHatchElement
+                                    name="character-hatch"
+                                    angle-degrees="128"
+                                    spacing="12"
+                                    thickness="6"
+                                    corner-radius="45"
+                                    line-color="#FFFFFF"
+                                    line-opacity="0.2"
+                                    scroll-speed="24"
+                                    class="mm-fill"/>
+                            </ui:VisualElement>
+                            <ui:Label text="Character" picking-mode="Ignore" class="mm-secondary-label"/>
+                            <ui:VisualElement picking-mode="Ignore" class="mm-pill-inner-frame"/>
+                        </ui:Button>
                     </ui:VisualElement>
                 </ui:VisualElement>
+
+                <!-- Bottom-Left Build Version Stamp (Figma 10:189) -->
+                <ui:Label name="build-version" text="Build Version 0.01b" picking-mode="Ignore" class="mm-build-version"/>
             </ui:VisualElement>
-            <ui:Instance template="CharacterInventory" name="character-inventory" class="inventory-screen" style="display: none;"/>
-            <ui:Instance template="CharacterHub" name="character-hub" class="inventory-screen" style="display: none;"/>
+
+            <!-- Layer 5: Full-Screen Character Inventory (slides seamlessly beneath persistent Top_Header) -->
+            <ui:Instance template="CharacterInventory" name="character-inventory" class="inventory-screen-full" style="display: none;"/>
+
+            <!-- Layer 6: Figma Top_Header (16:264) — Persistent Across Main Menu <-> Character Transition -->
+            <ui:VisualElement name="account-header" class="mm-top-header">
+
+                <!-- Left Display Group (Figma 15:232: LV, Display Name, Diamond, Coin) -->
+                <ui:VisualElement name="header-display" class="mm-header-display">
+                    <ui:Button name="account-back" text="‹" tooltip="Back" class="mm-back-btn" style="display: none;"/>
+                    <ui:Label name="section-title" text="HOME" class="mm-section-title" style="display: none;"/>
+
+                    <!-- Player Level Badge [later Implement] (Figma 16:251) -->
+                    <ui:Button name="player-level-badge" tooltip="Player Level (Coming Soon)" class="mm-level-badge">
+                        <ui:VisualElement picking-mode="Ignore" class="mm-level-pill"/>
+                        <ui:Label name="player-level-prefix" text="LV" picking-mode="Ignore" class="mm-level-prefix"/>
+                        <ui:Label name="player-level-value" text="10" picking-mode="Ignore" class="mm-level-value"/>
+                    </ui:Button>
+
+                    <!-- Player Display Name Pill (Figma 16:238) -->
+                    <ui:VisualElement name="player-profile-pill" class="account-profile mm-profile-pill">
+                        <ui:Label name="account-name" text="Display Name" class="mm-profile-name"/>
+                    </ui:VisualElement>
+
+                    <!-- Diamond Currency Pill (Figma 16:239) -->
+                    <ui:Button name="account-diamond-channel" tooltip="Diamond balance" class="mm-currency-pill">
+                        <ui:VisualElement picking-mode="Ignore" class="mm-currency-icon mm-diamond-icon"/>
+                        <ui:Label name="account-wallet" text="9,999,999" picking-mode="Ignore" class="mm-currency-value"/>
+                    </ui:Button>
+
+                    <!-- Coin Currency Pill (Figma 16:242) -->
+                    <ui:Button name="account-coin-channel" tooltip="Coin balance" class="mm-currency-pill">
+                        <ui:VisualElement picking-mode="Ignore" class="mm-currency-icon mm-coin-icon"/>
+                        <ui:Label name="account-coins" text="9,999,999" picking-mode="Ignore" class="mm-currency-value"/>
+                    </ui:Button>
+                </ui:VisualElement>
+
+                <ui:VisualElement picking-mode="Ignore" class="mm-header-spacer"/>
+
+                <!-- Right Navigator Group (Figma 16:250: Backpack, Codex, Settings) -->
+                <ui:VisualElement name="header-navigator" class="mm-header-navigator">
+                    <ui:Button name="backpack" tooltip="Backpack — Artifacts, materials and character dupes" class="mm-circle-btn mm-backpack-btn">
+                        <ui:VisualElement picking-mode="Ignore" class="mm-circle-icon mm-backpack-icon"/>
+                    </ui:Button>
+                    <ui:Button name="codex" tooltip="Codex — Browse all fighters by series and rarity" class="mm-circle-btn mm-codex-btn">
+                        <ui:VisualElement picking-mode="Ignore" class="mm-circle-icon mm-codex-icon"/>
+                    </ui:Button>
+                    <ui:Button name="settings" tooltip="Settings (Coming Soon)" class="mm-circle-btn mm-settings-btn">
+                        <ui:VisualElement picking-mode="Ignore" class="mm-circle-icon mm-settings-icon"/>
+                    </ui:Button>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- Layer 7: Sub-Screen Overlay (CharacterHub) -->
+            <ui:Instance template="CharacterHub" name="character-hub" class="inventory-screen-full" style="display: none;"/>
+
+            <!-- Layer 7: ZZZ Timeline Intro Impact Slash & Lightweight Placeholder Toast -->
+            <ui:VisualElement name="intro-flash-band" picking-mode="Ignore" class="mm-intro-flash-band"/>
+            <ui:VisualElement name="mm-toast" picking-mode="Ignore" class="mm-toast" style="display: none;">
+                <ui:Label name="mm-toast-label" picking-mode="Ignore" text="" class="mm-toast-label"/>
+            </ui:VisualElement>
         </ui:VisualElement>
+
+        <!-- Dedicated Play Modes Full-Screen Overlay -->
         <ui:Instance template="PlayModes" class="play-view" picking-mode="Ignore"/>
     </ui:VisualElement>
 </ui:UXML>

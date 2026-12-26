@@ -310,6 +310,13 @@ Server atomically debits/grants and stores an immutable summon receipt; retries 
 
 The separate roster provides explicit C0–C5 drafts. Default generated ultimate ATK potency grows non-compoundingly by5% of baseline per upgrade; source Kyo Ignite and Robert critical-chance riders keep their stated per-level steps. Relics and equipment are deferred.
 
+**Confirmed standard level stat growth by rarity (2026-12-20):** Every character's `LevelGrowth` (`AttackBp`, `DefenseBp`, `HealthBp`) uses the following standard per-level percentage of level-1 base stats:
+- **SSR:** `21.35%` (`2135` bp)
+- **SR:** `26.35%` (`2635` bp)
+- **R:** `27.35%` (`2735` bp)
+
+Default prototype 3D representation uses `CharacterModelPrefab` (Cube) with the built-in Cube mesh (`fileID: 10202`) until character-specific 3D models are authored.
+
 <!-- @tag:enemies -->
 ## Canonical gameplay content — opposing character teams
 
@@ -374,6 +381,25 @@ Approved by the owner on 2026-10-21. Summon is a generic typed battle effect tha
 Guoba and Oz activate at their owner's team turn end, before lifetime expiry, including the creation turn. Pyronado explicitly activates at both teams' turn ends while its lifetime still advances on its owner's side. Existing entities remain autonomous through owner crowd control but require a living owner. Jade Screen starts with active Ningguang at battle start and protects the active team through one capacity pool; target damage is calculated first, then capacity is spent before personal shields and HP. Excess damage reaches the original ally. Category alone never grants interception.
 
 The [design](../3_Outputs/Specs/summon-geo-construct-design-spec.md), [architecture](../3_Outputs/Specs/summon-geo-construct-arch-plan.md), and [ADR-003](../3_Outputs/ADRs/003-owner-linked-battle-entities.md) record the approved rules and retained source interpretations. The backend and source character packages are implemented; entity models, animation, feedback, and play-feel verification remain the next phase.
+
+<!-- @tag:field-effects -->
+### Field Effects
+
+Approved by the owner on 2026-12-20 (backend-first; ground VFX and inspector UI presentation deferred to a later phase).
+
+A **Field Effect** (for example, Bennett's *Inspiration Field*) is a first-class, battle-scoped/team-scoped zone effect that is **separate from `StatusContainer` / `StatusRuntime`**:
+
+- **Slot & override rule:** Only **1 Field Effect** can be active at a time in its slot. Triggering a new Field Effect while one already exists **overrides (replaces)** the previous Field Effect, similar to how Summon / Geo Construct replacement works.
+- **Unremovable (Grey-equivalent):** A Field Effect carries its own effects and turn duration, and is **unremovable** (cannot be dispelled, cleansed, or stripped by buff/debuff removal, equivalent to a grey buff/debuff).
+- **Ownership & lifecycle:** A Field Effect retains an **Owner** fighter reference (and source stat snapshot if needed, e.g. Bennett's ATK). If the owner dies, the Field Effect immediately disappears. Normal duration expiry, replacement, owner defeat, and battle end are distinct lifecycle causes.
+- **Separation from StatusContainer:** A Field Effect is **not** stored as a status inside the owner's or allies' `StatusContainer`. It lives in its own dedicated backend field state and is projected separately for the **Character Inspector**, which displays the active **Field Effect** and the specific effects/passives it grants to the selected character in a dedicated section.
+- **Visual direction (future phase):** Rendered as a ground zone effect on the affected team's side using Blender VFX or Particle/ShaderGraph VFX rather than a character status icon.
+- **Confirmed backend rules (2026-12-20):**
+  - **1 per Team:** Each team side (Player and Opponent) has its own independent 1-Field slot. Casting a new Field on a team overrides that team's existing Field; it does not overwrite the opposing team's Field.
+  - **Duration clock:** Ticks down at the **owner's turn start** (matching Summons and Geo Constructs).
+  - **Reserve entry:** Reserve allies entering the active battlefield immediately receive their team's active Field Effect.
+  - **Stat snapshots:** Source-stat scaling on a Field Effect (e.g. Bennett's ATK bonus and action heal) snapshots the owner's stats when the Field is created.
+  - **Action-triggered Field effects:** Field reactions can target configurable actor scopes (`Allies`, `Enemies`, or `Any`) and timings (e.g. `BeforeAction` team HP regeneration triggered before both ally and enemy actions for Bennett's *Inspiration Field*).
 
 <!-- @tag:elemental-reactions -->
 ## Genshin-inspired elemental reactions
@@ -468,7 +494,7 @@ For the supplied Normal-plus-DOT-bonus concept, proposed bridge: an ordinary ele
 | Application/reaction limits | **Starting value:** one authored root application per target per card action; one Swirl emission per source target per action; one occurrence of each reaction type per target per root action. Compare equivalent single-hit/multi-hit/AOE cards; if visual hit count alone grants extra reactions, tighten application points. If intended combos cannot operate, author specific additional opportunities rather than removing all bounds. |
 | Overlapping Overload | **Starting value:** at most one Overload damage receipt per victim per root action. Each valid local reaction still consumes its fuel; overlapping damage suppression does not cancel consumption. Test adjacent triggers against isolated triggers; adjust spatial coverage or the receipt policy if position alone causes unexplained losses. |
 | DOT database correction | **Owner-confirmed:** Shock and Poison deal 45% of triggering actual HP damage per tick; Bleed deals 70%. `StandardDotRules` owns the coefficients across existing characters, inline recipes and saved statuses. Frost Bite retains its supplied 64% basis. |
-| Remaining reaction tuning | **Starting values:** Swirl spread and Superconduct each use 100% trigger ATK; Burning uses 100% snapshotted ATK for two target-end ticks, up to three independent stacks. Compare equivalent action/rank investment; reduce coefficients/cap if splash or DOT removes the value of deliberate ordering. |
+| Remaining reaction tuning | **Starting values:** Swirl spread and Superconduct each use 100% trigger ATK. Burning uses transformative reaction damage with a base of 250 at Lv. 1 and the shared per-level multiplier; it ticks at target-turn end for two turns, up to three independent stacks. Compare equivalent action/rank investment; reduce coefficients/cap if splash or DOT removes the value of deliberate ordering. |
 | Freeze and barrier budgets | **Owner accepted:** Freeze through the next target turn, then one full recovery turn; no break on damage. Crystallize lasts two actor turns and accumulates 30% of actual Geo HP-plus-shield damage, excluding overkill. **Owner correction:** capacity cap is 100% of the Geo actor's effective Max HP. Test repeated denial/accumulation; tighten duration or frequency before increasing damage if counterplay disappears. |
 
 ### Formation, propagation, and hit batches

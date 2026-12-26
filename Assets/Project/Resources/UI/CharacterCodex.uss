@@ -1,0 +1,489 @@
+/* Fighter Codex: vertical series TabView (left) + rarity-grouped fighter panels (right). */
+
+.codex-overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 84px;
+    bottom: 0;
+    background-color: rgb(8, 16, 29);
+    -unity-font-definition: url("../../Art/UI/MainMenu/BarlowCondensed-SemiBoldItalic.ttf");
+}
+
+.codex-page {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-width: 0;
+    min-height: 0;
+    padding: 18px 28px 22px;
+}
+
+.codex-toolbar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    margin-bottom: 12px;
+}
+
+.codex-heading-copy {
+    flex-direction: row;
+    align-items: baseline;
+    flex-shrink: 1;
+    min-width: 0;
+}
+
+.codex-title {
+    font-size: 34px;
+    letter-spacing: 1px;
+    color: rgb(250, 224, 166);
+    margin-right: 18px;
+}
+
+.codex-summary {
+    font-size: 21px;
+    color: rgb(164, 206, 236);
+}
+
+.codex-close {
+    min-height: 44px;
+    padding: 6px 18px;
+    font-size: 22px;
+}
+
+.codex-frame {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-width: 0;
+    min-height: 0;
+    border-width: 1px;
+    border-color: rgba(116, 166, 208, .55);
+    background-color: rgba(11, 22, 39, .96);
+}
+
+/* Native UI Toolkit TabView arranged as a vertical left tab rail + right content pane. */
+.codex-tab-view {
+    flex-direction: row;
+    flex-grow: 1;
+    flex-basis: 0;
+    min-width: 0;
+    min-height: 0;
+    align-items: stretch;
+}
+
+.codex-tab-view .unity-tab-view__content-viewport {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    width: 268px;
+    min-width: 268px;
+    max-width: 268px;
+    flex-grow: 0;
+    flex-shrink: 0;
+    background-color: rgb(10, 21, 38);
+    border-right-width: 2px;
+    border-right-color: rgba(112, 165, 214, .45);
+    padding: 6px;
+    overflow: hidden;
+}
+
+.codex-tab-view .unity-tab-view__header-container {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    flex-grow: 1;
+    flex-shrink: 1;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.codex-tab-view .unity-tab-view__previous-button,
+.codex-tab-view .unity-tab-view__next-button {
+    display: none;
+}
+
+.codex-tab-view .unity-tab-view__content-container {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-width: 0;
+    min-height: 0;
+    background-color: rgb(15, 28, 48);
+    padding: 0;
+}
+
+.codex-tab-view .unity-tab {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-width: 0;
+    min-height: 0;
+}
+
+.codex-tab-view .unity-tab__content-container {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-width: 0;
+    min-height: 0;
+}
+
+/* Individual series tab header (logo on left, owned/total count on right). */
+.codex-tab-view .unity-tab__header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 60px;
+    max-height: 68px;
+    flex-shrink: 1;
+    padding: 6px 12px;
+    margin-bottom: 4px;
+    border-width: 1px;
+    border-color: rgba(73, 114, 152, .55);
+    border-radius: 3px;
+    background-color: rgb(16, 33, 58);
+    transition-property: background-color, border-color;
+    transition-duration: 140ms;
+}
+
+.codex-tab-view .unity-tab__header:hover {
+    background-color: rgb(25, 53, 92);
+    border-color: rgb(135, 194, 240);
+}
+
+.codex-tab-view .unity-tab__header:checked {
+    background-color: rgb(27, 83, 148);
+    border-width: 2px;
+    border-color: rgb(247, 206, 120);
+}
+
+.codex-tab-view .unity-tab__header-underline {
+    display: none;
+}
+
+.codex-tab-view .unity-tab__header-image {
+    width: 144px;
+    height: 44px;
+    flex-shrink: 0;
+    margin-right: 8px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.codex-tab-view .unity-tab__header-image--empty {
+    display: none;
+}
+
+.codex-tab-fallback-logo {
+    width: 144px;
+    height: 44px;
+    flex-shrink: 0;
+    margin-right: 8px;
+    -unity-text-align: middle-left;
+    font-size: 21px;
+    color: rgb(255, 226, 160);
+    -unity-font-definition: url("../../Art/UI/MainMenu/BarlowCondensed-ExtraBoldItalic.ttf");
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.codex-tab-view .unity-tab__header-label {
+    flex-grow: 1;
+    min-width: 48px;
+    font-size: 20px;
+    color: rgb(219, 234, 248);
+    -unity-text-align: middle-right;
+    -unity-font-definition: url("../../Art/UI/MainMenu/BarlowCondensed-ExtraBoldItalic.ttf");
+    margin: 0;
+    padding: 0;
+}
+
+.codex-tab-view .unity-tab__header:checked .unity-tab__header-label {
+    color: rgb(255, 241, 200);
+}
+
+/* Right pane: per-rarity separated panels inside a vertical ScrollView. */
+.codex-rarity-scroll {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-width: 0;
+    min-height: 0;
+    padding: 12px 16px;
+}
+
+.codex-rarity-scroll .unity-scroll-view__content-container {
+    flex-direction: column;
+    padding-bottom: 12px;
+}
+
+.codex-rarity-section {
+    flex-shrink: 0;
+    margin-bottom: 14px;
+    border-width: 1px;
+    border-color: rgba(114, 155, 194, .45);
+    background-color: rgba(25, 45, 76, .84);
+}
+
+.codex-rarity-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    padding: 6px 14px;
+    background-color: rgb(11, 20, 35);
+    border-bottom-width: 2px;
+    border-bottom-color: rgb(95, 140, 184);
+}
+
+.codex-rarity-section.rarity-ssr .codex-rarity-header,
+.codex-rarity-section.rarity-fes .codex-rarity-header,
+.codex-rarity-section.rarity-ex .codex-rarity-header,
+.codex-rarity-section.rarity-ue .codex-rarity-header,
+.codex-rarity-section.rarity-lr .codex-rarity-header {
+    border-bottom-color: rgb(243, 196, 98);
+}
+
+.codex-rarity-section.rarity-sr .codex-rarity-header {
+    border-bottom-color: rgb(179, 137, 232);
+}
+
+.codex-rarity-section.rarity-r .codex-rarity-header {
+    border-bottom-color: rgb(120, 178, 224);
+}
+
+.codex-rarity-badge-group {
+    flex-direction: row;
+    align-items: center;
+}
+
+.codex-rarity-icon {
+    width: 44px;
+    height: 30px;
+    margin-right: 10px;
+    flex-shrink: 0;
+}
+
+.codex-rarity-title {
+    font-size: 24px;
+    letter-spacing: 1px;
+    color: rgb(252, 233, 184);
+    -unity-font-definition: url("../../Art/UI/MainMenu/BarlowCondensed-ExtraBoldItalic.ttf");
+}
+
+.codex-rarity-section.rarity-sr .codex-rarity-title {
+    color: rgb(225, 202, 255);
+}
+
+.codex-rarity-section.rarity-r .codex-rarity-title {
+    color: rgb(186, 222, 248);
+}
+
+.codex-rarity-count {
+    font-size: 22px;
+    color: rgb(235, 243, 252);
+    -unity-font-definition: url("../../Art/UI/MainMenu/BarlowCondensed-ExtraBoldItalic.ttf");
+}
+
+.codex-rarity-grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    padding: 10px;
+    background-color: rgba(34, 59, 98, .52);
+}
+
+.codex-card {
+    width: 136px;
+    min-height: 164px;
+    margin: 6px;
+    padding: 7px 7px 6px;
+    align-items: center;
+    justify-content: flex-start;
+    border-width: 2px;
+    border-color: rgb(68, 98, 130);
+    background-color: rgb(15, 27, 45);
+    transition-property: border-color, background-color, scale;
+    transition-duration: 140ms;
+}
+
+.codex-card:hover,
+.codex-card:focus {
+    border-color: rgb(252, 214, 128);
+    background-color: rgb(27, 49, 78);
+}
+
+.codex-card:active {
+    scale: 0.97 0.97;
+}
+
+.codex-card.codex-card-owned {
+    border-color: rgb(232, 192, 108);
+    background-color: rgb(24, 43, 70);
+}
+
+.codex-card.codex-card-unowned {
+    border-color: rgb(52, 72, 96);
+    background-color: rgb(12, 21, 36);
+}
+
+.codex-card-icon-wrap {
+    position: relative;
+    width: 116px;
+    height: 116px;
+    flex-shrink: 0;
+}
+
+.codex-unowned-overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-color: rgba(4, 9, 18, .64);
+}
+
+.codex-card-name {
+    width: 100%;
+    margin-top: 6px;
+    font-size: 16px;
+    color: rgb(244, 240, 228);
+    white-space: normal;
+    -unity-text-align: middle-center;
+}
+
+.codex-card.codex-card-unowned .codex-card-name {
+    color: rgb(152, 174, 198);
+}
+
+.codex-empty {
+    padding: 24px;
+    font-size: 20px;
+    color: rgb(172, 206, 232);
+    white-space: normal;
+}
+
+/* Compact desktop (e.g. 1280x720) */
+.compact-layout .codex-page {
+    padding: 12px 18px 14px;
+}
+
+.compact-layout .codex-toolbar {
+    margin-bottom: 8px;
+}
+
+.compact-layout .codex-title {
+    font-size: 26px;
+}
+
+.compact-layout .codex-summary {
+    font-size: 18px;
+}
+
+.compact-layout .codex-close {
+    min-height: 36px;
+    padding: 4px 14px;
+    font-size: 18px;
+}
+
+.compact-layout .codex-tab-view .unity-tab-view__content-viewport {
+    width: 224px;
+    min-width: 224px;
+    max-width: 224px;
+    padding: 4px;
+}
+
+.compact-layout .codex-tab-view .unity-tab__header {
+    min-height: 48px;
+    max-height: 54px;
+    padding: 4px 8px;
+    margin-bottom: 3px;
+}
+
+.compact-layout .codex-tab-view .unity-tab__header-image {
+    width: 120px;
+    height: 36px;
+    margin-right: 6px;
+}
+
+.compact-layout .codex-tab-fallback-logo {
+    width: 120px;
+    height: 36px;
+    font-size: 18px;
+    margin-right: 6px;
+}
+
+.compact-layout .codex-tab-view .unity-tab__header-label {
+    font-size: 17px;
+}
+
+.compact-layout .codex-rarity-scroll {
+    padding: 8px 12px;
+}
+
+.compact-layout .codex-rarity-section {
+    margin-bottom: 10px;
+}
+
+.compact-layout .codex-rarity-header {
+    min-height: 36px;
+    padding: 4px 10px;
+}
+
+.compact-layout .codex-rarity-title,
+.compact-layout .codex-rarity-count {
+    font-size: 19px;
+}
+
+.compact-layout .codex-card {
+    width: 118px;
+    min-height: 144px;
+    margin: 4px;
+    padding: 5px;
+}
+
+.compact-layout .codex-card-icon-wrap {
+    width: 100px;
+    height: 100px;
+}
+
+.compact-layout .codex-card-name {
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+/* Narrow / portrait (e.g. 768x1024) */
+.narrow-layout .codex-page {
+    padding: 10px 12px;
+}
+
+.narrow-layout .codex-tab-view .unity-tab-view__content-viewport {
+    width: 178px;
+    min-width: 178px;
+    max-width: 178px;
+}
+
+.narrow-layout .codex-tab-view .unity-tab__header-image {
+    width: 96px;
+    height: 32px;
+}
+
+.narrow-layout .codex-tab-fallback-logo {
+    width: 96px;
+    height: 32px;
+    font-size: 16px;
+}
+
+.narrow-layout .codex-tab-view .unity-tab__header-label {
+    font-size: 15px;
+}
+
+.narrow-layout .codex-card {
+    width: 112px;
+    min-height: 138px;
+    margin: 4px;
+    padding: 4px;
+}
+
+.narrow-layout .codex-card-icon-wrap {
+    width: 96px;
+    height: 96px;
+}

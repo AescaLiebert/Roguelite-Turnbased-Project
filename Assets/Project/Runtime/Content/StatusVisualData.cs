@@ -245,4 +245,42 @@ namespace FightingAllstar.Presentation.Combat
         }
 #endif
     }
+
+#if UNITY_EDITOR
+    /// <summary>
+    /// Keeps the editor lookup in sync with StatusVisualData assets changed while the
+    /// editor domain is alive. Card description previews use the static registry, while
+    /// some CCS controls query AssetDatabase directly.
+    /// </summary>
+    public sealed class StatusVisualDataAssetPostprocessor : UnityEditor.AssetPostprocessor
+    {
+        private static void OnPostprocessAllAssets(string[] importedAssets, string[] deletedAssets,
+            string[] movedAssets, string[] movedFromAssetPaths)
+        {
+            if (ContainsStatusVisual(importedAssets) || ContainsStatusVisual(movedAssets) ||
+                ContainsAsset(deletedAssets) || ContainsAsset(movedFromAssetPaths))
+            {
+                StatusVisualData.ResetRegistry();
+            }
+        }
+
+        private static bool ContainsStatusVisual(string[] paths)
+        {
+            if (paths == null) return false;
+            foreach (var path in paths)
+                if (UnityEditor.AssetDatabase.GetMainAssetTypeAtPath(path) == typeof(StatusVisualData))
+                    return true;
+            return false;
+        }
+
+        private static bool ContainsAsset(string[] paths)
+        {
+            if (paths == null) return false;
+            foreach (var path in paths)
+                if (path.EndsWith(".asset", StringComparison.OrdinalIgnoreCase))
+                    return true;
+            return false;
+        }
+    }
+#endif
 }

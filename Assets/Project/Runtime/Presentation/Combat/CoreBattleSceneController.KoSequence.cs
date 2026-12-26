@@ -81,7 +81,7 @@ namespace FightingAllstar.Presentation.Combat
                 yield return _stage.ReactMultiple(impacts, HitImpactScale(hitCount), lethalTargetIds,
                     isKoFinish: true, waitForCompletion: false);
             }
-            _stage.PlayCue(4);
+            _stage.PlayCue(SfxCue.KoFinish);
 
             // Display centered KO! label during the 3.0s real-time slow-motion hold.
             ShowKoLabel();
@@ -117,7 +117,7 @@ namespace FightingAllstar.Presentation.Combat
             if (_turnBanner != null) _turnBanner.style.display = DisplayStyle.None;
 
             var root = battleDocument?.rootVisualElement;
-            foreach (var name in new[] { "enemy-deck-field", "enemy-plan-field", "phase-container", "ultimate-ready-sidebar" })
+            foreach (var name in new[] { "enemy-deck-field", "enemy-plan-field", "phase-container" })
             {
                 var element = root?.Q<VisualElement>(name);
                 if (element != null) element.style.visibility = Visibility.Hidden;
@@ -144,7 +144,7 @@ namespace FightingAllstar.Presentation.Combat
         private void RestoreKoHiddenElements()
         {
             var root = battleDocument?.rootVisualElement;
-            foreach (var name in new[] { "enemy-deck-field", "enemy-plan-field", "phase-container", "ultimate-ready-sidebar" })
+            foreach (var name in new[] { "enemy-deck-field", "enemy-plan-field", "phase-container" })
             {
                 var element = root?.Q<VisualElement>(name);
                 if (element != null) element.style.visibility = StyleKeyword.Null;

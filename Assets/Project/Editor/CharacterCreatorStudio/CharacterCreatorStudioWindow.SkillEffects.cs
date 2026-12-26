@@ -101,10 +101,23 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
         // Both root stances and owned children use the same stance and counter controls.
         private void DrawStanceSettings(VisualElement parent, object stance, string path, bool taunt, Action<bool> setTaunt)
         {
+            var root = stance as StatusRecipeDefinition;
+            var child = stance as StanceChildDefinition;
             KitFold(parent, "Stance settings", path + ".stance", p => {
                 DrawStatusFields(p, stance, path, "DebuffImmunity", "AdditionalDamageImmunity", "DamageImmunity", "EvadeAttacks");
                 ToggleControl(p, "Taunt", taunt, setTaunt, true);
                 DrawStatusFields(p, stance, path, "RecoverDamageTakenBp");
+                var redirectReduction = root != null ? root.AllyDamageRedirectReductionBp : child?.AllyDamageRedirectReductionBp ?? 0;
+                var ownerShare = root != null ? root.OwnerRedirectedDamageBp : child?.OwnerRedirectedDamageBp ?? 0;
+                BasisPointPercentControl(p, "Ally damage reduction (%)", redirectReduction, v => {
+                    if (root != null) root.AllyDamageRedirectReductionBp = v;
+                    else if (child != null) child.AllyDamageRedirectReductionBp = v;
+                });
+                BasisPointPercentControl(p, "Owner redirected damage (%)", ownerShare, v => {
+                    if (root != null) root.OwnerRedirectedDamageBp = v;
+                    else if (child != null) child.OwnerRedirectedDamageBp = v;
+                });
+                Body(p, "Shared stance: when Ally damage reduction > 0% and this holder is active and not frozen, incoming damage to other allies is reduced by that % and this holder takes Owner redirected damage % of the reduced damage.", "studio-subtle");
                 DrawStatusCounter(p, stance, path);
             });
         }
@@ -117,8 +130,21 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             ToggleControl(parent, "Counter enabled", enabled, v => {
                 if (root != null) root.CounterEnabled = v; else child.CounterEnabled = v;
             }, true);
-            if (enabled)
-                DrawStatusFields(parent, stance, path, "CounterCategory", "CounterTarget", "CounterConditions", "CounterEffect");
+            if (!enabled) return;
+
+            var teamWide = root != null ? root.CounterTriggersOnAllyAttacked : child.CounterTriggersOnAllyAttacked;
+            const string selfChoice = "Self attacked";
+            const string teamWideChoice = "Team-wide (any ally attacked)";
+            ChoiceControl(parent, "Counter trigger", new List<string> { selfChoice, teamWideChoice },
+                teamWide ? teamWideChoice : selfChoice, value => {
+                    var next = value == teamWideChoice;
+                    if (root != null) root.CounterTriggersOnAllyAttacked = next; else child.CounterTriggersOnAllyAttacked = next;
+                }, true);
+            Body(parent, teamWide
+                ? "Triggers when any active ally (including self) is attacked. Camera pulls back to the Team-wide rest position."
+                : "Triggers only when this stance holder is directly attacked. Camera stays on the defending side without overriding.",
+                "studio-subtle");
+            DrawStatusFields(parent, stance, path, "CounterCategory", "CounterTarget", "CounterConditions", "CounterEffect");
         }
 
         private void DrawStanceCounterOperation(VisualElement parent, CounterOperationDefinition operation, string path)
@@ -127,11 +153,12 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             EnumControl(parent, "Affects", operation.Target, v => operation.Target = (EffectTargetScope)v);
             if (!(operation is CounterEffectDefinition))
                 EnumControl(parent, "Run", operation.Timing, v => operation.Timing = (CardEffectTiming)v);
+            if (operation is CounterEffectDefinition counterEffect)
+                DrawCounterAnimationSettings(parent, counterEffect, path + ".counterAnimation");
             switch (operation.Kind)
             {
                 case EffectKind.Damage:
-                    if (operation is CounterEffectDefinition) DrawSpreadSettings(parent, operation.Spread, value => operation.Spread = value);
-                    if (operation is CounterEffectDefinition) DrawStatusFields(parent, operation, path, "Attack");
+                    if (operation is CounterEffectDefinition) DrawSpreadSettings(parent, operation.Spread, value => operation.Spread = value, path);
                     DamageFamilyControl(parent, operation.Family, operation.DotType, (family, type) => {
                         operation.Family = family; operation.DotType = type;
                     });
@@ -155,6 +182,31 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             }
             if (operation is CounterEffectDefinition)
                 DrawStatusFields(parent, operation, path, "Sequence");
+        }
+
+        private void DrawCounterAnimationSettings(VisualElement parent, CounterEffectDefinition counter, string path)
+        {
+            var anim = counter.CounterAnimation ?? (counter.CounterAnimation = new CounterAnimationDefinition());
+            var box = Node(parent, "COUNTER ANIMATION");
+            box.name = path;
+            Body(box, "Dedicated counter choreography (does not override into actor card WindUp/Attack camera).", "studio-subtle");
+            EnumControl(box, "Counter style", anim.Style, v => anim.Style = (CounterAnimationStyle)v);
+            TextControl(box, "Animator trigger", string.IsNullOrWhiteSpace(anim.TriggerName) ? "Counter" : anim.TriggerName,
+                v => anim.TriggerName = string.IsNullOrWhiteSpace(v) ? "Counter" : v.Trim());
+            ToggleControl(box, "Step in (close range)", anim.StepIn, v => anim.StepIn = v);
+            if (counter.Kind == EffectKind.Damage)
+            {
+                var attack = counter.Attack ?? (counter.Attack = new DamageAttackDefinition());
+                var hits = new SliderInt("Hits", 1, 10) { value = attack.ResolvedHitCount, showInputField = true, name = path + ".hits" };
+                hits.RegisterValueChangedCallback(e => Edit("Edit counter hit count", () => attack.HitCount = Mathf.Clamp(e.newValue, 1, 10)));
+                box.Add(hits);
+                EnumControl(box, "Range", attack.Range, v => attack.Range = (AttackRange)v);
+                EnumControl(box, "Hit reaction", attack.Reaction, v => attack.Reaction = (HitReaction)v);
+                EnumControl(box, "Reaction on", attack.ReactionTiming, v => attack.ReactionTiming = (HitReactionTiming)v);
+                KitLiveLabel(box, () => Humanize(anim.Style.ToString()) + "  ·  " + attack.ResolvedHitCount + " hits  ·  " +
+                    Humanize(attack.Range.ToString()) + "  ·  " + Humanize(attack.Reaction.ToString()) + " / " +
+                    Humanize(attack.ReactionTiming.ToString()), "studio-ability-animation-summary");
+            }
         }
 
         private void DrawStatusIdentity(VisualElement parent, string id, string name, string prefix, StatusPolarity polarity = StatusPolarity.Neutral)

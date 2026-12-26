@@ -60,14 +60,17 @@ namespace FightingAllstar.Presentation.Combat
                         {
                             case ModifierTarget.Stat: case ModifierTarget.StatBundle:
                                 sentence = verb + Possessive(target) + " " + label + " by " + value; break;
-                            case ModifierTarget.AnyDamageDealt: sentence = verb + "damage dealt by " + target + " by " + value; break;
+                            case ModifierTarget.DamageDealt:
+                                sentence = verb + (modifier.ResolvedFamily == DamageFamily.Normal ? "" : Family(modifier.ResolvedFamily) + " ") + "damage dealt by " + target + " by " + value; break;
                             case ModifierTarget.AttributeAdvantageDamageDealt: sentence = verb + "damage dealt by " + target + " with attribute advantage by " + value; break;
-                            case ModifierTarget.AnyDamageReceived: sentence = verb + "damage taken by " + target + " by " + value; break;
-                            case ModifierTarget.FinalDamageReduction: sentence = verb + "actual final damage reduction for " + target + " by " + value; break;
+                            case ModifierTarget.DamageTaken:
+                                sentence = verb + (modifier.ResolvedFamily == DamageFamily.Normal ? "" : Family(modifier.ResolvedFamily) + " ") + "damage taken by " + target + " by " + value; break;
+                            case ModifierTarget.NormalDamageReduction:
+                                sentence = verb + (modifier.ResolvedFamily == DamageFamily.Normal ? "normal " : Family(modifier.ResolvedFamily) + " ") + "damage reduction for " + target + " by " + value; break;
+                            case ModifierTarget.FinalDamageDealt: sentence = verb + "final damage dealt by " + target + " by " + value; break;
+                            case ModifierTarget.FinalDamageTaken: sentence = verb + "final damage taken by " + target + " by " + value; break;
+                            case ModifierTarget.FinalDamageReduction: sentence = verb + "final damage reduction for " + target + " by " + value; break;
                             case ModifierTarget.UltimateDamageDealt: sentence = verb + "Ultimate damage dealt by " + target + " by " + value; break;
-                            case ModifierTarget.FamilyDamageDealt: sentence = verb + Family(modifier.ResolvedFamily) + " damage dealt by " + target + " by " + value; break;
-                            case ModifierTarget.FamilyDamageReceived: sentence = verb + Family(modifier.ResolvedFamily) + " damage taken by " + target + " by " + value; break;
-                            case ModifierTarget.FlatDamageReduction: sentence = verb + "damage reduction for " + target + " by " + value; break;
                             default: return Finish(fallbackAuthored);
                         }
                     }

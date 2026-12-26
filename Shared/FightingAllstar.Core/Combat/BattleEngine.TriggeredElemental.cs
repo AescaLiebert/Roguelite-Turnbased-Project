@@ -92,6 +92,9 @@ namespace FightingAllstar.Core.Combat
             policy.CannotCrit = policy.CannotBlock = true;
             policy.DamageCap = damageCap;
             policy.AmplificationBp = decision?.Reaction.AmplificationBp ?? 10000;
+            if (decision != null)
+                ElementalReactionRules.ApplyAmplificationDotScaling(policy,
+                    AmplificationDotDealtBp(state, source, target, decision), decision.Reaction.Id);
             if (attack.Explosion) policy.ExplosionFactorBp = TeamExplosionFactor(state, source);
             ElementalReactionRules.ApplyElementPolicy(policy, attack.Element, source, target, state.ElementalRules);
             var damage = DamageResolver.Resolve(new DamagePacket { BaseAmount = family == DamageFamily.Normal ? sourceAttack : receivedDamage,
@@ -115,10 +118,13 @@ namespace FightingAllstar.Core.Combat
             var impact = activeImpact ?? new ActionResolutionContext { EventStart = state.Events.Count,
                 ImpactEventStart = state.Events.Count, HitIndex = 1 };
             using var triggeredImpact = ownsImpact ? OpenImpact(state, impact, source, card, TriggeredImpactEffect(attack)) : null;
-            if (CombatPolicySystem.IsDamageImmune(target) || target.Statuses.Instances.Exists(s => s.Recipe?.EvadeAttacks == true))
+            var isUltimateCard = card?.Kind == CardKind.Ultimate;
+            var isDamageImmune = CombatPolicySystem.IsDamageImmune(target);
+            var isEvaded = !isUltimateCard && target.Statuses.Instances.Exists(s => s.Recipe?.EvadeAttacks == true);
+            if (isDamageImmune || isEvaded)
             {
                 AddEvent(state, BattleEventKind.AttackEvaded, source.Id, target.Id, card.Id, 0,
-                    CombatPolicySystem.IsDamageImmune(target) ? "Invincible" : "Evade");
+                    isDamageImmune ? "Invincible" : "Evade");
                 return;
             }
             var damageStatusesBefore = target.Statuses.Instances.ConvertAll(s => s.Clone());

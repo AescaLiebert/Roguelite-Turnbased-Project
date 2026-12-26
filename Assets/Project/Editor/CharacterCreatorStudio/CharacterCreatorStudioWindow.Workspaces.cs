@@ -239,6 +239,15 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 else
                 {
                     ChoiceControl(_inspector, "Trigger", StudioAuthoringCatalog.Triggers.Select(t => t.ToString()).ToList(), rule.Trigger.ToString(), v => rule.Trigger = (PassiveEventKind)Enum.Parse(typeof(PassiveEventKind), v), true);
+                    if (rule.Trigger != PassiveEventKind.ElementalReactionTriggered &&
+                        (rule.Settings.RequiredReaction != ElementalReactionId.None || rule.Settings.RequiredReactionElement != ElementId.None))
+                    {
+                        Body(_inspector, "This rule keeps a reaction filter, which only runs on ElementalReactionTriggered. Saving with another trigger will fail validation.", "studio-warning");
+                        Button(_inspector, "Use Elemental Reaction Trigger", () => Edit("Set elemental reaction trigger",
+                            () => rule.Trigger = PassiveEventKind.ElementalReactionTriggered));
+                    }
+                    if (rule.Trigger == PassiveEventKind.ElementalReactionTriggered)
+                        Body(_inspector, "Fires when an elemental reaction occurs. The passive runs after that reaction's output is committed; choose a specific reaction in WHO · EVENT FILTERS.", "studio-subtle");
                     if (rule.Trigger == PassiveEventKind.BeforeDamage) Body(_inspector, "Calculation stage · fixed modifiers affect this hit only. Critical/blocked outcomes are not known yet.", "studio-subtle");
                     if (rule.Trigger == PassiveEventKind.BeforeDamageCommit) Body(_inspector, "Block and critical results are known. Current-damage reduction affects this hit before shield and HP loss.", "studio-subtle");
                 }

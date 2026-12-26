@@ -17,7 +17,9 @@ namespace FightingAllstar.EditorTools
             "ATK decrease", "DEF decrease", "HP decrease", "Stun / unable to act", "Barrier",
             "Paralyze", "Bleed", "Poison", "Shock", "Ignite", "All five debuffs",
             "Disable Card", "Extort buff / power up", "Extort debuff / power down", "Explosion grant / armed", "Rejuvenation", "Explosion detonation",
-            "Ultimate Ready Aura" };
+            "Ultimate Ready Aura", "Artifact / Striker", "Artifact / Bulwark", "Artifact / Lifebloom", "Tekken / Rage Art" };
+        private const int FirstArtifact = 21;
+        private const int RageArt = 24;
         private static readonly ActorVisualEffectKind[] Specials = { ActorVisualEffectKind.CardDisable, ActorVisualEffectKind.ExtortBuff,
             ActorVisualEffectKind.ExtortDebuff, ActorVisualEffectKind.Explosion, ActorVisualEffectKind.Rejuvenation };
         private static readonly ActorVisualEffectKind[] Debuffs = { ActorVisualEffectKind.Paralyze,
@@ -58,6 +60,137 @@ namespace FightingAllstar.EditorTools
             GUI.DrawTexture(rect, _fixture.Preview.EndPreview(), ScaleMode.ScaleToFit);
         }
 
+        [MenuItem("Fighting Allstar/Validation/Tekken Rage Art")]
+        public static void ValidateRageArt()
+        {
+            using var fixture = new Fixture();
+            const string folder = "Assets/Project/Data/Character/Pre-Release_Phase/PR_Tekken/";
+            foreach (var name in new[] { "armorking", "heihachi-mishima", "jin", "kazuya-mishima", "ling-xiaoyu", "paul-phoenix" })
+            {
+                var character = AssetDatabase.LoadAssetAtPath<CharacterObject>(folder + name + ".asset");
+                var passive = character.PassiveDefinition.CreateDefinition();
+                var fighter = new FighterState { Id = "fixture", Health = 39, Definition = new CharacterDefinition
+                    { SeriesId = character.SeriesId, Passive = passive, BaseStats = new StatBlock { MaxHealth = 100 } } };
+                fighter.Definition.TraitIds.AddRange(character.TraitIds);
+                var aura = passive.Auras.Find(a => a.Conditions.Exists(c => c.Kind == EffectConditionKind.TargetHealthAtMost));
+                var contribution = new PassiveStatContribution { OwnerId = fighter.Id, RuleId = passive.Id + ":" + aura.Id,
+                    Modifier = aura.Modifiers[0] };
+                Check(false);
+                fighter.PassiveContributions.Add(contribution);
+                Check(true);
+                var root = fixture.Actor.transform.Find("AVE Tekken Rage Art");
+                var mat = root.GetComponent<MeshRenderer>().sharedMaterial;
+                if (root.GetComponent<AudioSource>().clip == null || ShaderUtil.ShaderHasError(mat.shader))
+                    throw new InvalidOperationException("Rage Art shader or activation sound unavailable.");
+                fixture.Effect.ClearTransient();
+                Check(true);
+                fixture.Effect.SamplePreview(.2f, fixture.Preview.camera);
+                if (mat.GetVector("_RageAge").y < 1) throw new InvalidOperationException("Rage Art replayed on refresh.");
+                fixture.Stage.SetPersistentEffectsHidden(fighter.Id, true);
+                Check(false);
+                fixture.Stage.SetPersistentEffectsHidden(fighter.Id, false);
+                Check(true);
+                fighter.IsReserve = true;
+                Check(false);
+                fighter.IsReserve = false;
+                Check(true);
+                fighter.IsAlive = false;
+                Check(false);
+                fighter.IsAlive = true;
+                Check(true);
+                fighter.PassiveContributions.Clear();
+                fighter.Health = 40;
+                Check(false);
+
+                void Check(bool expected)
+                {
+                    fixture.Stage.SyncActorVisualEffects(fighter);
+                    var wave = fixture.Actor.transform.Find("AVE Tekken Rage Art");
+                    var rim = fixture.Actor.transform.Find("Model/Rig/AVE Rage Art Rim");
+                    if ((wave != null && wave.gameObject.activeInHierarchy) != expected ||
+                        (rim != null && rim.gameObject.activeInHierarchy) != expected)
+                        throw new InvalidOperationException($"Unexpected Rage Art visibility for {name} at {fighter.Health} HP.");
+                }
+            }
+            var directory = Path.GetFullPath("Logs/ActorVisualEffectEvidence");
+            Directory.CreateDirectory(directory);
+            foreach (var ms in new[] { 75, 190, 340, 460, 620, 1800 })
+            {
+                var tile = fixture.Capture(RageArt, ms / 1000f, 720, 480);
+                File.WriteAllBytes(Path.Combine(directory, $"rage-{ms}.png"), tile.EncodeToPNG());
+                DestroyImmediate(tile);
+            }
+        }
+
+        [MenuItem("Fighting Allstar/Validation/Artifact Auras")]
+        public static void ValidateArtifactAuras()
+        {
+            var folder = Path.GetFullPath("Logs/ActorVisualEffectEvidence");
+            Directory.CreateDirectory(folder);
+            using var fixture = new Fixture();
+            var fighter = new FighterState { Id = "fixture", Definition = new CharacterDefinition() };
+            fighter.Definition.BaseStats.MaxHealth = 100;
+            var grid = new Texture2D(3 * 360, 2 * 450, TextureFormat.RGB24, false);
+            try
+            {
+                foreach (ArtifactSet set in Enum.GetValues(typeof(ArtifactSet)))
+                {
+                    var loadout = fighter.Definition.ArtifactLoadout;
+                    loadout.Clear();
+                    for (var i = 0; i < 4; i++)
+                        loadout.Add(new FightingAllstar.Core.Run.ArtifactInstance { Set = set, Slot = (ArtifactSlot)i });
+                    fighter.IsAlive = true;
+                    fighter.Health = 20;
+                    Expect(false);
+                    fighter.Health = 19;
+                    Expect(true);
+                    var aura = fixture.Actor.transform.Find("AVE Artifact");
+                    var material = aura.GetComponent<MeshRenderer>().sharedMaterial;
+                    if (material.GetFloat("_Set") != (int)set || ShaderUtil.ShaderHasError(material.shader))
+                        throw new InvalidOperationException("Incorrect artifact shader for " + set);
+                    fixture.Effect.ClearTransient();
+                    Expect(true);
+                    fixture.Effect.SamplePreview(.25f, fixture.Preview.camera);
+                    if (material.GetVector("_AgeAndPulse").y != 0)
+                        throw new InvalidOperationException("Repeated sync replayed the artifact entrance.");
+                    fixture.Stage.SetPersistentEffectsHidden(fighter.Id, true);
+                    Expect(false);
+                    fixture.Stage.SetPersistentEffectsHidden(fighter.Id, false);
+                    Expect(true);
+                    fighter.IsReserve = true;
+                    Expect(false);
+                    fighter.IsReserve = false;
+                    Expect(true);
+                    fighter.IsAlive = false;
+                    Expect(false);
+                    fighter.IsAlive = true;
+                    Expect(true);
+                    fighter.Health = 20;
+                    Expect(false);
+                    loadout.RemoveAt(3);
+                    fighter.Health = 19;
+                    Expect(false);
+                    for (var row = 0; row < 2; row++)
+                    {
+                        var tile = fixture.Capture(FirstArtifact + (int)set, row == 0 ? .29f : 1.8f, 360, 450);
+                        grid.SetPixels((int)set * 360, (1 - row) * 450, 360, 450, tile.GetPixels());
+                        DestroyImmediate(tile);
+                    }
+                }
+                grid.Apply();
+                File.WriteAllBytes(Path.Combine(folder, "artifact-auras.png"), grid.EncodeToPNG());
+            }
+            finally { DestroyImmediate(grid); }
+
+            void Expect(bool visible)
+            {
+                fixture.Stage.SyncActorVisualEffects(fighter);
+                var aura = fixture.Actor.transform.Find("AVE Artifact");
+                if ((aura != null && aura.gameObject.activeInHierarchy) != visible)
+                    throw new InvalidOperationException($"Expected artifact visible={visible} at {fighter.Health} HP.");
+            }
+        }
+
         [MenuItem("Fighting Allstar/Validation/Actor Visual Effects")]
         public static void RunValidation()
         {
@@ -74,7 +207,9 @@ namespace FightingAllstar.EditorTools
             var bundle = StatGrant(ActorVisualEffectKind.AttackIncrease);
             bundle.Recipe.Modifiers[0] = new StatModifierDefinition { Target = ModifierTarget.StatBundle,
                 Bundle = StatBundleKind.BasicStats, Amount = 2000 };
-            check(ActorVisualEffectRules.GrantedEffects(bundle).Count == 3, "Basic-stat bundle must present all three stats.");
+            var basicEffects = ActorVisualEffectRules.GrantedEffects(bundle);
+            check(basicEffects.Count == 1 && basicEffects[0] == ActorVisualEffectKind.BasicStatIncrease,
+                "Basic-stat bundle must present unified BasicStatIncrease Head Status VFX.");
             bundle.Recipe.Modifiers[0].SerializedBundle = (int)StatBundleKind.HpRelated;
             check(ActorVisualEffectRules.GrantedEffects(bundle)[0] == ActorVisualEffectKind.HealthIncrease, "Serialized bundle mirrors must be respected.");
             var multiplier = StatGrant(ActorVisualEffectKind.AttackDecrease);
@@ -311,6 +446,8 @@ namespace FightingAllstar.EditorTools
                 if (index >= 14 && index < 19)
                 { Effect.SynchronizeStatuses(new[] { Specials[index-14] }); Effect.EnterStatus(Specials[index-14]); }
                 if (index==19) Effect.Explode();
+                if (index >= FirstArtifact && index < RageArt) Effect.SynchronizeArtifact((ArtifactSet)(index - FirstArtifact));
+                if (index == RageArt) Effect.SynchronizeRageArt(true);
                 if (index == 20)
                 {
                     var readyAura = Actor.GetComponentInChildren<UltimateReadyAura>();

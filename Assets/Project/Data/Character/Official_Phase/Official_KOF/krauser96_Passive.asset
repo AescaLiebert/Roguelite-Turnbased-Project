@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2dff930a7384ce2a32f7c75b849d0c4, type: 3}
+  m_Name: krauser96_Passive
+  m_EditorClassIdentifier: Assembly-CSharp::PassiveDefinitionSO
+  statusVisuals: []
+  definition:
+    BattleTraitGrants: []
+    Policies: []
+    Support:
+      Presence: 1
+      ExplosionMultiplierBp: 10000
+      SwirlStrengthBp: 0
+      SwirlPresence: 2
+      OpeningTeamGauge: 0
+      DamageHealLowestAllyBp: 0
+      BonusAgainstRecipeId: 
+      BonusCritChanceBp: 0
+      BonusDamageBp: 0
+      AttackerGaugeAgainstRecipeId: 
+      AttackerGaugeGainBp: 0
+      AfterAttackStatusRecipeId: 
+      RequiresElementalTeam: 0
+      AttackCadence: 0
+      CadenceTrigger: 0
+      CadenceDamageBp: 0
+      CadenceDotBp: 0
+    Id: fighter.official.krauser96.passive
+    Auras: []
+    Reactions: []
+    Triggers: []
+  studioSchema: 1
+  studioDefinitionJson: '{"BattleTraitGrants":[],"Policies":[],"Support":null,"Id":"fighter.official.krauser96.passive","Auras":[{"Id":"low-hp-team-mitigation","Gate":{"MinimumTier":0,"MaximumTier":5,"Modes":3,"Presence":1,"AllowDefeatedOwner":false},"Targets":{"Relation":1,"IncludeOwner":true,"IncludeReserve":false,"AttributeId":null,"TraitId":null,"SeriesId":null,"FamilyId":null},"RequireRoster":false,"RosterRequirement":null,"Scaling":0,"ScalingKey":null,"ScalingRelation":0,"SourceStat":0,"HealthStepBp":100,"WholeHealthSteps":false,"Conditions":[{"Kind":15,"RecipeId":null,"Tag":null,"StringValue":null,"Threshold":5000,"Negate":false,"Logic":0,"Subject":0,"RosterFilter":null,"InitialRoster":false,"Children":[]}],"MaximumUnits":2147483647,"Modifiers":[{"Target":2,"Stat":0,"Bundle":0,"Family":0,"Operation":2,"Amount":-1500,"MissingHealthStepBp":0,"Element":0,"EntityDefinitionId":null,"AdditiveSourceStat":1,"AdditiveSourceStatCoefficientBp":0,"ScaleByStatusPotency":false,"PotencyCoefficientBp":10000,"ApplyAfterModifiers":false,"SerializedTarget":-1,"SerializedStat":-1,"SerializedBundle":-1,"SerializedFamily":-1,"SerializedOperation":-1,"SerializedElement":-1,"SerializedDotType":-1,"DotType":0,"SerializedReaction":-1,"Reaction":0,"IsLegacyDotDealt":false,"ResolvedTarget":2,"ResolvedStat":0,"ResolvedBundle":0,"ResolvedFamily":0,"ResolvedOperation":2,"ResolvedElement":0,"ResolvedDotType":0,"ResolvedReaction":0}]}],"Reactions":[{"ExecutionVersion":1,"Phase":1,"Priority":0,"EventResourceKey":null,"EventStatusRecipeId":null,"FilterRemovalReason":false,"RemovalReason":0,"Id":"damaged-turn-start-gauge","Gate":{"MinimumTier":0,"MaximumTier":5,"Modes":3,"Presence":1,"AllowDefeatedOwner":false},"Trigger":1,"DamageTiming":0,"OwnTeamTurnOnly":true,"ActorRelation":0,"TargetRelation":0,"CardOriginOnly":false,"ExcludeUltimate":false,"RequireGaugeLoss":false,"RequireCritical":false,"RequireBlocked":false,"AllowReactionOrigin":false,"FilterDamageFamily":false,"FilterDamageOrigin":false,"DamageOrigin":0,"RequiredDamageElement":0,"RequiredReactionElement":0,"RequiredReaction":0,"RequiredSkillSlot":0,"RequiredEntityDefinitionId":null,"DamageFamily":0,"FilterCategory":false,"Category":0,"MinimumRank":0,"LimitScope":0,"MaximumActivations":1,"CooldownOwnerTurns":0,"Conditions":[{"Kind":0,"RecipeId":null,"Tag":null,"StringValue":null,"Threshold":0,"Negate":false,"Logic":1,"Subject":0,"RosterFilter":{"Relation":2,"IncludeOwner":true,"IncludeReserve":true,"AttributeId":null,"TraitId":null,"SeriesId":null,"FamilyId":null},"InitialRoster":false,"Children":[{"Kind":23,"RecipeId":null,"Tag":null,"StringValue":null,"Threshold":0,"Negate":false,"Logic":0,"Subject":0,"RosterFilter":null,"InitialRoster":false,"Children":[]}]}],"Commands":[],"ElseCommands":[],"Actions":[{"Id":"damaged-turn-start-gauge.commands","Kind":0,"Conditions":[],"Commands":[],"Target":0,"MaximumTargets":16,"Query":null,"ResourceKey":null,"Amount":1,"ResourceCap":2147483647,"StatusRecipeId":null,"StatusOwnerOnly":true,"RequireFullAmount":true,"RemovalReason":5,"ResultBinding":null,"Children":[{"Id":"damaged-turn-start-gauge.commands.command","Kind":3,"Conditions":[],"Commands":[{"Kind":1,"CounterKey":null,"CounterCap":2147483647,"ValueSource":0,"ValueBinding":null,"EffectBinding":0,"Amount":1,"ScalingStat":0,"ScalingCoefficientBp":10000,"Effect":null,"SkillId":null,"VariantId":null,"VariantUnlocked":false}],"Target":0,"MaximumTargets":16,"Query":null,"ResourceKey":null,"Amount":1,"ResourceCap":2147483647,"StatusRecipeId":null,"StatusOwnerOnly":true,"RequireFullAmount":true,"RemovalReason":5,"ResultBinding":null,"Children":[],"ElseChildren":[]}],"ElseChildren":[]}]}],"Triggers":[]}'

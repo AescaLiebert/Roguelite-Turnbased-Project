@@ -18,7 +18,10 @@ namespace FightingAllstar.Core.Combat
 
         public static int GainRateBp(FighterState fighter)
         {
-            long rate = 10000;
+            long rate = 10000 + (fighter?.FieldPowerGaugeGainBp ?? 0);
+            if (fighter?.PassiveContributions != null) foreach (var c in fighter.PassiveContributions)
+                if (c?.Modifier?.ResolvedTarget == Content.ModifierTarget.PowerGaugeGainRate)
+                    rate += c.Modifier.Amount;
             if (fighter?.Statuses?.Instances != null) foreach (var status in fighter.Statuses.Instances)
                 rate += status?.Recipe?.PowerGaugeGainBp ?? 0;
             return (int)Math.Max(0, Math.Min(int.MaxValue, rate));

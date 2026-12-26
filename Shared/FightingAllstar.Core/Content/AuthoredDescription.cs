@@ -4,7 +4,7 @@ using System.Linq;
 
 namespace FightingAllstar.Core.Content
 {
-    public enum DescriptionHighlightRole { Keyword, Number, Constellation, Custom }
+    public enum DescriptionHighlightRole { Keyword, Number, Constellation, Custom, Regenerate }
 
     [Serializable]
     public sealed class DescriptionHighlight

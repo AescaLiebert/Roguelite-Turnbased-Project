@@ -27,13 +27,19 @@ namespace FightingAllstar.Presentation.Combat
             _sfxPlayer = GetComponent<SFXPlayer>();
             if (_sfxPlayer == null) _sfxPlayer = gameObject.AddComponent<SFXPlayer>();
             _sfxPlayer.Initialize();
+            _hitCatalog = Resources.Load<HitVfxCatalog>("HitVfxCatalog");
+            _hitStyles.Clear();
             _views = views;
             _teams.Clear();
             _formationMembers.Clear();
             _formationBounds.Clear();
             if (state != null)
                 foreach (var team in new[] { state.Player, state.Opponent })
-                    foreach (var fighter in team.Fighters) _teams[fighter.Id] = fighter.Side;
+                    foreach (var fighter in team.Fighters)
+                    {
+                        _teams[fighter.Id] = fighter.Side;
+                        _hitStyles[fighter.Id] = HitVfxCatalog.StyleOf(fighter.Definition);
+                    }
             _camera = Camera.main;
             if (_camera != null)
             {
@@ -150,7 +156,7 @@ namespace FightingAllstar.Presentation.Combat
 
         public IEnumerator Impact(string targetId, bool critical, float durationScale = 1f)
         {
-            yield return React(new BattleEvent { TargetId = targetId, SourceId = _attacker, WasCritical = critical }, durationScale);
+            yield return React(new BattleEvent { Kind = BattleEventKind.DamageApplied, TargetId = targetId, SourceId = _attacker, WasCritical = critical }, durationScale);
         }
 
         public void StatusFeedback(string targetId, bool removed, bool debuff)
@@ -164,7 +170,7 @@ namespace FightingAllstar.Presentation.Combat
             if (impacts == null) yield break;
             var events = new List<BattleEvent>();
             foreach (var impact in impacts)
-                events.Add(new BattleEvent { TargetId = impact.targetId, SourceId = _attacker, WasCritical = impact.critical });
+                events.Add(new BattleEvent { Kind = BattleEventKind.DamageApplied, TargetId = impact.targetId, SourceId = _attacker, WasCritical = impact.critical });
             yield return ReactMultiple(events, durationScale);
         }
 
@@ -187,6 +193,7 @@ namespace FightingAllstar.Presentation.Combat
         public void BeginDefeat(string id)
         {
             if (string.IsNullOrEmpty(id)) return;
+            SuspendDraftStanceForExecution(id);
             if (_actorEffects.TryGetValue(id, out var effect) && effect != null) effect.ClearAll(preserveImpact: true);
             SetShieldAura(id, false);
             SetStance(id, false);
@@ -287,10 +294,13 @@ namespace FightingAllstar.Presentation.Combat
             _followAttackerCamera = false;
             _cutFromSupport = false;
             StopAllCoroutines();
+            RestoreCounterImmediate();
             RestoreTargetReactions();
+            ClearDraftStances();
             _lethalReactionHandled.Clear();
             _lethalDeadTransforms.Clear();
             ClearActorVisualEffects(true);
+            ClearHits();
             ClearUltimateReveal();
             UltimateLeadInActive = false;
             _defeatAnimations.Clear();

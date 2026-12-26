@@ -1,11 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
     <Style src="project://database/Assets/Project/UI/BattleCardHud.uss?fileID=7433441132597879392&amp;guid=b51f3b08657e4af9ab8610c92c24b7e2&amp;type=3#BattleCardHud"/>
     <ui:VisualElement name="battle-card-root" class="battle-card-root" style="-unity-font-definition: resource(&quot;UI/ArchivoBlack-Regular&quot;);">
-        <ui:VisualElement name="phase-container" picking-mode="Ignore" class="phase-container" style="border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0;">
-            <ui:Label name="battle-phase-turn" text="TURN 1" picking-mode="Ignore" class="battle-phase-turn"/>
-            <ui:VisualElement picking-mode="Ignore" class="phase-divider"/>
-            <ui:Label name="battle-phase" text="COMBAT CLASS" picking-mode="Ignore" class="battle-phase"/>
-        </ui:VisualElement>
         <ui:VisualElement name="top-right-controls" class="top-right-controls">
             <ui:Button name="skip-animation" text="Skip animation »" class="skip-animation"/>
             <ui:Button name="surrender-button" text="Abandon Run" class="abandon-run-button"/>
@@ -14,23 +9,7 @@
             <ui:Label text="ENEMY DECK" picking-mode="Ignore" class="enemy-deck-title"/>
             <ui:VisualElement name="enemy-deck-row" picking-mode="Ignore" class="enemy-deck-row"/>
         </ui:VisualElement>
-        <ui:VisualElement name="cc-comparison" picking-mode="Ignore" class="cc-comparison" style="display: none; top: 0%; bottom: 0%;">
-            <ui:Label text="COMBAT CLASS" class="cc-heading"/>
-            <ui:VisualElement class="cc-lanes">
-                <ui:VisualElement name="cc-player" class="cc-lane cc-player" style="height: 300px;">
-                    <ui:Image name="cc-player-icon" class="cc-icon"/>
-                    <ui:Label text="YOUR TEAM" class="cc-team"/>
-                    <ui:Label name="cc-player-value" text="0" class="cc-value"/>
-                </ui:VisualElement>
-                <ui:Label text="VS" class="cc-vs"/>
-                <ui:VisualElement name="cc-enemy" class="cc-lane cc-enemy" style="height: 300px;">
-                    <ui:Image name="cc-enemy-icon" class="cc-icon"/>
-                    <ui:Label text="ENEMY TEAM" class="cc-team"/>
-                    <ui:Label name="cc-enemy-value" text="0" class="cc-value"/>
-                </ui:VisualElement>
-            </ui:VisualElement>
-            <ui:Label name="cc-decision" class="cc-decision"/>
-        </ui:VisualElement>
+        <ui:VisualElement name="cc-comparison" picking-mode="Ignore" class="cc-comparison" style="display: none;"/>
         <ui:VisualElement name="turn-banner" picking-mode="Ignore" class="turn-banner" style="display: none;">
             <ui:Label name="turn-banner-title" text="YOUR TURN" picking-mode="Ignore" class="turn-banner-title"/>
             <ui:Label name="turn-banner-sub" text="COMMAND PHASE" picking-mode="Ignore" class="turn-banner-sub"/>
@@ -71,8 +50,8 @@
                         <ui:Label name="action-marker-2" text="+" class="slot-marker"/>
                         <ui:VisualElement name="action-content-2" class="slot-content"/>
                     </ui:VisualElement>
+                    <ui:Button name="reset-button" text="Reset" class="reset-button action-reset-button"/>
                 </ui:VisualElement>
-                <ui:Button name="reset-button" text="Reset" class="reset-button action-reset-button" style="position: absolute; left: 1050px; border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0;"/>
             </ui:VisualElement>
             <ui:VisualElement name="deck-row" class="deck-row" style="height: 159px;"/>
             <ui:VisualElement name="card-execution-overlay" picking-mode="Ignore" class="card-execution-overlay" style="display: flex; top: 120px; align-content: center; justify-content: center; left: -80px; right: -86px; border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0;">

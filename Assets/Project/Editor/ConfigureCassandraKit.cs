@@ -44,12 +44,12 @@ public static class ConfigureCassandraKit
         EditorUtility.SetDirty(passive);
 
         var vulnerability = Status("status.debuff.cassandra.electrified", "Electrified", StatusPolarity.Debuff, 3,
-            new StatModifierDefinition { Target = ModifierTarget.AnyDamageReceived, Operation = ModifierOperation.PercentagePoints, Amount = 4000 });
+            new StatModifierDefinition { Target = ModifierTarget.DamageTaken, Operation = ModifierOperation.PercentagePoints, Amount = 4000 });
         vulnerability.Tags.Add("status.electrified");
         var defense = Status("status.buff.stat.defense", "Increase Defense", StatusPolarity.Buff, 2, Stat(StatId.Defense, 6000));
         var ultimateBuff = Status("status.buff.cassandra.ultimate", "Soul Calibur Power", StatusPolarity.Buff, 2,
-            new StatModifierDefinition { Target = ModifierTarget.AnyDamageDealt, Operation = ModifierOperation.PercentagePoints, Amount = 5000 },
-            new StatModifierDefinition { Target = ModifierTarget.AnyDamageReceived, Operation = ModifierOperation.PercentagePoints, Amount = -5000 });
+            new StatModifierDefinition { Target = ModifierTarget.DamageDealt, Operation = ModifierOperation.PercentagePoints, Amount = 5000 },
+            new StatModifierDefinition { Target = ModifierTarget.NormalDamageReduction, Operation = ModifierOperation.PercentagePoints, Amount = 5000 });
         var seal = Status("status.debuff.disable-debuff", "Disable Debuff", StatusPolarity.Debuff, 2);
         seal.Behavior = StatusBehavior.Disable;
         seal.DisableMask = CardCategoryMask.Debuff;

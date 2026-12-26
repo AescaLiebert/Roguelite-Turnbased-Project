@@ -1,4 +1,5 @@
 using System;
+using FightingAllstar.Presentation.Combat;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -17,7 +18,6 @@ namespace FightingAllstar.Presentation
         private int _observed, _burstStart;
         private double _displayed, _from, _started, _retargeted;
         private bool _visible, _positive;
-        private static readonly AudioClip[] Cues = new AudioClip[2];
         private static AudioSource _cueSource;
 
         public CombatClassFeedback(VisualElement root)
@@ -104,25 +104,17 @@ namespace FightingAllstar.Presentation
         private static void PlayCue(bool positive)
         {
             if (!Application.isPlaying) return;
-            var index = positive ? 0 : 1;
-            if (Cues[index] == null)
-            {
-                const int rate = 22050; var samples = new float[3308];
-                for (var i = 0; i < samples.Length; i++)
-                {
-                    var progress = i / (float)samples.Length; var time = i / (float)rate;
-                    var first = positive ? 520 : 720; var last = positive ? 780 : 440;
-                    // Integral of a linear pitch ramp, with a quiet envelope.
-                    var phase = first * time + (last - first) * time * progress * .5f;
-                    samples[i] = .08f * Mathf.Sin(2 * Mathf.PI * phase) * Mathf.Sin(Mathf.PI * progress);
-                }
-                Cues[index] = AudioClip.Create(positive ? "CC increased" : "CC decreased", samples.Length, 1, rate, false);
-                Cues[index].SetData(samples, 0);
-            }
+            var library = SFXLibrary.Load();
+            if (library == null) return;
+            var entry = positive ? library.ccIncrease : library.ccDecrease;
+            if (!entry.HasClip) return;
             if (_cueSource != null) UnityEngine.Object.Destroy(_cueSource.gameObject);
             var cue = new GameObject("CC feedback audio") { hideFlags = HideFlags.HideInHierarchy };
-            _cueSource = cue.AddComponent<AudioSource>(); _cueSource.spatialBlend = 0; _cueSource.clip = Cues[index]; _cueSource.Play();
-            UnityEngine.Object.Destroy(cue, .3f);
+            _cueSource = cue.AddComponent<AudioSource>();
+            _cueSource.spatialBlend = 0;
+            library.ApplyChannel(_cueSource, AudioChannel.SFX);
+            var played = entry.PlayOneShot(_cueSource);
+            UnityEngine.Object.Destroy(cue, (played != null ? played.length : 0.3f) / entry.ResolvedPitch + .1f);
         }
     }
 }

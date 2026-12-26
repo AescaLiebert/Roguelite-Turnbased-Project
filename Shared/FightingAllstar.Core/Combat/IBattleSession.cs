@@ -57,10 +57,15 @@ namespace FightingAllstar.Core.Combat
                 return false;
             }
             if (!BattleEngine.TryResolvePlan(_state, plan, out var next, out error)) return false;
-            if (plan != null && !string.IsNullOrEmpty(plan.RequestId))
+            var previousState = _state;
+            var recordedReceipt = plan != null && !string.IsNullOrEmpty(plan.RequestId);
+            if (recordedReceipt)
                 _receipts[plan.RequestId] = new Receipt { PayloadHash = HashPlan(plan) };
             _state = next;
-            return AdvanceOpponentTurns(out error);
+            if (AdvanceOpponentTurns(out error)) return true;
+            _state = previousState;
+            if (recordedReceipt) _receipts.Remove(plan.RequestId);
+            return false;
         }
 
         private bool AdvanceOpponentTurns(out string error)

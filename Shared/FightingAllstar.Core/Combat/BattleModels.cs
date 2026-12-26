@@ -10,7 +10,8 @@ namespace FightingAllstar.Core.Combat
     public enum CardKind { Skill, Ultimate }
     public enum BattleEventKind { BattleStarted, TurnStarted, CardDrawn, CardsMerged, CardMoved, CardPlayed, DamageApplied, HealApplied, StatusApplied, StatusRemoved, FighterDefeated, ReserveEntered, TurnEnded, BattleCompleted, ActionFizzled,
         PassiveStatsChanged, PassiveTriggered, PowerGaugeChanged, CardRemoved, CardRankChanged, CounterStarted, CounterEnded, AttackEvaded, StatusesChanged, ActionTiming, ActionCompleted, StatusResolutionStarted, StatusResolutionEnded, StatusImmuned, RecoveryBlocked, HitStarted, StatusWeaker, TurnPlanCommitted, ElementalReactionTriggered, ElementStatusApplied, ElementStatusesChanged, AbilityVariantChanged,
-        EntityCreated, EntityActionStarted, EntityActionEnded, EntityAbsorbedDamage, EntityRemoved }
+        EntityCreated, EntityActionStarted, EntityActionEnded, EntityAbsorbedDamage, EntityRemoved,
+        FieldCreated, FieldRemoved, LateGameWarning }
 
     [Serializable]
     public sealed class FighterState
@@ -28,6 +29,8 @@ namespace FightingAllstar.Core.Combat
         public int PowerGaugeRemainderBp;
         public bool PowerGaugeDisabled;
         public bool CannotDie;
+        public bool StatReductionImmune;
+        public int FieldPowerGaugeGainBp;
         public int ConstellationTier;
         public int Level = 1;
         public ElementStatusContainer ElementStatuses = new ElementStatusContainer();
@@ -48,6 +51,7 @@ namespace FightingAllstar.Core.Combat
             FormationSlot = FormationSlot, IsReserve = IsReserve, IsAlive = IsAlive, Health = Health, Shield = Shield,
             PowerGauge = PowerGauge, PowerGaugeRemainderBp = PowerGaugeRemainderBp,
             PowerGaugeDisabled = PowerGaugeDisabled, CannotDie = CannotDie,
+            StatReductionImmune = StatReductionImmune, FieldPowerGaugeGainBp = FieldPowerGaugeGainBp,
             ConstellationTier = ConstellationTier, Level = Level, ElementStatuses = ElementStatuses?.Clone() ?? new ElementStatusContainer(), OwnerTurnsCompleted = OwnerTurnsCompleted,
             FreezeRecoveryUntilOwnerTurn = FreezeRecoveryUntilOwnerTurn,
             Statuses = Statuses?.Clone() ?? new StatusContainer() };
@@ -108,13 +112,15 @@ namespace FightingAllstar.Core.Combat
         public bool DeployReserveAfterDefeat;
         public List<FighterState> Fighters = new List<FighterState>();
         public List<CardState> Hand = new List<CardState>();
+        public BattleFieldInstance ActiveField;
 
         public BattleTeamState Clone() => Clone(shareDefinitions: false);
 
         internal BattleTeamState Clone(bool shareDefinitions)
         {
             var copy = new BattleTeamState { Side = Side, NextCardSequence = NextCardSequence, HandCapacity = HandCapacity, TrainingDeck = TrainingDeck,
-                ElementalReactionsEnabled = ElementalReactionsEnabled, DeployReserveAfterDefeat = DeployReserveAfterDefeat };
+                ElementalReactionsEnabled = ElementalReactionsEnabled, DeployReserveAfterDefeat = DeployReserveAfterDefeat,
+                ActiveField = ActiveField?.Clone() };
             foreach (var f in Fighters) copy.Fighters.Add(f.Clone(shareDefinitions));
             foreach (var c in Hand) copy.Hand.Add(c.Clone());
             return copy;
@@ -151,6 +157,14 @@ namespace FightingAllstar.Core.Combat
         public long PassiveEventSequence;
         [NonSerialized, Newtonsoft.Json.JsonIgnore]
         internal string ForecastStatusPrefix;
+        [NonSerialized, Newtonsoft.Json.JsonIgnore]
+        internal bool DeferRedirectDamage;
+        [NonSerialized, Newtonsoft.Json.JsonIgnore]
+        internal List<PendingRedirectDamage> PendingRedirectDamages = new List<PendingRedirectDamage>();
+        [NonSerialized, Newtonsoft.Json.JsonIgnore]
+        internal string ActiveActionBreakScopeId;
+        [NonSerialized, Newtonsoft.Json.JsonIgnore]
+        internal List<PendingDamageBreak> PendingDamageBreaks = new List<PendingDamageBreak>();
         public bool CapturePassiveTrace;
         public List<PassiveRuleTrace> PassiveTrace = new List<PassiveRuleTrace>();
         public BattleTeamState Player = new BattleTeamState { Side = TeamSide.Player };
@@ -163,6 +177,7 @@ namespace FightingAllstar.Core.Combat
         public List<BattleEntityInstance> Entities = new List<BattleEntityInstance>();
         public long EntitySequence;
         public long EntityTurnOccurrence;
+        public long FieldSequence;
         public List<RunBoonDefinition> RunBoons = new List<RunBoonDefinition>();
         public List<string> ActivePassiveAuras = new List<string>();
         public List<PendingPassiveEffect> PendingPassiveEffects = new List<PendingPassiveEffect>();
@@ -182,9 +197,10 @@ namespace FightingAllstar.Core.Combat
                 ActingSide = ActingSide, Phase = Phase, ActionBudget = ActionBudget, Execution = Execution?.Clone(), Winner = Winner, IsDraw = IsDraw,
                 Mode = Mode, IsTraining = IsTraining, PassiveEventSequence = PassiveEventSequence, CapturePassiveTrace = CapturePassiveTrace,
                 ForecastStatusPrefix = ForecastStatusPrefix,
+                DeferRedirectDamage = DeferRedirectDamage,
                 Player = Player.Clone(shareDefinitions), Opponent = Opponent.Clone(shareDefinitions), RngState = RngState, RngDrawCount = RngDrawCount,
                 CardRngState = CardRngState, CardRngDrawCount = CardRngDrawCount,
-                EntitySequence = EntitySequence, EntityTurnOccurrence = EntityTurnOccurrence };
+                EntitySequence = EntitySequence, EntityTurnOccurrence = EntityTurnOccurrence, FieldSequence = FieldSequence };
             if (Entities != null) foreach (var entity in Entities) if (entity != null) copy.Entities.Add(entity.Clone());
             foreach (var e in Events) copy.Events.Add(e.Clone());
             foreach (var boon in RunBoons) copy.RunBoons.Add(boon.Clone());
@@ -196,12 +212,23 @@ namespace FightingAllstar.Core.Combat
             foreach (var barrier in PendingReactionBarriers) copy.PendingReactionBarriers.Add(barrier.Clone());
             copy.ReactionBarrierReceipts.AddRange(ReactionBarrierReceipts);
             copy.PassiveDamageReactionReceipts.AddRange(PassiveDamageReactionReceipts);
+            if (PendingRedirectDamages != null) foreach (var redirect in PendingRedirectDamages)
+                if (redirect != null) copy.PendingRedirectDamages.Add(redirect.Clone());
             if (PassiveTrace != null) foreach (var trace in PassiveTrace) copy.PassiveTrace.Add(trace.Clone());
             copy.PassiveActivations = PassiveActivations?.ConvertAll(r => r.Clone()) ?? new List<PassiveActivationReceipt>();
             return copy;
         }
         public BattleTeamState Team(TeamSide side) => side == TeamSide.Player ? Player : Opponent;
         public BattleTeamState OtherTeam(TeamSide side) => side == TeamSide.Player ? Opponent : Player;
+    }
+
+    internal sealed class PendingRedirectDamage
+    {
+        public string SourceId;
+        public string ProtectorId;
+        public string RootActionId;
+        public int Amount;
+        public PendingRedirectDamage Clone() => (PendingRedirectDamage)MemberwiseClone();
     }
 
     [Serializable]
@@ -220,6 +247,7 @@ namespace FightingAllstar.Core.Combat
         public bool WasCritical;
         public bool WasBlocked;
         public CardEffectOperationDefinition Operation;
+        public StatBlock SourceStatsOverride;
 
         public PendingPassiveEffect Clone() => new PendingPassiveEffect {
             Provenance = Provenance?.Clone(),
@@ -227,7 +255,8 @@ namespace FightingAllstar.Core.Combat
             RootActionId = RootActionId, ReactionId = ReactionId,
             CardCategory = CardCategory, CardRank = CardRank,
             IsUltimate = IsUltimate, DamageFamily = DamageFamily, WasCritical = WasCritical,
-            WasBlocked = WasBlocked, Operation = Operation?.Clone() };
+            WasBlocked = WasBlocked, Operation = Operation?.Clone(),
+            SourceStatsOverride = SourceStatsOverride?.Clone() };
     }
 
     [Serializable]
@@ -304,6 +333,8 @@ namespace FightingAllstar.Core.Combat
         public HitReaction Reaction;
         public bool WasReactionResisted;
         public bool WasStanceCancelled;
+        public bool CounterIsTeamWide;
+        public CounterAnimationDefinition CounterAnimation;
         public long Id;
         public CardEffectTiming Timing;
         public BattleEventKind Kind;
@@ -311,6 +342,10 @@ namespace FightingAllstar.Core.Combat
         public string TargetId;
         public string CardId;
         public string RootActionId;
+        public string FieldId;
+        public string FieldDefinitionId;
+        public string FieldOwnerFighterId;
+        public BattleFieldRemovalCause FieldRemovalCause;
         public List<StatusInstance> StatusesAfter;
         public List<ElementStatusInstance> ElementStatusesAfter;
         public List<ElementalReactionStatusInstance> ElementalReactionStatusesAfter;
@@ -345,6 +380,7 @@ namespace FightingAllstar.Core.Combat
         public BattleEvent Clone()
         {
             var copy = (BattleEvent)MemberwiseClone();
+            copy.CounterAnimation = CounterAnimation?.Clone();
             copy.Entity = Entity?.Clone();
             copy.ReflectionContributions = ReflectionContributions?.ConvertAll(contribution => contribution.Clone());
             copy.ConsumedStatusInstanceIds = ConsumedStatusInstanceIds == null ? new List<string>() : new List<string>(ConsumedStatusInstanceIds);

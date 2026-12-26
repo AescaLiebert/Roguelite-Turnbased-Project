@@ -29,7 +29,6 @@ namespace FightingAllstar.Presentation.Combat
         public float revealTime = .28f;
         public float emitTime = .48f;
         public Color effectColor = Color.white;
-        public AudioClip spawnSound, attackSound, absorbSound, breakSound, despawnSound;
     }
 
 }

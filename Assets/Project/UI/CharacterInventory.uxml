@@ -1,18 +1,73 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+<ui:UXML xmlns:ui="UnityEngine.UIElements"
+         xmlns:nav="FightingAllstar.Presentation.Navigation"
+         editor-extension-mode="False">
     <Style src="project://database/Assets/Project/UI/CharacterInventory.uss?fileID=7433441132597879392&amp;guid=0e2fb5d55f4242e6977012a3a61d7184&amp;type=3#CharacterInventory"/>
-    <ui:VisualElement class="inventory-page">
-        <ui:VisualElement class="inventory-filters">
-            <ui:TextField name="inventory-search" label="Search" class="inventory-search"/>
-            <ui:DropdownField name="inventory-rarity" label="Rarity"/>
-            <ui:DropdownField name="inventory-attribute" label="Attribute"/>
-            <ui:DropdownField name="inventory-sort" label="Sort"/>
-            <ui:Button name="inventory-reset" text="RESET" class="action-button"/>
+
+    <!-- Full-screen Character frame (Figma 17:265); sits beneath persistent Top_Header -->
+    <ui:VisualElement name="inventory-page" class="inventory-page">
+
+        <!-- Moving Diagonal Hatch Pattern Background (Figma pattern_background 17:267) -->
+        <ui:VisualElement picking-mode="Ignore" class="ci-bg-layer">
+            <nav:ScrollingDiagonalHatchElement
+                name="ci-bg-hatch"
+                angle-degrees="128"
+                spacing="28"
+                thickness="12"
+                line-color="#242424"
+                line-opacity="0.52"
+                scroll-speed="18"
+                class="ci-fill"/>
         </ui:VisualElement>
-        <ui:VisualElement class="inventory-content">
-            <ui:VisualElement class="inventory-collection surface-panel">
-                <ui:ScrollView name="inventory-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" class="inventory-scroll">
-                    <ui:VisualElement name="inventory-grid" class="character-grid inventory-grid"/>
-                </ui:ScrollView>
+
+        <!-- Light-Grey Rounded Card Shell (Figma backdrop 36:113) -->
+        <ui:VisualElement name="inventory-card-shell" class="ci-card-shell">
+            <ui:VisualElement name="inventory-card" class="ci-card">
+
+                <!-- Header Row: CHARACTER title + Rarity / Attribute / Season / Sort (Figma 36:112, 36:102, 36:101, 36:104, 36:100) -->
+                <ui:VisualElement name="inventory-toolbar" class="ci-toolbar">
+                    <ui:Label name="inventory-title" text="CHARACTER" class="ci-title"/>
+                    <ui:VisualElement picking-mode="Ignore" class="ci-toolbar-spacer"/>
+                    <ui:VisualElement name="inventory-filters" class="ci-filters">
+                        <ui:DropdownField name="inventory-rarity" class="ci-dropdown ci-dropdown-rarity"/>
+                        <ui:DropdownField name="inventory-attribute" class="ci-dropdown ci-dropdown-attribute"/>
+                        <ui:DropdownField name="inventory-season" class="ci-dropdown ci-dropdown-season"/>
+                        <ui:Button name="inventory-sort-btn" tooltip="Sort fighters" class="ci-sort-btn">
+                            <ui:VisualElement name="inventory-sort-icon" picking-mode="Ignore" class="ci-sort-icon"/>
+                        </ui:Button>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <!-- Dashed Divider Line (Figma divider 36:36) -->
+                <ui:VisualElement name="inventory-divider" picking-mode="Ignore" class="ci-divider"/>
+
+                <!-- Character Grid (kept intact — CharacterGridView + CharacterIconView) -->
+                <ui:VisualElement class="inventory-content ci-content">
+                    <ui:ScrollView name="inventory-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" class="inventory-scroll ci-scroll">
+                        <ui:VisualElement name="inventory-grid" class="character-grid inventory-grid ci-grid"/>
+                    </ui:ScrollView>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Overlapping Top-Left Circular X Back Button (Figma back btn 36:103) -->
+        <ui:Button name="inventory-close" tooltip="Back to Home" class="ci-close-btn">
+            <ui:VisualElement picking-mode="Ignore" class="ci-close-inner">
+                <ui:Label text="X" picking-mode="Ignore" class="ci-close-glyph"/>
+            </ui:VisualElement>
+        </ui:Button>
+
+        <!-- Compact Sort & Reset Popover (anchored under Sort button, hidden at rest) -->
+        <ui:VisualElement name="inventory-sort-scrim" class="ci-sort-scrim" style="display: none;">
+            <ui:VisualElement name="inventory-sort-popover" class="ci-sort-popover">
+                <ui:Label text="SORT BY" class="ci-popover-heading"/>
+                <ui:Button name="sort-opt-rarity" text="Rarity" class="ci-popover-option selected"/>
+                <ui:Button name="sort-opt-level" text="Level" class="ci-popover-option"/>
+                <ui:Button name="sort-opt-constellation" text="Constellation" class="ci-popover-option"/>
+                <ui:Button name="sort-opt-season" text="Season (Phase)" class="ci-popover-option"/>
+                <ui:Button name="sort-opt-name" text="Name" class="ci-popover-option"/>
+                <ui:VisualElement class="ci-popover-sep"/>
+                <ui:Button name="inventory-sort-order" text="Order: Descending ↓" class="ci-popover-option ci-popover-order"/>
+                <ui:Button name="inventory-reset" text="Reset All Filters" class="ci-popover-option ci-popover-reset"/>
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>

@@ -49,7 +49,7 @@ internal static partial class BattlePlaybackChecks
         var owner = Fighter("dot-owner", 100000, 1000);
         var passive = ArchitecturePassive(owner);
         passive.Auras.Add(new PassiveAuraDefinition { Id = "dot-boost", Targets = new PassiveTargetFilter { Relation = PassiveRelation.Self },
-            Modifiers = new List<StatModifierDefinition> { new StatModifierDefinition { Target = ModifierTarget.FamilyDamageDealt,
+            Modifiers = new List<StatModifierDefinition> { new StatModifierDefinition { Target = ModifierTarget.DamageDealt,
                 Family = DamageFamily.DamageOverTime, Operation = ModifierOperation.PercentagePoints, Amount = 2000 } } });
         passive.Reactions.Add(new PassiveReactionDefinition { Id = "attack-dot", ExecutionVersion = 1,
             Trigger = PassiveEventKind.DamageResolved, DamageTiming = PassiveDamageTiming.FinalHit,
@@ -89,7 +89,7 @@ internal static partial class BattlePlaybackChecks
         var lowHp = new EffectConditionDefinition { Kind = EffectConditionKind.SourceHealthAtMost, Subject = ConditionSubject.Owner, Threshold = 5000 };
         passive.Auras.Add(new PassiveAuraDefinition { Id = "low-hp-damage", Conditions = new List<EffectConditionDefinition> { lowHp.Clone() },
             Targets = new PassiveTargetFilter { Relation = PassiveRelation.Self },
-            Modifiers = new List<StatModifierDefinition> { new StatModifierDefinition { Target = ModifierTarget.AnyDamageDealt,
+            Modifiers = new List<StatModifierDefinition> { new StatModifierDefinition { Target = ModifierTarget.DamageDealt,
                 Operation = ModifierOperation.PercentagePoints, Amount = 3000 } } });
         passive.Auras.Add(new PassiveAuraDefinition { Id = "remaining-hp", Scaling = PassiveScaling.OwnerRemainingHealth,
             HealthStepBp = 1000, Targets = new PassiveTargetFilter { Relation = PassiveRelation.Self },

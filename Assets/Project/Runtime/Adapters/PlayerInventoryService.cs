@@ -848,6 +848,23 @@ public sealed class PlayerInventoryService : MonoBehaviour
         return true;
     }
 
+    public void SetLocalResources(int diamonds, long coins)
+    {
+        NormalizeSnapshot();
+        snapshot.diamonds = Math.Max(0, diamonds);
+        snapshot.items.Coins = Math.Max(0, coins);
+        SaveCurrent();
+    }
+
+    public void AddLocalResources(int deltaDiamonds, long deltaCoins)
+    {
+        NormalizeSnapshot();
+        var nextDiamonds = (long)snapshot.diamonds + deltaDiamonds;
+        snapshot.diamonds = (int)Math.Max(0L, Math.Min(int.MaxValue, nextDiamonds));
+        snapshot.items.Coins = Math.Max(0L, snapshot.items.Coins + deltaCoins);
+        SaveCurrent();
+    }
+
     public List<FormationSelection> GetPlayerFormation()
     {
         NormalizeSnapshot();

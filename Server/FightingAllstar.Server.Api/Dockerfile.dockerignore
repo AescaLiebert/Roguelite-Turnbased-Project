@@ -1,0 +1,19 @@
+# Build context exclusions for Server/FightingAllstar.Server.Api/Dockerfile.
+# Prevents Docker / Cloud Build from uploading gigabytes of Unity Assets, Library, and Builds.
+*
+!Shared/
+!Shared/FightingAllstar.Contracts/
+!Shared/FightingAllstar.Contracts/**
+!Shared/FightingAllstar.Core/
+!Shared/FightingAllstar.Core/**
+!Server/
+!Server/FightingAllstar.Server.Application/
+!Server/FightingAllstar.Server.Application/**
+!Server/FightingAllstar.Server.Api/
+!Server/FightingAllstar.Server.Api/**
+
+**/bin/
+**/obj/
+**/Temp/
+**/*.user
+**/*.log

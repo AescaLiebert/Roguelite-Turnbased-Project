@@ -168,8 +168,9 @@ namespace FightingAllstar.Core.Studio
             if (operation.Kind == CardEffectOperationKind.Damage &&
                 (operation.Damage == null || !Enum.IsDefined(typeof(DamageFamily), operation.Damage.Family) ||
                  !Enum.IsDefined(typeof(StatScaling), operation.Damage.Scaling) || !Enum.IsDefined(typeof(DamageStatSource), operation.Damage.StatSource) ||
-                 !Enum.IsDefined(typeof(StatId), operation.Damage.ScalingStat) || operation.Damage.CoefficientBp < 0 || operation.Damage.FixedAmount < 0))
-                Error(result, "operation.damage", id, "Damage requires a valid nonnegative scaling recipe.");
+                 !Enum.IsDefined(typeof(StatId), operation.Damage.ScalingStat) || operation.Damage.CoefficientBp < 0 || operation.Damage.FixedAmount < 0 ||
+                 operation.Damage.ProcChanceBp < 0 || operation.Damage.ProcChanceBp > 10000))
+                Error(result, "operation.damage", id, "Damage requires a valid nonnegative scaling recipe and a chance from 0 to 10000 bp.");
             if (operation.Damage?.Profile != null && operation.Damage.Profile.TrueDamageBonusBp < 0)
                 Error(result, "operation.profile", id, "An explicit true damage bonus cannot be negative.");
             if (operation.Kind == CardEffectOperationKind.Heal &&

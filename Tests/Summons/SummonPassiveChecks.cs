@@ -142,7 +142,7 @@ internal static partial class Program
         }
         var familyKit = Kit("xiangling");
         familyKit.Passive.Auras.Add(new PassiveAuraDefinition { Id = "fixture.dot-family", Targets = new PassiveTargetFilter { Relation = PassiveRelation.Self },
-            Modifiers = { new StatModifierDefinition { Target = ModifierTarget.FamilyDamageDealt, Family = DamageFamily.DamageOverTime,
+            Modifiers = { new StatModifierDefinition { Target = ModifierTarget.DamageDealt, Family = DamageFamily.DamageOverTime,
                 Operation = ModifierOperation.PercentagePoints, Amount = 800 } } });
         var familyState = Start(familyKit);
         BattleEntitySystem.CreateOrReplace(familyState, familyState.Player.Fighters[0], GenshinSummonKits.CreateGuoba());

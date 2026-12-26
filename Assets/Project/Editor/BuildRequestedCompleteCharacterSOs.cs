@@ -719,7 +719,7 @@ public static class BuildRequestedCompleteCharacterSOs
         };
         burnAura.Modifiers.Add(new FightingAllstar.Core.Content.StatModifierDefinition
         {
-            Target = FightingAllstar.Core.Content.ModifierTarget.AnyDamageDealt,
+            Target = FightingAllstar.Core.Content.ModifierTarget.DamageDealt,
             Operation = FightingAllstar.Core.Content.ModifierOperation.PercentagePoints,
             Amount = 1400
         });

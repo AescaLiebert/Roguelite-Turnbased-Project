@@ -13,11 +13,13 @@ MonoBehaviour:
   m_Name: IncreaseBlockChance
   m_EditorClassIdentifier: Assembly-CSharp::FightingAllstar.Presentation.Combat.StatusVisualData
   id: status.increase.block-chance
-  displayName: Increase Block Chance
+  displayName: Block Chance UP
   icon: {fileID: 21300000, guid: 78f953dbbb35a68479e18b64fb4a51f7, type: 3}
   actorVisualEffect: 4
+  shieldVisualProfile: {fileID: 0}
   polarity: 0
   keywords:
   - Increase Block Chance
   - status.increase.block-chance
   description: 
+  useRecipeDescription: 0

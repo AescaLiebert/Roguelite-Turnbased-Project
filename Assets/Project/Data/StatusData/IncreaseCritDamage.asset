@@ -13,11 +13,13 @@ MonoBehaviour:
   m_Name: IncreaseCritDamage
   m_EditorClassIdentifier: Assembly-CSharp::FightingAllstar.Presentation.Combat.StatusVisualData
   id: status.increase.crit-damage
-  displayName: Increase Crit Damage
+  displayName: CRIT Damage Up
   icon: {fileID: 21300000, guid: 1308a55da8a664f4f9ec4a95a7db9c49, type: 3}
   actorVisualEffect: 2
+  shieldVisualProfile: {fileID: 0}
   polarity: 0
   keywords:
   - Increase Crit Damage
   - status.increase.crit-damage
   description: 
+  useRecipeDescription: 0

@@ -26,6 +26,10 @@ namespace FightingAllstar.Presentation.Combat
     [CreateAssetMenu(menuName = "Character Studio/Actor Presentation Profile")]
     public sealed class ActorPresentationProfile : ScriptableObject
     {
+        public const string RoleIdle = "Idle";
+        public const string RoleStanceReady = "StanceReady";
+        public const string RoleUltStanceReady = "UltStanceReady";
+
         public GameObject Prefab;
         public RuntimeAnimatorController AnimatorController;
         public string AnimatorPath = "";

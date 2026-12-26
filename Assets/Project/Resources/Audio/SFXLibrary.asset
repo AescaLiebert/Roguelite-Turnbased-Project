@@ -11,8 +11,591 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b93ae54ec11249a3bb0ba14a73aa2cdd, type: 3}
   m_Name: SFXLibrary
-  m_EditorClassIdentifier: 
-  hit: {fileID: 0}
-  criticalHit: {fileID: 8300000, guid: 01485e7932d134845846dc223ed51435, type: 3}
-  hitVolume: 0.55
-  criticalVolume: 0.25
+  m_EditorClassIdentifier: Assembly-CSharp::FightingAllstar.Presentation.Combat.SFXLibrary
+  sfxChannel: {fileID: 0}
+  musicChannel: {fileID: 0}
+  voiceChannel: {fileID: 0}
+  hit:
+    clips: []
+    volume: 0.55
+    pitch: 1
+    pitchVariance: 0.05
+  criticalHit:
+    clips:
+    - {fileID: 8300000, guid: 01485e7932d134845846dc223ed51435, type: 3}
+    volume: 0.35
+    pitch: 1
+    pitchVariance: 0.04
+  hitGuard:
+    clips:
+    - {fileID: 8300000, guid: 9bb7ab065581b034ca6f1160a04917af, type: 3}
+    volume: 0.55
+    pitch: 1
+    pitchVariance: 0.05
+  seriesHits:
+  - style: 0
+    normalHit:
+      clips:
+      - {fileID: 8300000, guid: 0cdc4d659ebab044dbfd788abc8a4c3b, type: 3}
+      - {fileID: 8300000, guid: f7cd17baf4aadd744a8174186a39bc48, type: 3}
+      volume: 0.15
+      pitch: 1
+      pitchVariance: 0.05
+    knockUp:
+      clips:
+      - {fileID: 8300000, guid: 9443c3b8b11190f4c800c6c65bf8e7b4, type: 3}
+      volume: 0.2
+      pitch: 1
+      pitchVariance: 0.05
+    knockBack:
+      clips:
+      - {fileID: 8300000, guid: dca97fd67b61a984f8efd59b918c75dd, type: 3}
+      volume: 0.2
+      pitch: 1.5
+      pitchVariance: 0.05
+    knockDown:
+      clips:
+      - {fileID: 8300000, guid: 8b0fedd30adf5c04da29b0884c36769d, type: 3}
+      volume: 0.15
+      pitch: 1
+      pitchVariance: 0.05
+    blocked:
+      clips:
+      - {fileID: 8300000, guid: 9bb7ab065581b034ca6f1160a04917af, type: 3}
+      volume: 1
+      pitch: 1
+      pitchVariance: 0.05
+  - style: 1
+    normalHit:
+      clips:
+      - {fileID: 8300000, guid: 343e4bce0d2c9624582df906de3ef385, type: 3}
+      - {fileID: 8300000, guid: 945586f841d3aa4459c52c2f0fc79fa7, type: 3}
+      volume: 0.75
+      pitch: 1
+      pitchVariance: 0.05
+    knockUp:
+      clips:
+      - {fileID: 8300000, guid: 06c354bcf20543b4caf0d1967135c07a, type: 3}
+      volume: 0.75
+      pitch: 1
+      pitchVariance: 0.05
+    knockBack:
+      clips:
+      - {fileID: 8300000, guid: 4cb038792f8cd7c44952513d06e4f433, type: 3}
+      volume: 1
+      pitch: 1
+      pitchVariance: 0.05
+    knockDown:
+      clips:
+      - {fileID: 8300000, guid: a6331e1482a3a8447a8c7871b03d8597, type: 3}
+      volume: 1
+      pitch: 1
+      pitchVariance: 0.05
+    blocked:
+      clips:
+      - {fileID: 8300000, guid: 9bb7ab065581b034ca6f1160a04917af, type: 3}
+      volume: 1
+      pitch: 1
+      pitchVariance: 0.05
+  - style: 2
+    normalHit:
+      clips:
+      - {fileID: 8300000, guid: 65e6c31029393e24b8a7eec77e1ff127, type: 3}
+      - {fileID: 8300000, guid: f04bb2965a122464da74c40d78ce7a9c, type: 3}
+      volume: 0.2
+      pitch: 1.3
+      pitchVariance: 0.05
+    knockUp:
+      clips:
+      - {fileID: 8300000, guid: b0fbc81a2645c34468b9b36eb1a0a7b6, type: 3}
+      volume: 0.2
+      pitch: 1.04
+      pitchVariance: 0.05
+    knockBack:
+      clips:
+      - {fileID: 8300000, guid: 7861963099a62b448be9a4deaaa9bb73, type: 3}
+      volume: 0.2
+      pitch: 0.98
+      pitchVariance: 0.05
+    knockDown:
+      clips:
+      - {fileID: 8300000, guid: b0fbc81a2645c34468b9b36eb1a0a7b6, type: 3}
+      volume: 0.2
+      pitch: 0.92
+      pitchVariance: 0.05
+    blocked:
+      clips:
+      - {fileID: 8300000, guid: f0f980c4b6cfe7f4d96d39ff1ae2631e, type: 3}
+      volume: 0.55
+      pitch: 1
+      pitchVariance: 0.05
+  - style: 3
+    normalHit:
+      clips:
+      - {fileID: 8300000, guid: f79b8f93045ce0247ac8b5ad4f4d3c56, type: 3}
+      volume: 0.55
+      pitch: 1
+      pitchVariance: 0.05
+    knockUp:
+      clips:
+      - {fileID: 8300000, guid: bbeb590f0edf9a947a4f8150317d8271, type: 3}
+      volume: 0.55
+      pitch: 1
+      pitchVariance: 0.05
+    knockBack:
+      clips:
+      - {fileID: 8300000, guid: bbeb590f0edf9a947a4f8150317d8271, type: 3}
+      volume: 0.55
+      pitch: 1
+      pitchVariance: 0.05
+    knockDown:
+      clips:
+      - {fileID: 8300000, guid: bbeb590f0edf9a947a4f8150317d8271, type: 3}
+      volume: 0.55
+      pitch: 0.95
+      pitchVariance: 0.05
+    blocked:
+      clips:
+      - {fileID: 8300000, guid: f0f980c4b6cfe7f4d96d39ff1ae2631e, type: 3}
+      volume: 0.55
+      pitch: 1
+      pitchVariance: 0.05
+  matchStartCcEnter:
+    clips:
+    - {fileID: 8300000, guid: 5e44c96bbcf33ab4daaf14cdbf95cac5, type: 3}
+    volume: 0.26
+    pitch: 1
+    pitchVariance: 0.03
+  matchStartCcLock:
+    clips:
+    - {fileID: 8300000, guid: 62b9a20a77579854aa3bd47faaf50a0d, type: 3}
+    volume: 0.63
+    pitch: 1
+    pitchVariance: 0
+  koFinish:
+    clips:
+    - {fileID: 8300000, guid: 226fc65fbedfdc24cb7740c852410135, type: 3}
+    volume: 0.63
+    pitch: 1
+    pitchVariance: 0
+  cardDraw:
+    clips: []
+    volume: 0.26
+    pitch: 1
+    pitchVariance: 0.03
+  cardUltimateDraw:
+    clips: []
+    volume: 0.32
+    pitch: 1
+    pitchVariance: 0.04
+  cardUiInteract:
+    clips: []
+    volume: 0.26
+    pitch: 1
+    pitchVariance: 0.04
+  cardRemoved:
+    clips: []
+    volume: 0.32
+    pitch: 1
+    pitchVariance: 0.05
+  cardRankUp:
+    clips:
+    - {fileID: 8300000, guid: fec07fda172f56647b9e2eb2c8faaa1c, type: 3}
+    volume: 0.32
+    pitch: 1
+    pitchVariance: 0.04
+  cardRankDown:
+    clips:
+    - {fileID: 8300000, guid: ced36a754aca17c4196de54f1153e57e, type: 3}
+    volume: 0.32
+    pitch: 1
+    pitchVariance: 0.04
+  ccIncrease:
+    clips: []
+    volume: 0.3
+    pitch: 1
+    pitchVariance: 0.04
+  ccDecrease:
+    clips: []
+    volume: 0.3
+    pitch: 1
+    pitchVariance: 0.04
+  fighterLanding:
+    clips:
+    - {fileID: 8300000, guid: fbe8e5acce19e4741b53ebbd5e7b414c, type: 3}
+    volume: 0.32
+    pitch: 1
+    pitchVariance: 0.05
+  knockLandSlam:
+    clips:
+    - {fileID: 8300000, guid: fbe8e5acce19e4741b53ebbd5e7b414c, type: 3}
+    volume: 0.32
+    pitch: 1
+    pitchVariance: 0.05
+  draftReadyStance:
+    clips: []
+    volume: 0.32
+    pitch: 1
+    pitchVariance: 0.04
+  multiHitSwing:
+    clips: []
+    volume: 0.32
+    pitch: 1
+    pitchVariance: 0.04
+  counterActivate:
+    clips:
+    - {fileID: 8300000, guid: fec07fda172f56647b9e2eb2c8faaa1c, type: 3}
+    volume: 0.32
+    pitch: 1
+    pitchVariance: 0.04
+  counterSwing:
+    clips: []
+    volume: 0.26
+    pitch: 1
+    pitchVariance: 0.04
+  ultimateLeadIn:
+    clips:
+    - {fileID: 8300000, guid: fec07fda172f56647b9e2eb2c8faaa1c, type: 3}
+    volume: 0.32
+    pitch: 1
+    pitchVariance: 0.02
+  ultimateCutIn:
+    clips:
+    - {fileID: 8300000, guid: 719b147a05f5ffe4188e6ed1683aed96, type: 3}
+    volume: 0.63
+    pitch: 1
+    pitchVariance: 0
+  ultimateReveal:
+    clips: []
+    volume: 0.32
+    pitch: 1
+    pitchVariance: 0.02
+  spreadPulse:
+    clips: []
+    volume: 0.32
+    pitch: 1
+    pitchVariance: 0.04
+  spreadFinalBurst:
+    clips: []
+    volume: 0.32
+    pitch: 1
+    pitchVariance: 0.04
+  buffApplied:
+    clips: []
+    volume: 0.32
+    pitch: 1
+    pitchVariance: 0.04
+  debuffApplied:
+    clips: []
+    volume: 0.32
+    pitch: 1
+    pitchVariance: 0.04
+  healApplied:
+    clips: []
+    volume: 0.32
+    pitch: 1
+    pitchVariance: 0.04
+  elementApplied:
+    clips: []
+    volume: 0.32
+    pitch: 1
+    pitchVariance: 0.04
+  passiveTriggered:
+    clips: []
+    volume: 0.32
+    pitch: 1
+    pitchVariance: 0.04
+  statusExplosion:
+    clips:
+    - {fileID: 8300000, guid: fbe8e5acce19e4741b53ebbd5e7b414c, type: 3}
+    volume: 0.32
+    pitch: 1
+    pitchVariance: 0.05
+  shieldBrokenBurst:
+    clips:
+    - {fileID: 8300000, guid: fbe8e5acce19e4741b53ebbd5e7b414c, type: 3}
+    volume: 0.32
+    pitch: 1
+    pitchVariance: 0.05
+  hydroVolley:
+    clips:
+    - {fileID: 8300000, guid: fec07fda172f56647b9e2eb2c8faaa1c, type: 3}
+    volume: 0.32
+    pitch: 1
+    pitchVariance: 0.04
+  genericFeedback:
+    clips: []
+    volume: 0.32
+    pitch: 1
+    pitchVariance: 0.04
+  headStatusBuffBurst:
+    clips: []
+    volume: 0.42
+    pitch: 1
+    pitchVariance: 0.04
+  headStatusDebuffBurst:
+    clips:
+    - {fileID: 8300000, guid: c530034358d4dc547b386be1cb20fd4a, type: 3}
+    volume: 0.42
+    pitch: 1
+    pitchVariance: 0.04
+  tekkenRageArtActivate:
+    clips:
+    - {fileID: 8300000, guid: f1fe1469e75869b4a9eed4ad5c2d441e, type: 3}
+    volume: 0.8
+    pitch: 1
+    pitchVariance: 0
+  dotDamage:
+    clips:
+    - {fileID: 8300000, guid: 758deb12e8fa62a459776384b5c2b26a, type: 3}
+    volume: 0.35
+    pitch: 1
+    pitchVariance: 0.06
+  systemPunishmentDamage:
+    clips:
+    - {fileID: 8300000, guid: fbe8e5acce19e4741b53ebbd5e7b414c, type: 3}
+    volume: 0.55
+    pitch: 0.85
+    pitchVariance: 0.03
+  lateGameWarning:
+    clips:
+    - {fileID: 8300000, guid: 3ade05f969401c040b6190bfd1f7f88e, type: 3}
+    volume: 0.63
+    pitch: 1
+    pitchVariance: 0
+  lateGameEscalation:
+    clips:
+    - {fileID: 8300000, guid: 456264a1d88bc3642a5f934fcc73bd35, type: 3}
+    volume: 0.45
+    pitch: 1
+    pitchVariance: 0
+  reactionDefault:
+    clips:
+    - {fileID: 8300000, guid: 758deb12e8fa62a459776384b5c2b26a, type: 3}
+    volume: 0.32
+    pitch: 1
+    pitchVariance: 0.05
+  melt:
+    clips:
+    - {fileID: 8300000, guid: c038cb3436542854b979435664d2f641, type: 3}
+    volume: 0.32
+    pitch: 1
+    pitchVariance: 0.05
+  vaporize:
+    clips:
+    - {fileID: 8300000, guid: f377309766cb5da42bb3f4afb668368f, type: 3}
+    volume: 0.32
+    pitch: 1
+    pitchVariance: 0.05
+  reverseMelt:
+    clips:
+    - {fileID: 8300000, guid: f377309766cb5da42bb3f4afb668368f, type: 3}
+    volume: 0.32
+    pitch: 1
+    pitchVariance: 0.05
+  reverseVaporize:
+    clips:
+    - {fileID: 8300000, guid: c038cb3436542854b979435664d2f641, type: 3}
+    volume: 0.32
+    pitch: 1
+    pitchVariance: 0.05
+  overload:
+    clips:
+    - {fileID: 8300000, guid: c08c4861daab10c4da784290c2f7f767, type: 3}
+    volume: 0.32
+    pitch: 1
+    pitchVariance: 0.05
+  swirl:
+    clips:
+    - {fileID: 8300000, guid: a9c5bc5eb23e62e4793950aa8efe2caf, type: 3}
+    volume: 0.32
+    pitch: 1
+    pitchVariance: 0.05
+  crystallize:
+    clips:
+    - {fileID: 8300000, guid: adae0fbdeec41eb4baace57b40f2b2f8, type: 3}
+    volume: 0.32
+    pitch: 1
+    pitchVariance: 0.05
+  superconduct:
+    clips:
+    - {fileID: 8300000, guid: 6ff1addf1ba98c74782a0fb1f5a0c09d, type: 3}
+    volume: 0.32
+    pitch: 1
+    pitchVariance: 0.05
+  electroCharged:
+    clips:
+    - {fileID: 8300000, guid: 6ff1addf1ba98c74782a0fb1f5a0c09d, type: 3}
+    volume: 0.32
+    pitch: 1
+    pitchVariance: 0.05
+  freeze:
+    clips:
+    - {fileID: 8300000, guid: 55243e2293add8f45aff0fa4dadb44b6, type: 3}
+    volume: 0.32
+    pitch: 1
+    pitchVariance: 0.05
+  burning:
+    clips:
+    - {fileID: 8300000, guid: c038cb3436542854b979435664d2f641, type: 3}
+    volume: 0.32
+    pitch: 1
+    pitchVariance: 0.05
+  shatter:
+    clips:
+    - {fileID: 8300000, guid: d144cfcab712366408a075a256b7bca9, type: 3}
+    volume: 0.32
+    pitch: 1
+    pitchVariance: 0.05
+  shieldEntry:
+    clips:
+    - {fileID: 8300000, guid: fef2f98136180db49ae98fd8b062ea30, type: 3}
+    volume: 0.2
+    pitch: 1
+    pitchVariance: 0.04
+  shieldHit:
+    clips:
+    - {fileID: 8300000, guid: 35d03bcf3af0b5546977ed1741ecff9c, type: 3}
+    volume: 0.2
+    pitch: 1
+    pitchVariance: 0.05
+  shieldRefresh:
+    clips:
+    - {fileID: 8300000, guid: ff88b40321e66a84b8a4509b52271c58, type: 3}
+    volume: 0.2
+    pitch: 1
+    pitchVariance: 0.04
+  shieldExpiry:
+    clips:
+    - {fileID: 8300000, guid: 0a347e3c3112af74883642a409294a47, type: 3}
+    volume: 0.2
+    pitch: 1
+    pitchVariance: 0.03
+  shieldBreak:
+    clips:
+    - {fileID: 8300000, guid: 13dd856f025506b4e8e0f81b5a313df1, type: 3}
+    volume: 0.2
+    pitch: 1
+    pitchVariance: 0.04
+  entities:
+  - definitionId: summon.guoba
+    spawn:
+      clips:
+      - {fileID: 8300000, guid: bce5874bb6fdef34ba7acaef4c3692a6, type: 3}
+      volume: 1
+      pitch: 1
+      pitchVariance: 0.05
+    attack:
+      clips:
+      - {fileID: 8300000, guid: c9fe1ad480bbf8a40abd487a4dcf65cf, type: 3}
+      volume: 1
+      pitch: 1
+      pitchVariance: 0.05
+    absorb:
+      clips:
+      - {fileID: 8300000, guid: 392526edd73ecb444ba8a42f5c4f166b, type: 3}
+      volume: 1
+      pitch: 1
+      pitchVariance: 0.05
+    capacityBreak:
+      clips:
+      - {fileID: 8300000, guid: 8d18b6f446c4ba2488218f8cb0fe9094, type: 3}
+      volume: 1
+      pitch: 1
+      pitchVariance: 0.05
+    despawn:
+      clips:
+      - {fileID: 8300000, guid: 92ff9de6dc969084b8a20b88b8126493, type: 3}
+      volume: 1
+      pitch: 1
+      pitchVariance: 0.05
+  - definitionId: geo-construct.jade-screen
+    spawn:
+      clips:
+      - {fileID: 8300000, guid: 7f069768fc1fcdc4c8248c024c9bb883, type: 3}
+      volume: 1
+      pitch: 1
+      pitchVariance: 0.05
+    attack:
+      clips: []
+      volume: 1
+      pitch: 1
+      pitchVariance: 0.05
+    absorb:
+      clips:
+      - {fileID: 8300000, guid: f52bce9cae562654897d10956680f09a, type: 3}
+      volume: 1
+      pitch: 1
+      pitchVariance: 0.05
+    capacityBreak:
+      clips:
+      - {fileID: 8300000, guid: aa1a26373fe8ecf4eb2453ffd3ca6306, type: 3}
+      volume: 1
+      pitch: 1
+      pitchVariance: 0.05
+    despawn:
+      clips:
+      - {fileID: 8300000, guid: 2adb299f7077dc542918cc6d863b59d9, type: 3}
+      volume: 1
+      pitch: 1
+      pitchVariance: 0.05
+  - definitionId: summon.oz
+    spawn:
+      clips:
+      - {fileID: 8300000, guid: 28a15377e6e75de47949079805d67cfd, type: 3}
+      volume: 1
+      pitch: 1
+      pitchVariance: 0.05
+    attack:
+      clips:
+      - {fileID: 8300000, guid: f856b94b0a2222644b16fcaf3e5181b0, type: 3}
+      volume: 1
+      pitch: 1
+      pitchVariance: 0.05
+    absorb:
+      clips:
+      - {fileID: 8300000, guid: 9fe10a0917aae034a8296801989f5296, type: 3}
+      volume: 1
+      pitch: 1
+      pitchVariance: 0.05
+    capacityBreak:
+      clips:
+      - {fileID: 8300000, guid: eee240cd12a7c534bae5b9bc40020491, type: 3}
+      volume: 1
+      pitch: 1
+      pitchVariance: 0.05
+    despawn:
+      clips:
+      - {fileID: 8300000, guid: 8aa8f03d504501c40a071cdcb470dc21, type: 3}
+      volume: 1
+      pitch: 1
+      pitchVariance: 0.05
+  - definitionId: summon.pyronado
+    spawn:
+      clips:
+      - {fileID: 8300000, guid: 00a3c85660b1cb74fa3e7fbdcee5c027, type: 3}
+      volume: 1
+      pitch: 1
+      pitchVariance: 0.05
+    attack:
+      clips:
+      - {fileID: 8300000, guid: 4b0c27fc54569f6439d747bac03735e2, type: 3}
+      volume: 1
+      pitch: 1
+      pitchVariance: 0.05
+    absorb:
+      clips: []
+      volume: 1
+      pitch: 1
+      pitchVariance: 0.05
+    capacityBreak:
+      clips: []
+      volume: 1
+      pitch: 1
+      pitchVariance: 0.05
+    despawn:
+      clips:
+      - {fileID: 8300000, guid: b3fa50ee6f3c61b47a714aa8d47958c1, type: 3}
+      volume: 1
+      pitch: 1
+      pitchVariance: 0.05
