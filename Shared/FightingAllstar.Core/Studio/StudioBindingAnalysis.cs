@@ -93,6 +93,10 @@ namespace FightingAllstar.Core.Studio
                         command.ValueSource == PassiveValueSource.EventHealing && trigger != PassiveEventKind.Healed)
                         Error(id, command.ValueSource.ToString(), "context");
                     Query(command.Effect?.TargetQuery, id, success);
+                    if (command.Kind == PassiveCommandKind.ExecuteEffect && command.Effect != null &&
+                        (command.Effect.Kind == CardEffectOperationKind.RemoveStatus || command.Effect.Kind == CardEffectOperationKind.Cleanse) &&
+                        !string.IsNullOrWhiteSpace(command.Effect.ResultBinding))
+                        success.Values.Add(command.Effect.ResultBinding);
                 }
                 if (node.Kind == StudioActionKind.ConsumeStatusLayers)
                 {

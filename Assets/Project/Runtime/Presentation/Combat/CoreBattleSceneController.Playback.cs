@@ -24,6 +24,7 @@ namespace FightingAllstar.Presentation.Combat
         private HitReaction _actionFramingReaction;
         private BattleEvent _pendingActionMotion;
         private BattleEvent _pendingCounterMotion;
+        private int _generatedCastNormalExecutionDepth;
         private List<string> _actionFeedbackTargets;
 
         private static List<string> SnapshotActionFeedbackTargets(IReadOnlyList<BattleEvent> events, int start)
@@ -215,6 +216,16 @@ namespace FightingAllstar.Presentation.Combat
 
         private IEnumerator CompareCombatClass(long playerCC, long enemyCC, bool playerFirst, Sprite playerIcon, Sprite enemyIcon)
         {
+            // Wait for scene activation frames and black fade-in curtain to clear so Team CC Comparison never skips.
+            yield return null;
+            yield return null;
+            var waitGuard = 0f;
+            while (ScreenMotion.IsSceneTransitionActive && waitGuard < 1.2f)
+            {
+                waitGuard += Mathf.Min(Time.unscaledDeltaTime, 0.05f);
+                yield return null;
+            }
+
             var locked = _ccComparison == null;
             _stage?.PlayCue(locked ? SfxCue.MatchStartCcLock : SfxCue.MatchStartCcEnter);
             if (_ccComparison == null) { yield return FallbackOpening(playerCC, enemyCC, playerFirst); yield break; }
@@ -563,6 +574,9 @@ namespace FightingAllstar.Presentation.Combat
                     case BattleEventKind.EntityRemoved:
                         StartCoroutine(_stage.Entities.Remove(item));
                         break;
+                    case BattleEventKind.PowerGaugeChanged:
+                        PlayPowerGaugeFeedback(item);
+                        break;
                     case BattleEventKind.ElementStatusApplied:
                         visible = true;
                         FloatText(item.TargetId, item.DamageElement.ToString(), "status", element: item.DamageElement, styleSourceId: item.SourceId);
@@ -800,6 +814,7 @@ namespace FightingAllstar.Presentation.Combat
             {
                 case BattleEventKind.PowerGaugeChanged:
                     UpdateDisplayedHud(item.TargetId, item);
+                    PlayPowerGaugeFeedback(item);
                     break;
                 case BattleEventKind.EntityCreated:
                     StartCoroutine(_stage.Entities.Create(item, _displayState));
@@ -943,6 +958,7 @@ namespace FightingAllstar.Presentation.Combat
                     BattlePlaybackState.Apply(_displayState, item);
                     UpdateDisplayedHud(item.TargetId, item);
                     RefreshCardAvailability(item.TargetId);
+                    PlayPowerGaugeFeedback(item);
                     yield break;
                 case BattleEventKind.ElementStatusesChanged:
                     BattlePlaybackState.Apply(_displayState, item);
@@ -1082,9 +1098,27 @@ namespace FightingAllstar.Presentation.Combat
                     yield break;
                 case BattleEventKind.CounterStarted:
                     ResetDamageTotal(true);
+                    yield return WaitForFeedback();
                     yield return RecoverExecutionActorVisuals();
                     if (_isExecutionOverlayVisible) yield return AnimateExecutionExit();
                     var counterUser = _displayState.Player.FindFighter(item.SourceId) ?? _displayState.Opponent.FindFighter(item.SourceId);
+                    var counterCategory = CardRules.GetEffectCategory(item.Card);
+                    var counterTargets = item.TargetIds != null && item.TargetIds.Count > 0
+                        ? item.TargetIds : new List<string> { item.TargetId };
+                    if (item.Card != null && (item.Message == "CHASE" || item.Message == "GENERATED CAST"))
+                    {
+                        _generatedCastNormalExecutionDepth++;
+                        _pendingActionMotion = item;
+                        DisplayCardExecution(item.Card, counterUser);
+                        SetPhase(BattlePresentationPhase.CardExecution);
+                        UpdateDisplayedHud(item.SourceId);
+                        if (_executionOverlay != null) yield return AnimateExecutionEnter();
+                        yield return _stage.BeginExecution(item.SourceId, item.TargetId, item.Card.Rank,
+                            item.Card.Kind == CardKind.Ultimate, counterCategory, counterTargets,
+                            UsesAreaCamera(item.Card, counterTargets),
+                            item.Card.TargetScope == EffectTargetScope.Self, prepareBeforeAction: true);
+                        yield break;
+                    }
                     _counterCue?.RemoveFromHierarchy();
                     _counterCue = new VisualElement();
                     _counterCue.AddToClassList("counter-cue");
@@ -1094,14 +1128,22 @@ namespace FightingAllstar.Presentation.Combat
                     _stage.PlayCue(SfxCue.CounterActivate);
                     FloatText(item.SourceId, "COUNTER", "passive");
                     yield return new WaitForSecondsRealtime(.28f);
-                    var counterCategory = CardRules.GetEffectCategory(item.Card);
-                    var counterTargets = item.TargetIds != null && item.TargetIds.Count > 0
-                        ? item.TargetIds : new List<string> { item.TargetId };
                     yield return _stage.BeginCounter(item.SourceId, counterTargets, item.CounterIsTeamWide,
                         item.CounterAnimation, item.AttackRange, counterCategory, item.HitCount, _displayState.ActingSide);
                     _pendingCounterMotion = item;
                     yield break;
                 case BattleEventKind.CounterEnded:
+                    if (_generatedCastNormalExecutionDepth > 0)
+                    {
+                        _generatedCastNormalExecutionDepth--;
+                        _damageTotalActionOpen = false;
+                        _pendingActionMotion = null;
+                        yield return FinishActionVisual();
+                        if (_isExecutionOverlayVisible) yield return AnimateExecutionExit();
+                        if (!_hasQueuedCardExecution && _targetReticle != null) _targetReticle.SetVisible(false);
+                        yield return _stage.CompleteExecution(_hasQueuedCardExecution || _generatedCastNormalExecutionDepth > 0, _displayState.ActingSide);
+                        yield break;
+                    }
                     _damageTotalActionOpen = false;
                     _pendingCounterMotion = null;
                     yield return _stage.WaitForTargetReactions();
@@ -1829,6 +1871,7 @@ namespace FightingAllstar.Presentation.Combat
             _resolvingTeamStatuses = false;
             _beforeActionWindow = _hitWindow = false;
             _pendingActionMotion = _pendingCounterMotion = null;
+            _generatedCastNormalExecutionDepth = 0;
             _turnChangePresented = false;
             _effectsLayer?.Clear();
             if (_ccComparison != null)
@@ -1890,6 +1933,7 @@ namespace FightingAllstar.Presentation.Combat
             _turnChangePresented = false;
             _beforeActionWindow = _hitWindow = _resolvingTeamStatuses = false;
             _pendingActionMotion = _pendingCounterMotion = null;
+            _generatedCastNormalExecutionDepth = 0;
             _statusAnimationActors.Clear();
             if (_stage != null) { _stage.Restore(); _stage.ClearAuras(); }
             _effectsLayer?.Clear();

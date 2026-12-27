@@ -324,9 +324,8 @@
     padding: 16px;
     background-color: #1a1716;
 }
-.friendly-battle-lab .friendly-editing .friendly-inspector-pane { width: 73%; height: 96%; }
+.friendly-battle-lab .friendly-editing .friendly-inspector-pane { width: 98%; height: 96%; align-self: center; }
 .friendly-battle-lab .friendly-artifacts .friendly-inspector-pane { width: 66%; height: 96%; }
-.friendly-battle-lab .friendly-editing .friendly-fighter-art { left: -23%; right: 45%; top: 0; bottom: 0; }
 .friendly-battle-lab .friendly-scroll .unity-scroller--vertical { width: 12px; margin-left: 6px; }
 .friendly-battle-lab .friendly-scroll .unity-scroller__low-button,
 .friendly-battle-lab .friendly-scroll .unity-scroller__high-button { display: none; }

@@ -56,6 +56,9 @@ namespace FightingAllstar.Core.Combat
         public int StackCount = 1;
         public int RemainingDuration;
         public int ShieldRemaining;
+        public int CounterTriggersRemaining;
+        public int SurviveLethalChargesRemaining;
+        public string SurviveLethalRootActionId;
         public bool SkipNextDurationClock;
         public long AppliedOrder;
         // Duration refreshes must not change passive/taunt ordering, but are fresh clock applications.
@@ -67,7 +70,8 @@ namespace FightingAllstar.Core.Combat
             TransferLinks = TransferLinks?.ConvertAll(link => link.Clone()) ?? new List<StatusTransferLink>(),
             RootActionId = RootActionId, Recipe = Recipe?.Clone(), Snapshot = Snapshot?.Clone(), PotencyBp = PotencyBp,
             StackCount = StackCount, RemainingDuration = RemainingDuration,
-            ShieldRemaining = ShieldRemaining,
+            ShieldRemaining = ShieldRemaining, CounterTriggersRemaining = CounterTriggersRemaining,
+            SurviveLethalChargesRemaining = SurviveLethalChargesRemaining, SurviveLethalRootActionId = SurviveLethalRootActionId,
             SkipNextDurationClock = SkipNextDurationClock, AppliedOrder = AppliedOrder, LastAppliedOrder = LastAppliedOrder };
     }
 
@@ -343,6 +347,23 @@ namespace FightingAllstar.Core.Combat
             return expired;
         }
 
+        internal static int ComputeTickAmount(StatusInstance instance)
+        {
+            if (instance?.Recipe?.PeriodicDamage == null) return 0;
+            StandardDotRules.Normalize(instance.Recipe);
+            var periodic = instance.Recipe.PeriodicDamage;
+            var basis = periodic.Scaling switch
+            {
+                StatusSnapshotScaling.TriggeringHealthDamage => instance.Snapshot?.TriggeringHealthDamage ?? 0,
+                StatusSnapshotScaling.SourceAttack => instance.Snapshot?.SourceAttack ?? 0,
+                StatusSnapshotScaling.TargetMaxHealth => instance.Snapshot?.TargetMaxHealth ?? 0,
+                _ => periodic.FixedAmount > 0 ? periodic.FixedAmount : instance.Snapshot?.FixedAmount ?? 0
+            };
+            var amount = (int)BigInteger.Min(int.MaxValue, BigInteger.Divide(
+                new BigInteger(Math.Max(0, basis)) * Math.Max(0, periodic.CoefficientBp), 10000));
+            return (int)Math.Min(int.MaxValue, (long)amount * Math.Max(1, instance.StackCount));
+        }
+
         public List<StatusTick> CollectTicks(StatusTickTiming timing, long maximumAppliedOrder = long.MaxValue)
         {
             var ticks = new List<StatusTick>();
@@ -351,25 +372,17 @@ namespace FightingAllstar.Core.Combat
             {
                 if (instance?.Recipe == null) continue;
                 StandardDotRules.Normalize(instance.Recipe);
-                if ((instance.Recipe.Behavior & StatusBehavior.DamageOverTime) == 0) continue;
+                if ((instance.Recipe.Behavior & (StatusBehavior.DamageOverTime | StatusBehavior.Triggered)) == 0) continue;
                 var periodic = instance.Recipe.PeriodicDamage;
                 if (periodic == null || periodic.Timing != timing ||
                     (timing == StatusTickTiming.TargetTurnStart &&
                         Math.Max(instance.AppliedOrder, instance.LastAppliedOrder) > maximumAppliedOrder)) continue;
-                var basis = periodic.Scaling switch
-                {
-                    StatusSnapshotScaling.TriggeringHealthDamage => instance.Snapshot?.TriggeringHealthDamage ?? 0,
-                    StatusSnapshotScaling.SourceAttack => instance.Snapshot?.SourceAttack ?? 0,
-                    StatusSnapshotScaling.TargetMaxHealth => instance.Snapshot?.TargetMaxHealth ?? 0,
-                    _ => periodic.FixedAmount > 0 ? periodic.FixedAmount : instance.Snapshot?.FixedAmount ?? 0
-                };
-                var amount = (int)BigInteger.Min(int.MaxValue, BigInteger.Divide(
-                    new BigInteger(Math.Max(0, basis)) * Math.Max(0, periodic.CoefficientBp), 10000));
-                if (amount <= 0 && !periodic.ConsumeOnTrigger) continue;
+                var totalAmount = ComputeTickAmount(instance);
+                if (totalAmount <= 0 && !periodic.ConsumeOnTrigger && timing != StatusTickTiming.WhenTargetTakesDamage) continue;
                 ticks.Add(new StatusTick { StatusInstanceId = instance.InstanceId, RecipeId = instance.RecipeId,
                     SourceFighterId = instance.SourceFighterId, TargetFighterId = instance.TargetFighterId,
                     Family = periodic.Family, Element = periodic.Element, DotType = StandardDotRules.TypeFor(instance.Recipe),
-                    Amount = (int)Math.Min(int.MaxValue, (long)amount * Math.Max(1, instance.StackCount)),
+                    Amount = totalAmount,
                     ConsumeOnTrigger = periodic.ConsumeOnTrigger });
             }
             return ticks;
@@ -424,6 +437,8 @@ namespace FightingAllstar.Core.Combat
             PotencyBp = request.PotencyBp != 0 ? request.PotencyBp : request.Recipe.DefaultPotencyBp,
             StackCount = Math.Min(Math.Max(1, request.Recipe.MaxStacks), Math.Max(1, request.StackCount)),
             RemainingDuration = request.Recipe.DurationClock == StatusDurationClock.Permanent ? int.MaxValue : ResolveDuration(request),
+            CounterTriggersRemaining = Math.Max(0, request.Recipe.CounterMaxTriggers),
+            SurviveLethalChargesRemaining = Math.Max(0, request.Recipe.SurviveLethalCharges),
             SkipNextDurationClock = request.SkipNextDurationClock, AppliedOrder = request.AppliedOrder };
 
         private static int ResolveDuration(StatusApplyRequest request) => request.Duration > 0
@@ -518,13 +533,15 @@ namespace FightingAllstar.Core.Combat
         {
             if (recipe == null) return 0;
             long value = Math.Abs((long)recipe.RecoverDamageTakenBp) + Math.Abs((long)recipe.IgnoreCritResistanceBp) +
-                Math.Abs((long)recipe.IgnoreCritDefenseBp) + Math.Max(0, recipe.SurviveLethalCharges);
+                Math.Abs((long)recipe.IgnoreCritDefenseBp) + Math.Max(0, recipe.SurviveLethalCharges) +
+                Math.Abs((long)recipe.BreakDamageBonusBp);
             value += Math.Abs((long)recipe.EndTurnPowerGaugeLoss) + Math.Abs((long)recipe.PowerGaugeGainBp) +
-                Math.Abs((long)recipe.PhysicalDamageReceivedBp);
+                Math.Abs((long)recipe.PhysicalDamageReceivedBp) + Math.Abs((long)recipe.BaseDamageReductionBp);
             if (recipe.DebuffImmunity) value++;
             if (recipe.AdditionalDamageImmunity) value++;
             if (recipe.DamageImmunity) value++;
             if (recipe.EvadeAttacks) value++;
+            if (recipe.ForceTargetSource) value++;
             if (recipe.HasTaunt) value++;
             if (recipe.DisableMask != CardCategoryMask.None) value++;
             return value;
@@ -539,6 +556,9 @@ namespace FightingAllstar.Core.Combat
             current.Snapshot = incoming.Snapshot.Clone();
             current.PotencyBp = incoming.PotencyBp;
             current.StackCount = incoming.StackCount;
+            current.CounterTriggersRemaining = incoming.CounterTriggersRemaining;
+            current.SurviveLethalChargesRemaining = incoming.SurviveLethalChargesRemaining;
+            current.SurviveLethalRootActionId = null;
         }
 
         private static void RefreshDuration(StatusInstance current, StatusInstance incoming)
@@ -571,9 +591,17 @@ namespace FightingAllstar.Core.Combat
 
         private static readonly StatId[] StatIds = (StatId[])Enum.GetValues(typeof(StatId));
         public const string FreezeRecipeId = "status.debuff.freeze";
+        public const string PetrifyRecipeId = "status.debuff.petrify";
 
         public static bool IsFrozen(FighterState fighter) =>
             fighter?.Statuses?.Instances?.Exists(s => s?.RecipeId == FreezeRecipeId) == true;
+
+        public static bool IsPetrified(FighterState fighter) =>
+            fighter?.Statuses?.Instances?.Exists(s => s?.RecipeId == PetrifyRecipeId) == true;
+
+        public static bool BlocksNonGreyStatuses(FighterState fighter) =>
+            fighter?.Statuses?.Instances?.Exists(s => s != null &&
+                (s.RecipeId == FreezeRecipeId || s.RecipeId == PetrifyRecipeId || s.Recipe?.BlocksNonGreyStatusesWhileActive == true)) == true;
 
         public static bool IsFreezeRecoveryActive(FighterState fighter) =>
             fighter != null && fighter.OwnerTurnsCompleted < fighter.FreezeRecoveryUntilOwnerTurn;
@@ -595,8 +623,24 @@ namespace FightingAllstar.Core.Combat
         }
 
         // Called only for an attack contact, never for periodic damage. The caller publishes its hit snapshot.
-        public static bool BreakFreezeOnAttack(FighterState fighter) =>
-            fighter?.Statuses?.Instances?.RemoveAll(s => s?.RecipeId == FreezeRecipeId) > 0;
+        public static int GetFreezeBreakBonusBp(FighterState fighter)
+        {
+            var instances = fighter?.Statuses?.Instances;
+            if (instances == null) return 0;
+            var bonus = 0;
+            foreach (var status in instances)
+                if (status?.RecipeId == FreezeRecipeId && status.Recipe != null)
+                    bonus = Math.Max(bonus, Math.Max(0, status.Recipe.BreakDamageBonusBp));
+            return bonus;
+        }
+
+        public static bool BreakFreezeOnAttack(FighterState fighter) => BreakFreezeOnAttack(fighter, out _);
+
+        public static bool BreakFreezeOnAttack(FighterState fighter, out int breakDamageBonusBp)
+        {
+            breakDamageBonusBp = GetFreezeBreakBonusBp(fighter);
+            return fighter?.Statuses?.Instances?.RemoveAll(s => s?.RecipeId == FreezeRecipeId) > 0;
+        }
 
         public static StatusApplyResult Apply(FighterState target, string sourceFighterId, TeamSide sourceSide,
             StatusRecipeDefinition recipe, string instanceId, string rootActionId, long appliedOrder,
@@ -612,8 +656,8 @@ namespace FightingAllstar.Core.Combat
                 target.Statuses.Instances.Exists(s => s?.Recipe != null &&
                     (s.Recipe.CardDisableImmunityMask & recipe.DisableMask) != 0))
                 return new StatusApplyResult { Outcome = StatusApplyOutcome.Rejected, Reason = "Card-disable immunity." };
-            if (recipe != null && recipe.Color != StatusColor.Grey && IsFrozen(target))
-                return new StatusApplyResult { Outcome = StatusApplyOutcome.Rejected, Reason = "Frozen: non-grey statuses are blocked." };
+            if (recipe != null && recipe.Color != StatusColor.Grey && BlocksNonGreyStatuses(target))
+                return new StatusApplyResult { Outcome = StatusApplyOutcome.Rejected, Reason = "Frozen/Petrified: non-grey statuses are blocked." };
             if (recipe?.Id == FreezeRecipeId && IsFreezeRecoveryActive(target))
                 return new StatusApplyResult { Outcome = StatusApplyOutcome.Rejected, Reason = "Freeze recovery." };
             if (recipe != null && recipe.Polarity == StatusPolarity.Debuff && !recipe.BypassDebuffImmunity &&
@@ -629,6 +673,10 @@ namespace FightingAllstar.Core.Combat
                 target.Shield = Math.Max(0, target.Shield - target.Statuses.PurgeForFreeze(result.Instance));
                 // Preserve the existing two target-turn recovery clock, including a skipped applying turn.
                 target.FreezeRecoveryUntilOwnerTurn = target.OwnerTurnsCompleted + 2 + (skipNextDurationClock ? 1 : 0);
+            }
+            else if (result.Accepted && (recipe.Id == PetrifyRecipeId || recipe.PurgeNonGreyStatusesOnApply))
+            {
+                target.Shield = Math.Max(0, target.Shield - target.Statuses.PurgeForFreeze(result.Instance));
             }
             else if (result.Accepted && IsStunOrParalyze(recipe))
             {
@@ -651,6 +699,8 @@ namespace FightingAllstar.Core.Combat
                         ParentInstanceId = result.Instance.InstanceId, RecipeId = child.Id, Recipe = child,
                         SourceFighterId = sourceFighterId, SourceSide = sourceSide, TargetFighterId = target.Id,
                         RootActionId = rootActionId, RemainingDuration = int.MaxValue,
+                        CounterTriggersRemaining = Math.Max(0, child.CounterMaxTriggers),
+                        SurviveLethalChargesRemaining = Math.Max(0, child.SurviveLethalCharges),
                         DamageTaken = previousChildren.Find(s => s.RecipeId == child.Id)?.DamageTaken ?? 0,
                         Snapshot = snapshot?.Clone() ?? new StatusSnapshot(), AppliedOrder = appliedOrder });
                 }
@@ -704,6 +754,26 @@ namespace FightingAllstar.Core.Combat
             if (fighter == null) return;
             fighter.OwnerTurnsCompleted++;
             fighter.Statuses?.Advance(StatusDurationClock.TargetTurnEnd);
+        }
+
+        public static bool IsPowerGaugeGainBlocked(FighterState fighter)
+        {
+            var statuses = fighter?.Statuses?.Instances;
+            if (statuses == null) return false;
+            foreach (var status in statuses)
+                if (status?.Recipe != null && (status.Recipe.DisableMask & CardCategoryMask.GainPowerGauge) != 0)
+                    return true;
+            return false;
+        }
+
+        public static bool IsCounterOrFollowUpBlocked(FighterState fighter)
+        {
+            var statuses = fighter?.Statuses?.Instances;
+            if (statuses == null) return false;
+            foreach (var status in statuses)
+                if (status?.Recipe != null && (status.Recipe.DisableMask & CardCategoryMask.CounterAndFollowUp) != 0)
+                    return true;
+            return false;
         }
 
         public static bool IsCardUseBlocked(FighterState fighter, CardCategory category, int rank, bool isUltimate,
@@ -863,6 +933,9 @@ namespace FightingAllstar.Core.Combat
                         if (modifier == null || !AffectsStat(modifier, stat)) continue;
                         var stacks = status.Recipe.Stacking == StatusStackingPolicy.AddStacks ? Math.Max(1, status.StackCount) : 1;
                         var modifierAmount = ResolveModifierAmount(modifier, status);
+                        if (modifier.ScaleByTargetDebuffCount)
+                            modifierAmount = (int)BigInteger.Max(int.MinValue, BigInteger.Min(int.MaxValue,
+                                new BigInteger(modifierAmount) * Count(fighter, StatusPolarity.Debuff)));
                         if (modifier.MissingHealthStepBp > 0)
                         {
                             if (!includeMissingHealthScaling) continue;
@@ -962,6 +1035,9 @@ namespace FightingAllstar.Core.Combat
             if (defender?.Statuses?.Instances != null) foreach (var status in defender.Statuses.Instances)
             {
                 policy.PhysicalReceivedIncreaseBp += status?.Recipe?.PhysicalDamageReceivedBp ?? 0;
+                if (!(ignoreOnDamageTaken && status?.Recipe?.BreakRule == StatusBreakRule.OnDamageTaken) &&
+                    status?.Recipe?.BaseDamageReductionBp > 0)
+                    policy.BaseDamageReductionBp = Math.Min(10000, policy.BaseDamageReductionBp + status.Recipe.BaseDamageReductionBp);
             }
             if (defender?.ElementStatuses?.ReactionStatuses != null)
                 foreach (var status in defender.ElementStatuses.ReactionStatuses)
@@ -1007,6 +1083,7 @@ namespace FightingAllstar.Core.Combat
                     }
                 }
             if (fighter?.Statuses?.Instances == null) return;
+            var debuffPotencyBonusBp = GetDamageTakenDebuffPotencyBonusBp(fighter);
             foreach (var status in fighter.Statuses.Instances)
             {
                 var modifiers = status?.Recipe?.Modifiers;
@@ -1016,9 +1093,11 @@ namespace FightingAllstar.Core.Combat
                 {
                     if (modifier == null || modifier.ResolvedFamily != family) continue;
                     if (modifier.ResolvedTarget != ModifierTarget.DamageTaken && modifier.ResolvedTarget != ModifierTarget.NormalDamageReduction) continue;
-                    var amount = ResolveModifierAmount(modifier, status) * stacks;
+                    var amount = ResolveDamageModifierAmount(fighter, modifier, status) * stacks;
                     if (modifier.ResolvedTarget == ModifierTarget.DamageTaken)
                     {
+                        if (amount > 0 && status.Recipe.Polarity == StatusPolarity.Debuff && debuffPotencyBonusBp > 0)
+                            amount = (int)Math.Min(int.MaxValue, (long)amount * (10000L + debuffPotencyBonusBp) / 10000L);
                         if (amount >= 0) policy.FamilyReceivedIncreaseBp += amount;
                         else policy.FamilyReceivedDecreaseBp += -amount;
                     }
@@ -1029,6 +1108,26 @@ namespace FightingAllstar.Core.Combat
                     }
                 }
             }
+        }
+
+        public static int GetDamageTakenDebuffPotencyBonusBp(FighterState fighter)
+        {
+            if (fighter == null) return 0;
+            long total = 0;
+            if (fighter.PassiveContributions != null)
+                foreach (var contribution in fighter.PassiveContributions)
+                    if (contribution?.Modifier?.ResolvedTarget == ModifierTarget.DamageTakenDebuffPotency)
+                        total += contribution.Modifier.Amount;
+            if (fighter.Statuses?.Instances != null)
+                foreach (var status in fighter.Statuses.Instances)
+                {
+                    if (status?.Recipe?.Modifiers == null) continue;
+                    var stacks = status.Recipe.Stacking == StatusStackingPolicy.AddStacks ? Math.Max(1, status.StackCount) : 1;
+                    foreach (var modifier in status.Recipe.Modifiers)
+                        if (modifier?.ResolvedTarget == ModifierTarget.DamageTakenDebuffPotency)
+                            total += (long)ResolveModifierAmount(modifier, status) * stacks;
+                }
+            return (int)Math.Max(0L, Math.Min(int.MaxValue, total));
         }
 
         private static void Accumulate(FighterState fighter, DamageFamily family, bool dealt,
@@ -1085,6 +1184,7 @@ namespace FightingAllstar.Core.Combat
                 }
             var statuses = fighter?.Statuses?.Instances;
             if (statuses == null) return;
+            var debuffPotencyBonusBp = !dealt ? GetDamageTakenDebuffPotencyBonusBp(fighter) : 0;
             foreach (var status in statuses)
             {
                 if (ignoreOnDamageTaken && status?.Recipe?.BreakRule == StatusBreakRule.OnDamageTaken) continue;
@@ -1094,7 +1194,7 @@ namespace FightingAllstar.Core.Combat
                 foreach (var modifier in modifiers)
                 {
                     if (modifier == null) continue;
-                    var amount = ResolveModifierAmount(modifier, status) * stacks;
+                    var amount = ResolveDamageModifierAmount(fighter, modifier, status) * stacks;
                     switch (modifier.ResolvedTarget)
                     {
                         case ModifierTarget.DamageDealt when dealt && MatchesNormalTierFamily(modifier.ResolvedFamily, family, false):
@@ -1112,6 +1212,8 @@ namespace FightingAllstar.Core.Combat
                             dotType != DotType.None && modifier.ResolvedDotType == dotType:
                             if (amount >= 0) policy.FamilyDealtIncreaseBp += amount; else policy.FamilyDealtDecreaseBp += -amount; break;
                         case ModifierTarget.DamageTaken when !dealt && MatchesNormalTierFamily(modifier.ResolvedFamily, family, true):
+                            if (amount > 0 && status.Recipe.Polarity == StatusPolarity.Debuff && debuffPotencyBonusBp > 0)
+                                amount = (int)Math.Min(int.MaxValue, (long)amount * (10000L + debuffPotencyBonusBp) / 10000L);
                             if (isNormalBranch || family == DamageFamily.Spread)
                             { if (amount >= 0) policy.IncomingIncreaseBp += amount; else policy.IncomingDecreaseBp += -amount; }
                             else if (amount >= 0) policy.FamilyReceivedIncreaseBp += amount; else policy.FamilyReceivedDecreaseBp += -amount;
@@ -1160,6 +1262,22 @@ namespace FightingAllstar.Core.Combat
                         total += new BigInteger(ResolveModifierAmount(modifier, status)) * stacks;
             }
             return (int)BigInteger.Max(-int.MaxValue, BigInteger.Min(int.MaxValue, total));
+        }
+
+        private static int ResolveDamageModifierAmount(FighterState fighter, StatModifierDefinition modifier, StatusInstance status)
+        {
+            var amount = ResolveModifierAmount(modifier, status);
+            if (modifier.ScaleByTargetDebuffCount && fighter != null)
+                amount = (int)BigInteger.Max(int.MinValue, BigInteger.Min(int.MaxValue,
+                    new BigInteger(amount) * Count(fighter, StatusPolarity.Debuff)));
+            if (modifier.MissingHealthStepBp > 0 && fighter != null)
+            {
+                var maximum = Math.Max(1, GetEffectiveStats(fighter, false).MaxHealth);
+                var missing = Math.Max(0L, (long)maximum - Math.Max(0, fighter.Health));
+                amount = (int)BigInteger.Max(int.MinValue, BigInteger.Min(int.MaxValue,
+                    new BigInteger(amount) * missing * 10000 / ((long)maximum * modifier.MissingHealthStepBp)));
+            }
+            return amount;
         }
 
         internal static int ResolveModifierAmount(StatModifierDefinition modifier, StatusInstance status)

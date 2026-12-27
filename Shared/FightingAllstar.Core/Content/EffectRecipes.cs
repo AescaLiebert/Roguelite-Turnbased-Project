@@ -75,12 +75,14 @@ namespace FightingAllstar.Core.Content
         GainAdditionalDamageImmunity = 1 << 12,
         GainFatalDamageProtection = 1 << 13,
         CardEffectsExceptStanceAndRecovery = 1 << 14,
+        CounterAndFollowUp = 1 << 15,
         AllCards = Attack | Debuff | Buff | Recovery | Stance | Ultimate
     }
 
     public enum CardCategory { Attack, Debuff, Buff, Recovery, Stance, AttackDebuff, Ultimate }
     public enum EffectTargetScope { Self, SelectedEnemy, SelectedAlly, AllEnemies, AllAllies, TriggerActor, TriggerTarget, StatusOwner, OperationTarget }
-    public enum CardEffectOperationKind { Damage, ApplyStatus, RemoveStatus, Cleanse, Heal, ChangePowerGauge, RemoveCard, ModifyCardRank, TransferStats, Summon, ReduceCurrentDamage, ApplyField }
+    public enum CardEffectOperationKind { Damage, ApplyStatus, RemoveStatus, Cleanse, Heal, ChangePowerGauge, RemoveCard, ModifyCardRank, TransferStats, Summon, ReduceCurrentDamage, ApplyField, ApplyElementalAura, CastAbility }
+    public enum CastAbilityMode { OwnSkill, OwnUltimate, TargetAllyRandomAbility }
     public enum CardEffectWindow { BeforeAction, Damaging, Damage, AfterDamage, AfterAction }
     public enum EffectConditionKind
     {
@@ -112,7 +114,9 @@ namespace FightingAllstar.Core.Content
         OwnerCardsPlayedThisTurnAtLeast, OwnerCardsPlayedPreviousTurnAtLeast, OwnerLevelAtLeast,
         OwnerTierAtLeast, CardRankAtLeast, RemovedStatusFromEffectOwner,
         ActionHitAttributeAdvantage,
-        TargetFamilyIs, TargetHasShield, TargetHasElementalAura, ActorAttackedTargetEarlierThisTurn, TeamHasField
+        TargetFamilyIs, TargetHasShield, TargetHasElementalAura, ActorAttackedTargetEarlierThisTurn, TeamHasField,
+        OwnerHasHighestCombatClass, TeamElementalAuraCountAtLeast, AllAlliesMatchFilter,
+        TeamCombatClassHigherThanEnemy, TeamCombatClassLowerThanEnemy, AllEnemiesHaveElementalAura, TargetHasDamageTakenDebuff
     }
     public enum ConditionLogic { Leaf, All, Any, Not }
     public enum ConditionSubject { OperationTarget, Owner, Actor, EventTarget }
@@ -191,6 +195,7 @@ namespace FightingAllstar.Core.Content
         public int RecoverDamageTakenBp;
         public List<StatModifierDefinition> Modifiers = new List<StatModifierDefinition>();
         public bool CounterEnabled;
+        public int CounterMaxTriggers;
         public bool CounterTriggersOnAllyAttacked;
         public int AllyDamageRedirectReductionBp;
         public int OwnerRedirectedDamageBp;
@@ -217,7 +222,7 @@ namespace FightingAllstar.Core.Content
             AdditionalDamageImmunity = AdditionalDamageImmunity, EvadeAttacks = EvadeAttacks,
             RecoverDamageTakenBp = RecoverDamageTakenBp,
             Modifiers = Modifiers?.ConvertAll(m => m?.Clone()) ?? new List<StatModifierDefinition>(),
-            CounterEnabled = CounterEnabled, CounterTriggersOnAllyAttacked = CounterTriggersOnAllyAttacked,
+            CounterEnabled = CounterEnabled, CounterMaxTriggers = CounterMaxTriggers, CounterTriggersOnAllyAttacked = CounterTriggersOnAllyAttacked,
             AllyDamageRedirectReductionBp = AllyDamageRedirectReductionBp, OwnerRedirectedDamageBp = OwnerRedirectedDamageBp,
             CounterCategory = CounterCategory, CounterTarget = CounterTarget,
             CounterConditions = CounterConditions?.ConvertAll(c => c?.Clone()) ?? new List<EffectConditionDefinition>(),
@@ -234,6 +239,7 @@ namespace FightingAllstar.Core.Content
         public EffectTargetScope Target = EffectTargetScope.SelectedEnemy;
         public DamageFamily Family;
         public DotType DotType;
+        public ElementId DamageElement;
         public StatScaling Scaling = StatScaling.Attack;
         public int CoefficientBp = 10000;
         public int Magnitude;
@@ -252,7 +258,7 @@ namespace FightingAllstar.Core.Content
           public EffectDefinition ToEffect() => new EffectDefinition {
               Spread = Spread?.Clone(),
               Attack = Attack?.Clone() ?? new DamageAttackDefinition(),
-            Kind = Kind, Target = Target, Family = Family, DotType = DotType, Scaling = Scaling,
+            Kind = Kind, Target = Target, Family = Family, DotType = DotType, DamageElement = DamageElement, Scaling = Scaling,
             CoefficientBp = CoefficientBp, Magnitude = Magnitude, KeywordId = KeywordId,
             HealValue = new EffectValueDefinition { Source = HealSource, FixedAmount = HealAmount, CoefficientBp = HealCoefficientBp },
             StatusRecipe = string.IsNullOrWhiteSpace(StatusRecipeId) ? null :
@@ -324,6 +330,8 @@ namespace FightingAllstar.Core.Content
         public BarrierSourceStat BarrierSourceStat;
         public BarrierDurationPolicy BarrierDurationPolicy;
         public BarrierAmountPolicy BarrierAmountPolicy;
+        /// <summary>Reduces un-bonused base hit damage in basis points (10000 = 100%), leaving keyword/crit/bonus/additional damage.</summary>
+        public int BaseDamageReductionBp;
         public bool BypassDebuffImmunity;
         public StatusBreakRule BreakRule;
         public CardCategoryMask DisableMask;
@@ -339,10 +347,20 @@ namespace FightingAllstar.Core.Content
         public bool Taunt;
         public bool HasTaunt => (Behavior & StatusBehavior.Taunt) != 0 || Taunt;
         public bool EvadeAttacks;
+        /// <summary>When true, forces the affected fighter's enemy-targeting attacks onto this status's source.</summary>
+        public bool ForceTargetSource;
+        /// <summary>Bonus final damage taken (in basis points) applied to the attack that breaks Freeze.</summary>
+        public int BreakDamageBonusBp;
+        /// <summary>When true, applying this status purges existing non-grey buffs, debuffs, stances and barriers (like Freeze/Petrify).</summary>
+        public bool PurgeNonGreyStatusesOnApply;
+        /// <summary>When true, prevents new non-grey statuses from being applied while active (like Freeze/Petrify).</summary>
+        public bool BlocksNonGreyStatusesWhileActive;
         // Child recipes live only while the containing stance instance exists.
         public List<StanceChildDefinition> StanceChildren = new List<StanceChildDefinition>();
         public int RecoverDamageTakenBp;
         public bool CounterEnabled;
+        /// <summary>Zero is unlimited; positive values consume and remove the stance after that many counters.</summary>
+        public int CounterMaxTriggers;
         public bool CounterTriggersOnAllyAttacked;
         public int AllyDamageRedirectReductionBp;
         public int OwnerRedirectedDamageBp;
@@ -554,7 +572,16 @@ namespace FightingAllstar.Core.Content
         public string RemoveTag;
         public bool RemoveAll = true;
         public int Magnitude;
+        public bool DrainGaugePerCardRemoved;
+        public int ProcChanceBp = 10000;
         public int StatusDurationOverride;
+        public ElementId Element;
+        public CastAbilityMode CastMode;
+        public int CastSkillSlot = 1;
+        public int CastCardRank = 1;
+        public bool CastConsumePowerGauge;
+        public bool CastDisallowNested;
+        public string ResultBinding;
         public EffectValueDefinition Value;
 
         public CardEffectOperationDefinition Clone()
@@ -643,6 +670,8 @@ namespace FightingAllstar.Core.Content
                     if (!Enum.IsDefined(typeof(ElementId), status.DamageInfusionElement)) errors.Add(status.Id + ": invalid damage infusion element.");
                     if (status.BarrierCoefficientBp < 0 || status.BarrierMaxHealthCapBp < 0 ||
                         !Enum.IsDefined(typeof(BarrierSourceStat), status.BarrierSourceStat)) errors.Add(status.Id + ": invalid barrier formula.");
+                    if (status.BaseDamageReductionBp < 0 || status.BaseDamageReductionBp > 10000)
+                        errors.Add(status.Id + ": base damage reduction must be between 0 and 10000 basis points.");
                     foreach (var child in status.StanceChildren ?? new List<StanceChildDefinition>())
                         if (child == null || !Enum.IsDefined(typeof(EffectTargetScope), child.Target) || child.BarrierCoefficientBp < 0 ||
                             child.BarrierMaxHealthCapBp < 0 || !Enum.IsDefined(typeof(BarrierSourceStat), child.BarrierSourceStat))
@@ -654,7 +683,10 @@ namespace FightingAllstar.Core.Content
                             !Enum.IsDefined(typeof(StatId), modifier.AdditiveSourceStat))
                             errors.Add(status.Id + ": invalid source-stat modifier formula.");
                         if (modifier != null && (modifier.MissingHealthStepBp < 0 || modifier.MissingHealthStepBp > 10000 ||
-                            modifier.MissingHealthStepBp > 0 && (modifier.ResolvedTarget != ModifierTarget.Stat || modifier.ResolvedStat == StatId.MaxHealth)))
+                            modifier.MissingHealthStepBp > 0 &&
+                                !(modifier.ResolvedTarget == ModifierTarget.Stat && modifier.ResolvedStat != StatId.MaxHealth ||
+                                  modifier.ResolvedTarget == ModifierTarget.DamageTaken ||
+                                  modifier.ResolvedTarget == ModifierTarget.NormalDamageReduction)))
                             errors.Add(status.Id + ": invalid missing-HP stat modifier formula.");
                         if (modifier?.ResolvedTarget == ModifierTarget.DotTypeDamageDealt &&
                             (modifier.ResolvedDotType == DotType.None || !Enum.IsDefined(typeof(DotType), modifier.ResolvedDotType) ||

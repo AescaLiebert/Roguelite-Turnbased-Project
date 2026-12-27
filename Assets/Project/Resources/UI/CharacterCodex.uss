@@ -7,7 +7,7 @@
     top: 84px;
     bottom: 0;
     background-color: rgb(8, 16, 29);
-    -unity-font-definition: url("../../Art/UI/MainMenu/BarlowCondensed-SemiBoldItalic.ttf");
+    -unity-font-definition: url("Fonts/Kanit-SemiBold.ttf");
 }
 
 .codex-page {
@@ -180,7 +180,7 @@
     -unity-text-align: middle-left;
     font-size: 21px;
     color: rgb(255, 226, 160);
-    -unity-font-definition: url("../../Art/UI/MainMenu/BarlowCondensed-ExtraBoldItalic.ttf");
+    -unity-font-definition: url("Fonts/Kanit-BoldItalic.ttf");
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -192,7 +192,7 @@
     font-size: 20px;
     color: rgb(219, 234, 248);
     -unity-text-align: middle-right;
-    -unity-font-definition: url("../../Art/UI/MainMenu/BarlowCondensed-ExtraBoldItalic.ttf");
+    -unity-font-definition: url("Fonts/Kanit-BoldItalic.ttf");
     margin: 0;
     padding: 0;
 }
@@ -266,7 +266,7 @@
     font-size: 24px;
     letter-spacing: 1px;
     color: rgb(252, 233, 184);
-    -unity-font-definition: url("../../Art/UI/MainMenu/BarlowCondensed-ExtraBoldItalic.ttf");
+    -unity-font-definition: url("Fonts/Kanit-BoldItalic.ttf");
 }
 
 .codex-rarity-section.rarity-sr .codex-rarity-title {
@@ -280,7 +280,7 @@
 .codex-rarity-count {
     font-size: 22px;
     color: rgb(235, 243, 252);
-    -unity-font-definition: url("../../Art/UI/MainMenu/BarlowCondensed-ExtraBoldItalic.ttf");
+    -unity-font-definition: url("Fonts/Kanit-BoldItalic.ttf");
 }
 
 .codex-rarity-grid {

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace FightingAllstar.Core.Content
 {
-    public enum CardTargetingRuleKind { IgnoreTaunt }
+    public enum CardTargetingRuleKind { IgnoreTaunt, AutoTargetLowestHealthEnemy }
 
     /// <summary>Ability-owned selection policy, evaluated before choosing a target and again at execution.</summary>
     [Serializable]
@@ -24,6 +24,10 @@ namespace FightingAllstar.Core.Content
             kind == PassiveCommandKind.GuaranteeCurrentCritical ||
             kind == PassiveCommandKind.IncreaseCurrentDamageDealtPercent ||
             kind == PassiveCommandKind.IgnoreCurrentTargetCritDefensePercent ||
-            kind == PassiveCommandKind.IncreaseCurrentDamageDealtByBaseStatPercent;
+            kind == PassiveCommandKind.IncreaseCurrentDamageDealtByBaseStatPercent ||
+            kind == PassiveCommandKind.IncreaseCurrentDamageDealtByEffectiveStatPercent ||
+            kind == PassiveCommandKind.PreventCurrentBlock ||
+            kind == PassiveCommandKind.IncreaseCurrentDefenderBasicStatsPercent ||
+            kind == PassiveCommandKind.ApplyCurrentDamageProfile;
     }
 }

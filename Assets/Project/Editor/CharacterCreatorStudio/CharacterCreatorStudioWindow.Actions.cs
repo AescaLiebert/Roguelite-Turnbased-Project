@@ -120,7 +120,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             var calculation = calculationOverride ?? (trigger == PassiveEventKind.BeforeDamage);
             bool Local(PassiveCommandKind k) => k == PassiveCommandKind.GuaranteeCurrentCritical || k == PassiveCommandKind.IncreaseCurrentAttackPercent || k == PassiveCommandKind.IncreaseCurrentCritChancePercent ||
                 k == PassiveCommandKind.IncreaseCurrentDamageDealtPercent || k == PassiveCommandKind.IgnoreCurrentTargetCritDefensePercent ||
-                k == PassiveCommandKind.IncreaseCurrentDamageDealtByBaseStatPercent;
+                k == PassiveCommandKind.IncreaseCurrentDamageDealtByBaseStatPercent || k == PassiveCommandKind.IncreaseCurrentDamageDealtByEffectiveStatPercent;
             var kinds = Enum.GetValues(typeof(PassiveCommandKind)).Cast<PassiveCommandKind>()
                 .Where(k => (incoming ? k == PassiveCommandKind.ExecuteEffect : Local(k) == calculation) || k == command.Kind).ToArray();
             if (incoming) Body(parent, "Block and critical results are known. Reduce only this incoming hit before shields and HP loss; no status is applied.", "studio-subtle");
@@ -157,11 +157,21 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                     if (sharedResource == null) IntControl(parent, "Resource cap", command.CounterCap, v => command.CounterCap = v);
                     else Body(parent, "Shared maximum: " + sharedResource.Cap + " · edit in Resources & statuses", "studio-subtle");
                 }
-                if (Local(command.Kind) && command.Kind != PassiveCommandKind.IncreaseCurrentDamageDealtByBaseStatPercent)
+                var statScaled = command.Kind == PassiveCommandKind.IncreaseCurrentDamageDealtByBaseStatPercent ||
+                    command.Kind == PassiveCommandKind.IncreaseCurrentDamageDealtByEffectiveStatPercent;
+                if (Local(command.Kind) && !statScaled)
                     BasisPointPercentControl(parent, "Bonus (%)", command.Amount, v => command.Amount = v);
-                else IntControl(parent, "Amount", command.Amount, v => command.Amount = v);
-                if (command.Kind == PassiveCommandKind.IncreaseCurrentDamageDealtByBaseStatPercent)
-                    EnumControl(parent, "Source base stat", command.ScalingStat, v => command.ScalingStat = (StatId)v);
+                else if (!statScaled) IntControl(parent, "Amount", command.Amount, v => command.Amount = v);
+                if (statScaled)
+                {
+                    EnumControl(parent, command.Kind == PassiveCommandKind.IncreaseCurrentDamageDealtByEffectiveStatPercent ? "Source effective stat" : "Source base stat", command.ScalingStat, v => command.ScalingStat = (StatId)v);
+                    BasisPointPercentControl(parent, "Stat scale (%)", command.ScalingCoefficientBp, v => command.ScalingCoefficientBp = v);
+                }
+                if (command.Kind == PassiveCommandKind.IncreaseCurrentDamageDealtPercent &&
+                    (command.ValueSource == PassiveValueSource.OwnerCounter || command.ValueSource == PassiveValueSource.OwnerStatusStacks))
+                    TextControl(parent, command.ValueSource == PassiveValueSource.OwnerCounter ? "Owner counter key" : "Owner status recipe ID",
+                        string.IsNullOrEmpty(command.ValueBinding) ? command.CounterKey : command.ValueBinding,
+                        v => { command.ValueBinding = v; command.CounterKey = v; });
                 if (!native) ParameterBinding(parent, "Amount source", node.AmountParameterId, StudioParameterUnit.Integer, v => node.AmountParameterId = v);
             }
             if (native || incoming) return;
@@ -208,6 +218,17 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             EnumControl(parent, "Operation target", op.Target, v => op.Target = (EffectTargetScope)v);
             ToggleControl(parent, "Use target query", op.TargetQuery != null, v => op.TargetQuery = v ? NewQuery(op.Target) : null, true);
             if (op.TargetQuery != null) DrawQuery(parent, op.TargetQuery);
+            if (op.Kind == CardEffectOperationKind.ApplyElementalAura)
+                EnumControl(parent, "Aura element", op.Element, v => op.Element = (ElementId)v);
+            if (op.Kind == CardEffectOperationKind.CastAbility)
+            {
+                EnumControl(parent, "Cast mode", op.CastMode, v => op.CastMode = (CastAbilityMode)v, true);
+                if (op.CastMode == CastAbilityMode.OwnSkill)
+                    IntControl(parent, "Skill slot (1 or 2)", op.CastSkillSlot, v => op.CastSkillSlot = Math.Max(1, Math.Min(2, v)));
+                if (op.CastMode != CastAbilityMode.OwnUltimate)
+                    IntControl(parent, "Card rank (1–3)", op.CastCardRank, v => op.CastCardRank = Math.Max(1, Math.Min(3, v)));
+                ToggleControl(parent, "Consume Power Gauge", op.CastConsumePowerGauge, v => op.CastConsumePowerGauge = v);
+            }
             if (op.Kind == CardEffectOperationKind.Damage)
             {
                 var damageBased = node.Command.ValueSource == PassiveValueSource.EventDamage &&
@@ -380,6 +401,9 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
 
         private void DrawDamageProfile(VisualElement parent, DamageProfileDefinition p)
         {
+            ToggleControl(parent, "Guaranteed critical", p.GuaranteedCritical, v => p.GuaranteedCritical = v);
+            ToggleControl(parent, "Cannot crit", p.CannotCrit, v => p.CannotCrit = v);
+            ToggleControl(parent, "Cannot block", p.CannotBlock, v => p.CannotBlock = v);
             ToggleControl(parent, "Explicit true damage", p.ExplicitTrueDamage, v => p.ExplicitTrueDamage = v);
             IntControl(parent, "True damage bonus (bp)", p.TrueDamageBonusBp, v => p.TrueDamageBonusBp = v);
             ToggleControl(parent, "Bypass defense", p.BypassDefense, v => p.BypassDefense = v);

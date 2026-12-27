@@ -75,7 +75,7 @@ namespace FightingAllstar.Core.Combat.AI
                     EffectiveStats = stats,
                     HealthRatio = hpRatio,
                     PowerGauge = fighter.PowerGauge,
-                    UltimateReady = fighter.PowerGauge >= CardRules.UltimateGaugeCost,
+                    UltimateReady = fighter.PowerGauge >= PowerGaugeRules.GetUltimateCost(fighter),
                     Role = role
                 };
 
@@ -106,7 +106,7 @@ namespace FightingAllstar.Core.Combat.AI
                     disabled = hasEffect && StatusSystem.IsCardUseBlocked(owner, CardRules.GetEffectCategory(card), card.Rank,
                         card.Kind == CardKind.Ultimate, effect.Sequence != null && effect.Sequence.Count > 0);
                 }
-                if (card.Kind == CardKind.Ultimate && (owner == null || owner.PowerGauge < CardRules.UltimateGaugeCost) && !disabled)
+                if (card.Kind == CardKind.Ultimate && (owner == null || owner.PowerGauge < PowerGaugeRules.GetUltimateCost(owner)) && !disabled)
                     playable = false;
                 var option = new CardOption
                 {
@@ -222,7 +222,7 @@ namespace FightingAllstar.Core.Combat.AI
                     EffectiveStats = stats,
                     HealthRatio = hpRatio,
                     PowerGauge = fighter.PowerGauge,
-                    UltimateReady = fighter.PowerGauge >= CardRules.UltimateGaugeCost,
+                    UltimateReady = fighter.PowerGauge >= PowerGaugeRules.GetUltimateCost(fighter),
                     EstimatedDps = threatScore,
                     HasStance = hasStance,
                     HasTaunt = hasTaunt,

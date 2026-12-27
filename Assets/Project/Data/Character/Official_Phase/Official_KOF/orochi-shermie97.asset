@@ -1,0 +1,81 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee29a43cb258c704eb29ebc05fba9245, type: 3}
+  m_Name: orochi-shermie97
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterObject
+  definitionId: fighter.official.orochi-shermie97
+  runtimeReady: 1
+  familyId: family.orochi-shermie
+  seriesId: series.kof97
+  role: 
+  mainPhase: 3
+  subPhase: 3
+  traitIds:
+  - trait.women
+  - trait.kof
+  - trait.orochi-blood
+  - trait.csy-band
+  - trait.rival-team
+  passiveSourceDescription: "\u0e17\u0e38\u0e01\u0e46\u0e2a\u0e16\u0e32\u0e19\u0e30\u0e44\u0e1f\u0e0a\u0e4a\u0e2d\u0e15\u0e43\u0e19\u0e2a\u0e19\u0e32\u0e21 \u0e08\u0e30\u0e25\u0e14\u0e1e\u0e25\u0e31\u0e07\u0e42\u0e08\u0e21\u0e15\u0e35\u0e19\u0e31\u0e01\u0e2a\u0e39\u0e49\u0e40\u0e1e\u0e28\u0e0a\u0e32\u0e22\u0e1d\u0e31\u0e48\u0e07\u0e15\u0e23\u0e07\u0e02\u0e49\u0e32\u0e21\u0e25\u0e07 10% (\u0e2a\u0e39\u0e07\u0e2a\u0e38\u0e14 40%) [\u0e40\u0e09\u0e1e\u0e32\u0e30 PVP]"
+  passiveSourceType: 3
+  passiveRestriction: 6
+  passiveDefinition: {fileID: 11400000, guid: 28003049425de323086e76a6e8518db8, type: 2}
+  studioSchema: 1
+  studioMetadataJson: "{\"CategoryId\":3205,\"MainPhase\":3,\"SubPhase\":3,\"SchemaVersion\":1,\"RuntimeReady\":true,\"Id\":\"fighter.official.orochi-shermie97\",\"SourceId\":\"notion:f96122c067714ffd80fb37cdccf01076\",\"SourceRecord\":0,\"DisplayName\":\"Orochi Shermie97\",\"FamilyId\":\"family.orochi-shermie\",\"Role\":\"\",\"SeriesId\":\"series.kof97\",\"AttributeId\":\"attribute.green\",\"RarityId\":\"rarity.ssr\",\"TraitIds\":[\"trait.women\",\"trait.kof\",\"trait.orochi-blood\",\"trait.csy-band\",\"trait.rival-team\"],\"BaseStats\":{\"Attack\":480,\"Defense\":345,\"MaxHealth\":6400,\"CombatClass\":3820,\"HasDerivedCombatClass\":false,\"CombatClassReferenceValue\":0,\"CombatClassFlatBonus\":0,\"ConstellationCombatClassBonus\":0,\"CombatClassReferenceScore\":0,\"CombatClassGrowthScore\":0,\"PierceBp\":4500,\"ResistanceBp\":2500,\"RegenerationBp\":1500,\"CritChanceBp\":2500,\"CritDamageBp\":13500,\"CritResistanceBp\":5500,\"CritDefenseBp\":4500,\"RecoveryBp\":11500,\"BlockChanceBp\":0,\"BlockPowerBp\":0,\"LifeStealBp\":1000,\"EvadeBp\":0,\"PerceptionBp\":10000,\"ControlBp\":10000,\"AvoidanceBp\":10000,\"ReflectDamageBp\":0,\"DamageOverTimeDealtBp\":0,\"DamageDealtBp\":0,\"AdditionalDamageDealtBp\":0,\"ShieldEfficiencyBp\":0,\"ElementalModifiers\":[]},\"StatGrowth\":{\"AttackBp\":2135,\"DefenseBp\":2135,\"HealthBp\":2135,\"CombatClassBp\":0},\"ArtifactLoadout\":[],\"Skills\":[],\"PassiveId\":\"fighter.official.orochi-shermie97.passive\",\"PassiveSource\":{\"SourceType\":\"SUB, PVP-Only\",\"Description\":\"\u0e17\u0e38\u0e01\u0e46\u0e2a\u0e16\u0e32\u0e19\u0e30\u0e44\u0e1f\u0e0a\u0e4a\u0e2d\u0e15\u0e43\u0e19\u0e2a\u0e19\u0e32\u0e21 \u0e08\u0e30\u0e25\u0e14\u0e1e\u0e25\u0e31\u0e07\u0e42\u0e08\u0e21\u0e15\u0e35\u0e19\u0e31\u0e01\u0e2a\u0e39\u0e49\u0e40\u0e1e\u0e28\u0e0a\u0e32\u0e22\u0e1d\u0e31\u0e48\u0e07\u0e15\u0e23\u0e07\u0e02\u0e49\u0e32\u0e21\u0e25\u0e07 10% (\u0e2a\u0e39\u0e07\u0e2a\u0e38\u0e14 40%) [\u0e40\u0e09\u0e1e\u0e32\u0e30 PVP]\",\"Restriction\":\"PVP\",\"Provenance\":\"Notion:7DS-Clone-Database\",\"Wording\":{\"Text\":\"[PvP] For each <color=#38BDF8><b>Shock</b></color> stack on the battlefield, decrease enemy <color=#60A5FA><b>Male</b></color> fighters' Attack by <color=#FBBF24><b>10%</b></color> (max <color=#FBBF24><b>40%</b></color>). Works On-Field and in SUB.\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},\"Passive\":null,\"HolyRelicSource\":{\"Description\":\"[Holy Relic : \u0e40\u0e21\u0e37\u0e48\u0e2d\u0e15\u0e19\u0e40\u0e2d\u0e07\u0e42\u0e08\u0e21\u0e15\u0e35\u0e28\u0e31\u0e15\u0e23\u0e39\u0e08\u0e30\u0e21\u0e35\u0e42\u0e2d\u0e01\u0e32\u0e28 35% \u0e2d\u0e31\u0e21\u0e1e\u0e32\u0e15\u0e28\u0e31\u0e15\u0e23\u0e39 1 \u0e40\u0e17\u0e34\u0e23\u0e4c\u0e19, \u0e40\u0e1e\u0e34\u0e48\u0e21\u0e1e\u0e25\u0e31\u0e07\u0e42\u0e08\u0e21\u0e15\u0e35 20%\u2014\u0e40\u0e1e\u0e34\u0e48\u0e21\u0e1e\u0e25\u0e31\u0e07\u0e0a\u0e35\u0e27\u0e34\u0e15 20%\u2014\u0e40\u0e1e\u0e34\u0e48\u0e21\u0e1e\u0e25\u0e31\u0e07\u0e1b\u0e49\u0e2d\u0e07\u0e01\u0e31\u0e19 20%\u2014\u0e25\u0e14\u0e1e\u0e25\u0e31\u0e07\u0e1b\u0e49\u0e2d\u0e07\u0e01\u0e31\u0e19 20%\u2014\u0e25\u0e14\u0e1e\u0e25\u0e31\u0e07\u0e42\u0e08\u0e21\u0e15\u0e35 20%\u2014\u0e25\u0e14\u0e14\u0e32\u0e40\u0e21\u0e08\u0e04\u0e23\u0e34\u0e15\u0e34\u0e04\u0e2d\u0e25 40%\u2014\u0e25\u0e14\u0e2d\u0e31\u0e15\u0e23\u0e32\u0e1a\u0e25\u0e4a\u0e2d\u0e01 30% 2 \u0e40\u0e17\u0e34\u0e23\u0e4c\u0e19]\",\"EnabledInPrototype\":false,\"Provenance\":\"Notion:7DS-Clone-Database\"},\"ReviewNotes\":[],\"SourceTraits\":[],\"SourceStats\":[],\"UltimateTiers\":[],\"HasUltimateCardSettings\":true,\"UltimateCategory\":0,\"UltimateTargetScope\":1,\"UltimateDamageAnimation\":{\"HitCount\":5,\"Range\":0,\"Reaction\":4,\"ReactionTiming\":0,\"ResolvedHitCount\":5},\"StatsProvenance\":0}"
+  studioBundleHash: studio-bundle-v1:ff8cd4fc0e6a81fc1acdc0cf1101cfad49ae11a37219e04eed6f950446890794
+  studioAuthoringJson: "{\"SchemaVersion\":5,\"Id\":\"studio.native.94663b96188b400d6d6c426b1f57decb\",\"Name\":\"Orochi Shermie97\",\"SourceCharacterId\":\"fighter.official.orochi-shermie97\",\"LegacyCharacter\":null,\"AuthoredCharacter\":null,\"OwnsOpeningGauge\":false,\"ReplacedNativeReactionIds\":[],\"NativeReactionOrder\":[],\"CompatibilityReasons\":{},\"Parameters\":[],\"Rules\":[],\"Conditions\":[],\"Actions\":[],\"Modules\":[],\"Resources\":[],\"Statuses\":[],\"Policies\":[],\"AbilityVariants\":[],\"AbilityOverrides\":[],\"Description\":{\"SchemaVersion\":1,\"Id\":\"description.default\",\"OwnerId\":\"studio.native.94663b96188b400d6d6c426b1f57decb\",\"DefaultLocale\":\"en\",\"Locales\":[{\"Locale\":\"en\",\"ReviewState\":\"Draft\",\"ReviewedTextHash\":\"\",\"ReviewedGameplayHash\":\"\",\"Blocks\":[{\"Id\":\"paragraph.main\",\"Kind\":0,\"StyleId\":\"\",\"Source\":\"\u0e17\u0e38\u0e01\u0e46\u0e2a\u0e16\u0e32\u0e19\u0e30\u0e44\u0e1f\u0e0a\u0e4a\u0e2d\u0e15\u0e43\u0e19\u0e2a\u0e19\u0e32\u0e21 \u0e08\u0e30\u0e25\u0e14\u0e1e\u0e25\u0e31\u0e07\u0e42\u0e08\u0e21\u0e15\u0e35\u0e19\u0e31\u0e01\u0e2a\u0e39\u0e49\u0e40\u0e1e\u0e28\u0e0a\u0e32\u0e22\u0e1d\u0e31\u0e48\u0e07\u0e15\u0e23\u0e07\u0e02\u0e49\u0e32\u0e21\u0e25\u0e07 10% (\u0e2a\u0e39\u0e07\u0e2a\u0e38\u0e14 40%) [\u0e40\u0e09\u0e1e\u0e32\u0e30 PVP]\",\"MechanicIds\":[],\"HasFallback\":true,\"Branches\":[],\"DetachedSnippetOrigins\":[]}]}],\"Bindings\":[]},\"Presentation\":{\"Id\":\"presentation.default\",\"ActorAssetGuid\":null,\"ActionClipGuid\":null,\"ReactionClipGuid\":null,\"DurationMilliseconds\":1000}}"
+  studioLibraryJson: "{\"SchemaVersion\":1,\"Terms\":[{\"Id\":\"keyword.power-gauge\",\"Revision\":1,\"Category\":\"Resource\",\"GameplayDefinitionId\":\"\",\"StyleId\":\"style.keyword\",\"Names\":[{\"Locale\":\"en\",\"Text\":\"Power Gauge\"},{\"Locale\":\"th\",\"Text\":\"\u0e40\u0e01\u0e08\u0e1e\u0e25\u0e31\u0e07\"}],\"Definitions\":[{\"Locale\":\"en\",\"Text\":\"Resource used to activate an ultimate.\"},{\"Locale\":\"th\",\"Text\":\"\u0e17\u0e23\u0e31\u0e1e\u0e22\u0e32\u0e01\u0e23\u0e17\u0e35\u0e48\u0e43\u0e0a\u0e49\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e2d\u0e2d\u0e01\u0e17\u0e48\u0e32\u0e44\u0e21\u0e49\u0e15\u0e32\u0e22\"}],\"Aliases\":[],\"Deprecated\":false,\"Tooltip\":null}],\"Styles\":[{\"Id\":\"style.keyword\",\"Revision\":1,\"Name\":\"Keyword\",\"Color\":\"#70D6FF\",\"Bold\":true,\"Italic\":false},{\"Id\":\"style.value\",\"Revision\":1,\"Name\":\"Bound value\",\"Color\":\"#FFD580\",\"Bold\":true,\"Italic\":false}],\"Snippets\":[{\"Id\":\"snippet.opening-gauge\",\"Name\":\"\",\"Category\":\"Wording\",\"UsageNotes\":\"\",\"Revision\":1,\"Inputs\":[{\"Id\":\"amount\",\"Kind\":0},{\"Id\":\"resource\",\"Kind\":1}],\"Templates\":[{\"Locale\":\"en\",\"Text\":\"At battle start, active allies gain {{value:$amount|integer}} {{term:$resource}}.\"},{\"Locale\":\"th\",\"Text\":\"\u0e40\u0e21\u0e37\u0e48\u0e2d\u0e40\u0e23\u0e34\u0e48\u0e21\u0e15\u0e48\u0e2d\u0e2a\u0e39\u0e49 \u0e40\u0e1e\u0e34\u0e48\u0e21{{term:$resource}} {{value:$amount|integer}} \u0e08\u0e38\u0e14\u0e43\u0e2b\u0e49\u0e1e\u0e31\u0e19\u0e18\u0e21\u0e34\u0e15\u0e23\u0e17\u0e35\u0e48\u0e2d\u0e22\u0e39\u0e48\u0e43\u0e19\u0e2a\u0e19\u0e32\u0e21\u0e41\u0e25\u0e30\u0e22\u0e31\u0e07\u0e21\u0e35\u0e0a\u0e35\u0e27\u0e34\u0e15\"}]}]}"
+  id: 3205
+  fighterName: Orochi Shermie97
+  fighterPic: {fileID: 21300000, guid: fbd16bbff968ddd4d9c158e63e6e0bcd, type: 3}
+  fighterIcon: {fileID: 0}
+  fighterFull: {fileID: 21300000, guid: fbd16bbff968ddd4d9c158e63e6e0bcd, type: 3}
+  fighterPassive: {fileID: 0}
+  fighterCard1: {fileID: 0}
+  fighterCard2: {fileID: 0}
+  fighterUltimate: {fileID: 0}
+  fighter3DPrefab: {fileID: 413966902510188558, guid: e90363883aa40f44caa193cce3ffdb5b, type: 3}
+  fighter3DMesh: {fileID: 0}
+  fighter3DMaterial: {fileID: 0}
+  fighterModelYawOffset: 0
+  Skill1: {fileID: 11400000, guid: eec03693a82e0825d81e277be1b48aae, type: 2}
+  Skill2: {fileID: 11400000, guid: 202fa9da183cad75700e97afe5e00afa, type: 2}
+  Ultimate: {fileID: 11400000, guid: 8d5a949e1d4bdde8d741e9d35d35c6f7, type: 2}
+  FighterAttribute: 1
+  FighterRarity: 2
+  fighterLevel: 1
+  fighterAwakening: 0
+  fighterUltimateLevel: 1
+  LevelGrowth:
+    AttackBp: 2135
+    DefenseBp: 2135
+    HealthBp: 2135
+  Classpower: 3820
+  attack: 480
+  defense: 345
+  health: 6400
+  SecondaryStats:
+    PierceRate: 45
+    Resistance: 25
+    Regenerate: 15
+    CritChance: 25
+    CritDmg: 135
+    CritResistance: 55
+    CritDefense: 45
+    RecoveryRate: 115
+    BlockChance: 0
+    BlockPower: 0
+    LifeSteal: 10
+    AvoidanceRate: 100
+    EvadeRate: 0
+    ControlRate: 100
+    PerceptionRate: 100

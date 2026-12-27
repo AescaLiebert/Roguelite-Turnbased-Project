@@ -1034,9 +1034,20 @@ public sealed class PlayerInventoryService : MonoBehaviour
         {
             for (int year = 94; year <= 99; year++)
                 aliases[ItemCatalog.SeriesId("series.kof" + year, premium)] = ItemCatalog.SeriesId("series.kof", premium);
+            aliases[ItemCatalog.SeriesId("series.kof2000", premium)] = ItemCatalog.SeriesId("series.kof", premium);
+            aliases[ItemCatalog.SeriesId("series.kof2001", premium)] = ItemCatalog.SeriesId("series.kof", premium);
+            aliases[ItemCatalog.SeriesId("series.kof2002", premium)] = ItemCatalog.SeriesId("series.kof", premium);
+            aliases[ItemCatalog.SeriesId("series.kof2003", premium)] = ItemCatalog.SeriesId("series.kof", premium);
+            aliases[ItemCatalog.SeriesId("series.kofxiv", premium)] = ItemCatalog.SeriesId("series.kof", premium);
             aliases[ItemCatalog.SeriesId("series.tekken7", premium)] = ItemCatalog.SeriesId("series.tekken", premium);
             aliases[ItemCatalog.SeriesId("series.sc", premium)] = ItemCatalog.SeriesId("series.soulcalibur", premium);
             aliases[ItemCatalog.SeriesId("series.scii", premium)] = ItemCatalog.SeriesId("series.soulcalibur", premium);
+            aliases[ItemCatalog.SeriesId("series.sciii", premium)] = ItemCatalog.SeriesId("series.soulcalibur", premium);
+            aliases[ItemCatalog.SeriesId("series.doa4", premium)] = ItemCatalog.SeriesId("series.doa", premium);
+            aliases[ItemCatalog.SeriesId("series.doa5lr", premium)] = ItemCatalog.SeriesId("series.doa", premium);
+            aliases[ItemCatalog.SeriesId("series.doa6", premium)] = ItemCatalog.SeriesId("series.doa", premium);
+            aliases[ItemCatalog.SeriesId("series.sfv", premium)] = ItemCatalog.SeriesId("series.street-fighter", premium);
+            aliases[ItemCatalog.SeriesId("series.ggxrd", premium)] = ItemCatalog.SeriesId("series.guilty-gear", premium);
         }
         return aliases;
     }

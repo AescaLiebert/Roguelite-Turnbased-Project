@@ -79,9 +79,10 @@ namespace FightingAllstar.Core.Combat
             }
         }
 
-        public static int ScaleReactionCoefficientBp(int coefficientBp, FighterState source, ElementalReactionId reaction)
+        public static int ScaleReactionCoefficientBp(int coefficientBp, FighterState source, ElementalReactionId reaction,
+            ElementId outputElement = ElementId.None)
         {
-            var bonusBp = GetReactionDamageBonusBp(source, reaction);
+            var bonusBp = GetReactionDamageBonusBp(source, reaction, outputElement);
             return (int)Math.Min(int.MaxValue, Math.Max(0L,
                 (long)Math.Max(0, coefficientBp) * (10000L + bonusBp) / 10000));
         }
@@ -102,25 +103,45 @@ namespace FightingAllstar.Core.Combat
             policy.DotBridgeFactorBp = (int)Math.Max(0L, Math.Min(int.MaxValue, 10000L + dotDamageDealtBp));
         }
 
-        public static int GetReactionDamageBonusBp(FighterState source, ElementalReactionId reaction)
+        public static int GetReactionDamageBonusBp(FighterState source, ElementalReactionId reaction, ElementId outputElement = ElementId.None)
         {
             if (source == null || reaction == ElementalReactionId.None) return 0;
             long total = 0;
-            bool Matches(ElementalReactionId authored) => CanonicalReaction(authored) == CanonicalReaction(reaction);
+            bool Matches(StatModifierDefinition m) =>
+                m != null && m.ResolvedTarget == ModifierTarget.ElementalReactionDamageDealt &&
+                (m.ResolvedReaction != ElementalReactionId.None
+                    ? CanonicalReaction(m.ResolvedReaction) == CanonicalReaction(reaction)
+                    : m.ResolvedElement != ElementId.None && ReactionInvolvesElement(reaction, outputElement, m.ResolvedElement));
             if (source.PassiveContributions != null) foreach (var contribution in source.PassiveContributions)
-                if (contribution?.Modifier?.ResolvedTarget == ModifierTarget.ElementalReactionDamageDealt &&
-                    Matches(contribution.Modifier.ResolvedReaction))
+                if (Matches(contribution?.Modifier))
                     total += contribution.Modifier.Amount;
             if (source.Statuses?.Instances != null) foreach (var status in source.Statuses.Instances)
             {
                 if (status?.Recipe?.Modifiers == null) continue;
                 var stacks = status.Recipe.Stacking == StatusStackingPolicy.AddStacks ? Math.Max(1, status.StackCount) : 1;
                 foreach (var modifier in status.Recipe.Modifiers)
-                    if (modifier?.ResolvedTarget == ModifierTarget.ElementalReactionDamageDealt &&
-                        Matches(modifier.ResolvedReaction))
+                    if (Matches(modifier))
                         total += (long)StatusSystem.ResolveModifierAmount(modifier, status) * stacks;
             }
             return (int)Math.Max(-10000L, Math.Min(int.MaxValue, total));
+        }
+
+        public static bool ReactionInvolvesElement(ElementalReactionId reaction, ElementId outputElement, ElementId element)
+        {
+            if (element == ElementId.None) return false;
+            return reaction switch
+            {
+                ElementalReactionId.Vaporize or ElementalReactionId.ReverseVaporize => element == ElementId.Pyro || element == ElementId.Hydro,
+                ElementalReactionId.Melt or ElementalReactionId.ReverseMelt => element == ElementId.Pyro || element == ElementId.Cryo,
+                ElementalReactionId.Overload => element == ElementId.Pyro || element == ElementId.Electro,
+                ElementalReactionId.Burning => element == ElementId.Pyro || element == ElementId.Dendro,
+                ElementalReactionId.ElectroCharged => element == ElementId.Hydro || element == ElementId.Electro,
+                ElementalReactionId.Freeze or ElementalReactionId.Shatter => element == ElementId.Hydro || element == ElementId.Cryo,
+                ElementalReactionId.Superconduct => element == ElementId.Electro || element == ElementId.Cryo,
+                ElementalReactionId.Swirl => element == ElementId.Anemo || outputElement == element,
+                ElementalReactionId.Crystallize => element == ElementId.Geo || outputElement == element,
+                _ => false
+            };
         }
 
         private static ElementalReactionId CanonicalReaction(ElementalReactionId reaction) => reaction switch

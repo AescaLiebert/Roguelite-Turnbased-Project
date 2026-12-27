@@ -72,7 +72,9 @@ namespace FightingAllstar.Core.Content
             recipe.PeriodicDamage = recipe.PeriodicDamage ?? new PeriodicDamageDefinition();
             recipe.PeriodicDamage.Family = DamageFamily.DamageOverTime;
             recipe.PeriodicDamage.Scaling = StatusSnapshotScaling.TriggeringHealthDamage;
-            recipe.PeriodicDamage.CoefficientBp = coefficient;
+            var isCanonical = CoefficientFor(recipe.Id) != 0;
+            if (isCanonical || recipe.PeriodicDamage.CoefficientBp <= 0)
+                recipe.PeriodicDamage.CoefficientBp = coefficient;
             if (recipe.PeriodicDamage.Timing == StatusTickTiming.None)
                 recipe.PeriodicDamage.Timing = StatusTickTiming.TargetTurnEnd;
         }

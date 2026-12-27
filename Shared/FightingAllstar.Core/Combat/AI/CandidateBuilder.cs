@@ -329,7 +329,7 @@ namespace FightingAllstar.Core.Combat.AI
                         var owner = node.Draft.Preview.FindFighter(card.OwnerFighterId);
                         if (owner == null || !owner.IsAlive || owner.IsReserve) continue;
                         var disabled = IsDisabledByStatus(card, owner);
-                        if (card.Kind == CardKind.Ultimate && owner.PowerGauge < CardRules.UltimateGaugeCost && !disabled) continue;
+                        if (card.Kind == CardKind.Ultimate && owner.PowerGauge < PowerGaugeRules.GetUltimateCost(owner) && !disabled) continue;
 
                         // Identify target candidates based on TargetScope
                         var targetIds = GetPossibleTargetsForCard(card, node.Draft, situation);
@@ -454,7 +454,7 @@ namespace FightingAllstar.Core.Combat.AI
                     .Where(c => {
                         var owner = draft.Preview.FindFighter(c.OwnerFighterId);
                         if (owner == null || !owner.IsAlive || owner.IsReserve) return false;
-                        if (c.Kind == CardKind.Ultimate && owner.PowerGauge < CardRules.UltimateGaugeCost && !IsDisabledByStatus(c, owner)) return false;
+                        if (c.Kind == CardKind.Ultimate && owner.PowerGauge < PowerGaugeRules.GetUltimateCost(owner) && !IsDisabledByStatus(c, owner)) return false;
                         return true;
                     })
                     .OrderByDescending(c => (c.Kind == CardKind.Ultimate ? 10 : 0) + c.Rank * 3 + (c.Category == CardCategory.Attack ? 2 : 0))
@@ -558,10 +558,26 @@ namespace FightingAllstar.Core.Combat.AI
                     if (firstAlly != null) targets.Add(firstAlly.Id);
                     break;
                 case EffectTargetScope.AllEnemies:
-                    var firstEnemy = situation.PlayerFighters.FirstOrDefault();
-                    if (firstEnemy != null) targets.Add(firstEnemy.FighterId);
+                {
+                    var owner = friendlyTeam.FindFighter(card.OwnerFighterId);
+                    var forced = draft.GetForcedTarget(owner);
+                    if (forced != null) targets.Add(forced.Id);
+                    else
+                    {
+                        var firstEnemy = situation.PlayerFighters.FirstOrDefault();
+                        if (firstEnemy != null) targets.Add(firstEnemy.FighterId);
+                    }
                     break;
+                }
                 default:
+                {
+                    var owner = friendlyTeam.FindFighter(card.OwnerFighterId);
+                    var forced = draft.GetForcedTarget(owner);
+                    if (forced != null)
+                    {
+                        targets.Add(forced.Id);
+                        break;
+                    }
                     // Check taunt first
                     var taunter = draft.IgnoresTaunt(card) ? null : situation.PlayerFighters.FirstOrDefault(f => f.IsActiveTaunt);
                     if (taunter != null)
@@ -573,6 +589,7 @@ namespace FightingAllstar.Core.Combat.AI
                         foreach (var threat in situation.PlayerFighters) targets.Add(threat.FighterId);
                     }
                     break;
+                }
             }
             return targets;
         }
@@ -590,11 +607,18 @@ namespace FightingAllstar.Core.Combat.AI
                 case EffectTargetScope.AllAllies:
                     return owner.Id;
                 case EffectTargetScope.AllEnemies:
-                    return situation.PlayerFighters.FirstOrDefault()?.FighterId ?? preferredTargetId;
+                {
+                    var forced = draft.GetForcedTarget(owner);
+                    return forced?.Id ?? situation.PlayerFighters.FirstOrDefault()?.FighterId ?? preferredTargetId;
+                }
                 default:
+                {
+                    var forced = draft.GetForcedTarget(owner);
+                    if (forced != null) return forced.Id;
                     var taunter = draft.IgnoresTaunt(card) ? null : situation.PlayerFighters.FirstOrDefault(f => f.IsActiveTaunt);
                     if (taunter != null) return taunter.FighterId;
                     return preferredTargetId ?? situation.Weakest?.FighterId ?? situation.PlayerFighters.FirstOrDefault()?.FighterId;
+                }
             }
         }
 

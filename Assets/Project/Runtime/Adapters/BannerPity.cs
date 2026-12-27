@@ -63,5 +63,6 @@ public sealed class FighterGrant
     public int ConstellationTier, Coins, Tokens;
 
     public static int OverflowCoins(FighterRarity rarity) =>
-        rarity == FighterRarity.R ? 500 : rarity == FighterRarity.SR ? 1500 : rarity == FighterRarity.SSR ? 15000 : 0;
+        rarity == FighterRarity.R ? 500 : rarity == FighterRarity.SR ? 1500 :
+        rarity == FighterRarity.SSR || rarity == FighterRarity.FES ? 15000 : 0;
 }

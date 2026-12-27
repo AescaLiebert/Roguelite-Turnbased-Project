@@ -36,6 +36,8 @@ namespace FightingAllstar.Core.Combat
         public List<PassiveActivationReceipt> PassiveActivations = new List<PassiveActivationReceipt>();
         [NonSerialized, Newtonsoft.Json.JsonIgnore]
         internal PassiveExecutionSession PassiveSession;
+        [NonSerialized, Newtonsoft.Json.JsonIgnore]
+        internal int GeneratedCastDepth;
     }
 
     public sealed partial class CardEffectContext
@@ -224,13 +226,25 @@ namespace FightingAllstar.Core.Combat
 
         public static void NotifyAction(BattleState state, PassiveEventKind kind, FighterState actor, FighterState target,
             string rootActionId, bool cardOrigin = true, bool isUltimate = false,
-            CardCategory category = CardCategory.Attack, int rank = 1, int skillSlot = 0)
+            CardCategory category = CardCategory.Attack, int rank = 1, int skillSlot = 0,
+            bool isSingleTargetCard = false, bool isCounter = false, ElementId damageElement = ElementId.None)
         {
             if (kind != PassiveEventKind.BeforeAction && kind != PassiveEventKind.AfterAction)
                 throw new ArgumentOutOfRangeException(nameof(kind));
             EmitFact(state, new PassiveFact { Kind = kind, TurnSide = state.ActingSide, ActorId = actor?.Id,
                 TargetId = target?.Id, RootActionId = rootActionId, CardOrigin = cardOrigin,
-                IsUltimate = isUltimate, CardCategory = category, CardRank = rank, SkillSlot = skillSlot, VersionedLifecycleOnly = true });
+                IsSingleTargetCard = isSingleTargetCard, IsCounter = isCounter,
+                IsUltimate = isUltimate, CardCategory = category, CardRank = rank, SkillSlot = skillSlot,
+                DamageElement = damageElement, VersionedLifecycleOnly = true });
+        }
+
+        public static void NotifyAttackEvaded(BattleState state, FighterState attacker, FighterState defender,
+            string rootActionId, bool cardOrigin = true, bool isUltimate = false)
+        {
+            if (state == null || defender == null) return;
+            EmitFact(state, new PassiveFact { Kind = PassiveEventKind.AttackEvaded, TurnSide = state.ActingSide,
+                ActorId = attacker?.Id, TargetId = defender.Id, RootActionId = rootActionId, CardOrigin = cardOrigin,
+                IsUltimate = isUltimate, VersionedLifecycleOnly = true });
         }
 
         public static void NotifyStatusApplied(BattleState state, FighterState source, FighterState target,
@@ -368,15 +382,25 @@ namespace FightingAllstar.Core.Combat
             }
             if (rule.ExecutionVersion != 1) throw new PassiveExecutionException("Unsupported execution version for " + rule.Id);
             if (fact.ReactionOrigin && !rule.AllowReactionOrigin) { reason = "Reaction-origin facts are excluded."; return false; }
+            var statusForFilter = fact.RemovedStatus?.Status ?? fact.AppliedStatus;
             if (!string.IsNullOrEmpty(rule.EventResourceKey) && rule.EventResourceKey != fact.ResourceKey ||
                 !string.IsNullOrEmpty(rule.EventStatusRecipeId) && rule.EventStatusRecipeId !=
-                    (fact.RemovedStatus?.Status?.RecipeId ?? fact.AppliedStatus?.RecipeId) ||
-                rule.FilterRemovalReason && rule.RemovalReason != fact.RemovedStatus?.Reason)
+                    (statusForFilter?.RecipeId ?? fact.EventStatusRecipeId) ||
+                rule.FilterRemovalReason && rule.RemovalReason != fact.RemovedStatus?.Reason ||
+                rule.FilterStatusBehavior && (statusForFilter?.Recipe == null ||
+                    (statusForFilter.Recipe.Behavior & rule.RequiredStatusBehavior) == 0))
             { reason = "Resource/status lifecycle filter did not match."; return false; }
             var prefix = ActivationRuleKey(owner, binding);
             var cooldown = state.PassiveActivations.Find(r => r.Key == prefix + "\0cooldown");
             if (cooldown != null && owner.OwnerTurnsCompleted < cooldown.NextEligibleOwnerTurn)
             { reason = "Cooldown: eligible at owner turn " + cooldown.NextEligibleOwnerTurn + "."; return false; }
+            if (rule.OncePerRootAction)
+            {
+                var rootKey = prefix + "\0root-once:" + (fact.RootActionId ?? state.PassiveSession?.RootId ?? fact.Sequence.ToString());
+                var rootReceipt = state.PassiveActivations.Find(r => r.Key == rootKey);
+                if (rootReceipt != null && rootReceipt.Count >= 1)
+                { reason = "Already activated once for this root action."; return false; }
+            }
             if (rule.LimitScope != PassiveLimitScope.None)
             {
                 var key = prefix + "\0" + ActivationScopeKey(state, owner, fact, rule.LimitScope);
@@ -392,6 +416,13 @@ namespace FightingAllstar.Core.Combat
             var rule = binding.Rule;
             if (rule.ExecutionVersion != 1) return;
             var prefix = ActivationRuleKey(owner, binding);
+            if (rule.OncePerRootAction)
+            {
+                var rootKey = prefix + "\0root-once:" + (fact.RootActionId ?? state.PassiveSession?.RootId ?? fact.Sequence.ToString());
+                var rootReceipt = state.PassiveActivations.Find(r => r.Key == rootKey);
+                if (rootReceipt == null) { rootReceipt = new PassiveActivationReceipt { Key = rootKey }; state.PassiveActivations.Add(rootReceipt); }
+                rootReceipt.Count++;
+            }
             if (rule.LimitScope != PassiveLimitScope.None)
             {
                 var key = prefix + "\0" + ActivationScopeKey(state, owner, fact, rule.LimitScope);
@@ -579,6 +610,7 @@ namespace FightingAllstar.Core.Combat
                 case PassiveValueSource.EventDamage: basis = context.EventFact?.DamageAmount ?? 0; break;
                 case PassiveValueSource.EventHealing: basis = context.HealingAmount; break;
                 case PassiveValueSource.HighestActiveGauge: basis = PowerGaugeRules.HighestActiveGauge(context.Battle); break;
+                case PassiveValueSource.LivingAlliesCount: basis = CountLivingAllies(context.Battle, context.EffectOwner ?? context.Actor); break;
                 case PassiveValueSource.Binding:
                     if (string.IsNullOrEmpty(command.ValueBinding) || !context.Values.TryGetValue(command.ValueBinding, out var value))
                         throw new PassiveExecutionException("Missing typed value binding: " + command.ValueBinding);
@@ -590,6 +622,15 @@ namespace FightingAllstar.Core.Combat
             var resolved = new System.Numerics.BigInteger(Math.Max(0, basis)) * Math.Max(0, command.Amount) *
                 Math.Max(0, command.ScalingCoefficientBp) / 10000;
             return (int)System.Numerics.BigInteger.Min(int.MaxValue, resolved);
+        }
+
+        private static int CountLivingAllies(BattleState state, FighterState owner)
+        {
+            if (state == null || owner == null) return 0;
+            var count = 0;
+            foreach (var ally in state.Team(owner.Side).Fighters)
+                if (ally != null && ally.IsAlive && ally.Health > 0) count++;
+            return count;
         }
 
         private static CardEffectOperationDefinition BindEffect(PassiveCommandDefinition command, int amount)

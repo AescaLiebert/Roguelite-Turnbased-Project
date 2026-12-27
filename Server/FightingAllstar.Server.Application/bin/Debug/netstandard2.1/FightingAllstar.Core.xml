@@ -133,11 +133,18 @@
         <member name="M:FightingAllstar.Core.Combat.BattleEngine.ExecutePassiveOperation(FightingAllstar.Core.Combat.BattleState,FightingAllstar.Core.Combat.FighterState,FightingAllstar.Core.Combat.CardEffectContext,FightingAllstar.Core.Content.CardEffectOperationDefinition,System.String,System.String)">
             <summary>Resolves supported effect operations emitted by passive reactions against their authored targets.</summary>
         </member>
+        <member name="M:FightingAllstar.Core.Combat.BattleEngine.ExecuteGeneratedAbilityCast(FightingAllstar.Core.Combat.BattleState,FightingAllstar.Core.Combat.FighterState,FightingAllstar.Core.Combat.FighterState,FightingAllstar.Core.Content.CastAbilityMode,System.Int32,System.Int32,System.Boolean,System.String,FightingAllstar.Core.Combat.DeterministicRandom,System.Boolean)">
+            <summary>
+            Executes a generated skill or ultimate cast triggered by a passive or card effect
+            (e.g., Sneck shield-break Skill 2 counter, Mumen Rider turn-start free Ultimate,
+            or Mumen Rider's ally random S1/S2/Ultimate follow-up chase).
+            </summary>
+        </member>
         <member name="M:FightingAllstar.Core.Combat.BattleEngine.SourceStackCoefficient(FightingAllstar.Core.Combat.FighterState,FightingAllstar.Core.Content.EffectDefinition,FightingAllstar.Core.Combat.BattleEngine.ActionResolutionContext)">
             <summary>Generic owner-layer damage scaling; no character identity is required by the engine.</summary>
         </member>
         <member name="M:FightingAllstar.Core.Combat.BattleEngine.ResolveActionReactionBarriers(FightingAllstar.Core.Combat.BattleState,System.String)">
-            <summary>Commit one reaction barrier per source and action after every owned damage packet has resolved.</summary>
+            <summary>Commit one reaction barrier per source and action using damage to reaction targets only.</summary>
         </member>
         <member name="T:FightingAllstar.Core.Combat.BattleEntitySystem">
             <summary>Owns entity identity and lifetime links; damage allocation is a separate capability.</summary>
@@ -189,6 +196,9 @@
         </member>
         <member name="M:FightingAllstar.Core.Combat.CardTargetingSystem.GetActiveTaunter(FightingAllstar.Core.Combat.BattleTeamState)">
             <summary>The most recently applied living, active taunt wins until it is removed.</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Combat.CardTargetingSystem.GetForcedTarget(FightingAllstar.Core.Combat.BattleState,FightingAllstar.Core.Combat.FighterState)">
+            <summary>When an attacker carries a ForceTargetSource debuff (e.g. Confusion), returns its living active source.</summary>
         </member>
         <member name="M:FightingAllstar.Core.Combat.CharacterPassiveRuntime.ApplyBeforeDamageReactions(FightingAllstar.Core.Combat.BattleState,FightingAllstar.Core.Combat.FighterState,FightingAllstar.Core.Combat.FighterState,FightingAllstar.Core.Content.DamageFamily,FightingAllstar.Core.Combat.CardState,FightingAllstar.Core.Combat.AttackEffectCalculation)">
             <summary>Applies Before Damage reaction commands to the local hit calculation.</summary>
@@ -445,6 +455,9 @@
         <member name="F:FightingAllstar.Core.Content.EffectOperationDefinition.StatusApplyChanceBonusStat">
             <summary>Adds a fraction of the effect owner's current stat to the authored status proc chance.</summary>
         </member>
+        <member name="P:FightingAllstar.Core.Content.EffectOperationDefinition.TargetQuery">
+            <summary>Optional bounded target query overriding simple EffectTargetScope on sequence steps.</summary>
+        </member>
         <member name="F:FightingAllstar.Core.Content.EffectDefinition.AttributeAdvantageDamageBonusBp">
             <summary>Extra damage dealt when this card hits a target with attribute advantage, in basis points.</summary>
         </member>
@@ -483,6 +496,24 @@
         </member>
         <member name="F:FightingAllstar.Core.Content.StatusRecipeDefinition.BarrierCoefficientBp">
             <summary>Shield granted when this Barrier status is applied, as a fraction of its selected source stat.</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Content.StatusRecipeDefinition.BaseDamageReductionBp">
+            <summary>Reduces un-bonused base hit damage in basis points (10000 = 100%), leaving keyword/crit/bonus/additional damage.</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Content.StatusRecipeDefinition.ForceTargetSource">
+            <summary>When true, forces the affected fighter's enemy-targeting attacks onto this status's source.</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Content.StatusRecipeDefinition.BreakDamageBonusBp">
+            <summary>Bonus final damage taken (in basis points) applied to the attack that breaks Freeze.</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Content.StatusRecipeDefinition.PurgeNonGreyStatusesOnApply">
+            <summary>When true, applying this status purges existing non-grey buffs, debuffs, stances and barriers (like Freeze/Petrify).</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Content.StatusRecipeDefinition.BlocksNonGreyStatusesWhileActive">
+            <summary>When true, prevents new non-grey statuses from being applied while active (like Freeze/Petrify).</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Content.StatusRecipeDefinition.CounterMaxTriggers">
+            <summary>Zero is unlimited; positive values consume and remove the stance after that many counters.</summary>
         </member>
         <member name="M:FightingAllstar.Core.Content.StatusRecipeDefinition.NormalizePolarity">
             <summary>Preserves authored Neutral statuses and migrates legacy stance/healing buffs.</summary>

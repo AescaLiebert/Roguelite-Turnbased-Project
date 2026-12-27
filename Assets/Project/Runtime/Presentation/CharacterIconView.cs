@@ -67,7 +67,15 @@ namespace FightingAllstar.Presentation
             {
                 seriesText.text = series != null ? "" : character?.SeriesId switch
                 {
-                    "series.kof" => "KOF", "series.genshin-impact" => "GI", "series.tekken" => "TK", "series.sc" => "SC", _ => ""
+                    "series.kof" or "series.kof2001" => "KOF",
+                    "series.genshin-impact" => "GI",
+                    "series.tekken" => "TK",
+                    "series.sc" or "series.sciii" or "series.soulcalibur" => "SC",
+                    "series.opm" => "OPM",
+                    "series.doa" or "series.doa4" or "series.doa5lr" or "series.doa6" => "DOA",
+                    "series.sfv" or "series.street-fighter" => "SF",
+                    "series.ggxrd" or "series.guilty-gear" => "GG",
+                    _ => ""
                 };
                 seriesText.style.display = string.IsNullOrEmpty(seriesText.text) ? DisplayStyle.None : DisplayStyle.Flex;
             }

@@ -277,10 +277,14 @@ namespace FightingAllstar.Presentation.Combat
         public static IEnumerator Tween(float duration, System.Action<float> frame, bool smooth = true)
         {
             var elapsed = 0f;
-            while (elapsed < duration)
+            var safeDuration = Mathf.Max(.001f, duration);
+            frame(0f);
+            yield return null;
+            while (elapsed < safeDuration)
             {
-                elapsed += Time.unscaledDeltaTime;
-                var t = Mathf.Clamp01(elapsed / Mathf.Max(.001f, duration));
+                // Clamp large post-load frame hitches so opening splashes and camera tweens never skip.
+                elapsed += Mathf.Min(Time.unscaledDeltaTime, 0.05f);
+                var t = Mathf.Clamp01(elapsed / safeDuration);
                 frame(smooth ? t * t * (3 - 2 * t) : t);
                 yield return null;
             }

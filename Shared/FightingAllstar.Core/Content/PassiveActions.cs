@@ -17,6 +17,8 @@ namespace FightingAllstar.Core.Content
         public string EventStatusRecipeId;
         public bool FilterRemovalReason;
         public StatusRemovalReason RemovalReason;
+        public bool FilterStatusBehavior;
+        public StatusBehavior RequiredStatusBehavior;
         [field: NonSerialized]
         public List<PassiveActionDefinition> Actions { get; set; } = new List<PassiveActionDefinition>();
     }

@@ -88,17 +88,13 @@ namespace FightingAllstar.Presentation.Navigation
             var play = _root.Q("play-screen");
             if (play != null)
             {
+                PlayModesView.Initialize(_root);
                 BindIfPresent("battle", () => ShowPlay(true));
                 BindIfPresent("play-back", () => ShowPlay(false));
                 BindIfPresent("play-dungeon", () => Navigate("Combat"));
                 BindIfPresent("play-pvp", ShowPvpMatchmaking);
                 BindIfPresent("play-friendly", ShowFriendlyMatch);
                 BindIfPresent("play-friendly-online", () => ShowOnlineFriendlyRoom(null));
-                play.RegisterCallback<GeometryChangedEvent>(evt =>
-                {
-                    play.EnableInClassList("play-compact", evt.newRect.height <= 780);
-                    play.EnableInClassList("play-stacked", evt.newRect.width < 960);
-                });
                 play.RegisterCallback<KeyDownEvent>(evt =>
                 {
                     if (evt.keyCode != KeyCode.Escape || _busy ||
@@ -160,30 +156,24 @@ namespace FightingAllstar.Presentation.Navigation
         private void ShowPlay(bool open, string focusName = null)
         {
             if (_busy) return;
-            var play = _root.Q("play-screen");
-            var menu = _root.Q("menu-stage");
-            if (play == null || menu == null) return;
-            menu.style.display = open ? DisplayStyle.None : DisplayStyle.Flex;
-            play.style.display = open ? DisplayStyle.Flex : DisplayStyle.None;
-            _root.Q<Button>(focusName ?? (open ? "play-dungeon" : "battle"))?.Focus();
+            if (open) PlayModesView.Open(_root, focusName);
+            else PlayModesView.Close(_root);
         }
         private void ShowFriendlyMatch()
         {
             if (_busy) return;
-            var play = _root.Q("play-screen");
             var menu = _root.Q("menu-stage");
             if (menu != null) menu.style.display = DisplayStyle.None;
-            if (play != null) play.style.display = DisplayStyle.None;
+            PlayModesView.HideImmediate(_root);
             FriendlyMatchView.Show(_root, () => ShowPlay(true, "play-friendly"));
         }
 
         private void ShowPvpMatchmaking()
         {
             if (_busy) return;
-            var play = _root.Q("play-screen");
             var menu = _root.Q("menu-stage");
             if (menu != null) menu.style.display = DisplayStyle.None;
-            if (play != null) play.style.display = DisplayStyle.None;
+            PlayModesView.HideImmediate(_root);
             PvpMatchmakingView.Show(_root,
                 onBack: () => ShowPlay(true, "play-pvp"),
                 onOpenCharacters: OpenCharactersFromPvp);
@@ -192,9 +182,8 @@ namespace FightingAllstar.Presentation.Navigation
         private void OpenCharactersFromPvp()
         {
             if (_busy) return;
-            var play = _root.Q("play-screen");
+            PlayModesView.HideImmediate(_root);
             var menu = _root.Q("menu-stage");
-            if (play != null) play.style.display = DisplayStyle.None;
             if (menu != null) menu.style.display = DisplayStyle.Flex;
             CharacterInventoryView.Show(_root);
         }
@@ -202,10 +191,9 @@ namespace FightingAllstar.Presentation.Navigation
         private void ShowOnlineFriendlyRoom(string reconnectRoomCode)
         {
             if (_busy) return;
-            var play = _root.Q("play-screen");
             var menu = _root.Q("menu-stage");
             if (menu != null) menu.style.display = DisplayStyle.None;
-            if (play != null) play.style.display = DisplayStyle.None;
+            PlayModesView.HideImmediate(_root);
             OnlineFriendlyRoomView.Show(_root, () => ShowPlay(true, "play-friendly-online"), reconnectRoomCode);
         }
         private void SelectBanner(SummonBannerConfigurationSO banner)

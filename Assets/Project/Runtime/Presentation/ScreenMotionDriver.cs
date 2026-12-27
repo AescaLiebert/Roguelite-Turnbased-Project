@@ -10,6 +10,7 @@ namespace FightingAllstar.Presentation
     internal sealed class ScreenMotionDriver : MonoBehaviour
     {
         private static ScreenMotionDriver _instance;
+        public static bool IsTransitionActive => _instance != null && _instance._transitionVisible;
         public static ScreenMotionDriver Instance
         {
             get
@@ -22,6 +23,7 @@ namespace FightingAllstar.Presentation
             }
         }
         private bool _loading;
+        private bool _transitionVisible;
         private CanvasGroup _transitionGroup;
         private Coroutine _fadeRoutine;
         private readonly ConditionalWeakTable<RectTransform, CanvasMotion> _canvasMotions = new ConditionalWeakTable<RectTransform, CanvasMotion>();
@@ -38,12 +40,24 @@ namespace FightingAllstar.Presentation
         {
             EnsureTransitionOverlay();
             if (_fadeRoutine != null) StopCoroutine(_fadeRoutine);
+            _transitionVisible = true;
             _transitionGroup.alpha = 1f;
-            _fadeRoutine = StartCoroutine(FadeOverlay(0f, ScreenMotion.EnterDurationMs, () =>
+            _transitionGroup.blocksRaycasts = true;
+            _transitionGroup.interactable = true;
+            _fadeRoutine = StartCoroutine(FadeInAfterLoadSettled());
+        }
+        private IEnumerator FadeInAfterLoadSettled()
+        {
+            // Let scene initialization, 3D spawns, and shader warmup finish under solid black
+            // before lifting the curtain so downstream opening animations never get frame-skipped.
+            yield return null;
+            yield return null;
+            yield return FadeOverlay(0f, ScreenMotion.EnterDurationMs, () =>
             {
                 _loading = false;
+                _transitionVisible = false;
                 _fadeRoutine = null;
-            }));
+            });
         }
         public void Present(RectTransform target, bool exit, Action complete)
         {
@@ -132,19 +146,23 @@ namespace FightingAllstar.Presentation
             EnsureTransitionOverlay();
             var startAlpha = _transitionGroup.alpha;
             var coverInput = startAlpha > 0.001f || targetAlpha > 0.001f;
+            _transitionVisible = coverInput;
             _transitionGroup.blocksRaycasts = coverInput;
             _transitionGroup.interactable = coverInput;
             var elapsed = 0f;
             var duration = Mathf.Max(1, durationMs) / 1000f;
             while (elapsed < duration)
             {
-                elapsed += Time.unscaledDeltaTime;
+                // Clamp frame spikes from scene loads so the fade smoothly interpolates every frame.
+                elapsed += Mathf.Min(Time.unscaledDeltaTime, 0.05f);
                 _transitionGroup.alpha = Mathf.Lerp(startAlpha, targetAlpha, ScreenMotion.EaseOut(elapsed / duration));
                 yield return null;
             }
             _transitionGroup.alpha = targetAlpha;
-            _transitionGroup.blocksRaycasts = targetAlpha > 0.001f;
-            _transitionGroup.interactable = targetAlpha > 0.001f;
+            var stillCovered = targetAlpha > 0.001f;
+            _transitionVisible = stillCovered;
+            _transitionGroup.blocksRaycasts = stillCovered;
+            _transitionGroup.interactable = stillCovered;
             _fadeRoutine = null;
             complete?.Invoke();
         }

@@ -11,7 +11,7 @@
 .node-actions Label { font-size: 20px; color: rgb(172, 203, 226); white-space: normal; margin-bottom: 16px; }
 .node-actions > Label, .node-actions > Button { flex-shrink: 0; }
 .node-actions .character-grid-name { margin-bottom: 0; }
-#choice-title { font-size: 28px; color: rgb(253, 221, 153); -unity-font-definition: url("../Art/UI/MainMenu/BarlowCondensed-SemiBoldItalic.ttf"); }
+#choice-title { font-size: 28px; color: rgb(253, 221, 153); -unity-font-definition: url("../Resources/UI/Fonts/Kanit-BoldItalic.ttf"); }
 .primary-button { min-height: 58px; padding: 12px 20px; margin-top: 12px; background-color: rgb(43, 107, 127); border-width: 1px; border-color: rgb(126, 180, 211); font-size: 23px; white-space: normal; }
 .primary-button:hover { background-color: rgb(54, 137, 156); }
 .route-error { flex-shrink: 0; min-height: 22px; margin-top: 14px; color: rgb(242, 183, 146); }
@@ -54,8 +54,8 @@
 .support-emblem { width: 58px; height: 58px; margin-right: 18px; flex-shrink: 0; -unity-background-scale-mode: scale-to-fit; }
 .support-rest .support-emblem { background-image: url('../Art/UI/Cardtype_Heal.png'); }
 .support-boon .support-emblem { background-image: url('../Art/UI/Currency/Diamond.png'); }
-.node-actions .support-title { font-size: 22px; letter-spacing: 1px; color: rgb(245, 230, 199); -unity-font-definition: url('../Art/UI/MainMenu/BarlowCondensed-ExtraBoldItalic.ttf'); margin-bottom: 4px; }
-.node-actions .support-value { font-size: 36px; color: rgb(164, 230, 193); -unity-font-definition: url('../Art/UI/MainMenu/BarlowCondensed-ExtraBoldItalic.ttf'); margin-bottom: 0; }
+.node-actions .support-title { font-size: 22px; letter-spacing: 1px; color: rgb(245, 230, 199); -unity-font-definition: url('../Resources/UI/Fonts/Kanit-BoldItalic.ttf'); margin-bottom: 4px; }
+.node-actions .support-value { font-size: 36px; color: rgb(164, 230, 193); -unity-font-definition: url('../Resources/UI/Fonts/Kanit-BoldItalic.ttf'); margin-bottom: 0; }
 .node-actions .support-boon .support-value { color: rgb(255, 218, 145); }
 .node-actions .support-copy { font-size: 19px; color: rgb(172, 194, 211); }
 .recovery-fighter { flex-direction: row; align-items: center; margin-top: 12px; padding-top: 8px; border-top-width: 1px; border-top-color: rgb(45, 70, 84); }

@@ -66,6 +66,8 @@ namespace FightingAllstar.Core.Studio
                     else if ((command.Kind == PassiveCommandKind.IncrementCounter || command.Kind == PassiveCommandKind.SetCounter) &&
                         (string.IsNullOrWhiteSpace(command.CounterKey) || command.CounterCap < 1 || command.Amount < 0))
                         Error(result, "action.counter", action.Id, "Counter commands require a key, positive cap, and nonnegative amount.");
+                    else if (command.Kind == PassiveCommandKind.ApplyCurrentDamageProfile && command.DamageProfile == null)
+                        Error(result, "action.damage-profile", action.Id, "ApplyCurrentDamageProfile requires an authored damage profile.");
                 }
                 else if (action.Kind == StudioActionKind.SpendResource || action.Kind == StudioActionKind.TransferResource)
                 {
@@ -112,8 +114,9 @@ namespace FightingAllstar.Core.Studio
                 var cap = BoundValue(policy.CapParameterId, policy.Definition.MaximumHealthDamageBp, parameters);
                 var cost = BoundValue(policy.CostParameterId, policy.Definition.ResourceCost, parameters);
                 var heal = BoundValue(policy.HealParameterId, policy.Definition.HealMaxHealthBp, parameters);
-                if (cap < 1 || cap > 10000 || cost < 0 || heal < 0 || heal > 10000 || cost > 0 && string.IsNullOrWhiteSpace(policy.Definition.ResourceKey))
-                    Error(result, "policy.values", policy.Id, "Cap must be 1–10000 bp; heal 0–10000 bp; resource cost nonnegative with a resource key when used.");
+                if (cap < 1 || cap > 10000 || cost < 0 || heal < 0 || heal > 10000 || cost > 0 && string.IsNullOrWhiteSpace(policy.Definition.ResourceKey) ||
+                    policy.Definition.Kind == CombatPolicyKind.UltimateGaugeCost && (policy.Definition.UltimateGaugeCost < 1 || policy.Definition.UltimateGaugeCost > 5))
+                    Error(result, "policy.values", policy.Id, "Cap must be 1–10000 bp; heal 0–10000 bp; ultimate cost 1–5; resource cost nonnegative with a resource key when used.");
                 var gate = policy.Definition.Gate;
                 if (gate == null || gate.MinimumTier < 0 || gate.MaximumTier > 5 || gate.MinimumTier > gate.MaximumTier ||
                     !Enum.IsDefined(typeof(PassivePresence), gate.Presence) || gate.Modes == 0 || (gate.Modes & ~BattleModeMask.All) != 0 || gate.AllowDefeatedOwner)
@@ -124,9 +127,7 @@ namespace FightingAllstar.Core.Studio
         private static bool StudioCommandSupported(PassiveCommandKind kind) =>
             kind == PassiveCommandKind.ExecuteEffect || kind == PassiveCommandKind.IncrementCounter ||
             kind == PassiveCommandKind.SetCounter || kind == PassiveCommandKind.ChangePowerGauge || kind == PassiveCommandKind.SetAbilityVariant ||
-            kind == PassiveCommandKind.IncreaseCurrentAttackPercent || kind == PassiveCommandKind.IncreaseCurrentDamageDealtPercent ||
-            kind == PassiveCommandKind.IgnoreCurrentTargetCritDefensePercent || kind == PassiveCommandKind.IncreaseCurrentDamageDealtByBaseStatPercent ||
-            kind == PassiveCommandKind.IncreaseCurrentCritChancePercent || kind == PassiveCommandKind.GuaranteeCurrentCritical;
+            AttackCommandRules.IsSupported(kind);
 
         private static void Bound(string id, StudioParameterUnit unit, Dictionary<string, StudioParameter> parameters, string source, StudioCompileResult result)
         {
@@ -192,8 +193,24 @@ namespace FightingAllstar.Core.Studio
                         foreach (var error in EffectRecipeValidator.Validate(new[] { recipe }, null)) Error(result, "operation.status-recipe", id, error);
                 }
             }
+            if (operation.ProcChanceBp < 0 || operation.ProcChanceBp > 10000)
+                Error(result, "operation.chance", id, "Operation proc chance must be between 0 and 10000 basis points.");
+            if (operation.Kind == CardEffectOperationKind.RemoveCard && (operation.Magnitude < 1 || operation.Magnitude > 10))
+                Error(result, "operation.remove-card", id, "Card removal count must be between 1 and 10.");
             if (operation.Kind == CardEffectOperationKind.ModifyCardRank && (operation.Magnitude < -2 || operation.Magnitude > 2 || operation.Magnitude == 0))
                 Error(result, "operation.rank", id, "Card rank change must be -2, -1, 1, or 2.");
+            if (operation.Kind == CardEffectOperationKind.ApplyElementalAura &&
+                (operation.Element < ElementId.Pyro || operation.Element > ElementId.Dendro))
+                Error(result, "operation.elemental-aura", id, "ApplyElementalAura requires Pyro, Hydro, Electro, Cryo, or Dendro.");
+            if (operation.Kind == CardEffectOperationKind.CastAbility)
+            {
+                if (!Enum.IsDefined(typeof(CastAbilityMode), operation.CastMode))
+                    Error(result, "operation.cast-mode", id, "CastAbility requires a valid mode.");
+                if (operation.CastMode == CastAbilityMode.OwnSkill && (operation.CastSkillSlot < 1 || operation.CastSkillSlot > 2))
+                    Error(result, "operation.cast-slot", id, "OwnSkill cast requires skill slot 1 or 2.");
+                if (operation.CastCardRank < 1 || operation.CastCardRank > 3)
+                    Error(result, "operation.cast-rank", id, "CastAbility rank must be between 1 and 3.");
+            }
         }
 
         private static void ValidateActionPath(string id, Dictionary<string, StudioActionNode> actions,

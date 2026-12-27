@@ -154,6 +154,7 @@ namespace FightingAllstar.Core.Combat
             var support = ActiveSupport(actor);
             var contactedTargets = new HashSet<string>(StringComparer.Ordinal);
             long actualDamage = 0;
+            long totalDamageDealt = 0;
             var killed = false;
             for (var index = resolution.EventStart; index < state.Events.Count; index++)
             {
@@ -161,6 +162,7 @@ namespace FightingAllstar.Core.Combat
                 if (evt.Kind != BattleEventKind.DamageApplied || evt.SourceId != actor.Id || evt.CardId != card.Id) continue;
                 if (evt.DamageOrigin == ElementalDamageOrigin.Card) contactedTargets.Add(evt.TargetId);
                 actualDamage += evt.HealthLost;
+                totalDamageDealt += Math.Max(0, evt.Amount);
                 killed |= evt.HealthLost > 0 && evt.HealthAfter == 0;
             }
             foreach (var target in targets)
@@ -180,6 +182,12 @@ namespace FightingAllstar.Core.Combat
                 var stats = StatusSystem.GetEffectiveStats(actor);
                 TryApplyRecovery(state, actor, actor, (int)Math.Min(int.MaxValue,
                     (long)stats.MaxHealth * effect.OnKillSelfHealMaxHealthBp / 10000), stats.MaxHealth, card.Id, "Defeat recovery.");
+            }
+            if (effect.OnKillSelfHealDamageDealtBp > 0 && killed && totalDamageDealt > 0 && actor.Health > 0)
+            {
+                var stats = StatusSystem.GetEffectiveStats(actor);
+                TryApplyRecovery(state, actor, actor, (int)Math.Min(int.MaxValue,
+                    totalDamageDealt * effect.OnKillSelfHealDamageDealtBp / 10000), stats.MaxHealth, card.Id, "Defeat recovery.");
             }
         }
 

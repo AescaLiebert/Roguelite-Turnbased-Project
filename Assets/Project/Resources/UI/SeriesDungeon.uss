@@ -1,148 +1,1531 @@
 @import url("../../UI/DungeonRouteMap.uss");
 
-.series-dungeon { background-color: rgb(15, 23, 30); }
-.series-dungeon, .series-dungeon * { -unity-font-definition: resource("UI/zh-cn"); }
-#series-dungeon-root .account-header Label, #series-dungeon-root .account-header Button { -unity-font-definition: resource("UI/zh-cn"); }
-.series-body { padding: 30px 54px 18px; }
-.series-header {
+/* ============================================================================
+   Series Dungeon — Ticket Card Deck UI with Moving Arcade Pattern Backdrop
+   ============================================================================ */
+
+.series-dungeon {
+    --sd-ink: #18171c;
+    --sd-cream: #f2efe7;
+    --sd-coral: #f05a7c;
+    --sd-gold: #f3b84b;
+    --sd-tray: #3f4a78;
+    background-color: #141418;
+    color: var(--sd-cream);
+    overflow: hidden;
+}
+
+.series-dungeon Label, .series-dungeon Button {
+    -unity-font-definition: url("../../Art/UI/CharacterInventory/Aloevera-ExtraBold.otf");
+}
+
+.series-dungeon Button:focus {
+    border-color: var(--sd-coral);
+}
+
+.series-dungeon .series-title,
+.series-dungeon .series-card-title,
+.series-dungeon .series-card-amount,
+.series-dungeon .series-summary,
+.series-dungeon .series-modal-eyebrow {
+    -unity-font-definition: resource("UI/ArchivoBlack-Regular");
+}
+
+.series-pattern {
+    opacity: 0.56;
+    background-image: url("../../Art/UI/PlayModes/ArcadePattern.png");
+    background-repeat: repeat;
+}
+
+/* ── Top Header Bar ─────────────────────────────────────────────────────────── */
+
+.series-topbar {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
     flex-shrink: 0;
-    padding-bottom: 18px;
-    border-bottom-width: 1px;
-    border-bottom-color: rgb(69, 82, 80);
+    padding: 22px 48px 10px;
 }
-.series-heading { flex-grow: 1; min-width: 0; }
-.series-title { font-size: 54px; color: rgb(251, 232, 190); white-space: normal; }
-.series-summary { margin-top: 2px; font-size: 20px; color: rgb(178, 199, 197); }
-.series-wallet {
+
+.series-topbar-left {
+    flex-direction: row;
+    align-items: center;
+    flex-grow: 1;
+    min-width: 0;
+}
+
+.series-topbar-right {
     flex-direction: row;
     align-items: center;
     flex-shrink: 0;
-    padding: 10px 16px;
-    margin-left: 12px;
-    border-width: 1px;
-    border-color: rgb(128, 107, 69);
-    border-radius: 5px;
-    background-color: rgb(45, 41, 30);
+    margin-left: 16px;
 }
-.series-wallet-gem { width: 12px; height: 12px; rotate: 45deg; background-color: rgb(244, 203, 116); margin-right: 12px; }
-.series-wallet-amount { color: rgb(255, 225, 162); font-size: 32px; margin-right: 9px; }
-.series-wallet-label { color: rgb(222, 197, 148); font-size: 14px; }
-.series-deck-scroll { flex-grow: 1; flex-basis: 0; min-height: 0; margin-top: 18px; }
-.series-deck-scroll .unity-scroll-view__content-container { flex-grow: 1; }
-.series-card-deck { flex-direction: row; justify-content: center; align-items: center; flex-grow: 1; min-height: 0; padding: 10px 0; }
+
+.series-pill-icon-btn, .series-circle-btn {
+    height: 44px;
+    border-radius: 22px;
+    border-width: 1.5px;
+    border-color: rgba(255, 255, 255, 0.22);
+    border-top-color: rgba(255, 255, 255, 0.34);
+    background-color: rgba(24, 24, 30, 0.94);
+    color: var(--sd-cream);
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition-property: background-color, border-color, scale;
+    transition-duration: 140ms;
+}
+
+.series-back-btn { width: 68px; }
+.series-circle-btn {
+    width: 44px;
+    margin-left: 10px;
+    font-size: 22px;
+    -unity-font-style: bold;
+}
+
+.series-pill-icon-btn:hover, .series-pill-icon-btn:focus,
+.series-circle-btn:hover, .series-circle-btn:focus {
+    background-color: #292a34;
+    border-color: var(--sd-coral);
+    scale: 1.05 1.05;
+}
+
+.series-pill-icon-btn:active, .series-circle-btn:active { scale: 0.96 0.96; }
+
+.series-btn-glyph { width: 22px; height: 22px; }
+
+.series-topbar-divider {
+    width: 2px;
+    height: 36px;
+    margin: 0 20px;
+    background-color: rgba(255, 255, 255, 0.28);
+    flex-shrink: 0;
+}
+
+.series-heading {
+    flex-grow: 1;
+    min-width: 0;
+    align-items: flex-start;
+}
+
+.series-title-row {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.series-title {
+    font-size: 38px;
+    color: var(--sd-cream);
+    -unity-font-style: italic;
+    margin-right: 16px;
+}
+
+.series-tape-badge {
+    padding: 4px 14px;
+    border-radius: 16px;
+    border-width: 1px;
+    border-color: rgba(240, 90, 124, 0.45);
+    background-color: rgba(24, 24, 32, 0.86);
+    color: #e6d8e0;
+    font-size: 14px;
+    -unity-font-style: italic;
+    margin-top: 4px;
+}
+
+.series-title-accent {
+    width: 280px;
+    height: 6px;
+    margin-top: 5px;
+}
+
+.series-wallet {
+    flex-direction: row;
+    align-items: center;
+    height: 46px;
+    padding: 0 20px 0 14px;
+    border-radius: 23px;
+    border-width: 1.5px;
+    border-color: rgba(255, 255, 255, 0.22);
+    border-top-color: rgba(255, 255, 255, 0.34);
+    background-color: rgba(24, 24, 30, 0.95);
+}
+
+.series-wallet-gem {
+    width: 26px;
+    height: 26px;
+    margin-right: 10px;
+    flex-shrink: 0;
+}
+
+.series-wallet-amount {
+    color: var(--sd-cream);
+    font-size: 22px;
+    margin-right: 7px;
+}
+
+.series-wallet-label {
+    color: #e2dfd7;
+    font-size: 20px;
+}
+
+/* ── Center Slate-Blue Card Tray ────────────────────────────────────────────── */
+
+.series-main {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-height: 0;
+    padding: 16px 48px 10px;
+}
+
+.series-tray {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-height: 0;
+    border-radius: 30px;
+    border-width: 1.5px;
+    border-color: rgba(162, 180, 236, 0.26);
+    background-color: rgba(63, 74, 120, 0.92);
+    padding: 24px 36px 28px;
+}
+
+.series-deck-scroll {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-height: 0;
+}
+
+.series-deck-scroll .unity-scroll-view__content-container {
+    flex-grow: 1;
+    justify-content: center;
+}
+
+.series-card-deck {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    flex-grow: 1;
+    min-height: 0;
+    padding: 4px 0;
+}
+
+/* ── Ticket Encounter / Boon Cards ──────────────────────────────────────────── */
+
 .series-card {
     flex-basis: 0;
     flex-grow: 1;
     min-width: 0;
-    max-width: 315px;
-    padding: 12px;
-    margin: 0 10px;
+    max-width: 392px;
+    height: 100%;
+    max-height: 640px;
+    margin: 0 14px;
+    padding: 16px 0 0 0;
+    border-width: 0;
+    background-color: transparent;
+    align-items: stretch;
+    transition-property: translate, scale;
+    transition-duration: 160ms;
+    transition-timing-function: ease-out;
+}
+
+.series-card:hover, .series-card:focus {
+    translate: 0 -8px;
+    scale: 1.02 1.02;
+}
+
+.series-card:active {
+    translate: 0 -2px;
+    scale: 0.99 0.99;
+}
+
+.series-card-bypassed { opacity: 0.42; }
+
+.series-card-barcode {
+    position: absolute;
+    top: 2px;
+    left: 20px;
+    width: 96px;
+    height: 26px;
+    opacity: 0;
+    translate: 0 6px;
+    transition-property: opacity, translate;
+    transition-duration: 160ms;
+    transition-timing-function: ease-out;
+}
+
+.series-card-boss .series-card-barcode,
+.series-card:hover .series-card-barcode,
+.series-card:focus .series-card-barcode {
+    opacity: 1;
+    translate: 0 0;
+}
+
+.series-card-frame {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-height: 0;
+    border-radius: 22px;
+    border-width: 3px;
+    border-color: #262834;
+    border-top-color: #3a3d4f;
+    background-color: #181920;
+    overflow: hidden;
+}
+
+.series-card-boss .series-card-frame,
+.series-card:hover .series-card-frame,
+.series-card:focus .series-card-frame {
+    border-width: 4px;
+    border-color: var(--sd-coral);
+}
+
+.series-card-refreshed .series-card-frame {
+    border-color: var(--sd-gold);
+}
+
+.series-card-header {
+    height: 54px;
+    flex-shrink: 0;
+    background-color: #181920;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 12px;
+}
+
+.series-card-title {
+    color: var(--sd-cream);
+    font-size: 23px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -unity-text-align: middle-center;
+}
+
+.series-card-art {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-height: 160px;
+    overflow: hidden;
+    align-items: center;
+    justify-content: center;
+    background-color: #151722;
+}
+
+.series-card-backdrop {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+}
+
+.series-card-portrait {
+    position: absolute;
+    left: -6%;
+    right: -6%;
+    top: 0%;
+    bottom: -10%;
+}
+
+.series-card-vignette {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 52px;
+    background-color: rgba(16, 17, 22, 0.34);
+}
+
+.series-card-lead-pill {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    max-width: 88%;
+    padding: 3px 10px;
+    border-radius: 10px;
+    background-color: rgba(18, 19, 25, 0.78);
+    border-width: 1px;
+    border-color: rgba(255, 255, 255, 0.16);
+    color: #efeae0;
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.series-boon-emblem {
+    width: 58%;
+    height: 58%;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.series-boon-emberseal { background-image: url("../../Art/UI/Artifacts/StrikersOath_IconV3/StrikersOath_Flower.png"); }
+.series-boon-ironward { background-image: url("../../Art/UI/Artifacts/BulwarksOath_IconV3/BulwarksOath_Crown.png"); }
+.series-boon-lifebloom { background-image: url("../../Art/UI/Artifacts/LifebloomsOath_IconV3/LifebloomsOath_Flower.png"); }
+.series-boon-starecho { background-image: url("../../Art/UI/Artifacts/StrikersOath_IconV3/StrikersOath_SandClock.png"); }
+
+.series-card-ticket {
+    height: 76px;
+    flex-shrink: 0;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    padding-top: 8px;
+}
+
+.series-card-gem {
+    width: 28px;
+    height: 28px;
+    margin-right: 8px;
+    flex-shrink: 0;
+}
+
+.series-card-amount {
+    color: var(--sd-ink);
+    font-size: 28px;
+    -unity-text-align: middle-center;
+}
+
+.series-card-unaffordable .series-card-amount {
+    color: #8a4b5a;
+}
+
+.series-feedback, .series-error {
+    color: #f6d598;
+    font-size: 16px;
+    margin-top: 6px;
+    white-space: normal;
+    -unity-text-align: middle-center;
+    flex-shrink: 0;
+}
+
+.series-error { color: #ff99a8; }
+
+/* ── Bottom Footer Bar ──────────────────────────────────────────────────────── */
+
+.series-footer {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    padding: 8px 48px 24px;
+}
+
+.series-footer-left, .series-footer-right {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+    min-width: 230px;
+}
+
+.series-footer-right { justify-content: flex-end; }
+
+.series-cream-pill {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    height: 52px;
+    padding: 0 24px;
+    border-radius: 26px;
     border-width: 2px;
-    border-radius: 12px;
-    background-color: rgb(26, 56, 61);
-    border-color: rgb(100, 153, 153);
-    transition-property: border-color, translate;
+    border-color: #d6cfc2;
+    border-top-color: #ffffff;
+    border-bottom-color: #b4ab9d;
+    background-color: var(--sd-cream);
+    color: var(--sd-ink);
+    transition-property: background-color, border-color, translate, scale;
+    transition-duration: 140ms;
+}
+
+.series-cream-pill:hover, .series-cream-pill:focus {
+    background-color: #ffffff;
+    border-color: var(--sd-coral);
+    translate: 0 -2px;
+    scale: 1.02 1.02;
+}
+
+.series-cream-pill:active {
+    translate: 0 1px;
+    scale: 0.98 0.98;
+}
+
+.series-cream-icon {
+    width: 22px;
+    height: 22px;
+    margin-right: 10px;
+    flex-shrink: 0;
+}
+
+.series-cream-label {
+    color: var(--sd-ink);
+    font-size: 20px;
+    -unity-font-style: italic;
+}
+
+.series-return-btn {
+    margin-left: 12px;
+    background-color: #ffcf00;
+    border-color: #d6a200;
+    border-top-color: #fff2a1;
+    color: var(--sd-ink);
+    font-size: 18px;
+    -unity-font-style: italic;
+}
+
+.series-refresh-btn {
+    padding-right: 10px;
+}
+
+.series-refresh-badge {
+    min-width: 34px;
+    height: 32px;
+    margin-left: 12px;
+    padding: 0 8px;
+    border-radius: 16px;
+    background-color: var(--sd-coral);
+    color: var(--sd-ink);
+    font-size: 19px;
+    -unity-text-align: middle-center;
+}
+
+.series-refresh-btn:disabled .series-refresh-badge {
+    background-color: #7c7a84;
+    color: #d8d6de;
+}
+
+/* ── Stage Progress Track ───────────────────────────────────────────────────── */
+
+.series-stage-tracker {
+    flex-grow: 1;
+    min-width: 0;
+    align-items: center;
+    justify-content: center;
+    padding: 0 16px;
+}
+
+.series-stage-heading {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.series-stage-line {
+    width: 76px;
+    height: 1.5px;
+    background-color: rgba(242, 239, 231, 0.30);
+    margin: 0 16px;
+}
+
+.series-summary {
+    font-size: 24px;
+    color: var(--sd-cream);
+    -unity-font-style: italic;
+    -unity-text-align: middle-center;
+}
+
+.series-progress {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+}
+
+.series-track-link {
+    width: 36px;
+    height: 2.5px;
+    background-color: rgba(164, 170, 192, 0.42);
+    flex-shrink: 1;
+}
+
+.series-track-link-cleared {
+    background-color: var(--sd-cream);
+}
+
+.series-progress-node {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border-width: 2.5px;
+    border-color: #7c8298;
+    background-color: #1c1d24;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.series-progress-cleared {
+    background-color: var(--sd-cream);
+    border-color: var(--sd-cream);
+}
+
+.series-progress-current {
+    width: 28px;
+    height: 28px;
+    border-width: 3px;
+    border-color: var(--sd-coral);
+    background-color: #1c1d24;
+}
+
+.series-progress-current-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--sd-coral);
+}
+
+.series-progress-boss {
+    width: 34px;
+    height: 34px;
+    border-width: 2.5px;
+    border-color: var(--sd-gold);
+    background-color: #241e18;
+}
+
+.series-progress-boss.series-progress-current {
+    border-width: 3.5px;
+    border-color: var(--sd-coral);
+    background-color: #2e1b22;
+}
+
+.series-progress-boss.series-progress-cleared {
+    background-color: #3c321d;
+    border-color: #ffe08a;
+}
+
+.series-boss-skull {
+    width: 20px;
+    height: 20px;
+}
+
+.series-progress-dense .series-track-link { width: 18px; }
+
+/* ── Modals (Inspector, Run Details, Help) ──────────────────────────────────── */
+
+.series-inspector {
+    top: 0;
+    background-color: rgba(8, 9, 14, 0.82);
+}
+
+.series-dialog {
+    width: 760px;
+    max-width: 94%;
+    max-height: 90%;
+    flex-grow: 0;
+    height: 620px;
+    border-radius: 26px;
+    border-width: 2px;
+    border-color: #5b6696;
+    border-top-color: #93a1da;
+    background-color: #191b24;
+    padding: 22px 26px;
+}
+
+.series-help-dialog {
+    height: auto;
+    width: 620px;
+}
+
+.series-modal-toolbar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    padding-bottom: 12px;
+    margin-bottom: 10px;
+    border-bottom-width: 1px;
+    border-bottom-color: rgba(154, 168, 224, 0.24);
+}
+
+.series-modal-eyebrow {
+    font-size: 22px;
+    color: var(--sd-cream);
+    -unity-font-style: italic;
+}
+
+.series-modal-close {
+    height: 38px;
+    padding: 0 18px;
+    border-radius: 19px;
+    border-width: 1.5px;
+    border-color: rgba(255, 255, 255, 0.24);
+    background-color: #252734;
+    color: var(--sd-cream);
+    font-size: 16px;
+    -unity-font-style: italic;
+}
+
+.series-modal-close:hover, .series-modal-close:focus {
+    background-color: var(--sd-coral);
+    border-color: #ffffff;
+    color: var(--sd-ink);
+}
+
+.series-dialog .stage-inspection-scroll { margin-top: 4px; }
+.series-dialog .series-error { margin-bottom: 6px; }
+.series-dialog .stage-boon { background-image: none; }
+.series-dialog .support-preview {
+    border-radius: 18px;
+    background-color: #212432;
+    border-width: 1.5px;
+    border-color: rgba(154, 168, 224, 0.30);
+    border-left-width: 5px;
+    border-left-color: var(--sd-coral);
+}
+.series-dialog .support-boon .support-emblem { background-image: none; }
+.series-dialog .node-actions .support-value { color: #e4c6ff; }
+.series-dialog .node-actions #choice-title {
+    color: var(--sd-cream);
+    -unity-font-definition: resource("UI/ArchivoBlack-Regular");
+    -unity-font-style: italic;
+}
+
+.series-commit-actions {
+    flex-shrink: 0;
+    padding-top: 8px;
+}
+
+.series-dialog .primary-button {
+    min-height: 54px;
+    border-radius: 27px;
+    border-width: 2px;
+    border-color: #c83e60;
+    border-top-color: #ff9db3;
+    background-color: var(--sd-coral);
+    color: var(--sd-ink);
+    font-size: 22px;
+    -unity-font-style: italic;
+    -unity-font-definition: resource("UI/ArchivoBlack-Regular");
+}
+
+.series-dialog .primary-button:hover, .series-dialog .primary-button:focus {
+    background-color: #ff7c99;
+    border-color: #ffffff;
+}
+
+.series-details-meta {
+    font-size: 16px;
+    color: #c8d0ea;
+    margin-bottom: 12px;
+    white-space: normal;
+}
+
+.series-details-content { padding-bottom: 12px; }
+
+.series-roster-row {
+    flex-direction: row;
+    align-items: center;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    border-radius: 14px;
+    background-color: #212432;
+    border-width: 1px;
+    border-color: rgba(154, 168, 224, 0.20);
+}
+
+.series-roster-row-defeated { opacity: 0.56; }
+
+.series-roster-copy {
+    flex-grow: 1;
+    min-width: 0;
+    margin-left: 12px;
+}
+
+.series-roster-name {
+    font-size: 17px;
+    color: var(--sd-cream);
+}
+
+.series-roster-hp {
+    font-size: 14px;
+    color: #9be8c2;
+    margin-top: 2px;
+}
+
+.series-roster-row-defeated .series-roster-hp { color: #ff8e9e; }
+
+.series-hp-track {
+    height: 7px;
+    margin-top: 5px;
+    border-radius: 4px;
+    background-color: #11131b;
+    overflow: hidden;
+}
+
+.series-hp-fill {
+    height: 100%;
+    border-radius: 4px;
+    background-color: #5ee0a8;
+}
+
+.series-details-footer {
+    flex-direction: row;
+    justify-content: flex-end;
+    padding-top: 10px;
+    border-top-width: 1px;
+    border-top-color: rgba(154, 168, 224, 0.20);
+    flex-shrink: 0;
+}
+
+.series-danger-pill {
+    height: 44px;
+    padding: 0 22px;
+    border-radius: 22px;
+    border-width: 1.5px;
+    border-color: #b44b5a;
+    background-color: #3a1d24;
+    color: #ffd5dc;
+    font-size: 17px;
+    -unity-font-style: italic;
+}
+
+.series-danger-pill:hover, .series-danger-pill:focus {
+    background-color: #632734;
+    border-color: #ff99a8;
+}
+
+.series-help-list { padding: 4px 0 8px; }
+.series-help-item {
+    font-size: 17px;
+    color: #e4e2dc;
+    margin-bottom: 12px;
+    white-space: normal;
+}
+
+/* ── Responsive Layout Overrides ────────────────────────────────────────────── */
+
+.series-compact .series-topbar { padding: 14px 28px 6px; }
+.series-compact .series-title { font-size: 28px; }
+.series-compact .series-title-accent { width: 210px; height: 5px; }
+.series-compact .series-main { padding: 6px 28px 4px; }
+.series-compact .series-tray { padding: 10px 16px 14px; border-radius: 22px; }
+.series-compact .series-card { margin: 0 8px; max-width: 280px; }
+.series-compact .series-card-header { height: 42px; }
+.series-compact .series-card-title { font-size: 18px; }
+.series-compact .series-card-art { min-height: 130px; }
+.series-compact .series-card-ticket { height: 60px; }
+.series-compact .series-card-amount { font-size: 22px; }
+.series-compact .series-card-gem { width: 22px; height: 22px; }
+.series-compact .series-footer { padding: 6px 28px 14px; }
+.series-compact .series-footer-left, .series-compact .series-footer-right { min-width: 170px; }
+.series-compact .series-cream-pill { height: 44px; padding: 0 16px; }
+.series-compact .series-refresh-btn { padding-right: 8px; }
+.series-compact .series-cream-label { font-size: 16px; }
+.series-compact .series-summary { font-size: 19px; }
+.series-compact .series-stage-line { width: 34px; margin: 0 10px; }
+.series-compact .series-track-link { width: 22px; }
+
+.series-narrow .series-topbar { padding: 12px 16px 6px; flex-wrap: wrap; }
+.series-narrow .series-tape-badge { display: none; }
+.series-narrow .series-main { padding: 6px 14px 4px; }
+.series-narrow .series-tray { padding: 8px 10px 12px; }
+.series-narrow .series-card { margin: 0 5px; padding-top: 12px; }
+.series-narrow .series-card-header { height: 38px; padding: 2px 6px; }
+.series-narrow .series-card-title { font-size: 15px; }
+.series-narrow .series-card-ticket { height: 54px; }
+.series-narrow .series-card-amount { font-size: 18px; }
+.series-narrow .series-card-gem { width: 18px; height: 18px; margin-right: 4px; }
+.series-narrow .series-footer { padding: 6px 14px 14px; flex-wrap: wrap; }
+.series-narrow .series-footer-left, .series-narrow .series-footer-right { min-width: 0; }
+.series-narrow .series-stage-line { display: none; }
+.series-narrow .series-track-link { width: 12px; }
+
+/* ── Full-Page Encounter Stage Info & Card-Zoom Transition ──────────────────── */
+
+.series-transition-card {
+    overflow: hidden;
+    border-width: 4px;
+    border-radius: 22px;
+    background-color: #181920;
+}
+
+.stage-page {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-color: #11131b;
+    overflow: hidden;
+}
+
+.stage-page-hero-wrap {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 58%;
+    overflow: hidden;
+}
+
+.stage-page-hero-bg {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+}
+
+.stage-page-hero-art {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-size: cover;
+    background-position-x: center;
+    background-position-y: top;
+    background-repeat: no-repeat;
+}
+
+.stage-page-hero-scrim {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.stage-page-topbar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    padding: 22px 44px 10px;
+}
+
+.stage-page-topbar-left {
+    flex-direction: row;
+    align-items: center;
+}
+
+.stage-page-back-btn {
+    margin-left: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 24px;
+}
+
+.stage-page-crumb {
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.stage-page-stage-label {
+    font-size: 26px;
+    color: var(--sd-cream);
+    -unity-font-definition: resource("UI/ArchivoBlack-Regular");
+    -unity-font-style: italic;
+}
+
+.stage-page-series-label {
+    font-size: 13px;
+    letter-spacing: 1.6px;
+    color: #b7bed8;
+}
+
+.stage-page-body {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-height: 0;
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: stretch;
+    padding: 10px 48px 34px;
+}
+
+.stage-page-panel {
+    width: 47%;
+    min-width: 520px;
+    max-width: 780px;
+    flex-grow: 0;
+    border-radius: 28px;
+    border-width: 2px;
+    border-color: rgba(146, 166, 224, 0.28);
+    border-top-color: rgba(196, 210, 255, 0.42);
+    background-color: rgba(20, 22, 34, 0.94);
+    padding: 26px 30px 24px;
+}
+
+.stage-page-header {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+    padding-bottom: 18px;
+    margin-bottom: 14px;
+    border-bottom-width: 1px;
+    border-bottom-color: rgba(154, 168, 224, 0.22);
+}
+
+.stage-page-accent-slash {
+    width: 10px;
+    height: 54px;
+    margin-right: 16px;
+    border-radius: 5px;
+    rotate: 16deg;
+    background-color: #4a9eff;
+    flex-shrink: 0;
+}
+
+.stage-page-accent-elite { background-color: #8476ff; }
+.stage-page-accent-boss { background-color: var(--sd-coral); }
+
+.stage-page-title-stack {
+    flex-grow: 1;
+    min-width: 0;
+}
+
+.stage-page-title {
+    font-size: 36px;
+    color: var(--sd-cream);
+    -unity-font-definition: resource("UI/ArchivoBlack-Regular");
+    -unity-font-style: italic;
+    white-space: normal;
+}
+
+.stage-page-subtitle {
+    font-size: 13px;
+    letter-spacing: 1.8px;
+    color: #aeb7d6;
+    margin-top: 2px;
+}
+
+.stage-page-reward-pill {
+    flex-direction: row;
+    align-items: center;
+    height: 40px;
+    padding: 0 16px 0 12px;
+    margin-left: 12px;
+    border-radius: 20px;
+    border-width: 1.5px;
+    border-color: rgba(176, 146, 245, 0.45);
+    background-color: rgba(40, 34, 62, 0.90);
+    flex-shrink: 0;
+}
+
+.stage-page-reward-gem {
+    width: 22px;
+    height: 22px;
+    margin-right: 6px;
+    flex-shrink: 0;
+}
+
+.stage-page-reward-value {
+    font-size: 20px;
+    color: #f3e9ff;
+    -unity-font-definition: resource("UI/ArchivoBlack-Regular");
+}
+
+.stage-page-scroll {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-height: 0;
+}
+
+.stage-page-actions .stage-identity { display: none; }
+.stage-page-actions .stage-formation-heading,
+.stage-page-actions .stage-reward-heading-row {
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+.stage-page-actions .stage-formation-heading Label,
+.stage-page-actions .stage-reward-heading-row Label {
+    font-size: 19px;
+    color: #e9e6de;
+}
+.stage-page-actions .stage-team-cc { color: #ffcf5c; }
+.stage-page-actions .stage-tactic {
+    font-size: 14px;
+    color: #b7c2df;
+    margin-bottom: 10px;
+}
+.stage-page-actions #enemy-info-grid .character-grid-card {
+    background-color: rgba(29, 32, 48, 0.92);
+    border-color: rgba(146, 166, 224, 0.28);
+    border-radius: 14px;
+    padding: 6px;
+    height: auto;
+    min-height: 0;
+}
+.stage-page-actions #enemy-info-grid .character-grid-card:hover {
+    border-color: var(--sd-coral);
+    background-color: rgba(42, 46, 68, 0.96);
+}
+
+.stage-page-commit {
+    flex-shrink: 0;
+    padding-top: 14px;
+}
+
+.stage-page-commit .primary-button {
+    min-height: 62px;
+    width: 100%;
+    border-radius: 31px;
+    border-width: 2px;
+    border-color: #d6cfc2;
+    border-top-color: #ffffff;
+    border-bottom-color: #b4ab9d;
+    background-color: var(--sd-cream);
+    color: var(--sd-ink);
+    font-size: 24px;
+    -unity-font-definition: resource("UI/ArchivoBlack-Regular");
+    -unity-font-style: italic;
+    transition-property: background-color, border-color, translate, scale;
     transition-duration: 150ms;
 }
-.series-card-elite { background-color: rgb(66, 43, 49); border-color: rgb(181, 111, 105); }
-.series-card-boss { background-color: rgb(61, 42, 67); border-color: rgb(166, 119, 171); }
-.series-card-boon { background-color: rgb(59, 48, 31); border-color: rgb(174, 137, 71); }
-.series-card:hover, .series-card:focus { border-color: rgb(255, 224, 153); translate: 0 -4px; }
-.series-card-bypassed { opacity: 0.48; }
-.series-card-refreshed { border-color: rgb(235, 194, 117); }
-.series-card-kind {
-    color: rgb(243, 226, 181);
-    font-size: 17px;
-    -unity-font-style: bold;
-    -unity-text-align: middle-center;
-    letter-spacing: 1px;
-    margin: 6px 0 10px;
+
+.stage-page-commit .primary-button:hover,
+.stage-page-commit .primary-button:focus {
+    background-color: #ffffff;
+    border-color: var(--sd-coral);
+    translate: 0 -2px;
+    scale: 1.01 1.01;
 }
-.series-card-art {
-    height: 296px;
+
+.stage-page-commit .primary-button:active {
+    translate: 0 1px;
+    scale: 0.99 0.99;
+}
+
+.series-compact .stage-page-topbar { padding: 14px 28px 6px; }
+.series-compact .stage-page-body { padding: 6px 28px 20px; }
+.series-compact .stage-page-panel { width: 52%; min-width: 420px; padding: 18px 22px 18px; }
+.series-compact .stage-page-title { font-size: 28px; }
+.series-compact .stage-page-commit .primary-button { min-height: 52px; font-size: 20px; }
+.series-compact .stage-page-actions #enemy-info-grid .character-grid-card { padding: 5px; height: auto; min-height: 0; }
+
+.series-narrow .stage-page-hero-wrap { width: 100%; opacity: 0.35; }
+.series-narrow .stage-page-panel { width: 100%; min-width: 0; }
+
+/* ── Series Deck Pending Boon Pick Cue ──────────────────────────────────────── */
+
+.series-card-boon-pending .series-card-frame {
+    border-width: 4px;
+    border-color: #6d96f8;
+}
+
+.series-card-boon-pending .series-card-amount {
+    color: #2b5bd7;
+    font-size: 22px;
+}
+
+/* ── Full-Page Choose a Boon View (Kanit Typography, Notched Ticket Cards) ─── */
+
+.series-dungeon .boon-page {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-color: #121322;
     overflow: hidden;
+}
+
+.series-dungeon .boon-page Label,
+.series-dungeon .boon-page Button {
+    -unity-font-definition: url("Fonts/Kanit-SemiBold.ttf");
+    -unity-font-style: normal;
+}
+
+.series-dungeon .boon-page Button:focus {
+    border-color: #7ca3ff;
+}
+
+.boon-page-backdrop {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+}
+
+.boon-page-topbar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    padding: 24px 44px 8px;
+}
+
+.boon-page-topbar-left {
+    flex-direction: row;
+    align-items: center;
+}
+
+.boon-back-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 22px;
+    border-width: 1.5px;
+    border-color: rgba(255, 255, 255, 0.24);
+    border-top-color: rgba(255, 255, 255, 0.36);
+    background-color: rgba(24, 26, 42, 0.86);
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition-property: background-color, border-color, scale;
+    transition-duration: 150ms;
+}
+
+.boon-back-btn:hover,
+.boon-back-btn:focus {
+    background-color: rgba(42, 48, 76, 0.95);
+    border-color: #82a7ff;
+    scale: 1.06 1.06;
+}
+
+.boon-back-btn:active {
+    scale: 0.95 0.95;
+}
+
+.boon-back-icon {
+    width: 22px;
+    height: 22px;
+}
+
+.boon-topbar-divider {
+    width: 1.5px;
+    height: 28px;
+    margin: 0 18px;
+    background-color: rgba(255, 255, 255, 0.26);
+    flex-shrink: 0;
+}
+
+.boon-topbar-title {
+    font-size: 24px;
+    color: #f1eee7;
+    letter-spacing: 0.3px;
+}
+
+.boon-wallet {
+    flex-direction: row;
+    align-items: center;
+    height: 44px;
+    padding: 0 20px 0 14px;
+    border-radius: 22px;
+    border-width: 1.5px;
+    border-color: rgba(255, 255, 255, 0.22);
+    border-top-color: rgba(255, 255, 255, 0.32);
+    background-color: rgba(22, 24, 38, 0.88);
+}
+
+.boon-wallet-gem {
+    width: 24px;
+    height: 24px;
+    margin-right: 10px;
+    flex-shrink: 0;
+}
+
+.boon-wallet-text {
+    font-size: 19px;
+    color: #f1eee7;
+}
+
+/* ── Choose a Boon Center Composition ───────────────────────────────────────── */
+
+.boon-page-body {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-height: 0;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 40px 44px;
+}
+
+.boon-page-heading {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 44px;
+    flex-shrink: 0;
+}
+
+.boon-heading-ornament {
+    width: 152px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+.boon-page-title {
+    font-size: 42px;
+    color: #f3efe7;
+    margin: 0 28px;
+    letter-spacing: 0.4px;
+    -unity-text-align: middle-center;
+}
+
+.boon-page-cards {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* ── Boon Choice Card (Rounded Top + Concave Notched Bottom Silhouette) ────── */
+
+.boon-choice-card {
+    width: 316px;
+    height: 476px;
+    margin: 0 20px;
+    padding: 8px;
+    border-width: 0;
+    background-color: transparent;
+    overflow: visible;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    transition-property: translate, scale, opacity;
+    transition-duration: 180ms;
+    transition-timing-function: ease-out;
+}
+
+.boon-choice-card:focus {
+    border-width: 0;
+}
+
+.boon-choice-card:hover {
+    translate: 0 -6px;
+    scale: 1.015 1.015;
+}
+
+.boon-choice-card:active {
+    scale: 0.99 0.99;
+}
+
+.boon-choice-card.boon-choice-selected {
+    translate: 0 -10px;
+    scale: 1.032 1.032;
+    opacity: 1;
+}
+
+.boon-choice-card.boon-choice-selected:hover {
+    translate: 0 -12px;
+    scale: 1.038 1.038;
+}
+
+.boon-choice-card.boon-choice-dimmed {
+    opacity: 0.93;
+    scale: 0.985 0.985;
+}
+
+.boon-choice-card.boon-choice-dimmed:hover {
+    opacity: 1;
+    translate: 0 -6px;
+    scale: 1.01 1.01;
+}
+
+.boon-card-surface,
+.boon-card-outline {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    overflow: visible;
+}
+
+.boon-card-top {
+    height: 57.5%;
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
-    border-width: 1px;
-    border-color: rgba(199, 194, 170, 0.32);
-    border-radius: 6px;
-    background-color: rgb(15, 35, 40);
+    padding: 18px 18px 26px;
 }
-.series-card-elite .series-card-art { background-color: rgb(45, 27, 34); }
-.series-card-boss .series-card-art { background-color: rgb(36, 24, 47); }
-.series-card-boon .series-card-art { background-color: rgb(42, 33, 24); }
-.series-card-portrait { width: 100%; height: 100%; }
-.series-boon-emblem {
-    width: 66%;
-    height: 68%;
-    -unity-background-scale-mode: scale-to-fit;
+
+.boon-card-emblem {
+    width: 112px;
+    height: 112px;
+    margin-bottom: 16px;
+    flex-shrink: 0;
 }
-.series-boon-emberseal { background-image: url("../../Art/UI/Artifacts/StrikersOath_IconV3/StrikersOath_Flower.png"); }
-.series-boon-ironward { background-image: url("../../Art/UI/Artifacts/BulwarksOath_IconV3/BulwarksOath_Crown.png"); }
-.series-boon-lifebloom { background-image: url("../../Art/UI/Artifacts/LifebloomsOath_IconV3/LifebloomsOath_Feather.png"); }
-.series-boon-starecho { background-image: url("../../Art/UI/Artifacts/StrikersOath_IconV3/StrikersOath_SandClock.png"); }
-.series-card-title {
-    min-height: 60px;
-    color: rgb(250, 239, 216);
-    font-size: 35px;
-    white-space: normal;
+
+.boon-card-title {
+    font-size: 27px;
+    color: #f5f2eb;
     -unity-text-align: middle-center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+    padding: 0 6px;
 }
-.series-card-amount {
-    padding: 10px 0 5px;
-    border-top-width: 1px;
-    border-top-color: rgba(211, 201, 172, 0.35);
-    color: rgb(164, 233, 198);
-    font-size: 20px;
-    white-space: normal;
-    -unity-text-align: middle-center;
+
+.boon-card-bottom {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-height: 0;
+    padding: 20px 22px 20px;
 }
-.series-card-boon .series-card-amount { color: rgb(255, 212, 136); }
-.series-footer { align-items: center; flex-shrink: 0; padding-top: 8px; }
-.series-feedback, .series-error { color: rgb(246, 209, 147); font-size: 17px; white-space: normal; -unity-text-align: middle-center; }
-.series-feedback { min-height: 24px; }
-.series-progress { flex-direction: row; flex-wrap: wrap; justify-content: center; margin: 3px 0 14px; }
-.series-progress-step {
-    width: 38px;
-    height: 33px;
-    margin: 3px;
+
+.boon-card-effect-scroll {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-height: 0;
+    width: 100%;
+}
+
+.boon-card-effect-scroll .unity-scroll-view__content-viewport {
+    flex-grow: 1;
+}
+
+.boon-card-effect-scroll .unity-scroll-view__content-container {
+    flex-grow: 1;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 4px 6px;
+}
+
+.boon-card-effect-scroll .unity-scroller--vertical {
+    width: 6px;
+    margin-left: 2px;
+}
+
+.boon-card-effect-scroll .unity-scroller--vertical .unity-scroller__low-button,
+.boon-card-effect-scroll .unity-scroller--vertical .unity-scroller__high-button {
+    display: none;
+}
+
+.boon-card-effect-scroll .unity-scroller--vertical .unity-scroller__slider {
+    width: 6px;
+    min-width: 6px;
+    margin: 2px 0;
+}
+
+.boon-card-effect-scroll .unity-scroller--vertical .unity-base-slider__tracker {
+    background-color: rgba(44, 44, 58, 0.12);
+    border-width: 0;
     border-radius: 3px;
-    background-color: rgb(38, 52, 55);
-    color: rgb(177, 199, 194);
+}
+
+.boon-card-effect-scroll .unity-scroller--vertical .unity-base-slider__dragger {
+    background-color: rgba(62, 68, 96, 0.38);
+    border-width: 0;
+    border-radius: 3px;
+    width: 6px;
+    left: 0;
+}
+
+.boon-card-effect-scroll .unity-scroller--vertical .unity-base-slider__dragger:hover {
+    background-color: rgba(54, 96, 210, 0.65);
+}
+
+.boon-card-effect-text {
+    font-size: 22px;
+    color: #23242c;
+    white-space: normal;
+    -unity-text-align: middle-center;
+    width: 100%;
+    padding: 0;
+    margin: auto 0;
+}
+
+.boon-selection-hint {
     font-size: 16px;
+    color: rgba(204, 214, 242, 0.72);
+    margin-top: 22px;
+    min-height: 22px;
     -unity-text-align: middle-center;
 }
-.series-progress-boss { background-color: rgb(78, 56, 76); color: rgb(248, 203, 223); }
-.series-progress-cleared { background-color: rgb(49, 98, 86); color: rgb(200, 246, 217); }
-.series-progress-current { background-color: rgb(239, 205, 134); color: rgb(27, 33, 28); -unity-font-style: bold; }
-.series-footer-actions { flex-direction: row; justify-content: center; }
-.series-secondary {
-    padding: 7px 15px;
-    margin: 0 5px;
-    border-width: 1px;
-    border-radius: 4px;
-    border-color: rgb(92, 118, 117);
-    background-color: rgb(23, 39, 43);
-    font-size: 19px;
+
+.boon-selection-hint-active {
+    color: #9ec0ff;
 }
-.series-secondary:hover { background-color: rgb(42, 61, 61); }
-.series-inspector { top: 0; }
-.series-dialog { width: 740px; max-width: 100%; max-height: 94%; flex-grow: 0; height: 620px; border-color: rgb(155, 135, 91); }
-.series-close { align-self: flex-end; margin-bottom: 8px; }
-.series-dialog .stage-inspection-scroll { margin-top: 6px; }
-.series-dialog .series-error { margin-bottom: 5px; }
-.compact-layout .series-body { padding: 18px 28px 12px; }
-.compact-layout .series-title { font-size: 39px; }
-.compact-layout .series-card { max-width: 260px; }
-.compact-layout .series-card-art { height: 200px; }
-.compact-layout .series-card-title { min-height: 48px; font-size: 28px; }
-.compact-layout .series-card-amount { font-size: 17px; }
-.narrow-layout .series-body { padding: 18px 14px 12px; }
-.narrow-layout .series-card { margin: 0 4px; padding: 7px; }
-.narrow-layout .series-card-art { height: 156px; }
-.narrow-layout .series-card-title { min-height: 52px; font-size: 22px; }
-.narrow-layout .series-card-amount, .narrow-layout .series-card-kind { font-size: 14px; }
+
+.boon-page-error {
+    font-size: 16px;
+    color: #ff99a8;
+    margin-top: 6px;
+    -unity-text-align: middle-center;
+}
+
+/* ── Confirm CTA Pill ───────────────────────────────────────────────────────── */
+
+.boon-page-footer {
+    margin-top: 18px;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.boon-confirm-btn {
+    width: 280px;
+    height: 58px;
+    border-radius: 29px;
+    border-width: 2px;
+    border-color: #cfc6b6;
+    border-top-color: #faf6ee;
+    border-bottom-color: #b4aa98;
+    background-color: #e7dfd2;
+    color: #1a1b23;
+    font-size: 24px;
+    letter-spacing: 0.4px;
+    -unity-text-align: middle-center;
+    transition-property: background-color, border-color, translate, scale, opacity;
+    transition-duration: 150ms;
+}
+
+.boon-confirm-btn:hover,
+.boon-confirm-btn:focus {
+    background-color: #f6f0e5;
+    border-color: #88aeff;
+    border-top-color: #ffffff;
+    translate: 0 -2px;
+    scale: 1.025 1.025;
+}
+
+.boon-confirm-btn:active {
+    translate: 0 1px;
+    scale: 0.98 0.98;
+}
+
+.boon-confirm-btn:disabled {
+    background-color: rgba(226, 218, 206, 0.16);
+    border-color: rgba(196, 206, 236, 0.22);
+    border-top-color: rgba(218, 226, 250, 0.26);
+    border-bottom-color: rgba(140, 150, 180, 0.16);
+    color: rgba(235, 232, 226, 0.42);
+    translate: 0 0;
+    scale: 1 1;
+}
+
+/* ── Boon Transition Proxy Card ─────────────────────────────────────────────── */
+
+.boon-transition-proxy {
+    position: absolute;
+    overflow: hidden;
+    border-width: 3px;
+    border-radius: 22px;
+    border-color: #7ca3ff;
+    background-color: #191b2c;
+}
+
+/* ── Boon Page Responsive Overrides ─────────────────────────────────────────── */
+
+.series-compact .boon-page-topbar { padding: 16px 28px 4px; }
+.series-compact .boon-topbar-title { font-size: 20px; }
+.series-compact .boon-wallet { height: 38px; padding: 0 16px 0 12px; }
+.series-compact .boon-wallet-text { font-size: 16px; }
+.series-compact .boon-page-body { padding: 2px 24px 26px; }
+.series-compact .boon-page-heading { margin-bottom: 24px; }
+.series-compact .boon-heading-ornament { width: 100px; height: 18px; }
+.series-compact .boon-page-title { font-size: 32px; margin: 0 18px; }
+.series-compact .boon-choice-card { width: 236px; height: 358px; margin: 0 12px; padding: 7px; }
+.series-compact .boon-card-top { padding: 14px 12px 20px; }
+.series-compact .boon-card-emblem { width: 82px; height: 82px; margin-bottom: 10px; }
+.series-compact .boon-card-title { font-size: 21px; }
+.series-compact .boon-card-bottom { padding: 16px 14px 14px; }
+.series-compact .boon-card-effect-text { font-size: 17px; }
+.series-compact .boon-selection-hint { font-size: 14px; margin-top: 14px; }
+.series-compact .boon-page-footer { margin-top: 12px; }
+.series-compact .boon-confirm-btn { width: 224px; height: 48px; border-radius: 24px; font-size: 20px; }
+
+.series-narrow .boon-heading-ornament { width: 48px; }
+.series-narrow .boon-page-title { font-size: 26px; margin: 0 12px; }
+.series-narrow .boon-choice-card { width: 194px; height: 306px; margin: 0 7px; padding: 6px; }
+.series-narrow .boon-card-emblem { width: 64px; height: 64px; margin-bottom: 8px; }
+.series-narrow .boon-card-title { font-size: 17px; }
+.series-narrow .boon-card-effect-text { font-size: 14px; }
+.series-narrow .boon-confirm-btn { width: 196px; height: 44px; font-size: 18px; }
+

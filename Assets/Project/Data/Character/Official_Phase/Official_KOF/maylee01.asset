@@ -1,0 +1,80 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee29a43cb258c704eb29ebc05fba9245, type: 3}
+  m_Name: maylee01
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterObject
+  definitionId: fighter.official.maylee01
+  runtimeReady: 1
+  familyId: family.maylee
+  seriesId: series.kof2001
+  role: 
+  mainPhase: 3
+  subPhase: 3
+  traitIds:
+  - trait.women
+  - trait.kof
+  - trait.women-fighter-team
+  - trait.korea
+  passiveSourceDescription: "\u0e40\u0e1e\u0e34\u0e48\u0e21\u0e40\u0e1a\u0e2a\u0e34\u0e01\u0e40\u0e40\u0e2a\u0e15\u0e17\u0e43\u0e2b\u0e49\u0e17\u0e35\u0e21 \"\u0e40\u0e01\u0e32\u0e2b\u0e25\u0e35\" 25%"
+  passiveSourceType: 2
+  passiveRestriction: 1
+  passiveDefinition: {fileID: 11400000, guid: 72457487cec9ec95b63bf7c5a6b769bb, type: 2}
+  studioSchema: 1
+  studioMetadataJson: "{\"CategoryId\":3201,\"MainPhase\":3,\"SubPhase\":3,\"SchemaVersion\":1,\"RuntimeReady\":true,\"Id\":\"fighter.official.maylee01\",\"SourceId\":\"notion:2a1104a3188c429996155fc6e3720f5c\",\"SourceRecord\":0,\"DisplayName\":\"Maylee 2001\",\"FamilyId\":\"family.maylee\",\"Role\":\"\",\"SeriesId\":\"series.kof2001\",\"AttributeId\":\"attribute.blue\",\"RarityId\":\"rarity.ssr\",\"TraitIds\":[\"trait.women\",\"trait.kof\",\"trait.women-fighter-team\",\"trait.korea\"],\"BaseStats\":{\"Attack\":470,\"Defense\":345,\"MaxHealth\":6400,\"CombatClass\":3760,\"HasDerivedCombatClass\":false,\"CombatClassReferenceValue\":0,\"CombatClassFlatBonus\":0,\"ConstellationCombatClassBonus\":0,\"CombatClassReferenceScore\":0,\"CombatClassGrowthScore\":0,\"PierceBp\":3000,\"ResistanceBp\":2000,\"RegenerationBp\":1500,\"CritChanceBp\":3000,\"CritDamageBp\":14500,\"CritResistanceBp\":3500,\"CritDefenseBp\":3500,\"RecoveryBp\":11000,\"BlockChanceBp\":1000,\"BlockPowerBp\":2000,\"LifeStealBp\":1000,\"EvadeBp\":0,\"PerceptionBp\":10000,\"ControlBp\":10000,\"AvoidanceBp\":10000,\"ReflectDamageBp\":0,\"DamageOverTimeDealtBp\":0,\"DamageDealtBp\":0,\"AdditionalDamageDealtBp\":0,\"ShieldEfficiencyBp\":0,\"ElementalModifiers\":[]},\"StatGrowth\":{\"AttackBp\":2135,\"DefenseBp\":2135,\"HealthBp\":2135,\"CombatClassBp\":0},\"ArtifactLoadout\":[],\"Skills\":[],\"PassiveId\":\"fighter.official.maylee01.passive\",\"PassiveSource\":{\"SourceType\":\"Off-Field\",\"Description\":\"\u0e40\u0e1e\u0e34\u0e48\u0e21\u0e40\u0e1a\u0e2a\u0e34\u0e01\u0e40\u0e40\u0e2a\u0e15\u0e17\u0e43\u0e2b\u0e49\u0e17\u0e35\u0e21 \\\"\u0e40\u0e01\u0e32\u0e2b\u0e25\u0e35\\\" 25%\",\"Restriction\":\"All\",\"Provenance\":\"Notion:7DS-Clone-Database\",\"Wording\":{\"Text\":\"Increase <color=#60A5FA><b>Korea allies</b></color>' Basic Stats by <color=#FBBF24><b>25%</b></color> (works On-Field and in SUB).\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},\"Passive\":null,\"HolyRelicSource\":{\"Description\":\"[Holy Relic : \u0e2b\u0e32\u0e01\u0e08\u0e31\u0e14\u0e17\u0e35\u0e21 \u201c\u0e40\u0e01\u0e32\u0e2b\u0e25\u0e35\u201d \u0e17\u0e31\u0e49\u0e07\u0e2b\u0e21\u0e14(\u0e23\u0e48\u0e27\u0e21\u0e16\u0e36\u0e07\u0e0a\u0e48\u0e2d\u0e07SUB) \u0e40\u0e21\u0e37\u0e48\u0e2d\u0e40\u0e23\u0e34\u0e48\u0e21\u0e40\u0e17\u0e34\u0e23\u0e4c\u0e19\u0e08\u0e30\u0e1f\u0e37\u0e49\u0e19\u0e1f\u0e39 HP 10% \u0e40\u0e21\u0e37\u0e48\u0e2d\u0e08\u0e1a\u0e40\u0e17\u0e34\u0e23\u0e4c\u0e19\u0e08\u0e30\u0e21\u0e35\u0e42\u0e2d\u0e01\u0e32\u0e28 30%(75%LV.MAX) \u0e2a\u0e38\u0e48\u0e21\u0e21\u0e2d\u0e1a\u0e1a\u0e31\u0e1e\u0e40\u0e1e\u0e34\u0e48\u0e21\u0e2d\u0e31\u0e15\u0e23\u0e32\u0e1b\u0e49\u0e2d\u0e07\u0e01\u0e31\u0e19\u0e04\u0e23\u0e34 +40% 1 \u0e40\u0e17\u0e34\u0e23\u0e4c\u0e19]\",\"EnabledInPrototype\":false,\"Provenance\":\"Notion:7DS-Clone-Database\"},\"ReviewNotes\":[],\"SourceTraits\":[],\"SourceStats\":[],\"UltimateTiers\":[],\"HasUltimateCardSettings\":true,\"UltimateCategory\":5,\"UltimateTargetScope\":3,\"UltimateDamageAnimation\":{\"HitCount\":5,\"Range\":0,\"Reaction\":4,\"ReactionTiming\":0,\"ResolvedHitCount\":5},\"StatsProvenance\":0}"
+  studioBundleHash: studio-bundle-v1:2e41acdcd760ab632f9c98d9699e181638fea1bee07b6c913c560faf6f6908e3
+  studioAuthoringJson: "{\"SchemaVersion\":5,\"Id\":\"studio.native.c10d22819668c076ebc9716737260d76\",\"Name\":\"Maylee 2001\",\"SourceCharacterId\":\"fighter.official.maylee01\",\"LegacyCharacter\":null,\"AuthoredCharacter\":null,\"OwnsOpeningGauge\":false,\"ReplacedNativeReactionIds\":[],\"NativeReactionOrder\":[],\"CompatibilityReasons\":{},\"Parameters\":[],\"Rules\":[],\"Conditions\":[],\"Actions\":[],\"Modules\":[],\"Resources\":[],\"Statuses\":[],\"Policies\":[],\"AbilityVariants\":[],\"AbilityOverrides\":[],\"Description\":{\"SchemaVersion\":1,\"Id\":\"description.default\",\"OwnerId\":\"studio.native.c10d22819668c076ebc9716737260d76\",\"DefaultLocale\":\"en\",\"Locales\":[{\"Locale\":\"en\",\"ReviewState\":\"Draft\",\"ReviewedTextHash\":\"\",\"ReviewedGameplayHash\":\"\",\"Blocks\":[{\"Id\":\"paragraph.main\",\"Kind\":0,\"StyleId\":\"\",\"Source\":\"\u0e40\u0e1e\u0e34\u0e48\u0e21\u0e40\u0e1a\u0e2a\u0e34\u0e01\u0e40\u0e40\u0e2a\u0e15\u0e17\u0e43\u0e2b\u0e49\u0e17\u0e35\u0e21 \\\"\u0e40\u0e01\u0e32\u0e2b\u0e25\u0e35\\\" 25%\",\"MechanicIds\":[],\"HasFallback\":true,\"Branches\":[],\"DetachedSnippetOrigins\":[]}]}],\"Bindings\":[]},\"Presentation\":{\"Id\":\"presentation.default\",\"ActorAssetGuid\":null,\"ActionClipGuid\":null,\"ReactionClipGuid\":null,\"DurationMilliseconds\":1000}}"
+  studioLibraryJson: "{\"SchemaVersion\":1,\"Terms\":[{\"Id\":\"keyword.power-gauge\",\"Revision\":1,\"Category\":\"Resource\",\"GameplayDefinitionId\":\"\",\"StyleId\":\"style.keyword\",\"Names\":[{\"Locale\":\"en\",\"Text\":\"Power Gauge\"},{\"Locale\":\"th\",\"Text\":\"\u0e40\u0e01\u0e08\u0e1e\u0e25\u0e31\u0e07\"}],\"Definitions\":[{\"Locale\":\"en\",\"Text\":\"Resource used to activate an ultimate.\"},{\"Locale\":\"th\",\"Text\":\"\u0e17\u0e23\u0e31\u0e1e\u0e22\u0e32\u0e01\u0e23\u0e17\u0e35\u0e48\u0e43\u0e0a\u0e49\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e2d\u0e2d\u0e01\u0e17\u0e48\u0e32\u0e44\u0e21\u0e49\u0e15\u0e32\u0e22\"}],\"Aliases\":[],\"Deprecated\":false,\"Tooltip\":null}],\"Styles\":[{\"Id\":\"style.keyword\",\"Revision\":1,\"Name\":\"Keyword\",\"Color\":\"#70D6FF\",\"Bold\":true,\"Italic\":false},{\"Id\":\"style.value\",\"Revision\":1,\"Name\":\"Bound value\",\"Color\":\"#FFD580\",\"Bold\":true,\"Italic\":false}],\"Snippets\":[{\"Id\":\"snippet.opening-gauge\",\"Name\":\"\",\"Category\":\"Wording\",\"UsageNotes\":\"\",\"Revision\":1,\"Inputs\":[{\"Id\":\"amount\",\"Kind\":0},{\"Id\":\"resource\",\"Kind\":1}],\"Templates\":[{\"Locale\":\"en\",\"Text\":\"At battle start, active allies gain {{value:$amount|integer}} {{term:$resource}}.\"},{\"Locale\":\"th\",\"Text\":\"\u0e40\u0e21\u0e37\u0e48\u0e2d\u0e40\u0e23\u0e34\u0e48\u0e21\u0e15\u0e48\u0e2d\u0e2a\u0e39\u0e49 \u0e40\u0e1e\u0e34\u0e48\u0e21{{term:$resource}} {{value:$amount|integer}} \u0e08\u0e38\u0e14\u0e43\u0e2b\u0e49\u0e1e\u0e31\u0e19\u0e18\u0e21\u0e34\u0e15\u0e23\u0e17\u0e35\u0e48\u0e2d\u0e22\u0e39\u0e48\u0e43\u0e19\u0e2a\u0e19\u0e32\u0e21\u0e41\u0e25\u0e30\u0e22\u0e31\u0e07\u0e21\u0e35\u0e0a\u0e35\u0e27\u0e34\u0e15\"}]}]}"
+  id: 3201
+  fighterName: Maylee 2001
+  fighterPic: {fileID: 21300000, guid: 6b355b55cd41a3e45b9615eb3e54f20c, type: 3}
+  fighterIcon: {fileID: 0}
+  fighterFull: {fileID: 21300000, guid: 6b355b55cd41a3e45b9615eb3e54f20c, type: 3}
+  fighterPassive: {fileID: 0}
+  fighterCard1: {fileID: 0}
+  fighterCard2: {fileID: 0}
+  fighterUltimate: {fileID: 0}
+  fighter3DPrefab: {fileID: 413966902510188558, guid: e90363883aa40f44caa193cce3ffdb5b, type: 3}
+  fighter3DMesh: {fileID: 0}
+  fighter3DMaterial: {fileID: 0}
+  fighterModelYawOffset: 0
+  Skill1: {fileID: 11400000, guid: 92a4967a8b8bbe0ce2338022160440e5, type: 2}
+  Skill2: {fileID: 11400000, guid: 0b223ece9424ae328f8487a9ae7b5b2d, type: 2}
+  Ultimate: {fileID: 11400000, guid: 0b5bdcf7398352101ccaf7b5a237cfdd, type: 2}
+  FighterAttribute: 2
+  FighterRarity: 2
+  fighterLevel: 1
+  fighterAwakening: 0
+  fighterUltimateLevel: 1
+  LevelGrowth:
+    AttackBp: 2135
+    DefenseBp: 2135
+    HealthBp: 2135
+  Classpower: 3760
+  attack: 470
+  defense: 345
+  health: 6400
+  SecondaryStats:
+    PierceRate: 30
+    Resistance: 20
+    Regenerate: 15
+    CritChance: 30
+    CritDmg: 145
+    CritResistance: 35
+    CritDefense: 35
+    RecoveryRate: 110
+    BlockChance: 10
+    BlockPower: 20
+    LifeSteal: 10
+    AvoidanceRate: 100
+    EvadeRate: 0
+    ControlRate: 100
+    PerceptionRate: 100

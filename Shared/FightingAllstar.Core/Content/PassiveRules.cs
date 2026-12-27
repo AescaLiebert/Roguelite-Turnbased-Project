@@ -7,18 +7,20 @@ namespace FightingAllstar.Core.Content
     public enum BattleModeMask { PvE = 1, PvP = 2, All = PvE | PvP }
     public enum PassivePresence { LivingRoster, LivingActive, LivingReserve }
     public enum PassiveRelation { Any, Self, Allies, Enemies }
-    public enum PassiveScaling { Constant, FieldStatusStacks, OwnerCounter, OwnerStat, OwnerRemainingHealth, OwnerMissingHealth }
+    public enum PassiveScaling { Constant, FieldStatusStacks, OwnerCounter, OwnerStat, OwnerRemainingHealth, OwnerMissingHealth, OwnerPowerGauge, TeamPowerGauge, TeamUltimateLevel }
     public enum PassiveEventKind { BattleStarted, TeamTurnStarted, TeamTurnEnded, GaugeChanged,
         BeforeAction, BeforeDamage, DamageResolved, AfterAction, FighterDefeated, StatusApplied, StatusRemoved, Healed, ReserveEntered,
-        ResourceChanged, BeforeDefeat, DamageCapReached, BeforeDamageCommit, EntityHit, ElementalReactionTriggered }
+        ResourceChanged, BeforeDefeat, DamageCapReached, BeforeDamageCommit, EntityHit, ElementalReactionTriggered, LethalSaveTriggered, AttackEvaded,
+        CardMoved, CardMerged }
     public enum PassiveCommandKind
     {
         IncrementCounter, ChangePowerGauge, ExecuteEffect, SetCounter,
         IncreaseCurrentAttackPercent, IncreaseCurrentDamageDealtPercent,
         IgnoreCurrentTargetCritDefensePercent, IncreaseCurrentDamageDealtByBaseStatPercent, SetAbilityVariant,
-        IncreaseCurrentCritChancePercent, GuaranteeCurrentCritical
+        IncreaseCurrentCritChancePercent, GuaranteeCurrentCritical, IncreaseCurrentDamageDealtByEffectiveStatPercent,
+        PreventCurrentBlock, IncreaseCurrentDefenderBasicStatsPercent, ApplyCurrentDamageProfile
     }
-    public enum PassiveValueSource { Fixed, ActualGaugeLost, RemovedStatusLayers, EventDamage, EventHealing, Binding, OwnerMissingHealthPercent, HighestActiveGauge }
+    public enum PassiveValueSource { Fixed, ActualGaugeLost, RemovedStatusLayers, EventDamage, EventHealing, Binding, OwnerMissingHealthPercent, HighestActiveGauge, OwnerCounter, OwnerStatusStacks, LivingAlliesCount }
     public enum PassiveEffectBindingField { None, Magnitude, DamageCoefficientBp, DamageFixedAmount, HealFixedAmount, HealCoefficientBp, StatusStackCount }
     public enum PassiveLimitScope { None, Battle, OwnerTurn, RootAction, RootActionTarget, Event }
     public enum PassiveDamageTiming { EachHit, FinalHit, OnContact, AfterAction }
@@ -44,7 +46,13 @@ namespace FightingAllstar.Core.Content
         public string TraitId;
         public string SeriesId;
         public string FamilyId;
-        public PassiveTargetFilter Clone() => (PassiveTargetFilter)MemberwiseClone();
+        public List<string> RarityIds = new List<string>();
+        public PassiveTargetFilter Clone()
+        {
+            var copy = (PassiveTargetFilter)MemberwiseClone();
+            copy.RarityIds = RarityIds != null ? new List<string>(RarityIds) : new List<string>();
+            return copy;
+        }
     }
 
     [Serializable]
@@ -93,6 +101,7 @@ namespace FightingAllstar.Core.Content
         public StatId ScalingStat;
         public int ScalingCoefficientBp = 10000;
         public CardEffectOperationDefinition Effect;
+        public DamageProfileDefinition DamageProfile;
         public string SkillId;
         public string VariantId;
         public bool VariantUnlocked;
@@ -100,6 +109,7 @@ namespace FightingAllstar.Core.Content
         {
             var copy = (PassiveCommandDefinition)MemberwiseClone();
             copy.Effect = Effect?.Clone();
+            copy.DamageProfile = DamageProfile?.Clone();
             return copy;
         }
     }
@@ -112,10 +122,15 @@ namespace FightingAllstar.Core.Content
         public PassiveEventKind Trigger;
         public PassiveDamageTiming DamageTiming;
         public bool OwnTeamTurnOnly;
+        public bool EnemyTeamTurnOnly;
         public PassiveRelation ActorRelation;
         public PassiveRelation TargetRelation;
         public bool CardOriginOnly;
+        public bool SingleTargetCardOnly;
+        public bool RequireCounter;
+        public bool ExcludeCounter;
         public bool ExcludeUltimate;
+        public bool OncePerRootAction;
         public bool RequireGaugeLoss;
         public bool RequireCritical;
         public bool RequireBlocked;
@@ -129,6 +144,7 @@ namespace FightingAllstar.Core.Content
         public int RequiredSkillSlot;
         public string RequiredEntityDefinitionId;
         public DamageFamily DamageFamily;
+        public DotType RequiredDotType;
         public bool FilterCategory;
         public CardCategory Category;
         public int MinimumRank;
@@ -188,8 +204,14 @@ namespace FightingAllstar.Core.Content
                     !Enum.IsDefined(typeof(ElementalDamageOrigin), rule.DamageOrigin)))
                     errors.Add(rule.Id + ": damage origin filters require a damage-resolved trigger and valid origin.");
                 if (!Enum.IsDefined(typeof(ElementId), rule.RequiredDamageElement) ||
-                    rule.RequiredDamageElement != ElementId.None && rule.Trigger != PassiveEventKind.DamageResolved)
-                    errors.Add(rule.Id + ": element filters require a damage-resolved trigger.");
+                    rule.RequiredDamageElement != ElementId.None &&
+                    rule.Trigger != PassiveEventKind.DamageResolved &&
+                    rule.Trigger != PassiveEventKind.BeforeAction &&
+                    rule.Trigger != PassiveEventKind.BeforeDamage)
+                    errors.Add(rule.Id + ": element filters require a damage or before-action trigger.");
+                if (!Enum.IsDefined(typeof(DotType), rule.RequiredDotType) ||
+                    rule.RequiredDotType != DotType.None && rule.Trigger != PassiveEventKind.DamageResolved)
+                    errors.Add(rule.Id + ": DOT type filters require a damage-resolved trigger.");
                 if (!Enum.IsDefined(typeof(ElementId), rule.RequiredReactionElement) ||
                     rule.RequiredReactionElement != ElementId.None && rule.Trigger != PassiveEventKind.ElementalReactionTriggered)
                     errors.Add(rule.Id + ": reaction element filters require an elemental-reaction trigger.");
@@ -221,11 +243,15 @@ namespace FightingAllstar.Core.Content
                     if (rule.FilterRemovalReason && (rule.Trigger != PassiveEventKind.StatusRemoved ||
                         !Enum.IsDefined(typeof(StatusRemovalReason), rule.RemovalReason)))
                         errors.Add(rule.Id + ": removal reason requires a status-removal trigger.");
+                    if (rule.FilterStatusBehavior && rule.Trigger != PassiveEventKind.StatusRemoved &&
+                        rule.Trigger != PassiveEventKind.StatusApplied)
+                        errors.Add(rule.Id + ": status behavior filter requires a status lifecycle trigger.");
                     if (!string.IsNullOrEmpty(rule.EventResourceKey) && rule.Trigger != PassiveEventKind.ResourceChanged)
                         errors.Add(rule.Id + ": resource filter requires a resource-change trigger.");
                     if (!string.IsNullOrEmpty(rule.EventStatusRecipeId) && rule.Trigger != PassiveEventKind.StatusApplied &&
-                        rule.Trigger != PassiveEventKind.StatusRemoved)
-                        errors.Add(rule.Id + ": status filter requires a status lifecycle trigger.");
+                        rule.Trigger != PassiveEventKind.StatusRemoved && rule.Trigger != PassiveEventKind.LethalSaveTriggered &&
+                        rule.Trigger != PassiveEventKind.DamageResolved)
+                        errors.Add(rule.Id + ": status filter requires a status lifecycle or damage-resolved trigger.");
                     if (rule.Trigger == PassiveEventKind.BeforeDamage && rule.Actions?.Count > 0)
                         errors.Add(rule.Id + ": BeforeDamage accepts synchronous fixed local modifiers, not composed side effects.");
                     if (rule.Trigger == PassiveEventKind.BeforeDamage && (rule.RequireCritical || rule.RequireBlocked || rule.ElseCommands?.Count > 0))
@@ -256,8 +282,9 @@ namespace FightingAllstar.Core.Content
                     errors.Add(rule.Id + ": counter has no writer.");
                 if (rule.Scaling == PassiveScaling.FieldStatusStacks && string.IsNullOrWhiteSpace(rule.ScalingKey))
                     errors.Add(rule.Id + ": status tag required.");
-                if (rule.Scaling == PassiveScaling.FieldStatusStacks && !Enum.IsDefined(typeof(PassiveRelation), rule.ScalingRelation))
-                    errors.Add(rule.Id + ": invalid status-stack source relation.");
+                if ((rule.Scaling == PassiveScaling.FieldStatusStacks || rule.Scaling == PassiveScaling.TeamPowerGauge ||
+                     rule.Scaling == PassiveScaling.TeamUltimateLevel) && !Enum.IsDefined(typeof(PassiveRelation), rule.ScalingRelation))
+                    errors.Add(rule.Id + ": invalid scaling source relation.");
                 if (rule.Scaling == PassiveScaling.OwnerStat && !Enum.IsDefined(typeof(StatId), rule.SourceStat))
                     errors.Add(rule.Id + ": invalid source stat.");
                 if ((rule.Scaling == PassiveScaling.OwnerRemainingHealth || rule.Scaling == PassiveScaling.OwnerMissingHealth) &&
@@ -293,9 +320,11 @@ namespace FightingAllstar.Core.Content
                         modifier.ResolvedDotType != DotType.None && Enum.IsDefined(typeof(DotType), modifier.ResolvedDotType) &&
                         modifier.ResolvedOperation == ModifierOperation.PercentagePoints;
                     var reactionDamageModifier = modifier?.ResolvedTarget == ModifierTarget.ElementalReactionDamageDealt &&
-                        modifier.ResolvedReaction != ElementalReactionId.None && Enum.IsDefined(typeof(ElementalReactionId), modifier.ResolvedReaction) &&
+                        (modifier.ResolvedReaction != ElementalReactionId.None && Enum.IsDefined(typeof(ElementalReactionId), modifier.ResolvedReaction) ||
+                         modifier.ResolvedElement != ElementId.None && Enum.IsDefined(typeof(ElementId), modifier.ResolvedElement)) &&
                         modifier.ResolvedOperation == ModifierOperation.PercentagePoints;
-                    var gaugeGainModifier = modifier?.ResolvedTarget == ModifierTarget.PowerGaugeGainRate &&
+                    var gaugeGainModifier = (modifier?.ResolvedTarget == ModifierTarget.PowerGaugeGainRate ||
+                        modifier?.ResolvedTarget == ModifierTarget.DamageTakenDebuffPotency) &&
                         modifier.ResolvedOperation == ModifierOperation.PercentagePoints;
                     if (modifier == null || modifier.ScaleByStatusPotency ||
                         (!statModifier && !bundleModifier && !damageModifier && !finalReduction && !elementalModifier && !entityModifier && !dotTypeModifier && !reactionDamageModifier && !gaugeGainModifier))
@@ -368,37 +397,43 @@ namespace FightingAllstar.Core.Content
                 (command.Effect?.Kind != CardEffectOperationKind.ApplyStatus || command.Effect.Status == null))
                 errors.Add(rule.Id + ": status stack binding requires a status application.");
             if (rule.ExecutionVersion == 1 && rule.Trigger == PassiveEventKind.BeforeDamage &&
-                command.Kind != PassiveCommandKind.IncreaseCurrentAttackPercent &&
-                command.Kind != PassiveCommandKind.IncreaseCurrentDamageDealtPercent &&
-                command.Kind != PassiveCommandKind.IgnoreCurrentTargetCritDefensePercent &&
-                command.Kind != PassiveCommandKind.IncreaseCurrentDamageDealtByBaseStatPercent && command.Kind != PassiveCommandKind.IncreaseCurrentCritChancePercent && command.Kind != PassiveCommandKind.GuaranteeCurrentCritical)
+                !AttackCommandRules.IsSupported(command.Kind))
                 errors.Add(rule.Id + ": BeforeDamage command cannot mutate authoritative state while calculating a hit.");
+            if (command.Kind == PassiveCommandKind.ApplyCurrentDamageProfile && command.DamageProfile == null)
+                errors.Add(rule.Id + ": ApplyCurrentDamageProfile requires an authored damage profile.");
             if (command.ValueSource == PassiveValueSource.ActualGaugeLost &&
                 (rule.Trigger != PassiveEventKind.GaugeChanged || !rule.RequireGaugeLoss))
                 errors.Add(rule.Id + ": gauge-loss values require a gauge-loss trigger.");
             var critChanceFromMissingHealth = command.Kind == PassiveCommandKind.IncreaseCurrentCritChancePercent &&
                 command.ValueSource == PassiveValueSource.OwnerMissingHealthPercent;
+            var damageFromOwnerStacks = command.Kind == PassiveCommandKind.IncreaseCurrentDamageDealtPercent &&
+                (command.ValueSource == PassiveValueSource.OwnerCounter || command.ValueSource == PassiveValueSource.OwnerStatusStacks);
+            if (damageFromOwnerStacks && (rule.Trigger != PassiveEventKind.BeforeDamage ||
+                string.IsNullOrWhiteSpace(command.ValueBinding) && string.IsNullOrWhiteSpace(command.CounterKey)))
+                errors.Add(rule.Id + ": owner counter/stack-scaled Before Damage bonus requires a counter key or status recipe ID.");
             if (command.ValueSource == PassiveValueSource.OwnerMissingHealthPercent &&
                 (!critChanceFromMissingHealth || rule.Trigger != PassiveEventKind.BeforeDamage ||
                  rule.ActorRelation != PassiveRelation.Self || command.Amount > 10000))
                 errors.Add(rule.Id + ": owner missing-health values require a self-owned Before Damage crit chance bonus capped at 100%.");
-            if ((command.Kind == PassiveCommandKind.IncreaseCurrentAttackPercent ||
-                 command.Kind == PassiveCommandKind.IncreaseCurrentDamageDealtPercent ||
-                 command.Kind == PassiveCommandKind.IgnoreCurrentTargetCritDefensePercent ||
-                 command.Kind == PassiveCommandKind.IncreaseCurrentDamageDealtByBaseStatPercent || command.Kind == PassiveCommandKind.IncreaseCurrentCritChancePercent || command.Kind == PassiveCommandKind.GuaranteeCurrentCritical) &&
+            if (AttackCommandRules.IsSupported(command.Kind) &&
                 (rule.Trigger != PassiveEventKind.BeforeDamage ||
-                 command.ValueSource != PassiveValueSource.Fixed && !critChanceFromMissingHealth))
-                errors.Add(rule.Id + ": current damage modifiers require a fixed-value Before Damage reaction.");
-            if (command.Kind == PassiveCommandKind.IncreaseCurrentDamageDealtByBaseStatPercent &&
+                 command.ValueSource != PassiveValueSource.Fixed && !critChanceFromMissingHealth && !damageFromOwnerStacks))
+                errors.Add(rule.Id + ": current damage modifiers require a supported Before Damage reaction.");
+            if ((command.Kind == PassiveCommandKind.IncreaseCurrentDamageDealtByBaseStatPercent ||
+                 command.Kind == PassiveCommandKind.IncreaseCurrentDamageDealtByEffectiveStatPercent) &&
                 !Enum.IsDefined(typeof(StatId), command.ScalingStat))
                 errors.Add(rule.Id + ": stat-scaled damage bonus requires a valid source stat.");
-            if (command.Kind == PassiveCommandKind.IncreaseCurrentDamageDealtByBaseStatPercent &&
+            if ((command.Kind == PassiveCommandKind.IncreaseCurrentDamageDealtByBaseStatPercent ||
+                 command.Kind == PassiveCommandKind.IncreaseCurrentDamageDealtByEffectiveStatPercent) &&
                 command.ScalingCoefficientBp < 0)
                 errors.Add(rule.Id + ": stat-scaled damage bonus modifier cannot be negative.");
             if (command.Kind == PassiveCommandKind.IgnoreCurrentTargetCritDefensePercent && command.Amount > 10000)
                 errors.Add(rule.Id + ": crit-defense ignore cannot exceed 100%.");
             if (command.Kind == PassiveCommandKind.ExecuteEffect && command.Effect == null)
                 errors.Add(rule.Id + ": effect command requires an operation.");
+            if (command.Kind == PassiveCommandKind.ExecuteEffect && command.Effect != null &&
+                (command.Effect.ProcChanceBp < 0 || command.Effect.ProcChanceBp > 10000))
+                errors.Add(rule.Id + ": effect proc chance must be between 0 and 10000 basis points.");
             if (command.Kind == PassiveCommandKind.ExecuteEffect)
                 errors.AddRange(EffectRecipeValidator.ValidateValue(command.Effect?.Value));
             if (command.Kind == PassiveCommandKind.ExecuteEffect && command.Effect?.Kind == CardEffectOperationKind.ApplyStatus &&
@@ -466,10 +501,7 @@ namespace FightingAllstar.Core.Content
                     foreach (var command in action.Commands ?? new List<PassiveCommandDefinition>())
                     {
                         ValidateCommand(rule, command, counters, errors);
-                        if (command != null && (command.Kind == PassiveCommandKind.IncreaseCurrentAttackPercent ||
-                            command.Kind == PassiveCommandKind.IncreaseCurrentDamageDealtPercent ||
-                            command.Kind == PassiveCommandKind.IgnoreCurrentTargetCritDefensePercent ||
-                            command.Kind == PassiveCommandKind.IncreaseCurrentDamageDealtByBaseStatPercent || command.Kind == PassiveCommandKind.IncreaseCurrentCritChancePercent || command.Kind == PassiveCommandKind.GuaranteeCurrentCritical))
+                        if (command != null && AttackCommandRules.IsSupported(command.Kind))
                             errors.Add(rule.Id + "/" + action.Id + ": local hit modifiers belong to synchronous BeforeDamage commands.");
                     }
                 ValidateActions(rule, action.Children, counters, errors, path, depth + 1, ref count);

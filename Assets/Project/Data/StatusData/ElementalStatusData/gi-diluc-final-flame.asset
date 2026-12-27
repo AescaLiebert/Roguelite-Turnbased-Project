@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9666d9fe4691a054dae7deae827391e9, type: 3}
+  m_Name: gi-diluc-final-flame
+  m_EditorClassIdentifier: Assembly-CSharp::FightingAllstar.Presentation.Combat.StatusVisualData
+  id: status.buff.final-flame
+  displayName: "Final Flame"
+  icon: {fileID: 21300000, guid: 504b011bba3241e4299dfa99ea871305, type: 3}
+  actorVisualEffect: 0
+  shieldVisualProfile: {fileID: 0}
+  polarity: 0
+  keywords:
+  - "Final Flame"
+  - "status.buff.final-flame"
+  description: "Reduces Damage Taken by 5% and increases Pyro Damage Dealt by 4% per stack (max 3 stacks)."
+  useRecipeDescription: 0

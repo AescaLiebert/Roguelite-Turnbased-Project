@@ -5,7 +5,7 @@ namespace FightingAllstar.Core.Content
 {
     public enum DamageFamily { Normal, True, Additional, DamageOverTime, Destructive, ElementalReaction, Spread }
     public enum DotType { None, Bleed, Shock, Poison, FrostBite, Corrosion }
-    public enum StatScaling { Attack, Defense, MaxHealth, Fixed, SpecificStat, CurrentHealth }
+    public enum StatScaling { Attack, Defense, MaxHealth, Fixed, SpecificStat, CurrentHealth, MissingHealth }
     public enum SourceProvenance { Supplied, Derived, Proposal, GeneratedStartingValue }
     public enum StatId
     {
@@ -16,12 +16,12 @@ namespace FightingAllstar.Core.Content
         // Append new values to keep numeric IDs in saved stat lines and authored content stable.
         DamageOverTimeDealt, DamageDealt, AdditionalDamageDealt, ShieldEfficiency
     }
-    public enum EffectKind { Damage, ApplyStatus, Heal, Cleanse, RemoveBuffs, RemoveDebuffs, ChangePowerGauge, ModifyCardRank, RemoveStance, None, Summon, TransferStats, ExecuteCommand, ApplyField }
+    public enum EffectKind { Damage, ApplyStatus, Heal, Cleanse, RemoveBuffs, RemoveDebuffs, ChangePowerGauge, ModifyCardRank, RemoveStance, None, Summon, TransferStats, ExecuteCommand, ApplyField, RemoveCard, CastAbility }
     public enum StatusPolarity { Buff, Debuff, Neutral }
     public enum StatusColor { Normal, Grey }
     public enum ModifierOperation { Flat, PercentOfBase, PercentagePoints, Multiplier }
     // Keep numeric IDs stable for existing authored Unity/JSON assets.
-    public enum ModifierTarget { Stat, DamageDealt, DamageTaken, FinalDamageDealt, FinalDamageTaken, FinalDamageReduction, NormalDamageReduction, StatBundle, UltimateDamageDealt, AttributeAdvantageDamageDealt, ElementalDamageDealt, ElementalResistance, EntityDamageDealt, SingleTargetDamageDealt, DotTypeDamageDealt, ElementalReactionDamageDealt, PowerGaugeGainRate }
+    public enum ModifierTarget { Stat, DamageDealt, DamageTaken, FinalDamageDealt, FinalDamageTaken, FinalDamageReduction, NormalDamageReduction, StatBundle, UltimateDamageDealt, AttributeAdvantageDamageDealt, ElementalDamageDealt, ElementalResistance, EntityDamageDealt, SingleTargetDamageDealt, DotTypeDamageDealt, ElementalReactionDamageDealt, PowerGaugeGainRate, DamageTakenDebuffPotency }
     public static class ModifierTargetDisplay
     {
         public static string Name(ModifierTarget target) =>
@@ -47,7 +47,10 @@ namespace FightingAllstar.Core.Content
         public const string Stun = "control.stun";
         public const string Paralyze = "control.paralyze";
         public const string Seal = "control.seal";
+        public const string Petrify = "control.petrify";
         public const string Stance = "status.stance";
+        public const string BrokenFracture = "status.broken-fracture";
+        public const string Explosion = "status.explosion";
     }
 
     /// <summary>All ratios are stored as basis points. 10,000 basis points equals 100%.</summary>
@@ -191,6 +194,7 @@ namespace FightingAllstar.Core.Content
         public int FinalTakenDecreaseBp;
         /// <summary>Final-tier target damage reduction across all damage families, before the final floor and damage cap.</summary>
         public int FinalReductionBp;
+        public int BaseDamageReductionBp;
         public int DamageCap = int.MaxValue;
         public int Shield;
         public bool BypassDefense;
@@ -270,6 +274,7 @@ namespace FightingAllstar.Core.Content
         public int SourceStackDotScaleBp;
         public bool ConsumeSourceStacks;
         public int OnKillSelfHealMaxHealthBp;
+        public int OnKillSelfHealDamageDealtBp;
         public ElementId DamageElement;
         public ElementalApplicationDefinition ElementalApplication;
         public DamageAttackDefinition Attack = new DamageAttackDefinition();
@@ -306,7 +311,22 @@ namespace FightingAllstar.Core.Content
         public int HealCoefficientBp;
         public int PowerGaugeAmount;
         public bool DrainGaugePerRankReduced;
+        public bool DrainGaugePerCardRemoved;
+        public bool RemoveSingle;
+        public string RemoveStatusTag;
+        public bool ScaleStacksByRemovedCount;
+        public bool ScalePotencyByRemovedCount;
+        public bool UseTotalActionRemovedCount;
+        public CastAbilityMode CastMode;
+        public int CastSkillSlot = 1;
+        public int CastCardRank = 1;
+        public bool CastConsumePowerGauge;
+        public bool CastDisallowNested;
         public EffectTargetScope Target = EffectTargetScope.SelectedEnemy;
+        /// <summary>Optional bounded target query overriding simple EffectTargetScope on sequence steps.</summary>
+        [field: NonSerialized]
+        public TargetQueryDefinition TargetQuery { get; set; }
+        public bool ShouldSerializeTargetQuery() => TargetQuery != null;
 
         internal void CopyOperationTo(EffectOperationDefinition copy)
         {
@@ -321,6 +341,7 @@ namespace FightingAllstar.Core.Content
             copy.SourceStackDotScaleBp = SourceStackDotScaleBp;
             copy.ConsumeSourceStacks = ConsumeSourceStacks;
             copy.OnKillSelfHealMaxHealthBp = OnKillSelfHealMaxHealthBp;
+            copy.OnKillSelfHealDamageDealtBp = OnKillSelfHealDamageDealtBp;
             copy.DamageElement = DamageElement;
             copy.ElementalApplication = ElementalApplication?.IsConfigured == true ? ElementalApplication.Clone() : null;
             copy.Attack = Attack?.Clone() ?? new DamageAttackDefinition();
@@ -350,7 +371,19 @@ namespace FightingAllstar.Core.Content
             copy.HealCoefficientBp = HealCoefficientBp;
             copy.PowerGaugeAmount = PowerGaugeAmount;
             copy.DrainGaugePerRankReduced = DrainGaugePerRankReduced;
+            copy.DrainGaugePerCardRemoved = DrainGaugePerCardRemoved;
+            copy.RemoveSingle = RemoveSingle;
+            copy.RemoveStatusTag = RemoveStatusTag;
+            copy.ScaleStacksByRemovedCount = ScaleStacksByRemovedCount;
+            copy.ScalePotencyByRemovedCount = ScalePotencyByRemovedCount;
+            copy.UseTotalActionRemovedCount = UseTotalActionRemovedCount;
             copy.Target = Target;
+            copy.TargetQuery = TargetQuery?.Clone();
+            copy.CastMode = CastMode;
+            copy.CastSkillSlot = CastSkillSlot;
+            copy.CastCardRank = CastCardRank;
+            copy.CastConsumePowerGauge = CastConsumePowerGauge;
+            copy.CastDisallowNested = CastDisallowNested;
         }
 
         public EffectDefinition ToEffectDefinition()
@@ -449,6 +482,7 @@ namespace FightingAllstar.Core.Content
         public int AdditiveSourceStatCoefficientBp;
         public bool ScaleByStatusPotency;
         public int PotencyCoefficientBp = 10000;
+        public bool ScaleByTargetDebuffCount;
         // Runtime stat transfers snapshot a final stat amount. This keeps other percent modifiers
         // from scaling that transferred amount a second time.
         public bool ApplyAfterModifiers;

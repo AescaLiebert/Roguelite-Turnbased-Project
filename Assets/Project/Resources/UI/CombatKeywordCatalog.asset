@@ -268,3 +268,34 @@ MonoBehaviour:
     aliases:
     - Orochi Frenzy
     enabled: 1
+  - name: "Final Flame"
+    explanation: "Reduces Damage Taken by <color=#FBBF24><b>5%</b></color> and increases <color=#F97316><b>Pyro</b></color> Damage Dealt by <color=#FBBF24><b>4%</b></color> per stack (max 3 stacks)."
+    aliases: []
+    enabled: 1
+  - name: "Pyro Infused"
+    explanation: "Infuses the hero's non-elemental attacks with <color=#F97316><b>Pyro</b></color> damage."
+    aliases: []
+    enabled: 1
+  - name: "Calamity Dance"
+    explanation: "Tracks cumulative damage dealt or taken up to <color=#FBBF24><b>100,000</b></color>, then transforms into <color=#38BDF8><b>Geisha Blade</b></color>."
+    aliases: []
+    enabled: 1
+  - name: "Geisha Blade"
+    explanation: "Increases Attack-related stats by <color=#FBBF24><b>30%</b></color>. Next attack deals <color=#38BDF8><b>True Damage</b></color> (+30%, ignoring Shield, Defense, Resistance, and damage reduction) and applies <color=#38BDF8><b>Disable Counter & Follow-Up</b></color> for 1 turn."
+    aliases: []
+    enabled: 1
+  - name: "Disable Counter & Follow-Up"
+    explanation: "Prevents counterattacks, retaliations, and follow-up attacks for the duration."
+    aliases:
+    - "Disable Counter"
+    enabled: 1
+  - name: "Tai' Chi"
+    explanation: "Increases Crit Defense by <color=#FBBF24><b>5%</b></color> per Debuff on self. When dispelled, permanently grants <color=#FBBF24><b>+50%</b></color> Pierce Rate."
+    aliases:
+    - "Tai Chi"
+    enabled: 1
+  - name: "Tengu's Poison"
+    explanation: "Disables Rank 2 and Rank 3 cards. When removed by expiry or cleanse, deals Additional damage equal to <color=#FBBF24><b>300%</b></color> of Nyotengyu's Attack."
+    aliases:
+    - "Tengu Poison"
+    enabled: 1

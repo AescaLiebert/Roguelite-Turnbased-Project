@@ -88,7 +88,14 @@ namespace FightingAllstar.Core.Content
             {
                 var series = id.Substring(premium ? 24 : 16);
                 if (!series.StartsWith("series.", StringComparison.Ordinal) || series.Length <= 7) return null;
-                var relic = series == "series.kof" ? "Tournament Insignia" : series == "series.tekken" ? "Iron Fist Token" : series == "series.soulcalibur" ? "Soul Fragment" : "Legacy Insignia";
+                var relic = series == "series.kof" ? "Tournament Insignia"
+                    : series == "series.tekken" ? "Iron Fist Token"
+                    : series == "series.soulcalibur" ? "Soul Fragment"
+                    : series == "series.opm" ? "Hero Association Badge"
+                    : series == "series.doa" ? "Mugen Tenshin Crest"
+                    : series == "series.street-fighter" ? "World Warrior Emblem"
+                    : series == "series.guilty-gear" ? "Gear Seal"
+                    : "Legacy Insignia";
                 var item = Item(id, DungeonProfile.SeriesDisplayName(series) + (premium ? " Relic Core" : " " + relic),
                     premium ? ItemKind.SeriesPremiumMaterial : ItemKind.SeriesMaterial,
                     premium ? "Series-exclusive premium material, obtainable only from Series Challenge Boss victories. Used for Holy Relics and future external systems." :

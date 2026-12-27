@@ -1,72 +1,139 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
-    <ui:Template name="AccountHeader" src="project://database/Assets/Project/Resources/UI/AccountHeader.uxml?fileID=9197481963319205126&amp;guid=48842567732fe4840bdbaeeeaa1ebcf8&amp;type=3#AccountHeader"/>
     <ui:Template name="CharacterHub" src="project://database/Assets/Project/UI/CharacterHub.uxml?fileID=9197481963319205126&amp;guid=74baf65dec0f45b79b33f97766ac1989&amp;type=3#CharacterHub"/>
     <Style src="project://database/Assets/Project/UI/CharacterLoadout.uss?fileID=7433441132597879392&amp;guid=c1ab6688bf9298146bb70f9bf2fd49fc&amp;type=3#CharacterLoadout"/>
-    <ui:VisualElement class="screen-root loadout-root">
-        <ui:Instance template="AccountHeader" class="account-header-instance">
-            <AttributeOverrides element-name="section-title" text="BATTLE / CHARACTER LOADOUT"/>
-        </ui:Instance>
-        <ui:VisualElement name="formation-screen" class="screen-body">
-            <ui:VisualElement class="loadout-heading">
-                <ui:Label text="PREPARE YOUR TEAM" class="loadout-title heavy"/>
-                <ui:Button name="toggle-team-suggestions" text="TEAM SUGGESTIONS" class="action-button suggestion-toggle-button"/>
-                <ui:Button name="loadout-play" text="ENTER BATTLE  ›" class="action-button primary-action"/>
+    <ui:VisualElement name="loadout-root" class="screen-root loadout-root">
+        <!-- Top Header Bar (matching Series Dungeon Stage Setup reference) -->
+        <ui:VisualElement class="loadout-topbar">
+            <ui:VisualElement class="loadout-topbar-left">
+                <ui:Button name="loadout-back" tooltip="Back" class="loadout-circle-btn loadout-back-btn">
+                    <ui:VisualElement name="loadout-back-icon" picking-mode="Ignore" class="loadout-btn-glyph"/>
+                </ui:Button>
+                <ui:VisualElement picking-mode="Ignore" class="loadout-topbar-divider"/>
+                <ui:VisualElement class="loadout-crumb">
+                    <ui:Label name="loadout-stage-label" text="Team Setup" class="loadout-stage-label"/>
+                    <ui:Label name="loadout-series-label" text="SERIES DUNGEON" class="loadout-series-label"/>
+                </ui:VisualElement>
             </ui:VisualElement>
+            <ui:VisualElement class="loadout-topbar-right">
+                <ui:Button name="toggle-team-suggestions" text="Team Suggestions" class="loadout-pill-btn suggestion-toggle-button"/>
+                <ui:VisualElement name="loadout-wallet-pill" class="loadout-wallet-pill" tooltip="Run Fragments">
+                    <ui:VisualElement name="loadout-wallet-gem" picking-mode="Ignore" class="loadout-wallet-gem"/>
+                    <ui:Label name="loadout-wallet-amount" text="0" class="loadout-wallet-amount"/>
+                    <ui:Label name="loadout-wallet-unit" text="Fragments" class="loadout-wallet-unit"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Main Two-Column Team Setup Workspace -->
+        <ui:VisualElement name="formation-screen" class="screen-body loadout-body">
             <ui:VisualElement name="loadout-workspace" class="loadout-workspace">
-                <ui:VisualElement class="loadout-content">
-                    <ui:VisualElement class="formation-panel surface-panel">
-                        <ui:VisualElement class="formation-toolbar">
-                            <ui:Label text="FORMATION" class="section-heading"/>
-                            <ui:Label name="formation-stats" class="body-copy formation-stats"/>
-                            <ui:Button name="active-character-equipment" text="Active Character Equipment" class="action-button"/>
-                            <ui:Button name="clear-position" text="CLEAR POSITION" class="action-button"/>
+                <!-- Left Column: Team Setup + Filter/Sort/Search + Fighter Roster Grid -->
+                <ui:VisualElement name="loadout-roster-panel" class="loadout-panel loadout-roster-panel">
+                    <ui:VisualElement class="loadout-panel-header">
+                        <ui:VisualElement picking-mode="Ignore" class="loadout-accent-slash"/>
+                        <ui:VisualElement class="loadout-title-stack">
+                            <ui:Label text="Team Setup" class="loadout-title"/>
+                            <ui:Label name="loadout-policy" text="SERIES DUNGEON" class="loadout-subtitle"/>
                         </ui:VisualElement>
+                        <ui:Label name="collection-count" text="Fighter Roster (0)" class="collection-count"/>
+                    </ui:VisualElement>
+
+                    <!-- Filter / Sort / Search Toolbar (adapted from CharacterInventory.uxml) -->
+                    <ui:VisualElement name="inventory-filters" class="loadout-filter-bar">
+                        <ui:TextField name="fighter-search" label="" class="loadout-search-field"/>
+                        <ui:DropdownField name="inventory-rarity" class="loadout-dropdown loadout-dropdown-rarity"/>
+                        <ui:DropdownField name="inventory-attribute" class="loadout-dropdown loadout-dropdown-attribute"/>
+                        <ui:DropdownField name="inventory-season" class="loadout-dropdown loadout-dropdown-season"/>
+                        <ui:Button name="inventory-sort-btn" tooltip="Sort fighters" class="loadout-sort-btn">
+                            <ui:VisualElement name="inventory-sort-icon" picking-mode="Ignore" class="loadout-sort-icon"/>
+                        </ui:Button>
+                    </ui:VisualElement>
+
+                    <ui:ScrollView name="collection-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" class="collection-scroll">
+                        <ui:VisualElement name="collection-grid" class="character-grid loadout-roster-grid"/>
+                    </ui:ScrollView>
+                </ui:VisualElement>
+
+                <!-- Right Column: Enemy Preview + Challenge Lineup (Drag & Drop) + Start Challenge -->
+                <ui:VisualElement name="loadout-lineup-panel" class="loadout-panel loadout-lineup-panel">
+                    <ui:VisualElement name="loadout-enemy-section" class="loadout-section loadout-enemy-section">
+                        <ui:VisualElement class="loadout-section-header">
+                            <ui:Label text="Enemy Preview" class="loadout-section-title"/>
+                            <ui:Label name="formation-stats" text="CC  0 / 0" class="formation-stats"/>
+                        </ui:VisualElement>
+                        <ui:VisualElement name="loadout-enemy-preview" class="loadout-enemy-preview"/>
+                    </ui:VisualElement>
+
+                    <ui:VisualElement class="loadout-section loadout-lineup-section">
+                        <ui:VisualElement class="loadout-section-header">
+                            <ui:Label name="lineup-count-label" text="Challenge Lineup (0/4)" class="loadout-section-title"/>
+                            <ui:VisualElement class="loadout-lineup-actions">
+                                <ui:Button name="active-character-equipment" text="Active Team Info" tooltip="Open Character Inspector for the selected fighter" class="loadout-mini-btn"/>
+                                <ui:Button name="clear-position" text="Clear" tooltip="Clear selected slot" class="loadout-mini-btn loadout-mini-danger"/>
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:Label text="Drag fighters to assign, swap slots, or drag out to remove. Click a slot for Active Team Info." class="loadout-drag-hint"/>
                         <ui:VisualElement name="formation-slots" class="formation-slots"/>
                     </ui:VisualElement>
-                    <ui:VisualElement class="collection-panel surface-panel">
-                        <ui:VisualElement class="collection-toolbar">
-                            <ui:Label text="OWNED FIGHTERS" class="section-heading"/>
-                            <ui:Label name="collection-count" class="body-copy collection-count"/>
-                            <ui:TextField name="fighter-search" label="Search"/>
-                        </ui:VisualElement>
-                        <ui:ScrollView name="collection-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" class="collection-scroll">
-                            <ui:VisualElement name="collection-grid" class="character-grid"/>
-                        </ui:ScrollView>
-                    </ui:VisualElement>
-                </ui:VisualElement>
-                <ui:VisualElement name="meta-suggestion-drawer" class="meta-suggestion-drawer" style="display: none;">
-                    <ui:VisualElement class="meta-drawer-inner">
-                        <ui:VisualElement class="meta-drawer-header">
-                            <ui:VisualElement class="meta-drawer-title-row">
-                                <ui:Label text="TEAM SUGGESTIONS" class="meta-drawer-title heavy"/>
-                                <ui:Button name="meta-drawer-close" text="×" tooltip="Close Team Suggestions" class="meta-drawer-close"/>
-                            </ui:VisualElement>
-                            <ui:Label name="meta-drawer-context" text="OPEN CIRCUIT" class="meta-drawer-context"/>
-                            <ui:Label name="meta-drawer-provenance" text="Data sourced from active players &amp; AI evaluation · Phase isolated" class="meta-drawer-provenance"/>
-                        </ui:VisualElement>
-                        <ui:VisualElement class="meta-filter-section">
-                            <ui:VisualElement name="meta-filter-chips" class="meta-filter-chips"/>
-                            <ui:VisualElement class="meta-controls-row">
-                                <ui:Button name="meta-mode-match" text="MATCH SLOTS" class="meta-pill-button active"/>
-                                <ui:Button name="meta-mode-all" text="ALL META" class="meta-pill-button"/>
-                                <ui:Button name="meta-owned-only" text="OWNED ONLY" class="meta-pill-button"/>
-                            </ui:VisualElement>
-                        </ui:VisualElement>
-                        <ui:VisualElement name="meta-loading-state" class="meta-empty-state" style="display: none;">
-                            <ui:Label text="LOADING TIERLIST..." class="meta-empty-title"/>
-                        </ui:VisualElement>
-                        <ui:VisualElement name="meta-empty-state" class="meta-empty-state" style="display: none;">
-                            <ui:Label text="Not Enough Data" class="meta-empty-title heavy"/>
-                            <ui:Label name="meta-empty-copy" text="No recorded META teams for this phase yet." class="meta-empty-copy"/>
-                            <ui:Button name="meta-show-all-button" text="VIEW FULL PHASE TIERLIST" class="action-button meta-empty-action" style="display: none;"/>
-                        </ui:VisualElement>
-                        <ui:ScrollView name="meta-list-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" class="meta-list-scroll">
-                            <ui:VisualElement name="meta-list-container" class="meta-list-container"/>
-                        </ui:ScrollView>
+
+                    <ui:VisualElement class="loadout-cta-block">
+                        <ui:Label name="loadout-status" class="loadout-status" style="display: none;"/>
+                        <ui:Button name="loadout-play" text="Start Challenge  »" class="loadout-start-btn"/>
                     </ui:VisualElement>
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
-        <ui:Instance template="CharacterHub" name="character-hub" style="display: none; flex-grow: 1; min-height: 0;"/>
+
+        <!-- Sort & Reset Popover (adapted from CharacterInventory.uxml) -->
+        <ui:VisualElement name="inventory-sort-scrim" class="loadout-popover-scrim" style="display: none;">
+            <ui:VisualElement name="inventory-sort-popover" class="loadout-sort-popover">
+                <ui:Label text="SORT BY" class="loadout-popover-heading"/>
+                <ui:Button name="sort-opt-rarity" text="Rarity" class="loadout-popover-option selected"/>
+                <ui:Button name="sort-opt-level" text="Level" class="loadout-popover-option"/>
+                <ui:Button name="sort-opt-constellation" text="Constellation" class="loadout-popover-option"/>
+                <ui:Button name="sort-opt-season" text="Season (Phase)" class="loadout-popover-option"/>
+                <ui:Button name="sort-opt-name" text="Name" class="loadout-popover-option"/>
+                <ui:VisualElement class="loadout-popover-sep"/>
+                <ui:Button name="inventory-sort-order" text="Order: Descending ↓" class="loadout-popover-option loadout-popover-order"/>
+                <ui:Button name="inventory-reset" text="Reset All Filters" class="loadout-popover-option loadout-popover-reset"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Absolute Popup Window for Team Suggestions (META Tierlist) -->
+        <ui:VisualElement name="meta-suggestion-modal" class="modal-scrim meta-popup-scrim" style="display: none;">
+            <ui:VisualElement name="meta-suggestion-drawer" class="meta-suggestion-drawer meta-popup-dialog">
+                <ui:VisualElement class="meta-drawer-inner">
+                    <ui:VisualElement class="meta-drawer-header">
+                        <ui:VisualElement class="meta-drawer-title-row">
+                            <ui:Label text="TEAM SUGGESTIONS" class="meta-drawer-title"/>
+                            <ui:Button name="meta-drawer-close" text="×" tooltip="Close Team Suggestions" class="meta-drawer-close"/>
+                        </ui:VisualElement>
+                        <ui:Label name="meta-drawer-context" text="OPEN CIRCUIT" class="meta-drawer-context"/>
+                        <ui:Label name="meta-drawer-provenance" text="Data sourced from active players &amp; AI evaluation · Phase isolated" class="meta-drawer-provenance"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="meta-filter-section">
+                        <ui:VisualElement name="meta-filter-chips" class="meta-filter-chips"/>
+                        <ui:VisualElement class="meta-controls-row">
+                            <ui:Button name="meta-mode-match" text="MATCH SLOTS" class="meta-pill-button active"/>
+                            <ui:Button name="meta-mode-all" text="ALL META" class="meta-pill-button"/>
+                            <ui:Button name="meta-owned-only" text="OWNED ONLY" class="meta-pill-button"/>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="meta-loading-state" class="meta-empty-state" style="display: none;">
+                        <ui:Label text="LOADING TIERLIST..." class="meta-empty-title"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="meta-empty-state" class="meta-empty-state" style="display: none;">
+                        <ui:Label text="Not Enough Data" class="meta-empty-title"/>
+                        <ui:Label name="meta-empty-copy" text="No recorded META teams for this phase yet." class="meta-empty-copy"/>
+                        <ui:Button name="meta-show-all-button" text="VIEW FULL PHASE TIERLIST" class="action-button meta-empty-action" style="display: none;"/>
+                    </ui:VisualElement>
+                    <ui:ScrollView name="meta-list-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" class="meta-list-scroll">
+                        <ui:VisualElement name="meta-list-container" class="meta-list-container"/>
+                    </ui:ScrollView>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:Instance template="CharacterHub" name="character-hub" style="display: none; position: absolute; left: 0; right: 0; top: 0; bottom: 0;"/>
     </ui:VisualElement>
 </ui:UXML>

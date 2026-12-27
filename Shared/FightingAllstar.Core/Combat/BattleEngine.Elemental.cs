@@ -382,7 +382,7 @@ namespace FightingAllstar.Core.Combat
                 ApplyCadenceReactionBonuses(policy, source, context, contact);
                 var damage = DamageResolver.Resolve(new DamagePacket {
                     BaseAmount = ElementalReactionRules.LevelDamage(source, state.ElementalRules),
-                    CoefficientBp = ElementalReactionRules.ScaleReactionCoefficientBp(decision.Reaction.AttackCoefficientBp, source, ElementalReactionId.Swirl),
+                    CoefficientBp = ElementalReactionRules.ScaleReactionCoefficientBp(decision.Reaction.AttackCoefficientBp, source, ElementalReactionId.Swirl, decision.Reaction.OutputElement),
                     Policy = policy },
                     StatusSystem.GetEffectiveStats(source), StatusSystem.GetEffectiveStats(recipient),
                     recipient.Health, recipient.Shield, -1, -1);
@@ -431,9 +431,9 @@ namespace FightingAllstar.Core.Combat
         }
 
         private static bool ApplyElementStatus(BattleState state, FighterState source, FighterState target,
-            ElementId element, string actionId, long parentId = 0)
+            ElementId element, string actionId, long parentId = 0, bool bypassTeamRequirement = false)
         {
-            if (!state.Team(source.Side).ElementalReactionsEnabled || target.Health <= 0 ||
+            if ((!bypassTeamRequirement && !state.Team(source.Side).ElementalReactionsEnabled) || target.Health <= 0 ||
                 !target.ElementStatuses.Apply(element, source.Id, "element:" + (state.Events.Count + 1),
                     StatusSystem.GetExplicitFamilyDamageDealtBp(source, DamageFamily.DamageOverTime))) return false;
             AddEvent(state, BattleEventKind.ElementStatusApplied, source.Id, target.Id, actionId, 1, element.ToString());

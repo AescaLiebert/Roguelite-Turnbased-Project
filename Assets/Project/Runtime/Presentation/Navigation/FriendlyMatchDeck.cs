@@ -16,24 +16,12 @@ namespace FightingAllstar.Presentation.Navigation
         private MainMenuCharacterPresenter _presenter;
         private CharacterObject _character;
         private int _reveal;
-        private const float TileSize = 384f;
         private const float DragThreshold = 8f;
 
         public static void StyleScreen(VisualElement screen)
         {
             screen.AddToClassList("friendly-battle-lab");
-            var pattern = new VisualElement { pickingMode = PickingMode.Ignore };
-            pattern.AddToClassList("friendly-pattern");
-            screen.Insert(0, pattern);
-            // Move a single extra repeat in each direction. The wrap lands on the same texels.
-            pattern.style.right = -TileSize;
-            pattern.style.bottom = -TileSize;
-            pattern.style.backgroundSize = new BackgroundSize(TileSize, TileSize);
-            pattern.schedule.Execute(() =>
-            {
-                var time = Time.realtimeSinceStartupAsDouble;
-                pattern.style.translate = new Translate(-(float)(time * 10 % TileSize), -(float)(time * 5 % TileSize));
-            }).Every(33);
+            ArcadeUiChrome.AttachMovingPattern(screen, "friendly-pattern");
 
             screen.RegisterCallback<GeometryChangedEvent>(evt =>
             {
@@ -63,9 +51,9 @@ namespace FightingAllstar.Presentation.Navigation
             var teams = root.Q<ScrollView>("friendly-teams-scroll");
             teams.contentContainer.AddToClassList("friendly-tray-stack");
             foreach (var tray in new[] { root.Q("friendly-allies"), root.Q("friendly-enemies") })
-                tray.generateVisualContent += DrawBevel;
-            _pane.generateVisualContent += DrawBevel;
-            root.Q(className: "friendly-launch-bar").generateVisualContent += DrawBevel;
+                tray.generateVisualContent += ArcadeUiChrome.DrawHardwareBevel;
+            _pane.generateVisualContent += ArcadeUiChrome.DrawHardwareBevel;
+            root.Q(className: "friendly-launch-bar").generateVisualContent += ArcadeUiChrome.DrawHardwareBevel;
             toggle.clicked += () =>
             {
                 var open = rules.style.display.value == DisplayStyle.None;
@@ -93,6 +81,34 @@ namespace FightingAllstar.Presentation.Navigation
             _stage.EnableInClassList("friendly-no-fighter-art", empty);
             _stage.EnableInClassList("friendly-editing", pickingFighter);
             _stage.EnableInClassList("friendly-artifacts", artifacts && !pickingFighter);
+        }
+
+        public static void FitRoster(VisualElement grid)
+        {
+            void Resize()
+            {
+                var width = grid.contentRect.width;
+                if (!(width > 0)) return;
+                var columns = width >= 640 ? 7 : 6;
+                var size = Mathf.Max(1, Mathf.Floor(width / columns) - 8);
+                foreach (var card in grid.Children())
+                {
+                    var icon = card.Q("character-icon");
+                    if (icon == null) continue;
+                    card.style.width = size;
+                    card.style.height = size;
+                    card.style.minHeight = size;
+                    icon.style.width = Mathf.Max(1, size - 8);
+                    icon.style.height = Mathf.Max(1, size - 8);
+                }
+            }
+
+            if (grid.userData == null)
+            {
+                grid.userData = (Action)Resize;
+                grid.RegisterCallback<GeometryChangedEvent>(_ => Resize());
+            }
+            grid.schedule.Execute(Resize);
         }
 
         public void Reveal()
@@ -131,7 +147,7 @@ namespace FightingAllstar.Presentation.Navigation
             var stripes = new VisualElement { pickingMode = PickingMode.Ignore };
             stripes.AddToClassList("friendly-stripes");
             for (int i = 0; i < 3; i++) stripes.Add(new VisualElement());
-            stripes.generateVisualContent += DrawGrille;
+            stripes.generateVisualContent += ArcadeUiChrome.DrawSpeakerGrille;
             header.Add(stripes);
             AddLabel(header, power, "friendly-team-cc").name = ally ? "friendly-ally-cc" : "friendly-enemy-cc";
 
@@ -150,54 +166,6 @@ namespace FightingAllstar.Presentation.Navigation
                 row.Add(reel);
             }
             return row;
-        }
-
-        // Only static surfaces paint these details. Moving the tile or portrait reuses the mesh.
-        private static void DrawBevel(MeshGenerationContext context)
-        {
-            var element = context.visualElement;
-            var size = element.layout.size;
-            var painter = context.painter2D;
-            var radius = element.resolvedStyle.borderTopLeftRadius;
-            if (Mathf.Min(size.x, size.y) < 2f * radius) return;
-
-            void Rim(float inset, float offset, float width, Color color)
-            {
-                painter.lineWidth = width;
-                painter.strokeColor = color;
-                painter.BeginPath();
-                var r = radius - inset;
-                painter.Arc(new Vector2(radius, radius + offset), r, 180, 270);
-                painter.Arc(new Vector2(size.x - radius, radius + offset), r, 270, 360);
-                painter.Arc(new Vector2(size.x - radius, size.y - radius + offset), r, 0, 90);
-                painter.Arc(new Vector2(radius, size.y - radius + offset), r, 90, 180);
-                painter.ClosePath();
-                painter.Stroke();
-            }
-
-            Rim(-5, 4, 9, new Color(0, 0, 0, .28f));
-            Rim(-2, 2, 4, new Color(0, 0, 0, .62f));
-            Rim(5, 0, 3, new Color(.03f, .02f, .02f, .8f));
-            Rim(7, 0, 1, new Color(1f, .86f, .74f, .32f));
-        }
-
-        private static void DrawGrille(MeshGenerationContext context)
-        {
-            var width = context.visualElement.layout.width;
-            var p = context.painter2D;
-            for (int i = 0; i < 12 && width - i * 11 > 104; i++)
-            {
-                p.fillColor = new Color(1, .8f, .62f, .62f - i * .05f);
-                p.BeginPath();
-                for (int row = 0; row < 3; row++)
-                {
-                    var center = new Vector2(width - 16 - i * 11 - row * 5, 4 + row * 9);
-                    p.MoveTo(center + Vector2.right * 2.6f);
-                    p.Arc(center, 2.6f, 0, 360);
-                    p.ClosePath();
-                }
-                p.Fill();
-            }
         }
 
         private static void DrawReel(MeshGenerationContext context)

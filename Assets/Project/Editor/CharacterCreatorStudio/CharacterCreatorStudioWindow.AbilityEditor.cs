@@ -285,13 +285,17 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             KitFold(parent, "Conditional targeting", path + ".targeting", p => {
                 foreach (var rule in root.TargetingRules.ToArray())
                 {
-                    var box = Node(p, "Ignore Taunt");
+                    var box = Node(p, rule.Kind == CardTargetingRuleKind.AutoTargetLowestHealthEnemy ? "Auto-Target Lowest HP Enemy" : "Ignore Taunt");
+                    EnumControl(box, "Targeting rule", rule.Kind, v => rule.Kind = (CardTargetingRuleKind)v, true);
                     Body(box, "Owner/roster conditions are checked before choosing a target and again when this card resolves. Other cards keep their own targeting rules.", "studio-subtle");
                     DrawAbilityConditions(box, rule.Conditions, path + ".targeting." + rule.Id);
                     Button(box, "Remove targeting rule", () => Edit("Remove targeting rule", () => root.TargetingRules.Remove(rule), true));
                 }
-                Button(p, "+ Ignore Taunt rule", () => Edit("Add targeting rule", () => root.TargetingRules.Add(
-                    new CardTargetingRuleDefinition { Id = "targeting." + Guid.NewGuid().ToString("N") }), true));
+                var addRow = Row(p);
+                Button(addRow, "+ Ignore Taunt rule", () => Edit("Add targeting rule", () => root.TargetingRules.Add(
+                    new CardTargetingRuleDefinition { Id = "targeting." + Guid.NewGuid().ToString("N"), Kind = CardTargetingRuleKind.IgnoreTaunt }), true));
+                Button(addRow, "+ Auto-Target Lowest HP rule", () => Edit("Add targeting rule", () => root.TargetingRules.Add(
+                    new CardTargetingRuleDefinition { Id = "targeting." + Guid.NewGuid().ToString("N"), Kind = CardTargetingRuleKind.AutoTargetLowestHealthEnemy }), true));
             });
             DrawChanceBatches(parent, root, path + ".batches");
             var tools = Row(parent);
@@ -483,7 +487,16 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             }
             if (effect.Kind == EffectKind.Damage)
                 Body(parent, "Damage target follows the root card target setting.", "studio-subtle");
-            else EnumControl(parent, "Affects", effect.Target, v => effect.Target = (EffectTargetScope)v, true);
+            else
+            {
+                EnumControl(parent, "Affects", effect.Target, v => effect.Target = (EffectTargetScope)v, true);
+                if (!primary)
+                {
+                    ToggleControl(parent, "Use target selector (TargetQuery)", effect.TargetQuery != null,
+                        v => effect.TargetQuery = v ? NewQuery(effect.Target) : null, true);
+                    if (effect.TargetQuery != null) DrawQuery(parent, effect.TargetQuery);
+                }
+            }
             if (effect.Kind == EffectKind.Damage)
             {
                 EnumControl(parent, "Scale from", effect.Scaling, v => effect.Scaling = (StatScaling)v, true);
@@ -507,6 +520,15 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                     if (effect.DamageProfile != null) DrawDamageProfile(p, effect.DamageProfile);
                     DrawAbilityConditions(p, effect.Conditions, path + ".conditions");
                 });
+            }
+            else if (effect.Kind == EffectKind.CastAbility)
+            {
+                EnumControl(parent, "Cast mode", effect.CastMode, v => effect.CastMode = (CastAbilityMode)v, true);
+                if (effect.CastMode == CastAbilityMode.OwnSkill)
+                    IntControl(parent, "Skill slot (1 or 2)", effect.CastSkillSlot, v => effect.CastSkillSlot = Math.Max(1, Math.Min(2, v)));
+                if (effect.CastMode != CastAbilityMode.OwnUltimate)
+                    IntControl(parent, "Card rank (1–3)", effect.CastCardRank, v => effect.CastCardRank = Math.Max(1, Math.Min(3, v)));
+                ToggleControl(parent, "Consume Power Gauge", effect.CastConsumePowerGauge, v => effect.CastConsumePowerGauge = v);
             }
             else if (effect.Kind == EffectKind.ApplyStatus)
             {
@@ -654,7 +676,8 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 KitFold(parent, "Barrier", path + ".barrier", p => DrawStatusFields(p, status, path,
                     "BarrierSourceStat", "BarrierCoefficientBp", "BarrierMaxHealthCapBp", "BarrierDurationPolicy", "BarrierAmountPolicy"));
             if ((behavior & StatusBehavior.Disable) != 0 || status.DisableBlock)
-                KitFold(parent, "Disable cards", path + ".disable", p => DrawStatusFields(p, status, path, "DisableMask", "DisableBlock"));
+                KitFold(parent, "Disable cards", path + ".disable", p => DrawStatusFields(p, status, path, "DisableMask", "DisableBlock",
+                    "PurgeNonGreyStatusesOnApply", "BlocksNonGreyStatusesWhileActive", "BreakRule"));
             if (!stance)
                 KitFold(parent, "Protection & immunity", path + ".immunity", p => DrawStatusFields(p, status, path,
                     "DebuffImmunity", "AdditionalDamageImmunity", "DamageImmunity", "CardDisableImmunityMask", "ImmuneStatusTags"));
@@ -693,6 +716,16 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 if (modifier.ResolvedTarget == ModifierTarget.DamageDealt || modifier.ResolvedTarget == ModifierTarget.DamageTaken ||
                     modifier.ResolvedTarget == ModifierTarget.NormalDamageReduction)
                     EnumControl(box, "Damage family", modifier.ResolvedFamily, v => { modifier.Family = (DamageFamily)v; modifier.SerializedFamily = -1; });
+                if (modifier.ResolvedTarget == ModifierTarget.DotTypeDamageDealt)
+                {
+                    var types = Enum.GetValues(typeof(DotType)).Cast<DotType>().Where(type => type != DotType.None).ToList();
+                    var names = types.Select(StandardDotRules.Name).ToList();
+                    ChoiceControl(box, "DOT type", names, modifier.ResolvedDotType == DotType.None ? null : StandardDotRules.Name(modifier.ResolvedDotType), v => {
+                        modifier.DotType = types[names.IndexOf(v)]; modifier.SerializedDotType = -1;
+                    });
+                }
+                if (modifier.ResolvedTarget == ModifierTarget.ElementalDamageDealt || modifier.ResolvedTarget == ModifierTarget.ElementalResistance)
+                    EnumControl(box, "Element", modifier.ResolvedElement, v => { modifier.Element = (ElementId)v; modifier.SerializedElement = -1; });
                 if (modifier.ResolvedTarget == ModifierTarget.ElementalReactionDamageDealt)
                     ReactionModifierControl(box, modifier);
                 if (modifier.ResolvedTarget == ModifierTarget.Stat)

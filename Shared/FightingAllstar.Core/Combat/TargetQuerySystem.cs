@@ -89,7 +89,9 @@ namespace FightingAllstar.Core.Combat
             return (string.IsNullOrEmpty(filter.AttributeId) || fighter.Definition?.AttributeId == filter.AttributeId) &&
                 (string.IsNullOrEmpty(filter.SeriesId) || fighter.Definition?.SeriesId == filter.SeriesId) &&
                 (string.IsNullOrEmpty(filter.FamilyId) || fighter.Definition?.FamilyId == filter.FamilyId) &&
-                (string.IsNullOrEmpty(filter.TraitId) || fighter.HasTrait(filter.TraitId));
+                (string.IsNullOrEmpty(filter.TraitId) || fighter.HasTrait(filter.TraitId)) &&
+                (filter.RarityIds == null || filter.RarityIds.Count == 0 ||
+                 filter.RarityIds.Exists(r => string.Equals(r, fighter.Definition?.RarityId, StringComparison.OrdinalIgnoreCase)));
         }
 
         private static bool InScope(FighterState fighter, EffectTargetScope scope, CardEffectContext context, FighterState anchor)
@@ -112,9 +114,22 @@ namespace FightingAllstar.Core.Combat
 
         private static int Compare(FighterState a, FighterState b, TargetQueryDefinition query)
         {
-            var primary = query.Sort == TargetQuerySort.LowestHealth ? a.Health.CompareTo(b.Health) :
-                query.Sort == TargetQuerySort.HighestHealth ? b.Health.CompareTo(a.Health) :
-                query.Sort == TargetQuerySort.LowestRecipeLayers ? Layers(a, query.RecipeId).CompareTo(Layers(b, query.RecipeId)) : 0;
+            int primary;
+            if (query.Sort == TargetQuerySort.LowestHealthRatio)
+            {
+                var maxA = Math.Max(1L, StatusSystem.GetEffectiveStats(a).MaxHealth);
+                var maxB = Math.Max(1L, StatusSystem.GetEffectiveStats(b).MaxHealth);
+                primary = (new System.Numerics.BigInteger(Math.Max(0, a.Health)) * maxB)
+                    .CompareTo(new System.Numerics.BigInteger(Math.Max(0, b.Health)) * maxA);
+            }
+            else
+            {
+                primary = query.Sort == TargetQuerySort.LowestHealth ? a.Health.CompareTo(b.Health) :
+                    query.Sort == TargetQuerySort.HighestHealth ? b.Health.CompareTo(a.Health) :
+                    query.Sort == TargetQuerySort.LowestRecipeLayers ? Layers(a, query.RecipeId).CompareTo(Layers(b, query.RecipeId)) :
+                    query.Sort == TargetQuerySort.LowestPowerGauge ? a.PowerGauge.CompareTo(b.PowerGauge) :
+                    query.Sort == TargetQuerySort.HighestAttack ? StatusSystem.GetEffectiveStats(b).Attack.CompareTo(StatusSystem.GetEffectiveStats(a).Attack) : 0;
+            }
             if (primary != 0) return primary;
             primary = a.Side.CompareTo(b.Side);
             if (primary != 0) return primary;

@@ -94,15 +94,19 @@ namespace FightingAllstar.Core.Content
 
         public static bool TryParseRoadmap(string roadmap, out CharacterMainPhase mainPhase, out CharacterSubPhase subPhase)
         {
-            mainPhase = CharacterMainPhase.PreRelease;
             switch ((roadmap ?? string.Empty).Trim().ToUpperInvariant())
             {
                 case "PRE-LUNCH":
-                case "PRE-LAUNCH": subPhase = CharacterSubPhase.Launch; return true;
-                case "PRE-BEGIN": subPhase = CharacterSubPhase.Begin; return true;
-                case "PRE-MIDDLE": subPhase = CharacterSubPhase.Middle; return true;
-                case "PRE-LATE": subPhase = CharacterSubPhase.Late; return true;
-                case "PRE-END": subPhase = CharacterSubPhase.META; return true;
+                case "PRE-LAUNCH": mainPhase = CharacterMainPhase.PreRelease; subPhase = CharacterSubPhase.Launch; return true;
+                case "PRE-BEGIN": mainPhase = CharacterMainPhase.PreRelease; subPhase = CharacterSubPhase.Begin; return true;
+                case "PRE-MIDDLE": mainPhase = CharacterMainPhase.PreRelease; subPhase = CharacterSubPhase.Middle; return true;
+                case "PRE-LATE": mainPhase = CharacterMainPhase.PreRelease; subPhase = CharacterSubPhase.Late; return true;
+                case "PRE-END": mainPhase = CharacterMainPhase.PreRelease; subPhase = CharacterSubPhase.META; return true;
+                case "OFFICIAL-LAUNCH": mainPhase = CharacterMainPhase.OfficialRelease; subPhase = CharacterSubPhase.Launch; return true;
+                case "OFFICIAL-BEGIN": mainPhase = CharacterMainPhase.OfficialRelease; subPhase = CharacterSubPhase.Begin; return true;
+                case "OFFICIAL-MIDDLE": mainPhase = CharacterMainPhase.OfficialRelease; subPhase = CharacterSubPhase.Middle; return true;
+                case "OFFICIAL-LATE": mainPhase = CharacterMainPhase.OfficialRelease; subPhase = CharacterSubPhase.Late; return true;
+                case "OFFICIAL-END": mainPhase = CharacterMainPhase.OfficialRelease; subPhase = CharacterSubPhase.META; return true;
                 default:
                     mainPhase = CharacterMainPhase.Unassigned;
                     subPhase = CharacterSubPhase.Unassigned;

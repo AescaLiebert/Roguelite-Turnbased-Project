@@ -1,41 +1,208 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
-    <ui:Template name="AccountHeader" src="AccountHeader.uxml"/>
     <Style src="SeriesDungeon.uss"/>
     <ui:VisualElement name="series-dungeon-root" class="screen-root series-dungeon">
-        <ui:Instance template="AccountHeader" class="account-header-instance">
-            <AttributeOverrides element-name="section-title" text="BATTLE / SERIES DUNGEON"/>
-        </ui:Instance>
-        <ui:VisualElement class="screen-body series-body">
-            <ui:VisualElement class="series-header">
+        <!-- Top Header Bar -->
+        <ui:VisualElement class="series-topbar">
+            <ui:VisualElement class="series-topbar-left">
+                <ui:Button name="series-back" tooltip="Back to Game Modes" class="series-pill-icon-btn series-back-btn">
+                    <ui:VisualElement name="series-back-icon" picking-mode="Ignore" class="series-btn-glyph"/>
+                </ui:Button>
+                <ui:VisualElement picking-mode="Ignore" class="series-topbar-divider"/>
                 <ui:VisualElement class="series-heading">
-                    <ui:Label name="route-title" class="series-title heavy"/>
-                    <ui:Label name="route-summary" class="series-summary"/>
-                </ui:VisualElement>
-                <ui:VisualElement class="series-wallet">
-                    <ui:VisualElement class="series-wallet-gem" picking-mode="Ignore"/>
-                    <ui:Label name="fragment-balance" class="series-wallet-amount heavy"/>
-                    <ui:Label text="FRAGMENTS" class="series-wallet-label"/>
+                    <ui:VisualElement class="series-title-row">
+                        <ui:Label name="route-title" text="Series Dungeon" class="series-title"/>
+                        <ui:Label name="series-tape-badge" text="" class="series-tape-badge"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="series-title-accent" picking-mode="Ignore" class="series-title-accent"/>
                 </ui:VisualElement>
             </ui:VisualElement>
-            <ui:ScrollView name="route-rows" mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" class="series-deck-scroll"/>
-            <ui:VisualElement class="series-footer">
-                <ui:Label name="boon-feedback" class="series-feedback"/>
-                <ui:VisualElement name="series-progress" class="series-progress"/>
-                <ui:VisualElement class="series-footer-actions">
-                    <ui:Button name="abandon-button" text="Abandon run" class="series-secondary"/>
-                    <ui:Button name="return-dungeon-button" text="Return to Dungeon Select" class="series-secondary"/>
+            <ui:VisualElement class="series-topbar-right">
+                <ui:VisualElement class="series-wallet" tooltip="Run Fragments">
+                    <ui:VisualElement name="series-wallet-gem" picking-mode="Ignore" class="series-wallet-gem"/>
+                    <ui:Label name="fragment-balance" text="0" class="series-wallet-amount"/>
+                    <ui:Label text="Fragments" class="series-wallet-label"/>
                 </ui:VisualElement>
-                <ui:Label name="route-error" class="body-copy series-error"/>
+                <ui:Button name="series-help" text="?" tooltip="Series Dungeon Guide" class="series-circle-btn"/>
+                <ui:Button name="series-close-home" tooltip="Return to Home" class="series-circle-btn">
+                    <ui:VisualElement name="series-close-icon" picking-mode="Ignore" class="series-btn-glyph"/>
+                </ui:Button>
             </ui:VisualElement>
         </ui:VisualElement>
+
+        <!-- Center Slate-Blue Card Tray -->
+        <ui:VisualElement class="series-main">
+            <ui:VisualElement name="series-tray" class="series-tray">
+                <ui:ScrollView name="route-rows" mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" class="series-deck-scroll"/>
+            </ui:VisualElement>
+            <ui:Label name="boon-feedback" class="series-feedback" style="display: none;"/>
+            <ui:Label name="route-error" class="series-error" style="display: none;"/>
+        </ui:VisualElement>
+
+        <!-- Bottom Footer Bar -->
+        <ui:VisualElement class="series-footer">
+            <ui:VisualElement class="series-footer-left">
+                <ui:Button name="series-run-details" tooltip="Inspect roster health, blessings, or abandon run" class="series-cream-pill series-details-btn">
+                    <ui:VisualElement name="series-details-icon" picking-mode="Ignore" class="series-cream-icon"/>
+                    <ui:Label text="Run Details" picking-mode="Ignore" class="series-cream-label"/>
+                </ui:Button>
+                <ui:Button name="return-dungeon-button" text="Return to Dungeon Select" class="series-cream-pill series-return-btn" style="display: none;"/>
+            </ui:VisualElement>
+
+            <ui:VisualElement class="series-stage-tracker">
+                <ui:VisualElement class="series-stage-heading">
+                    <ui:VisualElement picking-mode="Ignore" class="series-stage-line"/>
+                    <ui:Label name="route-summary" text="Stage 1" class="series-summary"/>
+                    <ui:VisualElement picking-mode="Ignore" class="series-stage-line"/>
+                </ui:VisualElement>
+                <ui:VisualElement name="series-progress" class="series-progress"/>
+            </ui:VisualElement>
+
+            <ui:VisualElement class="series-footer-right">
+                <ui:Button name="series-refresh" tooltip="Refresh current stage offers" class="series-cream-pill series-refresh-btn">
+                    <ui:VisualElement name="series-refresh-icon" picking-mode="Ignore" class="series-cream-icon"/>
+                    <ui:Label text="Refresh" picking-mode="Ignore" class="series-cream-label"/>
+                    <ui:Label name="series-refresh-count" text="2" picking-mode="Ignore" class="series-refresh-badge"/>
+                </ui:Button>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Full-Page Encounter Stage Info View (replaces small popup for Battle/Elite/Boss cards) -->
+        <ui:VisualElement name="series-stage-page" class="stage-page" style="display: none;">
+            <!-- Full-Bleed Left Hero Artwork & Atmospheric Backdrop -->
+            <ui:VisualElement name="stage-page-hero-wrap" picking-mode="Ignore" class="stage-page-hero-wrap">
+                <ui:VisualElement name="stage-page-hero-bg" picking-mode="Ignore" class="stage-page-hero-bg"/>
+                <ui:VisualElement name="stage-page-hero-art" picking-mode="Ignore" class="stage-page-hero-art"/>
+                <ui:VisualElement name="stage-page-hero-scrim" picking-mode="Ignore" class="stage-page-hero-scrim"/>
+            </ui:VisualElement>
+
+            <!-- Stage Info Top Bar -->
+            <ui:VisualElement class="stage-page-topbar">
+                <ui:VisualElement class="stage-page-topbar-left">
+                    <ui:Button name="stage-page-back" tooltip="Back to Series Dungeon" class="series-circle-btn stage-page-back-btn">
+                        <ui:VisualElement name="stage-page-back-icon" picking-mode="Ignore" class="series-btn-glyph"/>
+                    </ui:Button>
+                    <ui:VisualElement picking-mode="Ignore" class="series-topbar-divider"/>
+                    <ui:VisualElement class="stage-page-crumb">
+                        <ui:Label name="stage-page-stage-label" text="Stage 1" class="stage-page-stage-label"/>
+                        <ui:Label name="stage-page-series-label" text="SERIES DUNGEON" class="stage-page-series-label"/>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="series-wallet stage-page-wallet" tooltip="Run Fragments">
+                    <ui:VisualElement name="stage-page-wallet-gem" picking-mode="Ignore" class="series-wallet-gem"/>
+                    <ui:Label name="stage-page-fragments" text="0" class="series-wallet-amount"/>
+                    <ui:Label text="Fragments" class="series-wallet-label"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- Right Floating Stage Details Card -->
+            <ui:VisualElement class="stage-page-body">
+                <ui:VisualElement name="stage-page-panel" class="stage-page-panel">
+                    <ui:VisualElement class="stage-page-header">
+                        <ui:VisualElement name="stage-page-accent-slash" picking-mode="Ignore" class="stage-page-accent-slash"/>
+                        <ui:VisualElement class="stage-page-title-stack">
+                            <ui:Label name="stage-page-title" text="Normal Encounter" class="stage-page-title"/>
+                            <ui:Label name="stage-page-subtitle" text="SERIES DUNGEON" class="stage-page-subtitle"/>
+                        </ui:VisualElement>
+                        <ui:VisualElement name="stage-page-reward-pill" class="stage-page-reward-pill">
+                            <ui:VisualElement name="stage-page-reward-gem" picking-mode="Ignore" class="stage-page-reward-gem"/>
+                            <ui:Label name="stage-page-reward-value" text="+80" class="stage-page-reward-value"/>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+
+                    <ui:ScrollView name="stage-page-detail-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" class="stage-inspection-scroll stage-page-scroll">
+                        <ui:VisualElement name="stage-page-node-actions" class="node-actions stage-page-actions"/>
+                    </ui:ScrollView>
+
+                    <ui:Label name="stage-page-error" class="body-copy series-error" style="display: none;"/>
+                    <ui:VisualElement name="stage-page-commit" class="stage-page-commit"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Full-Page Choose a Boon View (replaces small popup for Series Dungeon Boon Card) -->
+        <ui:VisualElement name="series-boon-page" class="boon-page" style="display: none;">
+            <!-- Procedural Midnight Indigo Backdrop with Luminous Light Ribbons -->
+            <ui:VisualElement name="boon-page-backdrop" picking-mode="Ignore" class="boon-page-backdrop"/>
+
+            <!-- Choose a Boon Top Bar -->
+            <ui:VisualElement name="boon-page-topbar" class="boon-page-topbar">
+                <ui:VisualElement class="boon-page-topbar-left">
+                    <ui:Button name="boon-page-back" tooltip="Back to Series Dungeon" class="boon-back-btn">
+                        <ui:VisualElement name="boon-page-back-icon" picking-mode="Ignore" class="boon-back-icon"/>
+                    </ui:Button>
+                    <ui:VisualElement picking-mode="Ignore" class="boon-topbar-divider"/>
+                    <ui:Label name="boon-page-series-title" text="Series Dungeon" class="boon-topbar-title"/>
+                </ui:VisualElement>
+                <ui:VisualElement name="boon-page-wallet" class="boon-wallet" tooltip="Run Fragments">
+                    <ui:VisualElement name="boon-page-wallet-gem" picking-mode="Ignore" class="boon-wallet-gem"/>
+                    <ui:Label name="boon-page-fragments" text="0 Fragments" class="boon-wallet-text"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- Center Stage: Ornamental Heading + 3 Boon Cards + Confirm CTA -->
+            <ui:VisualElement class="boon-page-body">
+                <ui:VisualElement name="boon-page-heading" class="boon-page-heading">
+                    <ui:VisualElement name="boon-heading-ornament-left" picking-mode="Ignore" class="boon-heading-ornament"/>
+                    <ui:Label name="boon-page-title" text="Choose a Boon" class="boon-page-title"/>
+                    <ui:VisualElement name="boon-heading-ornament-right" picking-mode="Ignore" class="boon-heading-ornament"/>
+                </ui:VisualElement>
+
+                <ui:VisualElement name="boon-page-cards" class="boon-page-cards"/>
+
+                <ui:Label name="boon-page-selection-hint" text="Select a Boon card above" class="boon-selection-hint"/>
+                <ui:Label name="boon-page-error" class="boon-page-error" style="display: none;"/>
+
+                <ui:VisualElement name="boon-page-footer" class="boon-page-footer">
+                    <ui:Button name="boon-confirm" text="Confirm" class="boon-confirm-btn"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Legacy Inspector Modal (kept dormant for compatibility) -->
         <ui:VisualElement name="series-inspector" class="modal-scrim series-inspector" style="display: none;">
-            <ui:VisualElement class="modal-dialog series-dialog">
-                <ui:Button name="close-series-inspector" text="Back to cards" class="series-secondary series-close"/>
+            <ui:VisualElement name="series-inspector-dialog" class="modal-dialog series-dialog">
+                <ui:VisualElement class="series-modal-toolbar">
+                    <ui:Label text="STAGE DETAILS" class="series-modal-eyebrow"/>
+                    <ui:Button name="close-series-inspector" text="Back to cards" class="series-modal-close"/>
+                </ui:VisualElement>
                 <ui:ScrollView name="stage-detail-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" class="stage-inspection-scroll">
                     <ui:VisualElement name="node-actions" class="node-actions"/>
                 </ui:ScrollView>
                 <ui:Label name="series-inspector-error" class="body-copy series-error"/>
-                <ui:VisualElement name="node-commit-actions"/>
+                <ui:VisualElement name="node-commit-actions" class="series-commit-actions"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Run Details Modal (Roster HP, Blessings, Abandon) -->
+        <ui:VisualElement name="series-run-details-modal" class="modal-scrim series-inspector" style="display: none;">
+            <ui:VisualElement name="series-run-details-dialog" class="modal-dialog series-dialog series-details-dialog">
+                <ui:VisualElement class="series-modal-toolbar">
+                    <ui:Label text="RUN DETAILS" class="series-modal-eyebrow"/>
+                    <ui:Button name="close-run-details" text="Close" class="series-modal-close"/>
+                </ui:VisualElement>
+                <ui:Label name="run-details-meta" class="series-details-meta"/>
+                <ui:ScrollView name="run-details-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" class="stage-inspection-scroll">
+                    <ui:VisualElement name="run-details-content" class="series-details-content"/>
+                </ui:ScrollView>
+                <ui:VisualElement class="series-details-footer">
+                    <ui:Button name="abandon-button" text="Abandon run" class="series-danger-pill"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Help Modal -->
+        <ui:VisualElement name="series-help-modal" class="modal-scrim series-inspector" style="display: none;">
+            <ui:VisualElement name="series-help-dialog" class="modal-dialog series-dialog series-help-dialog">
+                <ui:VisualElement class="series-modal-toolbar">
+                    <ui:Label text="SERIES DUNGEON GUIDE" class="series-modal-eyebrow"/>
+                    <ui:Button name="close-series-help" text="Got it" class="series-modal-close"/>
+                </ui:VisualElement>
+                <ui:VisualElement class="series-help-list">
+                    <ui:Label text="• Choose an Encounter card to fight and earn Fragments (+80 Normal, +110 Elite, +125 Boss)." class="series-help-item"/>
+                    <ui:Label text="• Spend 60 Fragments on a Boon Card to deal a fresh offer without advancing the stage." class="series-help-item"/>
+                    <ui:Label text="• Use Refresh (up to 2 times per run) to reroll the current stage's offers before entering battle." class="series-help-item"/>
+                    <ui:Label text="• Every 3rd stage is a Boss stage. Fighter HP persists across stages — inspect your squad in Run Details." class="series-help-item"/>
+                </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>

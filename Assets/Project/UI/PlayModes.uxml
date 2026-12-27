@@ -1,47 +1,111 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
     <Style src="project://database/Assets/Project/UI/PlayModes.uss?fileID=7433441132597879392&amp;guid=fa2e73b0fa4815947a96011b1ac05921&amp;type=3#PlayModes"/>
     <ui:VisualElement name="play-screen" class="play-screen" style="display: none;">
-        <ui:VisualElement class="play-header">
+        <!-- Header (Friendly Match Battle Lab Standard) -->
+        <ui:VisualElement name="play-header" class="play-header">
             <ui:Button name="play-back" text="‹  Home" class="play-back"/>
+            <ui:VisualElement class="play-header-copy">
+                <ui:VisualElement class="play-title-row">
+                    <ui:Label text="Choose a Game Mode" class="play-title"/>
+                    <ui:Label text="Arcade Select" class="play-lab-tag"/>
+                </ui:VisualElement>
+                <ui:VisualElement class="play-title-accent" picking-mode="Ignore"/>
+            </ui:VisualElement>
         </ui:VisualElement>
-        <ui:ScrollView mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" class="play-scroll">
+
+        <!-- Asymmetric Hardware Deck Stage -->
+        <ui:ScrollView name="play-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" class="play-scroll">
             <ui:VisualElement class="play-content">
-                <ui:Label text="Choose a Game Mode" class="play-title"/>
-                <ui:VisualElement class="play-divider"/>
-                <ui:VisualElement class="play-modes">
-                    <ui:VisualElement class="play-mode play-mode-dungeon">
-                        <ui:VisualElement picking-mode="Ignore" class="play-mode-art dungeon-mode-art"/>
-                        <ui:VisualElement class="play-mode-body">
-                            <ui:Label text="Dungeon" class="play-mode-title"/>
+                <ui:VisualElement name="play-modes" class="play-modes">
+                    <!-- Left Featured Column: Dungeon -->
+                    <ui:VisualElement name="play-card-dungeon" class="play-mode play-mode-dungeon">
+                        <ui:VisualElement class="play-card-header">
+                            <ui:Label text="Dungeon" class="play-card-pill"/>
+                            <ui:VisualElement picking-mode="Ignore" class="play-stripes">
+                                <ui:VisualElement picking-mode="Ignore"/>
+                                <ui:VisualElement picking-mode="Ignore"/>
+                                <ui:VisualElement picking-mode="Ignore"/>
+                            </ui:VisualElement>
+                            <ui:Label text="FEATURED" class="play-card-meta"/>
+                        </ui:VisualElement>
+                        <ui:VisualElement picking-mode="Ignore" class="play-art-well play-hero-art-well">
+                            <ui:VisualElement picking-mode="Ignore" class="play-mode-art dungeon-mode-art"/>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="play-mode-body play-hero-body">
                             <ui:Label text="Choose a series tape and build a team for each stage." class="play-mode-copy"/>
                             <ui:Label name="play-dungeon-progress" class="play-mode-progress" style="display: none;"/>
-                            <ui:Button name="play-dungeon" text="Choose a Dungeon  ›" class="play-mode-action"/>
+                            <ui:Button name="play-dungeon" text="Choose a Dungeon  ›" class="play-mode-action play-dungeon-action"/>
                         </ui:VisualElement>
                     </ui:VisualElement>
-                    <ui:VisualElement class="play-mode play-mode-pvp">
-                        <ui:VisualElement picking-mode="Ignore" class="play-mode-art pvp-mode-art"/>
-                        <ui:VisualElement class="play-mode-body">
-                            <ui:Label text="PvP Match" class="play-mode-title"/>
-                            <ui:Label text="Matchmake online with your own roster and equipment." class="play-mode-copy"/>
-                            <ui:Button name="play-pvp" text="Find PvP Match  ›" class="play-mode-action play-pvp-action"/>
-                        </ui:VisualElement>
-                    </ui:VisualElement>
-                    <ui:VisualElement class="play-mode play-mode-friendly">
-                        <ui:VisualElement picking-mode="Ignore" class="play-mode-art friendly-mode-art"/>
-                        <ui:VisualElement class="play-mode-body">
-                            <ui:Label text="Friendly Match" class="play-mode-title"/>
-                            <ui:Label text="Build custom squads for a private room or a match against AI." class="play-mode-copy"/>
-                            <ui:Button name="play-friendly-online" text="Online Live Room  ›" class="play-mode-action play-friendly-action"/>
-                            <ui:Button name="play-friendly" text="Offline vs. AI  ›" class="play-mode-action play-friendly-secondary"/>
-                        </ui:VisualElement>
-                    </ui:VisualElement>
-                    <ui:VisualElement class="play-mode play-mode-tournament">
-                        <ui:VisualElement picking-mode="Ignore" class="play-mode-art tournament-mode-art"/>
-                        <ui:VisualElement class="play-mode-body">
 
-                            <ui:Label text="Tournament" class="play-mode-title"/>
-                            <ui:Label text="Field ten unique teams across ten rounds and compete for Diamonds." class="play-mode-copy"/>
-                            <ui:Label text="Coming Soon" class="play-mode-status"/>
+                    <!-- Right Stacked Column: PvP Match, Friendly Match, Tournament -->
+                    <ui:VisualElement class="play-secondary-column">
+                        <ui:VisualElement name="play-card-pvp" class="play-mode play-mode-row play-mode-pvp">
+                            <ui:VisualElement class="play-card-header">
+                                <ui:Label text="PvP Match" class="play-card-pill"/>
+                                <ui:VisualElement picking-mode="Ignore" class="play-stripes">
+                                    <ui:VisualElement picking-mode="Ignore"/>
+                                    <ui:VisualElement picking-mode="Ignore"/>
+                                    <ui:VisualElement picking-mode="Ignore"/>
+                                </ui:VisualElement>
+                                <ui:Label text="RANKED ONLINE" class="play-card-meta"/>
+                            </ui:VisualElement>
+                            <ui:VisualElement class="play-row-body">
+                                <ui:VisualElement picking-mode="Ignore" class="play-art-well play-row-art-well">
+                                    <ui:VisualElement picking-mode="Ignore" class="play-mode-art pvp-mode-art"/>
+                                </ui:VisualElement>
+                                <ui:VisualElement class="play-mode-body play-row-copy-col">
+                                    <ui:Label text="Matchmake online with your own roster and equipment." class="play-mode-copy"/>
+                                    <ui:VisualElement class="play-action-row">
+                                        <ui:Button name="play-pvp" text="Find PvP Match  ›" class="play-mode-action play-pvp-action"/>
+                                    </ui:VisualElement>
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <ui:VisualElement name="play-card-friendly" class="play-mode play-mode-row play-mode-friendly">
+                            <ui:VisualElement class="play-card-header">
+                                <ui:Label text="Friendly Match" class="play-card-pill"/>
+                                <ui:VisualElement picking-mode="Ignore" class="play-stripes">
+                                    <ui:VisualElement picking-mode="Ignore"/>
+                                    <ui:VisualElement picking-mode="Ignore"/>
+                                    <ui:VisualElement picking-mode="Ignore"/>
+                                </ui:VisualElement>
+                                <ui:Label text="BATTLE LAB" class="play-card-meta"/>
+                            </ui:VisualElement>
+                            <ui:VisualElement class="play-row-body">
+                                <ui:VisualElement picking-mode="Ignore" class="play-art-well play-row-art-well">
+                                    <ui:VisualElement picking-mode="Ignore" class="play-mode-art friendly-mode-art"/>
+                                </ui:VisualElement>
+                                <ui:VisualElement class="play-mode-body play-row-copy-col">
+                                    <ui:Label text="Build custom squads for a private room or a match against AI." class="play-mode-copy"/>
+                                    <ui:VisualElement class="play-action-row">
+                                        <ui:Button name="play-friendly-online" text="Online Live Room  ›" class="play-mode-action play-friendly-action"/>
+                                        <ui:Button name="play-friendly" text="Offline vs. AI  ›" class="play-mode-action play-friendly-secondary"/>
+                                    </ui:VisualElement>
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <ui:VisualElement name="play-card-tournament" class="play-mode play-mode-row play-mode-tournament">
+                            <ui:VisualElement class="play-card-header">
+                                <ui:Label text="Tournament" class="play-card-pill"/>
+                                <ui:VisualElement picking-mode="Ignore" class="play-stripes">
+                                    <ui:VisualElement picking-mode="Ignore"/>
+                                    <ui:VisualElement picking-mode="Ignore"/>
+                                    <ui:VisualElement picking-mode="Ignore"/>
+                                </ui:VisualElement>
+                                <ui:Label text="10 ROUNDS" class="play-card-meta"/>
+                            </ui:VisualElement>
+                            <ui:VisualElement class="play-row-body">
+                                <ui:VisualElement picking-mode="Ignore" class="play-art-well play-row-art-well">
+                                    <ui:VisualElement picking-mode="Ignore" class="play-mode-art tournament-mode-art"/>
+                                </ui:VisualElement>
+                                <ui:VisualElement class="play-mode-body play-row-copy-col">
+                                    <ui:Label text="Field ten unique teams across ten rounds and compete for Diamonds." class="play-mode-copy"/>
+                                    <ui:Label text="Coming Soon" class="play-mode-status"/>
+                                </ui:VisualElement>
+                            </ui:VisualElement>
                         </ui:VisualElement>
                     </ui:VisualElement>
                 </ui:VisualElement>

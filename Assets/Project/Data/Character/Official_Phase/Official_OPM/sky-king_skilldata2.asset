@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 490f307fcf853f5409e974c8521bfb46, type: 3}
+  m_Name: sky-king_skilldata2
+  m_EditorClassIdentifier: Assembly-CSharp::SkillCardSO
+  cardName: "Sky King \u00b7 Skill 2"
+  cardIcon: {fileID: 0}
+  statusVisuals: []
+  ranks:
+  - Wording:
+      rid: 1000
+    description: "\u0e17\u0e33\u0e14\u0e32\u0e40\u0e21\u0e08\u0e2b\u0e21\u0e39\u0e48 150%"
+    skillType: 0
+  - Wording:
+      rid: 1001
+    description: "\u0e17\u0e33\u0e14\u0e32\u0e40\u0e21\u0e08\u0e2b\u0e21\u0e39\u0e48 150% \u0e25\u0e14\u0e40\u0e01\u0e08 1 \u0e08\u0e38\u0e14"
+    skillType: 0
+  - Wording:
+      rid: 1002
+    description: "\u0e17\u0e33\u0e14\u0e32\u0e40\u0e21\u0e08\u0e2b\u0e21\u0e39\u0e48 250% \u0e25\u0e14\u0e40\u0e01\u0e08 3 \u0e08\u0e38\u0e14"
+    skillType: 0
+  studioSchema: 1
+  studioDefinitionJson: "{\"Id\":\"fighter.official.sky-king.skill.2\",\"Slot\":2,\"Category\":0,\"HasAuthoredCategory\":true,\"TargetScope\":3,\"DamageAnimation\":{\"HitCount\":2,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":2},\"SourceTarget\":\"AllEnemies\",\"SourceType\":\"Attack\",\"SourceEffectTags\":null,\"Ranks\":[{\"Rank\":1,\"HasCardKind\":true,\"Category\":0,\"TargetScope\":3,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":2,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":2},\"Spread\":null,\"Id\":\"fighter.official.sky-king.s2.r1\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":15000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":2,\"Summon\":null,\"Field\":null},\"DescriptionKey\":null,\"Description\":\"\u0e17\u0e33\u0e14\u0e32\u0e40\u0e21\u0e08\u0e2b\u0e21\u0e39\u0e48 150%\",\"SourceDescription\":\"\u0e17\u0e33\u0e14\u0e32\u0e40\u0e21\u0e08\u0e2b\u0e21\u0e39\u0e48 150%\",\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict damage equal to <color=#FBBF24><b>150%</b></color> of Attack on all enemies.\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Rank\":2,\"HasCardKind\":true,\"Category\":0,\"TargetScope\":3,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":3,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.official.sky-king.s2.pg2\",\"Kind\":6,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":-1,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null,\"Field\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":2,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":2},\"Spread\":null,\"Id\":\"fighter.official.sky-king.s2.r2\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":15000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":2,\"Summon\":null,\"Field\":null},\"DescriptionKey\":null,\"Description\":\"\u0e17\u0e33\u0e14\u0e32\u0e40\u0e21\u0e08\u0e2b\u0e21\u0e39\u0e48 150% \u0e25\u0e14\u0e40\u0e01\u0e08 1 \u0e08\u0e38\u0e14\",\"SourceDescription\":\"\u0e17\u0e33\u0e14\u0e32\u0e40\u0e21\u0e08\u0e2b\u0e21\u0e39\u0e48 150% \u0e25\u0e14\u0e40\u0e01\u0e08 1 \u0e08\u0e38\u0e14\",\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict damage equal to <color=#FBBF24><b>150%</b></color> of Attack on all enemies and deplete <color=#FBBF24><b>1</b></color> Power Gauge.\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Rank\":3,\"HasCardKind\":true,\"Category\":0,\"TargetScope\":3,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":3,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.official.sky-king.s2.pg3\",\"Kind\":6,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":-3,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null,\"Field\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":2,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":2},\"Spread\":null,\"Id\":\"fighter.official.sky-king.s2.r3\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":25000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":2,\"Summon\":null,\"Field\":null},\"DescriptionKey\":null,\"Description\":\"\u0e17\u0e33\u0e14\u0e32\u0e40\u0e21\u0e08\u0e2b\u0e21\u0e39\u0e48 250% \u0e25\u0e14\u0e40\u0e01\u0e08 3 \u0e08\u0e38\u0e14\",\"SourceDescription\":\"\u0e17\u0e33\u0e14\u0e32\u0e40\u0e21\u0e08\u0e2b\u0e21\u0e39\u0e48 250% \u0e25\u0e14\u0e40\u0e01\u0e08 3 \u0e08\u0e38\u0e14\",\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict damage equal to <color=#FBBF24><b>250%</b></color> of Attack on all enemies and deplete <color=#FBBF24><b>3</b></color> Power Gauge.\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}}],\"Variants\":[],\"ValueOverrides\":[]}"
+  references:
+    version: 2
+    RefIds:
+    - rid: 1000
+      type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
+      data:
+        Text: "Inflict damage equal to <color=#FBBF24><b>150%</b></color> of Attack on all enemies."
+        AutoHighlight: 0
+        AutomaticKeywords: 1
+        KeywordNotes: ""
+        Highlights: []
+    - rid: 1001
+      type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
+      data:
+        Text: "Inflict damage equal to <color=#FBBF24><b>150%</b></color> of Attack on all enemies and deplete <color=#FBBF24><b>1</b></color> Power Gauge."
+        AutoHighlight: 0
+        AutomaticKeywords: 1
+        KeywordNotes: ""
+        Highlights: []
+    - rid: 1002
+      type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
+      data:
+        Text: "Inflict damage equal to <color=#FBBF24><b>250%</b></color> of Attack on all enemies and deplete <color=#FBBF24><b>3</b></color> Power Gauge."
+        AutoHighlight: 0
+        AutomaticKeywords: 1
+        KeywordNotes: ""
+        Highlights: []

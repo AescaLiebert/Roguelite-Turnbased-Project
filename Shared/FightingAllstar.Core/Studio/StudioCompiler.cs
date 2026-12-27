@@ -218,9 +218,15 @@ namespace FightingAllstar.Core.Studio
                 Error(result, "condition.recipe", n.Id, "This condition needs a status recipe ID.");
             if ((n.Kind == EffectConditionKind.SourceHasStatusTag || n.Kind == EffectConditionKind.TargetHasStatusTag) && string.IsNullOrWhiteSpace(n.Tag))
                 Error(result, "condition.tag", n.Id, "This condition needs a status tag.");
-            if (n.Kind == EffectConditionKind.TargetHasElementalAura &&
+            if ((n.Kind == EffectConditionKind.TargetHasElementalAura ||
+                 n.Kind == EffectConditionKind.TeamElementalAuraCountAtLeast) &&
                 (!Enum.TryParse<ElementId>(n.StringValue, true, out var aura) || aura < ElementId.Pyro || aura > ElementId.Dendro))
                 Error(result, "condition.element", n.Id, "Choose an applicable elemental aura (Pyro, Hydro, Electro, Cryo or Dendro).");
+            if (n.Kind == EffectConditionKind.TeamElementalAuraCountAtLeast && (value < 1 || value > 16))
+                Error(result, "condition.threshold", n.Id, "Threshold is outside the supported domain.");
+            if (n.Kind == EffectConditionKind.AllAlliesMatchFilter && n.RosterFilter != null &&
+                !Enum.IsDefined(typeof(PassiveRelation), n.RosterFilter.Relation))
+                Error(result, "condition.roster", n.Id, "Roster filter is invalid.");
             if (n.Kind == EffectConditionKind.OwnerLevelAtLeast && value < 1 ||
                 n.Kind == EffectConditionKind.OwnerTierAtLeast && (value < 0 || value > 5) ||
                 n.Kind == EffectConditionKind.CardRankAtLeast && (value < 1 || value > 3))

@@ -240,6 +240,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             BasisPointPercentControl(parent, "DOT Dealt", stats.DamageOverTimeDealtBp, value => stats.DamageOverTimeDealtBp = value);
             BasisPointPercentControl(parent, "Damage dealt", stats.DamageDealtBp, value => stats.DamageDealtBp = value);
             BasisPointPercentControl(parent, "Additional damage dealt", stats.AdditionalDamageDealtBp, value => stats.AdditionalDamageDealtBp = value);
+            BasisPointPercentControl(parent, "Shield efficiency", stats.ShieldEfficiencyBp, value => stats.ShieldEfficiencyBp = value);
         }
 
         private void BuildTraitTagEditor(VisualElement parent, CharacterDefinition character)

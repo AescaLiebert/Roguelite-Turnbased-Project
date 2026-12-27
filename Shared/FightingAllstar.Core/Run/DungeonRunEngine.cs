@@ -13,19 +13,86 @@ namespace FightingAllstar.Core.Run
     {
         public const int VictoryHealPercent = 5;
         public const int BoonCardCost = 60;
+        public const int MaxSeriesRefreshes = 2;
         private static readonly SeriesBoonOffer[] SeriesBoonOffers = (SeriesBoonOffer[])Enum.GetValues(typeof(SeriesBoonOffer));
+
+        public static int SeriesRefreshesRemaining(RunState run) =>
+            run == null ? 0 : Math.Max(0, MaxSeriesRefreshes - Math.Max(0, run.SeriesRefreshesUsed));
 
         public static SeriesBoonOffer GetSeriesBoonOffer(RunState run, RouteNodeState node)
         {
             var seed = unchecked(run.Seed + 0x9e3779b97f4a7c15UL * (ulong)node.Row);
             var random = new DeterministicRandom(seed);
             var index = random.Next(SeriesBoonOffers.Length);
-            for (var i = 0; i < node.BoonPurchases; i++)
+            var advances = Math.Max(0, node.BoonPurchases) + Math.Max(0, node.StageRefreshCount);
+            for (var i = 0; i < advances; i++)
             {
                 var replacement = random.Next(SeriesBoonOffers.Length - 1);
                 index = replacement >= index ? replacement + 1 : replacement;
             }
             return SeriesBoonOffers[index];
+        }
+
+        public static bool CanRefreshSeriesStage(RunState run)
+        {
+            if (run == null || run.Mode != DungeonMode.SeriesDungeon || run.Status != RunStatus.InProgress) return false;
+            if (SeriesRefreshesRemaining(run) <= 0) return false;
+            var current = run.FindNode(run.CurrentNodeId);
+            if (current == null || current.Progress != RouteNodeProgress.Completed) return false;
+            var nextRow = current.Row + 1;
+            return run.Nodes.Exists(n => n.Row == nextRow && n.Progress == RouteNodeProgress.Reachable);
+        }
+
+        public static bool TryRefreshSeriesStage(RunState current, long expectedRevision, string requestId,
+            out RunState next, out string error, IReadOnlyList<CharacterDefinition> catalog = null, DungeonProfile profile = null)
+        {
+            next = null;
+            error = null;
+            var payload = HashPayload("refresh-stage", expectedRevision.ToString());
+            if (!PrepareCommand(current, expectedRevision, requestId, payload, out next, out error)) return false;
+            if (next != null) return true;
+            if (!CanRefreshSeriesStage(current))
+            {
+                error = SeriesRefreshesRemaining(current) <= 0
+                    ? "No stage refreshes remaining for this run."
+                    : "Cards can only be refreshed before entering an encounter.";
+                return false;
+            }
+            var state = current.Clone();
+            var currentNode = state.FindNode(state.CurrentNodeId);
+            var stageRow = currentNode.Row + 1;
+            state.SeriesRefreshesUsed++;
+            var stageNodes = state.Nodes.FindAll(n => n.Row == stageRow && n.Progress == RouteNodeProgress.Reachable);
+            foreach (var node in stageNodes)
+                node.StageRefreshCount++;
+
+            // Deterministically reroll reachable encounter formations when the pinned catalog is supplied.
+            if (catalog != null && profile != null && profile.Id == state.ProfileId)
+            {
+                try
+                {
+                    var rerollSeed = unchecked(state.Seed ^ (0x9e3779b97f4a7c15UL * (ulong)(stageRow * 31 + state.SeriesRefreshesUsed)));
+                    var regenerated = RouteGenerator.Generate(profile, catalog, state.DifficultyBonusPercent, rerollSeed, null, state.ContentVersion);
+                    foreach (var node in stageNodes)
+                    {
+                        if (!IsEncounter(node.Type)) continue;
+                        var replacement = regenerated.Find(r => r.Row == node.Row && r.Type == node.Type);
+                        if (replacement != null && replacement.EnemyTeamSnapshot.Count > 0)
+                        {
+                            node.EnemyTeamSnapshot = replacement.EnemyTeamSnapshot.ConvertAll(f => f.Clone());
+                            node.TacticalTag = replacement.TacticalTag;
+                        }
+                    }
+                }
+                catch
+                {
+                    // Keep existing enemy formations if catalog/profile cannot regenerate; boon offer still refreshes.
+                }
+            }
+
+            FinishCommand(state, requestId, payload);
+            next = state;
+            return true;
         }
 
         public static int FragmentReward(RouteNodeType type)

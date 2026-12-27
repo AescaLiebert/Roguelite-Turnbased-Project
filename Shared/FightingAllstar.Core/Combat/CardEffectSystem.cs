@@ -126,6 +126,7 @@ namespace FightingAllstar.Core.Combat
                 StatScaling.Defense => stats.Defense,
                 StatScaling.MaxHealth => stats.MaxHealth,
                 StatScaling.CurrentHealth => Math.Max(0, (useTarget ? target : source)?.Health ?? 0),
+                StatScaling.MissingHealth => Math.Max(0, stats.MaxHealth - ((useTarget ? target : source)?.Health ?? 0)),
                 StatScaling.SpecificStat => stats.Get(recipe.ScalingStat),
                 _ => recipe.FixedAmount
             };
@@ -323,6 +324,21 @@ namespace FightingAllstar.Core.Combat
                     return WasDamagedDuringPreviousEnemyTurn(context?.Battle, source);
                 case EffectConditionKind.ActorWasNotDamagedDuringPreviousEnemyTurn:
                     return !WasDamagedDuringPreviousEnemyTurn(context?.Battle, source);
+                case EffectConditionKind.OwnerHasHighestCombatClass:
+                    return OwnerHasHighestCombatClass(context?.Battle, context?.EffectOwner ?? source, out observed);
+                case EffectConditionKind.TeamElementalAuraCountAtLeast:
+                    observed = CountTeamElementalAura(context, condition);
+                    return observed.Value >= Math.Max(1, condition.Threshold);
+                case EffectConditionKind.AllAlliesMatchFilter:
+                    return AllAlliesMatchFilter(context, condition);
+                case EffectConditionKind.TeamCombatClassHigherThanEnemy:
+                    return CompareTeamCombatClass(context?.Battle, context?.EffectOwner ?? source, higher: true, out observed);
+                case EffectConditionKind.TeamCombatClassLowerThanEnemy:
+                    return CompareTeamCombatClass(context?.Battle, context?.EffectOwner ?? source, higher: false, out observed);
+                case EffectConditionKind.AllEnemiesHaveElementalAura:
+                    return AllEnemiesHaveElementalAura(context?.Battle, context?.EffectOwner ?? source, condition.StringValue);
+                case EffectConditionKind.TargetHasDamageTakenDebuff:
+                    return HasDamageTakenDebuff(subject);
                 default: return false;
             }
         }
@@ -337,6 +353,104 @@ namespace FightingAllstar.Core.Combat
                 ConditionSubject.EventTarget => EventTarget(context),
                 _ => operationTarget
             };
+        }
+
+        private static bool OwnerHasHighestCombatClass(BattleState battle, FighterState owner, out int? observed)
+        {
+            observed = null;
+            if (battle == null || owner == null || !owner.IsAlive || owner.Health <= 0 || owner.IsReserve) return false;
+            var ownerCc = owner.Stats?.CombatClass ?? 0;
+            observed = ownerCc;
+            var maxCc = ownerCc;
+            foreach (var team in new[] { battle.Player, battle.Opponent })
+                foreach (var fighter in team.Fighters)
+                    if (fighter != null && fighter.IsAlive && fighter.Health > 0 && !fighter.IsReserve)
+                        maxCc = Math.Max(maxCc, fighter.Stats?.CombatClass ?? 0);
+            return ownerCc > 0 && ownerCc >= maxCc;
+        }
+
+        private static bool CompareTeamCombatClass(BattleState battle, FighterState owner, bool higher, out int? observed)
+        {
+            observed = null;
+            if (battle == null || owner == null) return false;
+            long ownCc = 0, enemyCc = 0;
+            foreach (var fighter in battle.Team(owner.Side).Fighters)
+                if (fighter != null) ownCc += Math.Max(0, fighter.Stats?.CombatClass ?? 0);
+            foreach (var fighter in battle.OtherTeam(owner.Side).Fighters)
+                if (fighter != null) enemyCc += Math.Max(0, fighter.Stats?.CombatClass ?? 0);
+            observed = (int)Math.Min(int.MaxValue, ownCc);
+            return higher ? ownCc > enemyCc : ownCc < enemyCc;
+        }
+
+        private static bool AllEnemiesHaveElementalAura(BattleState battle, FighterState owner, string elementName)
+        {
+            if (battle == null || owner == null || !Enum.TryParse<ElementId>(elementName, true, out var aura) ||
+                aura < ElementId.Pyro || aura > ElementId.Dendro) return false;
+            var enemies = battle.OtherTeam(owner.Side).LivingActive();
+            if (enemies == null || enemies.Count == 0) return false;
+            foreach (var enemy in enemies)
+                if (enemy == null || enemy.ElementStatuses?.Has(aura) != true) return false;
+            return true;
+        }
+
+        private static bool HasDamageTakenDebuff(FighterState subject)
+        {
+            if (subject?.Statuses?.Instances == null) return false;
+            foreach (var status in subject.Statuses.Instances)
+            {
+                if (status?.Recipe == null || status.Recipe.Polarity != StatusPolarity.Debuff || status.Recipe.Modifiers == null) continue;
+                foreach (var modifier in status.Recipe.Modifiers)
+                    if (modifier != null && modifier.ResolvedTarget == ModifierTarget.DamageTaken && modifier.Amount > 0)
+                        return true;
+            }
+            return false;
+        }
+
+        private static int CountTeamElementalAura(CardEffectContext context, EffectConditionDefinition condition)
+        {
+            if (context?.Battle == null || !Enum.TryParse<ElementId>(condition.StringValue, true, out var aura) ||
+                aura < ElementId.Pyro || aura > ElementId.Dendro) return 0;
+            var owner = context.EffectOwner ?? context.Actor;
+            var relation = condition.RosterFilter?.Relation ?? PassiveRelation.Enemies;
+            var includeReserve = condition.RosterFilter?.IncludeReserve == true;
+            var count = 0;
+            foreach (var team in new[] { context.Battle.Player, context.Battle.Opponent })
+                foreach (var fighter in team.Fighters)
+                {
+                    if (fighter == null || !fighter.IsAlive || fighter.Health <= 0 || (!includeReserve && fighter.IsReserve)) continue;
+                    var related = relation == PassiveRelation.Any || owner != null &&
+                        (relation == PassiveRelation.Self ? fighter.Id == owner.Id :
+                         relation == PassiveRelation.Allies ? fighter.Side == owner.Side : fighter.Side != owner.Side);
+                    if (related && fighter.ElementStatuses?.Has(aura) == true) count++;
+                }
+            return count;
+        }
+
+        private static bool AllAlliesMatchFilter(CardEffectContext context, EffectConditionDefinition condition)
+        {
+            if (context?.Battle == null) return false;
+            var owner = context.EffectOwner ?? context.Actor;
+            if (owner == null) return false;
+            var team = context.Battle.Team(owner.Side);
+            if (team?.Fighters == null || team.Fighters.Count == 0) return false;
+            var filter = condition.RosterFilter ?? new PassiveTargetFilter { Relation = PassiveRelation.Allies, IncludeOwner = true, IncludeReserve = true };
+            var checkedCount = 0;
+            foreach (var fighter in team.Fighters)
+            {
+                if (fighter == null) continue;
+                if (!condition.InitialRoster && (!fighter.IsAlive || fighter.Health <= 0)) continue;
+                if (!filter.IncludeReserve && fighter.IsReserve) continue;
+                if (!filter.IncludeOwner && fighter.Id == owner.Id) continue;
+                checkedCount++;
+                if (!string.IsNullOrEmpty(filter.AttributeId) && fighter.Definition?.AttributeId != filter.AttributeId ||
+                    !string.IsNullOrEmpty(filter.SeriesId) && fighter.Definition?.SeriesId != filter.SeriesId ||
+                    !string.IsNullOrEmpty(filter.FamilyId) && fighter.Definition?.FamilyId != filter.FamilyId ||
+                    !string.IsNullOrEmpty(filter.TraitId) && !fighter.HasTrait(filter.TraitId) ||
+                    filter.RarityIds != null && filter.RarityIds.Count > 0 &&
+                        !filter.RarityIds.Exists(r => string.Equals(r, fighter.Definition?.RarityId, StringComparison.OrdinalIgnoreCase)))
+                    return false;
+            }
+            return checkedCount > 0;
         }
 
         private static bool IsLowestHealthEnemy(BattleState battle, FighterState actor, FighterState target)
@@ -393,7 +507,9 @@ namespace FightingAllstar.Core.Combat
                 if (!related || !string.IsNullOrEmpty(filter.AttributeId) && fighter.Definition?.AttributeId != filter.AttributeId ||
                     !string.IsNullOrEmpty(filter.SeriesId) && fighter.Definition?.SeriesId != filter.SeriesId ||
                     !string.IsNullOrEmpty(filter.FamilyId) && fighter.Definition?.FamilyId != filter.FamilyId ||
-                    !string.IsNullOrEmpty(filter.TraitId) && !fighter.HasTrait(filter.TraitId))
+                    !string.IsNullOrEmpty(filter.TraitId) && !fighter.HasTrait(filter.TraitId) ||
+                    filter.RarityIds != null && filter.RarityIds.Count > 0 &&
+                        !filter.RarityIds.Exists(r => string.Equals(r, fighter.Definition?.RarityId, StringComparison.OrdinalIgnoreCase)))
                     continue;
                 count++;
             }

@@ -33,6 +33,9 @@ namespace FightingAllstar.Core.Combat
         public bool IgnoresTaunt(CardState card, FighterState target = null) =>
             CardTargetingSystem.IgnoresTaunt(_preview, Preview.FindFighter(card?.OwnerFighterId), card, target);
 
+        public FighterState GetForcedTarget(FighterState owner) =>
+            CardTargetingSystem.GetForcedTarget(_preview, owner);
+
         public bool QueuePlay(string cardId, string targetId, out string reason)
         {
             _lastEvents.Clear();
@@ -51,9 +54,10 @@ namespace FightingAllstar.Core.Combat
             var disabled = hasEffect && StatusSystem.IsCardUseBlocked(owner,
                 CardRules.GetEffectCategory(card), card.Rank,
                 card.Kind == CardKind.Ultimate, effect.Sequence != null && effect.Sequence.Count > 0);
-            if (card.Kind == CardKind.Ultimate && owner.PowerGauge < CardRules.UltimateGaugeCost && !disabled && !Preview.TrainingDeck)
+            var ultCost = PowerGaugeRules.GetUltimateCost(owner);
+            if (card.Kind == CardKind.Ultimate && owner.PowerGauge < ultCost && !disabled && !Preview.TrainingDeck)
             {
-                reason = "Ultimate requires five PG.";
+                reason = $"Ultimate requires {ultCost} PG.";
                 return false;
             }
             var target = ResolveDraftTarget(card, owner, targetId);
@@ -104,17 +108,33 @@ namespace FightingAllstar.Core.Combat
             }
         }
 
-        private FighterState ResolvePreviewTarget(CardState card, FighterState owner, FighterState chosenTarget) =>
-            card.TargetScope == EffectTargetScope.SelectedEnemy && !IgnoresTaunt(card, chosenTarget)
+        private FighterState ResolvePreviewTarget(CardState card, FighterState owner, FighterState chosenTarget)
+        {
+            if (card.TargetScope == EffectTargetScope.SelectedEnemy || card.TargetScope == EffectTargetScope.AllEnemies)
+            {
+                var forced = CardTargetingSystem.GetForcedTarget(_preview, owner);
+                if (forced != null) return forced;
+            }
+            if (card.TargetScope == EffectTargetScope.SelectedEnemy)
+            {
+                var autoLowest = CardTargetingSystem.GetAutoTargetLowestHealthEnemy(_preview, owner, card);
+                if (autoLowest != null) return autoLowest;
+            }
+            return card.TargetScope == EffectTargetScope.SelectedEnemy && !IgnoresTaunt(card, chosenTarget)
                 ? CardTargetingSystem.GetActiveTaunter(_preview.OtherTeam(owner.Side)) ?? chosenTarget
                 : chosenTarget;
+        }
 
         private List<FighterState> ResolveDraftTargets(CardState card, FighterState owner, FighterState anchor)
         {
             switch (card.TargetScope)
             {
                 case EffectTargetScope.AllAllies: return _preview.Team(owner.Side).LivingActive();
-                case EffectTargetScope.AllEnemies: return _preview.OtherTeam(owner.Side).LivingActive();
+                case EffectTargetScope.AllEnemies:
+                {
+                    var forced = CardTargetingSystem.GetForcedTarget(_preview, owner);
+                    return forced != null ? new List<FighterState> { forced } : _preview.OtherTeam(owner.Side).LivingActive();
+                }
                 default: return new List<FighterState> { anchor };
             }
         }

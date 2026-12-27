@@ -22,14 +22,18 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 EnumControl(parent, "Required reaction · None = any", s.RequiredReaction, v => s.RequiredReaction = (ElementalReactionId)v);
                 EnumControl(parent, "Required reaction element · None = any", s.RequiredReactionElement, v => s.RequiredReactionElement = (ElementId)v);
             }
+            if (rule.Trigger == PassiveEventKind.DamageResolved || rule.Trigger == PassiveEventKind.BeforeAction || rule.Trigger == PassiveEventKind.BeforeDamage)
+                EnumControl(parent, "Required damage element · None = any", s.RequiredDamageElement, v => s.RequiredDamageElement = (ElementId)v);
             if (rule.Trigger == PassiveEventKind.DamageResolved)
             {
-                EnumControl(parent, "Required damage element · None = any", s.RequiredDamageElement, v => s.RequiredDamageElement = (ElementId)v);
+                EnumControl(parent, "Required DOT type · None = any", s.RequiredDotType, v => s.RequiredDotType = (DotType)v);
                 ToggleControl(parent, "Filter damage origin", s.FilterDamageOrigin, v => s.FilterDamageOrigin = v, true);
                 if (s.FilterDamageOrigin) EnumControl(parent, "Damage origin", s.DamageOrigin, v => s.DamageOrigin = (ElementalDamageOrigin)v);
             }
             ToggleControl(parent, "Own team turn only", s.OwnTeamTurnOnly, v => s.OwnTeamTurnOnly = v);
             ToggleControl(parent, "Card origin only", s.CardOriginOnly, v => s.CardOriginOnly = v);
+            ToggleControl(parent, "Single-target card only", s.SingleTargetCardOnly, v => s.SingleTargetCardOnly = v);
+            IntControl(parent, "Required skill slot (0 = any, 1 = S1, 2 = S2)", s.RequiredSkillSlot, v => s.RequiredSkillSlot = Math.Max(0, Math.Min(2, v)));
             if (rule.RuntimeVersion == 1) ToggleControl(parent, "Allow reaction-origin facts", s.AllowReactionOrigin, v => s.AllowReactionOrigin = v);
             ToggleControl(parent, "Exclude ultimate", s.ExcludeUltimate, v => s.ExcludeUltimate = v);
             if (rule.Trigger == PassiveEventKind.DamageResolved || rule.Trigger == PassiveEventKind.BeforeDamage || rule.Trigger == PassiveEventKind.BeforeDamageCommit)
@@ -55,8 +59,19 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             }
             if (rule.Trigger == PassiveEventKind.GaugeChanged) ToggleControl(parent, "Gauge loss required", s.RequireGaugeLoss, v => s.RequireGaugeLoss = v);
             if (rule.Trigger == PassiveEventKind.ResourceChanged) ResourcePicker(parent, "Event resource", s.EventResourceKey, v => s.EventResourceKey = v);
-            if (rule.Trigger == PassiveEventKind.StatusApplied || rule.Trigger == PassiveEventKind.StatusRemoved)
+            if (rule.Trigger == PassiveEventKind.StatusApplied || rule.Trigger == PassiveEventKind.StatusRemoved ||
+                rule.Trigger == PassiveEventKind.DamageResolved || rule.Trigger == PassiveEventKind.LethalSaveTriggered)
                 TextControl(parent, "Status recipe (empty = any)", s.EventStatusRecipeId, v => s.EventStatusRecipeId = v);
+            if (rule.Trigger == PassiveEventKind.StatusRemoved || rule.Trigger == PassiveEventKind.StatusApplied)
+            {
+                ToggleControl(parent, "Filter status behavior", s.FilterStatusBehavior, v => s.FilterStatusBehavior = v, true);
+                if (s.FilterStatusBehavior)
+                {
+                    var behaviorField = new EnumFlagsField("Required status behavior", s.RequiredStatusBehavior);
+                    behaviorField.RegisterValueChangedCallback(e => Edit("Edit required status behavior", () => s.RequiredStatusBehavior = (StatusBehavior)e.newValue));
+                    parent.Add(behaviorField);
+                }
+            }
             if (rule.Trigger == PassiveEventKind.StatusRemoved)
             {
                 ToggleControl(parent, "Filter removal reason", s.FilterRemovalReason, v => s.FilterRemovalReason = v, true);
@@ -107,13 +122,20 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 else EnumControl(parent, "Subject", node.Subject, v => { node.Subject = (ConditionSubject)v; apply?.Invoke(); });
                 if (node.Kind != EffectConditionKind.Always && node.Kind != EffectConditionKind.TargetHasShield &&
                     node.Kind != EffectConditionKind.TargetHasElementalAura &&
-                    node.Kind != EffectConditionKind.ActorAttackedTargetEarlierThisTurn && !actionOutcome)
+                    node.Kind != EffectConditionKind.ActorAttackedTargetEarlierThisTurn &&
+                    node.Kind != EffectConditionKind.OwnerHasHighestCombatClass &&
+                    node.Kind != EffectConditionKind.AllAlliesMatchFilter &&
+                    node.Kind != EffectConditionKind.TeamCombatClassHigherThanEnemy &&
+                    node.Kind != EffectConditionKind.TeamCombatClassLowerThanEnemy &&
+                    node.Kind != EffectConditionKind.AllEnemiesHaveElementalAura &&
+                    node.Kind != EffectConditionKind.TargetHasDamageTakenDebuff && !actionOutcome)
                 {
                     IntControl(parent, IsHealthCondition(node.Kind) ? "Threshold (basis points)" : "Threshold (count)", node.Threshold, v => { node.Threshold = v; apply?.Invoke(); });
                     if (apply == null) ParameterBinding(parent, "Threshold source", node.ThresholdParameterId, IsHealthCondition(node.Kind) ? StudioParameterUnit.BasisPoints : StudioParameterUnit.Integer, v => node.ThresholdParameterId = v);
                 }
                 if (node.Kind == EffectConditionKind.SourceHasStatusTag || node.Kind == EffectConditionKind.TargetHasStatusTag) TextControl(parent, "Status tag", node.Tag, v => { node.Tag = v; apply?.Invoke(); });
-                if (node.Kind == EffectConditionKind.TargetHasElementalAura)
+                if (node.Kind == EffectConditionKind.TargetHasElementalAura || node.Kind == EffectConditionKind.TeamElementalAuraCountAtLeast ||
+                    node.Kind == EffectConditionKind.AllEnemiesHaveElementalAura)
                     ChoiceControl(parent, "Elemental aura", new List<string> { "Pyro", "Hydro", "Electro", "Cryo", "Dendro" },
                         string.IsNullOrEmpty(node.StringValue) ? "Electro" : node.StringValue, v => { node.StringValue = v; apply?.Invoke(); });
                 if (node.Kind == EffectConditionKind.TargetHasRecipe || node.Kind == EffectConditionKind.TargetHasRecipeFromEffectOwner || node.Kind == EffectConditionKind.RemovedLayersAtLeast)
@@ -123,7 +145,8 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 if (apply == null && node.Kind == EffectConditionKind.BindingValueAtLeast) BindingPicker(parent, "Value binding", node.Id, node.StringValue, false, v => { node.StringValue = v; apply?.Invoke(); });
                 if (node.Kind == EffectConditionKind.TargetAttributeIs || node.Kind == EffectConditionKind.TargetTraitIs || node.Kind == EffectConditionKind.TargetSeriesIs || node.Kind == EffectConditionKind.TargetFamilyIs)
                     TextControl(parent, "Content identity", node.StringValue, v => { node.StringValue = v; apply?.Invoke(); });
-                if (node.Kind == EffectConditionKind.RosterCountAtLeast)
+                if (node.Kind == EffectConditionKind.RosterCountAtLeast || node.Kind == EffectConditionKind.AllAlliesMatchFilter ||
+                    node.Kind == EffectConditionKind.TeamElementalAuraCountAtLeast)
                 { DrawFilter(parent, node.RosterFilter, apply); ToggleControl(parent, "Use initial roster snapshot", node.InitialRoster, v => { node.InitialRoster = v; apply?.Invoke(); }); }
         }
 
@@ -149,6 +172,14 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             TextControl(parent, "Series ID", filter.SeriesId, v => { filter.SeriesId = v; apply?.Invoke(); });
             TextControl(parent, "Family ID", filter.FamilyId, v => { filter.FamilyId = v; apply?.Invoke(); });
             TextControl(parent, "Attribute ID", filter.AttributeId, v => { filter.AttributeId = v; apply?.Invoke(); });
+            TextControl(parent, "Rarity IDs (comma-separated, e.g. rarity.r, rarity.sr)",
+                filter.RarityIds == null ? "" : string.Join(", ", filter.RarityIds),
+                v => {
+                    filter.RarityIds = string.IsNullOrWhiteSpace(v)
+                        ? new List<string>()
+                        : v.Split(',').Select(s => s.Trim()).Where(s => !string.IsNullOrEmpty(s)).ToList();
+                    apply?.Invoke();
+                });
             ToggleControl(parent, "Include reserve", filter.IncludeReserve, v => { filter.IncludeReserve = v; apply?.Invoke(); });
             ToggleControl(parent, "Include owner", filter.IncludeOwner, v => { filter.IncludeOwner = v; apply?.Invoke(); });
         }
@@ -217,7 +248,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 _ => ObjectNames.NicifyVariableName(reaction.ToString())
             };
             var names = reactions.Select(ReactionName).ToList();
-            const string select = "Select reaction…";
+            const string anyByElement = "Any reaction involving element…";
             var currentReaction = modifier.ResolvedReaction switch
             {
                 ElementalReactionId.ReverseMelt => ElementalReactionId.Melt,
@@ -225,21 +256,26 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 _ => modifier.ResolvedReaction
             };
             var currentIndex = reactions.IndexOf(currentReaction);
-            var choices = new List<string> { select };
+            var choices = new List<string> { anyByElement };
             choices.AddRange(names);
-            var selected = currentIndex >= 0 ? names[currentIndex] : select;
+            var selected = currentIndex >= 0 ? names[currentIndex] : anyByElement;
             var field = new PopupField<string>("Reaction to modify", choices, selected);
             field.RegisterValueChangedCallback(e =>
             {
                 var index = names.IndexOf(e.newValue);
-                if (index < 0) return;
                 Edit("Edit reaction modifier", () =>
                 {
-                    modifier.Reaction = reactions[index];
+                    modifier.Reaction = index >= 0 ? reactions[index] : ElementalReactionId.None;
                     modifier.SerializedReaction = -1;
-                });
+                }, true);
             });
             parent.Add(field);
+            if (modifier.ResolvedReaction == ElementalReactionId.None)
+                EnumControl(parent, "Reaction element (when Reaction = Any)", modifier.ResolvedElement, v =>
+                {
+                    modifier.Element = (ElementId)v;
+                    modifier.SerializedElement = -1;
+                });
         }
 
         private void DamageFamilyControl(VisualElement parent, DamageFamily family, DotType dotType,

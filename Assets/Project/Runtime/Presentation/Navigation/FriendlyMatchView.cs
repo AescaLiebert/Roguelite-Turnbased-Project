@@ -413,6 +413,7 @@ namespace FightingAllstar.Presentation.Navigation
                         }
                     }, emptyMessage: available.Count == 0 ? "No fighters available." : "No fighters match these filters.",
                         iconSize: 60, showNames: false);
+                    FriendlyMatchDeck.FitRoster(grid);
                 }
 
                 search.RegisterValueChangedCallback(_ => Refresh());

@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 490f307fcf853f5409e974c8521bfb46, type: 3}
+  m_Name: awakened-leona97_skilldata1
+  m_EditorClassIdentifier: Assembly-CSharp::SkillCardSO
+  cardName: "Awakened Leona \u00b7 Skill 1"
+  cardIcon: {fileID: 0}
+  statusVisuals: []
+  ranks:
+  - Wording:
+      rid: 1000
+    description: "\u0e17\u0e33\u0e14\u0e32\u0e40\u0e21\u0e08 200% \u0e1b\u0e30\u0e17\u0e30"
+    skillType: 0
+  - Wording:
+      rid: 1001
+    description: "\u0e17\u0e33\u0e14\u0e32\u0e40\u0e21\u0e08 300% \u0e1b\u0e30\u0e17\u0e30"
+    skillType: 0
+  - Wording:
+      rid: 1002
+    description: "\u0e17\u0e33\u0e14\u0e32\u0e40\u0e21\u0e08 500% \u0e1b\u0e30\u0e17\u0e30"
+    skillType: 0
+  studioSchema: 1
+  studioDefinitionJson: "{\"Id\":\"fighter.official.awakened-leona97.skill.1\",\"Slot\":1,\"Category\":0,\"HasAuthoredCategory\":true,\"TargetScope\":1,\"DamageAnimation\":{\"HitCount\":3,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":3},\"SourceTarget\":\"SelectedEnemy\",\"SourceType\":\"Attack\",\"SourceEffectTags\":null,\"Ranks\":[{\"Rank\":1,\"HasCardKind\":true,\"Category\":0,\"TargetScope\":1,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":3,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":3},\"Spread\":null,\"Id\":\"fighter.official.awakened-leona97.s1.r1\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":20000,\"KeywordFactorBp\":10000,\"KeywordId\":\"attack.charge\",\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"Target\":1,\"DamageRecipe\":null,\"DamageHitCount\":3,\"Summon\":null,\"Field\":null},\"DescriptionKey\":null,\"Description\":\"\u0e17\u0e33\u0e14\u0e32\u0e40\u0e21\u0e08 200% \u0e1b\u0e30\u0e17\u0e30\",\"SourceDescription\":\"\u0e17\u0e33\u0e14\u0e32\u0e40\u0e21\u0e08 200% \u0e1b\u0e30\u0e17\u0e30\",\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict <color=#38BDF8><b>Charge</b></color> damage equal to <color=#FBBF24><b>200%</b></color> of Attack on one enemy.\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Rank\":2,\"HasCardKind\":true,\"Category\":0,\"TargetScope\":1,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":3,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":3},\"Spread\":null,\"Id\":\"fighter.official.awakened-leona97.s1.r2\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":30000,\"KeywordFactorBp\":10000,\"KeywordId\":\"attack.charge\",\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"Target\":1,\"DamageRecipe\":null,\"DamageHitCount\":3,\"Summon\":null,\"Field\":null},\"DescriptionKey\":null,\"Description\":\"\u0e17\u0e33\u0e14\u0e32\u0e40\u0e21\u0e08 300% \u0e1b\u0e30\u0e17\u0e30\",\"SourceDescription\":\"\u0e17\u0e33\u0e14\u0e32\u0e40\u0e21\u0e08 300% \u0e1b\u0e30\u0e17\u0e30\",\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict <color=#38BDF8><b>Charge</b></color> damage equal to <color=#FBBF24><b>300%</b></color> of Attack on one enemy.\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Rank\":3,\"HasCardKind\":true,\"Category\":0,\"TargetScope\":1,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":3,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":3},\"Spread\":null,\"Id\":\"fighter.official.awakened-leona97.s1.r3\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":50000,\"KeywordFactorBp\":10000,\"KeywordId\":\"attack.charge\",\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"Target\":1,\"DamageRecipe\":null,\"DamageHitCount\":3,\"Summon\":null,\"Field\":null},\"DescriptionKey\":null,\"Description\":\"\u0e17\u0e33\u0e14\u0e32\u0e40\u0e21\u0e08 500% \u0e1b\u0e30\u0e17\u0e30\",\"SourceDescription\":\"\u0e17\u0e33\u0e14\u0e32\u0e40\u0e21\u0e08 500% \u0e1b\u0e30\u0e17\u0e30\",\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict <color=#38BDF8><b>Charge</b></color> damage equal to <color=#FBBF24><b>500%</b></color> of Attack on one enemy.\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}}],\"Variants\":[],\"ValueOverrides\":[]}"
+  references:
+    version: 2
+    RefIds:
+    - rid: 1000
+      type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
+      data:
+        Text: "Inflict <color=#38BDF8><b>Charge</b></color> damage equal to <color=#FBBF24><b>200%</b></color> of Attack on one enemy."
+        AutoHighlight: 0
+        AutomaticKeywords: 1
+        KeywordNotes: ""
+        Highlights: []
+    - rid: 1001
+      type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
+      data:
+        Text: "Inflict <color=#38BDF8><b>Charge</b></color> damage equal to <color=#FBBF24><b>300%</b></color> of Attack on one enemy."
+        AutoHighlight: 0
+        AutomaticKeywords: 1
+        KeywordNotes: ""
+        Highlights: []
+    - rid: 1002
+      type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
+      data:
+        Text: "Inflict <color=#38BDF8><b>Charge</b></color> damage equal to <color=#FBBF24><b>500%</b></color> of Attack on one enemy."
+        AutoHighlight: 0
+        AutomaticKeywords: 1
+        KeywordNotes: ""
+        Highlights: []

@@ -14,16 +14,13 @@ using UnityEngine.UIElements;
 namespace FightingAllstar.Presentation.Loadout
 {
     /// <summary>
-    /// Flex-positioned right slide-in Team META Tierlist & live Character Team Suggestion drawer.
+    /// Absolute popup window for the Team META Tierlist & live Character Team Suggestions.
     /// Automatically syncs to the 4 formation slots and filters the isolated (Series/Phase/Sub-Phase) dataset.
     /// </summary>
     public sealed class TeamMetaDrawerView : IDisposable
     {
-        private const int SlideDurationMs = 220;
-        private const float DefaultDrawerWidth = 440f;
-        private const float CompactDrawerWidth = 390f;
-
         private readonly VisualElement _root;
+        private readonly VisualElement _modal;
         private readonly VisualElement _drawer;
         private readonly Button _toggleButton;
         private readonly Label _contextLabel;
@@ -49,7 +46,6 @@ namespace FightingAllstar.Presentation.Loadout
         private bool _isLoading;
         private bool _disposed;
         private CancellationTokenSource _fetchCts;
-        private IVisualElementScheduledItem _slideAnim;
         private Dictionary<string, CharacterObject> _catalogById;
 
         public bool IsOpen { get; private set; }
@@ -58,6 +54,7 @@ namespace FightingAllstar.Presentation.Loadout
         {
             _root = root;
             _applyTeamCallback = applyTeamCallback;
+            _modal = root?.Q("meta-suggestion-modal");
             _drawer = root?.Q("meta-suggestion-drawer");
             _toggleButton = root?.Q<Button>("toggle-team-suggestions");
             _contextLabel = root?.Q<Label>("meta-drawer-context");
@@ -81,7 +78,15 @@ namespace FightingAllstar.Presentation.Loadout
             if (_ownedOnlyButton != null) _ownedOnlyButton.clicked += ToggleOwnedOnly;
             if (_showAllButton != null) _showAllButton.clicked += () => SetFilterMode(TeamSuggestionFilterMode.AllMeta);
 
-            if (_drawer != null) _drawer.style.display = DisplayStyle.None;
+            if (_modal != null)
+            {
+                _modal.style.display = DisplayStyle.None;
+                _modal.RegisterCallback<ClickEvent>(evt => { if (evt.target == _modal) Close(); });
+            }
+            else if (_drawer != null)
+            {
+                _drawer.style.display = DisplayStyle.None;
+            }
             UpdateControlVisuals();
         }
 
@@ -131,8 +136,8 @@ namespace FightingAllstar.Presentation.Loadout
         public void Dispose()
         {
             _disposed = true;
-            _slideAnim?.Pause();
-            _slideAnim = null;
+            ScreenMotion.Cancel(_modal);
+            ScreenMotion.Cancel(_drawer);
             CancelFetch();
         }
 
@@ -238,58 +243,24 @@ namespace FightingAllstar.Presentation.Loadout
 
         private void AnimateDrawer(bool open)
         {
-            if (_drawer == null) return;
-            _slideAnim?.Pause();
-            _slideAnim = null;
-
-            var isNarrow = _root != null && _root.ClassListContains("narrow-layout");
-            if (isNarrow)
-            {
-                _drawer.style.width = StyleKeyword.Null;
-                _drawer.style.opacity = 1f;
-                _drawer.style.display = open ? DisplayStyle.Flex : DisplayStyle.None;
-                return;
-            }
-
-            var targetWidth = _root != null && _root.ClassListContains("compact-layout")
-                ? CompactDrawerWidth
-                : DefaultDrawerWidth;
+            var overlay = _modal ?? _drawer;
+            if (overlay == null) return;
+            ScreenMotion.Cancel(overlay);
+            if (_drawer != null && _drawer != overlay) ScreenMotion.Cancel(_drawer);
 
             if (open)
             {
-                _drawer.style.display = DisplayStyle.Flex;
-                var startWidth = float.IsNaN(_drawer.resolvedStyle.width) ? 0f : Mathf.Clamp(_drawer.resolvedStyle.width, 0f, targetWidth);
-                _drawer.style.width = startWidth;
-                _drawer.style.opacity = 0f;
-                _slideAnim = ScreenMotion.Animate(_drawer, SlideDurationMs, progress =>
-                {
-                    var eased = ScreenMotion.EaseOut(progress);
-                    _drawer.style.width = Mathf.Lerp(startWidth, targetWidth, eased);
-                    _drawer.style.opacity = eased;
-                }, () =>
-                {
-                    _drawer.style.width = StyleKeyword.Null;
-                    _drawer.style.opacity = 1f;
-                    _slideAnim = null;
-                });
+                if (Application.isPlaying && overlay.panel != null)
+                    ScreenMotion.ShowModal(overlay, _drawer);
+                else
+                    overlay.style.display = DisplayStyle.Flex;
             }
             else
             {
-                var startWidth = float.IsNaN(_drawer.resolvedStyle.width) || _drawer.resolvedStyle.width <= 0f
-                    ? targetWidth
-                    : _drawer.resolvedStyle.width;
-                _slideAnim = ScreenMotion.Animate(_drawer, SlideDurationMs - 40, progress =>
-                {
-                    var eased = ScreenMotion.EaseOut(progress);
-                    _drawer.style.width = Mathf.Lerp(startWidth, 0f, eased);
-                    _drawer.style.opacity = 1f - eased;
-                }, () =>
-                {
-                    _drawer.style.display = DisplayStyle.None;
-                    _drawer.style.width = StyleKeyword.Null;
-                    _drawer.style.opacity = 1f;
-                    _slideAnim = null;
-                });
+                if (Application.isPlaying && overlay.panel != null && overlay.resolvedStyle.display != DisplayStyle.None)
+                    ScreenMotion.Hide(overlay);
+                else
+                    overlay.style.display = DisplayStyle.None;
             }
         }
 

@@ -5,14 +5,14 @@
 An eligible incoming Geo contact against Pyro, Hydro, Electro or Cryo queues an after-action barrier output. The root action finishes its hits, area targets, sequence effects and deferred After Action passive damage before one reaction cue and one shield grant are emitted per source/output/action.
 
 ```
-D = sum of positive DamageApplied.Amount against enemies, owned by this source/action
+D = sum of positive DamageApplied.Amount from this source/action to enemies whose aura triggered Crystallize
 grant = floor(D × 3000 / 10000)
 capacity = min(remaining Crystallize capacity + grant, source effective Max HP)
 ```
 
-This is final resolved damage, including overkill; it is not truncated to enemy remaining HP or enemy shield points spent. Reflected damage is excluded. Different source actors and separately rooted counters/entity actions keep their own totals. No qualifying aura means no Crystallize.
+This is final resolved damage to the qualifying enemy target or targets, including overkill; it is not truncated to enemy remaining HP or enemy shield points spent. Damage to other enemies, even in the same AoE action, is excluded. Reflected damage is excluded. Different source actors and separately rooted counters/entity actions keep their own totals. No qualifying aura means no Crystallize.
 
-The barrier uses an explicit `ResolvedDamage` snapshot/source type. `ElementalReactionDefinition.AfterActionBarrier` holds the reusable output recipe; no character-specific reaction branch is needed. Version-seven shipped elemental rules migrate to the new output. Existing coefficient, two-turn duration, accumulation, source Max HP cap and absorption efficiency are retained. For example, 6,000 final action damage grants 1,800 points; Noelle's +50% efficiency makes those points absorb 2,700 damage.
+The barrier uses an explicit `ResolvedDamage` snapshot/source type. `ElementalReactionDefinition.AfterActionBarrier` holds the reusable output recipe; no character-specific reaction branch is needed. Version-seven shipped elemental rules migrate to the new output. Existing coefficient, two-turn duration, accumulation, source Max HP cap and absorption efficiency are retained. For example, 10,000 final damage to an aura target grants 3,000 points even if the same AoE deals additional damage to enemies without qualifying auras; Noelle's +50% efficiency makes those points absorb 4,500 damage.
 
 ## Presentation and tuning
 

@@ -56,6 +56,13 @@ namespace FightingAllstar.Presentation.Combat
                 _pendingGaugeCard = null;
         }
 
+        private void PlayPowerGaugeFeedback(BattleEvent item)
+        {
+            if (!_hudRevealed || item == null || item.Kind != BattleEventKind.PowerGaugeChanged) return;
+            if (item.GaugeDeltaBp > 0 || (item.GaugeDeltaBp == 0 && item.Amount > 0))
+                _stage?.PlayCue(SfxCue.GaugeIncrease);
+        }
+
         private void SyncUltimateReady()
         {
             if (_stage == null) return;

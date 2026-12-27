@@ -111,6 +111,10 @@ namespace FightingAllstar.Core.Run
                 case "series.tekken": return "Tekken";
                 case "series.soulcalibur": return "Soul Calibur";
                 case "series.genshin-impact": return "Genshin Impact";
+                case "series.opm": return "One Punch Man";
+                case "series.doa": return "Dead or Alive";
+                case "series.street-fighter": return "Street Fighter";
+                case "series.guilty-gear": return "Guilty Gear";
                 default: return seriesId.Replace("series.", "");
             }
         }
@@ -288,11 +292,12 @@ namespace FightingAllstar.Core.Run
         public string TacticalTag;
         public DungeonStatBoost StatBoost;
         public int BoonPurchases;
+        public int StageRefreshCount;
 
         public RouteNodeState Clone()
         {
             var copy = new RouteNodeState { Id = Id, Row = Row, Column = Column, Type = Type, Progress = Progress, TacticalTag = TacticalTag,
-                StatBoost = StatBoost?.Clone(), BoonPurchases = BoonPurchases };
+                StatBoost = StatBoost?.Clone(), BoonPurchases = BoonPurchases, StageRefreshCount = StageRefreshCount };
             copy.OutgoingNodeIds.AddRange(OutgoingNodeIds);
             foreach (var fighter in EnemyTeamSnapshot) copy.EnemyTeamSnapshot.Add(fighter.Clone());
             copy.BoonOfferIds.AddRange(BoonOfferIds);
@@ -338,6 +343,7 @@ namespace FightingAllstar.Core.Run
         public bool ShouldSerializeGeneratorVersion() => false;
         public int DifficultyBonusPercent;
         public int Fragments;
+        public int SeriesRefreshesUsed;
         public int BaseCompletionDiamonds = 320;
         public int RewardQuoteDiamonds;
         public ulong Seed { get => Generation.Seed; set => Generation.Seed = value; }
@@ -367,6 +373,7 @@ namespace FightingAllstar.Core.Run
                 GeneratorVersion = GeneratorVersion, DifficultyBonusPercent = DifficultyBonusPercent,
                 BaseCompletionDiamonds = BaseCompletionDiamonds, RewardQuoteDiamonds = RewardQuoteDiamonds, Seed = Seed,
                 Revision = Revision, Status = Status, RewardClaimed = RewardClaimed, Fragments = Fragments,
+                SeriesRefreshesUsed = SeriesRefreshesUsed,
                 Mode = Mode, RewardPhase = RewardPhase, RewardSubPhase = RewardSubPhase, DataVersion = DataVersion };
             foreach (var boost in StatBoosts) copy.StatBoosts.Add(boost.Clone());
             copy.PresentedRewardIds.AddRange(PresentedRewardIds);

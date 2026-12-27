@@ -17,7 +17,8 @@ namespace FightingAllstar.Core.Studio
         public static IReadOnlyList<CardEffectOperationKind> Operations => new[] {
             CardEffectOperationKind.Damage, CardEffectOperationKind.ApplyStatus, CardEffectOperationKind.RemoveStatus,
             CardEffectOperationKind.Cleanse, CardEffectOperationKind.Heal, CardEffectOperationKind.ChangePowerGauge,
-            CardEffectOperationKind.ModifyCardRank, CardEffectOperationKind.Summon, CardEffectOperationKind.ReduceCurrentDamage }.ToList().AsReadOnly();
+            CardEffectOperationKind.RemoveCard, CardEffectOperationKind.ModifyCardRank, CardEffectOperationKind.Summon,
+            CardEffectOperationKind.ReduceCurrentDamage, CardEffectOperationKind.ApplyElementalAura, CardEffectOperationKind.CastAbility }.ToList().AsReadOnly();
 
         public static string Summary(StudioActionNode node)
         {

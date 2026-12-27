@@ -134,7 +134,7 @@ namespace FightingAllstar.Core.Combat
                         : CardRules.TryGetUltimate(owner.Definition, card.UltimateTier, out effect);
                     var disabled = hasEffect && StatusSystem.IsCardUseBlocked(owner, CardRules.GetEffectCategory(card), card.Rank,
                         card.Kind == CardKind.Ultimate, effect.Sequence != null && effect.Sequence.Count > 0);
-                    if (card.Kind == CardKind.Ultimate && owner.PowerGauge < CardRules.UltimateGaugeCost && !disabled) continue;
+                    if (card.Kind == CardKind.Ultimate && owner.PowerGauge < PowerGaugeRules.GetUltimateCost(owner) && !disabled) continue;
                     var target = targets[0];
                     if (card.TargetScope == FightingAllstar.Core.Content.EffectTargetScope.Self) target = owner;
                     else if (card.TargetScope == FightingAllstar.Core.Content.EffectTargetScope.SelectedAlly ||

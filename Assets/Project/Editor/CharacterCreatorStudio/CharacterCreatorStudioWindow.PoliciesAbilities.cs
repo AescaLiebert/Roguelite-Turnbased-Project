@@ -39,7 +39,9 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                     ParameterBinding(block, "Heal binding", policy.HealParameterId, StudioParameterUnit.BasisPoints, v => policy.HealParameterId = v);
                     ToggleControl(block, "Cleanse debuffs", p.CleanseDebuffs, v => p.CleanseDebuffs = v);
                 }
-                if (p.Kind != CombatPolicyKind.GaugeLossGuard)
+                if (p.Kind == CombatPolicyKind.UltimateGaugeCost)
+                    IntControl(block, "Ultimate gauge cost (1–5)", p.UltimateGaugeCost, v => p.UltimateGaugeCost = Math.Max(1, Math.Min(5, v)));
+                if (p.Kind != CombatPolicyKind.GaugeLossGuard && p.Kind != CombatPolicyKind.UltimateGaugeCost)
                     ToggleControl(block, "Damage profile may bypass", p.Bypassable, v => p.Bypassable = v);
                 Body(block, policy.Id, "studio-code");
                 Button(block, "Remove policy", () => Edit("Remove policy", () => _document.Policies.Remove(policy), true));

@@ -19,6 +19,10 @@ namespace FightingAllstar.Core.Content
                     case "trait.tekken": return "series.tekken";
                     case "trait.soul-calibur": return "series.soulcalibur";
                     case "trait.genshin-impact": return "series.genshin-impact";
+                    case "trait.opm": return "series.opm";
+                    case "trait.doa": return "series.doa";
+                    case "trait.street-fighter": return "series.street-fighter";
+                    case "trait.guilty-gear": return "series.guilty-gear";
                 }
             }
             return null;

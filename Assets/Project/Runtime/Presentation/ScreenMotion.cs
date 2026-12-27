@@ -193,5 +193,6 @@ namespace FightingAllstar.Presentation
         public static void Exit(RectTransform target, Action complete) => ScreenMotionDriver.Instance.Present(target, true, complete);
         public static void LoadScene(string scene) => ScreenMotionDriver.Instance.Navigate(scene);
         public static void FadeSceneToBlack(Action complete) => ScreenMotionDriver.Instance.FadeSceneToBlack(complete);
+        public static bool IsSceneTransitionActive => ScreenMotionDriver.IsTransitionActive;
     }
 }

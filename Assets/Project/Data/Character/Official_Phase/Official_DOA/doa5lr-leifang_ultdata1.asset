@@ -1,0 +1,111 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe9ad1cdb4878bd4787c7185e9af84d4, type: 3}
+  m_Name: doa5lr-leifang_ultdata1
+  m_EditorClassIdentifier: Assembly-CSharp::UltimateCardSO
+  ultimateName: "[DOA5LR] Leifang \u00b7 Ultimate"
+  icon: {fileID: 0}
+  statusVisuals: []
+  levels:
+  - Wording:
+      rid: 1000
+    level: 0
+    description: "\u0e17\u0e33\u0e14\u0e32\u0e40\u0e21\u0e08 430% \u0e2a\u0e30\u0e1a\u0e31\u0e49\u0e19"
+    skillType: 0
+  - Wording:
+      rid: 1001
+    level: 1
+    description: "\u0e17\u0e33\u0e14\u0e32\u0e40\u0e21\u0e08 470% \u0e2a\u0e30\u0e1a\u0e31\u0e49\u0e19"
+    skillType: 0
+  - Wording:
+      rid: 1002
+    level: 2
+    description: "\u0e17\u0e33\u0e14\u0e32\u0e40\u0e21\u0e08 510% \u0e2a\u0e30\u0e1a\u0e31\u0e49\u0e19"
+    skillType: 0
+  - Wording:
+      rid: 1003
+    level: 3
+    description: "\u0e17\u0e33\u0e14\u0e32\u0e40\u0e21\u0e08 550% \u0e2a\u0e30\u0e1a\u0e31\u0e49\u0e19"
+    skillType: 0
+  - Wording:
+      rid: 1004
+    level: 4
+    description: "\u0e17\u0e33\u0e14\u0e32\u0e40\u0e21\u0e08 590% \u0e2a\u0e30\u0e1a\u0e31\u0e49\u0e19"
+    skillType: 0
+  - Wording:
+      rid: 1005
+    level: 5
+    description: "\u0e17\u0e33\u0e14\u0e32\u0e40\u0e21\u0e08 630% \u0e2a\u0e30\u0e1a\u0e31\u0e49\u0e19"
+    skillType: 0
+  studioSchema: 1
+  studioDefinitionJson: "[{\"Category\":0,\"Tier\":0,\"SourceLabel\":\"[DOA5LR] Leifang \u00b7 Ultimate\",\"Description\":\"\u0e17\u0e33\u0e14\u0e32\u0e40\u0e21\u0e08 430% \u0e2a\u0e30\u0e1a\u0e31\u0e49\u0e19\",\"SourceDescription\":\"\u0e17\u0e33\u0e14\u0e32\u0e40\u0e21\u0e08 430% \u0e2a\u0e30\u0e1a\u0e31\u0e49\u0e19\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":4,\"Range\":0,\"Reaction\":2,\"ReactionTiming\":0,\"ResolvedHitCount\":4},\"Spread\":null,\"Id\":\"fighter.official.doa5lr-leifang.ult.t0\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":43000,\"KeywordFactorBp\":10000,\"KeywordId\":\"attack.sever\",\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"Target\":1,\"DamageRecipe\":null,\"DamageHitCount\":4,\"Summon\":null,\"Field\":null},\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict <color=#38BDF8><b>Sever</b></color> damage equal to <color=#FBBF24><b>430%</b></color> of Attack on one enemy.\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Category\":0,\"Tier\":1,\"SourceLabel\":\"[DOA5LR] Leifang \u00b7 Ultimate\",\"Description\":\"\u0e17\u0e33\u0e14\u0e32\u0e40\u0e21\u0e08 470% \u0e2a\u0e30\u0e1a\u0e31\u0e49\u0e19\",\"SourceDescription\":\"\u0e17\u0e33\u0e14\u0e32\u0e40\u0e21\u0e08 470% \u0e2a\u0e30\u0e1a\u0e31\u0e49\u0e19\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":4,\"Range\":0,\"Reaction\":2,\"ReactionTiming\":0,\"ResolvedHitCount\":4},\"Spread\":null,\"Id\":\"fighter.official.doa5lr-leifang.ult.t1\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":47000,\"KeywordFactorBp\":10000,\"KeywordId\":\"attack.sever\",\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"Target\":1,\"DamageRecipe\":null,\"DamageHitCount\":4,\"Summon\":null,\"Field\":null},\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict <color=#38BDF8><b>Sever</b></color> damage equal to <color=#FBBF24><b>470%</b></color> of Attack on one enemy.\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Category\":0,\"Tier\":2,\"SourceLabel\":\"[DOA5LR] Leifang \u00b7 Ultimate\",\"Description\":\"\u0e17\u0e33\u0e14\u0e32\u0e40\u0e21\u0e08 510% \u0e2a\u0e30\u0e1a\u0e31\u0e49\u0e19\",\"SourceDescription\":\"\u0e17\u0e33\u0e14\u0e32\u0e40\u0e21\u0e08 510% \u0e2a\u0e30\u0e1a\u0e31\u0e49\u0e19\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":4,\"Range\":0,\"Reaction\":2,\"ReactionTiming\":0,\"ResolvedHitCount\":4},\"Spread\":null,\"Id\":\"fighter.official.doa5lr-leifang.ult.t2\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":51000,\"KeywordFactorBp\":10000,\"KeywordId\":\"attack.sever\",\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"Target\":1,\"DamageRecipe\":null,\"DamageHitCount\":4,\"Summon\":null,\"Field\":null},\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict <color=#38BDF8><b>Sever</b></color> damage equal to <color=#FBBF24><b>510%</b></color> of Attack on one enemy.\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Category\":0,\"Tier\":3,\"SourceLabel\":\"[DOA5LR] Leifang \u00b7 Ultimate\",\"Description\":\"\u0e17\u0e33\u0e14\u0e32\u0e40\u0e21\u0e08 550% \u0e2a\u0e30\u0e1a\u0e31\u0e49\u0e19\",\"SourceDescription\":\"\u0e17\u0e33\u0e14\u0e32\u0e40\u0e21\u0e08 550% \u0e2a\u0e30\u0e1a\u0e31\u0e49\u0e19\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":4,\"Range\":0,\"Reaction\":2,\"ReactionTiming\":0,\"ResolvedHitCount\":4},\"Spread\":null,\"Id\":\"fighter.official.doa5lr-leifang.ult.t3\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":55000,\"KeywordFactorBp\":10000,\"KeywordId\":\"attack.sever\",\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"Target\":1,\"DamageRecipe\":null,\"DamageHitCount\":4,\"Summon\":null,\"Field\":null},\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict <color=#38BDF8><b>Sever</b></color> damage equal to <color=#FBBF24><b>550%</b></color> of Attack on one enemy.\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Category\":0,\"Tier\":4,\"SourceLabel\":\"[DOA5LR] Leifang \u00b7 Ultimate\",\"Description\":\"\u0e17\u0e33\u0e14\u0e32\u0e40\u0e21\u0e08 590% \u0e2a\u0e30\u0e1a\u0e31\u0e49\u0e19\",\"SourceDescription\":\"\u0e17\u0e33\u0e14\u0e32\u0e40\u0e21\u0e08 590% \u0e2a\u0e30\u0e1a\u0e31\u0e49\u0e19\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":4,\"Range\":0,\"Reaction\":2,\"ReactionTiming\":0,\"ResolvedHitCount\":4},\"Spread\":null,\"Id\":\"fighter.official.doa5lr-leifang.ult.t4\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":59000,\"KeywordFactorBp\":10000,\"KeywordId\":\"attack.sever\",\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"Target\":1,\"DamageRecipe\":null,\"DamageHitCount\":4,\"Summon\":null,\"Field\":null},\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict <color=#38BDF8><b>Sever</b></color> damage equal to <color=#FBBF24><b>590%</b></color> of Attack on one enemy.\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Category\":0,\"Tier\":5,\"SourceLabel\":\"[DOA5LR] Leifang \u00b7 Ultimate\",\"Description\":\"\u0e17\u0e33\u0e14\u0e32\u0e40\u0e21\u0e08 630% \u0e2a\u0e30\u0e1a\u0e31\u0e49\u0e19\",\"SourceDescription\":\"\u0e17\u0e33\u0e14\u0e32\u0e40\u0e21\u0e08 630% \u0e2a\u0e30\u0e1a\u0e31\u0e49\u0e19\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":4,\"Range\":0,\"Reaction\":2,\"ReactionTiming\":0,\"ResolvedHitCount\":4},\"Spread\":null,\"Id\":\"fighter.official.doa5lr-leifang.ult.t5\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":63000,\"KeywordFactorBp\":10000,\"KeywordId\":\"attack.sever\",\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"Target\":1,\"DamageRecipe\":null,\"DamageHitCount\":4,\"Summon\":null,\"Field\":null},\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict <color=#38BDF8><b>Sever</b></color> damage equal to <color=#FBBF24><b>630%</b></color> of Attack on one enemy.\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}}]"
+  hasStudioCardSettings: 1
+  studioCategory: 0
+  studioTargetScope: 1
+  studioDamageAnimation:
+    HitCount: 4
+    Range: 0
+    Reaction: 2
+    ReactionTiming: 0
+  studioCardSettingsVersion: 1
+  hasStudioDamageAnimation: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 1000
+      type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
+      data:
+        Text: "Inflict <color=#38BDF8><b>Sever</b></color> damage equal to <color=#FBBF24><b>430%</b></color> of Attack on one enemy."
+        AutoHighlight: 0
+        AutomaticKeywords: 1
+        KeywordNotes: ""
+        Highlights: []
+    - rid: 1001
+      type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
+      data:
+        Text: "Inflict <color=#38BDF8><b>Sever</b></color> damage equal to <color=#FBBF24><b>470%</b></color> of Attack on one enemy."
+        AutoHighlight: 0
+        AutomaticKeywords: 1
+        KeywordNotes: ""
+        Highlights: []
+    - rid: 1002
+      type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
+      data:
+        Text: "Inflict <color=#38BDF8><b>Sever</b></color> damage equal to <color=#FBBF24><b>510%</b></color> of Attack on one enemy."
+        AutoHighlight: 0
+        AutomaticKeywords: 1
+        KeywordNotes: ""
+        Highlights: []
+    - rid: 1003
+      type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
+      data:
+        Text: "Inflict <color=#38BDF8><b>Sever</b></color> damage equal to <color=#FBBF24><b>550%</b></color> of Attack on one enemy."
+        AutoHighlight: 0
+        AutomaticKeywords: 1
+        KeywordNotes: ""
+        Highlights: []
+    - rid: 1004
+      type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
+      data:
+        Text: "Inflict <color=#38BDF8><b>Sever</b></color> damage equal to <color=#FBBF24><b>590%</b></color> of Attack on one enemy."
+        AutoHighlight: 0
+        AutomaticKeywords: 1
+        KeywordNotes: ""
+        Highlights: []
+    - rid: 1005
+      type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
+      data:
+        Text: "Inflict <color=#38BDF8><b>Sever</b></color> damage equal to <color=#FBBF24><b>630%</b></color> of Attack on one enemy."
+        AutoHighlight: 0
+        AutomaticKeywords: 1
+        KeywordNotes: ""
+        Highlights: []

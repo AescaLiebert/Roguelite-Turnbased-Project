@@ -86,6 +86,20 @@ namespace FightingAllstar.Core.Combat
                     conditionalOutgoing + trueBonus);
                 var finalOffenseNumerator = totalOffenseNumerator * outgoingBp;
 
+                // Barrier base-damage reduction (e.g. Sophitia's Barrier): strips the un-bonused base
+                // skill damage (ATK * Card% * Attribute) by BaseDamageReductionBp, preserving crit,
+                // keyword, outgoing bonus multipliers, pierce excess, and Additional/DOT/True families.
+                if (policy.BaseDamageReductionBp > 0 && !legacyTrue && !policy.BypassGenericReduction)
+                {
+                    var reductionBp = Math.Min(10000L, policy.BaseDamageReductionBp);
+                    var baseSkillAtScale20 = new BigInteger(baseAmount)
+                        * coeffBp
+                        * attributeBp
+                        * 1_000_000_000_000L;
+                    var baseReduction = baseSkillAtScale20 * reductionBp / 10000L;
+                    finalOffenseNumerator = BigInteger.Max(BigInteger.Zero, finalOffenseNumerator - baseReduction);
+                }
+
                 // In-contact with target defense: ATK-anchored ratio mitigation ATK / (ATK + DEF)
                 // so low-ATK hits never clamp to zero, while high Card%/Crit/Outgoing multipliers
                 // do not erode the defender's DEF mitigation curve.

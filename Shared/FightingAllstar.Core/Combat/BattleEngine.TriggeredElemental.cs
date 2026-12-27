@@ -36,6 +36,7 @@ namespace FightingAllstar.Core.Combat
             foreach (var victim in originalTargets)
             {
                 if (victim.Health <= 0 || !victim.IsAlive ||
+                    StatusSystem.IsCounterOrFollowUpBlocked(victim) ||
                     !victim.Statuses.Instances.Exists(status => status.Recipe?.Retaliation != null)) continue;
                 long damageTaken = 0;
                 long parent = 0;

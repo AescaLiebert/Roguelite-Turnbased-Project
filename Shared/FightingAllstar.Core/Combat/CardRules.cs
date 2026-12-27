@@ -49,7 +49,7 @@ namespace FightingAllstar.Core.Combat
             foreach (var fighter in team.LivingActive())
             {
                 if (team.Hand.Count >= capacity) break;
-                if (fighter.PowerGauge >= UltimateGaugeCost && !HasPendingUltimate(team, fighter.Id))
+                if (fighter.PowerGauge >= PowerGaugeRules.GetUltimateCost(fighter) && !HasPendingUltimate(team, fighter.Id))
                 {
                     RecordDraw(AddCard(team, fighter, null, 1, CardKind.Ultimate, fighter.ConstellationTier), drawnCards, timeline);
                 }

@@ -162,7 +162,7 @@ MonoBehaviour:
       pitchVariance: 0.05
   matchStartCcEnter:
     clips:
-    - {fileID: 8300000, guid: 5e44c96bbcf33ab4daaf14cdbf95cac5, type: 3}
+    - {fileID: 8300000, guid: 32464cdb08a1c4a48b6cff814d8a7b2d, type: 3}
     volume: 0.26
     pitch: 1
     pitchVariance: 0.03
@@ -189,7 +189,8 @@ MonoBehaviour:
     pitch: 1
     pitchVariance: 0.04
   cardUiInteract:
-    clips: []
+    clips:
+    - {fileID: 8300000, guid: fdf6a2e10a2aa0d45a717d19e88cdcdb, type: 3}
     volume: 0.26
     pitch: 1
     pitchVariance: 0.04
@@ -200,10 +201,10 @@ MonoBehaviour:
     pitchVariance: 0.05
   cardRankUp:
     clips:
-    - {fileID: 8300000, guid: fec07fda172f56647b9e2eb2c8faaa1c, type: 3}
+    - {fileID: 8300000, guid: 9a86e41286adbe44db28b27b14cadb1d, type: 3}
     volume: 0.32
     pitch: 1
-    pitchVariance: 0.04
+    pitchVariance: 0
   cardRankDown:
     clips:
     - {fileID: 8300000, guid: ced36a754aca17c4196de54f1153e57e, type: 3}
@@ -233,10 +234,11 @@ MonoBehaviour:
     pitch: 1
     pitchVariance: 0.05
   draftReadyStance:
-    clips: []
-    volume: 0.32
+    clips:
+    - {fileID: 8300000, guid: 91b8cb7f451fa5f4c90421dedd5ea81c, type: 3}
+    volume: 0.52
     pitch: 1
-    pitchVariance: 0.04
+    pitchVariance: 0
   multiHitSwing:
     clips: []
     volume: 0.32
@@ -255,13 +257,13 @@ MonoBehaviour:
     pitchVariance: 0.04
   ultimateLeadIn:
     clips:
-    - {fileID: 8300000, guid: fec07fda172f56647b9e2eb2c8faaa1c, type: 3}
-    volume: 0.32
+    - {fileID: 8300000, guid: 91b8cb7f451fa5f4c90421dedd5ea81c, type: 3}
+    volume: 0.52
     pitch: 1
-    pitchVariance: 0.02
+    pitchVariance: 0
   ultimateCutIn:
     clips:
-    - {fileID: 8300000, guid: 719b147a05f5ffe4188e6ed1683aed96, type: 3}
+    - {fileID: 8300000, guid: 2aa3d586246250444bb90d491c57e637, type: 3}
     volume: 0.63
     pitch: 1
     pitchVariance: 0
@@ -306,8 +308,7 @@ MonoBehaviour:
     pitch: 1
     pitchVariance: 0.04
   statusExplosion:
-    clips:
-    - {fileID: 8300000, guid: fbe8e5acce19e4741b53ebbd5e7b414c, type: 3}
+    clips: []
     volume: 0.32
     pitch: 1
     pitchVariance: 0.05
@@ -328,8 +329,15 @@ MonoBehaviour:
     volume: 0.32
     pitch: 1
     pitchVariance: 0.04
+  gaugeIncrease:
+    clips:
+    - {fileID: 8300000, guid: 6d4529277531a424db038a5a63016a2f, type: 3}
+    volume: 0.5
+    pitch: 1
+    pitchVariance: 0
   headStatusBuffBurst:
-    clips: []
+    clips:
+    - {fileID: 8300000, guid: 7795b21c1ef220a4b9a968bc8073090b, type: 3}
     volume: 0.42
     pitch: 1
     pitchVariance: 0.04

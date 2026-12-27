@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2dff930a7384ce2a32f7c75b849d0c4, type: 3}
+  m_Name: kasumi-todoh2000_Passive
+  m_EditorClassIdentifier: Assembly-CSharp::PassiveDefinitionSO
+  statusVisuals: []
+  definition:
+    BattleTraitGrants: []
+    Policies: []
+    Id: fighter.official.kasumi-todoh2000.passive
+    Auras: []
+    Reactions: []
+    Triggers: []
+  studioSchema: 1
+  studioDefinitionJson: "{\"BattleTraitGrants\":[],\"Policies\":[],\"Support\":null,\"Id\":\"fighter.official.kasumi-todoh2000.passive\",\"Auras\":[{\"Id\":\"kasumi-enemy-pg-atk-down\",\"Gate\":{\"MinimumTier\":0,\"MaximumTier\":5,\"Modes\":3,\"Presence\":1,\"AllowDefeatedOwner\":false},\"Targets\":{\"Relation\":3,\"IncludeOwner\":true,\"IncludeReserve\":false,\"AttributeId\":null,\"TraitId\":null,\"SeriesId\":null,\"FamilyId\":null,\"RarityIds\":[]},\"RequireRoster\":false,\"RosterRequirement\":null,\"Scaling\":7,\"ScalingKey\":null,\"ScalingRelation\":3,\"SourceStat\":0,\"HealthStepBp\":100,\"WholeHealthSteps\":false,\"Conditions\":[],\"MaximumUnits\":20,\"Modifiers\":[{\"Target\":0,\"Stat\":0,\"Bundle\":0,\"Family\":0,\"Operation\":1,\"Amount\":-400,\"MissingHealthStepBp\":0,\"Element\":0,\"EntityDefinitionId\":null,\"AdditiveSourceStat\":1,\"AdditiveSourceStatCoefficientBp\":0,\"ScaleByStatusPotency\":false,\"PotencyCoefficientBp\":10000,\"ScaleByTargetDebuffCount\":false,\"ApplyAfterModifiers\":false,\"SerializedTarget\":-1,\"SerializedStat\":-1,\"SerializedBundle\":-1,\"SerializedFamily\":-1,\"SerializedOperation\":-1,\"SerializedElement\":-1,\"SerializedDotType\":-1,\"DotType\":0,\"SerializedReaction\":-1,\"Reaction\":0,\"IsLegacyDotDealt\":false,\"ResolvedTarget\":0,\"ResolvedStat\":0,\"ResolvedBundle\":0,\"ResolvedFamily\":0,\"ResolvedOperation\":1,\"ResolvedElement\":0,\"ResolvedDotType\":0,\"ResolvedReaction\":0}]}],\"Reactions\":[],\"Triggers\":[]}"

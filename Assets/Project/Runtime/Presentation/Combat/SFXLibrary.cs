@@ -48,6 +48,7 @@ namespace FightingAllstar.Presentation.Combat
         ShieldBrokenBurst,
         HydroVolley,
         GenericFeedback,
+        GaugeIncrease,
 
         // System Alerts
         LateGameWarning,
@@ -212,6 +213,7 @@ namespace FightingAllstar.Presentation.Combat
         public SfxEntry shieldBrokenBurst = new SfxEntry(null, 0.32f, 1f, 0.05f);
         public SfxEntry hydroVolley = new SfxEntry(null, 0.32f, 1f, 0.04f);
         public SfxEntry genericFeedback = new SfxEntry(null, 0.32f, 1f, 0.04f);
+        public SfxEntry gaugeIncrease = new SfxEntry(null, 0.30f, 1.08f, 0.04f);
         public SfxEntry headStatusBuffBurst = new SfxEntry(null, 0.42f, 1f, 0.04f);
         public SfxEntry headStatusDebuffBurst = new SfxEntry(null, 0.42f, 1f, 0.04f);
         public SfxEntry tekkenRageArtActivate = new SfxEntry(null, 0.56f, 1f, 0f);
@@ -384,6 +386,7 @@ namespace FightingAllstar.Presentation.Combat
             SfxCue.ShieldBrokenBurst => shieldBrokenBurst,
             SfxCue.HydroVolley => hydroVolley,
             SfxCue.GenericFeedback => genericFeedback,
+            SfxCue.GaugeIncrease => gaugeIncrease,
             SfxCue.LateGameWarning => lateGameWarning,
             SfxCue.LateGameEscalation => lateGameEscalation,
             _ => genericFeedback

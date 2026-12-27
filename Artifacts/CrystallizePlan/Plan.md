@@ -4,7 +4,7 @@ Status: implemented following approval. The inspection below records the previou
 
 ## Implemented behavior
 
-Crystallize now commits once after the action's owned damage effects and deferred After Action damage finish. Its grant is `floor(total final resolved enemy damage × 30%)`, accumulated up to effective source Max HP. Six hits totaling 6,000 damage grant one 1,800-point barrier. Two-turn duration and shield-efficiency absorption remain intact.
+Crystallize now commits once after the action's owned damage effects and deferred After Action damage finish. Its grant is `floor(final resolved damage to Crystallize-triggering enemies × 30%)`, accumulated up to effective source Max HP. AoE damage to enemies without a qualifying aura is excluded. Two-turn duration and shield-efficiency absorption remain intact.
 
 The gold visual uses a spherical Blender shell with equal XYZ dimensions and uniform runtime scaling, sized to cover the whole body. This incorporates the request to use a round shape instead of an oval. It includes entry, idle, hit, refresh, dissolve expiry and crystal-scatter break, a shared visual profile, original audio cues and pooling.
 

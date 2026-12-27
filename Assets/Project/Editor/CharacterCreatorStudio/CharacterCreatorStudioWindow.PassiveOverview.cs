@@ -135,8 +135,9 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 EnumControl(fields, "Scale with", aura.Scaling, v => { aura.Scaling = (PassiveScaling)v; render(); });
                 if (aura.Scaling == PassiveScaling.FieldStatusStacks || aura.Scaling == PassiveScaling.OwnerCounter)
                     TextControl(fields, aura.Scaling == PassiveScaling.OwnerCounter ? "Counter key" : "Status tag", aura.ScalingKey, v => aura.ScalingKey = v);
-                if (aura.Scaling == PassiveScaling.FieldStatusStacks)
-                    EnumControl(fields, "Count stacks on", aura.ScalingRelation, v => aura.ScalingRelation = (PassiveRelation)v);
+                if (aura.Scaling == PassiveScaling.FieldStatusStacks || aura.Scaling == PassiveScaling.TeamPowerGauge ||
+                    aura.Scaling == PassiveScaling.TeamUltimateLevel)
+                    EnumControl(fields, "Count on", aura.ScalingRelation, v => aura.ScalingRelation = (PassiveRelation)v);
                 if (aura.Scaling == PassiveScaling.OwnerStat)
                     EnumControl(fields, "Source stat", aura.SourceStat, v => aura.SourceStat = (StatId)v);
                 if (aura.Scaling == PassiveScaling.OwnerRemainingHealth || aura.Scaling == PassiveScaling.OwnerMissingHealth)

@@ -202,7 +202,7 @@
     color: #FFFFFF;
     font-size: 46px;
     -unity-text-align: middle-center;
-    -unity-font-definition: url("../Art/UI/MainMenu/BarlowCondensed-ExtraBoldItalic.ttf");
+    -unity-font-definition: url("../Resources/UI/Fonts/Kanit-BoldItalic.ttf");
     transition-property: border-color, background-color, scale;
     transition-duration: 140ms;
     transition-timing-function: ease-out;
@@ -223,7 +223,7 @@
     font-size: 28px;
     letter-spacing: 1.5px;
     color: #CFD807;
-    -unity-font-definition: url("../Art/UI/MainMenu/BarlowCondensed-ExtraBoldItalic.ttf");
+    -unity-font-definition: url("../Resources/UI/Fonts/Kanit-BoldItalic.ttf");
 }
 
 /* Player Level Badge (Figma 16:251) */
@@ -552,18 +552,18 @@
 .mm-play-label {
     color: #2B2B2B;
     font-size: 92px;
-    -unity-font-style: bold;
+    -unity-font-style: normal;
     -unity-text-align: middle-center;
-    -unity-font-definition: url("../Art/UI/MainMenu/BarlowCondensed-ExtraBoldItalic.ttf");
+    -unity-font-definition: url("../Resources/UI/Fonts/Kanit-SemiBold.ttf");
     letter-spacing: 2px;
 }
 
 .mm-secondary-label {
     color: #2B2B2B;
     font-size: 64px;
-    -unity-font-style: bold;
+    -unity-font-style: normal;
     -unity-text-align: middle-center;
-    -unity-font-definition: url("../Art/UI/MainMenu/BarlowCondensed-ExtraBoldItalic.ttf");
+    -unity-font-definition: url("../Resources/UI/Fonts/Kanit-SemiBold.ttf");
 }
 
 /* ── Active Dungeon Resume Card (only shown when a run is in progress) ─────── */

@@ -32,6 +32,12 @@ namespace FightingAllstar.Core.Content
             ["status.debuff.paralyze"] = "Paralyze",
             ["status.debuff.stun"] = "Stun",
             ["status.debuff.freeze"] = "Freeze",
+            ["status.debuff.petrify"] = "Petrify",
+            ["status.debuff.explosion"] = "Explosion",
+            ["status.debuff.broken-fracture"] = "Broken Fracture",
+            ["status.debuff.omen"] = "Omen",
+            ["status.buff.opm-focus"] = "OPM Focus",
+            ["status.buff.electro-infused"] = "Electro Infused",
             ["status.debuff.disable-attack"] = "Disable Attack",
             ["status.debuff.disable-debuff"] = "Disable Debuff",
             ["status.debuff.disable-buff"] = "Disable Buff",
@@ -151,7 +157,9 @@ namespace FightingAllstar.Core.Content
                 return "icon_buff_explosion_debuff_add_per";
 
             // Disables
-            if (lower.Contains("stun") || lower.Contains("paralyze") || lower.Contains("seal") || lower.Contains("freeze") || lower.Contains("disable"))
+            if (lower.Contains("explosion"))
+                return "icon_buff_explosion_debuff_add_per";
+            if (lower.Contains("stun") || lower.Contains("paralyze") || lower.Contains("seal") || lower.Contains("freeze") || lower.Contains("petrify") || lower.Contains("disable"))
                 return "Cardtype_Debuff";
 
             // Specific stat icons

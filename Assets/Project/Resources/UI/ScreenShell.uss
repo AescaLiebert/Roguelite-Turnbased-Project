@@ -3,16 +3,16 @@
 .screen-background { position: absolute; left: 0; right: 0; top: 0; bottom: 0; -unity-background-scale-mode: scale-and-crop; }
 .screen-body { flex-grow: 1; flex-basis: 0; min-width: 0; min-height: 0; padding: 28px 40px; }
 Label { margin: 0; padding: 0; }
-Button { border-radius: 0; margin: 0; color: rgb(244, 239, 225); -unity-font-definition: url("../../Art/UI/MainMenu/BarlowCondensed-SemiBoldItalic.ttf"); }
+Button { border-radius: 0; margin: 0; color: rgb(244, 239, 225); -unity-font-definition: url("Fonts/Kanit-SemiBold.ttf"); }
 .screen-root Button:disabled { opacity: .45; }
 .screen-root Button:focus { border-color: rgb(255, 226, 164); }
-.display, .condensed { -unity-font-definition: url("../../Art/UI/MainMenu/BarlowCondensed-SemiBoldItalic.ttf"); }
-.display-heavy, .heavy, .condensed-heavy { -unity-font-definition: url("../../Art/UI/MainMenu/BarlowCondensed-ExtraBoldItalic.ttf"); }
+.display, .condensed { -unity-font-definition: url("Fonts/Kanit-BoldItalic.ttf"); }
+.display-heavy, .heavy, .condensed-heavy { -unity-font-definition: url("Fonts/Kanit-BoldItalic.ttf"); }
 .account-header { height: 84px; flex-shrink: 0; flex-direction: row; align-items: center; padding: 6px 20px; background-color: rgba(6, 14, 25, .32); border-bottom-width: 1px; border-bottom-color: rgba(119, 165, 200, .32); }
 .account-header .account-back { width: 42px; height: 60px; flex-shrink: 0; padding: 0; border-width: 0; background-color: rgba(0, 0, 0, 0); font-size: 52px; color: rgb(245, 244, 232); }
 .account-brand { width: 300px; height: 46px; flex-shrink: 0; overflow: hidden; }
 .account-brand-atlas { position: absolute; left: -40px; top: -14px; width: 1672px; height: 941px; background-image: url("MainMenu/ReferenceAtlas.png"); -unity-background-scale-mode: stretch-to-fill; }
-.account-section { margin-left: 20px; font-size: 27px; letter-spacing: 1px; color: rgb(209, 230, 247); -unity-font-definition: url("../../Art/UI/MainMenu/BarlowCondensed-SemiBoldItalic.ttf"); }
+.account-section { margin-left: 20px; font-size: 27px; letter-spacing: 1px; color: rgb(209, 230, 247); -unity-font-definition: url("Fonts/Kanit-BoldItalic.ttf"); }
 .account-spacer { flex-grow: 1; min-width: 12px; }
 .account-header .account-currency { flex-direction: row; align-items: center; width: 166px; min-width: 0; height: 58px; flex-shrink: 0; padding: 6px 12px; margin-left: 10px; border-width: 1px; border-color: rgba(148, 187, 222, .55); border-radius: 4px; background-color: rgba(9, 20, 38, .78); }
 .account-header .account-currency:hover { border-color: rgb(230, 205, 155); background-color: rgba(20, 38, 61, .9); }
@@ -20,15 +20,15 @@ Button { border-radius: 0; margin: 0; color: rgb(244, 239, 225); -unity-font-def
 .account-coin { width: 34px; height: 34px; flex-shrink: 0; background-image: url("../../Art/UI/Currency/Coin.png"); -unity-background-scale-mode: scale-to-fit; }
 .account-currency-copy { flex-grow: 1; min-width: 0; margin-left: 10px; }
 .account-currency-label { font-size: 12px; color: rgb(158, 192, 224); -unity-text-align: middle-right; }
-.account-wallet { font-size: 25px; color: rgb(255, 250, 237); -unity-text-align: middle-right; -unity-font-definition: url("../../Art/UI/MainMenu/BarlowCondensed-SemiBoldItalic.ttf"); }
+.account-wallet { font-size: 25px; color: rgb(255, 250, 237); -unity-text-align: middle-right; -unity-font-definition: url("Fonts/Kanit-SemiBold.ttf"); }
 .account-profile { margin-left: 14px; flex-direction: row; align-items: center; flex-shrink: 0; padding: 3px 12px 3px 4px; height: 64px; border-radius: 4px; border-width: 1px; border-color: rgba(148, 187, 222, .4); background-color: rgba(9, 20, 38, .78); }
 .account-avatar { width: 56px; height: 56px; overflow: hidden; flex-shrink: 0; }
 .account-avatar-atlas { position: absolute; left: -1158.4px; top: -3.2px; width: 1672px; height: 941px; scale: 0.8 0.8; transform-origin: top left; background-image: url("MainMenu/ReferenceAtlas.png"); -unity-background-scale-mode: stretch-to-fill; }
 .account-profile-copy { margin-left: 12px; min-width: 96px; }
-.account-name { font-size: 26px; color: rgb(255, 249, 236); -unity-font-definition: url("../../Art/UI/MainMenu/BarlowCondensed-SemiBoldItalic.ttf"); }
-.account-caption { font-size: 13px; color: rgb(168, 201, 229); -unity-font-definition: url("../../Art/UI/MainMenu/BarlowCondensed-SemiBoldItalic.ttf"); }
+.account-name { font-size: 26px; color: rgb(255, 249, 236); -unity-font-definition: url("Fonts/Kanit-SemiBold.ttf"); }
+.account-caption { font-size: 13px; color: rgb(168, 201, 229); -unity-font-definition: url("Fonts/Kanit-SemiBold.ttf"); }
 .adaptive-columns { flex-direction: row; flex-grow: 1; flex-basis: 0; min-height: 0; min-width: 0; }
-.section-heading { font-size: 28px; letter-spacing: 1px; color: rgb(164, 204, 236); margin-bottom: 12px; -unity-font-definition: url("../../Art/UI/MainMenu/BarlowCondensed-SemiBoldItalic.ttf"); }
+.section-heading { font-size: 28px; letter-spacing: 1px; color: rgb(164, 204, 236); margin-bottom: 12px; -unity-font-definition: url("Fonts/Kanit-BoldItalic.ttf"); }
 .body-copy { font-size: 20px; white-space: normal; color: rgb(165, 201, 227); }
 .surface-panel { background-color: rgba(8, 18, 30, .96); border-width: 1px; border-color: rgb(112, 157, 190); padding: 22px; }
 .action-button { min-height: 54px; padding: 12px 24px; border-width: 1px; border-color: rgb(120, 174, 211); background-color: rgb(15, 31, 47); font-size: 26px; }
@@ -39,7 +39,7 @@ Button { border-radius: 0; margin: 0; color: rgb(244, 239, 225); -unity-font-def
 .character-grid { flex-direction: row; flex-wrap: wrap; align-content: flex-start; min-width: 0; }
 .character-grid-card { width: 148px; min-height: 172px; flex-shrink: 0; align-items: center; margin: 6px; padding: 8px; border-width: 1px; border-color: rgb(61, 89, 112); background-color: rgba(10, 23, 37, .96); }
 .character-grid-card > .character-icon { flex-shrink: 0; }
-.character-grid-name { width: 100%; font-size: 18px; white-space: normal; -unity-text-align: middle-center; margin-top: 7px; -unity-font-definition: url("../../Art/UI/MainMenu/BarlowCondensed-SemiBoldItalic.ttf"); }
+.character-grid-name { width: 100%; font-size: 18px; white-space: normal; -unity-text-align: middle-center; margin-top: 7px; -unity-font-definition: url("Fonts/Kanit-SemiBold.ttf"); }
 .character-grid-card:hover { border-color: rgb(242, 204, 130); }
 .grid-empty { padding: 20px; font-size: 20px; color: rgb(165, 201, 227); white-space: normal; }
 .fitted-character-grid { flex-grow: 1; flex-basis: 0; min-height: 0; justify-content: center; align-content: center; overflow: hidden; }
@@ -60,7 +60,7 @@ Button { border-radius: 0; margin: 0; color: rgb(244, 239, 225); -unity-font-def
 .modal-scrim { position: absolute; left: 0; right: 0; top: 84px; bottom: 0; align-items: center; justify-content: center; padding: 28px; background-color: rgba(3, 8, 17, .9); }
 .modal-dialog { width: 85%; max-width: 1120px; max-height: 92%; flex-grow: 1; min-height: 0; padding: 28px; background-color: rgb(10, 23, 37); border-width: 1px; border-color: rgb(137, 180, 211); }
 .modal-toolbar { flex-direction: row; align-items: center; justify-content: space-between; flex-shrink: 0; margin-bottom: 14px; }
-.modal-title { font-size: 40px; color: rgb(254, 224, 166); -unity-font-definition: url("../../Art/UI/MainMenu/BarlowCondensed-ExtraBoldItalic.ttf"); }
+.modal-title { font-size: 40px; color: rgb(254, 224, 166); -unity-font-definition: url("Fonts/Kanit-BoldItalic.ttf"); }
 .modal-scroll { flex-grow: 1; flex-basis: 0; min-height: 0; margin: 16px 0; }
 .compact-layout .account-brand { width: 180px; height: 28px; }
 .compact-layout .account-brand-atlas { scale: 0.6 0.6; transform-origin: top left; left: -24px; top: -8.4px; }

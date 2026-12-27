@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace FightingAllstar.Core.Content
 {
-    public enum CombatPolicyKind { IncomingDamageCap, GaugeLossGuard, BeforeDefeat, StatReductionImmunity }
+    public enum CombatPolicyKind { IncomingDamageCap, GaugeLossGuard, BeforeDefeat, StatReductionImmunity, UltimateGaugeCost, BasicStatRedistribution }
 
     /// <summary>Declarative interception owned by a passive. Caps limit HP-directed loss per committed contact.</summary>
     [Serializable]
@@ -23,6 +23,9 @@ namespace FightingAllstar.Core.Content
         public int HealStatCoefficientBp;
         public bool CleanseDebuffs;
         public bool Bypassable = true;
+        public int UltimateGaugeCost = 5;
+        public int RedistributionStackBonusBp = 1000;
+        public int RedistributionStackBudget = 3;
 
         public CombatPolicyDefinition Clone()
         {
@@ -41,6 +44,7 @@ namespace FightingAllstar.Core.Content
         public string Id;
         public bool ExplicitTrueDamage;
         public bool GuaranteedCritical;
+        public bool CannotCrit;
         public bool CannotBlock;
         public int TrueDamageBonusBp = 2000;
         public bool BypassDefense;

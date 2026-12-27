@@ -21,12 +21,15 @@ namespace FightingAllstar.Presentation.Navigation
             "series.kof98",
             "series.kof99",
             "series.kof2000",
+            "series.kof2001",
+            "series.kof2002",
             "series.kof2003",
             "series.kofxiv",
             "series.kof",
             "series.tekken7",
             "series.scii",
-            "series.genshin-impact"
+            "series.genshin-impact",
+            "series.opm"
         };
 
         public static void Show(VisualElement root)
@@ -373,6 +376,11 @@ namespace FightingAllstar.Presentation.Navigation
                 case "series.kof97": return "KOF '97";
                 case "series.kof98": return "KOF '98";
                 case "series.kof99": return "KOF '99";
+                case "series.kof2000": return "KOF '00";
+                case "series.kof2001": return "KOF '01";
+                case "series.kof2002": return "KOF '02";
+                case "series.kof2003": return "KOF '03";
+                case "series.kofxiv": return "KOF XIV";
                 case "series.kof": return "THE KING OF FIGHTERS";
                 case "series.tekken7": return "TEKKEN 7";
                 case "series.tekken": return "TEKKEN";
@@ -380,6 +388,7 @@ namespace FightingAllstar.Presentation.Navigation
                 case "series.sc":
                 case "series.soulcalibur": return "SOULCALIBUR";
                 case "series.genshin-impact": return "GENSHIN IMPACT";
+                case "series.opm": return "ONE PUNCH MAN";
                 default:
                     var clean = (seriesKey ?? "OTHER").Replace("series.", "").Replace('-', ' ').Replace('_', ' ');
                     return CultureInfo.InvariantCulture.TextInfo.ToTitleCase(clean).ToUpperInvariant();

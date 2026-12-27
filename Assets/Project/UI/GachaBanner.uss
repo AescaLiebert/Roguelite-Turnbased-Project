@@ -78,7 +78,7 @@
     color: #FFFFFF;
     font-size: 46px;
     -unity-text-align: middle-center;
-    -unity-font-definition: url("../Art/UI/MainMenu/BarlowCondensed-ExtraBoldItalic.ttf");
+    -unity-font-definition: url("../Resources/UI/Fonts/Kanit-SemiBold.ttf");
 }
 
 .gb-back-btn:hover {
@@ -91,7 +91,7 @@
     font-size: 28px;
     letter-spacing: 1.5px;
     color: #CFD807;
-    -unity-font-definition: url("../Art/UI/MainMenu/BarlowCondensed-ExtraBoldItalic.ttf");
+    -unity-font-definition: url("../Resources/UI/Fonts/Kanit-BoldItalic.ttf");
 }
 
 .gb-level-badge {
@@ -429,7 +429,7 @@
     padding: 6px 10px;
     color: #E6EFF7;
     -unity-text-align: middle-left;
-    -unity-font-definition: url("../Art/UI/MainMenu/BarlowCondensed-SemiBoldItalic.ttf");
+    -unity-font-definition: url("../Resources/UI/Fonts/Kanit-BoldItalic.ttf");
 }
 
 .banner-card.selected {
@@ -576,9 +576,9 @@
 .gb-detail-label {
     color: #2B2B2B;
     font-size: 40px;
-    -unity-font-style: bold;
+    -unity-font-style: normal;
     -unity-text-align: middle-center;
-    -unity-font-definition: url("../Art/UI/MainMenu/BarlowCondensed-ExtraBoldItalic.ttf");
+    -unity-font-definition: url("../Resources/UI/Fonts/Kanit-SemiBold.ttf");
 }
 
 .gb-pull-actions {
@@ -676,9 +676,9 @@
 .gb-pull-count {
     color: #2B2B2B;
     font-size: 62px;
-    -unity-font-style: bold;
+    -unity-font-style: normal;
     -unity-text-align: middle-left;
-    -unity-font-definition: url("../Art/UI/MainMenu/BarlowCondensed-ExtraBoldItalic.ttf");
+    -unity-font-definition: url("../Resources/UI/Fonts/Kanit-SemiBold.ttf");
 }
 
 .gb-pull-spacer {
@@ -689,9 +689,9 @@
 .gb-pull-price {
     color: #2B2B2B;
     font-size: 62px;
-    -unity-font-style: bold;
+    -unity-font-style: normal;
     -unity-text-align: middle-right;
-    -unity-font-definition: url("../Art/UI/MainMenu/BarlowCondensed-ExtraBoldItalic.ttf");
+    -unity-font-definition: url("../Resources/UI/Fonts/Kanit-SemiBold.ttf");
 }
 
 /* ── Details & Pity Selector Modal + Toast ─────────────────────────────────── */

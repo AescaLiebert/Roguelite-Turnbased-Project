@@ -1,104 +1,489 @@
-.play-screen, .play-screen * { -unity-font-definition: resource("UI/zh-cn"); }
+/* ============================================================================
+   Choose a Game Mode — Friendly Match Hardware Deck & Animating Standard
+   ============================================================================ */
+
 .play-screen {
+    --pm-ink: #191615;
+    --pm-ivory: #ffe7c9;
+    --pm-signal: #ffcf00;
+    --pm-pvp: #ee867b;
+    --pm-friendly: #aacbf2;
+    --pm-tournament: #b6a1d6;
     flex-grow: 1;
     min-height: 0;
-    background-color: #131313;
+    min-width: 0;
+    background-color: #100f0f;
+    color: var(--pm-ivory);
+    overflow: hidden;
+}
+
+.play-screen Label, .play-screen Button {
+    -unity-font-definition: url("../Art/UI/CharacterInventory/Aloevera-ExtraBold.otf");
+}
+
+.play-screen .play-title,
+.play-screen .play-card-pill,
+.play-screen .play-dungeon-action {
+    -unity-font-definition: resource("UI/ArchivoBlack-Regular");
+}
+
+.play-pattern {
+    opacity: 0.58;
     background-image: url("../Art/UI/PlayModes/ArcadePattern.png");
-    background-size: 480px 480px;
     background-repeat: repeat;
-    color: #f4eddd;
 }
-.play-header { height: 72px; flex-shrink: 0; padding: 0 4%; justify-content: center; background-color: rgba(0, 0, 0, 0.48); }
+
+/* ── Header (matches Friendly Match Battle Lab) ────────────────────────────── */
+
+.play-header {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+    min-height: 88px;
+    padding: 20px 36px 8px;
+    background-color: transparent;
+}
+
 .play-back {
-    align-self: flex-start;
-    min-height: 44px;
-    padding: 6px 18px;
-    color: #f4eddd;
-    background-color: #242321;
-    border-width: 1px;
-    border-color: #776c56;
-    border-radius: 14px;
-    font-size: 20px;
+    min-height: 48px;
+    padding: 4px 22px;
+    border-radius: 32px;
+    border-width: 2px;
+    border-color: #826c59;
+    border-top-color: #c6ab94;
+    border-bottom-color: #604e40;
+    background-color: #241f1c;
+    color: var(--pm-ivory);
+    font-size: 19px;
+    -unity-font-style: italic;
+    flex-shrink: 0;
+    transition-property: background-color, border-color, color, scale;
+    transition-duration: 140ms;
 }
-.play-scroll { flex-grow: 1; min-height: 0; background-color: rgba(0, 0, 0, 0.16); }
-.play-content { width: 92%; max-width: 1480px; align-self: center; padding: 44px 0; }
-.play-title { font-size: 52px; -unity-font-style: bold-and-italic; white-space: normal; }
-.play-divider { width: 80px; height: 5px; border-radius: 3px; background-color: #ffda26; margin: 14px 0 32px 0; }
-.play-modes { flex-direction: row; }
-.play-mode {
+
+.play-back:hover, .play-back:focus {
+    background-color: #ffe87a;
+    border-color: #ffffff;
+    color: var(--pm-ink);
+    scale: 1.03 1.03;
+}
+
+.play-back:active { scale: 0.97 0.97; }
+
+.play-header-copy {
     flex-grow: 1;
     flex-basis: 0;
     min-width: 0;
-    min-height: 424px;
-    overflow: hidden;
-    background-color: #1c1b19;
+    margin-left: 24px;
+}
+
+.play-title-row {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.play-title {
+    font-size: 46px;
+    color: var(--pm-ivory);
+    -unity-font-style: italic;
+    margin: 0;
+    padding: 0 8px 0 0;
+}
+
+.play-lab-tag {
+    padding: 5px 18px;
+    margin-left: 16px;
+    border-radius: 32px;
     border-width: 2px;
-    border-color: #5e5548;
-    border-top-color: #9f917b;
-    border-bottom-width: 6px;
-    border-bottom-color: #080808;
-    border-radius: 20px;
+    border-color: #826c59;
+    border-top-color: #c6ab94;
+    border-bottom-color: #604e40;
+    background-color: #241f1c;
+    color: var(--pm-ivory);
+    font-size: 17px;
+    -unity-font-style: italic;
 }
-.play-mode-dungeon, .play-mode-pvp, .play-mode-friendly { margin-right: 16px; }
-.play-mode-dungeon { border-top-color: #ffda26; }
-.play-mode-pvp { border-top-color: #dd8f86; }
-.play-mode-friendly { border-top-color: #9badde; }
-.play-mode-tournament { border-top-color: #a799b8; }
-.play-mode-art {
-    height: 178px;
+
+.play-title-accent {
+    width: 170px;
+    height: 8px;
+    margin-top: 4px;
+    border-radius: 5px;
+    background-color: var(--pm-signal);
+}
+
+/* ── Main Asymmetric Deck Stage ────────────────────────────────────────────── */
+
+.play-scroll {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-height: 0;
+    min-width: 0;
+}
+
+.play-scroll .unity-scroll-view__content-container {
+    flex-grow: 1;
+    justify-content: center;
+}
+
+.play-content {
+    width: 100%;
+    max-width: 1580px;
+    flex-grow: 1;
+    align-self: center;
+    justify-content: center;
+    padding: 12px 36px 26px;
+}
+
+.play-modes {
+    flex-direction: row;
+    align-items: stretch;
+    flex-grow: 1;
+    min-height: 0;
+}
+
+/* ── Hardware Deck Cards (Bevel + Pill Header + Stripes + Grille) ─────────── */
+
+.play-mode {
+    background-color: #221e1c;
+    border-width: 3px;
+    border-color: #806957;
+    border-top-color: #d4b79e;
+    border-bottom-color: #534338;
+    border-radius: 30px;
+    padding: 14px 18px 16px;
+    transition-property: translate, border-color, border-top-color;
+    transition-duration: 160ms;
+    transition-timing-function: ease-out;
+}
+
+.play-mode:hover {
+    translate: 0 -4px;
+    border-color: #b79b83;
+    border-top-color: #fff0dc;
+}
+
+.play-mode-dungeon {
+    width: 41%;
     flex-shrink: 0;
-    margin: 9px 9px 0;
-    border-radius: 12px;
-    background-color: #141413;
-    -unity-background-scale-mode: scale-to-fit;
+    margin-right: 18px;
 }
+
+.play-secondary-column {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-width: 0;
+    justify-content: space-between;
+}
+
+.play-mode-row {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-height: 0;
+    margin-bottom: 14px;
+}
+
+.play-mode-tournament {
+    margin-bottom: 0;
+}
+
+.play-card-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    flex-shrink: 0;
+    margin: 0 6px 10px;
+}
+
+.play-card-pill {
+    padding: 3px 24px;
+    border-radius: 22px 8px;
+    border-width: 2px;
+    font-size: 23px;
+    -unity-font-style: italic;
+    color: #13100f;
+    flex-shrink: 0;
+}
+
+.play-mode-dungeon .play-card-pill {
+    background-color: var(--pm-signal);
+    border-color: #cc9300;
+    border-top-color: #ffed91;
+}
+
+.play-mode-pvp .play-card-pill {
+    background-color: var(--pm-pvp);
+    border-color: #b55d54;
+    border-top-color: #ffd3ce;
+}
+
+.play-mode-friendly .play-card-pill {
+    background-color: var(--pm-friendly);
+    border-color: #7594b6;
+    border-top-color: #e9f4ff;
+}
+
+.play-mode-tournament .play-card-pill {
+    background-color: var(--pm-tournament);
+    border-color: #7d699e;
+    border-top-color: #ece3fa;
+}
+
+.play-stripes {
+    flex-direction: row;
+    flex-grow: 1;
+    margin-left: 12px;
+    align-items: center;
+}
+
+.play-stripes > VisualElement {
+    width: 9px;
+    height: 24px;
+    margin-right: 8px;
+    rotate: 31deg;
+    background-color: var(--pm-signal);
+}
+
+.play-mode-pvp .play-stripes > VisualElement { background-color: var(--pm-pvp); }
+.play-mode-friendly .play-stripes > VisualElement { background-color: var(--pm-friendly); }
+.play-mode-tournament .play-stripes > VisualElement { background-color: var(--pm-tournament); }
+
+.play-card-meta {
+    font-size: 14px;
+    color: #d6bfa7;
+    -unity-font-style: italic;
+    flex-shrink: 0;
+    margin-left: 10px;
+}
+
+/* ── Recessed Art Display Wells ────────────────────────────────────────────── */
+
+.play-art-well {
+    border-radius: 22px;
+    border-width: 3px;
+    border-color: #100e0d;
+    border-bottom-color: #8c7664;
+    background-color: #141211;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 4px;
+}
+
+.play-hero-art-well {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-height: 200px;
+    margin-bottom: 14px;
+}
+
+.play-row-body {
+    flex-direction: row;
+    align-items: stretch;
+    flex-grow: 1;
+    min-height: 0;
+}
+
+.play-row-art-well {
+    width: 196px;
+    flex-shrink: 0;
+    margin-right: 16px;
+}
+
+.play-mode-art {
+    width: 100%;
+    height: 100%;
+    -unity-background-scale-mode: scale-to-fit;
+    transition-property: scale;
+    transition-duration: 180ms;
+    transition-timing-function: ease-out;
+}
+
+.play-mode:hover .play-mode-art {
+    scale: 1.06 1.06;
+}
+
 .dungeon-mode-art { background-image: url("../Art/UI/PlayModes/Dungeon.png"); }
 .pvp-mode-art { background-image: url("../Art/UI/PlayModes/PvP.png"); }
 .friendly-mode-art { background-image: url("../Art/UI/PlayModes/Friendly.png"); }
 .tournament-mode-art { background-image: url("../Art/UI/PlayModes/Tournament.png"); }
-.play-mode-body { flex-grow: 1; padding: 14px 16px 16px; align-items: stretch; }
-.play-mode-title { font-size: 29px; -unity-font-style: bold-and-italic; white-space: normal; }
-.play-mode-copy { margin: 7px 0 12px; color: #ded4c3; font-size: 18px; white-space: normal; }
-.play-mode-progress { flex-shrink: 0; margin-bottom: 12px; color: #f4daa0; font-size: 16px; white-space: normal; }
+
+/* ── Copy & Tactile Pill Controls ──────────────────────────────────────────── */
+
+.play-mode-body {
+    align-items: stretch;
+    justify-content: space-between;
+}
+
+.play-hero-body {
+    flex-shrink: 0;
+}
+
+.play-row-copy-col {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-width: 0;
+    padding: 4px 2px 2px;
+}
+
+.play-mode-copy {
+    color: #e4d2bc;
+    font-size: 18px;
+    white-space: normal;
+    margin-bottom: 12px;
+}
+
+.play-mode-progress {
+    flex-shrink: 0;
+    align-self: flex-start;
+    margin-bottom: 12px;
+    padding: 5px 14px;
+    border-radius: 16px;
+    border-width: 1.5px;
+    border-color: #c29b39;
+    background-color: rgba(255, 207, 0, 0.14);
+    color: #ffe388;
+    font-size: 15px;
+    -unity-font-style: italic;
+    white-space: normal;
+}
+
+.play-action-row {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: auto;
+}
+
+.play-mode-action {
+    flex-shrink: 0;
+    min-height: 50px;
+    padding: 6px 22px;
+    border-width: 2px;
+    border-radius: 30px;
+    font-size: 19px;
+    -unity-font-style: italic;
+    white-space: normal;
+    transition-property: background-color, border-color, color, translate, scale;
+    transition-duration: 140ms;
+}
+
+.play-dungeon-action {
+    min-height: 62px;
+    border-radius: 34px;
+    background-color: var(--pm-signal);
+    border-color: #e3ab00;
+    border-top-color: #fff291;
+    color: #14100e;
+    font-size: 24px;
+}
+
+.play-pvp-action, .play-friendly-action {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-width: 170px;
+    background-color: var(--pm-ivory);
+    border-color: #bc977a;
+    border-top-color: #fff8e8;
+    color: var(--pm-ink);
+}
+
+.play-friendly-action {
+    margin-right: 10px;
+}
+
+.play-friendly-secondary {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-width: 150px;
+    background-color: #26211e;
+    border-color: #826c59;
+    border-top-color: #c6ab94;
+    border-bottom-color: #604e40;
+    color: var(--pm-ivory);
+}
+
+.play-mode-action:hover {
+    background-color: #ffe87a;
+    border-color: #ffffff;
+    color: var(--pm-ink);
+    translate: 0 -2px;
+    scale: 1.02 1.02;
+}
+
+.play-mode-action:focus {
+    border-color: #ffffff;
+}
+
+.play-dungeon-action:hover, .play-dungeon-action:focus {
+    background-color: #ffd829;
+    border-color: #ffffff;
+    color: #14100e;
+}
+
+.play-mode-action:active {
+    translate: 0 1px;
+    scale: 0.98 0.98;
+}
+
 .play-mode-status {
     align-self: flex-start;
     margin-top: auto;
-    padding: 6px 10px;
-    border-width: 1px;
-    border-color: #686071;
-    border-radius: 9px;
-    background-color: #29252d;
-    color: #e5d8ee;
+    padding: 7px 18px;
+    border-width: 2px;
+    border-color: #7c6f94;
+    border-top-color: #b8a8d4;
+    border-radius: 24px;
+    background-color: #272230;
+    color: #e9ddf7;
     font-size: 16px;
+    -unity-font-style: italic;
 }
-.play-mode-action {
-    flex-shrink: 0;
-    min-height: 44px;
-    margin: auto 0 0;
-    padding: 6px 9px;
-    border-width: 1px;
-    border-bottom-width: 3px;
-    border-radius: 11px;
-    border-color: #7a652d;
-    border-top-color: #fff0a3;
-    background-color: #ffda26;
-    color: #16130c;
-    font-size: 17px;
-    -unity-font-style: bold;
-    white-space: normal;
-}
-.play-pvp-action, .play-friendly-action { background-color: #f3e8d4; border-color: #88795f; border-top-color: #fff8e9; }
-.play-friendly-secondary { margin-top: 6px; background-color: #292622; border-color: #62584a; color: #f4eddd; }
-.play-back:hover, .play-back:focus, .play-mode-action:hover, .play-mode-action:focus { border-color: #ffda26; }
-.play-mode-action:hover, .play-mode-action:focus { background-color: #fff0ab; color: #16130c; }
-.play-mode-action:active { translate: 0 1px; }
-.play-compact .play-header { height: 56px; }
-.play-compact .play-content { padding: 22px 0; }
-.play-compact .play-title { font-size: 42px; }
-.play-compact .play-divider { margin: 10px 0 20px; }
-.play-compact .play-mode-art { height: 130px; }
-.play-compact .play-mode { min-height: 365px; }
-.play-stacked .play-modes { flex-direction: column; }
-.play-stacked .play-mode { flex-basis: auto; min-height: 0; margin: 0 0 14px; }
-.play-stacked .play-mode-art { height: 130px; }
-.play-stacked .play-title { font-size: 36px; }
+
+/* ── Responsive Breakpoints (matching Friendly Match Deck) ────────────────── */
+
+.play-wide .play-header { padding: 26px 44px 10px; }
+.play-wide .play-title { font-size: 58px; }
+.play-wide .play-title-accent { width: 224px; height: 10px; }
+.play-wide .play-content { padding: 14px 44px 32px; }
+.play-wide .play-card-pill { font-size: 27px; padding: 4px 28px; }
+.play-wide .play-row-art-well { width: 224px; }
+.play-wide .play-mode-copy { font-size: 20px; }
+.play-wide .play-dungeon-action { min-height: 70px; font-size: 27px; }
+.play-wide .play-mode-action { min-height: 54px; font-size: 20px; }
+
+.play-compact .play-header { min-height: 64px; padding: 12px 24px 4px; }
+.play-compact .play-title { font-size: 34px; }
+.play-compact .play-title-accent { width: 130px; height: 6px; }
+.play-compact .play-lab-tag { font-size: 14px; padding: 3px 12px; }
+.play-compact .play-content { padding: 8px 24px 16px; }
+.play-compact .play-mode { padding: 10px 14px 12px; border-radius: 24px; }
+.play-compact .play-mode-dungeon { margin-right: 12px; }
+.play-compact .play-mode-row { margin-bottom: 10px; }
+.play-compact .play-mode-tournament { margin-bottom: 0; }
+.play-compact .play-card-header { margin: 0 4px 6px; }
+.play-compact .play-card-pill { font-size: 19px; padding: 2px 16px; }
+.play-compact .play-stripes > VisualElement { width: 7px; height: 19px; margin-right: 6px; }
+.play-compact .play-hero-art-well { min-height: 150px; margin-bottom: 10px; }
+.play-compact .play-row-art-well { width: 146px; margin-right: 12px; }
+.play-compact .play-mode-copy { font-size: 15px; margin-bottom: 8px; }
+.play-compact .play-mode-action { min-height: 40px; padding: 4px 14px; font-size: 16px; }
+.play-compact .play-dungeon-action { min-height: 48px; font-size: 19px; }
+
+.play-stacked .play-scroll .unity-scroll-view__content-container { justify-content: flex-start; }
+.play-stacked .play-content { padding: 12px 24px 28px; }
+.play-stacked .play-modes { flex-direction: column; flex-grow: 0; }
+.play-stacked .play-mode-dungeon { width: 100%; margin-right: 0; margin-bottom: 16px; }
+.play-stacked .play-hero-art-well { min-height: 220px; height: 240px; flex-grow: 0; flex-basis: auto; }
+.play-stacked .play-secondary-column { flex-grow: 0; flex-basis: auto; }
+.play-stacked .play-mode-row { flex-grow: 0; flex-basis: auto; min-height: 210px; margin-bottom: 16px; }
+.play-stacked .play-mode-tournament { margin-bottom: 0; }
+.play-stacked .play-row-art-well { width: 180px; min-height: 132px; }
+
+.play-narrow .play-lab-tag, .play-narrow .play-stripes, .play-narrow .play-card-meta { display: none; }
+.play-narrow .play-title { font-size: 28px; }
+.play-narrow .play-back { min-height: 40px; font-size: 16px; padding: 4px 14px; }
+.play-narrow .play-content { padding: 8px 14px 16px; }
+.play-narrow .play-friendly-action { margin-right: 0; margin-bottom: 6px; }
+.play-narrow .play-action-row { flex-direction: column; align-items: stretch; }

@@ -82,7 +82,7 @@ namespace FightingAllstar.Core.Combat
             if (!pending.Targets.Contains(contact.Target.Id)) pending.Targets.Add(contact.Target.Id);
         }
 
-        /// <summary>Commit one reaction barrier per source and action after every owned damage packet has resolved.</summary>
+        /// <summary>Commit one reaction barrier per source and action using damage to reaction targets only.</summary>
         private static void ResolveActionReactionBarriers(BattleState state, string rootActionId)
         {
             var pending = state.PendingReactionBarriers.FindAll(p => p.RootActionId == rootActionId);
@@ -98,7 +98,8 @@ namespace FightingAllstar.Core.Combat
                 {
                     var item = state.Events[i];
                     if (item.Kind != BattleEventKind.DamageApplied || item.SourceId != source.Id || item.Amount <= 0 ||
-                        item.CardId != rootActionId && item.RootActionId != rootActionId || item.DamageOrigin == ElementalDamageOrigin.Reflection) continue;
+                        item.CardId != rootActionId && item.RootActionId != rootActionId || item.DamageOrigin == ElementalDamageOrigin.Reflection ||
+                        !output.Targets.Contains(item.TargetId)) continue;
                     var enemy = FindFighter(state, item.TargetId);
                     if (enemy == null || enemy.Side == source.Side) continue;
                     total += item.Amount;

@@ -476,6 +476,12 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             if (rule?.Trigger == PassiveEventKind.BeforeDamage &&
                 command?.Kind == PassiveCommandKind.IncreaseCurrentCritChancePercent)
                 result.Add(PassiveValueSource.OwnerMissingHealthPercent);
+            if (rule?.Trigger == PassiveEventKind.BeforeDamage &&
+                command?.Kind == PassiveCommandKind.IncreaseCurrentDamageDealtPercent)
+            {
+                result.Add(PassiveValueSource.OwnerCounter);
+                result.Add(PassiveValueSource.OwnerStatusStacks);
+            }
             if (rule?.Trigger == PassiveEventKind.DamageResolved) result.Add(PassiveValueSource.EventDamage);
             if (rule?.Trigger == PassiveEventKind.Healed) result.Add(PassiveValueSource.EventHealing);
             if (rule?.Trigger == PassiveEventKind.GaugeChanged && rule.Settings.RequireGaugeLoss) result.Add(PassiveValueSource.ActualGaugeLost);

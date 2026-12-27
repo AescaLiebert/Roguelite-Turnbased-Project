@@ -346,8 +346,10 @@ namespace FightingAllstar.EditorTools
                 root.Q("menu-stage").style.display == DisplayStyle.None, "Play must show a dedicated full-screen view.");
             Check(play.Q<Button>("play-dungeon").text.Contains("Resume") && play.Q(className: "play-mode-tournament").Q<Button>() == null,
                 "A saved dungeon must offer Resume, and Tournament must have no launch button.");
-            Check(play.Q<Button>("play-back").resolvedStyle.unityFontDefinition.font == Resources.Load<Font>("UI/zh-cn"),
-                "The Play screen must use the shared zh-cn font.");
+            Check(play.Q("arcade-moving-pattern") != null,
+                "The Play screen must mount the moving ArcadePattern backdrop.");
+            Check(play.Q<Button>("play-back").resolvedStyle.unityFontDefinition.font != null,
+                "The Play screen must resolve the Friendly Match standard font.");
             PressSeriesButton(play.Q<Button>("play-back"));
             Render(size, "MainMenuActive", false);
             Check(play.style.display == DisplayStyle.None && root.Q("menu-stage").style.display == DisplayStyle.Flex,

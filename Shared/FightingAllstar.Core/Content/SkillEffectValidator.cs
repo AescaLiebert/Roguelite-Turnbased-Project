@@ -23,7 +23,9 @@ namespace FightingAllstar.Core.Content
                     if (c.Logic != ConditionLogic.Leaf && c.Children.Count == 0) errors.Add(path + ": condition group requires children.");
                     if (c.Logic == ConditionLogic.Leaf)
                     {
-                        if (c.Kind == EffectConditionKind.TargetHasElementalAura &&
+                        if ((c.Kind == EffectConditionKind.TargetHasElementalAura ||
+                             c.Kind == EffectConditionKind.TeamElementalAuraCountAtLeast ||
+                             c.Kind == EffectConditionKind.AllEnemiesHaveElementalAura) &&
                             (!Enum.TryParse<ElementId>(c.StringValue, true, out var aura) || aura < ElementId.Pyro || aura > ElementId.Dendro))
                             errors.Add(path + ": choose an applicable elemental aura.");
                         if (selection && c.Subject != ConditionSubject.Owner && c.Subject != ConditionSubject.Actor &&
@@ -53,8 +55,11 @@ namespace FightingAllstar.Core.Content
                 if (depth > 16) { errors.Add(path + ": status reaction nesting exceeds 16."); return; }
                 foreach (var modifier in recipe.Modifiers ?? new List<StatModifierDefinition>())
                     if (modifier != null && (modifier.MissingHealthStepBp < 0 || modifier.MissingHealthStepBp > 10000 ||
-                        modifier.MissingHealthStepBp > 0 && (modifier.ResolvedTarget != ModifierTarget.Stat || modifier.ResolvedStat == StatId.MaxHealth)))
-                        errors.Add(path + ": missing-HP scaling requires a stat other than MaxHP and a step of 1–10000 bp (or zero for constant).");
+                        modifier.MissingHealthStepBp > 0 &&
+                            !(modifier.ResolvedTarget == ModifierTarget.Stat && modifier.ResolvedStat != StatId.MaxHealth ||
+                              modifier.ResolvedTarget == ModifierTarget.DamageTaken ||
+                              modifier.ResolvedTarget == ModifierTarget.NormalDamageReduction)))
+                        errors.Add(path + ": missing-HP scaling requires a stat other than MaxHP (or DamageTaken/NormalDamageReduction) and a step of 1–10000 bp (or zero for constant).");
                 errors.AddRange(PassiveRuleValidator.Validate(new PassiveDefinition { Id = path, Reactions = recipe.Reactions }));
                 foreach (var child in recipe.StanceChildren) if (child != null) Status(child.ToRecipe(), path + "/" + child.Id, depth + 1);
                 foreach (var reaction in recipe.Reactions ?? new List<PassiveReactionDefinition>())
@@ -72,10 +77,15 @@ namespace FightingAllstar.Core.Content
                 if (op.Kind == EffectKind.ExecuteCommand)
                 {
                     if (root || op.Command == null || !AttackCommandRules.IsSupported(op.Command.Kind) ||
-                        op.Command.Amount < 0 || op.Command.ValueSource != PassiveValueSource.Fixed &&
-                            op.Command.ValueSource != PassiveValueSource.OwnerMissingHealthPercent ||
+                        op.Command.Amount < 0 ||
+                        op.Command.ValueSource != PassiveValueSource.Fixed &&
+                            op.Command.ValueSource != PassiveValueSource.OwnerMissingHealthPercent &&
+                            op.Command.ValueSource != PassiveValueSource.OwnerCounter &&
+                            op.Command.ValueSource != PassiveValueSource.OwnerStatusStacks ||
                         op.Command.ValueSource == PassiveValueSource.OwnerMissingHealthPercent &&
-                            op.Command.Kind != PassiveCommandKind.IncreaseCurrentCritChancePercent)
+                            op.Command.Kind != PassiveCommandKind.IncreaseCurrentCritChancePercent ||
+                        (op.Command.ValueSource == PassiveValueSource.OwnerCounter || op.Command.ValueSource == PassiveValueSource.OwnerStatusStacks) &&
+                            op.Command.Kind != PassiveCommandKind.IncreaseCurrentDamageDealtPercent)
                         errors.Add(path + ": a sequence calculation command must be a supported local-hit modifier with a valid amount/value source.");
                 }
                 else if (op.Command != null) errors.Add(path + ": a command payload requires the ExecuteCommand action.");

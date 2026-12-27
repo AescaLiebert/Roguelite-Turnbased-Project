@@ -4,6 +4,20 @@ namespace FightingAllstar.Core.Combat
 {
     public static class PowerGaugeRules
     {
+        public static int GetUltimateCost(FighterState fighter)
+        {
+            var cost = CardRules.UltimateGaugeCost;
+            var policies = fighter?.Definition?.Passive?.Policies;
+            if (policies == null || policies.Count == 0) return cost;
+            foreach (var policy in policies)
+            {
+                if (policy == null || policy.Kind != Content.CombatPolicyKind.UltimateGaugeCost) continue;
+                if (policy.UltimateGaugeCost >= 1 && policy.UltimateGaugeCost <= CardRules.UltimateGaugeCost)
+                    cost = Math.Min(cost, policy.UltimateGaugeCost);
+            }
+            return cost;
+        }
+
         /// <summary>Current whole gauge points across both living, on-field teams; reserves do not contribute.</summary>
         public static int HighestActiveGauge(BattleState state)
         {
@@ -12,7 +26,7 @@ namespace FightingAllstar.Core.Combat
             foreach (var team in new[] { state.Player, state.Opponent })
                 foreach (var fighter in team.Fighters)
                     if (fighter != null && fighter.IsAlive && fighter.Health > 0 && !fighter.IsReserve)
-                        highest = Math.Max(highest, Math.Min(CardRules.UltimateGaugeCost, fighter.PowerGauge));
+                        highest = Math.Max(highest, Math.Min(GetUltimateCost(fighter), fighter.PowerGauge));
             return highest;
         }
 
@@ -29,15 +43,17 @@ namespace FightingAllstar.Core.Combat
 
         public static int GainForAction(FighterState fighter)
         {
-            if (fighter == null || fighter.PowerGaugeDisabled || fighter.PowerGauge >= CardRules.UltimateGaugeCost)
+            var maxGauge = GetUltimateCost(fighter);
+            if (fighter == null || fighter.PowerGaugeDisabled || fighter.PowerGauge >= maxGauge)
             {
                 if (fighter != null) fighter.PowerGaugeRemainderBp = 0;
                 return 0;
             }
+            if (StatusSystem.IsPowerGaugeGainBlocked(fighter)) return 0;
             var amount = (long)Math.Max(0, fighter.PowerGaugeRemainderBp) + GainRateBp(fighter);
             var previous = fighter.PowerGauge;
-            fighter.PowerGauge = (int)Math.Min(CardRules.UltimateGaugeCost, fighter.PowerGauge + amount / 10000);
-            fighter.PowerGaugeRemainderBp = fighter.PowerGauge >= CardRules.UltimateGaugeCost ? 0 : (int)(amount % 10000);
+            fighter.PowerGauge = (int)Math.Min(maxGauge, fighter.PowerGauge + amount / 10000);
+            fighter.PowerGaugeRemainderBp = fighter.PowerGauge >= maxGauge ? 0 : (int)(amount % 10000);
             return fighter.PowerGauge - previous;
         }
 

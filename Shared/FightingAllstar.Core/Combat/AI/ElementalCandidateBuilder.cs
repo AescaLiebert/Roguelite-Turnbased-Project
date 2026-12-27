@@ -54,7 +54,13 @@ namespace FightingAllstar.Core.Combat.AI
             if (card.TargetScope == EffectTargetScope.Self) return new[] { card.Owner.Id };
             if (card.TargetScope == EffectTargetScope.AllAllies) return situation.OwnFighters.Take(1).Select(f => f.FighterId);
             if (card.TargetScope == EffectTargetScope.SelectedAlly) return situation.OwnFighters.Select(f => f.FighterId);
-            if (card.TargetScope == EffectTargetScope.AllEnemies) return situation.PlayerFighters.Take(1).Select(f => f.FighterId);
+            if (card.TargetScope == EffectTargetScope.AllEnemies)
+            {
+                var forced = CardTargetingSystem.GetForcedTarget(state, card.Owner);
+                return forced != null ? new[] { forced.Id } : situation.PlayerFighters.Take(1).Select(f => f.FighterId);
+            }
+            var forcedSingle = CardTargetingSystem.GetForcedTarget(state, card.Owner);
+            if (forcedSingle != null) return new[] { forcedSingle.Id };
             var taunts = situation.PlayerFighters.Where(f => f.IsActiveTaunt).ToList();
             return (!CardTargetingSystem.IgnoresTaunt(state, card.Owner, card.Card) && taunts.Count > 0 ? taunts : situation.PlayerFighters).Select(f => f.FighterId);
         }

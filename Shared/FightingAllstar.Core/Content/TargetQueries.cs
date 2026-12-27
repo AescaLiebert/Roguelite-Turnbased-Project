@@ -2,7 +2,7 @@ using System;
 
 namespace FightingAllstar.Core.Content
 {
-    public enum TargetQuerySort { Formation, LowestHealth, LowestRecipeLayers, HighestHealth }
+    public enum TargetQuerySort { Formation, LowestHealth, LowestRecipeLayers, HighestHealth, LowestHealthRatio, LowestPowerGauge, HighestAttack }
     public enum TargetQueryAnchor { Actor, Owner, EventTarget }
 
     /// <summary>Bounded selection over logical battle slots. Bindings contain frozen IDs, never live object references.</summary>

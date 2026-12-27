@@ -55,8 +55,11 @@ namespace FightingAllstar.Core.Studio
             var target = modifier.ResolvedTarget;
             var label = target == ModifierTarget.Stat ? (modifier.ResolvedStat == StatId.DamageOverTimeDealt ? "DOT Dealt" : Words(modifier.ResolvedStat)) :
                 target == ModifierTarget.StatBundle ? Words(modifier.ResolvedBundle) + " bundle" :
-                target == ModifierTarget.ElementalReactionDamageDealt ? (modifier.ResolvedReaction == ElementalReactionId.None
-                    ? "Reaction damage dealt · choose reaction" : ReactionModifierLabel(modifier.ResolvedReaction) + " damage dealt") :
+                target == ModifierTarget.ElementalReactionDamageDealt ? (modifier.ResolvedReaction != ElementalReactionId.None
+                    ? ReactionModifierLabel(modifier.ResolvedReaction) + " damage dealt"
+                    : modifier.ResolvedElement != ElementId.None
+                        ? Words(modifier.ResolvedElement) + "-related reaction damage dealt"
+                        : "Reaction damage dealt · choose reaction or element") :
                 target == ModifierTarget.ElementalDamageDealt ? Words(modifier.ResolvedElement) + " damage dealt" :
                 target == ModifierTarget.ElementalResistance ? Words(modifier.ResolvedElement) + " resistance" :
                 target == ModifierTarget.EntityDamageDealt ? modifier.EntityDefinitionId + " damage dealt" :
@@ -97,7 +100,8 @@ namespace FightingAllstar.Core.Studio
             var requirement = aura.RosterRequirement;
             if (!aura.RequireRoster || requirement == null) return "";
             var filter = requirement.RosterFilter;
-            var ids = new[] { filter?.FamilyId, filter?.TraitId, filter?.SeriesId, filter?.AttributeId }.Where(id => !string.IsNullOrEmpty(id));
+            var ids = new[] { filter?.FamilyId, filter?.TraitId, filter?.SeriesId, filter?.AttributeId }
+                .Concat(filter?.RarityIds ?? Enumerable.Empty<string>()).Where(id => !string.IsNullOrEmpty(id));
             return " · " + (requirement.Negate ? "fewer than " : "at least ") + requirement.Threshold + " " + Words(filter?.Relation) +
                 " matching " + string.Join(", ", ids) + (filter?.IncludeReserve == true ? " (including reserve)" : " (on-field)") +
                 (requirement.InitialRoster ? " · initial roster" : " · living roster");

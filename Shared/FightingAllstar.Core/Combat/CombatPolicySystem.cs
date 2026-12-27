@@ -19,6 +19,9 @@ namespace FightingAllstar.Core.Combat
         public bool CapReached;
         public int CapAmount;
         public bool BypassFatalSave;
+        public string LethalSaveStatusInstanceId;
+        public string LethalSaveStatusRecipeId;
+        public bool LethalSaveConsumesCharge;
     }
 
     /// <summary>One interception pipeline for card, generated, periodic and reflected contacts.</summary>
@@ -29,6 +32,7 @@ namespace FightingAllstar.Core.Combat
             if (policy == null || profile == null) return;
             policy.AuthoredProfile = profile.Clone();
             policy.GuaranteedCritical |= profile.GuaranteedCritical;
+            policy.CannotCrit |= profile.CannotCrit;
             policy.CannotBlock |= profile.CannotBlock;
             // Explicit True semantics replace only the legacy family's implicit bypass defaults.
             // Authored bypasses then combine monotonically; a defender cannot re-enable a bypassed stage.
@@ -113,6 +117,30 @@ namespace FightingAllstar.Core.Combat
                 damage.WasCapped = true;
                 damage.Executed = false;
             }
+            var availHealth = available?.Health ?? target.Health;
+            if (!target.CannotDie && damagePolicy?.BypassSurviveAtOne != true && damagePolicy?.BypassFatalSave != true &&
+                availHealth > 0 && damage.HealthLost >= availHealth && target.Statuses?.Instances != null)
+            {
+                StatusInstance saver = null;
+                var consumesCharge = false;
+                if (!string.IsNullOrEmpty(rootActionId))
+                    saver = target.Statuses.Instances.Find(s => s != null && s.SurviveLethalRootActionId == rootActionId);
+                if (saver == null)
+                {
+                    saver = target.Statuses.Instances.Find(s => s != null && s.SurviveLethalChargesRemaining > 0);
+                    consumesCharge = saver != null;
+                }
+                if (saver != null)
+                {
+                    damage.HealthLost = Math.Max(0, availHealth - 1);
+                    damage.RemainingHealth = 1;
+                    damage.Executed = false;
+                    damage.AllocationSurviveAtOne = true;
+                    receipt.LethalSaveStatusInstanceId = saver.InstanceId;
+                    receipt.LethalSaveStatusRecipeId = saver.RecipeId;
+                    receipt.LethalSaveConsumesCharge = consumesCharge;
+                }
+            }
             return receipt;
         }
 
@@ -182,6 +210,24 @@ namespace FightingAllstar.Core.Combat
                 CharacterPassiveRuntime.EmitFact(state, new PassiveFact { Kind = PassiveEventKind.DamageCapReached,
                     ActorId = source?.Id, TargetId = target.Id, RootActionId = rootActionId,
                     DamageAmount = damage.HealthLost, TurnSide = state.ActingSide });
+            }
+            if (!target.CannotDie && receipt?.LethalSaveConsumesCharge == true && !string.IsNullOrEmpty(receipt.LethalSaveStatusInstanceId))
+            {
+                var saver = target.Statuses?.Instances?.Find(s => s?.InstanceId == receipt.LethalSaveStatusInstanceId);
+                if (saver != null && saver.SurviveLethalChargesRemaining > 0)
+                {
+                    saver.SurviveLethalChargesRemaining--;
+                    saver.SurviveLethalRootActionId = rootActionId;
+                    var saveEvt = Emit(state, BattleEventKind.PassiveTriggered, target, target, rootActionId, 1,
+                        "LethalSave: " + saver.RecipeId);
+                    saveEvt.StatusInstanceId = saver.InstanceId;
+                    saveEvt.StatusRecipeId = saver.RecipeId;
+                    saveEvt.StatusesAfter = target.Statuses.Instances.ConvertAll(s => s.Clone());
+                    CharacterPassiveRuntime.EmitFact(state, new PassiveFact { Kind = PassiveEventKind.LethalSaveTriggered,
+                        ActorId = source?.Id, TargetId = target.Id, RootActionId = rootActionId,
+                        DamageAmount = damage.HealthLost, TurnSide = state.ActingSide,
+                        AppliedStatus = saver.Clone(), VersionedLifecycleOnly = true });
+                }
             }
         }
 
@@ -286,7 +332,7 @@ namespace FightingAllstar.Core.Combat
             var ownerShareBp = 0;
             foreach (var ally in state.Team(target.Side).LivingActive())
             {
-                if (StatusSystem.IsFrozen(ally)) continue;
+                if (StatusSystem.BlocksNonGreyStatuses(ally)) continue;
                 var instances = ally.Statuses?.Instances;
                 if (instances == null) continue;
                 var allyReduction = 0;
@@ -452,7 +498,9 @@ namespace FightingAllstar.Core.Combat
             var shieldLost = Math.Min(protector.Shield, redirected);
             var hpDamage = redirected - shieldLost;
             var hpLost = Math.Min(protector.Health, hpDamage);
+            var statusesBefore = protector.Statuses?.Instances?.ConvertAll(s => s.Clone());
             protector.Shield = Math.Max(0, protector.Shield - shieldLost);
+            var barrierBroken = BattleEngine.ConsumeBarrierShield(protector, shieldLost);
             if (!protector.CannotDie) protector.Health = Math.Max(0, protector.Health - hpLost);
             var evt = Emit(state, BattleEventKind.DamageApplied, source, protector, rootActionId, redirected, "Redirected damage.");
             evt.FormulaDamage = redirected;
@@ -460,7 +508,11 @@ namespace FightingAllstar.Core.Combat
             evt.HealthLost = protector.CannotDie ? 0 : hpLost;
             evt.HealthAfter = protector.Health;
             evt.ShieldAfter = protector.Shield;
+            if (barrierBroken) evt.StatusesAfter = protector.Statuses.Instances.ConvertAll(s => s.Clone());
             if (!immediate) evt.Timing = CardEffectTiming.AfterAction;
+            if (barrierBroken)
+                CharacterPassiveRuntime.RecordStatusRemovals(state, source, protector, statusesBefore,
+                    StatusRemovalReason.Broken, rootActionId);
             if (protector.Health <= 0 && !protector.CannotDie)
             {
                 var redirectedResult = new DamageResult
