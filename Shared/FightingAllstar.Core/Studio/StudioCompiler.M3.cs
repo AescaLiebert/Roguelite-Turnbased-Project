@@ -115,7 +115,7 @@ namespace FightingAllstar.Core.Studio
                 var cost = BoundValue(policy.CostParameterId, policy.Definition.ResourceCost, parameters);
                 var heal = BoundValue(policy.HealParameterId, policy.Definition.HealMaxHealthBp, parameters);
                 if (cap < 1 || cap > 10000 || cost < 0 || heal < 0 || heal > 10000 || cost > 0 && string.IsNullOrWhiteSpace(policy.Definition.ResourceKey) ||
-                    policy.Definition.Kind == CombatPolicyKind.UltimateGaugeCost && (policy.Definition.UltimateGaugeCost < 1 || policy.Definition.UltimateGaugeCost > 5))
+                    policy.Definition.Kind == CombatPolicyKind.UltimateGaugeCost && (policy.Definition.UltimateGaugeCost < 1 || policy.Definition.UltimateGaugeCost > Combat.PowerGaugeRules.MaxUltimateGaugeCost))
                     Error(result, "policy.values", policy.Id, "Cap must be 1–10000 bp; heal 0–10000 bp; ultimate cost 1–5; resource cost nonnegative with a resource key when used.");
                 var gate = policy.Definition.Gate;
                 if (gate == null || gate.MinimumTier < 0 || gate.MaximumTier > 5 || gate.MinimumTier > gate.MaximumTier ||

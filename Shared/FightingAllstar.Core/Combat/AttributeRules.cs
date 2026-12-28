@@ -11,7 +11,7 @@ namespace FightingAllstar.Core.Combat
 
     public static class AttributeRules
     {
-        public const int AdvantageFactorBp = 12000;   // +20% damage
+        public const int AdvantageFactorBp = 13000;   // +30% damage
         public const int DisadvantageFactorBp = 8000; // -20% damage
         public const int NeutralFactorBp = 10000;     // Baseline 1.0x
 

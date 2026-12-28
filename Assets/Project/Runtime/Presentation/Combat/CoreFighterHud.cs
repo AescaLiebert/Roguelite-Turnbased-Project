@@ -86,8 +86,10 @@ namespace FightingAllstar.Presentation.Combat
 
         private readonly PGSegment[] _pgSegments = new PGSegment[5];
         private int _currentGaugeBp;
+        private int _pgMaxOrbs = 5;
         private bool _pgInitialized;
         private Color _pgBaseColor = new Color(1f, 0.59f, 0f, 1f);
+        private readonly Color _pgSecondTierColor = new Color(1f, 0.35f, 0.12f, 1f);
         private readonly Color _pgFlashColor = Color.white;
         private readonly Dictionary<string, StatusViewEntry> _statusViews = new Dictionary<string, StatusViewEntry>();
         private readonly Dictionary<string, StatusViewEntry> _elementStatusViews = new Dictionary<string, StatusViewEntry>();
@@ -231,20 +233,24 @@ namespace FightingAllstar.Presentation.Combat
 
         public void SetPowerGauge(int powerGauge) => SetPowerGauge(powerGauge, -1);
 
-        public void SetPowerGauge(int truePowerGauge, int previewPowerGauge, int remainderBp = 0) =>
+        public void SetPowerGauge(int truePowerGauge, int previewPowerGauge, int remainderBp = 0, int maxOrbs = 5) =>
             SetPowerGaugePreview(truePowerGauge, remainderBp,
-                previewPowerGauge < 0 ? -1 : Mathf.Clamp(previewPowerGauge, 0, 5) * 10000 + remainderBp);
+                previewPowerGauge < 0 ? -1 : Mathf.Clamp(previewPowerGauge, 0, Mathf.Clamp(maxOrbs, 1, 10)) * 10000 + remainderBp,
+                maxOrbs);
 
-        public void SetPowerGaugePreview(int powerGauge, int remainderBp, int projectedBp)
+        public void SetPowerGaugePreview(int powerGauge, int remainderBp, int projectedBp, int maxOrbs = 5)
         {
-            var gaugeBp = Mathf.Clamp(Mathf.Clamp(powerGauge, 0, 5) * 10000 + Mathf.Clamp(remainderBp, 0, 9999), 0, 50000);
-            var previewBp = projectedBp < 0 ? gaugeBp : Mathf.Clamp(projectedBp, 0, 50000);
+            _pgMaxOrbs = Mathf.Clamp(maxOrbs, 1, 10);
+            var maxBp = _pgMaxOrbs * 10000;
+            var visibleSegments = Mathf.Min(_pgMaxOrbs, 5);
+            var gaugeBp = Mathf.Clamp(Mathf.Clamp(powerGauge, 0, _pgMaxOrbs) * 10000 + Mathf.Clamp(remainderBp, 0, 9999), 0, maxBp);
+            var previewBp = projectedBp < 0 ? gaugeBp : Mathf.Clamp(projectedBp, 0, maxBp);
             if (powerGaugeSlider != null)
             {
                 powerGaugeSlider.minValue = 0;
-                powerGaugeSlider.maxValue = 5;
+                powerGaugeSlider.maxValue = visibleSegments;
                 powerGaugeSlider.wholeNumbers = false;
-                powerGaugeSlider.SetValueWithoutNotify(gaugeBp / 10000f);
+                powerGaugeSlider.SetValueWithoutNotify(Mathf.Min(gaugeBp, visibleSegments * 10000) / 10000f);
             }
 
             EnsureSegments();
@@ -253,37 +259,46 @@ namespace FightingAllstar.Presentation.Combat
             {
                 var segment = _pgSegments[i];
                 if (segment == null) continue;
-                var actualFill = GaugeSegmentFill(gaugeBp, i);
-                var previewFill = GaugeSegmentFill(previewBp, i);
+                if (i >= visibleSegments)
+                {
+                    if (segment.Routine != null) { StopCoroutine(segment.Routine); segment.Routine = null; }
+                    segment.SolidFill = 0f;
+                    segment.Root.SetActive(false);
+                    segment.DraftImage.enabled = false;
+                    continue;
+                }
+                var isSecondTier = _pgMaxOrbs > 5 && gaugeBp > 50000 && GaugeSegmentFill(gaugeBp, i + 5) > 0f;
+                var tierColor = isSecondTier ? _pgSecondTierColor : _pgBaseColor;
+                var actualFill = isSecondTier ? GaugeSegmentFill(gaugeBp, i + 5) : GaugeSegmentFill(gaugeBp, i);
+                var previewSecondTier = _pgMaxOrbs > 5 && previewBp > 50000 && GaugeSegmentFill(previewBp, i + 5) > 0f;
+                var previewFill = previewSecondTier ? GaugeSegmentFill(previewBp, i + 5) : GaugeSegmentFill(previewBp, i);
                 var solidFill = Mathf.Min(actualFill, previewFill);
                 var draftEnd = Mathf.Max(actualFill, previewFill);
                 var previousFill = GaugeSegmentFill(_currentGaugeBp, i);
                 var playEnter = animate && previousFill < 1 && actualFill >= 1 && solidFill > 0;
                 var playExit = animate && previousFill > 0 && actualFill == 0;
-                if (!animate || playEnter || playExit || segment.SolidFill != solidFill)
+                if (!animate || playEnter || playExit || segment.SolidFill != solidFill || segment.FillImage.color != tierColor)
                 {
                     if (segment.Routine != null) StopCoroutine(segment.Routine);
                     segment.Routine = null;
                     segment.SolidFill = solidFill;
                     if (playExit)
                     {
-                        // The queued spend may already be shown as a flickering preview.
-                        // Animate the actual points leaving even when their solid fill was hidden.
-                        SetGaugeSegmentRange(segment.Rect, i, 0, previousFill);
-                        segment.FillImage.color = _pgBaseColor;
+                        SetGaugeSegmentRange(segment.Rect, i, 0, previousFill, visibleSegments);
+                        segment.FillImage.color = tierColor;
                         segment.Routine = StartCoroutine(AnimateExit(segment));
                     }
                     else
                     {
-                        SetGaugeSegmentRange(segment.Rect, i, 0, solidFill);
+                        SetGaugeSegmentRange(segment.Rect, i, 0, solidFill, visibleSegments);
                         segment.Rect.localScale = Vector3.one;
-                        segment.FillImage.color = _pgBaseColor;
+                        segment.FillImage.color = tierColor;
                         segment.Root.SetActive(solidFill > 0);
                         if (playEnter) segment.Routine = StartCoroutine(AnimateEnter(segment));
                     }
                 }
 
-                SetGaugeSegmentRange(segment.DraftImage.rectTransform, i, solidFill, draftEnd);
+                SetGaugeSegmentRange(segment.DraftImage.rectTransform, i, solidFill, draftEnd, visibleSegments);
                 segment.DraftImage.enabled = draftEnd > solidFill;
             }
             _currentGaugeBp = gaugeBp;
@@ -300,11 +315,12 @@ namespace FightingAllstar.Presentation.Combat
         private static float GaugeSegmentFill(int gaugeBp, int index) =>
             Mathf.Clamp01((gaugeBp - index * 10000) / 10000f);
 
-        private static void SetGaugeSegmentRange(RectTransform rect, int index, float start, float end)
+        private static void SetGaugeSegmentRange(RectTransform rect, int index, float start, float end, int segmentCount = 5)
         {
             // The HUD uses a sprite-free image. Size its rectangle to show the solid and flickering portions independently.
-            rect.anchorMin = new Vector2((index + start) / 5f, 0f);
-            rect.anchorMax = new Vector2((index + end) / 5f, 1f);
+            var count = Mathf.Max(1, segmentCount);
+            rect.anchorMin = new Vector2((index + start) / count, 0f);
+            rect.anchorMax = new Vector2((index + end) / count, 1f);
             rect.offsetMin = new Vector2(Mathf.Lerp(1.5f, -1.5f, start), .5f);
             rect.offsetMax = new Vector2(Mathf.Lerp(1.5f, -1.5f, end), -.5f);
         }
@@ -476,7 +492,10 @@ namespace FightingAllstar.Presentation.Combat
 
         public static List<StatusInstance> DisplayStatuses(FighterState fighter)
         {
-            return fighter.Statuses.Instances.ConvertAll(s => s.Clone());
+            return fighter.Statuses.Instances
+                .Where(s => s?.Recipe?.DurationClock != StatusDurationClock.ActionEnd)
+                .Select(s => s.Clone())
+                .ToList();
         }
 
         public void SetStatuses(IReadOnlyList<StatusInstance> statuses)

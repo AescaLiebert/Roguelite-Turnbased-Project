@@ -634,7 +634,7 @@ namespace FightingAllstar.Presentation.Combat
                             card.Kind == CardKind.Ultimate, effect.Sequence != null && effect.Sequence.Count > 0))
                         continue;
 
-                    if (card.Kind == CardKind.Ultimate && owner.PowerGauge < CardRules.UltimateGaugeCost && !team.TrainingDeck)
+                    if (card.Kind == CardKind.Ultimate && owner.PowerGauge < PowerGaugeRules.GetUltimateCost(owner) && !team.TrainingDeck)
                         continue;
 
                     candidates.Add(card);

@@ -1431,7 +1431,7 @@ namespace FightingAllstar.Presentation.Combat
                 : CardRules.TryGetUltimate(owner.Definition, card.UltimateTier, out effect);
             var disabled = hasEffect && StatusSystem.IsCardUseBlocked(owner, CardRules.GetEffectCategory(card), card.Rank,
                 card.Kind == CardKind.Ultimate, effect.Sequence != null && effect.Sequence.Count > 0);
-            return card.Kind == CardKind.Ultimate && owner.PowerGauge < CardRules.UltimateGaugeCost && !disabled &&
+            return card.Kind == CardKind.Ultimate && owner.PowerGauge < PowerGaugeRules.GetUltimateCost(owner) && !disabled &&
                 !(_trainingMode && owner.Side == TeamSide.Player);
         }
 

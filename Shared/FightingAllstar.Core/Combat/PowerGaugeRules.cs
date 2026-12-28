@@ -4,16 +4,22 @@ namespace FightingAllstar.Core.Combat
 {
     public static class PowerGaugeRules
     {
+        public const int MaxUltimateGaugeCost = 10;
+
         public static int GetUltimateCost(FighterState fighter)
         {
             var cost = CardRules.UltimateGaugeCost;
             var policies = fighter?.Definition?.Passive?.Policies;
             if (policies == null || policies.Count == 0) return cost;
+            var hasPolicy = false;
             foreach (var policy in policies)
             {
                 if (policy == null || policy.Kind != Content.CombatPolicyKind.UltimateGaugeCost) continue;
-                if (policy.UltimateGaugeCost >= 1 && policy.UltimateGaugeCost <= CardRules.UltimateGaugeCost)
-                    cost = Math.Min(cost, policy.UltimateGaugeCost);
+                if (policy.UltimateGaugeCost >= 1 && policy.UltimateGaugeCost <= MaxUltimateGaugeCost)
+                {
+                    cost = hasPolicy ? Math.Min(cost, policy.UltimateGaugeCost) : policy.UltimateGaugeCost;
+                    hasPolicy = true;
+                }
             }
             return cost;
         }

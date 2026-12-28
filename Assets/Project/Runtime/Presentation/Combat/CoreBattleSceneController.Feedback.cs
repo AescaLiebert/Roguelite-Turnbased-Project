@@ -15,7 +15,8 @@ namespace FightingAllstar.Presentation.Combat
         private void ShowPowerGauge(CoreFighterHud hud, FighterState fighter)
         {
             const int pointsPerOrb = 10000;
-            var cap = CardRules.UltimateGaugeCost * pointsPerOrb;
+            var maxOrbs = PowerGaugeRules.GetUltimateCost(fighter);
+            var cap = maxOrbs * pointsPerOrb;
             var forecast = Mathf.Clamp(fighter.PowerGauge * pointsPerOrb + fighter.PowerGaugeRemainderBp, 0, cap);
             void Project(CardState card)
             {
@@ -39,7 +40,7 @@ namespace FightingAllstar.Presentation.Combat
                         if (_executionEvents[i].Kind == BattleEventKind.CardPlayed) Project(_executionEvents[i].Card);
                 }
             }
-            hud.SetPowerGaugePreview(fighter.PowerGauge, fighter.PowerGaugeRemainderBp, forecast);
+            hud.SetPowerGaugePreview(fighter.PowerGauge, fighter.PowerGaugeRemainderBp, forecast, maxOrbs);
         }
 
         private void RefreshGaugePreviews()

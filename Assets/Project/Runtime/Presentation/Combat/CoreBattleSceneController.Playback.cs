@@ -520,6 +520,13 @@ namespace FightingAllstar.Presentation.Combat
         }
 
 
+        private static bool IsActionOnlyStatus(BattleEvent item)
+        {
+            if (item == null || string.IsNullOrEmpty(item.StatusRecipeId) || item.StatusesAfter == null) return false;
+            var status = item.StatusesAfter.Find(s => s.RecipeId == item.StatusRecipeId);
+            return status?.Recipe?.DurationClock == StatusDurationClock.ActionEnd;
+        }
+
         private static bool IsExpiredStatusMessage(string message) =>
             !string.IsNullOrEmpty(message) && message.IndexOf("expired", System.StringComparison.OrdinalIgnoreCase) >= 0;
 
@@ -626,6 +633,7 @@ namespace FightingAllstar.Presentation.Combat
                         }
                         break;
                     case BattleEventKind.StatusApplied:
+                        if (IsActionOnlyStatus(item)) break;
                         visible = true;
                         PlayStatusAnimation(item);
                         if (item.StatusOutcome == StatusApplyOutcome.Refreshed)
@@ -975,6 +983,7 @@ namespace FightingAllstar.Presentation.Combat
                     BattlePlaybackState.Apply(_displayState, item);
                     UpdateDisplayedHud(item.TargetId, item);
                     RefreshCardAvailability(item.TargetId);
+                    if (IsActionOnlyStatus(item)) yield break;
                     PlayStatusAnimation(item);
                     var statusName = FeedbackName(item);
                     if (item.ShieldChanged && item.ShieldAfter > 0) _stage.ShieldActivated(item.TargetId, item.StatusRecipeId);
@@ -1109,6 +1118,8 @@ namespace FightingAllstar.Presentation.Combat
                     {
                         _generatedCastNormalExecutionDepth++;
                         _pendingActionMotion = item;
+                        if (item.Message == "CHASE")
+                            FloatText(item.SourceId, "CHASE", "passive");
                         DisplayCardExecution(item.Card, counterUser);
                         SetPhase(BattlePresentationPhase.CardExecution);
                         UpdateDisplayedHud(item.SourceId);

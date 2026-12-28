@@ -83,53 +83,50 @@ internal static partial class BattlePlaybackChecks
         var auraState = BattleEngine.Create("aura-reduction", new[] { auraOwner }, null, new[] { Fighter("aura-enemy") }, null, 73);
         Check(StatusSystem.BuildDamagePolicy(auraState.Opponent.Fighters[0], auraState.Player.Fighters[0], DamageFamily.Normal).IncomingDecreaseBp == 3000,
             "Continuous normal reduction reaches the same formula stage as status modifiers.");
-        // ATK-anchored defense mitigation: ATK / (ATK + DEF) prevents 0-damage clamping on low ATK
-        // while keeping DEF equally effective against high Card%/Crit/DamageDealt bursts.
+        // 7DSGC-style subtractive DEF: low-ATK hits below DEF naturally endure (0 damage),
+        // while high Card%/Crit/Outgoing multipliers naturally break through DEF and net Pierce
+        // adds outside DEF subtraction.
         var lowAtk = new StatBlock { Attack = 300 };
         var highDef = new StatBlock { Defense = 370 };
         var lowAtkHit = DamageResolver.Resolve(new DamagePacket { BaseAmount = 300, CoefficientBp = 10000, Policy = new DamagePolicy() },
             lowAtk, highDef, 10000, 0, -1, -1);
-        Check(!lowAtkHit.WasEndured && lowAtkHit.FormulaDamage == 134,
-            "Low-ATK hit uses ATK/(ATK+DEF) without clamping to zero: expected 134, got " + lowAtkHit.FormulaDamage);
-        var burstAttacker = new StatBlock { Attack = 9000, CritChanceBp = 10000, CritDamageBp = 15000 };
-        var burstPacket = new DamagePacket
-        {
-            BaseAmount = 9000,
-            CoefficientBp = 22000,
-            Policy = new DamagePolicy { AttributeFactorBp = 12000, OutgoingIncreaseBp = 11000, IncomingDecreaseBp = 5000 }
-        };
-        var dr50 = DamageResolver.Resolve(burstPacket, burstAttacker, new StatBlock { Defense = 8000 }, 200000, 0, 0, -1);
-        var def100Dr30Packet = new DamagePacket
-        {
-            BaseAmount = 9000,
-            CoefficientBp = 22000,
-            Policy = new DamagePolicy { AttributeFactorBp = 12000, OutgoingIncreaseBp = 11000, IncomingDecreaseBp = 3000 }
-        };
-        var def100Dr30 = DamageResolver.Resolve(def100Dr30Packet, burstAttacker, new StatBlock { Defense = 16000 }, 200000, 0, 0, -1);
-        Check(def100Dr30.FormulaDamage < dr50.FormulaDamage,
-            $"Doubled DEF + 30% DR ({def100Dr30.FormulaDamage}) must beat 50% DR alone ({dr50.FormulaDamage}) even on high-multiplier bursts.");
+        Check(lowAtkHit.WasEndured && lowAtkHit.FormulaDamage == 0,
+            "Low-ATK hit below DEF must naturally endure (0 damage): got " + lowAtkHit.FormulaDamage);
+        var pierceAttacker = new StatBlock { Attack = 6000, PierceBp = 4500 };
+        var tankDefender = new StatBlock { Defense = 6400, ResistanceBp = 2000 };
+        var advantage240 = DamageResolver.Resolve(
+            new DamagePacket { BaseAmount = 6000, CoefficientBp = 24000, Policy = new DamagePolicy { AttributeFactorBp = AttributeRules.AdvantageFactorBp } },
+            pierceAttacker, tankDefender, 200000, 0, -1, -1);
+        // Skill: max(0, 6000 * 2.4 * 1.3 - 6400) = 12320; Pierce: 6000 * (45% - 20%) = 1500; Total = 13820
+        Check(advantage240.FormulaDamage == 13820,
+            $"240% advantage hit with subtractive DEF + separate Pierce must equal 13820, got {advantage240.FormulaDamage}.");
+        var pierceOnlyHit = DamageResolver.Resolve(
+            new DamagePacket { BaseAmount = 300, CoefficientBp = 10000, Policy = new DamagePolicy() },
+            new StatBlock { Attack = 300, PierceBp = 4000 }, new StatBlock { Defense = 600, ResistanceBp = 1000 }, 10000, 0, -1, -1);
+        Check(!pierceOnlyHit.WasEndured && pierceOnlyHit.FormulaDamage == 90,
+            $"Net Pierce must bypass DEF even when skill offense endures (expected 90, got {pierceOnlyHit.FormulaDamage}).");
         // Excess Resistance (above Pierce) reduces damage via 10000 / (10000 + excessResBp), even when DEF = 0 (Charge).
         var sucroseAttacker = new StatBlock { Attack = 5000, PierceBp = 3700 };
-        var chargePolicyAdvantage = new DamagePolicy { AttributeFactorBp = 12000 };
-        var chargePolicyNeutral = new DamagePolicy { AttributeFactorBp = 10000 };
+        var chargePolicyAdvantage = new DamagePolicy { AttributeFactorBp = AttributeRules.AdvantageFactorBp };
+        var chargePolicyNeutral = new DamagePolicy { AttributeFactorBp = AttributeRules.NeutralFactorBp };
         var hinakoChargeHit = DamageResolver.Resolve(new DamagePacket { BaseAmount = 5000, CoefficientBp = 37500, Policy = chargePolicyAdvantage },
             sucroseAttacker, new StatBlock { Defense = 0, ResistanceBp = 14000 }, 200000, 0, -1, -1);
         var shermieChargeHit = DamageResolver.Resolve(new DamagePacket { BaseAmount = 5000, CoefficientBp = 37500, Policy = chargePolicyNeutral },
             sucroseAttacker, new StatBlock { Defense = 0, ResistanceBp = 2000 }, 200000, 0, -1, -1);
         Check(hinakoChargeHit.FormulaDamage < shermieChargeHit.FormulaDamage,
             $"High Resistance (140%) must mitigate Charge damage below a Neutral low-Resistance target ({hinakoChargeHit.FormulaDamage} vs {shermieChargeHit.FormulaDamage}).");
-        var bypassResPolicy = new DamagePolicy { AttributeFactorBp = 12000, BypassResistance = true };
+        var bypassResPolicy = new DamagePolicy { AttributeFactorBp = AttributeRules.AdvantageFactorBp, BypassResistance = true };
         var shatterChargeHit = DamageResolver.Resolve(new DamagePacket { BaseAmount = 5000, CoefficientBp = 37500, Policy = bypassResPolicy },
             sucroseAttacker, new StatBlock { Defense = 0, ResistanceBp = 14000 }, 200000, 0, -1, -1);
         Check(shatterChargeHit.FormulaDamage > hinakoChargeHit.FormulaDamage,
             $"BypassResistance/Shatter must bypass excess Resistance mitigation ({shatterChargeHit.FormulaDamage} vs {hinakoChargeHit.FormulaDamage}).");
         // Damage variance (0.90x - 1.10x) scales deterministically via VarianceBp.
         var varBase = DamageResolver.Resolve(new DamagePacket { BaseAmount = 1000, CoefficientBp = 10000, VarianceBp = 10000, Policy = new DamagePolicy() },
-            new StatBlock { Attack = 1000 }, new StatBlock { Defense = 1000 }, 10000, 0, -1, -1).FormulaDamage;
+            new StatBlock { Attack = 1000 }, new StatBlock { Defense = 500 }, 10000, 0, -1, -1).FormulaDamage;
         var varMin = DamageResolver.Resolve(new DamagePacket { BaseAmount = 1000, CoefficientBp = 10000, VarianceBp = BattleEngine.DamageVarianceMinBp, Policy = new DamagePolicy() },
-            new StatBlock { Attack = 1000 }, new StatBlock { Defense = 1000 }, 10000, 0, -1, -1).FormulaDamage;
+            new StatBlock { Attack = 1000 }, new StatBlock { Defense = 500 }, 10000, 0, -1, -1).FormulaDamage;
         var varMax = DamageResolver.Resolve(new DamagePacket { BaseAmount = 1000, CoefficientBp = 10000, VarianceBp = BattleEngine.DamageVarianceMaxBp, Policy = new DamagePolicy() },
-            new StatBlock { Attack = 1000 }, new StatBlock { Defense = 1000 }, 10000, 0, -1, -1).FormulaDamage;
+            new StatBlock { Attack = 1000 }, new StatBlock { Defense = 500 }, 10000, 0, -1, -1).FormulaDamage;
         Check(varBase == 500 && varMin == 450 && varMax == 550,
             $"Damage variance endpoints must match 0.90x-1.10x (got min={varMin}, base={varBase}, max={varMax}).");
         // Shared stance reduces damage for both allies and the owner, redirecting ownerShareBp only from non-owner hits.

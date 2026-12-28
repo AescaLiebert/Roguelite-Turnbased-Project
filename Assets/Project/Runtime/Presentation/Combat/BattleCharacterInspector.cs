@@ -203,9 +203,10 @@ namespace FightingAllstar.Presentation.Combat
         }
         private void BuildEffects(RectTransform content)
         {
-            Heading(content,"BUFFS & DEBUFFS  ·  "+selected.Statuses.Instances.Count);
-            if(selected.Statuses.Instances.Count==0) Empty(content,"No active buffs or debuffs");
-            foreach(var status in selected.Statuses.Instances)
+            var visibleStatuses=selected.Statuses.Instances.Where(s=>s?.Recipe?.DurationClock!=StatusDurationClock.ActionEnd).ToList();
+            Heading(content,"BUFFS & DEBUFFS  ·  "+visibleStatuses.Count);
+            if(visibleStatuses.Count==0) Empty(content,"No active buffs or debuffs");
+            foreach(var status in visibleStatuses)
             {
                 var polarity=status.Recipe?.Polarity??StatusPolarity.Neutral;
                 var visual=StatusVisualData.Get(status.RecipeId,polarity);

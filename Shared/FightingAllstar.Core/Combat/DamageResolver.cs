@@ -76,15 +76,13 @@ namespace FightingAllstar.Core.Combat
                 var netPierceBp = Math.Max(0L, pierceBp - resistanceBp);
                 var piercePowerNumerator = new BigInteger(baseAmount) * netPierceBp * 1_000_000_000_000L;
 
-                // Total Offense = Skill Damage + Pierce Damage
-                var totalOffenseNumerator = skillPowerNumerator + piercePowerNumerator;
-
                 // Attacker bonus damage (e.g. Joe95 aura passive, damage dealt buffs) calculates first on attacker's attack
                 var trueBonus = explicitTrue ? Math.Max(0, profile.TrueDamageBonusBp) : legacyTrue ? 3000 : 0;
                 var conditionalOutgoing = critical ? 0 : Math.Max(0, policy.NonCriticalOutgoingIncreaseBp);
                 var outgoingBp = Math.Max(0L, 10000L + policy.OutgoingIncreaseBp - policy.OutgoingDecreaseBp +
                     conditionalOutgoing + trueBonus);
-                var finalOffenseNumerator = totalOffenseNumerator * outgoingBp;
+                var skillOffenseNumerator = skillPowerNumerator * outgoingBp;
+                var pierceOffenseNumerator = piercePowerNumerator * outgoingBp;
 
                 // Barrier base-damage reduction (e.g. Sophitia's Barrier): strips the un-bonused base
                 // skill damage (ATK * Card% * Attribute) by BaseDamageReductionBp, preserving crit,
@@ -97,37 +95,18 @@ namespace FightingAllstar.Core.Combat
                         * attributeBp
                         * 1_000_000_000_000L;
                     var baseReduction = baseSkillAtScale20 * reductionBp / 10000L;
-                    finalOffenseNumerator = BigInteger.Max(BigInteger.Zero, finalOffenseNumerator - baseReduction);
+                    skillOffenseNumerator = BigInteger.Max(BigInteger.Zero, skillOffenseNumerator - baseReduction);
                 }
 
-                // In-contact with target defense: ATK-anchored ratio mitigation ATK / (ATK + DEF)
-                // so low-ATK hits never clamp to zero, while high Card%/Crit/Outgoing multipliers
-                // do not erode the defender's DEF mitigation curve.
+                // In-contact with target defense: 7DSGC-style flat DEF subtraction on skill offense
+                // so high Card%/Crit/Outgoing multipliers naturally break through DEF and low-ATK hits
+                // can naturally endure (0 damage). Net Pierce is added outside DEF subtraction so
+                // Pierce remains a true anti-DEF stat countered by Resistance.
                 var scale20 = new BigInteger(10_000_000_000_000_000L) * 10000;
-                if (finalOffenseNumerator <= 0)
-                {
-                    numerator = BigInteger.Zero;
-                    denominator = BigInteger.One;
-                }
-                else if (defense <= 0)
-                {
-                    numerator = finalOffenseNumerator;
-                    denominator = scale20;
-                }
-                else
-                {
-                    var defenseAnchor = attacker.Attack > 0 ? (long)attacker.Attack : baseAmount;
-                    if (defenseAnchor <= 0)
-                    {
-                        numerator = BigInteger.Zero;
-                        denominator = BigInteger.One;
-                    }
-                    else
-                    {
-                        numerator = finalOffenseNumerator * defenseAnchor;
-                        denominator = scale20 * (defenseAnchor + defense);
-                    }
-                }
+                var defenseNumerator = new BigInteger(defense) * scale20;
+                var postDefenseSkill = BigInteger.Max(BigInteger.Zero, skillOffenseNumerator - defenseNumerator);
+                numerator = postDefenseSkill + pierceOffenseNumerator;
+                denominator = scale20;
                 // Excess Resistance (above attacker Pierce) mitigates damage via 10000 / (10000 + excessResBp),
                 // so high Resistance remains meaningful even against Charge (DEF=0) and is countered by Shatter (RES=0).
                 var excessResistanceBp = Math.Max(0L, resistanceBp - pierceBp);

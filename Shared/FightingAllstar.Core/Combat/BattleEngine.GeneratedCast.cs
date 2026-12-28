@@ -137,9 +137,7 @@ namespace FightingAllstar.Core.Combat
                 PrepareSupportAction(state, caster, syntheticCard, effect, targets, resolution, activeRng);
                 resolution.AttackTargets.UnionWith(targets.ConvertAll(item => item.Id));
 
-                var castLabel = mode == CastAbilityMode.OwnSkill
-                    ? "COUNTER"
-                    : mode == CastAbilityMode.TargetAllyRandomAbility ? "CHASE" : "GENERATED CAST";
+                var castLabel = mode == CastAbilityMode.OwnUltimate ? "GENERATED CAST" : "CHASE";
                 AddEvent(state, BattleEventKind.CounterStarted, caster.Id, targets[0].Id, syntheticCard.Id, 0, castLabel);
                 var started = state.Events[state.Events.Count - 1];
                 started.Card = syntheticCard.Clone();

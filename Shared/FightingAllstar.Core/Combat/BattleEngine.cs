@@ -65,6 +65,7 @@ namespace FightingAllstar.Core.Combat
             public readonly Dictionary<string, bool> StatEvadeByTarget = new Dictionary<string, bool>(StringComparer.Ordinal);
             public int TotalRemovedStatusCount;
             public readonly Dictionary<string, int> RemovedStatusCountByTarget = new Dictionary<string, int>(StringComparer.Ordinal);
+            public readonly List<Action> FirstHitEffects = new List<Action>();
             public readonly List<Action> DeferredHitEffects = new List<Action>();
             public readonly Dictionary<string, long> HealthDamageBySource = new Dictionary<string, long>(StringComparer.Ordinal);
             public readonly Dictionary<(string ReflectorId, string AttackerId), long> ReflectNumerators =
@@ -908,6 +909,11 @@ namespace FightingAllstar.Core.Combat
                         target == targets[0], resolution, hitIndex, hitCount) && !pendingDefeats.Contains(target))
                         pendingDefeats.Add(target);
                 }
+                if (hitIndex == 1 && resolution != null && resolution.FirstHitEffects.Count > 0)
+                {
+                    foreach (var apply in resolution.FirstHitEffects) apply();
+                    resolution.FirstHitEffects.Clear();
+                }
                 CommitElementalHitBatch(state, owner, card, resolution, rng, pendingDefeats);
                 if (effect.Spread?.Timing == SpreadTiming.Normal)
                     ResolveSpread(state, resolution, resolution.HitContacts.Values);
@@ -1393,7 +1399,13 @@ namespace FightingAllstar.Core.Combat
                         CompleteTrace();
                     }
                     // Contact effects authored before damage wait for a successful damage hit.
-                    if (requiresHit && !resolution.HitsResolved) resolution.DeferredHitEffects.Add(ApplyStep);
+                    if (requiresHit && !resolution.HitsResolved)
+                    {
+                        if (timing == CardEffectTiming.Damaging && resolvedEffect.Kind == EffectKind.RemoveStance)
+                            resolution.FirstHitEffects.Add(ApplyStep);
+                        else
+                            resolution.DeferredHitEffects.Add(ApplyStep);
+                    }
                     else ApplyStep();
                 }
             }
