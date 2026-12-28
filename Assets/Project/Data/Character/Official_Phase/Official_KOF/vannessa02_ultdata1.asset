@@ -17,7 +17,7 @@ MonoBehaviour:
   statusVisuals: []
   levels:
   - Wording:
-      rid: 1000
+      rid: 1006
     level: 0
     description: "\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 550% \u0E17\u0E30\u0E25\u0E27\u0E07"
     skillType: 0
@@ -554,7 +554,7 @@ MonoBehaviour:
       Batches: []
       Sequence: []
   - Wording:
-      rid: 1001
+      rid: 1007
     level: 1
     description: "\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 605% \u0E17\u0E30\u0E25\u0E27\u0E07"
     skillType: 0
@@ -1091,7 +1091,7 @@ MonoBehaviour:
       Batches: []
       Sequence: []
   - Wording:
-      rid: 1002
+      rid: 1008
     level: 2
     description: "\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 660% \u0E17\u0E30\u0E25\u0E27\u0E07"
     skillType: 0
@@ -1628,7 +1628,7 @@ MonoBehaviour:
       Batches: []
       Sequence: []
   - Wording:
-      rid: 1003
+      rid: 1009
     level: 3
     description: "\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 715% \u0E17\u0E30\u0E25\u0E27\u0E07"
     skillType: 0
@@ -2165,7 +2165,7 @@ MonoBehaviour:
       Batches: []
       Sequence: []
   - Wording:
-      rid: 1004
+      rid: 1010
     level: 4
     description: "\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 770% \u0E17\u0E30\u0E25\u0E27\u0E07"
     skillType: 0
@@ -2702,7 +2702,7 @@ MonoBehaviour:
       Batches: []
       Sequence: []
   - Wording:
-      rid: 1005
+      rid: 1011
     level: 5
     description: "\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 825% \u0E17\u0E30\u0E25\u0E27\u0E07"
     skillType: 0
@@ -3253,7 +3253,7 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 1000
+    - rid: 1006
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
         Text: Inflict <color=#38BDF8><b>Spike</b></color> damage equal to <color=#FBBF24><b>550%</b></color> of Attack on one enemy.
@@ -3261,7 +3261,7 @@ MonoBehaviour:
         AutomaticKeywords: 1
         KeywordNotes: 
         Highlights: []
-    - rid: 1001
+    - rid: 1007
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
         Text: Inflict <color=#38BDF8><b>Spike</b></color> damage equal to <color=#FBBF24><b>605%</b></color> of Attack on one enemy.
@@ -3269,7 +3269,7 @@ MonoBehaviour:
         AutomaticKeywords: 1
         KeywordNotes: 
         Highlights: []
-    - rid: 1002
+    - rid: 1008
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
         Text: Inflict <color=#38BDF8><b>Spike</b></color> damage equal to <color=#FBBF24><b>660%</b></color> of Attack on one enemy.
@@ -3277,7 +3277,7 @@ MonoBehaviour:
         AutomaticKeywords: 1
         KeywordNotes: 
         Highlights: []
-    - rid: 1003
+    - rid: 1009
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
         Text: Inflict <color=#38BDF8><b>Spike</b></color> damage equal to <color=#FBBF24><b>715%</b></color> of Attack on one enemy.
@@ -3285,7 +3285,7 @@ MonoBehaviour:
         AutomaticKeywords: 1
         KeywordNotes: 
         Highlights: []
-    - rid: 1004
+    - rid: 1010
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
         Text: Inflict <color=#38BDF8><b>Spike</b></color> damage equal to <color=#FBBF24><b>770%</b></color> of Attack on one enemy.
@@ -3293,7 +3293,7 @@ MonoBehaviour:
         AutomaticKeywords: 1
         KeywordNotes: 
         Highlights: []
-    - rid: 1005
+    - rid: 1011
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
         Text: Inflict <color=#38BDF8><b>Spike</b></color> damage equal to <color=#FBBF24><b>825%</b></color> of Attack on one enemy.

@@ -17,7 +17,7 @@ MonoBehaviour:
   statusVisuals: []
   ranks:
   - Wording:
-      rid: 1000
+      rid: 1003
     description: "\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 180% \u0E40\u0E08\u0E32\u0E30\u0E40\u0E01\u0E23\u0E32\u0E30"
     skillType: 0
     runtimeEffect:
@@ -553,7 +553,7 @@ MonoBehaviour:
       Batches: []
       Sequence: []
   - Wording:
-      rid: 1001
+      rid: 1004
     description: "\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 270% \u0E40\u0E08\u0E32\u0E30\u0E40\u0E01\u0E23\u0E32\u0E30"
     skillType: 0
     runtimeEffect:
@@ -1089,7 +1089,7 @@ MonoBehaviour:
       Batches: []
       Sequence: []
   - Wording:
-      rid: 1002
+      rid: 1005
     description: "\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 450% \u0E40\u0E08\u0E32\u0E30\u0E40\u0E01\u0E23\u0E32\u0E30"
     skillType: 0
     runtimeEffect:
@@ -1629,7 +1629,7 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 1000
+    - rid: 1003
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
         Text: Inflict <color=#38BDF8><b>Pierce</b></color> damage equal to <color=#FBBF24><b>150%</b></color> of Attack on one enemy.
@@ -1637,7 +1637,7 @@ MonoBehaviour:
         AutomaticKeywords: 1
         KeywordNotes: 
         Highlights: []
-    - rid: 1001
+    - rid: 1004
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
         Text: Inflict <color=#38BDF8><b>Pierce</b></color> damage equal to <color=#FBBF24><b>270%</b></color> of Attack on one enemy.
@@ -1645,7 +1645,7 @@ MonoBehaviour:
         AutomaticKeywords: 1
         KeywordNotes: 
         Highlights: []
-    - rid: 1002
+    - rid: 1005
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
         Text: Inflict <color=#38BDF8><b>Pierce</b></color> damage equal to <color=#FBBF24><b>450%</b></color> of Attack on one enemy.

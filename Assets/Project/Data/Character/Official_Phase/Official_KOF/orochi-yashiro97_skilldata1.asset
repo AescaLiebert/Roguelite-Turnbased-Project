@@ -553,7 +553,7 @@ MonoBehaviour:
       Batches: []
       Sequence: []
   - Wording:
-      rid: 1000
+      rid: 1002
     description: "250% \u0E16\u0E2D\u0E14\u0E15\u0E31\u0E49\u0E07\u0E17\u0E48\u0E32\u0E2A\u0E15\u0E31\u0E49\u0E19\u0E28\u0E31\u0E15\u0E23\u0E39 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19"
     skillType: 5
     runtimeEffect:
@@ -1089,7 +1089,7 @@ MonoBehaviour:
       Batches: []
       Sequence: []
   - Wording:
-      rid: 1001
+      rid: 1003
     description: "250% \u0E16\u0E2D\u0E14\u0E15\u0E31\u0E49\u0E07\u0E17\u0E48\u0E32\u0E2A\u0E15\u0E31\u0E49\u0E19\u0E28\u0E31\u0E15\u0E23\u0E39 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19"
     skillType: 5
     runtimeEffect:
@@ -1631,7 +1631,7 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 1000
+    - rid: 1002
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
         Text: <color=#60A5FA><b>Cancel Stances</b></color>  on enemy, Inflict damage equal to <color=#fbbf24><b>150%</b></color> of the hero's Attack, <color=#38bdf8><b>Stun</b></color> for <color=#fbbf24><b>1 turn</b></color>
@@ -1639,7 +1639,7 @@ MonoBehaviour:
         AutomaticKeywords: 1
         KeywordNotes: 
         Highlights: []
-    - rid: 1001
+    - rid: 1003
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
         Text: <color=#60A5FA><b>Cancel Stances</b></color>  on enemy, Inflict damage equal to <color=#fbbf24><b>150%</b></color> of the hero's Attack, <color=#38bdf8><b>Stun</b></color> for <color=#fbbf24><b>2 turns</b></color>
