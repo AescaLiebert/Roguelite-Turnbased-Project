@@ -571,6 +571,8 @@ namespace FightingAllstar.Core.Content
         public string RemoveRecipeId;
         public string RemoveTag;
         public bool RemoveAll = true;
+        [Newtonsoft.Json.JsonProperty(DefaultValueHandling = Newtonsoft.Json.DefaultValueHandling.Ignore)]
+        public int RemoveMaxCount;
         public int Magnitude;
         public bool DrainGaugePerCardRemoved;
         public int ProcChanceBp = 10000;

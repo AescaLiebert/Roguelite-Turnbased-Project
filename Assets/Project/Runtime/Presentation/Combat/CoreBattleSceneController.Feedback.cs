@@ -235,12 +235,16 @@ namespace FightingAllstar.Presentation.Combat
         {
             var id = item.StatusRecipeId ?? item.Message;
             var status = item.StatusesAfter?.Find(s => s.RecipeId == id);
+            var recipeName = status?.Recipe?.NameKey;
+            if (!string.IsNullOrWhiteSpace(recipeName) && !recipeName.StartsWith("status.", System.StringComparison.OrdinalIgnoreCase))
+                return CombatTextCatalog.Normalize(recipeName);
             var polarity = status?.Recipe?.Polarity ?? StatusPolarity.Debuff;
             var visual = StatusVisualData.Get(id, polarity);
-            if (visual != null) return visual.DisplayName;
+            if (visual != null && !string.IsNullOrWhiteSpace(visual.DisplayName) && !visual.DisplayName.StartsWith("status.", System.StringComparison.OrdinalIgnoreCase))
+                return CombatTextCatalog.Normalize(visual.DisplayName);
             if (status?.Recipe != null && (status.Recipe.Behavior & StatusBehavior.Stance) != 0)
-                return string.IsNullOrWhiteSpace(status.Recipe.NameKey) ? "Stance" : status.Recipe.NameKey;
-            return StatusVisualData.GetDisplayName(id, polarity);
+                return "Stance";
+            return string.Empty;
         }
 
         private static string FeedbackName(string value)

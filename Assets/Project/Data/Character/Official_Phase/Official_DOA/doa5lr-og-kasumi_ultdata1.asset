@@ -17,7 +17,7 @@ MonoBehaviour:
   statusVisuals: []
   levels:
   - Wording:
-      rid: 1006
+      rid: 1000
     level: 0
     description: "\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E04\u0E27\u0E32\u0E21\u0E2A\u0E32\u0E21\u0E32\u0E23\u0E16\u0E1E\u0E25\u0E31\u0E07\u0E42\u0E08\u0E21\u0E15\u0E35 30% 3 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19 \u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 350%"
     skillType: 0
@@ -554,7 +554,7 @@ MonoBehaviour:
       Batches: []
       Sequence: []
   - Wording:
-      rid: 1007
+      rid: 1001
     level: 1
     description: "\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E04\u0E27\u0E32\u0E21\u0E2A\u0E32\u0E21\u0E32\u0E23\u0E16\u0E1E\u0E25\u0E31\u0E07\u0E42\u0E08\u0E21\u0E15\u0E35 30% 3 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19 \u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 390%"
     skillType: 0
@@ -1091,7 +1091,7 @@ MonoBehaviour:
       Batches: []
       Sequence: []
   - Wording:
-      rid: 1008
+      rid: 1002
     level: 2
     description: "\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E04\u0E27\u0E32\u0E21\u0E2A\u0E32\u0E21\u0E32\u0E23\u0E16\u0E1E\u0E25\u0E31\u0E07\u0E42\u0E08\u0E21\u0E15\u0E35 30% 3 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19 \u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 430%"
     skillType: 0
@@ -1628,7 +1628,7 @@ MonoBehaviour:
       Batches: []
       Sequence: []
   - Wording:
-      rid: 1009
+      rid: 1003
     level: 3
     description: "\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E04\u0E27\u0E32\u0E21\u0E2A\u0E32\u0E21\u0E32\u0E23\u0E16\u0E1E\u0E25\u0E31\u0E07\u0E42\u0E08\u0E21\u0E15\u0E35 30% 3 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19 \u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 470%"
     skillType: 0
@@ -2165,7 +2165,7 @@ MonoBehaviour:
       Batches: []
       Sequence: []
   - Wording:
-      rid: 1010
+      rid: 1004
     level: 4
     description: "\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E04\u0E27\u0E32\u0E21\u0E2A\u0E32\u0E21\u0E32\u0E23\u0E16\u0E1E\u0E25\u0E31\u0E07\u0E42\u0E08\u0E21\u0E15\u0E35 30% 3 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19 \u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 510%"
     skillType: 0
@@ -2702,7 +2702,7 @@ MonoBehaviour:
       Batches: []
       Sequence: []
   - Wording:
-      rid: 1011
+      rid: 1005
     level: 5
     description: "\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E04\u0E27\u0E32\u0E21\u0E2A\u0E32\u0E21\u0E32\u0E23\u0E16\u0E1E\u0E25\u0E31\u0E07\u0E42\u0E08\u0E21\u0E15\u0E35 30% 3 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19 \u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 550%"
     skillType: 0
@@ -3253,7 +3253,7 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 1006
+    - rid: 1000
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
         Text: Increase own Attack-related stats by <color=#FBBF24><b>30%</b></color> for <color=#FBBF24><b>3 turns</b></color> and inflict damage equal to <color=#FBBF24><b>350%</b></color> of Attack on one enemy.
@@ -3261,7 +3261,7 @@ MonoBehaviour:
         AutomaticKeywords: 1
         KeywordNotes: 
         Highlights: []
-    - rid: 1007
+    - rid: 1001
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
         Text: Increase own Attack-related stats by <color=#FBBF24><b>30%</b></color> for <color=#FBBF24><b>3 turns</b></color> and inflict damage equal to <color=#FBBF24><b>390%</b></color> of Attack on one enemy.
@@ -3269,7 +3269,7 @@ MonoBehaviour:
         AutomaticKeywords: 1
         KeywordNotes: 
         Highlights: []
-    - rid: 1008
+    - rid: 1002
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
         Text: Increase own Attack-related stats by <color=#FBBF24><b>30%</b></color> for <color=#FBBF24><b>3 turns</b></color> and inflict damage equal to <color=#FBBF24><b>430%</b></color> of Attack on one enemy.
@@ -3277,7 +3277,7 @@ MonoBehaviour:
         AutomaticKeywords: 1
         KeywordNotes: 
         Highlights: []
-    - rid: 1009
+    - rid: 1003
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
         Text: Increase own Attack-related stats by <color=#FBBF24><b>30%</b></color> for <color=#FBBF24><b>3 turns</b></color> and inflict damage equal to <color=#FBBF24><b>470%</b></color> of Attack on one enemy.
@@ -3285,7 +3285,7 @@ MonoBehaviour:
         AutomaticKeywords: 1
         KeywordNotes: 
         Highlights: []
-    - rid: 1010
+    - rid: 1004
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
         Text: Increase own Attack-related stats by <color=#FBBF24><b>30%</b></color> for <color=#FBBF24><b>3 turns</b></color> and inflict damage equal to <color=#FBBF24><b>510%</b></color> of Attack on one enemy.
@@ -3293,7 +3293,7 @@ MonoBehaviour:
         AutomaticKeywords: 1
         KeywordNotes: 
         Highlights: []
-    - rid: 1011
+    - rid: 1005
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
         Text: Increase own Attack-related stats by <color=#FBBF24><b>30%</b></color> for <color=#FBBF24><b>3 turns</b></color> and inflict damage equal to <color=#FBBF24><b>550%</b></color> of Attack on one enemy.

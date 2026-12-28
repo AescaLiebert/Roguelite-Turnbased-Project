@@ -212,7 +212,12 @@ namespace FightingAllstar.Presentation.Combat
                 string duration=status.Recipe?.DurationClock==StatusDurationClock.Permanent?"Permanent":status.RemainingDuration+" turn"+(status.RemainingDuration==1?"":"s");
                 var metadata=duration+(status.StackCount>1?"  ·  "+status.StackCount+" stacks":"");
                 var desc=Describe(status);
-                var title=StatusVisualData.GetDisplayName(status.RecipeId,polarity);
+                var recipeName=status.Recipe?.NameKey;
+                var title=!string.IsNullOrWhiteSpace(recipeName)&&!recipeName.StartsWith("status.",StringComparison.OrdinalIgnoreCase)
+                    ?CombatTextCatalog.Normalize(recipeName)
+                    :visual!=null&&!string.IsNullOrWhiteSpace(visual.DisplayName)&&!visual.DisplayName.StartsWith("status.",StringComparison.OrdinalIgnoreCase)
+                        ?CombatTextCatalog.Normalize(visual.DisplayName)
+                        :string.Empty;
                 if(status.Recipe?.StructuralEntityMarker==true)
                 {
                     var entity=state.Entities.Find(e=>e.Id==status.EntityInstanceId);

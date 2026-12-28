@@ -281,7 +281,9 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 TextControl(parent, "Only recipe (empty = any)", op.RemoveRecipeId, v => op.RemoveRecipeId = v);
                 if (op.Kind == CardEffectOperationKind.RemoveStatus)
                     TextControl(parent, "Only tag (empty = any)", op.RemoveTag, v => op.RemoveTag = v);
-                ToggleControl(parent, "Remove all matches", op.RemoveAll, v => op.RemoveAll = v);
+                ToggleControl(parent, "Remove all matches", op.RemoveAll, v => op.RemoveAll = v, true);
+                if (!op.RemoveAll)
+                    IntControl(parent, "Max removals per target (0 = 1)", op.RemoveMaxCount, v => op.RemoveMaxCount = Math.Max(0, v));
             }
             else IntControl(parent, op.Kind == CardEffectOperationKind.ChangePowerGauge ? "Gauge change (-5…5)" : "Rank change (-2…2)", op.Magnitude, v => op.Magnitude = v);
             if (!native && op.Kind != CardEffectOperationKind.Cleanse && op.Kind != CardEffectOperationKind.RemoveStatus)

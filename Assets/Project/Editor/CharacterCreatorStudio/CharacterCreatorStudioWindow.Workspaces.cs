@@ -70,7 +70,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             var detail = op.Kind == CardEffectOperationKind.Heal ? Amount(node.CoefficientParameterId, op.Value?.CoefficientBp ?? 0, true) + " of " + Humanize(op.Value?.Source.ToString()) :
                 op.Kind == CardEffectOperationKind.Damage ? Amount(node.CoefficientParameterId, op.Damage?.CoefficientBp ?? 0, true) + " " + Humanize(op.Damage?.Scaling.ToString()) :
                 op.Kind == CardEffectOperationKind.ApplyStatus ? Amount(node.AmountParameterId, op.Status?.StackCount ?? 1) + " layers of " + DisplayChoice(op.Status?.InlineRecipe?.Id ?? op.Status?.StatusRecipeId) :
-                op.Kind == CardEffectOperationKind.Cleanse || op.Kind == CardEffectOperationKind.RemoveStatus ? (op.RemoveAll ? "all matching " : "one matching ") + Humanize(op.RemovePolarity.ToString()) : Amount(node.AmountParameterId, op.Magnitude);
+                op.Kind == CardEffectOperationKind.Cleanse || op.Kind == CardEffectOperationKind.RemoveStatus ? (op.RemoveAll ? "all matching " : "up to " + (op.RemoveMaxCount > 0 ? op.RemoveMaxCount : 1) + " matching ") + Humanize(op.RemovePolarity.ToString()) : Amount(node.AmountParameterId, op.Magnitude);
             if (c.ValueSource == PassiveValueSource.Binding) detail += " · using “" + c.ValueBinding + "”";
             var recipients = op.TargetQuery == null ? TargetName(op.Target) :
                 TargetName(op.TargetQuery.BaseScope) + " (relative to " +

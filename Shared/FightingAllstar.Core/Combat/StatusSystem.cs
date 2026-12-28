@@ -219,10 +219,13 @@ namespace FightingAllstar.Core.Combat
         }
 
         public int Remove(StatusPolarity polarity, bool removeAll, string recipeId = null, string requiredTag = null)
+            => Remove(polarity, removeAll ? int.MaxValue : 1, recipeId, requiredTag);
+
+        public int Remove(StatusPolarity polarity, int maxCount, string recipeId = null, string requiredTag = null)
         {
-            if (Instances == null) return 0;
-            var removed = 0;
-            for (var i = Instances.Count - 1; i >= 0; i--)
+            if (Instances == null || maxCount <= 0) return 0;
+            var candidates = new List<(StatusInstance Instance, int Index)>();
+            for (var i = 0; i < Instances.Count; i++)
             {
                 var instance = Instances[i];
                 if (instance?.Recipe == null ||
@@ -231,9 +234,20 @@ namespace FightingAllstar.Core.Combat
                     instance.Recipe.Polarity != polarity) continue;
                 if (!string.IsNullOrEmpty(recipeId) && instance.RecipeId != recipeId) continue;
                 if (!string.IsNullOrEmpty(requiredTag) && instance.Recipe.Tags?.Contains(requiredTag) != true) continue;
-                Instances.RemoveAt(i);
-                removed++;
-                if (!removeAll) break;
+                candidates.Add((instance, i));
+            }
+            if (candidates.Count == 0) return 0;
+            // FIFO: remove oldest matching statuses first; break ties by list insertion order.
+            candidates.Sort((a, b) =>
+            {
+                var order = a.Instance.AppliedOrder.CompareTo(b.Instance.AppliedOrder);
+                return order != 0 ? order : a.Index.CompareTo(b.Index);
+            });
+            var removed = 0;
+            foreach (var candidate in candidates)
+            {
+                if (Instances.Remove(candidate.Instance)) removed++;
+                if (removed >= maxCount) break;
             }
             RemoveOrphans();
             return removed;
@@ -710,10 +724,13 @@ namespace FightingAllstar.Core.Combat
         }
 
         public static int Remove(FighterState target, StatusPolarity polarity, bool removeAll, string recipeId = null,
+            string requiredTag = null) => Remove(target, polarity, removeAll ? int.MaxValue : 1, recipeId, requiredTag);
+
+        public static int Remove(FighterState target, StatusPolarity polarity, int maxCount, string recipeId = null,
             string requiredTag = null)
         {
             var previousMaxHealth = target == null ? 0 : Math.Max(1, GetEffectiveStats(target).MaxHealth);
-            var removed = target?.Statuses?.Remove(polarity, removeAll, recipeId, requiredTag) ?? 0;
+            var removed = target?.Statuses?.Remove(polarity, maxCount, recipeId, requiredTag) ?? 0;
             if (removed > 0) RescaleCurrentHealthForMaxHealthChange(target, previousMaxHealth);
             return removed;
         }

@@ -2041,11 +2041,13 @@ namespace FightingAllstar.Core.Combat
                         break;
                     case CardEffectOperationKind.Cleanse:
                         totalStatusRemoved += EmitStatusRemoval(state, effectOwner, target, StatusPolarity.Debuff,
-                            item.Operation.RemoveAll, rootActionId, item.Operation.RemoveRecipeId, false, item.Operation.RemoveTag);
+                            item.Operation.RemoveAll, rootActionId, item.Operation.RemoveRecipeId, false, item.Operation.RemoveTag,
+                            item.Operation.RemoveMaxCount);
                         continue;
                     case CardEffectOperationKind.RemoveStatus:
                         totalStatusRemoved += EmitStatusRemoval(state, effectOwner, target, item.Operation.RemovePolarity,
-                            item.Operation.RemoveAll, rootActionId, item.Operation.RemoveRecipeId, false, item.Operation.RemoveTag);
+                            item.Operation.RemoveAll, rootActionId, item.Operation.RemoveRecipeId, false, item.Operation.RemoveTag,
+                            item.Operation.RemoveMaxCount);
                         continue;
                     case CardEffectOperationKind.Heal:
                         effect.Kind = EffectKind.Heal;
@@ -2367,10 +2369,11 @@ namespace FightingAllstar.Core.Combat
 
         private static int EmitStatusRemoval(BattleState state, FighterState owner, FighterState target,
             StatusPolarity polarity, bool removeAll, string cardId, string recipeId = null, bool cardOrigin = true,
-            string requiredTag = null)
+            string requiredTag = null, int maxCount = 0)
         {
             var previous = new List<StatusInstance>(target.Statuses.Instances);
-            var removed = StatusSystem.Remove(target, polarity, removeAll, recipeId, requiredTag);
+            var limit = removeAll ? int.MaxValue : maxCount > 0 ? maxCount : 1;
+            var removed = StatusSystem.Remove(target, polarity, limit, recipeId, requiredTag);
             var removedBarrierShield = RemoveExpiredBarrierShield(target, previous);
             if (removed > 0) AddEvent(state, BattleEventKind.StatusRemoved, owner.Id, target.Id, cardId, removed,
                 polarity == StatusPolarity.Buff ? "Buffs removed." : "Debuffs cleansed.");

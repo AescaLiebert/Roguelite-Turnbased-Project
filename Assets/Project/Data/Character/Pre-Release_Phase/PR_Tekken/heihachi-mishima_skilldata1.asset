@@ -25,6 +25,7 @@ MonoBehaviour:
         Id: 
         ExplicitTrueDamage: 0
         GuaranteedCritical: 0
+        CannotCrit: 0
         CannotBlock: 0
         TrueDamageBonusBp: 2000
         BypassDefense: 0
@@ -43,6 +44,7 @@ MonoBehaviour:
       SourceStackDotScaleBp: 0
       ConsumeSourceStacks: 0
       OnKillSelfHealMaxHealthBp: 0
+      OnKillSelfHealDamageDealtBp: 0
       DamageElement: 0
       ElementalApplication:
         Element: 0
@@ -136,6 +138,7 @@ MonoBehaviour:
         BarrierSourceStat: 0
         BarrierDurationPolicy: 0
         BarrierAmountPolicy: 0
+        BaseDamageReductionBp: 0
         BypassDebuffImmunity: 0
         BreakRule: 0
         DisableMask: 0
@@ -160,9 +163,14 @@ MonoBehaviour:
         DamageImmunity: 0
         Taunt: 0
         EvadeAttacks: 0
+        ForceTargetSource: 0
+        BreakDamageBonusBp: 0
+        PurgeNonGreyStatusesOnApply: 0
+        BlocksNonGreyStatusesWhileActive: 0
         StanceChildren: []
         RecoverDamageTakenBp: 0
         CounterEnabled: 0
+        CounterMaxTriggers: 0
         CounterTriggersOnAllyAttacked: 0
         AllyDamageRedirectReductionBp: 0
         OwnerRedirectedDamageBp: 0
@@ -185,6 +193,7 @@ MonoBehaviour:
           Target: 1
           Family: 0
           DotType: 0
+          DamageElement: 0
           Scaling: 0
           CoefficientBp: 10000
           Magnitude: 0
@@ -279,6 +288,7 @@ MonoBehaviour:
           BarrierSourceStat: 0
           BarrierDurationPolicy: 0
           BarrierAmountPolicy: 0
+          BaseDamageReductionBp: 0
           BypassDebuffImmunity: 0
           BreakRule: 0
           DisableMask: 0
@@ -303,9 +313,14 @@ MonoBehaviour:
           DamageImmunity: 0
           Taunt: 0
           EvadeAttacks: 0
+          ForceTargetSource: 0
+          BreakDamageBonusBp: 0
+          PurgeNonGreyStatusesOnApply: 0
+          BlocksNonGreyStatusesWhileActive: 0
           StanceChildren: []
           RecoverDamageTakenBp: 0
           CounterEnabled: 0
+          CounterMaxTriggers: 0
           CounterTriggersOnAllyAttacked: 0
           AllyDamageRedirectReductionBp: 0
           OwnerRedirectedDamageBp: 0
@@ -328,6 +343,7 @@ MonoBehaviour:
             Target: 1
             Family: 0
             DotType: 0
+            DamageElement: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -419,6 +435,7 @@ MonoBehaviour:
           BarrierSourceStat: 0
           BarrierDurationPolicy: 0
           BarrierAmountPolicy: 0
+          BaseDamageReductionBp: 0
           BypassDebuffImmunity: 0
           BreakRule: 0
           DisableMask: 0
@@ -443,9 +460,14 @@ MonoBehaviour:
           DamageImmunity: 0
           Taunt: 0
           EvadeAttacks: 0
+          ForceTargetSource: 0
+          BreakDamageBonusBp: 0
+          PurgeNonGreyStatusesOnApply: 0
+          BlocksNonGreyStatusesWhileActive: 0
           StanceChildren: []
           RecoverDamageTakenBp: 0
           CounterEnabled: 0
+          CounterMaxTriggers: 0
           CounterTriggersOnAllyAttacked: 0
           AllyDamageRedirectReductionBp: 0
           OwnerRedirectedDamageBp: 0
@@ -468,6 +490,7 @@ MonoBehaviour:
             Target: 1
             Family: 0
             DotType: 0
+            DamageElement: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -513,6 +536,17 @@ MonoBehaviour:
       HealCoefficientBp: 0
       PowerGaugeAmount: 0
       DrainGaugePerRankReduced: 0
+      DrainGaugePerCardRemoved: 0
+      RemoveSingle: 0
+      RemoveStatusTag: 
+      ScaleStacksByRemovedCount: 0
+      ScalePotencyByRemovedCount: 0
+      UseTotalActionRemovedCount: 0
+      CastMode: 0
+      CastSkillSlot: 1
+      CastCardRank: 1
+      CastConsumePowerGauge: 0
+      CastDisallowNested: 0
       Target: 1
       TargetingRules: []
       AttributeAdvantageDamageBonusBp: 0
@@ -527,6 +561,7 @@ MonoBehaviour:
         Id: 
         ExplicitTrueDamage: 0
         GuaranteedCritical: 0
+        CannotCrit: 0
         CannotBlock: 0
         TrueDamageBonusBp: 2000
         BypassDefense: 0
@@ -545,6 +580,7 @@ MonoBehaviour:
       SourceStackDotScaleBp: 0
       ConsumeSourceStacks: 0
       OnKillSelfHealMaxHealthBp: 0
+      OnKillSelfHealDamageDealtBp: 0
       DamageElement: 0
       ElementalApplication:
         Element: 0
@@ -638,6 +674,7 @@ MonoBehaviour:
         BarrierSourceStat: 0
         BarrierDurationPolicy: 0
         BarrierAmountPolicy: 0
+        BaseDamageReductionBp: 0
         BypassDebuffImmunity: 0
         BreakRule: 0
         DisableMask: 0
@@ -662,9 +699,14 @@ MonoBehaviour:
         DamageImmunity: 0
         Taunt: 0
         EvadeAttacks: 0
+        ForceTargetSource: 0
+        BreakDamageBonusBp: 0
+        PurgeNonGreyStatusesOnApply: 0
+        BlocksNonGreyStatusesWhileActive: 0
         StanceChildren: []
         RecoverDamageTakenBp: 0
         CounterEnabled: 0
+        CounterMaxTriggers: 0
         CounterTriggersOnAllyAttacked: 0
         AllyDamageRedirectReductionBp: 0
         OwnerRedirectedDamageBp: 0
@@ -687,6 +729,7 @@ MonoBehaviour:
           Target: 1
           Family: 0
           DotType: 0
+          DamageElement: 0
           Scaling: 0
           CoefficientBp: 10000
           Magnitude: 0
@@ -781,6 +824,7 @@ MonoBehaviour:
           BarrierSourceStat: 0
           BarrierDurationPolicy: 0
           BarrierAmountPolicy: 0
+          BaseDamageReductionBp: 0
           BypassDebuffImmunity: 0
           BreakRule: 0
           DisableMask: 0
@@ -805,9 +849,14 @@ MonoBehaviour:
           DamageImmunity: 0
           Taunt: 0
           EvadeAttacks: 0
+          ForceTargetSource: 0
+          BreakDamageBonusBp: 0
+          PurgeNonGreyStatusesOnApply: 0
+          BlocksNonGreyStatusesWhileActive: 0
           StanceChildren: []
           RecoverDamageTakenBp: 0
           CounterEnabled: 0
+          CounterMaxTriggers: 0
           CounterTriggersOnAllyAttacked: 0
           AllyDamageRedirectReductionBp: 0
           OwnerRedirectedDamageBp: 0
@@ -830,6 +879,7 @@ MonoBehaviour:
             Target: 1
             Family: 0
             DotType: 0
+            DamageElement: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -921,6 +971,7 @@ MonoBehaviour:
           BarrierSourceStat: 0
           BarrierDurationPolicy: 0
           BarrierAmountPolicy: 0
+          BaseDamageReductionBp: 0
           BypassDebuffImmunity: 0
           BreakRule: 0
           DisableMask: 0
@@ -945,9 +996,14 @@ MonoBehaviour:
           DamageImmunity: 0
           Taunt: 0
           EvadeAttacks: 0
+          ForceTargetSource: 0
+          BreakDamageBonusBp: 0
+          PurgeNonGreyStatusesOnApply: 0
+          BlocksNonGreyStatusesWhileActive: 0
           StanceChildren: []
           RecoverDamageTakenBp: 0
           CounterEnabled: 0
+          CounterMaxTriggers: 0
           CounterTriggersOnAllyAttacked: 0
           AllyDamageRedirectReductionBp: 0
           OwnerRedirectedDamageBp: 0
@@ -970,6 +1026,7 @@ MonoBehaviour:
             Target: 1
             Family: 0
             DotType: 0
+            DamageElement: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -1015,6 +1072,17 @@ MonoBehaviour:
       HealCoefficientBp: 0
       PowerGaugeAmount: 0
       DrainGaugePerRankReduced: 0
+      DrainGaugePerCardRemoved: 0
+      RemoveSingle: 0
+      RemoveStatusTag: 
+      ScaleStacksByRemovedCount: 0
+      ScalePotencyByRemovedCount: 0
+      UseTotalActionRemovedCount: 0
+      CastMode: 0
+      CastSkillSlot: 1
+      CastCardRank: 1
+      CastConsumePowerGauge: 0
+      CastDisallowNested: 0
       Target: 1
       TargetingRules: []
       AttributeAdvantageDamageBonusBp: 0
@@ -1029,6 +1097,7 @@ MonoBehaviour:
         Id: 
         ExplicitTrueDamage: 0
         GuaranteedCritical: 0
+        CannotCrit: 0
         CannotBlock: 0
         TrueDamageBonusBp: 2000
         BypassDefense: 0
@@ -1047,6 +1116,7 @@ MonoBehaviour:
       SourceStackDotScaleBp: 0
       ConsumeSourceStacks: 0
       OnKillSelfHealMaxHealthBp: 0
+      OnKillSelfHealDamageDealtBp: 0
       DamageElement: 0
       ElementalApplication:
         Element: 0
@@ -1140,6 +1210,7 @@ MonoBehaviour:
         BarrierSourceStat: 0
         BarrierDurationPolicy: 0
         BarrierAmountPolicy: 0
+        BaseDamageReductionBp: 0
         BypassDebuffImmunity: 0
         BreakRule: 0
         DisableMask: 0
@@ -1164,9 +1235,14 @@ MonoBehaviour:
         DamageImmunity: 0
         Taunt: 0
         EvadeAttacks: 0
+        ForceTargetSource: 0
+        BreakDamageBonusBp: 0
+        PurgeNonGreyStatusesOnApply: 0
+        BlocksNonGreyStatusesWhileActive: 0
         StanceChildren: []
         RecoverDamageTakenBp: 0
         CounterEnabled: 0
+        CounterMaxTriggers: 0
         CounterTriggersOnAllyAttacked: 0
         AllyDamageRedirectReductionBp: 0
         OwnerRedirectedDamageBp: 0
@@ -1189,6 +1265,7 @@ MonoBehaviour:
           Target: 1
           Family: 0
           DotType: 0
+          DamageElement: 0
           Scaling: 0
           CoefficientBp: 10000
           Magnitude: 0
@@ -1283,6 +1360,7 @@ MonoBehaviour:
           BarrierSourceStat: 0
           BarrierDurationPolicy: 0
           BarrierAmountPolicy: 0
+          BaseDamageReductionBp: 0
           BypassDebuffImmunity: 0
           BreakRule: 0
           DisableMask: 0
@@ -1307,9 +1385,14 @@ MonoBehaviour:
           DamageImmunity: 0
           Taunt: 0
           EvadeAttacks: 0
+          ForceTargetSource: 0
+          BreakDamageBonusBp: 0
+          PurgeNonGreyStatusesOnApply: 0
+          BlocksNonGreyStatusesWhileActive: 0
           StanceChildren: []
           RecoverDamageTakenBp: 0
           CounterEnabled: 0
+          CounterMaxTriggers: 0
           CounterTriggersOnAllyAttacked: 0
           AllyDamageRedirectReductionBp: 0
           OwnerRedirectedDamageBp: 0
@@ -1332,6 +1415,7 @@ MonoBehaviour:
             Target: 1
             Family: 0
             DotType: 0
+            DamageElement: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -1423,6 +1507,7 @@ MonoBehaviour:
           BarrierSourceStat: 0
           BarrierDurationPolicy: 0
           BarrierAmountPolicy: 0
+          BaseDamageReductionBp: 0
           BypassDebuffImmunity: 0
           BreakRule: 0
           DisableMask: 0
@@ -1447,9 +1532,14 @@ MonoBehaviour:
           DamageImmunity: 0
           Taunt: 0
           EvadeAttacks: 0
+          ForceTargetSource: 0
+          BreakDamageBonusBp: 0
+          PurgeNonGreyStatusesOnApply: 0
+          BlocksNonGreyStatusesWhileActive: 0
           StanceChildren: []
           RecoverDamageTakenBp: 0
           CounterEnabled: 0
+          CounterMaxTriggers: 0
           CounterTriggersOnAllyAttacked: 0
           AllyDamageRedirectReductionBp: 0
           OwnerRedirectedDamageBp: 0
@@ -1472,6 +1562,7 @@ MonoBehaviour:
             Target: 1
             Family: 0
             DotType: 0
+            DamageElement: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -1517,13 +1608,24 @@ MonoBehaviour:
       HealCoefficientBp: 0
       PowerGaugeAmount: 0
       DrainGaugePerRankReduced: 0
+      DrainGaugePerCardRemoved: 0
+      RemoveSingle: 0
+      RemoveStatusTag: 
+      ScaleStacksByRemovedCount: 0
+      ScalePotencyByRemovedCount: 0
+      UseTotalActionRemovedCount: 0
+      CastMode: 0
+      CastSkillSlot: 1
+      CastCardRank: 1
+      CastConsumePowerGauge: 0
+      CastDisallowNested: 0
       Target: 1
       TargetingRules: []
       AttributeAdvantageDamageBonusBp: 0
       Batches: []
       Sequence: []
   studioSchema: 1
-  studioDefinitionJson: "{\"Id\":\"fighter.pre-release.heihachi-mishima.skill.1\",\"Slot\":1,\"Category\":0,\"HasAuthoredCategory\":true,\"TargetScope\":1,\"DamageAnimation\":{\"HitCount\":1,\"Range\":0,\"Reaction\":4,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"SourceTarget\":\"SelectedEnemy\",\"SourceType\":\"Attack\",\"SourceEffectTags\":null,\"Ranks\":[{\"Rank\":1,\"HasCardKind\":false,\"Category\":0,\"TargetScope\":1,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":4,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.heihachi-mishima.skill1.damage.r1\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":12000,\"KeywordFactorBp\":10000,\"KeywordId\":\"attack.weakpoint\",\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"Target\":1,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null,\"Field\":null},\"DescriptionKey\":null,\"Description\":\"300% \u0E08\u0E38\u0E14\u0E2D\u0E48\u0E2D\u0E19\",\"SourceDescription\":\"300% \u0E08\u0E38\u0E14\u0E2D\u0E48\u0E2D\u0E19\",\"Provenance\":0,\"Wording\":null},{\"Rank\":2,\"HasCardKind\":false,\"Category\":0,\"TargetScope\":1,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":4,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.heihachi-mishima.skill1.damage.r2\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":18000,\"KeywordFactorBp\":10000,\"KeywordId\":\"attack.weakpoint\",\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"Target\":1,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null,\"Field\":null},\"DescriptionKey\":null,\"Description\":\"300% \u0E08\u0E38\u0E14\u0E2D\u0E48\u0E2D\u0E19\",\"SourceDescription\":\"300% \u0E08\u0E38\u0E14\u0E2D\u0E48\u0E2D\u0E19\",\"Provenance\":0,\"Wording\":null},{\"Rank\":3,\"HasCardKind\":false,\"Category\":0,\"TargetScope\":1,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":4,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.heihachi-mishima.skill1.damage.r3\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":30000,\"KeywordFactorBp\":10000,\"KeywordId\":\"attack.weakpoint\",\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"Target\":1,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null,\"Field\":null},\"DescriptionKey\":null,\"Description\":\"300% \u0E08\u0E38\u0E14\u0E2D\u0E48\u0E2D\u0E19\",\"SourceDescription\":\"300% \u0E08\u0E38\u0E14\u0E2D\u0E48\u0E2D\u0E19\",\"Provenance\":0,\"Wording\":null}],\"Variants\":[],\"ValueOverrides\":[]}"
+  studioDefinitionJson: "{\"Id\":\"fighter.pre-release.heihachi-mishima.skill.1\",\"Slot\":1,\"Category\":0,\"HasAuthoredCategory\":true,\"TargetScope\":1,\"DamageAnimation\":{\"HitCount\":1,\"Range\":0,\"Reaction\":4,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"SourceTarget\":\"SelectedEnemy\",\"SourceType\":\"Attack\",\"SourceEffectTags\":null,\"Ranks\":[{\"Rank\":1,\"HasCardKind\":false,\"Category\":0,\"TargetScope\":1,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":4,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.heihachi-mishima.skill1.damage.r1\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":12000,\"KeywordFactorBp\":10000,\"KeywordId\":\"attack.weakpoint\",\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"Target\":1,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null,\"Field\":null},\"DescriptionKey\":null,\"Description\":\"300% \u0E08\u0E38\u0E14\u0E2D\u0E48\u0E2D\u0E19\",\"SourceDescription\":\"300% \u0E08\u0E38\u0E14\u0E2D\u0E48\u0E2D\u0E19\",\"Provenance\":0,\"Wording\":null},{\"Rank\":2,\"HasCardKind\":false,\"Category\":0,\"TargetScope\":1,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":4,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.heihachi-mishima.skill1.damage.r2\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":18000,\"KeywordFactorBp\":10000,\"KeywordId\":\"attack.weakpoint\",\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"Target\":1,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null,\"Field\":null},\"DescriptionKey\":null,\"Description\":\"300% \u0E08\u0E38\u0E14\u0E2D\u0E48\u0E2D\u0E19\",\"SourceDescription\":\"300% \u0E08\u0E38\u0E14\u0E2D\u0E48\u0E2D\u0E19\",\"Provenance\":0,\"Wording\":null},{\"Rank\":3,\"HasCardKind\":false,\"Category\":0,\"TargetScope\":1,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":4,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.pre-release.heihachi-mishima.skill1.damage.r3\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":30000,\"KeywordFactorBp\":10000,\"KeywordId\":\"attack.weakpoint\",\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"Target\":1,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null,\"Field\":null},\"DescriptionKey\":null,\"Description\":\"300% \u0E08\u0E38\u0E14\u0E2D\u0E48\u0E2D\u0E19\",\"SourceDescription\":\"300% \u0E08\u0E38\u0E14\u0E2D\u0E48\u0E2D\u0E19\",\"Provenance\":0,\"Wording\":null}],\"Variants\":[],\"ValueOverrides\":[]}"
   references:
     version: 2
     RefIds:

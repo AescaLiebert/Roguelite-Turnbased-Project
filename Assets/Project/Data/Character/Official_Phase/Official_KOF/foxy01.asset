@@ -36,7 +36,7 @@ MonoBehaviour:
   id: 3213
   fighterName: Foxy 2001
   fighterPic: {fileID: 21300000, guid: 364ad32c48d17444bae74a8878ccbb94, type: 3}
-  fighterIcon: {fileID: 0}
+  fighterIcon: {fileID: 21300000, guid: 1b6be37b0b1b84947a8ac39411403743, type: 3}
   fighterFull: {fileID: 21300000, guid: 364ad32c48d17444bae74a8878ccbb94, type: 3}
   fighterPassive: {fileID: 0}
   fighterCard1: {fileID: 0}
@@ -44,7 +44,7 @@ MonoBehaviour:
   fighterUltimate: {fileID: 0}
   fighter3DPrefab: {fileID: 413966902510188558, guid: e90363883aa40f44caa193cce3ffdb5b, type: 3}
   fighter3DMesh: {fileID: 0}
-  fighter3DMaterial: {fileID: 0}
+  fighter3DMaterial: {fileID: 2100000, guid: 9bd95813b94357f4ea857b81d74a5cf6, type: 2}
   fighterModelYawOffset: 0
   idleAnimationClip: {fileID: 0}
   stanceReadyAnimationClip: {fileID: 0}

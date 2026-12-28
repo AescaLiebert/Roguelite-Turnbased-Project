@@ -37,7 +37,7 @@ MonoBehaviour:
   id: 3006
   fighterName: Chris97
   fighterPic: {fileID: 21300000, guid: c64df85df537473418bb3fad2d62f851, type: 3}
-  fighterIcon: {fileID: 21300000, guid: de68d6158ddbf8f4185de29800693cdf, type: 3}
+  fighterIcon: {fileID: 21300000, guid: c64df85df537473418bb3fad2d62f851, type: 3}
   fighterFull: {fileID: 21300000, guid: c64df85df537473418bb3fad2d62f851, type: 3}
   fighterPassive: {fileID: 0}
   fighterCard1: {fileID: 0}
@@ -47,6 +47,9 @@ MonoBehaviour:
   fighter3DMesh: {fileID: 0}
   fighter3DMaterial: {fileID: 2100000, guid: c5ec34e93d96bd3409800c774a42b332, type: 2}
   fighterModelYawOffset: 0
+  idleAnimationClip: {fileID: 0}
+  stanceReadyAnimationClip: {fileID: 0}
+  ultStanceReadyAnimationClip: {fileID: 0}
   Skill1: {fileID: 11400000, guid: 917ad31c88f828b926ab09a0c103e236, type: 2}
   Skill2: {fileID: 11400000, guid: ac29a0b6a4a6eb5d58db2869a7d1ae09, type: 2}
   Ultimate: {fileID: 11400000, guid: fd8a4950f0bdd1c91e9e67a117c0c6db, type: 2}
