@@ -96,7 +96,7 @@ namespace FightingAllstar.Core.Combat
                     preferredTarget != null && preferredTarget.IsAlive && preferredTarget.Health > 0 &&
                     !preferredTarget.IsReserve && preferredTarget.Side != caster.Side)
                 {
-                    var forced = CardTargetingSystem.GetForcedTarget(state, caster);
+                    var forced = CardTargetingSystem.GetForcedTarget(state, caster, syntheticCard);
                     var autoLowest = CardTargetingSystem.GetAutoTargetLowestHealthEnemy(state, caster, syntheticCard);
                     var taunter = CardTargetingSystem.GetActiveTaunter(state.OtherTeam(caster.Side));
                     var chosen = forced ?? autoLowest ??

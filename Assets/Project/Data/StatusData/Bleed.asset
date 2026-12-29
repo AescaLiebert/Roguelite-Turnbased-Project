@@ -16,10 +16,10 @@ MonoBehaviour:
   displayName: Bleed
   icon: {fileID: 21300000, guid: b8551aa14699b574481220c6568f51c2, type: 3}
   actorVisualEffect: 10
+  shieldVisualProfile: {fileID: 0}
   polarity: 1
   keywords:
   - Bleed
   - status.debuff.bleed
-  - status.tira.bleed-20
-  - status.goenitz96.bleed-20
   description: 
+  useRecipeDescription: 0

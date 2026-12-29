@@ -560,7 +560,7 @@ namespace FightingAllstar.Core.Combat.AI
                 case EffectTargetScope.AllEnemies:
                 {
                     var owner = friendlyTeam.FindFighter(card.OwnerFighterId);
-                    var forced = draft.GetForcedTarget(owner);
+                    var forced = draft.GetForcedTarget(owner, card);
                     if (forced != null) targets.Add(forced.Id);
                     else
                     {
@@ -572,7 +572,7 @@ namespace FightingAllstar.Core.Combat.AI
                 default:
                 {
                     var owner = friendlyTeam.FindFighter(card.OwnerFighterId);
-                    var forced = draft.GetForcedTarget(owner);
+                    var forced = draft.GetForcedTarget(owner, card);
                     if (forced != null)
                     {
                         targets.Add(forced.Id);
@@ -608,12 +608,12 @@ namespace FightingAllstar.Core.Combat.AI
                     return owner.Id;
                 case EffectTargetScope.AllEnemies:
                 {
-                    var forced = draft.GetForcedTarget(owner);
+                    var forced = draft.GetForcedTarget(owner, card);
                     return forced?.Id ?? situation.PlayerFighters.FirstOrDefault()?.FighterId ?? preferredTargetId;
                 }
                 default:
                 {
-                    var forced = draft.GetForcedTarget(owner);
+                    var forced = draft.GetForcedTarget(owner, card);
                     if (forced != null) return forced.Id;
                     var taunter = draft.IgnoresTaunt(card) ? null : situation.PlayerFighters.FirstOrDefault(f => f.IsActiveTaunt);
                     if (taunter != null) return taunter.FighterId;

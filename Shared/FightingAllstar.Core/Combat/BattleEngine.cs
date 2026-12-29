@@ -627,6 +627,9 @@ namespace FightingAllstar.Core.Combat
                     FinalizeAllPendingDefeats(state, targets, pendingDefeats, card.Id, owner, card);
                 }
                 NotifyActionTiming(state, owner, card, CardEffectTiming.AfterAction);
+                if (dealsDamage)
+                    EmitStatusRemoval(state, owner, owner, StatusPolarity.Debuff, true, card.Id,
+                        recipeId: "status.debuff.confusion");
                 if (owner.IsAlive && owner.Health > 0)
                 {
                     foreach (var actionTarget in targets)
@@ -854,14 +857,14 @@ namespace FightingAllstar.Core.Combat
                     break;
                 case EffectTargetScope.AllEnemies:
                 {
-                    var forced = CardTargetingSystem.GetForcedTarget(state, owner);
+                    var forced = CardTargetingSystem.GetForcedTarget(state, owner, card);
                     if (forced != null) result.Add(forced);
                     else result.AddRange(enemy.LivingActive());
                     break;
                 }
                 default:
                 {
-                    var forced = CardTargetingSystem.GetForcedTarget(state, owner);
+                    var forced = CardTargetingSystem.GetForcedTarget(state, owner, card);
                     if (forced != null) { result.Add(forced); break; }
                     var autoLowest = CardTargetingSystem.GetAutoTargetLowestHealthEnemy(state, owner, card);
                     if (autoLowest != null) { result.Add(autoLowest); break; }
@@ -1473,7 +1476,7 @@ namespace FightingAllstar.Core.Combat
                 case EffectTargetScope.AllEnemies:
                     if (owner != null)
                     {
-                        var forced = CardTargetingSystem.GetForcedTarget(state, owner);
+                        var forced = CardTargetingSystem.GetForcedTarget(state, owner, card);
                         if (forced != null) result.Add(forced);
                         else result.AddRange(state.OtherTeam(owner.Side).LivingActive());
                     }
@@ -1839,7 +1842,7 @@ namespace FightingAllstar.Core.Combat
                 return new List<FighterState> { target };
             if (effect.Kind == EffectKind.Damage && effect.Target == EffectTargetScope.AllEnemies && resolution != null)
             {
-                var forced = CardTargetingSystem.GetForcedTarget(state, owner);
+                var forced = CardTargetingSystem.GetForcedTarget(state, owner, resolution.Card);
                 if (forced != null) return new List<FighterState> { forced };
                 return state.OtherTeam(owner.Side).Fighters.FindAll(f => f.IsAlive && (f.Health > 0 || resolution.AttackTargets.Contains(f.Id)));
             }

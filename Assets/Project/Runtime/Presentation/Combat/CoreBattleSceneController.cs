@@ -1751,10 +1751,16 @@ namespace FightingAllstar.Presentation.Combat
                 return StatusVisualData.GetSprite(null, polarity);
 
             var cacheKey = polarity + "|" + recipeOrStatusId;
+            var authoredSprite = StatusVisualData.GetSprite(recipeOrStatusId, polarity);
+            if (authoredSprite != null)
+            {
+                _statusSpriteCache[cacheKey] = authoredSprite;
+                return authoredSprite;
+            }
             if (_statusSpriteCache.TryGetValue(cacheKey, out var cached) && cached != null)
                 return cached;
 
-            var sprite = StatusVisualData.GetSprite(recipeOrStatusId, polarity);
+            var sprite = authoredSprite;
             if (sprite == null)
             {
                 var isElemental = recipeOrStatusId.StartsWith("status.element.", StringComparison.OrdinalIgnoreCase);

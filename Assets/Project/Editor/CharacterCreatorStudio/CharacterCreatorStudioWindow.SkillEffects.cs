@@ -159,6 +159,7 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
             {
                 case EffectKind.Damage:
                     if (operation is CounterEffectDefinition) DrawSpreadSettings(parent, operation.Spread, value => operation.Spread = value, path);
+                    EnumControl(parent, "Damage element", operation.DamageElement, v => operation.DamageElement = (ElementId)v);
                     DamageFamilyControl(parent, operation.Family, operation.DotType, (family, type) => {
                         operation.Family = family; operation.DotType = type;
                     });

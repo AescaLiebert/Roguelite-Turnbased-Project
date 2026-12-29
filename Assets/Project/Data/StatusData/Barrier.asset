@@ -15,10 +15,12 @@ MonoBehaviour:
   id: status.buff.barrier
   displayName: Barrier
   icon: {fileID: 21300000, guid: 4d310051ead52074488ae3590b5b8049, type: 3}
+  actorVisualEffect: 0
+  shieldVisualProfile: {fileID: 0}
   polarity: 0
   keywords:
   - Barrier
   - status.buff.barrier
-  - status.krizalid99.coat-barrier
   - status.orochi-yashiro97.opening-shield
   description: Absorbs incoming damage.
+  useRecipeDescription: 0

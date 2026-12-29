@@ -693,11 +693,11 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 });
             if ((behavior & (StatusBehavior.Stance | StatusBehavior.Triggered)) != 0)
                 KitFold(parent, "Special combat rules", path + ".combat", p => {
-                    DrawStatusFields(p, status, path, "SurviveLethalCharges", "IgnoreCritResistanceBp", "IgnoreCritDefenseBp");
+                    DrawStatusFields(p, status, path, "IgnoreCritResistanceBp", "IgnoreCritDefenseBp");
                     if (stance) DrawStatusFields(p, status, path, "ImmuneStatusTags");
                 });
             KitFold(parent, "Lifetime & status rules", path + ".lifetime", p => DrawStatusFields(p, status, path,
-                "Identity", "BreakRule", "SkipApplyingTurnEnd", "BypassDebuffImmunity", "Tags"));
+                "Identity", "BreakRule", "SkipApplyingTurnEnd", "BypassDebuffImmunity", "SurviveLethalCharges", "Tags"));
             KitFold(parent, "Power gauge rules", path + ".gauge", p => DrawStatusFields(p, status, path,
                 "PowerGaugeGainBp", "EndTurnPowerGaugeLoss"));
         }

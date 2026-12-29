@@ -1166,11 +1166,17 @@ namespace FightingAllstar.Presentation.Combat
                 var entityPortrait = profile?.portrait;
                 if (entityPortrait != null) return entityPortrait;
             }
-            var key = recipeId ?? "";
+            var key = polarity + "|" + (recipeId ?? "");
+            var authoredSprite = StatusVisualData.GetSprite(recipeId, polarity);
+            if (authoredSprite != null)
+            {
+                _statusSpriteCache[key] = authoredSprite;
+                return authoredSprite;
+            }
             if (_statusSpriteCache.TryGetValue(key, out var cached) && cached != null)
                 return cached;
 
-            var sprite = StatusVisualData.GetSprite(recipeId, polarity);
+            var sprite = authoredSprite;
             if (sprite == null)
             {
                 var isElemental = !string.IsNullOrWhiteSpace(recipeId) && recipeId.StartsWith("status.element.", System.StringComparison.OrdinalIgnoreCase);

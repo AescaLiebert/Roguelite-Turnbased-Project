@@ -447,7 +447,8 @@ namespace FightingAllstar.Presentation.Combat
                 ? "Team-wide counter when any ally is attacked: "
                 : "Counters when attacked: ") + Label(r.CounterCategory.ToString()) + ".");
             parts.AddRange(StatusReactionText.Describe(r));
-            if (r.SurviveLethalCharges > 0) parts.Add("Survives lethal damage " + r.SurviveLethalCharges + " time(s).");
+            if (r.SurviveLethalCharges >= int.MaxValue - 1) parts.Add("Cannot be defeated while this status is active.");
+            else if (r.SurviveLethalCharges > 0) parts.Add("Survives lethal damage " + r.SurviveLethalCharges + " time(s).");
             if (r.ImmuneStatusTags.Count > 0) parts.Add("Immune to: " + string.Join(", ", r.ImmuneStatusTags) + ".");
             if (!string.IsNullOrEmpty(status.ParentInstanceId)) parts.Add("Ends with its parent stance.");
             return parts.Count > 0 ? string.Join(" ", parts) : string.Empty;

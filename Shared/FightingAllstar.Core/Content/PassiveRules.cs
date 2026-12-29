@@ -297,7 +297,7 @@ namespace FightingAllstar.Core.Content
                     var statModifier = modifier != null && modifier.ResolvedTarget == ModifierTarget.Stat &&
                         Enum.IsDefined(typeof(StatId), modifier.ResolvedStat) &&
                         (modifier.ResolvedOperation == ModifierOperation.PercentOfBase || modifier.ResolvedOperation == ModifierOperation.PercentagePoints ||
-                         modifier.ResolvedOperation == ModifierOperation.Flat);
+                         modifier.ResolvedOperation == ModifierOperation.Flat || modifier.ResolvedOperation == ModifierOperation.Multiplier);
                     var bundleModifier = modifier != null && modifier.ResolvedTarget == ModifierTarget.StatBundle &&
                         Enum.IsDefined(typeof(StatBundleKind), modifier.ResolvedBundle) && modifier.ResolvedBundle != StatBundleKind.None;
                     var damageModifier = modifier != null &&

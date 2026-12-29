@@ -53,25 +53,37 @@ namespace FightingAllstar.Presentation.Combat
                         sentence = "Reflects " + Percent(amount) + " of damage taken";
                     else
                     {
-                        var value = aura.Scaling == PassiveScaling.OwnerStat ? Percent(amount) + " of the hero's " + CombatTextCatalog.StatName(aura.SourceStat) :
-                            (modifier.ResolvedTarget == ModifierTarget.Stat && modifier.ResolvedOperation == ModifierOperation.Flat)
-                                ? amount.ToString(CultureInfo.InvariantCulture) : Percent(amount);
-                        switch (modifier.ResolvedTarget)
+                        if (modifier.ResolvedTarget == ModifierTarget.Stat &&
+                            modifier.ResolvedOperation == ModifierOperation.Multiplier)
                         {
-                            case ModifierTarget.Stat: case ModifierTarget.StatBundle:
-                                sentence = verb + Possessive(target) + " " + label + " by " + value; break;
-                            case ModifierTarget.DamageDealt:
-                                sentence = verb + (modifier.ResolvedFamily == DamageFamily.Normal ? "" : Family(modifier.ResolvedFamily) + " ") + "damage dealt by " + target + " by " + value; break;
-                            case ModifierTarget.AttributeAdvantageDamageDealt: sentence = verb + "damage dealt by " + target + " with attribute advantage by " + value; break;
-                            case ModifierTarget.DamageTaken:
-                                sentence = verb + (modifier.ResolvedFamily == DamageFamily.Normal ? "" : Family(modifier.ResolvedFamily) + " ") + "damage taken by " + target + " by " + value; break;
-                            case ModifierTarget.NormalDamageReduction:
-                                sentence = verb + (modifier.ResolvedFamily == DamageFamily.Normal ? "normal " : Family(modifier.ResolvedFamily) + " ") + "damage reduction for " + target + " by " + value; break;
-                            case ModifierTarget.FinalDamageDealt: sentence = verb + "final damage dealt by " + target + " by " + value; break;
-                            case ModifierTarget.FinalDamageTaken: sentence = verb + "final damage taken by " + target + " by " + value; break;
-                            case ModifierTarget.FinalDamageReduction: sentence = verb + "final damage reduction for " + target + " by " + value; break;
-                            case ModifierTarget.UltimateDamageDealt: sentence = verb + "Ultimate damage dealt by " + target + " by " + value; break;
-                            default: return Finish(fallbackAuthored);
+                            var factor = Percent(Math.Max(0, modifier.Amount));
+                            sentence = modifier.Amount == 5000
+                                ? "Halves " + Possessive(target) + " " + label
+                                : (modifier.Amount < 10000 ? "Reduces " : "Raises ") + Possessive(target) + " " + label +
+                                    " to " + factor + " of its current value";
+                        }
+                        else
+                        {
+                            var value = aura.Scaling == PassiveScaling.OwnerStat ? Percent(amount) + " of the hero's " + CombatTextCatalog.StatName(aura.SourceStat) :
+                                (modifier.ResolvedTarget == ModifierTarget.Stat && modifier.ResolvedOperation == ModifierOperation.Flat)
+                                    ? amount.ToString(CultureInfo.InvariantCulture) : Percent(amount);
+                            switch (modifier.ResolvedTarget)
+                            {
+                                case ModifierTarget.Stat: case ModifierTarget.StatBundle:
+                                    sentence = verb + Possessive(target) + " " + label + " by " + value; break;
+                                case ModifierTarget.DamageDealt:
+                                    sentence = verb + (modifier.ResolvedFamily == DamageFamily.Normal ? "" : Family(modifier.ResolvedFamily) + " ") + "damage dealt by " + target + " by " + value; break;
+                                case ModifierTarget.AttributeAdvantageDamageDealt: sentence = verb + "damage dealt by " + target + " with attribute advantage by " + value; break;
+                                case ModifierTarget.DamageTaken:
+                                    sentence = verb + (modifier.ResolvedFamily == DamageFamily.Normal ? "" : Family(modifier.ResolvedFamily) + " ") + "damage taken by " + target + " by " + value; break;
+                                case ModifierTarget.NormalDamageReduction:
+                                    sentence = verb + (modifier.ResolvedFamily == DamageFamily.Normal ? "normal " : Family(modifier.ResolvedFamily) + " ") + "damage reduction for " + target + " by " + value; break;
+                                case ModifierTarget.FinalDamageDealt: sentence = verb + "final damage dealt by " + target + " by " + value; break;
+                                case ModifierTarget.FinalDamageTaken: sentence = verb + "final damage taken by " + target + " by " + value; break;
+                                case ModifierTarget.FinalDamageReduction: sentence = verb + "final damage reduction for " + target + " by " + value; break;
+                                case ModifierTarget.UltimateDamageDealt: sentence = verb + "Ultimate damage dealt by " + target + " by " + value; break;
+                                default: return Finish(fallbackAuthored);
+                            }
                         }
                     }
                     if (aura.Scaling == PassiveScaling.FieldStatusStacks)

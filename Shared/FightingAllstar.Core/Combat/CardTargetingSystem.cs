@@ -30,8 +30,13 @@ namespace FightingAllstar.Core.Combat
         }
 
         /// <summary>When an attacker carries a ForceTargetSource debuff (e.g. Confusion), returns its living active source.</summary>
-        public static FighterState GetForcedTarget(BattleState state, FighterState attacker)
+        public static FighterState GetForcedTarget(BattleState state, FighterState attacker, CardState card = null)
         {
+            if (card != null)
+            {
+                var category = CardRules.GetEffectCategory(card);
+                if (category != CardCategory.Attack && category != CardCategory.AttackDebuff) return null;
+            }
             if (state == null || attacker?.Statuses?.Instances == null) return null;
             var enemyTeam = state.OtherTeam(attacker.Side);
             if (enemyTeam == null) return null;

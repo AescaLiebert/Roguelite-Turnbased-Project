@@ -28,6 +28,10 @@ namespace FightingAllstar.Core.Combat
                 Defender = StatusSystem.GetEffectiveStats(target),
                 Policy = StatusSystem.BuildDamagePolicy(source, target, family,
                     card?.Kind == CardKind.Ultimate, singleTargetCard || card?.TargetScope == EffectTargetScope.SelectedEnemy, dotType) };
+            // Confusion weakens only the attack card currently resolving. The status itself
+            // does not contribute a persistent stat modifier.
+            if (card != null && IsAttackCard(card) && HasConfusion(source))
+                result.Attacker.Attack = Math.Max(0, (int)((long)result.Attacker.Attack * 2500 / 10000));
             // Additional uses current effective stats as inputs to its authored formula.
             // Normal before-damage boosts and attack keywords do not modify that formula.
             if (additional) return result;
@@ -78,6 +82,15 @@ namespace FightingAllstar.Core.Combat
             }
             return result;
         }
+
+        private static bool IsAttackCard(CardState card)
+        {
+            var category = CardRules.GetEffectCategory(card);
+            return category == CardCategory.Attack || category == CardCategory.AttackDebuff;
+        }
+
+        private static bool HasConfusion(FighterState fighter) =>
+            fighter?.Statuses?.Instances?.Exists(s => s?.Recipe?.Id == "status.debuff.confusion") == true;
 
         private static int CountTag(FighterState fighter, string tag) => StatusSystem.Count(fighter, requiredTag: tag);
 

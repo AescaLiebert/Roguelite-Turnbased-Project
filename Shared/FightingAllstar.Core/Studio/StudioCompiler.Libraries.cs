@@ -32,8 +32,16 @@ namespace FightingAllstar.Core.Studio
                     Error(result, "status.recipe", status.Id, error);
             }
             foreach (var rule in doc.Rules ?? new List<StudioRule>())
+            {
                 if (!string.IsNullOrEmpty(rule?.StatusId) && !statuses.ContainsKey(rule.StatusId))
                     Error(result, "status.rule-owner", rule.Id, "Status-owned rule references a missing shared status.");
+                foreach (var command in rule?.Settings?.Commands ?? new List<PassiveCommandDefinition>())
+                {
+                    var app = command?.Effect?.Status;
+                    if (app != null && app.InlineRecipe == null && statuses.TryGetValue(app.StatusRecipeId ?? "", out var status))
+                        app.InlineRecipe = status.Definition?.Clone();
+                }
+            }
             foreach (var action in doc.Actions ?? new List<StudioActionNode>())
             {
                 if (action == null) continue;

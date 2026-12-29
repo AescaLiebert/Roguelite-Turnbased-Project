@@ -33,8 +33,8 @@ namespace FightingAllstar.Core.Combat
         public bool IgnoresTaunt(CardState card, FighterState target = null) =>
             CardTargetingSystem.IgnoresTaunt(_preview, Preview.FindFighter(card?.OwnerFighterId), card, target);
 
-        public FighterState GetForcedTarget(FighterState owner) =>
-            CardTargetingSystem.GetForcedTarget(_preview, owner);
+        public FighterState GetForcedTarget(FighterState owner, CardState card) =>
+            CardTargetingSystem.GetForcedTarget(_preview, owner, card);
 
         public bool QueuePlay(string cardId, string targetId, out string reason)
         {
@@ -112,7 +112,7 @@ namespace FightingAllstar.Core.Combat
         {
             if (card.TargetScope == EffectTargetScope.SelectedEnemy || card.TargetScope == EffectTargetScope.AllEnemies)
             {
-                var forced = CardTargetingSystem.GetForcedTarget(_preview, owner);
+                var forced = CardTargetingSystem.GetForcedTarget(_preview, owner, card);
                 if (forced != null) return forced;
             }
             if (card.TargetScope == EffectTargetScope.SelectedEnemy)
@@ -132,7 +132,7 @@ namespace FightingAllstar.Core.Combat
                 case EffectTargetScope.AllAllies: return _preview.Team(owner.Side).LivingActive();
                 case EffectTargetScope.AllEnemies:
                 {
-                    var forced = CardTargetingSystem.GetForcedTarget(_preview, owner);
+                    var forced = CardTargetingSystem.GetForcedTarget(_preview, owner, card);
                     return forced != null ? new List<FighterState> { forced } : _preview.OtherTeam(owner.Side).LivingActive();
                 }
                 default: return new List<FighterState> { anchor };

@@ -17,7 +17,7 @@ MonoBehaviour:
   statusVisuals: []
   levels:
   - Wording:
-      rid: 1006
+      rid: 1000
     level: 0
     description: "\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 750%"
     skillType: 0
@@ -554,7 +554,7 @@ MonoBehaviour:
       Batches: []
       Sequence: []
   - Wording:
-      rid: 1007
+      rid: 1001
     level: 1
     description: "\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 800%"
     skillType: 0
@@ -1091,7 +1091,7 @@ MonoBehaviour:
       Batches: []
       Sequence: []
   - Wording:
-      rid: 1008
+      rid: 1002
     level: 2
     description: "\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 850%"
     skillType: 0
@@ -1628,7 +1628,7 @@ MonoBehaviour:
       Batches: []
       Sequence: []
   - Wording:
-      rid: 1009
+      rid: 1003
     level: 3
     description: "\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 900%"
     skillType: 0
@@ -2165,7 +2165,7 @@ MonoBehaviour:
       Batches: []
       Sequence: []
   - Wording:
-      rid: 1010
+      rid: 1004
     level: 4
     description: "\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 950%"
     skillType: 0
@@ -2702,7 +2702,7 @@ MonoBehaviour:
       Batches: []
       Sequence: []
   - Wording:
-      rid: 1011
+      rid: 1005
     level: 5
     description: "\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 1000%"
     skillType: 0
@@ -3244,7 +3244,7 @@ MonoBehaviour:
   studioCategory: 0
   studioTargetScope: 3
   studioDamageAnimation:
-    HitCount: 5
+    HitCount: 8
     Range: 0
     Reaction: 4
     ReactionTiming: 0
@@ -3253,7 +3253,7 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 1006
+    - rid: 1000
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
         Text: Inflict damage equal to <color=#FBBF24><b>750%</b></color> of Attack on all enemies.
@@ -3261,7 +3261,7 @@ MonoBehaviour:
         AutomaticKeywords: 1
         KeywordNotes: 
         Highlights: []
-    - rid: 1007
+    - rid: 1001
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
         Text: Inflict damage equal to <color=#FBBF24><b>800%</b></color> of Attack on all enemies.
@@ -3269,7 +3269,7 @@ MonoBehaviour:
         AutomaticKeywords: 1
         KeywordNotes: 
         Highlights: []
-    - rid: 1008
+    - rid: 1002
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
         Text: Inflict damage equal to <color=#FBBF24><b>850%</b></color> of Attack on all enemies.
@@ -3277,7 +3277,7 @@ MonoBehaviour:
         AutomaticKeywords: 1
         KeywordNotes: 
         Highlights: []
-    - rid: 1009
+    - rid: 1003
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
         Text: Inflict damage equal to <color=#FBBF24><b>900%</b></color> of Attack on all enemies.
@@ -3285,7 +3285,7 @@ MonoBehaviour:
         AutomaticKeywords: 1
         KeywordNotes: 
         Highlights: []
-    - rid: 1010
+    - rid: 1004
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
         Text: Inflict damage equal to <color=#FBBF24><b>950%</b></color> of Attack on all enemies.
@@ -3293,7 +3293,7 @@ MonoBehaviour:
         AutomaticKeywords: 1
         KeywordNotes: 
         Highlights: []
-    - rid: 1011
+    - rid: 1005
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
         Text: Inflict damage equal to <color=#FBBF24><b>1000%</b></color> of Attack on all enemies.

@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: gi-diluc-pyro-infused
   m_EditorClassIdentifier: Assembly-CSharp::FightingAllstar.Presentation.Combat.StatusVisualData
   id: status.buff.pyro-infused
-  displayName: "Pyro Infused"
-  icon: {fileID: 21300000, guid: 504b011bba3241e4299dfa99ea871305, type: 3}
+  displayName: Pyro Infused
+  icon: {fileID: 21300000, guid: d3fb343b891481b4e91605681994483c, type: 3}
   actorVisualEffect: 0
   shieldVisualProfile: {fileID: 0}
   polarity: 0
   keywords:
-  - "Pyro Infused"
-  - "status.buff.pyro-infused"
-  description: "Infuses the fighter's non-elemental attacks with Pyro damage."
+  - Pyro Infused
+  - status.buff.pyro-infused
+  description: Infuses the fighter's non-elemental attacks with Pyro damage.
   useRecipeDescription: 0

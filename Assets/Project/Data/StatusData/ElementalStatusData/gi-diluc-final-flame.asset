@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: gi-diluc-final-flame
   m_EditorClassIdentifier: Assembly-CSharp::FightingAllstar.Presentation.Combat.StatusVisualData
   id: status.buff.final-flame
-  displayName: "Final Flame"
-  icon: {fileID: 21300000, guid: 504b011bba3241e4299dfa99ea871305, type: 3}
+  displayName: Final Flame
+  icon: {fileID: 21300000, guid: 7ebf094eacee5754eb850b4947ad8176, type: 3}
   actorVisualEffect: 0
   shieldVisualProfile: {fileID: 0}
   polarity: 0
   keywords:
-  - "Final Flame"
-  - "status.buff.final-flame"
-  description: "Reduces Damage Taken by 5% and increases Pyro Damage Dealt by 4% per stack (max 3 stacks)."
+  - Final Flame
+  - status.buff.final-flame
+  description: Reduces Damage Taken by 5% and increases Pyro Damage Dealt by 4% per stack (max 3 stacks).
   useRecipeDescription: 0
