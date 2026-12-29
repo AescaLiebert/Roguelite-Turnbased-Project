@@ -49,7 +49,9 @@ internal static partial class Program
         TestB12_TeamElementalAuraCountAtLeast();
         TestB13_OperationProcChanceBp();
         TestBonus_RedirectShieldBreakFiresStatusRemoved();
-        Console.WriteLine("Core mechanics B1-B13 + Redirect Shield Break verified.");
+        TestB14_DisableCardEffect();
+        TestB15_EvilFlame();
+        Console.WriteLine("Core mechanics B1-B15 + Redirect Shield Break verified.");
     }
 
     private static CharacterDefinition MakeTestFighter(
@@ -714,6 +716,9 @@ internal static partial class Program
         Check(counterStarts == 1, $"B11: CounterMaxTriggers=1 should counter exactly ONCE across 2 attacks, got {counterStarts}.");
         Check(StatusSystem.Count(next.Player.Fighters[0], recipeId: "status.test.beidou-counter") == 0,
             "B11: Counter stance should be consumed and removed after 1 trigger.");
+        var consumeRemoved = next.Events.LastOrDefault(e => e.Kind == BattleEventKind.StatusRemoved && e.TargetId == pBeidou.Id);
+        Check(consumeRemoved != null && string.IsNullOrEmpty(consumeRemoved.Message),
+            "B11: Consumed counter stance StatusRemoved event must not carry a floating label message.");
 
         var counterDamages = next.Events.Where(e => e.Kind == BattleEventKind.DamageApplied && e.SourceId == pBeidou.Id).ToList();
         Check(counterDamages.Count == 2, $"B11: AoE counter should hit both enemies, got {counterDamages.Count} hits.");
@@ -888,6 +893,396 @@ internal static partial class Program
         Check(StatusSystem.Count(protAfter, recipeId: "status.test.opening-shield") == 0, "Redirect: Depleted barrier status should be removed.");
         Check(CharacterPassiveRuntime.Counter(protAfter, "shield_broken") == 1,
             "Redirect: Depleted barrier status MUST fire StatusRemoved(Broken) reaction.");
+    }
+
+    private static void TestB14_DisableCardEffect()
+    {
+        var disableCardEffect = StandardEffectDatabase.CreateStatusRecipes()
+            .Single(r => r.Id == "status.debuff.disable-card-effect");
+        var disableExceptStanceRecovery = new StatusRecipeDefinition
+        {
+            Id = "status.disable.card-effect",
+            NameKey = "Disable Card Effect",
+            Polarity = StatusPolarity.Debuff,
+            Behavior = StatusBehavior.Disable,
+            DisableMask = CardCategoryMask.CardEffectsExceptStanceAndRecovery,
+            DefaultDuration = 2,
+            Tags = new List<string> { "disable.card-effect", "status.disable" }
+        };
+        var sampleBuff = new StatusRecipeDefinition
+        {
+            Id = "status.test.b14-buff",
+            NameKey = "B14 Buff",
+            Polarity = StatusPolarity.Buff,
+            Behavior = StatusBehavior.Stat,
+            DefaultDuration = 2
+        };
+        var sampleDebuff = new StatusRecipeDefinition
+        {
+            Id = "status.test.b14-debuff",
+            NameKey = "B14 Debuff",
+            Polarity = StatusPolarity.Debuff,
+            Behavior = StatusBehavior.Stat,
+            DefaultDuration = 2
+        };
+        var sampleStance = new StatusRecipeDefinition
+        {
+            Id = "status.test.b14-stance",
+            NameKey = "B14 Stance",
+            Polarity = StatusPolarity.Neutral,
+            Behavior = StatusBehavior.Stance,
+            DefaultDuration = 2
+        };
+
+        // 1. Attack card with Weakpoint keyword (3x vs debuffed) + AfterAction buff + AfterAction debuff
+        var atkWithKeywordAndSteps = new EffectDefinition
+        {
+            Id = "b14.atk",
+            Kind = EffectKind.Damage,
+            Target = EffectTargetScope.SelectedEnemy,
+            Scaling = StatScaling.Attack,
+            CoefficientBp = 10000,
+            KeywordId = "attack.weakpoint",
+            Sequence = new List<CardEffectStep>
+            {
+                new CardEffectStep
+                {
+                    Timing = CardEffectTiming.AfterAction,
+                    Effect = new EffectOperationDefinition
+                    {
+                        Id = "b14.atk.buff",
+                        Kind = EffectKind.ApplyStatus,
+                        Target = EffectTargetScope.Self,
+                        StatusRecipe = sampleBuff.Clone()
+                    }
+                },
+                new CardEffectStep
+                {
+                    Timing = CardEffectTiming.AfterAction,
+                    Effect = new EffectOperationDefinition
+                    {
+                        Id = "b14.atk.debuff",
+                        Kind = EffectKind.ApplyStatus,
+                        Target = EffectTargetScope.SelectedEnemy,
+                        StatusRecipe = sampleDebuff.Clone()
+                    }
+                }
+            }
+        };
+        // 2. Buff card
+        var buffEffect = new EffectDefinition
+        {
+            Id = "b14.buff",
+            Kind = EffectKind.ApplyStatus,
+            Target = EffectTargetScope.Self,
+            StatusRecipe = sampleBuff.Clone()
+        };
+        // 3. Ultimate with Weakpoint + AfterAction buff (must NOT be disabled)
+        var ultEffect = atkWithKeywordAndSteps.Clone();
+        ultEffect.Id = "b14.ult";
+
+        var hero = MakeTestFighter("test.b14.hero", attack: 1000, defense: 0, maxHealth: 20000,
+            s1Category: CardCategory.AttackDebuff, s1Scope: EffectTargetScope.SelectedEnemy, s1Effect: atkWithKeywordAndSteps,
+            s2Category: CardCategory.Buff, s2Scope: EffectTargetScope.Self, s2Effect: buffEffect,
+            ultCategory: CardCategory.Attack, ultScope: EffectTargetScope.SelectedEnemy, ultEffect: ultEffect);
+        var enemy = MakeTestFighter("test.b14.enemy", attack: 200, defense: 0, maxHealth: 50000);
+
+        // Baseline without Disable Card Effect: Weakpoint triggers on debuffed enemy + buff & debuff apply.
+        var baseState = BattleEngine.Create("b14-base", new[] { hero }, new[] { 0 }, new[] { enemy }, new[] { 0 }, 1410, TeamSide.Player);
+        StatusSystem.Apply(baseState.Opponent.Fighters[0], baseState.Player.Fighters[0].Id, TeamSide.Player,
+            new StatusRecipeDefinition { Id = "status.test.b14-predebuff", Polarity = StatusPolarity.Debuff, Behavior = StatusBehavior.Stat, DefaultDuration = 2 },
+            "b14:pre", "init", 1);
+        var baseAtkCard = new CardState
+        {
+            Id = "b14.card.atk", OwnerFighterId = baseState.Player.Fighters[0].Id, Kind = CardKind.Skill,
+            SkillId = hero.Skills[0].Id, Rank = 1, Category = CardCategory.AttackDebuff, EffectCategory = CardCategory.AttackDebuff,
+            TargetScope = EffectTargetScope.SelectedEnemy
+        };
+        baseState.Player.Hand.Add(baseAtkCard);
+        var baseAfter = PlaySingle(baseState, baseAtkCard, baseState.Opponent.Fighters[0].Id, "b14-base-atk");
+        var baseDmg = baseAfter.Events.Where(e => e.Kind == BattleEventKind.DamageApplied && e.CardId == baseAtkCard.Id).Sum(e => e.Amount);
+        Check(StatusSystem.Count(baseAfter.Player.Fighters[0], recipeId: sampleBuff.Id) == 1, "B14 baseline: buff applies.");
+        Check(StatusSystem.Count(baseAfter.Opponent.Fighters[0], recipeId: sampleDebuff.Id) == 1, "B14 baseline: debuff applies.");
+
+        // With Disable Card Effect: card is NOT blocked, resolves base damage WITHOUT Weakpoint multiplier, and skips buff/debuff.
+        var disState = BattleEngine.Create("b14-dis", new[] { hero }, new[] { 0 }, new[] { enemy }, new[] { 0 }, 1410, TeamSide.Player);
+        StatusSystem.Apply(disState.Opponent.Fighters[0], disState.Player.Fighters[0].Id, TeamSide.Player,
+            new StatusRecipeDefinition { Id = "status.test.b14-predebuff", Polarity = StatusPolarity.Debuff, Behavior = StatusBehavior.Stat, DefaultDuration = 2 },
+            "b14:pre", "init", 1);
+        StatusSystem.Apply(disState.Player.Fighters[0], disState.Opponent.Fighters[0].Id, TeamSide.Opponent,
+            disableCardEffect.Clone(), "b14:dce", "init", 2, duration: 2);
+
+        Check(!StatusSystem.IsCardUseBlocked(disState.Player.Fighters[0], CardCategory.AttackDebuff, 1, false, true),
+            "B14: Disable Card Effect must NOT block using AttackDebuff card.");
+        Check(!StatusSystem.IsCardUseBlocked(disState.Player.Fighters[0], CardCategory.Buff, 1, false, true),
+            "B14: Disable Card Effect must NOT block using Buff card.");
+        Check(StatusSystem.IsCardEffectDisabled(disState.Player.Fighters[0], CardCategory.AttackDebuff, false),
+            "B14: AttackDebuff card effects must be disabled.");
+        Check(StatusSystem.IsCardEffectDisabled(disState.Player.Fighters[0], CardCategory.Buff, false),
+            "B14: Buff card effects must be disabled.");
+        Check(StatusSystem.IsCardEffectDisabled(disState.Player.Fighters[0], CardCategory.Stance, false),
+            "B14: Stance card effects must be disabled under CardEffects.");
+        Check(!StatusSystem.IsCardEffectDisabled(disState.Player.Fighters[0], CardCategory.Recovery, false),
+            "B14: Healing (Recovery) card effects must NOT be disabled.");
+        Check(!StatusSystem.IsCardEffectDisabled(disState.Player.Fighters[0], CardCategory.Attack, true),
+            "B14: Ultimate card effects must NOT be disabled.");
+
+        var disAtkCard = baseAtkCard.Clone();
+        disState.Player.Hand.Add(disAtkCard);
+        var disAfterAtk = PlaySingle(disState, disAtkCard, disState.Opponent.Fighters[0].Id, "b14-dis-atk");
+        Check(disAfterAtk.Events.Any(e => e.Kind == BattleEventKind.CardPlayed && e.CardId == disAtkCard.Id),
+            "B14: Attack card must play normally under Disable Card Effect.");
+        Check(!disAfterAtk.Events.Any(e => e.Kind == BattleEventKind.ActionFizzled && e.CardId == disAtkCard.Id),
+            "B14: Attack card must NOT fizzle under Disable Card Effect.");
+        var disDmg = disAfterAtk.Events.Where(e => e.Kind == BattleEventKind.DamageApplied && e.CardId == disAtkCard.Id).Sum(e => e.Amount);
+        Check(disDmg > 0 && disDmg * 2 < baseDmg,
+            $"B14: Disabled attack card must deal normal damage without Weakpoint multiplier (base={baseDmg}, disabled={disDmg}).");
+        Check(StatusSystem.Count(disAfterAtk.Player.Fighters[0], recipeId: sampleBuff.Id) == 0,
+            "B14: Attack card AfterAction buff must NOT apply under Disable Card Effect.");
+        Check(StatusSystem.Count(disAfterAtk.Opponent.Fighters[0], recipeId: sampleDebuff.Id) == 0,
+            "B14: Attack card AfterAction debuff must NOT apply under Disable Card Effect.");
+
+        // Buff card under Disable Card Effect: plays normally, gains PG, applies NO buff.
+        var disBuffState = BattleEngine.Create("b14-buff", new[] { hero }, new[] { 0 }, new[] { enemy }, new[] { 0 }, 1411, TeamSide.Player);
+        StatusSystem.Apply(disBuffState.Player.Fighters[0], disBuffState.Opponent.Fighters[0].Id, TeamSide.Opponent,
+            disableCardEffect.Clone(), "b14:dce-b", "init", 2, duration: 2);
+        var disBuffCard = new CardState
+        {
+            Id = "b14.card.buff", OwnerFighterId = disBuffState.Player.Fighters[0].Id, Kind = CardKind.Skill,
+            SkillId = hero.Skills[1].Id, Rank = 1, Category = CardCategory.Buff, EffectCategory = CardCategory.Buff,
+            TargetScope = EffectTargetScope.Self
+        };
+        disBuffState.Player.Hand.Add(disBuffCard);
+        var pgBeforeBuff = disBuffState.Player.Fighters[0].PowerGauge;
+        var disAfterBuff = PlaySingle(disBuffState, disBuffCard, disBuffState.Player.Fighters[0].Id, "b14-dis-buff");
+        Check(disAfterBuff.Events.Any(e => e.Kind == BattleEventKind.CardPlayed && e.CardId == disBuffCard.Id),
+            "B14: Buff card must play normally under Disable Card Effect.");
+        Check(disAfterBuff.Player.Fighters[0].PowerGauge > pgBeforeBuff,
+            "B14: Buff card must still grant PG when played.");
+        Check(StatusSystem.Count(disAfterBuff.Player.Fighters[0], recipeId: sampleBuff.Id) == 0,
+            "B14: Buff card must NOT apply its buff under Disable Card Effect.");
+
+        // Ultimate card under Disable Card Effect: NOT disabled (Weakpoint + AfterAction buff + debuff ALL apply).
+        var disUltState = BattleEngine.Create("b14-ult", new[] { hero }, new[] { 0 }, new[] { enemy }, new[] { 0 }, 1410, TeamSide.Player);
+        StatusSystem.Apply(disUltState.Opponent.Fighters[0], disUltState.Player.Fighters[0].Id, TeamSide.Player,
+            new StatusRecipeDefinition { Id = "status.test.b14-predebuff", Polarity = StatusPolarity.Debuff, Behavior = StatusBehavior.Stat, DefaultDuration = 2 },
+            "b14:pre-u", "init", 1);
+        StatusSystem.Apply(disUltState.Player.Fighters[0], disUltState.Opponent.Fighters[0].Id, TeamSide.Opponent,
+            disableCardEffect.Clone(), "b14:dce-u", "init", 2, duration: 2);
+        disUltState.Player.Fighters[0].PowerGauge = 5;
+        var disUltCard = new CardState
+        {
+            Id = "b14.card.ult", OwnerFighterId = disUltState.Player.Fighters[0].Id, Kind = CardKind.Ultimate,
+            UltimateTier = 0, Category = CardCategory.Ultimate, EffectCategory = CardCategory.Attack,
+            TargetScope = EffectTargetScope.SelectedEnemy
+        };
+        disUltState.Player.Hand.Add(disUltCard);
+        var disAfterUlt = PlaySingle(disUltState, disUltCard, disUltState.Opponent.Fighters[0].Id, "b14-dis-ult");
+        var ultDmg = disAfterUlt.Events.Where(e => e.Kind == BattleEventKind.DamageApplied && e.CardId == disUltCard.Id).Sum(e => e.Amount);
+        Check(ultDmg > disDmg * 2,
+            $"B14: Ultimate must keep its Weakpoint multiplier under Disable Card Effect (ult={ultDmg}, disabledAtk={disDmg}).");
+        Check(StatusSystem.Count(disAfterUlt.Player.Fighters[0], recipeId: sampleBuff.Id) == 1,
+            "B14: Ultimate AfterAction buff must still apply under Disable Card Effect.");
+        Check(StatusSystem.Count(disAfterUlt.Opponent.Fighters[0], recipeId: sampleDebuff.Id) == 1,
+            "B14: Ultimate AfterAction debuff must still apply under Disable Card Effect.");
+
+        // Healing (Recovery) card & Stance card under Disable Card Effect vs ExceptStanceAndRecovery.
+        var healEffect = new EffectDefinition
+        {
+            Id = "b14.heal", Kind = EffectKind.Heal, Target = EffectTargetScope.Self,
+            HealScalingStat = StatId.Attack, HealCoefficientBp = 20000
+        };
+        var stanceEffect = new EffectDefinition
+        {
+            Id = "b14.stance", Kind = EffectKind.ApplyStatus, Target = EffectTargetScope.Self,
+            StatusRecipe = sampleStance.Clone()
+        };
+        var supportHero = MakeTestFighter("test.b14.sup", attack: 1000, defense: 0, maxHealth: 20000,
+            s1Category: CardCategory.Recovery, s1Scope: EffectTargetScope.Self, s1Effect: healEffect,
+            s2Category: CardCategory.Stance, s2Scope: EffectTargetScope.Self, s2Effect: stanceEffect);
+
+        var supState = BattleEngine.Create("b14-sup", new[] { supportHero }, new[] { 0 }, new[] { enemy }, new[] { 0 }, 1411, TeamSide.Player);
+        supState.Player.Fighters[0].Health = 10000;
+        StatusSystem.Apply(supState.Player.Fighters[0], supState.Opponent.Fighters[0].Id, TeamSide.Opponent,
+            disableCardEffect.Clone(), "b14:dce-sup", "init", 1, duration: 2);
+        var healCard = new CardState
+        {
+            Id = "b14.card.heal", OwnerFighterId = supState.Player.Fighters[0].Id, Kind = CardKind.Skill,
+            SkillId = supportHero.Skills[0].Id, Rank = 1, Category = CardCategory.Recovery, EffectCategory = CardCategory.Recovery,
+            TargetScope = EffectTargetScope.Self
+        };
+        supState.Player.Hand.Add(healCard);
+        var afterHeal = PlaySingle(supState, healCard, supState.Player.Fighters[0].Id, "b14-heal");
+        Check(afterHeal.Player.Fighters[0].Health > 10000,
+            "B14: Healing (Recovery) card must still heal under Disable Card Effect.");
+
+        var stanceState = BattleEngine.Create("b14-st", new[] { supportHero }, new[] { 0 }, new[] { enemy }, new[] { 0 }, 1412, TeamSide.Player);
+        StatusSystem.Apply(stanceState.Player.Fighters[0], stanceState.Opponent.Fighters[0].Id, TeamSide.Opponent,
+            disableCardEffect.Clone(), "b14:dce-st", "init", 1, duration: 2);
+        var stanceCard = new CardState
+        {
+            Id = "b14.card.stance", OwnerFighterId = stanceState.Player.Fighters[0].Id, Kind = CardKind.Skill,
+            SkillId = supportHero.Skills[1].Id, Rank = 1, Category = CardCategory.Stance, EffectCategory = CardCategory.Stance,
+            TargetScope = EffectTargetScope.Self
+        };
+        stanceState.Player.Hand.Add(stanceCard);
+        var afterStanceBlocked = PlaySingle(stanceState, stanceCard, stanceState.Player.Fighters[0].Id, "b14-stance-dis");
+        Check(StatusSystem.Count(afterStanceBlocked.Player.Fighters[0], recipeId: sampleStance.Id) == 0,
+            "B14: Stance card must NOT apply stance under CardEffects.");
+
+        // Under CardEffectsExceptStanceAndRecovery, Stance card STILL applies stance.
+        var supState2 = BattleEngine.Create("b14-sup2", new[] { supportHero }, new[] { 0 }, new[] { enemy }, new[] { 0 }, 1412, TeamSide.Player);
+        StatusSystem.Apply(supState2.Player.Fighters[0], supState2.Opponent.Fighters[0].Id, TeamSide.Opponent,
+            disableExceptStanceRecovery.Clone(), "b14:dce-exc", "init", 1, duration: 2);
+        var stanceCard2 = stanceCard.Clone();
+        stanceCard2.Id = "b14.card.stance2";
+        supState2.Player.Hand.Add(stanceCard2);
+        var afterStanceAllowed = PlaySingle(supState2, stanceCard2, supState2.Player.Fighters[0].Id, "b14-stance-ok");
+        Check(StatusSystem.Count(afterStanceAllowed.Player.Fighters[0], recipeId: sampleStance.Id) == 1,
+            "B14: Stance card must still apply stance under CardEffectsExceptStanceAndRecovery.");
+    }
+
+    private static void TestB15_EvilFlame()
+    {
+        var evilFlame = StandardEffectDatabase.CreateStatusRecipes()
+            .Single(r => r.Id == "status.debuff.evil-flame");
+        Check(evilFlame.Id != "status.debuff.ignite" && evilFlame.NameKey == "Evil Flame",
+            "B15: Evil Flame must be distinct from Ignite.");
+        Check((evilFlame.Behavior & StatusBehavior.DamageOverTime) != 0,
+            "B15: Evil Flame must be a DoT type debuff.");
+        Check(evilFlame.Tags.Contains(CombatTags.Ignite),
+            "B15: Evil Flame must carry CombatTags.Ignite so Ignite passives work.");
+        Check(evilFlame.EndTurnPowerGaugeLoss == 1,
+            "B15: Evil Flame must reduce Power Gauge by 1 at target turn end.");
+        Check(evilFlame.PeriodicDamage?.CoefficientBp == 4500 &&
+              evilFlame.PeriodicDamage.Timing == StatusTickTiming.TargetTurnEnd &&
+              evilFlame.PeriodicDamage.Scaling == StatusSnapshotScaling.TriggeringHealthDamage,
+            "B15: Evil Flame must deal 45% of triggering damage at target turn end.");
+
+        // Passive mimicking Orochi Chris: on Crit FinalHit, apply 1 stack of Evil Flame for 2 turns.
+        // Plus a second passive reaction that requires TargetHasStatusTag(CombatTags.Ignite) to verify Ignite compatibility.
+        var chrisPassive = new PassiveDefinition
+        {
+            Id = "test.b15.chris-passive",
+            Reactions = new List<PassiveReactionDefinition>
+            {
+                new PassiveReactionDefinition
+                {
+                    Id = "crit-apply-evil-flame",
+                    ExecutionVersion = 1,
+                    Gate = new PassiveGate { Presence = PassivePresence.LivingActive },
+                    Trigger = PassiveEventKind.DamageResolved,
+                    DamageTiming = PassiveDamageTiming.FinalHit,
+                    ActorRelation = PassiveRelation.Self,
+                    TargetRelation = PassiveRelation.Enemies,
+                    CardOriginOnly = true,
+                    RequireCritical = true,
+                    LimitScope = PassiveLimitScope.RootActionTarget,
+                    MaximumActivations = 1,
+                    Commands = new List<PassiveCommandDefinition>
+                    {
+                        new PassiveCommandDefinition
+                        {
+                            Kind = PassiveCommandKind.ExecuteEffect,
+                            Effect = new CardEffectOperationDefinition
+                            {
+                                Id = "apply-evil-flame",
+                                Kind = CardEffectOperationKind.ApplyStatus,
+                                Target = EffectTargetScope.TriggerTarget,
+                                Status = new StatusApplicationRecipe
+                                {
+                                    StatusRecipeId = "status.debuff.evil-flame",
+                                    DurationOverride = 2,
+                                    StackCount = 1,
+                                    ProcChanceBp = 10000
+                                }
+                            }
+                        }
+                    }
+                },
+                new PassiveReactionDefinition
+                {
+                    Id = "ignite-synergy-check",
+                    ExecutionVersion = 1,
+                    Gate = new PassiveGate { Presence = PassivePresence.LivingActive },
+                    Trigger = PassiveEventKind.AfterAction,
+                    ActorRelation = PassiveRelation.Self,
+                    TargetRelation = PassiveRelation.Enemies,
+                    CardOriginOnly = true,
+                    Conditions = new List<EffectConditionDefinition>
+                    {
+                        new EffectConditionDefinition
+                        {
+                            Kind = EffectConditionKind.TargetHasStatusTag,
+                            Subject = ConditionSubject.EventTarget,
+                            Tag = CombatTags.Ignite,
+                            Threshold = 1
+                        }
+                    },
+                    Commands = new List<PassiveCommandDefinition>
+                    {
+                        new PassiveCommandDefinition
+                        {
+                            Kind = PassiveCommandKind.IncrementCounter,
+                            CounterKey = "ignite_passive_triggered",
+                            Amount = 1
+                        }
+                    }
+                }
+            }
+        };
+
+        var guaranteedCritAtk = new EffectDefinition
+        {
+            Id = "b15.crit-atk",
+            Kind = EffectKind.Damage,
+            Target = EffectTargetScope.SelectedEnemy,
+            Scaling = StatScaling.Attack,
+            CoefficientBp = 10000,
+            DamageProfile = new DamageProfileDefinition { GuaranteedCritical = true, CannotBlock = true }
+        };
+        var hero = MakeTestFighter("test.b15.chris", attack: 1000, defense: 0, maxHealth: 20000,
+            s1Category: CardCategory.Attack, s1Scope: EffectTargetScope.SelectedEnemy, s1Effect: guaranteedCritAtk,
+            passive: chrisPassive);
+        var enemy = MakeTestFighter("test.b15.enemy", attack: 200, defense: 0, maxHealth: 50000);
+
+        var state = BattleEngine.Create("b15", new[] { hero }, new[] { 0 }, new[] { enemy }, new[] { 0 }, 1501, TeamSide.Player);
+        state.Opponent.Fighters[0].PowerGauge = 3;
+        var card = new CardState
+        {
+            Id = "b15.card.s1", OwnerFighterId = state.Player.Fighters[0].Id, Kind = CardKind.Skill,
+            SkillId = hero.Skills[0].Id, Rank = 1, Category = CardCategory.Attack, EffectCategory = CardCategory.Attack,
+            TargetScope = EffectTargetScope.SelectedEnemy
+        };
+        state.Player.Hand.Add(card);
+
+        var afterHit = PlaySingle(state, card, state.Opponent.Fighters[0].Id, "b15-hit");
+        var targetAfterHit = afterHit.Opponent.Fighters[0];
+        var hitHealthLoss = afterHit.Events
+            .Where(e => e.Kind == BattleEventKind.DamageApplied && e.CardId == card.Id && e.TargetId == targetAfterHit.Id)
+            .Sum(e => e.HealthLost);
+        Check(hitHealthLoss > 0, "B15: Crit attack must deal health damage.");
+        Check(StatusSystem.Count(targetAfterHit, recipeId: "status.debuff.evil-flame") == 1,
+            "B15: Crit passive must apply 1 stack of Evil Flame.");
+        Check(StatusSystem.Count(targetAfterHit, recipeId: "status.debuff.ignite") == 0,
+            "B15: Evil Flame must NOT be applied as status.debuff.ignite.");
+        Check(StatusSystem.Count(targetAfterHit, requiredTag: CombatTags.Ignite) == 1,
+            "B15: Evil Flame must be counted as Ignite tag.");
+        Check(CharacterPassiveRuntime.Counter(afterHit.Player.Fighters[0], "ignite_passive_triggered") == 1,
+            "B15: Passive requiring CombatTags.Ignite must trigger when target has Evil Flame.");
+
+        // End Opponent's turn -> Evil Flame ticks: -1 Power Gauge and 45% of triggering health damage as DoT.
+        var hpBeforeEnd = targetAfterHit.Health;
+        var pgBeforeEnd = targetAfterHit.PowerGauge;
+        var endOpponentPlan = new TurnPlan { RequestId = "b15-opp-pass", ExpectedRevision = afterHit.Revision, Actions = new List<PlannedAction>() };
+        Check(BattleEngine.TryResolvePlan(afterHit, endOpponentPlan, out var afterOppEnd, out var err), "B15 pass failed: " + err);
+        var targetAfterEnd = afterOppEnd.Opponent.Fighters[0];
+        Check(targetAfterEnd.PowerGauge == pgBeforeEnd - 1,
+            $"B15: Evil Flame must reduce target Power Gauge by 1 at turn end (before={pgBeforeEnd}, after={targetAfterEnd.PowerGauge}).");
+        var dotDamage = hpBeforeEnd - targetAfterEnd.Health;
+        var expectedDot = (int)((long)hitHealthLoss * 4500 / 10000);
+        Check(Math.Abs(dotDamage - expectedDot) <= 2,
+            $"B15: Evil Flame must deal ~45% of triggering damage at turn end (expected~={expectedDot}, got={dotDamage}).");
     }
 
     private static bool HasOfficialMiddleAssets() =>

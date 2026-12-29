@@ -30,6 +30,7 @@ namespace FightingAllstar.Presentation.Combat
         public Color Poison = new Color(.4f, 1f, .2f);
         public Color Shock = new Color(.25f, .8f, 1f);
         public Color Ignite = new Color(1f, .37f, .06f);
+        public Color EvilFlame = new Color(.68f, .18f, 1f);
 
         [Header("Special statuses — starting values; test aura direction and stacked effects")]
         [Range(.4f, 1.2f)] public float ExplosionDuration = .8f;

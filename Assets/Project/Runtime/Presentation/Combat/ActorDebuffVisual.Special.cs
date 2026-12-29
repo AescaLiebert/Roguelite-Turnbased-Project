@@ -23,6 +23,7 @@ namespace FightingAllstar.Presentation.Combat
                 case ActorVisualEffectKind.Explosion:
                 case ActorVisualEffectKind.ExplosionDetonation: return settings.Explosion;
                 case ActorVisualEffectKind.Rejuvenation: return settings.Rejuvenation;
+                case ActorVisualEffectKind.EvilFlame: return settings.EvilFlame;
                 default: return settings.Ignite;
             }
         }

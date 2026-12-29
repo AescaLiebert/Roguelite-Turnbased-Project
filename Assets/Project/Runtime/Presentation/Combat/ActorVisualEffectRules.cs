@@ -12,7 +12,7 @@ namespace FightingAllstar.Presentation.Combat
         CardDisable, ExtortBuff, ExtortDebuff, Explosion, Rejuvenation, ExplosionDetonation,
         Freeze, FrostBite, GlacialWaltz, GuhuaSword, Raincutter,
         BasicStatIncrease, BasicStatDecrease, DamageModifyIncrease, DamageModifyDecrease,
-        DebuffImmunity, Evade, ResistanceUp, AdditionalDamageImmunity
+        DebuffImmunity, Evade, ResistanceUp, AdditionalDamageImmunity, EvilFlame
     }
 
     /// <summary>Presentation-only mapping. Uses recipe semantics, including bundles and potency.</summary>
@@ -54,7 +54,9 @@ namespace FightingAllstar.Presentation.Combat
         public static bool IsPersistentDebuff(ActorVisualEffectKind kind) =>
             IsPersistentStatus(kind) && kind != ActorVisualEffectKind.ExtortBuff && kind != ActorVisualEffectKind.Rejuvenation &&
             kind != ActorVisualEffectKind.GlacialWaltz && !IsHydroStatus(kind) &&
-            !IsPersistentModelStatusVfx(kind);
+            kind != ActorVisualEffectKind.DebuffImmunity &&
+            kind != ActorVisualEffectKind.AdditionalDamageImmunity &&
+            kind != ActorVisualEffectKind.Evade;
 
         public static bool IsPersistentStatus(ActorVisualEffectKind kind) =>
             ((kind >= ActorVisualEffectKind.Paralyze && kind <= ActorVisualEffectKind.Rejuvenation) &&
@@ -64,7 +66,9 @@ namespace FightingAllstar.Presentation.Combat
         public static bool IsPersistentModelStatusVfx(ActorVisualEffectKind kind) =>
             kind == ActorVisualEffectKind.DebuffImmunity ||
             kind == ActorVisualEffectKind.AdditionalDamageImmunity ||
-            kind == ActorVisualEffectKind.Evade;
+            kind == ActorVisualEffectKind.Evade ||
+            kind == ActorVisualEffectKind.Ignite ||
+            kind == ActorVisualEffectKind.EvilFlame;
 
         public static bool IsTriggeredModelStatusVfx(ActorVisualEffectKind kind) =>
             kind == ActorVisualEffectKind.ResistanceUp ||
@@ -117,7 +121,8 @@ namespace FightingAllstar.Presentation.Combat
                 // Preserve the historical 'posion' alias used by the authored Poison visual.
                 if (Matches(recipe, CombatTags.Poison, "poison") || Matches(recipe, "status.posion", "posion")) return ActorVisualEffectKind.Poison;
                 if (Matches(recipe, CombatTags.Shock, "shock")) return ActorVisualEffectKind.Shock;
-                if (Matches(recipe, CombatTags.Ignite, "ignite")) return ActorVisualEffectKind.Ignite;
+                if (Matches(recipe, CombatTags.EvilFlame, "evil-flame")) return ActorVisualEffectKind.EvilFlame;
+                if (Matches(recipe, CombatTags.Ignite, "ignite") || Matches(recipe, "status.reaction.burning", "burning")) return ActorVisualEffectKind.Ignite;
             }
             if (Matches(recipe, "status.extort", "extort"))
                 return recipe.Polarity == StatusPolarity.Buff ? ActorVisualEffectKind.ExtortBuff : ActorVisualEffectKind.ExtortDebuff;
@@ -188,6 +193,16 @@ namespace FightingAllstar.Presentation.Combat
             {
                 var kind = PersistentStatus(status?.Recipe);
                 if (IsPersistentStatus(kind) && !result.Contains(kind)) result.Add(kind);
+            }
+            if (fighter.ElementStatuses?.ReactionStatuses != null)
+            {
+                foreach (var reaction in fighter.ElementStatuses.ReactionStatuses)
+                {
+                    if (reaction != null && reaction.RemainingDuration > 0 &&
+                        reaction.Reaction == ElementalReactionId.Burning &&
+                        !result.Contains(ActorVisualEffectKind.Ignite))
+                        result.Add(ActorVisualEffectKind.Ignite);
+                }
             }
             return result;
         }

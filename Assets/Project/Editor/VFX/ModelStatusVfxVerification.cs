@@ -63,7 +63,11 @@ namespace FightingAllstar.EditorTools.VFX
                 BuildModelStatusVfx.TexSpeedLinePath,
                 BuildModelStatusVfx.TexResistGroundRingPath,
                 BuildModelStatusVfx.TexSpotlightRaysPath,
-                BuildModelStatusVfx.TexLockFlarePath
+                BuildModelStatusVfx.TexLockFlarePath,
+                BuildModelStatusVfx.TexAnimeFlameFlipbookPath,
+                BuildModelStatusVfx.TexAnimeFlameCorePath,
+                BuildModelStatusVfx.TexFlameGroundRingPath,
+                BuildModelStatusVfx.TexFlameEmberPath
             })
             {
                 var imp = AssetImporter.GetAtPath(texPath) as TextureImporter;
@@ -76,7 +80,9 @@ namespace FightingAllstar.EditorTools.VFX
                 ActorVisualEffectKind.AdditionalDamageImmunity,
                 ActorVisualEffectKind.Evade,
                 ActorVisualEffectKind.ResistanceUp,
-                ActorVisualEffectKind.CardDisable
+                ActorVisualEffectKind.CardDisable,
+                ActorVisualEffectKind.Ignite,
+                ActorVisualEffectKind.EvilFlame
             })
             {
                 var preset = catalog.FindPreset(kind);
@@ -96,6 +102,8 @@ namespace FightingAllstar.EditorTools.VFX
             Check(catalog.FindPreset(ActorVisualEffectKind.AdditionalDamageImmunity).enableModelGlow, "AdditionalDamageImmunity enables soft purple model glow");
             Check(catalog.FindPreset(ActorVisualEffectKind.ResistanceUp).isOneShotTrigger, "ResistanceUp is One-Shot Trigger (no loop)");
             Check(catalog.FindPreset(ActorVisualEffectKind.CardDisable).isOneShotTrigger, "CardDisable is One-Shot Trigger (no loop)");
+            Check(catalog.FindPreset(ActorVisualEffectKind.Ignite).vfxAsset == catalog.FindPreset(ActorVisualEffectKind.EvilFlame).vfxAsset,
+                "Ignite and EvilFlame share the same GPU-instanced VFX Graph asset with palette overrides");
         }
 
         private static void VerifyMappingRules()
@@ -133,6 +141,14 @@ namespace FightingAllstar.EditorTools.VFX
             Check(!ActorVisualEffectRules.IsPersistentDebuff(ActorVisualEffectKind.DebuffImmunity), "DebuffImmunity is a buff, not a debuff");
             Check(!ActorVisualEffectRules.IsPersistentDebuff(ActorVisualEffectKind.AdditionalDamageImmunity), "AdditionalDamageImmunity is a buff, not a debuff");
             Check(!ActorVisualEffectRules.IsPersistentDebuff(ActorVisualEffectKind.Evade), "Evade is a buff, not a debuff");
+            CheckPersistent(new StatusRecipeDefinition { Id = "status.debuff.ignite", Polarity = StatusPolarity.Debuff, Tags = new List<string> { CombatTags.Ignite } },
+                ActorVisualEffectKind.Ignite, "status.debuff.ignite -> Ignite");
+            CheckPersistent(new StatusRecipeDefinition { Id = "status.reaction.burning", Polarity = StatusPolarity.Debuff },
+                ActorVisualEffectKind.Ignite, "status.reaction.burning -> Ignite");
+            CheckPersistent(new StatusRecipeDefinition { Id = "status.debuff.evil-flame", Polarity = StatusPolarity.Debuff, Tags = new List<string> { CombatTags.EvilFlame, CombatTags.Ignite } },
+                ActorVisualEffectKind.EvilFlame, "status.debuff.evil-flame -> EvilFlame (Purple)");
+            Check(ActorVisualEffectRules.IsPersistentDebuff(ActorVisualEffectKind.Ignite), "Ignite remains a persistent debuff");
+            Check(ActorVisualEffectRules.IsPersistentDebuff(ActorVisualEffectKind.EvilFlame), "EvilFlame is a persistent debuff");
         }
 
         private static void CheckPersistent(StatusRecipeDefinition recipe, ActorVisualEffectKind expected, string label)
@@ -152,8 +168,12 @@ namespace FightingAllstar.EditorTools.VFX
                 ave.EnterStatus(ActorVisualEffectKind.DebuffImmunity);
                 ave.EnterStatus(ActorVisualEffectKind.AdditionalDamageImmunity);
                 ave.EnterStatus(ActorVisualEffectKind.Evade);
-                Check(ave.ActiveModelStatusCount == 3 && ave.ActiveStatusCount == 3,
-                    "All 3 persistent Model Status VFX (DebuffImmunity, AddDmgImmunity, Evade) activate cleanly");
+                ave.EnterStatus(ActorVisualEffectKind.Ignite);
+                ave.EnterStatus(ActorVisualEffectKind.EvilFlame);
+                Check(ave.ActiveModelStatusCount == 5 && ave.ActiveStatusCount == 5,
+                    "All 5 persistent Model Status VFX (Immunities, Evade, Ignite, EvilFlame) activate cleanly");
+                Check(ave.ActiveDebuffCount == 2,
+                    "Ignite and EvilFlame count as persistent debuffs");
                 Check(ave.HasActiveModelGlow, "Soft Model Glow shell activates for Immunity status");
 
                 // One-shot triggers via Play()
@@ -161,7 +181,7 @@ namespace FightingAllstar.EditorTools.VFX
                 ave.Play(ActorVisualEffectKind.CardDisable);
                 Check(ave.ActiveTriggeredModelStatusCount == 2,
                     "ResistanceUp & CardDisable trigger via Play() as one-shot triggers");
-                Check(ave.ActiveModelStatusCount == 3,
+                Check(ave.ActiveModelStatusCount == 5,
                     "One-shot triggers do NOT inflate persistent ActiveModelStatusCount");
 
                 ave.SynchronizeStatuses(Array.Empty<ActorVisualEffectKind>());
@@ -251,8 +271,8 @@ namespace FightingAllstar.EditorTools.VFX
             vfx.initialEventName = string.Empty;
             vfx.pause = true;
 
-            // 9 columns:
-            // [Immunity_Enter, Immunity_Loop, AddDmgImm_Enter, AddDmgImm_Loop, Evade_Loop, Resist_Trigger, Resist_After, Disable_Trigger, Disable_After]
+            // 13 columns:
+            // [Immunity_Enter, Immunity_Loop, AddDmgImm_Enter, AddDmgImm_Loop, Evade_Loop, Resist_Trigger, Resist_After, Disable_Trigger, Disable_After, Ignite_Enter, Ignite_Loop, EvilFlame_Enter, EvilFlame_Loop]
             var shots = new (ActorVisualEffectKind kind, string evt, float tSec, string label)[]
             {
                 (ActorVisualEffectKind.DebuffImmunity,           "OnEnter", 0.12f, "Immunity_Enter"),
@@ -263,7 +283,11 @@ namespace FightingAllstar.EditorTools.VFX
                 (ActorVisualEffectKind.ResistanceUp,             "OnEnter", 0.22f, "Resist_Trigger"),
                 (ActorVisualEffectKind.ResistanceUp,             "OnEnter", 0.96f, "Resist_After"),
                 (ActorVisualEffectKind.CardDisable,              "OnEnter", 0.34f, "Disable_Trigger"),
-                (ActorVisualEffectKind.CardDisable,              "OnEnter", 1.08f, "Disable_After")
+                (ActorVisualEffectKind.CardDisable,              "OnEnter", 1.08f, "Disable_After"),
+                (ActorVisualEffectKind.Ignite,                   "OnEnter", 0.14f, "Ignite_Enter"),
+                (ActorVisualEffectKind.Ignite,                   "OnLoop",  0.75f, "Ignite_Loop"),
+                (ActorVisualEffectKind.EvilFlame,                "OnEnter", 0.14f, "EvilFlame_Enter"),
+                (ActorVisualEffectKind.EvilFlame,                "OnLoop",  0.75f, "EvilFlame_Loop")
             };
 
             const int w = 280, h = 340;

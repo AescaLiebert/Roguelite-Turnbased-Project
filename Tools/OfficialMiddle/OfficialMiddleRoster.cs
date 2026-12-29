@@ -549,7 +549,7 @@ namespace GenerateOfficialMiddle
                 Stats(3860, 545, 270, 5900, 40, 15, 20, 45, 165, 30, 30, 105, 0, 0, 15),
                 SsrGrowth(),
                 "ทุกการใช้การ์ดจะเพิ่มอัตราคริ 7%(สูงสุด35%) เเละเพิ่มดาเมจคริติคอล 15%(สูงสุด 75%) หากโจมตีติดคริจะติดไฟโลกันตร์ 1 ชิ้น 2 เทิร์น",
-                "Each card used increases own Crit Chance by <color=#FBBF24><b>7%</b></color> (max <color=#FBBF24><b>35%</b></color>) and Crit Damage by <color=#FBBF24><b>15%</b></color> (max <color=#FBBF24><b>75%</b></color>). Critical hits apply 1 stack of <color=#38BDF8><b>Ignite</b></color> for <color=#FBBF24><b>2 turns</b></color>.",
+                "Each card used increases own Crit Chance by <color=#FBBF24><b>7%</b></color> (max <color=#FBBF24><b>35%</b></color>) and Crit Damage by <color=#FBBF24><b>15%</b></color> (max <color=#FBBF24><b>75%</b></color>). Critical hits apply 1 stack of <color=#38BDF8><b>Evil Flame</b></color> for <color=#FBBF24><b>2 turns</b></color>.",
                 "[Holy Relic : เพิ่มอัตราคริติคอลทีม 12%(36%LV.MAX)(ใช้ได้เเม้อยู่ในตำเเหน่งช่องSUB)]");
 
             c.ReviewNotes.Add("Counter cap set to 5 stacks (+7% Crit Chance / +15% Crit Damage per stack -> exact +35% / +75% maximum).");
@@ -598,7 +598,7 @@ namespace GenerateOfficialMiddle
                         Id = "apply-ignite",
                         Kind = CardEffectOperationKind.ApplyStatus,
                         Target = EffectTargetScope.TriggerTarget,
-                        Status = new StatusApplicationRecipe { StatusRecipeId = "status.debuff.ignite", DurationOverride = 2, StackCount = 1, ProcChanceBp = 10000 }
+                        Status = new StatusApplicationRecipe { StatusRecipeId = "status.debuff.evil-flame", DurationOverride = 2, StackCount = 1, ProcChanceBp = 10000 }
                     })
                 }
             });

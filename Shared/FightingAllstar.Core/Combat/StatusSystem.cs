@@ -814,12 +814,28 @@ namespace FightingAllstar.Core.Combat
                 _ => CardCategoryMask.None
             };
             if (!isUltimate && rank >= 2) requested |= CardCategoryMask.RankTwoOrThree;
-            if (includesCardEffect)
+            foreach (var status in statuses)
             {
-                requested |= CardCategoryMask.CardEffects;
-                if (category != CardCategory.Stance && category != CardCategory.Recovery)
-                    requested |= CardCategoryMask.CardEffectsExceptStanceAndRecovery;
+                if (status?.Recipe == null || (status.Recipe.DisableMask & requested) == 0) continue;
+                if (assumeCleansed && IsCleansableDebuff(status)) continue;
+                return true;
             }
+            return false;
+        }
+
+        public static bool IsCardEffectDisabled(FighterState fighter, CardCategory category, bool isUltimate) =>
+            IsCardEffectDisabledCore(fighter, category, isUltimate, assumeCleansed: false);
+
+        private static bool IsCardEffectDisabledCore(FighterState fighter, CardCategory category, bool isUltimate,
+            bool assumeCleansed)
+        {
+            if (isUltimate || category == CardCategory.Ultimate || category == CardCategory.Recovery)
+                return false;
+            var statuses = fighter?.Statuses?.Instances;
+            if (statuses == null) return false;
+            var requested = CardCategoryMask.CardEffects;
+            if (category != CardCategory.Stance)
+                requested |= CardCategoryMask.CardEffectsExceptStanceAndRecovery;
             foreach (var status in statuses)
             {
                 if (status?.Recipe == null || (status.Recipe.DisableMask & requested) == 0) continue;
@@ -851,6 +867,8 @@ namespace FightingAllstar.Core.Combat
             var alreadyCleansed = cleansedFighterIds.Contains(owner.Id);
             if (IsCardUseBlockedCore(owner, category, card.Rank, card.Kind == CardKind.Ultimate,
                 includesCardEffect, assumeCleansed: alreadyCleansed)) return;
+            if (IsCardEffectDisabledCore(owner, category, card.Kind == CardKind.Ultimate,
+                assumeCleansed: alreadyCleansed)) return;
 
             CollectCleanseOperationTargets(effect, card, owner, targetFighterId, team, cleansedFighterIds);
             if (effect.Sequence == null) return;

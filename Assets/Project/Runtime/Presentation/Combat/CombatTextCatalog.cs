@@ -62,6 +62,7 @@ namespace FightingAllstar.Presentation.Combat
             new Term("Despair", "Heals a portion of the hero's missing HP on a critical hit."),
             new Term("Wave", "Reduces damage dealt for each enemy on the field."),
             new Term("Ignite", "Increases damage taken by 10% per stack.", "Ignites"),
+            new Term("Evil Flame", "Considered Ignite. Reduces Power Gauge by 1 and deals damage over time equal to " + StandardDotRules.EvilFlameBp / 100 + "% of damage dealt at the end of the affected target's turn."),
             new Term("Poison", "Deals damage over time equal to " + StandardDotRules.PoisonBp / 100 + "% of damage dealt at the end of the affected target's turn."),
             new Term("Bleed", "Deals damage over time equal to " + StandardDotRules.BleedBp / 100 + "% of damage dealt at the end of the affected target's turn.", "Bleeding"),
             new Term("Shock", "Deals damage over time equal to " + StandardDotRules.ShockBp / 100 + "% of damage dealt at the end of the affected target's turn."),

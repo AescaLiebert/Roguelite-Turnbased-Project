@@ -417,6 +417,8 @@ namespace FightingAllstar.Presentation.Combat
                 parts.Add("Deals " + (r.PeriodicDamage.Scaling == StatusSnapshotScaling.Fixed ? r.PeriodicDamage.FixedAmount.ToString() :
                     (r.PeriodicDamage.CoefficientBp / 100d).ToString("0.##") + "% of " + Label(r.PeriodicDamage.Scaling.ToString())) +
                     " damage · " + Label(r.PeriodicDamage.Timing.ToString()) + ".");
+            if (r.EndTurnPowerGaugeLoss > 0)
+                parts.Add("Reduces Power Gauge by " + r.EndTurnPowerGaugeLoss + " at target turn end.");
             if (r.DebuffImmunity) parts.Add("Prevents debuffs.");
             if (r.AdditionalDamageImmunity) parts.Add("Prevents additional damage.");
             if (r.DamageImmunity) parts.Add("Immune to all damage, including ultimates, additional damage and DOT.");

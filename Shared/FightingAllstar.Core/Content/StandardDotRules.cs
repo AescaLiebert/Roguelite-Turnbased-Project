@@ -5,7 +5,7 @@ namespace FightingAllstar.Core.Content
     /// <summary>Database-owned DOT coefficients shared by authored content, live statuses and old snapshots.</summary>
     public static class StandardDotRules
     {
-        public const int ShockBp = 4500, PoisonBp = 4500, BleedBp = 7000;
+        public const int ShockBp = 4500, PoisonBp = 4500, BleedBp = 7000, EvilFlameBp = 4500;
 
         public static string Name(DotType type) => type == DotType.FrostBite ? "Frost Bite" : type.ToString();
 
@@ -47,6 +47,7 @@ namespace FightingAllstar.Core.Content
                 case "status.debuff.shock": case CombatTags.Shock: return ShockBp;
                 case "status.debuff.poison": case CombatTags.Poison: return PoisonBp;
                 case "status.debuff.bleed": case CombatTags.Bleed: return BleedBp;
+                case "status.debuff.evil-flame": case CombatTags.EvilFlame: return EvilFlameBp;
                 default: return 0;
             }
         }

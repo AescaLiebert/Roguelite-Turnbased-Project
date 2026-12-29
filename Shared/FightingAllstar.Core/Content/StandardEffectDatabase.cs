@@ -54,6 +54,15 @@ namespace FightingAllstar.Core.Content
                     Tags = new List<string> { CombatTags.Ignite, "status.dot" },
                     Modifiers = new List<StatModifierDefinition> { new StatModifierDefinition {
                         Target = ModifierTarget.DamageTaken, Operation = ModifierOperation.PercentagePoints, Amount = 1000 } } },
+                new StatusRecipeDefinition { Id = "status.debuff.evil-flame", NameKey = "Evil Flame",
+                    Polarity = StatusPolarity.Debuff, Behavior = StatusBehavior.DamageOverTime,
+                    Stacking = StatusStackingPolicy.IndependentStacks, Identity = StatusIdentityScope.RecipeAndSource,
+                    DurationClock = StatusDurationClock.TargetTurnEnd, DefaultDuration = 2, MaxStacks = 10,
+                    EndTurnPowerGaugeLoss = 1,
+                    Tags = new List<string> { CombatTags.EvilFlame, CombatTags.Ignite, "status.dot" },
+                    PeriodicDamage = new PeriodicDamageDefinition {
+                        Family = DamageFamily.DamageOverTime, Timing = StatusTickTiming.TargetTurnEnd,
+                        Scaling = StatusSnapshotScaling.TriggeringHealthDamage, CoefficientBp = StandardDotRules.EvilFlameBp } },
                 new StatusRecipeDefinition { Id = "status.buff.rejuvenation", Polarity = StatusPolarity.Neutral,
                     Behavior = StatusBehavior.Heal, Stacking = StatusStackingPolicy.AddStacks, MaxStacks = 3,
                     DefaultDuration = 2, PeriodicHealing = new PeriodicHealingDefinition {

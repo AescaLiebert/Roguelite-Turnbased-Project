@@ -528,7 +528,9 @@ namespace FightingAllstar.Presentation.Combat
         }
 
         private static bool IsExpiredStatusMessage(string message) =>
-            !string.IsNullOrEmpty(message) && message.IndexOf("expired", System.StringComparison.OrdinalIgnoreCase) >= 0;
+            !string.IsNullOrEmpty(message) &&
+            (message.IndexOf("expired", System.StringComparison.OrdinalIgnoreCase) >= 0 ||
+             message.IndexOf("Counter stance consumed", System.StringComparison.OrdinalIgnoreCase) >= 0);
 
         private static bool IsSimultaneousFeedback(BattleEventKind kind) =>
             kind == BattleEventKind.DamageApplied || kind == BattleEventKind.HealApplied ||

@@ -10,6 +10,7 @@ namespace FightingAllstar.Core.Content
             // DoTs
             ["status.debuff.poison"] = "Poison",
             ["status.debuff.ignite"] = "Ignite",
+            ["status.debuff.evil-flame"] = "Evil Flame",
             ["status.debuff.bleed"] = "Bleed",
             ["status.debuff.shock"] = "Shock",
             ["status.debuff.frost-bite"] = "Frost Bite",

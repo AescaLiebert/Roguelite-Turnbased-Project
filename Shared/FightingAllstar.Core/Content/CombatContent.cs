@@ -41,6 +41,7 @@ namespace FightingAllstar.Core.Content
     public static class CombatTags
     {
         public const string Ignite = "status.ignite";
+        public const string EvilFlame = "status.evil-flame";
         public const string Bleed = "status.bleed";
         public const string Shock = "status.shock";
         public const string Poison = "status.poison";

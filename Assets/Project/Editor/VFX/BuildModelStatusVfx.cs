@@ -82,8 +82,12 @@ namespace FightingAllstar.EditorTools.VFX
             var texChainLinks = GenerateChainLinksTexture(TexChainLinksPath);
             var texPadlock = GeneratePadlockTexture(TexPadlockPath);
             var texGlowOrb = AssetDatabase.LoadAssetAtPath<Texture2D>(BuildHeadStatusVfx.TexGlowOrbPath) ?? texRadiant;
+            var texFlameFlipbook = GenerateAnimeFlameFlipbookTexture(TexAnimeFlameFlipbookPath);
+            var texFlameCore = GenerateAnimeFlameCoreTexture(TexAnimeFlameCorePath);
+            var texFlameGroundRing = GenerateFlameGroundRingTexture(TexFlameGroundRingPath);
+            var texFlameEmber = GenerateFlameEmberTexture(TexFlameEmberPath);
 
-            // 3. Build all 5 GPU-instanced Unity 6.7 VFX Graph assets
+            // 3. Build all GPU-instanced Unity 6.7 VFX Graph assets
             var vfxImmunity = BuildImmunityGraph(VfxDebuffImmunityPath, meshSmallWisp, texRibbon, texRadiant, texGlowOrb,
                 burstColor: new Vector3(1.85f, 1.88f, 2.00f),
                 wispColorA: new Vector3(1.70f, 1.75f, 1.90f),
@@ -99,6 +103,7 @@ namespace FightingAllstar.EditorTools.VFX
             var vfxEvade = BuildEvadeGraph(VfxEvadePath, texSpeedLine);
             var vfxResist = BuildResistanceUpGraph(VfxResistanceUpPath, meshDisk, meshCone, texGroundRing, texSpotRays, texGlowOrb);
             var vfxDisable = BuildDisableChainLockGraph(VfxDisableChainPath, meshChain, texChainLinks, texPadlock, texLockFlare, texGlowOrb);
+            var vfxIgnite = BuildIgniteGraph(VfxIgnitePath, meshDisk, texFlameFlipbook, texFlameCore, texFlameGroundRing, texFlameEmber);
 
             // 4. Create Prefabs & wire Resources/ModelStatusVfxCatalog.asset
             var presets = new List<ModelStatusVfxPreset>
@@ -121,7 +126,27 @@ namespace FightingAllstar.EditorTools.VFX
 
                 CreatePreset(ActorVisualEffectKind.CardDisable, "Disable (Chain Lock)", "PF_ModelStatus_DisableChainLock",
                     vfxDisable, isOneShot: true, triggerDuration: 0.96f, enterDuration: 0.96f, exitTail: 0.25f, scaleMul: 1.0f,
-                    enableModelGlow: false, modelGlowColor: Color.white, modelGlowAlpha: 0f)
+                    enableModelGlow: false, modelGlowColor: Color.white, modelGlowAlpha: 0f),
+
+                // Normal Burning / Ignite — Blazing Anime Fire (Pyro HDR + Dark Char Soot Ink)
+                CreatePreset(ActorVisualEffectKind.Ignite, "Ignite / Burning", "PF_ModelStatus_Ignite",
+                    vfxIgnite, isOneShot: false, triggerDuration: 0.90f, enterDuration: 0.36f, exitTail: 0.35f, scaleMul: 1.0f,
+                    enableModelGlow: false, modelGlowColor: Color.white, modelGlowAlpha: 0f,
+                    overridePalette: true,
+                    coreColor: new Color(2.65f, 2.25f, 0.85f, 1f),
+                    midColor:  new Color(1.80f, 0.56f, 0.06f, 1f),
+                    rimColor:  new Color(1.08f, 0.12f, 0.02f, 1f),
+                    inkColor:  new Color(0.09f, 0.02f, 0.01f, 1f)),
+
+                // Evil Flame (Orochi Chris) — Identical VFX Graph recolored to Purple Flames!
+                CreatePreset(ActorVisualEffectKind.EvilFlame, "Evil Flame", "PF_ModelStatus_EvilFlame",
+                    vfxIgnite, isOneShot: false, triggerDuration: 0.90f, enterDuration: 0.36f, exitTail: 0.35f, scaleMul: 1.0f,
+                    enableModelGlow: false, modelGlowColor: Color.white, modelGlowAlpha: 0f,
+                    overridePalette: true,
+                    coreColor: new Color(2.65f, 1.72f, 3.00f, 1f),
+                    midColor:  new Color(1.42f, 0.22f, 2.25f, 1f),
+                    rimColor:  new Color(0.62f, 0.06f, 1.25f, 1f),
+                    inkColor:  new Color(0.07f, 0.015f, 0.14f, 1f))
             };
 
             var catalog = AssetDatabase.LoadAssetAtPath<ModelStatusVfxCatalog>(CatalogAssetPath);
@@ -137,7 +162,7 @@ namespace FightingAllstar.EditorTools.VFX
 
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
-            return "Model Status VFX Graph Suite built cleanly (5 VFX Graphs + 5 Prefabs + URP Fresnel Glow + Catalog).";
+            return "Model Status VFX Graph Suite built cleanly (6 VFX Graphs + 7 Prefabs + URP Fresnel Glow + Catalog).";
         }
 
         private static Material EnsureSoftModelGlowMaterial(string assetPath)
@@ -167,7 +192,8 @@ namespace FightingAllstar.EditorTools.VFX
         private static ModelStatusVfxPreset CreatePreset(
             ActorVisualEffectKind kind, string title, string prefabName,
             VisualEffectAsset vfxAsset, bool isOneShot, float triggerDuration, float enterDuration, float exitTail,
-            float scaleMul, bool enableModelGlow, Color modelGlowColor, float modelGlowAlpha)
+            float scaleMul, bool enableModelGlow, Color modelGlowColor, float modelGlowAlpha,
+            bool overridePalette = false, Color? coreColor = null, Color? midColor = null, Color? rimColor = null, Color? inkColor = null)
         {
             var preset = new ModelStatusVfxPreset
             {
@@ -182,7 +208,12 @@ namespace FightingAllstar.EditorTools.VFX
                 intensity = 1.0f,
                 enableModelGlow = enableModelGlow,
                 modelGlowColor = modelGlowColor,
-                modelGlowAlpha = modelGlowAlpha
+                modelGlowAlpha = modelGlowAlpha,
+                overridePalette = overridePalette,
+                coreColor = coreColor ?? new Color(2.65f, 2.25f, 0.85f, 1f),
+                midColor = midColor ?? new Color(1.80f, 0.56f, 0.06f, 1f),
+                rimColor = rimColor ?? new Color(1.08f, 0.12f, 0.02f, 1f),
+                inkColor = inkColor ?? new Color(0.09f, 0.02f, 0.01f, 1f)
             };
 
             var prefabPath = PrefabsDir + "/" + prefabName + ".prefab";
@@ -192,6 +223,13 @@ namespace FightingAllstar.EditorTools.VFX
                 var vfx = go.AddComponent<VisualEffect>();
                 vfx.initialEventName = "OnEnter";
                 vfx.visualEffectAsset = vfxAsset;
+                if (overridePalette)
+                {
+                    if (vfx.HasVector4(AnimeVfxIds.CoreColor)) vfx.SetVector4(AnimeVfxIds.CoreColor, preset.coreColor);
+                    if (vfx.HasVector4(AnimeVfxIds.MidColor)) vfx.SetVector4(AnimeVfxIds.MidColor, preset.midColor);
+                    if (vfx.HasVector4(AnimeVfxIds.RimColor)) vfx.SetVector4(AnimeVfxIds.RimColor, preset.rimColor);
+                    if (vfx.HasVector4(AnimeVfxIds.InkColor)) vfx.SetVector4(AnimeVfxIds.InkColor, preset.inkColor);
+                }
                 var ctrl = go.AddComponent<AnimeVfxController>();
                 ctrl.tier = AnimeVfxTier.StatusIdle;
                 ctrl.visualEffect = vfx;
@@ -594,6 +632,13 @@ namespace FightingAllstar.EditorTools.VFX
             return AssetDatabase.LoadAssetAtPath<VisualEffectAsset>(assetPath);
         }
 
+        private struct TorusSpawnConfig
+        {
+            public float CenterY;
+            public float MajorRadius;
+            public float MinorRadius;
+        }
+
         private sealed class VfxGraphBuilder
         {
             private readonly Assembly _asm;
@@ -636,7 +681,9 @@ namespace FightingAllstar.EditorTools.VFX
                 Vector3 color, object scaleParam, float sizeMin, float sizeMax,
                 string orientMode,
                 AnimationCurve sizeOverLife, AnimationCurve alphaOverLife,
-                AnimationCurve angleZOverLife, AnimationCurve scaleXOverLife, AnimationCurve scaleYOverLife)
+                AnimationCurve angleZOverLife, AnimationCurve scaleXOverLife, AnimationCurve scaleYOverLife,
+                object colorParam = null, TorusSpawnConfig? torusRing = null,
+                Vector2? flipbookSize = null, float flipbookRate = 0f)
             {
                 var x = col * 420f;
                 var spawner = CreateSpawner(startEvents, stopEvent, x, isBurst, countOrRate, delay);
@@ -650,7 +697,11 @@ namespace FightingAllstar.EditorTools.VFX
                 var setLife = AddSetAttribute(init, "lifetime", "Overwrite");
                 SetSlotValue(setLife, "_Lifetime", lifetime);
 
-                if (posMin == posMax)
+                if (torusRing.HasValue)
+                {
+                    AddPositionTorusBlock(init, torusRing.Value);
+                }
+                else if (posMin == posMax)
                 {
                     if (posMin != Vector3.zero)
                     {
@@ -663,6 +714,14 @@ namespace FightingAllstar.EditorTools.VFX
                     var setPos = AddSetAttribute(init, "position", "Overwrite", random: "PerComponent");
                     SetSlotValue(setPos, "A", posMin);
                     SetSlotValue(setPos, "B", posMax);
+                }
+
+                if (flipbookSize.HasValue)
+                {
+                    var totalFrames = Mathf.Max(1f, flipbookSize.Value.x * flipbookSize.Value.y);
+                    var setTexIdx = AddSetAttribute(init, "texIndex", "Overwrite", random: "Uniform");
+                    SetSlotValue(setTexIdx, "A", 0f);
+                    SetSlotValue(setTexIdx, "B", totalFrames - 0.01f);
                 }
 
                 if (velMin != Vector3.zero || velMax != Vector3.zero)
@@ -702,13 +761,22 @@ namespace FightingAllstar.EditorTools.VFX
                 }
 
                 var setColor = AddSetAttribute(init, "color", "Overwrite");
-                SetSlotValue(setColor, "_Color", color);
+                if (colorParam != null) LinkSlots(GetInputSlot(setColor, "_Color"), GetOutputSlot(colorParam, 0));
+                else SetSlotValue(setColor, "_Color", color);
 
                 AddToGraph(init);
                 LinkContexts(spawner, init);
 
                 var update = Create("UnityEditor.VFX.VFXBasicUpdate");
                 SetPos(update, x, 640f);
+                if (flipbookSize.HasValue && flipbookRate > 0f)
+                {
+                    var fb = Create("UnityEditor.VFX.Block.FlipbookPlay");
+                    SetSetting(fb, "mode", "FrameRate");
+                    SetSetting(fb, "frameRateMode", "Constant");
+                    SetSlotValue(fb, "FrameRate", flipbookRate);
+                    AddChild(update, fb);
+                }
                 AddToGraph(update);
                 LinkContexts(init, update);
 
@@ -722,6 +790,12 @@ namespace FightingAllstar.EditorTools.VFX
                 SetSetting(output, "sortingPriority", sortingPriority);
                 SetSetting(output, "zWriteMode", "Off");
                 SetSetting(output, "cullMode", "Off");
+                if (flipbookSize.HasValue)
+                {
+                    SetSetting(output, "uvMode", "Flipbook");
+                    SetSetting(output, "flipbookBlendFrames", false);
+                    SetSlotValue(output, "flipBookSize", flipbookSize.Value);
+                }
 
                 var orient = Create("UnityEditor.VFX.Block.Orient");
                 SetSetting(orient, "mode", orientMode);
@@ -746,7 +820,7 @@ namespace FightingAllstar.EditorTools.VFX
                 Vector3 color, object scaleParam, float baseScale,
                 AnimationCurve sizeOverLife, AnimationCurve alphaOverLife,
                 AnimationCurve scaleXOverLife, AnimationCurve scaleYOverLife, AnimationCurve scaleZOverLife,
-                string zTest = "LEqual")
+                string zTest = "LEqual", object colorParam = null)
             {
                 var x = col * 420f;
                 var spawner = CreateSpawner(startEvents, stopEvent, x, isBurst, countOrRate, delay);
@@ -799,7 +873,8 @@ namespace FightingAllstar.EditorTools.VFX
                     SetSlotValue(setSize, "_Size", baseScale);
 
                 var setColor = AddSetAttribute(init, "color", "Overwrite");
-                SetSlotValue(setColor, "_Color", color);
+                if (colorParam != null) LinkSlots(GetInputSlot(setColor, "_Color"), GetOutputSlot(colorParam, 0));
+                else SetSlotValue(setColor, "_Color", color);
 
                 AddToGraph(init);
                 LinkContexts(spawner, init);
@@ -831,6 +906,46 @@ namespace FightingAllstar.EditorTools.VFX
 
                 AddToGraph(output);
                 LinkContexts(update, output);
+            }
+
+            private void AddPositionTorusBlock(object initContext, TorusSpawnConfig cfg)
+            {
+                var posBlock = Create("UnityEditor.VFX.Block.PositionShape");
+                SetSetting(posBlock, "type", "Torus");
+                SetSetting(posBlock, "positionMode", "Volume");
+                SetSetting(posBlock, "spawnMode", "Random");
+                AddChild(initContext, posBlock);
+
+                var arcTorusSlot = GetInputSlot(posBlock, "arcTorus");
+                var existing = arcTorusSlot != null ? GetProp(arcTorusSlot, "value") : null;
+                if (existing != null)
+                {
+                    var arcTorusType = existing.GetType();
+                    var torusField = arcTorusType.GetField("torus");
+                    var arcField = arcTorusType.GetField("arc");
+                    if (torusField != null)
+                    {
+                        var torusVal = torusField.GetValue(existing);
+                        var torusType = torusVal.GetType();
+                        torusType.GetField("majorRadius")?.SetValue(torusVal, cfg.MajorRadius);
+                        torusType.GetField("minorRadius")?.SetValue(torusVal, cfg.MinorRadius);
+
+                        var trField = torusType.GetField("transform");
+                        if (trField != null)
+                        {
+                            var trVal = trField.GetValue(torusVal);
+                            var trType = trVal.GetType();
+                            trType.GetField("position")?.SetValue(trVal, new Vector3(0f, cfg.CenterY, 0f));
+                            // Default VFX Torus lies in XY; rotate +90 on X to lay flat in XZ ground plane!
+                            trType.GetField("angles")?.SetValue(trVal, new Vector3(90f, 0f, 0f));
+                            trType.GetField("scale")?.SetValue(trVal, Vector3.one);
+                            trField.SetValue(torusVal, trVal);
+                        }
+                        torusField.SetValue(existing, torusVal);
+                    }
+                    arcField?.SetValue(existing, Mathf.PI * 2f);
+                    SetProp(arcTorusSlot, "value", existing);
+                }
             }
 
             private object CreateSpawner(object[] startEvents, object stopEvent, float x, bool isBurst, float countOrRate, float delay)
@@ -983,6 +1098,18 @@ namespace FightingAllstar.EditorTools.VFX
                     {
                         var boxed = Activator.CreateInstance(existing.GetType());
                         vecField.SetValue(boxed, v3);
+                        value = boxed;
+                    }
+                }
+                else if (existing != null && value is Vector2 v2 && existing.GetType() != typeof(Vector2))
+                {
+                    var fx = existing.GetType().GetField("x");
+                    var fy = existing.GetType().GetField("y");
+                    if (fx != null && fy != null && fx.FieldType == typeof(int) && fy.FieldType == typeof(int))
+                    {
+                        var boxed = Activator.CreateInstance(existing.GetType());
+                        fx.SetValue(boxed, Mathf.RoundToInt(v2.x));
+                        fy.SetValue(boxed, Mathf.RoundToInt(v2.y));
                         value = boxed;
                     }
                 }

@@ -226,21 +226,24 @@ namespace FightingAllstar.Core.Combat
                     card.Kind == CardKind.Ultimate, CardHealthDamageTotal(state, card.Id, target.Id),
                     target == targets[0], resolution: context, finalImpactDamageOnly: true);
             context.ImpactSealed = true;
-            if (effect.Spread?.Timing == SpreadTiming.Final)
+            if (!IsActionCardEffectsDisabled(source, card))
             {
-                var totals = context.DirectContacts.ToDictionary(p => p.Key, p => new SpreadContact {
-                    Origin = p.Value.Origin, Slot = p.Value.Slot, Amount = p.Value.Amount, ParentEventId = p.Value.ParentEventId });
-                foreach (var pair in context.AdditionalContacts)
+                if (effect.Spread?.Timing == SpreadTiming.Final)
                 {
-                    if (!totals.TryGetValue(pair.Key, out var total)) totals.Add(pair.Key, total = new SpreadContact {
-                        Origin = pair.Value.Origin, Slot = pair.Value.Slot });
-                    total.Amount += pair.Value.Amount;
-                    total.ParentEventId = pair.Value.ParentEventId;
+                    var totals = context.DirectContacts.ToDictionary(p => p.Key, p => new SpreadContact {
+                        Origin = p.Value.Origin, Slot = p.Value.Slot, Amount = p.Value.Amount, ParentEventId = p.Value.ParentEventId });
+                    foreach (var pair in context.AdditionalContacts)
+                    {
+                        if (!totals.TryGetValue(pair.Key, out var total)) totals.Add(pair.Key, total = new SpreadContact {
+                            Origin = pair.Value.Origin, Slot = pair.Value.Slot });
+                        total.Amount += pair.Value.Amount;
+                        total.ParentEventId = pair.Value.ParentEventId;
+                    }
+                    ResolveSpread(state, context, totals.Values);
                 }
-                ResolveSpread(state, context, totals.Values);
+                else if (effect.Spread?.IncludeAdditionalDamage == true)
+                    ResolveSpread(state, context, context.AdditionalContacts.Values);
             }
-            else if (effect.Spread?.IncludeAdditionalDamage == true)
-                ResolveSpread(state, context, context.AdditionalContacts.Values);
 
             var start = state.Events.Count;
             ResolveFinalElementalOutputs(state, source, card, context.Elemental, context.PendingDefeats, effect.DamageHitCount);

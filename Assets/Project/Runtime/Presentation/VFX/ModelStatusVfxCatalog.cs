@@ -29,6 +29,12 @@ namespace FightingAllstar.Presentation.VFX
         public bool enableModelGlow;
         public Color modelGlowColor = new Color(1.0f, 0.99f, 0.94f, 1f);
         [Range(0f, 1f)] public float modelGlowAlpha = 0.22f;
+        [Header("Standard Anime VFX Palette Overrides")]
+        public bool overridePalette;
+        [ColorUsage(true, true)] public Color coreColor = new Color(2.60f, 2.25f, 0.85f, 1f);
+        [ColorUsage(true, true)] public Color midColor = new Color(1.75f, 0.58f, 0.06f, 1f);
+        [ColorUsage(true, true)] public Color rimColor = new Color(1.05f, 0.12f, 0.02f, 1f);
+        public Color inkColor = new Color(0.09f, 0.02f, 0.01f, 1f);
     }
 
     /// <summary>
@@ -93,6 +99,13 @@ namespace FightingAllstar.Presentation.VFX
             if (vfx.HasFloat(AnimeVfxIds.Radius)) vfx.SetFloat(AnimeVfxIds.Radius, Mathf.Clamp(actorRadius, 0.40f, 1.35f));
             if (vfx.HasFloat(ModelStatusVfxIds.Height)) vfx.SetFloat(ModelStatusVfxIds.Height, Mathf.Clamp(actorHeight, 1.35f, 4.0f));
             if (vfx.HasFloat(AnimeVfxIds.Intensity)) vfx.SetFloat(AnimeVfxIds.Intensity, Mathf.Max(0.1f, preset.intensity));
+            if (preset.overridePalette)
+            {
+                if (vfx.HasVector4(AnimeVfxIds.CoreColor)) vfx.SetVector4(AnimeVfxIds.CoreColor, preset.coreColor);
+                if (vfx.HasVector4(AnimeVfxIds.MidColor)) vfx.SetVector4(AnimeVfxIds.MidColor, preset.midColor);
+                if (vfx.HasVector4(AnimeVfxIds.RimColor)) vfx.SetVector4(AnimeVfxIds.RimColor, preset.rimColor);
+                if (vfx.HasVector4(AnimeVfxIds.InkColor)) vfx.SetVector4(AnimeVfxIds.InkColor, preset.inkColor);
+            }
         }
     }
 }

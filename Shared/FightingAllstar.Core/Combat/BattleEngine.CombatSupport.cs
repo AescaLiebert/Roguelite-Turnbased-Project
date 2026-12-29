@@ -49,11 +49,12 @@ namespace FightingAllstar.Core.Combat
         {
             if (effect.Kind != EffectKind.Damage || !IsAttack(CardRules.GetEffectCategory(card))) return;
             var support = ActiveSupport(actor);
+            var cardEffectsDisabled = IsActionCardEffectsDisabled(actor, card);
             foreach (var target in targets)
             {
                 if (!string.IsNullOrEmpty(support?.BonusAgainstRecipeId) && StatusSystem.Count(target, recipeId: support.BonusAgainstRecipeId) > 0)
                     resolution.Elemental.BonusTargets.Add(target.Id);
-                if (!string.IsNullOrEmpty(effect.ConsumeTargetRecipeId))
+                if (!cardEffectsDisabled && !string.IsNullOrEmpty(effect.ConsumeTargetRecipeId))
                     resolution.Elemental.ConsumedStackCounts[target.Id] = StatusSystem.Count(target, recipeId: effect.ConsumeTargetRecipeId);
             }
             if (support?.AttackCadence > 0)
@@ -138,7 +139,8 @@ namespace FightingAllstar.Core.Combat
             if (resolution?.Elemental.ConsumedStackCounts.TryGetValue(target.Id, out var stacks) == true)
                 calculation.Policy.OutgoingIncreaseBp = (int)Math.Min(int.MaxValue,
                     (long)calculation.Policy.OutgoingIncreaseBp + (long)stacks * effect.DamagePerConsumedStackBp);
-            if (effect.Explosion) calculation.Policy.ExplosionFactorBp = TeamExplosionFactor(state, actor);
+            if (effect.Explosion && !IsActionCardEffectsDisabled(actor, resolution?.Card))
+                calculation.Policy.ExplosionFactorBp = TeamExplosionFactor(state, actor);
         }
 
         private static void AddCadenceDamageBonus(DamagePolicy policy, int amountBp)
@@ -165,10 +167,11 @@ namespace FightingAllstar.Core.Combat
                 totalDamageDealt += Math.Max(0, evt.Amount);
                 killed |= evt.HealthLost > 0 && evt.HealthAfter == 0;
             }
+            var cardEffectsDisabled = IsActionCardEffectsDisabled(actor, card);
             foreach (var target in targets)
             {
                 if (!contactedTargets.Contains(target.Id)) continue;
-                if (!string.IsNullOrEmpty(effect.ConsumeTargetRecipeId))
+                if (!cardEffectsDisabled && !string.IsNullOrEmpty(effect.ConsumeTargetRecipeId))
                     EmitStatusRemoval(state, actor, target, StatusPolarity.Debuff, true, card.Id, effect.ConsumeTargetRecipeId);
                 if (effect.Kind != EffectKind.Damage || string.IsNullOrEmpty(support?.AfterAttackStatusRecipeId) ||
                     support.RequiresElementalTeam && !state.Team(actor.Side).ElementalReactionsEnabled || target.Health <= 0) continue;
@@ -177,13 +180,13 @@ namespace FightingAllstar.Core.Combat
                     Kind = EffectKind.ApplyStatus, StatusRecipe = recipe }, card.Id, false);
             }
             HealLowestAllyFromDamage(state, actor, actualDamage, card.Id);
-            if (effect.OnKillSelfHealMaxHealthBp > 0 && killed && actor.Health > 0)
+            if (!cardEffectsDisabled && effect.OnKillSelfHealMaxHealthBp > 0 && killed && actor.Health > 0)
             {
                 var stats = StatusSystem.GetEffectiveStats(actor);
                 TryApplyRecovery(state, actor, actor, (int)Math.Min(int.MaxValue,
                     (long)stats.MaxHealth * effect.OnKillSelfHealMaxHealthBp / 10000), stats.MaxHealth, card.Id, "Defeat recovery.");
             }
-            if (effect.OnKillSelfHealDamageDealtBp > 0 && killed && totalDamageDealt > 0 && actor.Health > 0)
+            if (!cardEffectsDisabled && effect.OnKillSelfHealDamageDealtBp > 0 && killed && totalDamageDealt > 0 && actor.Health > 0)
             {
                 var stats = StatusSystem.GetEffectiveStats(actor);
                 TryApplyRecovery(state, actor, actor, (int)Math.Min(int.MaxValue,
