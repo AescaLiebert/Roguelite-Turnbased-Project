@@ -15,8 +15,11 @@ MonoBehaviour:
   id: status.debuff.ignite
   displayName: Ignite
   icon: {fileID: 21300000, guid: 70a778f1eb6cac447b903b0114063ea1, type: 3}
+  actorVisualEffect: 13
+  shieldVisualProfile: {fileID: 0}
   polarity: 1
   keywords:
   - Ignite
   - status.debuff.ignite
   description: 
+  useRecipeDescription: 0

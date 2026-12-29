@@ -413,12 +413,29 @@ namespace FightingAllstar.Presentation.Combat
             var r = status.Recipe;
             if (r == null) return "Active combat effect.";
             var parts = new System.Collections.Generic.List<string>(CombatDetailFormatter.DescribeStatusModifiers(r, status.PotencyBp, status.StackCount));
+            var endTurnPowerGaugeLossShown = false;
             if (r.PeriodicDamage != null && (r.Behavior & StatusBehavior.DamageOverTime) != 0)
-                parts.Add("Deals " + (r.PeriodicDamage.Scaling == StatusSnapshotScaling.Fixed ? r.PeriodicDamage.FixedAmount.ToString() :
-                    (r.PeriodicDamage.CoefficientBp / 100d).ToString("0.##") + "% of " + Label(r.PeriodicDamage.Scaling.ToString())) +
-                    " damage · " + Label(r.PeriodicDamage.Timing.ToString()) + ".");
-            if (r.EndTurnPowerGaugeLoss > 0)
-                parts.Add("Reduces Power Gauge by " + r.EndTurnPowerGaugeLoss + " at target turn end.");
+            {
+                var damage = r.PeriodicDamage.Scaling == StatusSnapshotScaling.Fixed
+                    ? r.PeriodicDamage.FixedAmount + " damage"
+                    : (r.PeriodicDamage.CoefficientBp / 100d).ToString("0.##") + "% of " +
+                        (r.PeriodicDamage.Scaling == StatusSnapshotScaling.TriggeringHealthDamage
+                            ? "damage dealt" : Label(r.PeriodicDamage.Scaling.ToString()).ToLowerInvariant());
+                if (r.PeriodicDamage.Timing == StatusTickTiming.TargetTurnEnd && r.EndTurnPowerGaugeLoss > 0)
+                {
+                    parts.Add("At the end of the target's turn, deals " + damage + " and reduces Power Gauge by " +
+                        r.EndTurnPowerGaugeLoss + ".");
+                    endTurnPowerGaugeLossShown = true;
+                }
+                else
+                {
+                    var timing = r.PeriodicDamage.Timing == StatusTickTiming.None
+                        ? string.Empty : " at " + Label(r.PeriodicDamage.Timing.ToString()).ToLowerInvariant();
+                    parts.Add("Deals " + damage + timing + ".");
+                }
+            }
+            if (r.EndTurnPowerGaugeLoss > 0 && !endTurnPowerGaugeLossShown)
+                parts.Add("Reduces Power Gauge by " + r.EndTurnPowerGaugeLoss + " at the end of the target's turn.");
             if (r.DebuffImmunity) parts.Add("Prevents debuffs.");
             if (r.AdditionalDamageImmunity) parts.Add("Prevents additional damage.");
             if (r.DamageImmunity) parts.Add("Immune to all damage, including ultimates, additional damage and DOT.");
