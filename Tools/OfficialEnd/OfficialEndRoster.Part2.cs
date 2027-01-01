@@ -96,6 +96,22 @@ namespace GenerateOfficialEnd
                 }
             });
 
+            c.Passive.Auras.Add(new PassiveAuraDefinition
+            {
+                Id = "leifang-taichi-dispelled-pierce-aura",
+                Gate = Gate(PassivePresence.LivingRoster),
+                Targets = new PassiveTargetFilter
+                {
+                    Relation = PassiveRelation.Allies,
+                    IncludeOwner = true,
+                    IncludeReserve = true
+                },
+                Scaling = PassiveScaling.OwnerCounter,
+                ScalingKey = "leifang.taichi-pierce",
+                MaximumUnits = 1,
+                Modifiers = { StatMod(StatId.Pierce, ModifierOperation.PercentagePoints, 5000) }
+            });
+
             c.Passive.Reactions.Add(new PassiveReactionDefinition
             {
                 Id = "leifang-taichi-dispelled",
@@ -106,29 +122,15 @@ namespace GenerateOfficialEnd
                 EventStatusRecipeId = "status.buff.tai-chi",
                 FilterRemovalReason = true,
                 RemovalReason = StatusRemovalReason.Dispelled,
+                MaximumActivations = 1,
                 Commands =
                 {
-                    ExecOp(new CardEffectOperationDefinition
+                    new PassiveCommandDefinition
                     {
-                        Id = "leifang.taichi-pierce",
-                        Kind = CardEffectOperationKind.ApplyStatus,
-                        Target = EffectTargetScope.TriggerTarget,
-                        Status = new StatusApplicationRecipe
-                        {
-                            StatusRecipeId = "status.increase.pierce",
-                            InlineRecipe = new StatusRecipeDefinition
-                            {
-                                Id = "status.increase.pierce",
-                                NameKey = "Pierce UP",
-                                Polarity = StatusPolarity.Buff,
-                                Color = StatusColor.Grey,
-                                Behavior = StatusBehavior.Stat,
-                                Stacking = StatusStackingPolicy.RefreshStronger,
-                                DurationClock = StatusDurationClock.Permanent,
-                                Modifiers = { StatMod(StatId.Pierce, ModifierOperation.PercentagePoints, 5000) }
-                            }
-                        }
-                    })
+                        Kind = PassiveCommandKind.SetCounter,
+                        CounterKey = "leifang.taichi-pierce",
+                        Amount = 1
+                    }
                 }
             });
 

@@ -77,6 +77,7 @@ namespace FightingAllstar.Core.Combat
     {
         internal PassiveFact Fact;
         internal PassiveDamageTiming? Timing;
+        internal PassiveExecutionPhase? Phase;
     }
 
     public sealed partial class StatusContainer

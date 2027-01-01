@@ -219,6 +219,20 @@ MonoBehaviour:
         IgnoreCritDefenseBp: 0
         ImmuneStatusTags: []
         ImmuneReactions: 
+        HudPresentation:
+          Zone: 0
+          ColorHex: 
+          IconKey: 
+          CounterKey: 
+          MaxValue: 0
+          MaxValueByLevel:
+            MinLevel: 1
+            MaxLevel: 90
+            MinValue: 0
+            MaxValue: 0
+          ShowAmountLabel: 1
+          ShowWhenZero: 0
+          SortOrder: 0
       StatTransfer:
         CoefficientBp: 5000
         Stats: 0000000001000000i
@@ -369,6 +383,20 @@ MonoBehaviour:
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
           ImmuneReactions: 
+          HudPresentation:
+            Zone: 0
+            ColorHex: 
+            IconKey: 
+            CounterKey: 
+            MaxValue: 0
+            MaxValueByLevel:
+              MinLevel: 1
+              MaxLevel: 90
+              MinValue: 0
+              MaxValue: 0
+            ShowAmountLabel: 1
+            ShowWhenZero: 0
+            SortOrder: 0
         TargetStatus:
           DamageInfusionElement: 0
           StructuralEntityMarker: 0
@@ -516,6 +544,26 @@ MonoBehaviour:
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
           ImmuneReactions: 
+          HudPresentation:
+            Zone: 0
+            ColorHex: 
+            IconKey: 
+            CounterKey: 
+            MaxValue: 0
+            MaxValueByLevel:
+              MinLevel: 1
+              MaxLevel: 90
+              MinValue: 0
+              MaxValue: 0
+            ShowAmountLabel: 1
+            ShowWhenZero: 0
+            SortOrder: 0
+      ReviveRecipe:
+        Id: 
+        HealthBp: 4000
+        MaxTriggersPerBattle: 1
+        ResetToInitialFieldEntry: 1
+        VfxKey: revive.golden-wings
       StatusDurationOverride: 0
       StatusStackCount: 1
       StatusPotencyBp: 0
@@ -756,6 +804,20 @@ MonoBehaviour:
         IgnoreCritDefenseBp: 0
         ImmuneStatusTags: []
         ImmuneReactions: 
+        HudPresentation:
+          Zone: 0
+          ColorHex: 
+          IconKey: 
+          CounterKey: 
+          MaxValue: 0
+          MaxValueByLevel:
+            MinLevel: 1
+            MaxLevel: 90
+            MinValue: 0
+            MaxValue: 0
+          ShowAmountLabel: 1
+          ShowWhenZero: 0
+          SortOrder: 0
       StatTransfer:
         CoefficientBp: 5000
         Stats: 0000000001000000i
@@ -906,6 +968,20 @@ MonoBehaviour:
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
           ImmuneReactions: 
+          HudPresentation:
+            Zone: 0
+            ColorHex: 
+            IconKey: 
+            CounterKey: 
+            MaxValue: 0
+            MaxValueByLevel:
+              MinLevel: 1
+              MaxLevel: 90
+              MinValue: 0
+              MaxValue: 0
+            ShowAmountLabel: 1
+            ShowWhenZero: 0
+            SortOrder: 0
         TargetStatus:
           DamageInfusionElement: 0
           StructuralEntityMarker: 0
@@ -1053,6 +1129,26 @@ MonoBehaviour:
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
           ImmuneReactions: 
+          HudPresentation:
+            Zone: 0
+            ColorHex: 
+            IconKey: 
+            CounterKey: 
+            MaxValue: 0
+            MaxValueByLevel:
+              MinLevel: 1
+              MaxLevel: 90
+              MinValue: 0
+              MaxValue: 0
+            ShowAmountLabel: 1
+            ShowWhenZero: 0
+            SortOrder: 0
+      ReviveRecipe:
+        Id: 
+        HealthBp: 4000
+        MaxTriggersPerBattle: 1
+        ResetToInitialFieldEntry: 1
+        VfxKey: revive.golden-wings
       StatusDurationOverride: 0
       StatusStackCount: 1
       StatusPotencyBp: 0
@@ -1293,6 +1389,20 @@ MonoBehaviour:
         IgnoreCritDefenseBp: 0
         ImmuneStatusTags: []
         ImmuneReactions: 
+        HudPresentation:
+          Zone: 0
+          ColorHex: 
+          IconKey: 
+          CounterKey: 
+          MaxValue: 0
+          MaxValueByLevel:
+            MinLevel: 1
+            MaxLevel: 90
+            MinValue: 0
+            MaxValue: 0
+          ShowAmountLabel: 1
+          ShowWhenZero: 0
+          SortOrder: 0
       StatTransfer:
         CoefficientBp: 5000
         Stats: 0000000001000000i
@@ -1443,6 +1553,20 @@ MonoBehaviour:
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
           ImmuneReactions: 
+          HudPresentation:
+            Zone: 0
+            ColorHex: 
+            IconKey: 
+            CounterKey: 
+            MaxValue: 0
+            MaxValueByLevel:
+              MinLevel: 1
+              MaxLevel: 90
+              MinValue: 0
+              MaxValue: 0
+            ShowAmountLabel: 1
+            ShowWhenZero: 0
+            SortOrder: 0
         TargetStatus:
           DamageInfusionElement: 0
           StructuralEntityMarker: 0
@@ -1590,6 +1714,26 @@ MonoBehaviour:
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
           ImmuneReactions: 
+          HudPresentation:
+            Zone: 0
+            ColorHex: 
+            IconKey: 
+            CounterKey: 
+            MaxValue: 0
+            MaxValueByLevel:
+              MinLevel: 1
+              MaxLevel: 90
+              MinValue: 0
+              MaxValue: 0
+            ShowAmountLabel: 1
+            ShowWhenZero: 0
+            SortOrder: 0
+      ReviveRecipe:
+        Id: 
+        HealthBp: 4000
+        MaxTriggersPerBattle: 1
+        ResetToInitialFieldEntry: 1
+        VfxKey: revive.golden-wings
       StatusDurationOverride: 0
       StatusStackCount: 1
       StatusPotencyBp: 0
@@ -1628,14 +1772,14 @@ MonoBehaviour:
       Batches: []
       Sequence: []
   studioSchema: 1
-  studioDefinitionJson: "{\"Id\":\"fighter.official.venti.skill.1\",\"Slot\":1,\"Category\":0,\"HasAuthoredCategory\":true,\"TargetScope\":1,\"DamageAnimation\":{\"HitCount\":3,\"Range\":1,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":3},\"SourceTarget\":\"SelectedEnemy\",\"SourceType\":\"Attack\",\"SourceEffectTags\":null,\"Ranks\":[{\"Rank\":1,\"HasCardKind\":true,\"Category\":0,\"TargetScope\":1,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":3,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.official.venti.s1.rm1\",\"Kind\":14,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":1,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":true,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":1,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null,\"Field\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":6,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":3,\"Range\":1,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":3},\"Spread\":null,\"Id\":\"fighter.official.venti.s1.r1\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":18000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":1,\"DamageRecipe\":null,\"DamageHitCount\":3,\"Summon\":null,\"Field\":null},\"DescriptionKey\":null,\"Description\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 Anemo 180% \u0E2A\u0E38\u0E48\u0E21\u0E25\u0E1A\u0E01\u0E32\u0E23\u0E4C\u0E14\u0E28\u0E31\u0E15\u0E23\u0E39 1 \u0E43\u0E1A\u0E41\u0E25\u0E30\u0E25\u0E14\u0E40\u0E01\u0E08\u0E15\u0E32\u0E21\u0E01\u0E32\u0E23\u0E4C\u0E14\u0E17\u0E35\u0E48\u0E25\u0E1A\u0E44\u0E14\u0E49\",\"SourceDescription\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 Anemo 180% \u0E2A\u0E38\u0E48\u0E21\u0E25\u0E1A\u0E01\u0E32\u0E23\u0E4C\u0E14\u0E28\u0E31\u0E15\u0E23\u0E39 1 \u0E43\u0E1A\u0E41\u0E25\u0E30\u0E25\u0E14\u0E40\u0E01\u0E08\u0E15\u0E32\u0E21\u0E01\u0E32\u0E23\u0E4C\u0E14\u0E17\u0E35\u0E48\u0E25\u0E1A\u0E44\u0E14\u0E49\",\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict <color=#2DD4BF><b>Anemo</b></color> damage equal to <color=#FBBF24><b>180%</b></color> of Attack on one enemy, randomly remove <color=#FBBF24><b>1</b></color> card, and deplete Power Gauge per card removed.\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Rank\":2,\"HasCardKind\":true,\"Category\":0,\"TargetScope\":1,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":3,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.official.venti.s1.rm2\",\"Kind\":14,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":1,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":true,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":1,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null,\"Field\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":6,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":3,\"Range\":1,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":3},\"Spread\":null,\"Id\":\"fighter.official.venti.s1.r2\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":24000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":1,\"DamageRecipe\":null,\"DamageHitCount\":3,\"Summon\":null,\"Field\":null},\"DescriptionKey\":null,\"Description\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 Anemo 240% \u0E2A\u0E38\u0E48\u0E21\u0E25\u0E1A\u0E01\u0E32\u0E23\u0E4C\u0E14\u0E28\u0E31\u0E15\u0E23\u0E39 1 \u0E43\u0E1A\u0E41\u0E25\u0E30\u0E25\u0E14\u0E40\u0E01\u0E08\u0E15\u0E32\u0E21\u0E01\u0E32\u0E23\u0E4C\u0E14\u0E17\u0E35\u0E48\u0E25\u0E1A\u0E44\u0E14\u0E49\",\"SourceDescription\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 Anemo 240% \u0E2A\u0E38\u0E48\u0E21\u0E25\u0E1A\u0E01\u0E32\u0E23\u0E4C\u0E14\u0E28\u0E31\u0E15\u0E23\u0E39 1 \u0E43\u0E1A\u0E41\u0E25\u0E30\u0E25\u0E14\u0E40\u0E01\u0E08\u0E15\u0E32\u0E21\u0E01\u0E32\u0E23\u0E4C\u0E14\u0E17\u0E35\u0E48\u0E25\u0E1A\u0E44\u0E14\u0E49\",\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict <color=#2DD4BF><b>Anemo</b></color> damage equal to <color=#FBBF24><b>240%</b></color> of Attack on one enemy, randomly remove <color=#FBBF24><b>1</b></color> card, and deplete Power Gauge per card removed.\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Rank\":3,\"HasCardKind\":true,\"Category\":0,\"TargetScope\":1,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":3,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.official.venti.s1.rm3\",\"Kind\":14,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":2,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":true,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":1,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null,\"Field\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":6,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":3,\"Range\":1,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":3},\"Spread\":null,\"Id\":\"fighter.official.venti.s1.r3\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":36000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":1,\"DamageRecipe\":null,\"DamageHitCount\":3,\"Summon\":null,\"Field\":null},\"DescriptionKey\":null,\"Description\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 Anemo 360% \u0E2A\u0E38\u0E48\u0E21\u0E25\u0E1A\u0E01\u0E32\u0E23\u0E4C\u0E14\u0E28\u0E31\u0E15\u0E23\u0E39 2 \u0E43\u0E1A\u0E41\u0E25\u0E30\u0E25\u0E14\u0E40\u0E01\u0E08\u0E15\u0E32\u0E21\u0E01\u0E32\u0E23\u0E4C\u0E14\u0E17\u0E35\u0E48\u0E25\u0E1A\u0E44\u0E14\u0E49\",\"SourceDescription\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 Anemo 360% \u0E2A\u0E38\u0E48\u0E21\u0E25\u0E1A\u0E01\u0E32\u0E23\u0E4C\u0E14\u0E28\u0E31\u0E15\u0E23\u0E39 2 \u0E43\u0E1A\u0E41\u0E25\u0E30\u0E25\u0E14\u0E40\u0E01\u0E08\u0E15\u0E32\u0E21\u0E01\u0E32\u0E23\u0E4C\u0E14\u0E17\u0E35\u0E48\u0E25\u0E1A\u0E44\u0E14\u0E49\",\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict <color=#2DD4BF><b>Anemo</b></color> damage equal to <color=#FBBF24><b>360%</b></color> of Attack on one enemy, randomly remove <color=#FBBF24><b>2</b></color> cards, and deplete Power Gauge per card removed.\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}}],\"Variants\":[],\"ValueOverrides\":[]}"
+  studioDefinitionJson: "{\"Id\":\"fighter.official.venti.skill.1\",\"Slot\":1,\"Category\":0,\"HasAuthoredCategory\":true,\"TargetScope\":1,\"DamageAnimation\":{\"HitCount\":3,\"Range\":1,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":3},\"SourceTarget\":\"SelectedEnemy\",\"SourceType\":\"Attack\",\"SourceEffectTags\":null,\"Ranks\":[{\"Rank\":1,\"HasCardKind\":true,\"Category\":0,\"HasTargetOverride\":false,\"TargetScope\":1,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":3,\"Range\":1,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":3},\"Spread\":null,\"Id\":\"fighter.official.venti.s1.r1\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":18000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"ReviveRecipe\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":1,\"DamageRecipe\":null,\"DamageHitCount\":3,\"Summon\":null,\"Field\":null},\"DescriptionKey\":null,\"Description\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 Anemo 180% \u0E2A\u0E38\u0E48\u0E21\u0E25\u0E1A\u0E01\u0E32\u0E23\u0E4C\u0E14\u0E28\u0E31\u0E15\u0E23\u0E39 1 \u0E43\u0E1A\u0E41\u0E25\u0E30\u0E25\u0E14\u0E40\u0E01\u0E08\u0E15\u0E32\u0E21\u0E01\u0E32\u0E23\u0E4C\u0E14\u0E17\u0E35\u0E48\u0E25\u0E1A\u0E44\u0E14\u0E49\",\"SourceDescription\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 Anemo 180% \u0E2A\u0E38\u0E48\u0E21\u0E25\u0E1A\u0E01\u0E32\u0E23\u0E4C\u0E14\u0E28\u0E31\u0E15\u0E23\u0E39 1 \u0E43\u0E1A\u0E41\u0E25\u0E30\u0E25\u0E14\u0E40\u0E01\u0E08\u0E15\u0E32\u0E21\u0E01\u0E32\u0E23\u0E4C\u0E14\u0E17\u0E35\u0E48\u0E25\u0E1A\u0E44\u0E14\u0E49\",\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict damage equal to <color=#FBBF24><b>180%</b></color> of Attack on one enemy\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Rank\":2,\"HasCardKind\":true,\"Category\":0,\"HasTargetOverride\":false,\"TargetScope\":1,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":3,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.official.venti.s1.rm2\",\"Kind\":14,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":1,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"ReviveRecipe\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":true,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":1,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null,\"Field\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":3,\"Range\":1,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":3},\"Spread\":null,\"Id\":\"fighter.official.venti.s1.r2\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":24000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"ReviveRecipe\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":1,\"DamageRecipe\":null,\"DamageHitCount\":3,\"Summon\":null,\"Field\":null},\"DescriptionKey\":null,\"Description\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 Anemo 240% \u0E2A\u0E38\u0E48\u0E21\u0E25\u0E1A\u0E01\u0E32\u0E23\u0E4C\u0E14\u0E28\u0E31\u0E15\u0E23\u0E39 1 \u0E43\u0E1A\u0E41\u0E25\u0E30\u0E25\u0E14\u0E40\u0E01\u0E08\u0E15\u0E32\u0E21\u0E01\u0E32\u0E23\u0E4C\u0E14\u0E17\u0E35\u0E48\u0E25\u0E1A\u0E44\u0E14\u0E49\",\"SourceDescription\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 Anemo 240% \u0E2A\u0E38\u0E48\u0E21\u0E25\u0E1A\u0E01\u0E32\u0E23\u0E4C\u0E14\u0E28\u0E31\u0E15\u0E23\u0E39 1 \u0E43\u0E1A\u0E41\u0E25\u0E30\u0E25\u0E14\u0E40\u0E01\u0E08\u0E15\u0E32\u0E21\u0E01\u0E32\u0E23\u0E4C\u0E14\u0E17\u0E35\u0E48\u0E25\u0E1A\u0E44\u0E14\u0E49\",\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict damage equal to <color=#FBBF24><b>240%</b></color> of Attack on one enemy, randomly remove <color=#FBBF24><b>1</b></color> card, and deplete Power Gauge per card removed.\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Rank\":3,\"HasCardKind\":true,\"Category\":0,\"HasTargetOverride\":false,\"TargetScope\":1,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":3,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.official.venti.s1.rm3\",\"Kind\":14,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":2,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"ReviveRecipe\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":true,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":1,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null,\"Field\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":6,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":3,\"Range\":1,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":3},\"Spread\":null,\"Id\":\"fighter.official.venti.s1.r3\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":36000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"ReviveRecipe\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":1,\"DamageRecipe\":null,\"DamageHitCount\":3,\"Summon\":null,\"Field\":null},\"DescriptionKey\":null,\"Description\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 Anemo 360% \u0E2A\u0E38\u0E48\u0E21\u0E25\u0E1A\u0E01\u0E32\u0E23\u0E4C\u0E14\u0E28\u0E31\u0E15\u0E23\u0E39 2 \u0E43\u0E1A\u0E41\u0E25\u0E30\u0E25\u0E14\u0E40\u0E01\u0E08\u0E15\u0E32\u0E21\u0E01\u0E32\u0E23\u0E4C\u0E14\u0E17\u0E35\u0E48\u0E25\u0E1A\u0E44\u0E14\u0E49\",\"SourceDescription\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 Anemo 360% \u0E2A\u0E38\u0E48\u0E21\u0E25\u0E1A\u0E01\u0E32\u0E23\u0E4C\u0E14\u0E28\u0E31\u0E15\u0E23\u0E39 2 \u0E43\u0E1A\u0E41\u0E25\u0E30\u0E25\u0E14\u0E40\u0E01\u0E08\u0E15\u0E32\u0E21\u0E01\u0E32\u0E23\u0E4C\u0E14\u0E17\u0E35\u0E48\u0E25\u0E1A\u0E44\u0E14\u0E49\",\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict <color=#2DD4BF><b>Anemo</b></color> damage equal to <color=#FBBF24><b>360%</b></color> of Attack on one enemy, randomly remove <color=#FBBF24><b>2</b></color> cards, and deplete Power Gauge per card removed.\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}}],\"Variants\":[],\"ValueOverrides\":[]}"
   references:
     version: 2
     RefIds:
     - rid: 1000
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
-        Text: Inflict <color=#2DD4BF><b>Anemo</b></color> damage equal to <color=#FBBF24><b>180%</b></color> of Attack on one enemy, randomly remove <color=#FBBF24><b>1</b></color> card, and deplete Power Gauge per card removed.
+        Text: Inflict damage equal to <color=#FBBF24><b>180%</b></color> of Attack on one enemy
         AutoHighlight: 0
         AutomaticKeywords: 1
         KeywordNotes: 
@@ -1643,7 +1787,7 @@ MonoBehaviour:
     - rid: 1001
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
-        Text: Inflict <color=#2DD4BF><b>Anemo</b></color> damage equal to <color=#FBBF24><b>240%</b></color> of Attack on one enemy, randomly remove <color=#FBBF24><b>1</b></color> card, and deplete Power Gauge per card removed.
+        Text: Inflict damage equal to <color=#FBBF24><b>240%</b></color> of Attack on one enemy, randomly remove <color=#FBBF24><b>1</b></color> card, and deplete Power Gauge per card removed.
         AutoHighlight: 0
         AutomaticKeywords: 1
         KeywordNotes: 

@@ -219,7 +219,7 @@
             <summary>Evaluate attack facts against the statuses left by this action, with any-hit crit/block facts.</summary>
         </member>
         <member name="M:FightingAllstar.Core.Combat.CharacterPassiveRuntime.ResolveAfterActionDamageReactions(FightingAllstar.Core.Combat.BattleState,System.String)">
-            <summary>Resolve completed-action damage totals. RootActionTarget limits count each qualifying enemy once.</summary>
+            <summary>Resolve completed-action damage totals phase-by-phase (Before -> Normal -> After) across all targets of the action.</summary>
         </member>
         <member name="M:FightingAllstar.Core.Combat.CharacterPassiveRuntime.ResolveFinalHitDamageReactions(FightingAllstar.Core.Combat.BattleState,System.String)">
             <summary>Resolve final-hit reactions while the attack is still in its damage presentation window.</summary>

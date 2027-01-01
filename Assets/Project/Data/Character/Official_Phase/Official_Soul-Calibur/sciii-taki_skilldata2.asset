@@ -17,7 +17,7 @@ MonoBehaviour:
   statusVisuals: []
   ranks:
   - Wording:
-      rid: 1003
+      rid: 1000
     description: "\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 180% \u0E16\u0E25\u0E48\u0E21"
     skillType: 0
     runtimeEffect:
@@ -219,6 +219,20 @@ MonoBehaviour:
         IgnoreCritDefenseBp: 0
         ImmuneStatusTags: []
         ImmuneReactions: 
+        HudPresentation:
+          Zone: 0
+          ColorHex: 
+          IconKey: 
+          CounterKey: 
+          MaxValue: 0
+          MaxValueByLevel:
+            MinLevel: 1
+            MaxLevel: 90
+            MinValue: 0
+            MaxValue: 0
+          ShowAmountLabel: 1
+          ShowWhenZero: 0
+          SortOrder: 0
       StatTransfer:
         CoefficientBp: 5000
         Stats: 0000000001000000i
@@ -369,6 +383,20 @@ MonoBehaviour:
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
           ImmuneReactions: 
+          HudPresentation:
+            Zone: 0
+            ColorHex: 
+            IconKey: 
+            CounterKey: 
+            MaxValue: 0
+            MaxValueByLevel:
+              MinLevel: 1
+              MaxLevel: 90
+              MinValue: 0
+              MaxValue: 0
+            ShowAmountLabel: 1
+            ShowWhenZero: 0
+            SortOrder: 0
         TargetStatus:
           DamageInfusionElement: 0
           StructuralEntityMarker: 0
@@ -516,6 +544,26 @@ MonoBehaviour:
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
           ImmuneReactions: 
+          HudPresentation:
+            Zone: 0
+            ColorHex: 
+            IconKey: 
+            CounterKey: 
+            MaxValue: 0
+            MaxValueByLevel:
+              MinLevel: 1
+              MaxLevel: 90
+              MinValue: 0
+              MaxValue: 0
+            ShowAmountLabel: 1
+            ShowWhenZero: 0
+            SortOrder: 0
+      ReviveRecipe:
+        Id: 
+        HealthBp: 4000
+        MaxTriggersPerBattle: 1
+        ResetToInitialFieldEntry: 1
+        VfxKey: revive.golden-wings
       StatusDurationOverride: 0
       StatusStackCount: 1
       StatusPotencyBp: 0
@@ -547,13 +595,14 @@ MonoBehaviour:
       CastCardRank: 1
       CastConsumePowerGauge: 0
       CastDisallowNested: 0
+      CastAsCounter: 0
       Target: 1
       TargetingRules: []
       AttributeAdvantageDamageBonusBp: 0
       Batches: []
       Sequence: []
   - Wording:
-      rid: 1004
+      rid: 1001
     description: "\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 270% \u0E16\u0E25\u0E48\u0E21"
     skillType: 0
     runtimeEffect:
@@ -755,6 +804,20 @@ MonoBehaviour:
         IgnoreCritDefenseBp: 0
         ImmuneStatusTags: []
         ImmuneReactions: 
+        HudPresentation:
+          Zone: 0
+          ColorHex: 
+          IconKey: 
+          CounterKey: 
+          MaxValue: 0
+          MaxValueByLevel:
+            MinLevel: 1
+            MaxLevel: 90
+            MinValue: 0
+            MaxValue: 0
+          ShowAmountLabel: 1
+          ShowWhenZero: 0
+          SortOrder: 0
       StatTransfer:
         CoefficientBp: 5000
         Stats: 0000000001000000i
@@ -905,6 +968,20 @@ MonoBehaviour:
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
           ImmuneReactions: 
+          HudPresentation:
+            Zone: 0
+            ColorHex: 
+            IconKey: 
+            CounterKey: 
+            MaxValue: 0
+            MaxValueByLevel:
+              MinLevel: 1
+              MaxLevel: 90
+              MinValue: 0
+              MaxValue: 0
+            ShowAmountLabel: 1
+            ShowWhenZero: 0
+            SortOrder: 0
         TargetStatus:
           DamageInfusionElement: 0
           StructuralEntityMarker: 0
@@ -1052,6 +1129,26 @@ MonoBehaviour:
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
           ImmuneReactions: 
+          HudPresentation:
+            Zone: 0
+            ColorHex: 
+            IconKey: 
+            CounterKey: 
+            MaxValue: 0
+            MaxValueByLevel:
+              MinLevel: 1
+              MaxLevel: 90
+              MinValue: 0
+              MaxValue: 0
+            ShowAmountLabel: 1
+            ShowWhenZero: 0
+            SortOrder: 0
+      ReviveRecipe:
+        Id: 
+        HealthBp: 4000
+        MaxTriggersPerBattle: 1
+        ResetToInitialFieldEntry: 1
+        VfxKey: revive.golden-wings
       StatusDurationOverride: 0
       StatusStackCount: 1
       StatusPotencyBp: 0
@@ -1083,13 +1180,14 @@ MonoBehaviour:
       CastCardRank: 1
       CastConsumePowerGauge: 0
       CastDisallowNested: 0
+      CastAsCounter: 0
       Target: 1
       TargetingRules: []
       AttributeAdvantageDamageBonusBp: 0
       Batches: []
       Sequence: []
   - Wording:
-      rid: 1005
+      rid: 1002
     description: "\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 450% \u0E16\u0E25\u0E48\u0E21"
     skillType: 0
     runtimeEffect:
@@ -1291,6 +1389,20 @@ MonoBehaviour:
         IgnoreCritDefenseBp: 0
         ImmuneStatusTags: []
         ImmuneReactions: 
+        HudPresentation:
+          Zone: 0
+          ColorHex: 
+          IconKey: 
+          CounterKey: 
+          MaxValue: 0
+          MaxValueByLevel:
+            MinLevel: 1
+            MaxLevel: 90
+            MinValue: 0
+            MaxValue: 0
+          ShowAmountLabel: 1
+          ShowWhenZero: 0
+          SortOrder: 0
       StatTransfer:
         CoefficientBp: 5000
         Stats: 0000000001000000i
@@ -1441,6 +1553,20 @@ MonoBehaviour:
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
           ImmuneReactions: 
+          HudPresentation:
+            Zone: 0
+            ColorHex: 
+            IconKey: 
+            CounterKey: 
+            MaxValue: 0
+            MaxValueByLevel:
+              MinLevel: 1
+              MaxLevel: 90
+              MinValue: 0
+              MaxValue: 0
+            ShowAmountLabel: 1
+            ShowWhenZero: 0
+            SortOrder: 0
         TargetStatus:
           DamageInfusionElement: 0
           StructuralEntityMarker: 0
@@ -1588,6 +1714,26 @@ MonoBehaviour:
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
           ImmuneReactions: 
+          HudPresentation:
+            Zone: 0
+            ColorHex: 
+            IconKey: 
+            CounterKey: 
+            MaxValue: 0
+            MaxValueByLevel:
+              MinLevel: 1
+              MaxLevel: 90
+              MinValue: 0
+              MaxValue: 0
+            ShowAmountLabel: 1
+            ShowWhenZero: 0
+            SortOrder: 0
+      ReviveRecipe:
+        Id: 
+        HealthBp: 4000
+        MaxTriggersPerBattle: 1
+        ResetToInitialFieldEntry: 1
+        VfxKey: revive.golden-wings
       StatusDurationOverride: 0
       StatusStackCount: 1
       StatusPotencyBp: 0
@@ -1619,17 +1765,18 @@ MonoBehaviour:
       CastCardRank: 1
       CastConsumePowerGauge: 0
       CastDisallowNested: 0
+      CastAsCounter: 0
       Target: 1
       TargetingRules: []
       AttributeAdvantageDamageBonusBp: 0
       Batches: []
       Sequence: []
   studioSchema: 1
-  studioDefinitionJson: "{\"Id\":\"fighter.official.sciii-taki.skill.2\",\"Slot\":2,\"Category\":0,\"HasAuthoredCategory\":true,\"TargetScope\":1,\"DamageAnimation\":{\"HitCount\":3,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":3},\"SourceTarget\":\"SelectedEnemy\",\"SourceType\":\"Attack\",\"SourceEffectTags\":null,\"Ranks\":[{\"Rank\":1,\"HasCardKind\":true,\"Category\":0,\"TargetScope\":1,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":3,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":3},\"Spread\":null,\"Id\":\"fighter.official.sciii-taki.s2.r1\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":18000,\"KeywordFactorBp\":10000,\"KeywordId\":\"attack.clash\",\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"Target\":1,\"DamageRecipe\":null,\"DamageHitCount\":3,\"Summon\":null,\"Field\":null},\"DescriptionKey\":null,\"Description\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 180% \u0E16\u0E25\u0E48\u0E21\",\"SourceDescription\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 180% \u0E16\u0E25\u0E48\u0E21\",\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict <color=#38BDF8><b>Clash</b></color> damage equal to <color=#FBBF24><b>180%</b></color> of Attack on one enemy.\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Rank\":2,\"HasCardKind\":true,\"Category\":0,\"TargetScope\":1,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":3,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":3},\"Spread\":null,\"Id\":\"fighter.official.sciii-taki.s2.r2\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":27000,\"KeywordFactorBp\":10000,\"KeywordId\":\"attack.clash\",\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"Target\":1,\"DamageRecipe\":null,\"DamageHitCount\":3,\"Summon\":null,\"Field\":null},\"DescriptionKey\":null,\"Description\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 270% \u0E16\u0E25\u0E48\u0E21\",\"SourceDescription\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 270% \u0E16\u0E25\u0E48\u0E21\",\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict <color=#38BDF8><b>Clash</b></color> damage equal to <color=#FBBF24><b>270%</b></color> of Attack on one enemy.\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Rank\":3,\"HasCardKind\":true,\"Category\":0,\"TargetScope\":1,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":3,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":3},\"Spread\":null,\"Id\":\"fighter.official.sciii-taki.s2.r3\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":45000,\"KeywordFactorBp\":10000,\"KeywordId\":\"attack.clash\",\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"Target\":1,\"DamageRecipe\":null,\"DamageHitCount\":3,\"Summon\":null,\"Field\":null},\"DescriptionKey\":null,\"Description\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 450% \u0E16\u0E25\u0E48\u0E21\",\"SourceDescription\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 450% \u0E16\u0E25\u0E48\u0E21\",\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict <color=#38BDF8><b>Clash</b></color> damage equal to <color=#FBBF24><b>450%</b></color> of Attack on one enemy.\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}}],\"Variants\":[],\"ValueOverrides\":[]}"
+  studioDefinitionJson: "{\"Id\":\"fighter.official.sciii-taki.skill.2\",\"Slot\":2,\"Category\":0,\"HasAuthoredCategory\":true,\"TargetScope\":1,\"DamageAnimation\":{\"HitCount\":3,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":3},\"SourceTarget\":\"SelectedEnemy\",\"SourceType\":\"Attack\",\"SourceEffectTags\":null,\"Ranks\":[{\"Rank\":1,\"HasCardKind\":true,\"Category\":0,\"HasTargetOverride\":false,\"TargetScope\":1,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":3,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":3},\"Spread\":null,\"Id\":\"fighter.official.sciii-taki.s2.r1\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":18000,\"KeywordFactorBp\":10000,\"KeywordId\":\"attack.clash\",\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"ReviveRecipe\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":1,\"DamageRecipe\":null,\"DamageHitCount\":3,\"Summon\":null,\"Field\":null},\"DescriptionKey\":null,\"Description\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 180% \u0E16\u0E25\u0E48\u0E21\",\"SourceDescription\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 180% \u0E16\u0E25\u0E48\u0E21\",\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict <color=#38BDF8><b>Clash</b></color> damage equal to <color=#FBBF24><b>180%</b></color> of Attack on one enemy.\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Rank\":2,\"HasCardKind\":true,\"Category\":0,\"HasTargetOverride\":false,\"TargetScope\":1,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":3,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":3},\"Spread\":null,\"Id\":\"fighter.official.sciii-taki.s2.r2\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":27000,\"KeywordFactorBp\":10000,\"KeywordId\":\"attack.clash\",\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"ReviveRecipe\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":1,\"DamageRecipe\":null,\"DamageHitCount\":3,\"Summon\":null,\"Field\":null},\"DescriptionKey\":null,\"Description\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 270% \u0E16\u0E25\u0E48\u0E21\",\"SourceDescription\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 270% \u0E16\u0E25\u0E48\u0E21\",\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict <color=#38BDF8><b>Clash</b></color> damage equal to <color=#FBBF24><b>270%</b></color> of Attack on one enemy.\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Rank\":3,\"HasCardKind\":true,\"Category\":0,\"HasTargetOverride\":false,\"TargetScope\":1,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":3,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":3},\"Spread\":null,\"Id\":\"fighter.official.sciii-taki.s2.r3\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":45000,\"KeywordFactorBp\":10000,\"KeywordId\":\"attack.clash\",\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"ReviveRecipe\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":1,\"DamageRecipe\":null,\"DamageHitCount\":3,\"Summon\":null,\"Field\":null},\"DescriptionKey\":null,\"Description\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 450% \u0E16\u0E25\u0E48\u0E21\",\"SourceDescription\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 450% \u0E16\u0E25\u0E48\u0E21\",\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict <color=#38BDF8><b>Clash</b></color> damage equal to <color=#FBBF24><b>450%</b></color> of Attack on one enemy.\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}}],\"Variants\":[],\"ValueOverrides\":[]}"
   references:
     version: 2
     RefIds:
-    - rid: 1003
+    - rid: 1000
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
         Text: Inflict <color=#38BDF8><b>Clash</b></color> damage equal to <color=#FBBF24><b>180%</b></color> of Attack on one enemy.
@@ -1637,7 +1784,7 @@ MonoBehaviour:
         AutomaticKeywords: 1
         KeywordNotes: 
         Highlights: []
-    - rid: 1004
+    - rid: 1001
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
         Text: Inflict <color=#38BDF8><b>Clash</b></color> damage equal to <color=#FBBF24><b>270%</b></color> of Attack on one enemy.
@@ -1645,7 +1792,7 @@ MonoBehaviour:
         AutomaticKeywords: 1
         KeywordNotes: 
         Highlights: []
-    - rid: 1005
+    - rid: 1002
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
         Text: Inflict <color=#38BDF8><b>Clash</b></color> damage equal to <color=#FBBF24><b>450%</b></color> of Attack on one enemy.

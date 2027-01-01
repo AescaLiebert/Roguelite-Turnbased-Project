@@ -748,7 +748,14 @@ namespace FightingAllstar.Core.Combat
             }
         }
 
-        /// <summary>Resolve completed-action damage totals. RootActionTarget limits count each qualifying enemy once.</summary>
+        private static readonly PassiveExecutionPhase[] AfterActionPhases =
+        {
+            PassiveExecutionPhase.Before,
+            PassiveExecutionPhase.Normal,
+            PassiveExecutionPhase.After
+        };
+
+        /// <summary>Resolve completed-action damage totals phase-by-phase (Before -> Normal -> After) across all targets of the action.</summary>
         public static void ResolveAfterActionDamageReactions(BattleState state, string rootActionId)
         {
             if (state == null || string.IsNullOrEmpty(rootActionId)) return;
@@ -758,10 +765,13 @@ namespace FightingAllstar.Core.Combat
                 {
                     var facts = state.PendingAfterActionDamageFacts.FindAll(f => f.RootActionId == rootActionId);
                     state.PendingAfterActionDamageFacts.RemoveAll(f => f.RootActionId == rootActionId);
-                    foreach (var fact in facts)
+                    foreach (var phase in AfterActionPhases)
                     {
-                        fact.HitIndex = fact.HitCount;
-                        Dispatch(state, fact, PassiveDamageTiming.AfterAction);
+                        foreach (var fact in facts)
+                        {
+                            fact.HitIndex = fact.HitCount;
+                            Dispatch(state, fact, PassiveDamageTiming.AfterAction, phase);
+                        }
                     }
                 }
             }
@@ -863,13 +873,14 @@ namespace FightingAllstar.Core.Combat
                 GaugeDelta = delta, GaugeDeltaBp = deltaBp };
         }
 
-        private static void Dispatch(BattleState state, PassiveFact first, PassiveDamageTiming? timingFilter = null)
+        private static void Dispatch(BattleState state, PassiveFact first, PassiveDamageTiming? timingFilter = null,
+            PassiveExecutionPhase? phaseFilter = null)
         {
             using (BeginRootResolution(state, first.RootActionId))
             {
                 var session = state.PassiveSession;
                 first.ReactionOrigin |= session.ReactionDepth > 0;
-                session.Queue.Enqueue(new PassiveDispatchEntry { Fact = first, Timing = timingFilter });
+                session.Queue.Enqueue(new PassiveDispatchEntry { Fact = first, Timing = timingFilter, Phase = phaseFilter });
                 if (session.IsDraining) return;
                 session.IsDraining = true;
                 try
@@ -877,14 +888,15 @@ namespace FightingAllstar.Core.Combat
             while (session.Queue.Count > 0)
             {
                 var entry = session.Queue.Dequeue();
-                ProcessFact(state, entry.Fact, entry.Timing);
+                ProcessFact(state, entry.Fact, entry.Timing, entry.Phase);
             }
                 }
                 finally { session.IsDraining = false; }
             }
         }
 
-        private static void ProcessFact(BattleState state, PassiveFact incoming, PassiveDamageTiming? timingFilter = null)
+        private static void ProcessFact(BattleState state, PassiveFact incoming, PassiveDamageTiming? timingFilter = null,
+            PassiveExecutionPhase? phaseFilter = null)
         {
             var session = state.PassiveSession;
             session.Fact();
@@ -895,6 +907,11 @@ namespace FightingAllstar.Core.Combat
                         var binding = scheduled.Binding;
                         var rule = binding.Rule;
                         if (rule == null) continue;
+                        if (phaseFilter.HasValue)
+                        {
+                            var rulePhase = rule.ExecutionVersion == 1 ? rule.Phase : PassiveExecutionPhase.Normal;
+                            if (rulePhase != phaseFilter.Value) continue;
+                        }
                         var trigger = incoming;
                         if (rule.Trigger != incoming.Kind)
                         {

@@ -1456,6 +1456,7 @@ namespace GenerateOfficialEnd
             {
                 Id = "setsuka-geisha-cycle",
                 ExecutionVersion = 1,
+                Phase = PassiveExecutionPhase.After,
                 Trigger = PassiveEventKind.DamageResolved,
                 DamageTiming = PassiveDamageTiming.AfterAction,
                 Gate = Gate(PassivePresence.LivingActive),

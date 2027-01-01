@@ -9,7 +9,9 @@ namespace FightingAllstar.Core.Content
     public sealed class CharacterStatGrowth
     {
         public const int DefaultSsrGrowthBp = 2135;
+        public const int DefaultSsrDefenseGrowthBp = 2035;
         public const int DefaultSrGrowthBp = 2235;
+        public const int DefaultSrDefenseGrowthBp = 2235;
         public const int DefaultRGrowthBp = 2235;
 
         public int AttackBp = 100, DefenseBp = 100, HealthBp = 100;
@@ -24,10 +26,18 @@ namespace FightingAllstar.Core.Content
             _ => DefaultSsrGrowthBp
         };
 
+        public static int DefaultDefenseBasisPointsForRarity(string rarityId) => (rarityId ?? string.Empty).Trim().ToLowerInvariant() switch
+        {
+            "rarity.r" or "r" => DefaultRGrowthBp,
+            "rarity.sr" or "sr" => DefaultSrDefenseGrowthBp,
+            _ => DefaultSsrDefenseGrowthBp
+        };
+
         public static CharacterStatGrowth ForRarity(string rarityId)
         {
             var bp = DefaultBasisPointsForRarity(rarityId);
-            return new CharacterStatGrowth { AttackBp = bp, DefenseBp = bp, HealthBp = bp, CombatClassBp = 0 };
+            var defBp = DefaultDefenseBasisPointsForRarity(rarityId);
+            return new CharacterStatGrowth { AttackBp = bp, DefenseBp = defBp, HealthBp = bp, CombatClassBp = 0 };
         }
     }
 
