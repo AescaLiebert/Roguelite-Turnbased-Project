@@ -1227,6 +1227,7 @@ namespace FightingAllstar.Core.Combat
                 cardOrigin: sourceCard != null, isUltimate: sourceCard?.Kind == CardKind.Ultimate,
                 category: sourceCard == null ? CardCategory.Attack : CardRules.GetEffectCategory(sourceCard),
                 cardRank: sourceCard?.Rank ?? 0);
+            MarkTriggeredReviveAndClearDefeatedState(target);
             foreach (var card in removedCards)
             {
                 AddEvent(state, BattleEventKind.CardRemoved, target.Id, target.Id, cardId, 0, "Owner defeated.");
@@ -1291,7 +1292,7 @@ namespace FightingAllstar.Core.Combat
             var stanceGroupTiming = deferStanceGroup ? FirstStanceSequenceTiming(rootEffect) : CardEffectTiming.AfterAction;
             if (deferStanceGroup && timing == stanceGroupTiming && includeGroupEffects && stanceRootsByTarget != null)
             {
-                foreach (var rootTarget in ResolveUtilityTargets(state, owner, target, rootEffect.Target))
+                foreach (var rootTarget in ResolveUtilityTargets(state, owner, target, rootEffect.Target, resolution?.Card))
                 {
                     if (stanceRootsByTarget.ContainsKey(rootTarget.Id)) continue;
                     var eventStart = state.Events.Count;
@@ -1456,7 +1457,7 @@ namespace FightingAllstar.Core.Combat
         }
 
         private static List<FighterState> ResolveUtilityTargets(BattleState state, FighterState owner,
-            FighterState selectedTarget, EffectTargetScope targetScope)
+            FighterState selectedTarget, EffectTargetScope targetScope, CardState card = null)
         {
             var result = new List<FighterState>();
             switch (targetScope)
@@ -1763,6 +1764,9 @@ namespace FightingAllstar.Core.Combat
                         effect.CastSkillSlot, effect.CastCardRank, effect.CastConsumePowerGauge, cardId, rng,
                         disallowNested: effect.CastDisallowNested);
                     break;
+                case EffectKind.GrantRevive:
+                    ApplyGrantRevive(effectTarget, effect, rng);
+                    break;
                 case EffectKind.RemoveCard:
                 {
                     var removeTeam = state.Team(effectTarget.Side);
@@ -1846,7 +1850,7 @@ namespace FightingAllstar.Core.Combat
                 if (forced != null) return new List<FighterState> { forced };
                 return state.OtherTeam(owner.Side).Fighters.FindAll(f => f.IsAlive && (f.Health > 0 || resolution.AttackTargets.Contains(f.Id)));
             }
-            return ResolveUtilityTargets(state, owner, target, effect.Target);
+            return ResolveUtilityTargets(state, owner, target, effect.Target, resolution?.Card);
         }
 
         private static DamageEffectRecipe SequenceDamage(EffectOperationDefinition effect)
@@ -2094,6 +2098,11 @@ namespace FightingAllstar.Core.Combat
                         effect.Magnitude = item.Operation.Magnitude;
                         effect.DrainGaugePerCardRemoved = item.Operation.DrainGaugePerCardRemoved;
                         break;
+                    case CardEffectOperationKind.GrantRevive:
+                        effect.Kind = EffectKind.GrantRevive;
+                        effect.ReviveRecipe = item.Operation.Revive?.Clone();
+                        effect.StatusApplyChanceBp = item.Operation.ProcChanceBp;
+                        break;
                     default:
                         continue;
                 }
@@ -2313,6 +2322,7 @@ namespace FightingAllstar.Core.Combat
                 target.IsAlive = false;
                 target.PowerGauge = 0;
                 ApplyFighterDefeat(state, target, rootActionId, source);
+                CharacterPassiveRuntime.Refresh(state);
             }
         }
 
@@ -2777,17 +2787,21 @@ namespace FightingAllstar.Core.Combat
             // so the second-going side ticks normally on its own Turn 1 and the first-going side ticks on Turn 2.
             var durationCutoff = state.CompletedTurnCount == 0 ? 0 : state.Events.Count;
             var team = state.Team(side);
-            var activeCount = team.LivingActive().Count;
-            var reserveEntry = activeCount < 3 ? DeployReserve(team) : null;
-            var reserveEntered = reserveEntry != null;
-            if (reserveEntered) activeCount++;
-            if (activeCount == 0) { CheckOutcome(state); return; }
+            var triggeredReviveCount = team.Fighters.Count(f => f != null && f.HasTriggeredRevive);
+            var projectedActive = Math.Min(3, team.LivingActive().Count + triggeredReviveCount);
+            if (projectedActive < 3 && HasDeployableReserve(team)) projectedActive++;
+            if (projectedActive == 0) { CheckOutcome(state); return; }
             state.ActingSide = side;
             state.Phase = BattlePhase.TurnStart;
-            state.ActionBudget = ComputeActionBudget(state, activeCount);
+            state.ActionBudget = ComputeActionBudget(state, projectedActive);
             AddEvent(state, BattleEventKind.TurnStarted, side.ToString(), null, null, state.ActionBudget, "Turn started.");
             ApplyLateGameWarningIfNeeded(state, side);
             AddEvent(state, BattleEventKind.StatusResolutionStarted, side.ToString(), null, null, 0, "Turn-start status resolution.");
+            // Pre-draft revive runs BEFORE reserve deployment so revived fighters reclaim their original positions.
+            var revivedFighterIds = new HashSet<string>(StringComparer.Ordinal);
+            var revivedAny = ResolvePendingRevives(state, team, revivedFighterIds);
+            var reserveEntry = team.LivingActive().Count < 3 ? DeployReserve(team) : null;
+            var reserveEntered = reserveEntry != null;
             if (reserveEntry != null) AppendTimeline(state, new List<BattleEvent> { reserveEntry });
             CharacterPassiveRuntime.Refresh(state);
             CharacterPassiveRuntime.Notify(state, PassiveEventKind.TeamTurnStarted);
@@ -2795,7 +2809,7 @@ namespace FightingAllstar.Core.Combat
             ApplyStanceRecovery(state, team);
             // Resolve turn-start heals while their statuses are still active. A status whose
             // duration reaches zero on this clock still gets its final scheduled tick.
-            ApplyTurnStartRecovery(state, team, durationCutoff);
+            ApplyTurnStartRecovery(state, team, durationCutoff, revivedFighterIds);
             var previousMaxHealth = new Dictionary<string, int>(StringComparer.Ordinal);
             foreach (var fighter in team.Fighters)
                 AdvanceStatuses(state, fighter, StatusDurationClock.TargetTurnStart, null, previousMaxHealth,
@@ -2806,6 +2820,7 @@ namespace FightingAllstar.Core.Combat
             BattleEntitySystem.Reconcile(state);
             BattleFieldSystem.AdvanceOwnerTurnStart(state, side);
             CharacterPassiveRuntime.Refresh(state, previousMaxHealthOverrides: previousMaxHealth);
+            if (ResolvePendingRevives(state, team)) revivedAny = true;
             if (team.LivingActive().Count < 3)
             {
                 var entry = DeployReserve(team);
@@ -2822,8 +2837,8 @@ namespace FightingAllstar.Core.Combat
             if (state.Winner.HasValue || state.IsDraw) return;
             // The normal refill is performed at the owner's previous turn end. If a fighter
             // is defeated during the opposing turn, those cards are removed after that refill.
-            // Refill once more after SUB deployment so the new active fighter is draw-eligible.
-            if (drawTurnCards || reserveEntered || team.Hand.Count < CardRules.GetHandCapacity(team))
+            // Refill once more after revive or SUB deployment so newly active fighters are draw-eligible.
+            if (drawTurnCards || reserveEntered || revivedAny || team.Hand.Count < CardRules.GetHandCapacity(team))
             {
                 var timeline = new List<BattleEvent>();
                 CardRules.StartTurn(team, cardRng, timeline: timeline,
@@ -2887,12 +2902,14 @@ namespace FightingAllstar.Core.Combat
                 CharacterPassiveRuntime.RecordStatusRemovals(state, FindFighter(state, source), fighter, expired, StatusRemovalReason.Expired);
         }
 
-        private static void ApplyTurnStartRecovery(BattleState state, BattleTeamState team, long maximumAppliedOrder = long.MaxValue)
+        private static void ApplyTurnStartRecovery(BattleState state, BattleTeamState team, long maximumAppliedOrder = long.MaxValue,
+            HashSet<string> skipNaturalRecoveryIds = null)
         {
             foreach (var fighter in team.Fighters)
             {
                 var stats = StatusSystem.GetEffectiveStats(fighter);
                 if (fighter == null || !fighter.IsAlive || fighter.Health <= 0 || stats == null) continue;
+                if (skipNaturalRecoveryIds != null && skipNaturalRecoveryIds.Contains(fighter.Id)) continue;
 
                 var turnStartRecovery = 0;
                 var missingHealth = Math.Max(0, stats.MaxHealth - fighter.Health);
@@ -3010,6 +3027,9 @@ namespace FightingAllstar.Core.Combat
                 AddEvent(state, BattleEventKind.BattleCompleted, null, null, null, 0, "Battle reached the 40-turn limit and ended in a draw.");
                 return;
             }
+            // If an acting-side fighter died on their own turn (counter/reflect/DoT) with a triggered revive,
+            // revive them right before hand refill and the next team's Draft mode.
+            ResolvePendingRevives(state, actingTeam);
             if (state.ActingSide == TeamSide.Player)
             {
                 var timeline = new List<BattleEvent>();
@@ -3183,6 +3203,7 @@ namespace FightingAllstar.Core.Combat
             state.Events[defeatedEventIndex].StatusInstanceId = tick.StatusInstanceId;
             state.Events[defeatedEventIndex].StatusRecipeId = tick.RecipeId;
             CharacterPassiveRuntime.NotifyFighterDefeated(state, target);
+            MarkTriggeredReviveAndClearDefeatedState(target);
             foreach (var card in removedCards)
             {
                 AddEvent(state, BattleEventKind.CardRemoved, target.Id, target.Id, null, 0, "Owner defeated.");
@@ -3209,8 +3230,8 @@ namespace FightingAllstar.Core.Combat
             var openSlot = -1;
             for (var slot = 0; slot < 3; slot++)
             {
-                if (team.Fighters.Exists(f => f.IsAlive && !f.IsReserve && f.FormationSlot == slot)) continue;
-                if (team.DeployReserveAfterDefeat && !team.Fighters.Exists(f => !f.IsAlive && !f.IsReserve && f.FormationSlot == slot)) continue;
+                if (team.Fighters.Exists(f => (f.IsAlive || f.HasTriggeredRevive) && !f.IsReserve && f.FormationSlot == slot)) continue;
+                if (team.DeployReserveAfterDefeat && !team.Fighters.Exists(f => !f.IsAlive && !f.HasTriggeredRevive && !f.IsReserve && f.FormationSlot == slot)) continue;
                 openSlot = slot;
                 break;
             }
@@ -3223,8 +3244,8 @@ namespace FightingAllstar.Core.Combat
 
         private static void CheckOutcome(BattleState state)
         {
-            var playerAlive = state.Player.Fighters.Exists(f => f.IsAlive);
-            var opponentAlive = state.Opponent.Fighters.Exists(f => f.IsAlive);
+            var playerAlive = state.Player.Fighters.Exists(f => f.IsAlive || f.HasTriggeredRevive);
+            var opponentAlive = state.Opponent.Fighters.Exists(f => f.IsAlive || f.HasTriggeredRevive);
             if (playerAlive && opponentAlive) return;
             state.Phase = BattlePhase.Complete;
             if (!playerAlive && !opponentAlive) state.IsDraw = true;

@@ -564,27 +564,7 @@ namespace GenerateOfficialLate
                     })
                 }
             });
-            // One-time battle revive resource initialized at BattleStarted, spent by BeforeDefeat policy when Ult Revive buff is active.
-            c.Passive.Reactions.Add(new PassiveReactionDefinition
-            {
-                Id = "orochi-init-revive-charge",
-                ExecutionVersion = 1,
-                Trigger = PassiveEventKind.BattleStarted,
-                Gate = Gate(PassivePresence.LivingRoster),
-                Commands = { new PassiveCommandDefinition { Kind = PassiveCommandKind.SetCounter, CounterKey = "orochi_revive_charge", Amount = 1, CounterCap = 1 } }
-            });
-            c.Passive.Policies.Add(new CombatPolicyDefinition
-            {
-                Id = "orochi-ult-revive-policy",
-                Kind = CombatPolicyKind.BeforeDefeat,
-                Gate = Gate(PassivePresence.LivingActive),
-                Conditions = { new EffectConditionDefinition { Kind = EffectConditionKind.TargetHasRecipe, Subject = ConditionSubject.Owner, RecipeId = "status.orochi97.revive", Threshold = 1 } },
-                ResourceKey = "orochi_revive_charge",
-                ResourceCost = 1,
-                HealMaxHealthBp = 4000,
-                CleanseDebuffs = true,
-                Bypassable = false
-            });
+            // Orochi Revive is granted as a pre-draft aura by his Ultimate (not a status or BeforeDefeat save).
 
             c.Skills.Add(MakeSkill(id, 1, CardCategory.Attack, EffectTargetScope.SelectedEnemy, HitAnim(3),
                 (1, CardCategory.Attack, AttackWithSteps(id + ".s1.r1", 22000, EffectTargetScope.SelectedEnemy, HitAnim(3), null,
@@ -637,18 +617,16 @@ namespace GenerateOfficialLate
                     Step(CardEffectTiming.AfterAction, new EffectOperationDefinition
                     {
                         Id = $"{id}.ult.revive.t{tier}",
-                        Kind = EffectKind.ApplyStatus,
+                        Kind = EffectKind.GrantRevive,
                         Target = EffectTargetScope.Self,
                         StatusApplyChanceBp = reviveChanceBp,
-                        StatusRecipe = new StatusRecipeDefinition
+                        ReviveRecipe = new ReviveEffectRecipe
                         {
-                            Id = "status.orochi97.revive",
-                            NameKey = "Orochi Revive",
-                            Polarity = StatusPolarity.Buff,
-                            Color = StatusColor.Grey,
-                            Behavior = StatusBehavior.Triggered,
-                            Stacking = StatusStackingPolicy.IgnoreExisting,
-                            DurationClock = StatusDurationClock.Permanent
+                            Id = "orochi97.revive",
+                            HealthBp = 4000,
+                            MaxTriggersPerBattle = 1,
+                            ResetToInitialFieldEntry = true,
+                            VfxKey = ReviveEffectRecipe.DefaultGoldenWingsVfxKey
                         }
                     }));
                 eff.Batches.Add(new CardEffectBatchDefinition { Id = "pg-drain-70", ApplyChanceBp = 7000 });

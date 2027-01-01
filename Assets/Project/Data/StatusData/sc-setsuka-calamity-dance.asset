@@ -21,5 +21,5 @@ MonoBehaviour:
   keywords:
   - "Calamity Dance"
   - "status.buff.setsuka-calamity"
-  description: "Tracks cumulative damage dealt or taken. Upon reaching 100,000 damage, replaces itself with Geisha Blade."
+  description: "Tracks cumulative damage dealt or taken. Upon reaching 5,000 damage at Lv.1 (scaling up to 100,000 at Lv.90), replaces itself with Geisha Blade."
   useRecipeDescription: 0

@@ -18,7 +18,8 @@ namespace FightingAllstar.Core.Studio
             CardEffectOperationKind.Damage, CardEffectOperationKind.ApplyStatus, CardEffectOperationKind.RemoveStatus,
             CardEffectOperationKind.Cleanse, CardEffectOperationKind.Heal, CardEffectOperationKind.ChangePowerGauge,
             CardEffectOperationKind.RemoveCard, CardEffectOperationKind.ModifyCardRank, CardEffectOperationKind.Summon,
-            CardEffectOperationKind.ReduceCurrentDamage, CardEffectOperationKind.ApplyElementalAura, CardEffectOperationKind.CastAbility }.ToList().AsReadOnly();
+            CardEffectOperationKind.ReduceCurrentDamage, CardEffectOperationKind.ApplyElementalAura, CardEffectOperationKind.CastAbility,
+            CardEffectOperationKind.GrantRevive }.ToList().AsReadOnly();
 
         public static string Summary(StudioActionNode node)
         {

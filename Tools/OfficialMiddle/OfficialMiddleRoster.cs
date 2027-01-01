@@ -1603,7 +1603,7 @@ namespace GenerateOfficialMiddle
         }
 
         // ──────────────────────────────────────────────────────────────
-        // 3215: Beidou (Purple SR · Growth 2635 · Genshin Impact · Tanker)
+        // 3215: Beidou (Purple SR · Growth 2235 · Genshin Impact · Tanker)
         // ──────────────────────────────────────────────────────────────
         private static RosterSpec BuildBeidou()
         {
@@ -1886,8 +1886,8 @@ namespace GenerateOfficialMiddle
             AvoidanceBp = 10000
         };
 
-        private static CharacterStatGrowth SsrGrowth() => new() { AttackBp = 2135, DefenseBp = 2135, HealthBp = 2135, CombatClassBp = 0 };
-        private static CharacterStatGrowth SrGrowth() => new() { AttackBp = 2635, DefenseBp = 2635, HealthBp = 2635, CombatClassBp = 0 };
+        private static CharacterStatGrowth SsrGrowth() => CharacterStatGrowth.ForRarity("rarity.ssr");
+        private static CharacterStatGrowth SrGrowth() => CharacterStatGrowth.ForRarity("rarity.sr");
 
         private static PassiveGate Gate(PassivePresence presence, BattleModeMask modes = BattleModeMask.All) =>
             new() { MinimumTier = 0, MaximumTier = 5, Modes = modes, Presence = presence };

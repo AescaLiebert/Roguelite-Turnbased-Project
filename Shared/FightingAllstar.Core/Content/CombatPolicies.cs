@@ -26,6 +26,7 @@ namespace FightingAllstar.Core.Content
         public int UltimateGaugeCost = 5;
         public int RedistributionStackBonusBp = 1000;
         public int RedistributionStackBudget = 3;
+        public PassiveHudZone RedistributionHudZone = PassiveHudZone.SideVertical;
 
         public CombatPolicyDefinition Clone()
         {

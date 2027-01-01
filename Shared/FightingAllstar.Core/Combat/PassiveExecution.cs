@@ -350,6 +350,9 @@ namespace FightingAllstar.Core.Combat
         {
             Emit(state, BattleEventKind.PassiveTriggered, owner.Id, owner.Id, root, after - before,
                 "Resource " + key + ": " + before + " → " + after);
+            var emitted = state.Events[state.Events.Count - 1];
+            emitted.PassiveCounterKey = key;
+            emitted.PassiveCounterValueAfter = after;
             EmitFact(state, new PassiveFact { Kind = PassiveEventKind.ResourceChanged, TurnSide = state.ActingSide,
                 ActorId = owner.Id, TargetId = owner.Id, RootActionId = root, ResourceKey = key,
                 PreviousResourceValue = before, ResourceValue = after });
@@ -572,10 +575,10 @@ namespace FightingAllstar.Core.Combat
             switch (command.Kind)
             {
                 case PassiveCommandKind.IncrementCounter:
-                    ChangeResource(state, owner, command.CounterKey, amount, command.CounterCap, context.RootActionId);
+                    ChangeResource(state, owner, command.CounterKey, amount, command.ResolveCounterCap(owner?.Level ?? 1), context.RootActionId);
                     break;
                 case PassiveCommandKind.SetCounter:
-                    ChangeResource(state, owner, command.CounterKey, amount - Counter(owner, command.CounterKey), command.CounterCap, context.RootActionId);
+                    ChangeResource(state, owner, command.CounterKey, amount - Counter(owner, command.CounterKey), command.ResolveCounterCap(owner?.Level ?? 1), context.RootActionId);
                     break;
                 case PassiveCommandKind.ChangePowerGauge:
                     var exactRefund = command.ValueSource == PassiveValueSource.ActualGaugeLost;

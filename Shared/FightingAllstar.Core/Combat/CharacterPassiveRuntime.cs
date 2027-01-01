@@ -979,33 +979,45 @@ namespace FightingAllstar.Core.Combat
                             if (command.Kind == PassiveCommandKind.IncrementCounter)
                             {
                                 if (amount <= 0) continue;
+                                var resolvedCap = command.ResolveCounterCap(owner?.Level ?? 1);
                                 if (rule.ExecutionVersion == 1)
                                 {
-                                    ChangeResource(state, owner, command.CounterKey, amount, command.CounterCap, fact.RootActionId);
+                                    ChangeResource(state, owner, command.CounterKey, amount, resolvedCap, fact.RootActionId);
                                     continue;
                                 }
                                 var counter = owner.PassiveCounters.Find(item => item.Key == command.CounterKey);
                                 if (counter == null) { counter = new PassiveCounterState { Key = command.CounterKey }; owner.PassiveCounters.Add(counter); }
                                 var previous = counter.Value;
-                                counter.Value = (int)Math.Min(command.CounterCap, (long)counter.Value + amount);
+                                counter.Value = (int)Math.Min(resolvedCap, (long)counter.Value + amount);
                                 if (counter.Value != previous)
+                                {
                                     Emit(state, BattleEventKind.PassiveTriggered, owner.Id, owner.Id, fact.RootActionId,
                                         counter.Value - previous, binding.SourceId + ":" + rule.Id);
+                                    var emitted = state.Events[state.Events.Count - 1];
+                                    emitted.PassiveCounterKey = command.CounterKey;
+                                    emitted.PassiveCounterValueAfter = counter.Value;
+                                }
                             }
                             else if (command.Kind == PassiveCommandKind.SetCounter)
                             {
+                                var resolvedCap = command.ResolveCounterCap(owner?.Level ?? 1);
                                 if (rule.ExecutionVersion == 1)
                                 {
-                                    ChangeResource(state, owner, command.CounterKey, amount - Counter(owner, command.CounterKey), command.CounterCap, fact.RootActionId);
+                                    ChangeResource(state, owner, command.CounterKey, amount - Counter(owner, command.CounterKey), resolvedCap, fact.RootActionId);
                                     continue;
                                 }
                                 var counter = owner.PassiveCounters.Find(item => item.Key == command.CounterKey);
                                 if (counter == null) { counter = new PassiveCounterState { Key = command.CounterKey }; owner.PassiveCounters.Add(counter); }
                                 var previous = counter.Value;
-                                counter.Value = Math.Min(command.CounterCap, amount);
+                                counter.Value = Math.Min(resolvedCap, amount);
                                 if (counter.Value != previous)
+                                {
                                     Emit(state, BattleEventKind.PassiveTriggered, owner.Id, owner.Id, fact.RootActionId,
                                         counter.Value - previous, binding.SourceId + ":" + rule.Id);
+                                    var emitted = state.Events[state.Events.Count - 1];
+                                    emitted.PassiveCounterKey = command.CounterKey;
+                                    emitted.PassiveCounterValueAfter = counter.Value;
+                                }
                             }
                             else if (command.Kind == PassiveCommandKind.ExecuteEffect)
                             {

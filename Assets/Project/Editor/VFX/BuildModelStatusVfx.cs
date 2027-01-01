@@ -86,6 +86,8 @@ namespace FightingAllstar.EditorTools.VFX
             var texFlameCore = GenerateAnimeFlameCoreTexture(TexAnimeFlameCorePath);
             var texFlameGroundRing = GenerateFlameGroundRingTexture(TexFlameGroundRingPath);
             var texFlameEmber = GenerateFlameEmberTexture(TexFlameEmberPath);
+            var texReviveWings = GenerateReviveWingsTexture(TexReviveWingsPath);
+            var texRevivePillar = GenerateRevivePillarTexture(TexRevivePillarPath);
 
             // 3. Build all GPU-instanced Unity 6.7 VFX Graph assets
             var vfxImmunity = BuildImmunityGraph(VfxDebuffImmunityPath, meshSmallWisp, texRibbon, texRadiant, texGlowOrb,
@@ -104,6 +106,7 @@ namespace FightingAllstar.EditorTools.VFX
             var vfxResist = BuildResistanceUpGraph(VfxResistanceUpPath, meshDisk, meshCone, texGroundRing, texSpotRays, texGlowOrb);
             var vfxDisable = BuildDisableChainLockGraph(VfxDisableChainPath, meshChain, texChainLinks, texPadlock, texLockFlare, texGlowOrb);
             var vfxIgnite = BuildIgniteGraph(VfxIgnitePath, meshDisk, texFlameFlipbook, texFlameCore, texFlameGroundRing, texFlameEmber);
+            var vfxReviveWings = BuildReviveWingsGraph(VfxReviveWingsPath, meshDisk, texReviveWings, texRevivePillar, texFlameGroundRing, texFlameEmber);
 
             // 4. Create Prefabs & wire Resources/ModelStatusVfxCatalog.asset
             var presets = new List<ModelStatusVfxPreset>
@@ -146,7 +149,17 @@ namespace FightingAllstar.EditorTools.VFX
                     coreColor: new Color(2.65f, 1.72f, 3.00f, 1f),
                     midColor:  new Color(1.42f, 0.22f, 2.25f, 1f),
                     rimColor:  new Color(0.62f, 0.06f, 1.25f, 1f),
-                    inkColor:  new Color(0.07f, 0.015f, 0.14f, 1f))
+                    inkColor:  new Color(0.07f, 0.015f, 0.14f, 1f)),
+
+                // Orochi / Aura Revive — One-Shot Golden-Yellow Feathered Anime Wings (NO loop!)
+                CreatePreset(ActorVisualEffectKind.ReviveWings, "Revive (Golden Wings)", "PF_ModelStatus_ReviveWings",
+                    vfxReviveWings, isOneShot: true, triggerDuration: 1.15f, enterDuration: 1.15f, exitTail: 0.25f, scaleMul: 1.0f,
+                    enableModelGlow: false, modelGlowColor: Color.white, modelGlowAlpha: 0f,
+                    overridePalette: true,
+                    coreColor: new Color(2.95f, 2.55f, 1.15f, 1f),
+                    midColor:  new Color(2.15f, 1.58f, 0.10f, 1f),
+                    rimColor:  new Color(1.38f, 0.68f, 0.03f, 1f),
+                    inkColor:  new Color(0.14f, 0.06f, 0.01f, 1f))
             };
 
             var catalog = AssetDatabase.LoadAssetAtPath<ModelStatusVfxCatalog>(CatalogAssetPath);
@@ -162,7 +175,7 @@ namespace FightingAllstar.EditorTools.VFX
 
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
-            return "Model Status VFX Graph Suite built cleanly (6 VFX Graphs + 7 Prefabs + URP Fresnel Glow + Catalog).";
+            return "Model Status VFX Graph Suite built cleanly (7 VFX Graphs + 8 Prefabs + URP Fresnel Glow + Catalog).";
         }
 
         private static Material EnsureSoftModelGlowMaterial(string assetPath)

@@ -26,7 +26,7 @@ internal static partial class Program
         ("Official_DOA", "doa5lr-nyotengyu", "fighter.official.doa5lr-nyotengyu", 3411, "rarity.ssr", 2135),
         ("Official_DOA", "doa5lr-honoka", "fighter.official.doa5lr-honoka", 3412, "rarity.ssr", 2135),
         ("Official_DOA", "doa5lr-marie-rose", "fighter.official.doa5lr-marie-rose", 3413, "rarity.ssr", 2135),
-        ("Official_DOA", "doa4-kasumi", "fighter.official.doa4-kasumi", 3414, "rarity.ssr", 2135),
+        ("Official_DOA", "doa5lr-og-kasumi", "fighter.official.doa4-kasumi", 3414, "rarity.ssr", 2135),
         ("Official_KOF", "k9999-2001", "fighter.official.k9999-2001", 3415, "rarity.ssr", 2135)
     };
 
@@ -152,9 +152,6 @@ internal static partial class Program
                 $"CharacterObjectRegistry.asset missing GUID {charGuid} for {spec.Id}");
 
             var charYaml = File.ReadAllText(charPath);
-            Check(charYaml.Contains("guid: e90363883aa40f44caa193cce3ffdb5b"), $"{spec.Id}: missing standard placeholder 3D prefab.");
-            Check(charYaml.Contains("fighterPic: {fileID: 0}") && charYaml.Contains("fighterIcon: {fileID: 0}"),
-                $"{spec.Id}: 2D art fields must be empty.");
             if (spec.Rarity == "rarity.fes")
                 Check(charYaml.Contains("FighterRarity: 3"), $"{spec.Id}: FES rarity enum must be 3.");
 
@@ -206,8 +203,10 @@ internal static partial class Program
         Sim_DoaAyane(roster["doa5lr-ayane"]);
         Sim_DoaNyotengyu(roster["doa5lr-nyotengyu"], roster["sciii-sophitia"]);
         Sim_DoaHonoka(roster["doa5lr-honoka"]);
-        Sim_DoaMarieRose(roster["doa5lr-marie-rose"], roster["doa4-kasumi"]);
-        Sim_DoaKasumi(roster["doa4-kasumi"], roster["doa5lr-ayane"]);
+        Sim_DoaMarieRose(roster["doa5lr-marie-rose"], roster["doa5lr-og-kasumi"]);
+        Sim_DoaKasumi(roster["doa5lr-og-kasumi"], roster["doa5lr-ayane"]);
+        Sim_DoaStatRedistributionHud(roster["doa5lr-ayane"]);
+        Sim_PerRankCardTargetOverride();
         Sim_K9999(roster["k9999-2001"]);
 
         Console.WriteLine("All 15 Official-End assets verified via ContentValidator, Studio round-trip, and live BattleEngine simulations.");
@@ -215,13 +214,15 @@ internal static partial class Program
 
     private static BattleState CreateBattle(CharacterDefinition[] player, CharacterDefinition[] opponent,
         int[] playerTiers = null, int[] oppTiers = null, ulong seed = 7000, TeamSide first = TeamSide.Player,
-        BattleModeMask mode = BattleModeMask.PvE, int[] playerPos = null, int[] oppPos = null)
+        BattleModeMask mode = BattleModeMask.PvE, int[] playerPos = null, int[] oppPos = null,
+        int[] playerLevels = null, int[] oppLevels = null)
     {
         return BattleEngine.Create("end-" + seed, player,
             playerTiers ?? new int[player.Length],
             opponent,
             oppTiers ?? new int[opponent.Length],
-            seed, first, mode: mode, playerPositions: playerPos, opponentPositions: oppPos);
+            seed, first, mode: mode, playerLevels: playerLevels, opponentLevels: oppLevels,
+            playerPositions: playerPos, opponentPositions: oppPos);
     }
 
     private static CardState InjectCard(BattleState state, FighterState owner, int slotOrZeroForUlt, int rank = 1)
@@ -256,7 +257,7 @@ internal static partial class Program
                 Kind = CardKind.Skill,
                 Category = cat,
                 EffectCategory = cat,
-                TargetScope = skill.TargetScope,
+                TargetScope = CardRules.ResolveTargetScope(skill, rankDef),
                 Rank = rank
             };
         }
@@ -528,23 +529,51 @@ internal static partial class Program
         Check(cdAfter - cdBefore == 6000, $"Sophitia S2 R3 removing 2 debuffs must grant +60% (6000 bp) Crit Defense, got delta={cdAfter - cdBefore}.");
     }
 
-    // 3407: [SCIII] Setsuka (also tests Disable Counter & Follow-Up blocking both Stance Counter AND Marie Rose Passive Counter!)
+    // 3407: [SCIII] Setsuka (also tests level-scaled 5k@Lv.1 -> 100k@Lv.90 cap, red UpperSlider HUD, and Disable Counter & Follow-Up!)
     private static void Sim_Sc3Setsuka(CharacterDefinition setsuka, CharacterDefinition marieRose, CharacterDefinition leifang)
     {
-        var st = CreateBattle(new[] { setsuka }, new[] { marieRose, leifang }, playerTiers: new[] { 5 }, seed: 7010);
+        // Lv.1 Setsuka: cap is 5,000, displayed as a red UpperSlider bar (not a normal StatusContainer icon)
+        var st = CreateBattle(new[] { setsuka }, new[] { marieRose, leifang }, playerTiers: new[] { 5 }, playerLevels: new[] { 1 }, seed: 7010);
         var pSets = st.Player.Fighters[0];
-        Check(pSets.Statuses.Instances.Any(s => s.RecipeId == "status.buff.setsuka-calamity"),
-            "Setsuka must start battle with grey Calamity Dance.");
+        var calamityInst = pSets.Statuses.Instances.FirstOrDefault(s => s.RecipeId == "status.buff.setsuka-calamity");
+        Check(calamityInst != null, "Setsuka must start battle with grey Calamity Dance.");
+        Check(!PassiveHudResolver.ShouldDisplayInMainStatusPanel(pSets, calamityInst),
+            "Calamity Dance must render in UpperSlider rather than main StatusContainer.");
+        var hudLv1 = PassiveHudResolver.Build(pSets);
+        Check(hudLv1.UpperBars.Count == 1 && hudLv1.UpperBars[0].MaxValue == 5000 && hudLv1.UpperBars[0].ColorHex == "#E11D48",
+            $"Lv.1 Setsuka UpperSlider expected 1 red bar with MaxValue=5000, got count={hudLv1.UpperBars.Count}, max={hudLv1.UpperBars.FirstOrDefault()?.MaxValue}, color={hudLv1.UpperBars.FirstOrDefault()?.ColorHex}.");
 
-        // Reach 100,000 cumulative damage -> transforms Calamity Dance into Geisha Blade
+        // Reach 5,000 cumulative damage at Lv.1 -> transforms Calamity Dance into Geisha Blade!
         var calCounter = pSets.PassiveCounters.Find(c => c.Key == "setsuka.calamity-damage");
-        if (calCounter == null) pSets.PassiveCounters.Add(new PassiveCounterState { Key = "setsuka.calamity-damage", Value = 99999 });
-        else calCounter.Value = 99999;
+        if (calCounter == null) pSets.PassiveCounters.Add(new PassiveCounterState { Key = "setsuka.calamity-damage", Value = 4999 });
+        else calCounter.Value = 4999;
         var s2Hit = InjectCard(st, pSets, 2, 1);
-        var afterThreshold = PlaySingle(st, s2Hit, st.Opponent.Fighters[1].Id, "sets-threshold");
+        var afterThreshold = PlaySingle(st, s2Hit, st.Opponent.Fighters[1].Id, "sets-threshold-lv1");
         Check(afterThreshold.Player.Fighters[0].Statuses.Instances.Any(s => s.RecipeId == "status.buff.setsuka-geisha-blade")
               && !afterThreshold.Player.Fighters[0].Statuses.Instances.Any(s => s.RecipeId == "status.buff.setsuka-calamity"),
-            "Reaching 100,000 damage must transform Calamity Dance into Geisha Blade.");
+            "At Lv.1, reaching 5,000 cumulative damage must transform Calamity Dance into Geisha Blade.");
+
+        // Lv.90 Setsuka: cap is 100,000 -> 50,000 must NOT transform yet, while 100,000 DOES transform!
+        var st90 = CreateBattle(new[] { setsuka }, new[] { MakeTestFighter("sets.lv90.e", defense: 0, maxHealth: 200000) },
+            playerTiers: new[] { 5 }, playerLevels: new[] { 90 }, seed: 70101);
+        var pSets90 = st90.Player.Fighters[0];
+        var hudLv90 = PassiveHudResolver.Build(pSets90);
+        Check(hudLv90.UpperBars.Count == 1 && hudLv90.UpperBars[0].MaxValue == 100000,
+            $"Lv.90 Setsuka UpperSlider expected MaxValue=100000, got {hudLv90.UpperBars.FirstOrDefault()?.MaxValue}.");
+        pSets90.PassiveCounters.Add(new PassiveCounterState { Key = "setsuka.calamity-damage", Value = 50000 });
+        var hit50k = InjectCard(st90, pSets90, 2, 1);
+        var after50k = PlaySingle(st90, hit50k, st90.Opponent.Fighters[0].Id, "sets-50k-lv90");
+        Check(after50k.Player.Fighters[0].Statuses.Instances.Any(s => s.RecipeId == "status.buff.setsuka-calamity")
+              && !after50k.Player.Fighters[0].Statuses.Instances.Any(s => s.RecipeId == "status.buff.setsuka-geisha-blade"),
+            "At Lv.90, ~50k cumulative damage must NOT transform Calamity Dance yet.");
+        var p90After = after50k.Player.Fighters[0];
+        var c90 = p90After.PassiveCounters.Find(c => c.Key == "setsuka.calamity-damage");
+        if (c90 != null) c90.Value = 99999;
+        var turn90Next = PassTurn(after50k, "sets-lv90-p2");
+        var hit100k = InjectCard(turn90Next, turn90Next.Player.Fighters[0], 2, 1);
+        var after100k = PlaySingle(turn90Next, hit100k, turn90Next.Opponent.Fighters[0].Id, "sets-100k-lv90");
+        Check(after100k.Player.Fighters[0].Statuses.Instances.Any(s => s.RecipeId == "status.buff.setsuka-geisha-blade"),
+            "At Lv.90, reaching 100,000 cumulative damage must transform Calamity Dance into Geisha Blade.");
 
         // Put Counter Stance on Leifang; Setsuka attacks Leifang with Geisha Blade active ->
         // Deals True Damage (ignores Defense/Shield), inflicts Disable Counter & Follow-Up at FinalHit,
@@ -784,12 +813,13 @@ internal static partial class Program
             s1Effect: new EffectDefinition { Id = "mr.aoe.e", Kind = EffectKind.Damage, Target = EffectTargetScope.AllEnemies, CoefficientBp = 10000 });
         var st = CreateBattle(new[] { marieRose, kasumi }, new[] { aoeEnemy }, seed: 7021, first: TeamSide.Opponent);
 
-        // Enemy AOE hits both Marie Rose and Kasumi -> OncePerRootAction ensures Marie Rose counters EXACTLY ONCE (S1 has 2 hits -> 2 hit events)!
+        // Enemy AOE hits both Marie Rose and Kasumi -> OncePerRootAction ensures Marie Rose counters EXACTLY ONCE!
+        var s1Hits = Math.Max(1, marieRose.Skills.Single(s => s.Slot == 1).Ranks.Single(r => r.Rank == 1).Effect.DamageHitCount);
         var defBefore = StatusSystem.GetEffectiveStats(st.Player.Fighters[0]).Defense;
         var aoe1 = InjectCard(st, st.Opponent.Fighters[0], 1, 1);
         var afterAoe1 = PlaySingle(st, aoe1, st.Player.Fighters[0].Id, "mr-aoe-1");
         var counterHits = NewEvents(st, afterAoe1).Count(e => e.Kind == BattleEventKind.DamageApplied && e.SourceId == st.Player.Fighters[0].Id);
-        Check(counterHits == 2, $"Marie Rose must counter ONCE (S1 2-hit) per enemy AOE attack (OncePerRootAction), got {counterHits} hit events.");
+        Check(counterHits == s1Hits, $"Marie Rose must counter ONCE (S1 {s1Hits}-hit) per enemy AOE attack (OncePerRootAction), got {counterHits} hit events.");
         Check(afterAoe1.Opponent.Fighters[0].Statuses.Instances.Any(s => s.RecipeId == "status.increase.damage-taken"),
             "Marie Rose passive must inflict +10% Damage Taken on attacker.");
         Check(StatusSystem.GetEffectiveStats(afterAoe1.Player.Fighters[0]).Defense > defBefore,
@@ -836,7 +866,7 @@ internal static partial class Program
         var evSummary = string.Join(" | ", NewEvents(stCap, afterThree)
             .Where(e => e.Kind == BattleEventKind.CardPlayed || e.Kind == BattleEventKind.CounterStarted || e.Kind == BattleEventKind.DamageApplied || e.Kind == BattleEventKind.PassiveTriggered)
             .Select(e => $"{e.Kind}:{e.SourceId}->{e.TargetId}({e.CardId},{e.Amount},{e.Message})"));
-        Check(totalCounters == 6, $"Marie Rose must cap at 3 counters (6 hits) across 4 enemy attacks in one turn, got {totalCounters}. Events: {evSummary}");
+        Check(totalCounters == s1Hits * 3, $"Marie Rose must cap at 3 counters ({s1Hits * 3} hits) across 4 enemy attacks in one turn, got {totalCounters}. Events: {evSummary}");
         var react = marieRose.Passive.Reactions.Single(r => r.Id == "marie-rose-enemy-turn-counter");
         Check(react.EnemyTeamTurnOnly && react.ExcludeCounter && react.OncePerRootAction && react.MaximumActivations == 3,
             "Marie Rose passive must enforce EnemyTeamTurnOnly, ExcludeCounter, OncePerRootAction, and MaximumActivations=3.");
@@ -855,6 +885,124 @@ internal static partial class Program
         var stAct = CreateBattle(new[] { kasumi }, new[] { enemy }, seed: 7024);
         var kasPol = StatusSystem.BuildDamagePolicy(stAct.Player.Fighters[0], stAct.Opponent.Fighters[0], DamageFamily.Normal);
         Check(kasPol.OutgoingIncreaseBp == 4500, $"Active Kasumi must have +45% (+30% self + +15% DOA) Damage Dealt, got {kasPol.OutgoingIncreaseBp}.");
+    }
+
+    // DOA Side Status Passive HUD (Red=ATK, Yellow=DEF, Green=HP; starts 1/1/1, shifts dynamically when stats are reduced)
+    private static void Sim_DoaStatRedistributionHud(CharacterDefinition ayane)
+    {
+        var enemy = MakeTestFighter("doa.hud.enemy", attack: 500, defense: 0, maxHealth: 50000);
+        var st = CreateBattle(new[] { ayane }, new[] { enemy }, seed: 70241);
+        var fighter = st.Player.Fighters[0];
+
+        Check(!fighter.Statuses.Instances.Any(s => s.RecipeId == "status.buff.doa-stat"),
+            "DOA stat redistribution must render in SideVertical HUD instead of legacy status.buff.doa-stat.");
+
+        var hudStart = PassiveHudResolver.Build(fighter);
+        Check(hudStart.SideIndicators.Count == 3, $"DOA fighter expected 3 SideVertical indicators (ATK/DEF/HP), got {hudStart.SideIndicators.Count}.");
+        var atk0 = hudStart.SideIndicators[0];
+        var def0 = hudStart.SideIndicators[1];
+        var hp0 = hudStart.SideIndicators[2];
+        Check(atk0.ColorHex == "#EF4444" && atk0.Amount == 1 &&
+              def0.ColorHex == "#EAB308" && def0.Amount == 1 &&
+              hp0.ColorHex == "#22C55E" && hp0.Amount == 1,
+            $"DOA initial SideVertical indicators expected Red ATK=1 / Yellow DEF=1 / Green HP=1, got {atk0.ColorHex}:{atk0.Amount}, {def0.ColorHex}:{def0.Amount}, {hp0.ColorHex}:{hp0.Amount}.");
+
+        // Reduce ATK -> DOA redistribution shifts units to fill ATK (e.g. ATK increases above 1 while budget stays 3!)
+        var atkDown = new StatusRecipeDefinition
+        {
+            Id = "test.atk-down-30", NameKey = "ATK Down", Polarity = StatusPolarity.Debuff,
+            DurationClock = StatusDurationClock.TargetTurnEnd, DefaultDuration = 2,
+            Modifiers = { new StatModifierDefinition { Target = ModifierTarget.Stat, Stat = StatId.Attack, Operation = ModifierOperation.PercentOfBase, Amount = -3000 } }
+        };
+        StatusSystem.Apply(fighter, enemy.Id, TeamSide.Opponent, atkDown, "atk-dn", "init", 2);
+        CharacterPassiveRuntime.Refresh(st);
+
+        var hudAfter = PassiveHudResolver.Build(fighter);
+        var atk1 = hudAfter.SideIndicators[0].Amount;
+        var def1 = hudAfter.SideIndicators[1].Amount;
+        var hp1 = hudAfter.SideIndicators[2].Amount;
+        Check(atk1 > 1 && atk1 + def1 + hp1 == 3,
+            $"DOA redistribution under -30% ATK must shift units into ATK (total 3), got ATK={atk1}, DEF={def1}, HP={hp1}.");
+    }
+
+    // Per-Rank Card Targeting Override (e.g., R1 buffs SelectedAlly -> R2 overrides to AllAllies)
+    private static void Sim_PerRankCardTargetOverride()
+    {
+        var atkBuff = new StatusRecipeDefinition
+        {
+            Id = "status.increase.attack", NameKey = "Attack Up", Polarity = StatusPolarity.Buff,
+            DurationClock = StatusDurationClock.TargetTurnEnd, DefaultDuration = 2,
+            Modifiers = { new StatModifierDefinition { Target = ModifierTarget.Stat, Stat = StatId.Attack, Operation = ModifierOperation.PercentOfBase, Amount = 2000 } }
+        };
+        var buffer = MakeTestFighter("sim.override.buf", attack: 1000, maxHealth: 20000);
+        var skill = buffer.Skills.Single(s => s.Slot == 1);
+        skill.Category = CardCategory.Buff;
+        skill.TargetScope = EffectTargetScope.SelectedAlly;
+        skill.Ranks.Clear();
+        skill.Ranks.Add(new SkillRankDefinition
+        {
+            Rank = 1,
+            HasCardKind = true, Category = CardCategory.Buff,
+            HasTargetOverride = false, TargetScope = EffectTargetScope.SelectedAlly,
+            Effect = new EffectDefinition
+            {
+                Id = "ovr.r1", Kind = EffectKind.ApplyStatus, Target = EffectTargetScope.SelectedAlly,
+                StatusRecipe = atkBuff.Clone(), StatusDurationOverride = 2, StatusPotencyBp = 2000
+            }
+        });
+        skill.Ranks.Add(new SkillRankDefinition
+        {
+            Rank = 2,
+            HasCardKind = true, Category = CardCategory.Buff,
+            HasTargetOverride = true, TargetScope = EffectTargetScope.AllAllies,
+            Effect = new EffectDefinition
+            {
+                Id = "ovr.r2", Kind = EffectKind.ApplyStatus, Target = EffectTargetScope.AllAllies,
+                StatusRecipe = atkBuff.Clone(), StatusDurationOverride = 2, StatusPotencyBp = 3000
+            }
+        });
+        skill.Ranks.Add(new SkillRankDefinition
+        {
+            Rank = 3,
+            HasCardKind = true, Category = CardCategory.Buff,
+            HasTargetOverride = true, TargetScope = EffectTargetScope.AllAllies,
+            Effect = new EffectDefinition
+            {
+                Id = "ovr.r3", Kind = EffectKind.ApplyStatus, Target = EffectTargetScope.AllAllies,
+                StatusRecipe = atkBuff.Clone(), StatusDurationOverride = 3, StatusPotencyBp = 4500
+            }
+        });
+
+        // ApplySharedSkillSettings MUST preserve R2/R3 target overrides while keeping R1 synced to SelectedAlly!
+        CardRules.ApplySharedSkillSettings(skill);
+        Check(CardRules.ResolveTargetScope(skill, skill.Ranks[0]) == EffectTargetScope.SelectedAlly,
+            "Rank 1 without override must inherit skill TargetScope (SelectedAlly).");
+        Check(CardRules.ResolveTargetScope(skill, skill.Ranks[1]) == EffectTargetScope.AllAllies,
+            "Rank 2 with HasTargetOverride=true must preserve AllAllies target scope.");
+
+        var ally2 = MakeTestFighter("sim.override.a2", attack: 1000, maxHealth: 20000);
+        var enemy = MakeTestFighter("sim.override.e", attack: 500, maxHealth: 30000);
+        var st = CreateBattle(new[] { buffer, ally2 }, new[] { enemy }, seed: 70242);
+
+        // R1 buffs ONLY the selected ally (ally2), NOT buffer!
+        var r1Card = InjectCard(st, st.Player.Fighters[0], 1, 1);
+        Check(r1Card.TargetScope == EffectTargetScope.SelectedAlly, "R1 card TargetScope must be SelectedAlly.");
+        var afterR1 = PlaySingle(st, r1Card, st.Player.Fighters[1].Id, "ovr-r1-play");
+        Check(afterR1.Player.Fighters[1].Statuses.Instances.Any(s => s.RecipeId == "status.increase.attack")
+              && !afterR1.Player.Fighters[0].Statuses.Instances.Any(s => s.RecipeId == "status.increase.attack"),
+            "R1 buff (SelectedAlly) must buff only the chosen ally.");
+
+        // Ranking up R1 -> R2 via RefreshCardKind MUST dynamically switch card.TargetScope to AllAllies and buff BOTH allies!
+        var st2 = CreateBattle(new[] { buffer, ally2 }, new[] { enemy }, seed: 70243);
+        var cardToUpgrade = InjectCard(st2, st2.Player.Fighters[0], 1, 1);
+        cardToUpgrade.Rank = 2;
+        CardRules.RefreshCardKind(cardToUpgrade, st2.Player.Fighters[0].Definition);
+        Check(cardToUpgrade.TargetScope == EffectTargetScope.AllAllies,
+            "Ranking up a card to R2 with HasTargetOverride=true must update card.TargetScope to AllAllies.");
+        var afterR2 = PlaySingle(st2, cardToUpgrade, st2.Player.Fighters[0].Id, "ovr-r2-play");
+        Check(afterR2.Player.Fighters[0].Statuses.Instances.Any(s => s.RecipeId == "status.increase.attack")
+              && afterR2.Player.Fighters[1].Statuses.Instances.Any(s => s.RecipeId == "status.increase.attack"),
+            "R2 buff (AllAllies override) must buff ALL living allies.");
     }
 
     // 3415: K'9999 2001

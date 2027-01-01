@@ -1049,6 +1049,7 @@ namespace FightingAllstar.Presentation.Combat
                     ShowPowerGauge(billboard, fighter);
                     billboard.SetStatuses(CoreFighterHud.DisplayStatuses(fighter));
                     billboard.SetElementStatuses(fighter.ElementStatuses.Instances, fighter.ElementStatuses.ReactionStatuses);
+                    billboard.SetPassiveIndicators(fighter);
                 }
             }
             _stage?.Entities?.Sync(display);

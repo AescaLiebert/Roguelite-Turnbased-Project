@@ -11,7 +11,7 @@ using UnityEngine.UI;
 namespace FightingAllstar.Presentation.Combat
 {
     /// <summary>Core adapter for the authored UnitUI prefab.</summary>
-    public sealed class CoreFighterHud : MonoBehaviour
+    public sealed partial class CoreFighterHud : MonoBehaviour
     {
         [SerializeField] private Slider healthSlider;
         [SerializeField] private Slider powerGaugeSlider;
@@ -125,10 +125,12 @@ namespace FightingAllstar.Presentation.Combat
         private void Update()
         {
             UpdateDraftFlicker();
+            UpdatePassiveBarAnimation();
         }
 
         private void OnDisable()
         {
+            CleanupPassivePanelsOnDisable();
             for (var i = 0; i < 5; i++)
             {
                 if (_pgSegments[i]?.Routine != null)
@@ -494,7 +496,7 @@ namespace FightingAllstar.Presentation.Combat
         public static List<StatusInstance> DisplayStatuses(FighterState fighter)
         {
             return fighter.Statuses.Instances
-                .Where(s => s?.Recipe?.DurationClock != StatusDurationClock.ActionEnd)
+                .Where(s => PassiveHudResolver.ShouldDisplayInMainStatusPanel(fighter, s))
                 .Select(s => s.Clone())
                 .ToList();
         }
@@ -580,21 +582,29 @@ namespace FightingAllstar.Presentation.Combat
 
         private void ArrangeStatusPanels()
         {
-            if (_elementStatusPanel == null || !_elementStatusPanelPositionBound) return;
-            if (_statusPanel == null)
+            var basePosition = _statusPanelPositionBound ? _statusPanelBasePosition : Vector2.zero;
+            var offset = 0f;
+            if (_statusPanel != null && _statusPanelPositionBound)
             {
-                ((RectTransform)_elementStatusPanel.transform).anchoredPosition = _elementStatusPanelBasePosition;
-                return;
+                var ordinaryRect = (RectTransform)_statusPanel.transform;
+                ordinaryRect.anchoredPosition = _statusPanelBasePosition;
+                var grid = _statusPanel.GetComponent<GridLayoutGroup>();
+                if (_statusViews.Count > 0)
+                    offset += LayoutUtility.GetPreferredHeight(ordinaryRect) + (grid != null ? grid.spacing.y : 0f);
             }
-            var elementRect = (RectTransform)_elementStatusPanel.transform;
-            var ordinaryRect = (RectTransform)_statusPanel.transform;
-            ordinaryRect.anchoredPosition = _statusPanelBasePosition;
-            var grid = _statusPanel.GetComponent<GridLayoutGroup>();
-            var offset = _statusViews.Count > 0
-                ? LayoutUtility.GetPreferredHeight(ordinaryRect) + (grid != null ? grid.spacing.y : 0f)
-                : 0f;
-            // Keep elemental icons above the ordinary-status grid as it grows upward from the health bar.
-            elementRect.anchoredPosition = _elementStatusPanelBasePosition + Vector2.up * offset;
+
+            if (_upperPassivePanel != null && _upperPassiveBars.Count > 0)
+            {
+                var upperRect = (RectTransform)_upperPassivePanel.transform;
+                upperRect.anchoredPosition = basePosition + Vector2.up * offset;
+                offset += LayoutUtility.GetPreferredHeight(upperRect) + 2f;
+            }
+
+            if (_elementStatusPanel != null && _elementStatusPanelPositionBound)
+            {
+                var elementRect = (RectTransform)_elementStatusPanel.transform;
+                elementRect.anchoredPosition = _elementStatusPanelBasePosition + Vector2.up * offset;
+            }
         }
 
         private void SetStatusViews(IReadOnlyList<StatusInstance> statuses, GameObject panel,
@@ -1346,6 +1356,7 @@ namespace FightingAllstar.Presentation.Combat
                 }
 #endif
                 BindElementStatusPanel(unitUi);
+                BindPassivePanels(unitUi);
             }
 
             if (powerGaugeSlider == null)

@@ -64,7 +64,10 @@ namespace FightingAllstar.Core.Studio
                         if (operation?.Kind == CardEffectOperationKind.ReduceCurrentDamage) amountUnit = StudioParameterUnit.BasisPoints;
                     }
                     else if ((command.Kind == PassiveCommandKind.IncrementCounter || command.Kind == PassiveCommandKind.SetCounter) &&
-                        (string.IsNullOrWhiteSpace(command.CounterKey) || command.CounterCap < 1 || command.Amount < 0))
+                        (string.IsNullOrWhiteSpace(command.CounterKey) ||
+                         (command.CounterCap < 1 && command.CounterCapByLevel == null) ||
+                         (command.CounterCapByLevel != null && (command.CounterCapByLevel.MinLevel < 1 || command.CounterCapByLevel.MaxLevel < command.CounterCapByLevel.MinLevel || command.CounterCapByLevel.MinValue < 1 || command.CounterCapByLevel.MaxValue < 1)) ||
+                         command.Amount < 0))
                         Error(result, "action.counter", action.Id, "Counter commands require a key, positive cap, and nonnegative amount.");
                     else if (command.Kind == PassiveCommandKind.ApplyCurrentDamageProfile && command.DamageProfile == null)
                         Error(result, "action.damage-profile", action.Id, "ApplyCurrentDamageProfile requires an authored damage profile.");
@@ -210,6 +213,11 @@ namespace FightingAllstar.Core.Studio
                     Error(result, "operation.cast-slot", id, "OwnSkill cast requires skill slot 1 or 2.");
                 if (operation.CastCardRank < 1 || operation.CastCardRank > 3)
                     Error(result, "operation.cast-rank", id, "CastAbility rank must be between 1 and 3.");
+            }
+            if (operation.Kind == CardEffectOperationKind.GrantRevive)
+            {
+                if (operation.Revive == null) Error(result, "operation.revive", id, "GrantRevive requires a revive recipe.");
+                else foreach (var error in operation.Revive.Validate()) Error(result, "operation.revive", id, error);
             }
         }
 
