@@ -30,7 +30,7 @@ MonoBehaviour:
   passiveRestriction: 1
   passiveDefinition: {fileID: 11400000, guid: 3c2af157cf05aa14a870d4f7dde6372b, type: 2}
   studioSchema: 1
-  studioMetadataJson: "{\"CategoryId\":2109,\"MainPhase\":2,\"SubPhase\":2,\"SchemaVersion\":1,\"RuntimeReady\":true,\"Id\":\"fighter.pre-release.rugal94\",\"SourceId\":\"pre-release-character.csv#row-9\",\"SourceRecord\":9,\"DisplayName\":\"Rugal94\",\"FamilyId\":\"family.rugal\",\"Role\":\"\",\"SeriesId\":\"series.kof94\",\"AttributeId\":\"attribute.blue\",\"RarityId\":\"rarity.sr\",\"TraitIds\":[\"trait.boss-syndrome\",\"trait.series-kof\",\"trait.male\",\"trait.orochi-blood\"],\"BaseStats\":{\"Attack\":300,\"Defense\":150,\"MaxHealth\":4500,\"CombatClass\":3100,\"HasDerivedCombatClass\":false,\"CombatClassReferenceValue\":0,\"CombatClassFlatBonus\":0,\"ConstellationCombatClassBonus\":0,\"CombatClassReferenceScore\":0,\"CombatClassGrowthScore\":0,\"PierceBp\":4000,\"ResistanceBp\":0,\"RegenerationBp\":0,\"CritChanceBp\":1000,\"CritDamageBp\":11000,\"CritResistanceBp\":5000,\"CritDefenseBp\":0,\"RecoveryBp\":10000,\"BlockChanceBp\":1000,\"BlockPowerBp\":0,\"LifeStealBp\":2000,\"EvadeBp\":0,\"PerceptionBp\":10000,\"ControlBp\":10000,\"AvoidanceBp\":10000,\"ReflectDamageBp\":0,\"DamageOverTimeDealtBp\":0,\"DamageDealtBp\":0,\"AdditionalDamageDealtBp\":0,\"ShieldEfficiencyBp\":0,\"ElementalModifiers\":[]},\"StatGrowth\":{\"AttackBp\":2635,\"DefenseBp\":2635,\"HealthBp\":2635,\"CombatClassBp\":0},\"ArtifactLoadout\":[],\"Skills\":[],\"PassiveId\":\"fighter.pre-release.rugal94.passive\",\"PassiveSource\":{\"SourceType\":\"On-Field\",\"Description\":\"\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E2D\u0E31\u0E15\u0E23\u0E32\u0E2B\u0E25\u0E35\u0E01\u0E40\u0E25\u0E35\u0E48\u0E22\u0E07\u0E43\u0E2B\u0E49\u0E17\u0E35\u0E21
+  studioMetadataJson: "{\"CategoryId\":2109,\"MainPhase\":2,\"SubPhase\":2,\"SchemaVersion\":1,\"RuntimeReady\":true,\"Id\":\"fighter.pre-release.rugal94\",\"SourceId\":\"pre-release-character.csv#row-9\",\"SourceRecord\":9,\"DisplayName\":\"Rugal94\",\"FamilyId\":\"family.rugal\",\"Role\":\"\",\"SeriesId\":\"series.kof94\",\"AttributeId\":\"attribute.blue\",\"RarityId\":\"rarity.sr\",\"TraitIds\":[\"trait.boss-syndrome\",\"trait.series-kof\",\"trait.male\",\"trait.orochi-blood\"],\"BaseStats\":{\"Attack\":300,\"Defense\":150,\"MaxHealth\":4500,\"CombatClass\":3100,\"HasDerivedCombatClass\":false,\"CombatClassReferenceValue\":0,\"CombatClassFlatBonus\":0,\"ConstellationCombatClassBonus\":0,\"CombatClassReferenceScore\":0,\"CombatClassGrowthScore\":0,\"PierceBp\":4000,\"ResistanceBp\":0,\"RegenerationBp\":0,\"CritChanceBp\":1000,\"CritDamageBp\":11000,\"CritResistanceBp\":5000,\"CritDefenseBp\":0,\"RecoveryBp\":10000,\"BlockChanceBp\":1000,\"BlockPowerBp\":0,\"LifeStealBp\":2000,\"EvadeBp\":0,\"PerceptionBp\":10000,\"ControlBp\":10000,\"AvoidanceBp\":10000,\"ReflectDamageBp\":0,\"DamageOverTimeDealtBp\":0,\"DamageDealtBp\":0,\"AdditionalDamageDealtBp\":0,\"ShieldEfficiencyBp\":0,\"ElementalModifiers\":[]},\"StatGrowth\":{\"AttackBp\":2235,\"DefenseBp\":2235,\"HealthBp\":2235,\"CombatClassBp\":0},\"ArtifactLoadout\":[],\"Skills\":[],\"PassiveId\":\"fighter.pre-release.rugal94.passive\",\"PassiveSource\":{\"SourceType\":\"On-Field\",\"Description\":\"\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E2D\u0E31\u0E15\u0E23\u0E32\u0E2B\u0E25\u0E35\u0E01\u0E40\u0E25\u0E35\u0E48\u0E22\u0E07\u0E43\u0E2B\u0E49\u0E17\u0E35\u0E21
     30%\",\"Restriction\":\"ALL\",\"Provenance\":\"ArtDirection/Character Database/Pre-Release-Character.csv\",\"Wording\":{\"Text\":\"Increase
     all allies Avoidance Rate by <color=#fbbf24><b>30%</b></color>\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},\"Passive\":null,\"HolyRelicSource\":null,\"ReviewNotes\":[\"Source:
     ArtDirection/Character Database/Pre-Release-Character.csv, CSV row 9; release
@@ -104,9 +104,9 @@ MonoBehaviour:
   fighterAwakening: 0
   fighterUltimateLevel: 1
   LevelGrowth:
-    AttackBp: 2635
-    DefenseBp: 2635
-    HealthBp: 2635
+    AttackBp: 2235
+    DefenseBp: 2235
+    HealthBp: 2235
   Classpower: 3100
   attack: 300
   defense: 150

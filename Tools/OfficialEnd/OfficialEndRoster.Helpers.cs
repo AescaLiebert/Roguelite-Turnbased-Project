@@ -53,7 +53,7 @@ namespace GenerateOfficialEnd
                 Polarity = 0,
                 ActorVisualEffect = 0,
                 Keywords = new[] { "Calamity Dance", "status.buff.setsuka-calamity" },
-                Description = "Tracks cumulative damage dealt or taken. Upon reaching 100,000 damage, replaces itself with Geisha Blade."
+                Description = "Tracks cumulative damage dealt or taken (5,000 at Lv.1 scaling linearly to 100,000 at Lv.90). Upon reaching the cap, replaces itself with Geisha Blade."
             },
             new StatusVisualSpec
             {
@@ -134,7 +134,7 @@ namespace GenerateOfficialEnd
             new KeywordCatalogSpec
             {
                 Name = "Calamity Dance",
-                Explanation = "Tracks cumulative damage dealt or taken up to <color=#FBBF24><b>100,000</b></color>, then transforms into <color=#38BDF8><b>Geisha Blade</b></color>.",
+                Explanation = "Tracks cumulative damage dealt or taken up to the level-scaled cap (<color=#FBBF24><b>5,000</b></color> at Lv.1 -> <color=#FBBF24><b>100,000</b></color> at Lv.90), then transforms into <color=#38BDF8><b>Geisha Blade</b></color>.",
                 Aliases = Array.Empty<string>()
             },
             new KeywordCatalogSpec
@@ -256,7 +256,7 @@ namespace GenerateOfficialEnd
         };
 
         // SSR & FES share identical 21.35% stat growth per user rule.
-        private static CharacterStatGrowth SsrGrowth() => new() { AttackBp = 2135, DefenseBp = 2135, HealthBp = 2135, CombatClassBp = 0 };
+        private static CharacterStatGrowth SsrGrowth() => CharacterStatGrowth.ForRarity("rarity.ssr");
 
         private static PassiveGate Gate(PassivePresence presence, BattleModeMask modes = BattleModeMask.All) =>
             new() { MinimumTier = 0, MaximumTier = 5, Modes = modes, Presence = presence };
@@ -410,7 +410,7 @@ namespace GenerateOfficialEnd
         }
 
         // Shared [DOA] faction passive:
-        // 3 Basic Stat stacks starting at +10% ATK / +10% DEF / +10% Max HP.
+        // 3 Basic Stat stacks starting at +10% ATK / +10% DEF / +10% Max HP, displayed in the Vertical Side Status Passive panel.
         // Dynamically redistributes stacks to fulfill reduced basic stats (prioritizing highest deficit, up to +30%).
         private static void AddDoaTrait(CharacterDefinition c)
         {
@@ -420,39 +420,8 @@ namespace GenerateOfficialEnd
                 Kind = CombatPolicyKind.BasicStatRedistribution,
                 Gate = Gate(PassivePresence.LivingRoster),
                 RedistributionStackBonusBp = 1000,
-                RedistributionStackBudget = 3
-            });
-            c.Passive.Reactions.Add(new PassiveReactionDefinition
-            {
-                Id = "doa-trait-visual",
-                ExecutionVersion = 1,
-                Trigger = PassiveEventKind.BattleStarted,
-                Gate = Gate(PassivePresence.LivingActive),
-                Commands =
-                {
-                    ExecOp(new CardEffectOperationDefinition
-                    {
-                        Id = "doa.apply-marker",
-                        Kind = CardEffectOperationKind.ApplyStatus,
-                        Target = EffectTargetScope.Self,
-                        Status = new StatusApplicationRecipe
-                        {
-                            StatusRecipeId = "status.buff.doa-stat",
-                            StackCount = 3,
-                            InlineRecipe = new StatusRecipeDefinition
-                            {
-                                Id = "status.buff.doa-stat",
-                                NameKey = "DOA",
-                                Polarity = StatusPolarity.Buff,
-                                Color = StatusColor.Grey,
-                                Behavior = StatusBehavior.Stat,
-                                Stacking = StatusStackingPolicy.ReplaceAlways,
-                                DurationClock = StatusDurationClock.Permanent,
-                                MaxStacks = 3
-                            }
-                        }
-                    })
-                }
+                RedistributionStackBudget = 3,
+                RedistributionHudZone = PassiveHudZone.SideVertical
             });
         }
 

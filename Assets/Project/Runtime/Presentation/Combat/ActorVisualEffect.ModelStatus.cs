@@ -59,7 +59,7 @@ namespace FightingAllstar.Presentation.Combat
         {
             get
             {
-                var n = 0;
+                var n = _reviveFallbackActive ? 1 : 0;
                 foreach (var slot in _modelStatuses.Values)
                     if (slot != null && slot.Active && slot.IsOneShotTrigger) n++;
                 return n;
@@ -224,7 +224,16 @@ namespace FightingAllstar.Presentation.Combat
 
         private bool TryPlayTriggeredModelStatus(ActorVisualEffectKind kind)
         {
-            if (!ActorVisualEffectRules.IsTriggeredModelStatusVfx(kind) || !HasModelStatusAsset(kind)) return false;
+            if (!ActorVisualEffectRules.IsTriggeredModelStatusVfx(kind)) return false;
+            if (!HasModelStatusAsset(kind))
+            {
+                if (kind == ActorVisualEffectKind.ReviveWings)
+                {
+                    PlayReviveWingsFallback();
+                    return true;
+                }
+                return false;
+            }
             var slot = EnsureModelStatusSlot(kind, out var createdNow);
             if (slot == null) return false;
 
@@ -295,8 +304,10 @@ namespace FightingAllstar.Presentation.Combat
             if (slot?.Root == null) return;
             var anchor = ComputeFootAnchorWorld(slot.Kind);
             var rot = Quaternion.identity;
-            // Face the camera horizontally for front-centered padlock & horizontal speed-lines!
-            if (camera != null && (slot.Kind == ActorVisualEffectKind.CardDisable || slot.Kind == ActorVisualEffectKind.Evade))
+            // Face the camera horizontally for front-centered padlock, speed-lines & golden revive wings!
+            if (camera != null && (slot.Kind == ActorVisualEffectKind.CardDisable ||
+                slot.Kind == ActorVisualEffectKind.Evade ||
+                slot.Kind == ActorVisualEffectKind.ReviveWings))
             {
                 var toward = Vector3.ProjectOnPlane(camera.transform.position - anchor, Vector3.up);
                 if (toward.sqrMagnitude > 0.0001f)
@@ -345,6 +356,7 @@ namespace FightingAllstar.Presentation.Combat
             }
 
             UpdateModelGlowOverlays(now);
+            UpdateReviveWingsFallback(now, camera);
         }
 
         // ====================================================================
@@ -504,6 +516,7 @@ namespace FightingAllstar.Presentation.Combat
                     if (slot.Root != null) slot.Root.gameObject.SetActive(false);
                 }
             }
+            StopReviveWingsFallback();
         }
 
         private void ClearModelStatuses()
@@ -517,12 +530,14 @@ namespace FightingAllstar.Presentation.Combat
                 if (slot.Vfx != null) slot.Vfx.Stop();
                 if (slot.Root != null) slot.Root.gameObject.SetActive(false);
             }
+            StopReviveWingsFallback();
             for (var i = 0; i < _modelGlowOverlays.Count; i++)
                 if (_modelGlowOverlays[i]?.Root != null) _modelGlowOverlays[i].Root.SetActive(false);
         }
 
         private void DisposeModelStatuses()
         {
+            StopReviveWingsFallback(destroy: true);
             foreach (var slot in _modelStatuses.Values)
                 if (slot?.Root != null) ActorVisualEffectGeometry.Release(slot.Root.gameObject);
             _modelStatuses.Clear();

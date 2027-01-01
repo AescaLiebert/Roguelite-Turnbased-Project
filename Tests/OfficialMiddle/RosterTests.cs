@@ -27,7 +27,7 @@ internal static partial class Program
         ("Official_KOF", "kula01", "fighter.official.kula01", 3212, "rarity.ssr", 2135),
         ("Official_KOF", "foxy01", "fighter.official.foxy01", 3213, "rarity.ssr", 2135),
         ("Official_Genshin-Impact", "qiqi", "fighter.official.qiqi", 3214, "rarity.ssr", 2135),
-        ("Official_Genshin-Impact", "beidou", "fighter.official.beidou", 3215, "rarity.sr", 2635)
+        ("Official_Genshin-Impact", "beidou", "fighter.official.beidou", 3215, "rarity.sr", CharacterStatGrowth.DefaultSrGrowthBp)
     };
 
     private static string FindProjectRoot()

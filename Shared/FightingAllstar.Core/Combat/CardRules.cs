@@ -179,18 +179,19 @@ namespace FightingAllstar.Core.Combat
             if (data == null) return false;
             if (data.Effect == null) return false;
             effect = data.Effect.Clone();
-            ApplySharedDamageSettings(effect, ResolveTargetScope(skill), skill.DamageAnimation);
+            ApplySharedDamageSettings(effect, ResolveTargetScope(skill, data), skill.DamageAnimation);
             return effect != null;
         }
 
-        /// <summary>Normalizes every rank to the skill-root target and damage animation.</summary>
+        /// <summary>Normalizes non-overridden ranks to the skill-root target and applies shared damage animation.</summary>
         public static void ApplySharedSkillSettings(SkillDefinition skill)
         {
             if (skill?.Ranks == null) return;
-            var target = ResolveTargetScope(skill);
+            var defaultTarget = ResolveTargetScope(skill);
             foreach (var rank in skill.Ranks)
             {
                 if (rank == null) continue;
+                var target = rank.HasTargetOverride ? rank.TargetScope : defaultTarget;
                 rank.TargetScope = target;
                 ApplySharedDamageSettings(rank.Effect, target, skill.DamageAnimation);
             }
@@ -282,11 +283,12 @@ namespace FightingAllstar.Core.Combat
             var effectCategory = kind == CardKind.Ultimate
                 ? ultimate == null ? CardCategory.Attack : ultimate.HasUltimateCardSettings ? ultimate.UltimateCategory : ultimateTier?.Category ?? CardCategory.Attack
                 : skill == null ? CardCategory.Attack : ResolveCategory(skill);
+            var rankDef = kind == CardKind.Skill ? skill?.Ranks?.Find(r => r.Rank == rank) : null;
             var card = new CardState { Id = team.Side + ":card:" + team.NextCardSequence++,
                 OwnerFighterId = fighter.Id, SkillId = skill?.Id, Rank = rank, Kind = kind,
                 Category = kind == CardKind.Ultimate ? CardCategory.Ultimate : effectCategory,
                 EffectCategory = effectCategory,
-                TargetScope = kind == CardKind.Ultimate ? ultimateScope : skill == null ? EffectTargetScope.SelectedEnemy : ResolveTargetScope(skill),
+                TargetScope = kind == CardKind.Ultimate ? ultimateScope : skill == null ? EffectTargetScope.SelectedEnemy : ResolveTargetScope(skill, rankDef),
                 UltimateTier = tier };
             RefreshCardKind(card, fighter.Definition);
             team.Hand.Add(card);
@@ -302,7 +304,7 @@ namespace FightingAllstar.Core.Combat
             var category = rank?.HasCardKind == true ? rank.Category : ResolveCategory(skill);
             card.Category = category;
             card.EffectCategory = category;
-            card.TargetScope = ResolveTargetScope(skill);
+            card.TargetScope = ResolveTargetScope(skill, rank);
         }
 
         public static CardCategory GetEffectCategory(CardState card)
@@ -334,6 +336,12 @@ namespace FightingAllstar.Core.Combat
                 string.Equals(skill.SourceType, "Recovery", StringComparison.OrdinalIgnoreCase)) return CardCategory.Recovery;
             if (Enum.TryParse(skill.SourceType, true, out CardCategory category)) return category;
             return CardCategory.Attack;
+        }
+
+        public static EffectTargetScope ResolveTargetScope(SkillDefinition skill, SkillRankDefinition rank)
+        {
+            if (rank != null && rank.HasTargetOverride) return rank.TargetScope;
+            return ResolveTargetScope(skill);
         }
 
         public static EffectTargetScope ResolveTargetScope(SkillDefinition skill)

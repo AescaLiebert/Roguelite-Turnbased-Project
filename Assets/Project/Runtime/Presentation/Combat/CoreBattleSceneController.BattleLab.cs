@@ -65,7 +65,7 @@ namespace FightingAllstar.Presentation.Combat
             if (!_battleLab) return;
             _labPresented.Add(item.Clone());
             if (_labPresented.Count > 512) _labPresented.RemoveAt(0);
-            _labStatisticsDirty |= _labStatistics.Record(item) || item.Kind == BattleEventKind.FighterDefeated || item.Kind == BattleEventKind.ReserveEntered;
+            _labStatisticsDirty |= _labStatistics.Record(item) || item.Kind == BattleEventKind.FighterDefeated || item.Kind == BattleEventKind.ReserveEntered || item.Kind == BattleEventKind.FighterRevived;
         }
 
         private readonly BattleLabStatistics _labStatistics = new BattleLabStatistics();

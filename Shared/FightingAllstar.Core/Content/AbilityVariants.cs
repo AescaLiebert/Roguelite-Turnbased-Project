@@ -166,6 +166,15 @@ namespace FightingAllstar.Core.Content
                 foreach (var error in EffectRecipeValidator.ValidateStatTransfer(effect.StatTransfer)) errors.Add(source + ": " + error);
             else if (EffectRecipeValidator.IsStatTransferConfigured(effect.StatTransfer))
                 errors.Add(source + ": a stat-transfer recipe requires the TransferStats operation kind.");
+            if (effect.Kind == EffectKind.GrantRevive)
+            {
+                if (effect.ReviveRecipe == null) errors.Add(source + ": GrantRevive requires a revive recipe.");
+                else foreach (var error in effect.ReviveRecipe.Validate()) errors.Add(source + ": " + error);
+                if (effect.StatusApplyChanceBp < 0 || effect.StatusApplyChanceBp > 10000)
+                    errors.Add(source + ": invalid revive proc chance.");
+            }
+            else if (effect.ReviveRecipe != null && effect.ReviveRecipe.IsConfigured)
+                errors.Add(source + ": a revive recipe requires the GrantRevive operation kind.");
         }
 
         private static void ValidateOverrides(string owner, List<AbilityValueOverride> values,

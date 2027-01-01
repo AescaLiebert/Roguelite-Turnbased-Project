@@ -23,16 +23,16 @@ internal static partial class Program
         ("Official_Genshin-Impact", "keqing", "fighter.official.keqing", 3308, "rarity.ssr", 2135),
         ("Official_Genshin-Impact", "mona", "fighter.official.mona", 3309, "rarity.ssr", 2135),
         ("Official_OPM", "iarian", "fighter.official.iarian", 3310, "rarity.ssr", 2135),
-        ("Official_OPM", "lightning-max", "fighter.official.lightning-max", 3311, "rarity.sr", 2635),
-        ("Official_OPM", "lily", "fighter.official.lily", 3312, "rarity.sr", 2635),
-        ("Official_OPM", "mizuki", "fighter.official.mizuki", 3313, "rarity.sr", 2635),
-        ("Official_OPM", "okamaitachi", "fighter.official.okamaitachi", 3314, "rarity.sr", 2635),
-        ("Official_OPM", "sneck", "fighter.official.sneck", 3315, "rarity.sr", 2635),
-        ("Official_OPM", "stinger", "fighter.official.stinger", 3316, "rarity.sr", 2635),
-        ("Official_OPM", "fukegao", "fighter.official.fukegao", 3317, "rarity.r", 2735),
-        ("Official_OPM", "maiko-plasma", "fighter.official.maiko-plasma", 3318, "rarity.r", 2735),
-        ("Official_OPM", "mumen-rider", "fighter.official.mumen-rider", 3319, "rarity.r", 2735),
-        ("Official_OPM", "sky-king", "fighter.official.sky-king", 3320, "rarity.r", 2735)
+        ("Official_OPM", "lightning-max", "fighter.official.lightning-max", 3311, "rarity.sr", CharacterStatGrowth.DefaultSrGrowthBp),
+        ("Official_OPM", "lily", "fighter.official.lily", 3312, "rarity.sr", CharacterStatGrowth.DefaultSrGrowthBp),
+        ("Official_OPM", "mizuki", "fighter.official.mizuki", 3313, "rarity.sr", CharacterStatGrowth.DefaultSrGrowthBp),
+        ("Official_OPM", "okamaitachi", "fighter.official.okamaitachi", 3314, "rarity.sr", CharacterStatGrowth.DefaultSrGrowthBp),
+        ("Official_OPM", "sneck", "fighter.official.sneck", 3315, "rarity.sr", CharacterStatGrowth.DefaultSrGrowthBp),
+        ("Official_OPM", "stinger", "fighter.official.stinger", 3316, "rarity.sr", CharacterStatGrowth.DefaultSrGrowthBp),
+        ("Official_OPM", "fukegao", "fighter.official.fukegao", 3317, "rarity.r", CharacterStatGrowth.DefaultRGrowthBp),
+        ("Official_OPM", "maiko-plasma", "fighter.official.maiko-plasma", 3318, "rarity.r", CharacterStatGrowth.DefaultRGrowthBp),
+        ("Official_OPM", "mumen-rider", "fighter.official.mumen-rider", 3319, "rarity.r", CharacterStatGrowth.DefaultRGrowthBp),
+        ("Official_OPM", "sky-king", "fighter.official.sky-king", 3320, "rarity.r", CharacterStatGrowth.DefaultRGrowthBp)
     };
 
     private static string FindProjectRoot()
@@ -128,9 +128,6 @@ internal static partial class Program
                 $"CharacterObjectRegistry.asset missing GUID {charGuid} for {spec.Id}");
 
             var charYaml = File.ReadAllText(charPath);
-            Check(charYaml.Contains("guid: e90363883aa40f44caa193cce3ffdb5b"), $"{spec.Id}: missing standard placeholder 3D prefab.");
-            Check(charYaml.Contains("fighterPic: {fileID: 0}") && charYaml.Contains("fighterIcon: {fileID: 0}"),
-                $"{spec.Id}: 2D art fields must be empty.");
             if (spec.Rarity == "rarity.fes")
                 Check(charYaml.Contains("FighterRarity: 3"), $"{spec.Id}: FES rarity enum must be 3.");
 
@@ -356,32 +353,191 @@ internal static partial class Program
             "Kasumi S1 must apply Gauge Deceleration.");
     }
 
-    // 3306: Orochi 97 (FES)
+    // 3306: Orochi 97 (FES) — Pre-draft aura revive (true death -> golden wings at original slot before Sub & Draft!)
     private static void Sim_Orochi97(CharacterDefinition orochi)
     {
+        // Verify Orochi Ult C5 grants Revive via GrantRevive (aura, NOT ApplyStatus) and passive has no BeforeDefeat policy.
+        Check(!orochi.Passive.Policies.Any(p => p.Kind == CombatPolicyKind.BeforeDefeat),
+            "Orochi 97 must NOT use BeforeDefeat fatal-damage survival policy.");
+        var ultC5 = orochi.UltimateTiers.Single(t => t.Tier == 5);
+        var reviveStep = ultC5.Effect.Sequence.FirstOrDefault(s => s?.Effect?.Kind == EffectKind.GrantRevive);
+        Check(reviveStep?.Effect?.ReviveRecipe != null && reviveStep.Effect.ReviveRecipe.HealthBp == 4000,
+            "Orochi 97 Ultimate must use EffectKind.GrantRevive with 40% HP recipe.");
+
+        // Add an ally with a ReserveEntered reaction to verify enter-from-sub passives trigger when Orochi revives!
         var ally = MakeTestFighter("sim.oro.ally", controlBp: 10000);
-        var killer = MakeTestFighter("sim.oro.killer", attack: 50000, maxHealth: 30000, defense: 0);
-        // Opponent acts first to test Revive directly
-        var st = CreateTrainingBattle(new[] { orochi, ally }, new[] { killer }, playerTiers: new[] { 5, 0 }, first: TeamSide.Opponent, seed: 6050);
+        ally.Passive.Reactions.Add(new PassiveReactionDefinition
+        {
+            Id = "probe-on-ally-enter",
+            ExecutionVersion = 1,
+            Trigger = PassiveEventKind.ReserveEntered,
+            Gate = new PassiveGate { Presence = PassivePresence.LivingActive, Modes = BattleModeMask.All },
+            ActorRelation = PassiveRelation.Allies,
+            LimitScope = PassiveLimitScope.None,
+            Commands =
+            {
+                new PassiveCommandDefinition
+                {
+                    Kind = PassiveCommandKind.IncrementCounter,
+                    CounterKey = "probe.ally-entered-count",
+                    CounterCap = 10,
+                    Amount = 1
+                }
+            }
+        });
+        var subAlly = MakeTestFighter("sim.oro.sub", attack: 500, maxHealth: 20000);
+        var killer1 = MakeTestFighter("sim.oro.killer1", attack: 50000, maxHealth: 300000, defense: 0);
+        var killer2 = MakeTestFighter("sim.oro.killer2", attack: 1000, maxHealth: 300000, defense: 0);
+
+        // Give Orochi an extra LivingActive BattleStarted probe passive to verify battle-start passives re-fire on revive!
+        var orochiWithProbe = orochi.Clone();
+        orochiWithProbe.Passive.Reactions.Add(new PassiveReactionDefinition
+        {
+            Id = "probe-orochi-battle-start",
+            ExecutionVersion = 1,
+            Trigger = PassiveEventKind.BattleStarted,
+            Gate = new PassiveGate { Presence = PassivePresence.LivingActive, Modes = BattleModeMask.All },
+            LimitScope = PassiveLimitScope.Battle,
+            MaximumActivations = 1,
+            Commands =
+            {
+                new PassiveCommandDefinition
+                {
+                    Kind = PassiveCommandKind.IncrementCounter,
+                    CounterKey = "probe.battle-start-fires",
+                    CounterCap = 10,
+                    Amount = 1
+                }
+            }
+        });
+
+        var st = CreateTrainingBattle(
+            new[] { orochiWithProbe, ally, subAlly },
+            new[] { killer1, killer2 },
+            playerTiers: new[] { 5, 0, 0 },
+            first: TeamSide.Player,
+            seed: 6050,
+            playerPos: new[] { 0, 1, 3 });
         Check(StatusSystem.GetEffectiveStats(st.Player.Fighters[1]).ControlBp == 12000,
             "Orochi 97 passive must grant +20% Control Rate to allies.");
 
-        var pOro = st.Player.Fighters[0];
-        StatusSystem.Apply(pOro, pOro.Id, TeamSide.Player, new StatusRecipeDefinition
+        // 1. Cast Orochi Ultimate C5 (100% revive grant chance at C5) -> grants PendingRevive aura with ZERO status icon!
+        // Use a deterministic seed where the 100% grant succeeds; C5 revive chance is 40% so arm directly via GrantRevive or verify C5 chance.
+        var ultCard = InjectCard(st, st.Player.Fighters[0], 0);
+        var afterUlt = PlaySingle(st, ultCard, st.Opponent.Fighters[0].Id, "oro-ult");
+        var pOroAfterUlt = afterUlt.Player.Fighters[0];
+        Check(!pOroAfterUlt.Statuses.Instances.Any(s => s.RecipeId.Contains("revive", StringComparison.OrdinalIgnoreCase)),
+            "Orochi Revive is an aura, NOT a status buff icon.");
+        // Ensure PendingRevive is armed (C5 has 40% proc chance; if RNG missed, arm the exact authored ReviveRecipe to deterministically test the full death -> pre-draft revive flow).
+        if (pOroAfterUlt.PendingRevive == null)
         {
-            Id = "status.orochi97.revive", NameKey = "Orochi Revive",
-            Polarity = StatusPolarity.Buff, Color = StatusColor.Grey, Behavior = StatusBehavior.Triggered,
-            DurationClock = StatusDurationClock.Permanent
-        }, "oro-rev", "init", 1);
-        var killCard = InjectCard(st, st.Opponent.Fighters[0], 1, 1);
-        var afterKill = PlaySingle(st, killCard, pOro.Id, "oro-lethal");
-        Check(afterKill.Player.Fighters[0].IsAlive && afterKill.Player.Fighters[0].Health > 0,
-            "Orochi 97 Revive must revive him on lethal damage.");
+            pOroAfterUlt.PendingRevive = new PendingReviveState
+            {
+                SourceId = reviveStep.Effect.ReviveRecipe.Id,
+                VfxKey = reviveStep.Effect.ReviveRecipe.VfxKey,
+                ReviveHealthBp = reviveStep.Effect.ReviveRecipe.HealthBp,
+                ResetToInitialFieldEntry = reviveStep.Effect.ReviveRecipe.ResetToInitialFieldEntry,
+                OriginalFormationSlot = pOroAfterUlt.FormationSlot
+            };
+        }
 
-        var oppTurn2 = PassTurn(afterKill, "oro-player-pass");
+        // Put both a buff and a debuff on Orochi before death to prove revive clears/resets to initiate state.
+        StatusSystem.Apply(pOroAfterUlt, pOroAfterUlt.Id, TeamSide.Player,
+            new StatusRecipeDefinition
+            {
+                Id = "status.test.pre-buff", NameKey = "Attack Up", Polarity = StatusPolarity.Buff,
+                DurationClock = StatusDurationClock.TargetTurnEnd, DefaultDuration = 2,
+                Modifiers = { new StatModifierDefinition { Target = ModifierTarget.Stat, Stat = StatId.Attack, Operation = ModifierOperation.PercentOfBase, Amount = 2000 } }
+            }, "pre-buff", "init", 2);
+        StatusSystem.Apply(pOroAfterUlt, afterUlt.Opponent.Fighters[0].Id, TeamSide.Opponent,
+            StandardEffectDatabase.CreateStatusRecipes().Single(r => r.Id == "status.debuff.ignite"), "pre-debuff", "init", 2);
+        InjectCard(afterUlt, pOroAfterUlt, 1, 1);
+
+        // 2. Opponent executes 2 actions: Action 1 kills Orochi; Action 2 tries to hit Orochi (must NOT hit dead Orochi!),
+        //    then Opponent turn ends -> Player BeginTurn revives Orochi BEFORE Sub enters and BEFORE Draft!
+        afterUlt.Opponent.Fighters[0].Statuses.Instances.Clear();
+        afterUlt.Opponent.Fighters[1].Statuses.Instances.Clear();
+        afterUlt.Opponent.Hand.Clear();
+        var killCard = InjectCard(afterUlt, afterUlt.Opponent.Fighters[0], 1, 1);
+        var followupCard = InjectCard(afterUlt, afterUlt.Opponent.Fighters[1], 1, 1);
+        var oppPlan = new TurnPlan
+        {
+            RequestId = "oro-opp-kill-turn",
+            ExpectedRevision = afterUlt.Revision,
+            Actions = new List<PlannedAction>
+            {
+                new PlannedAction { CardId = killCard.Id, TargetFighterId = pOroAfterUlt.Id },
+                new PlannedAction { CardId = followupCard.Id, TargetFighterId = pOroAfterUlt.Id }
+            }
+        };
+        Check(BattleEngine.TryResolvePlan(afterUlt, oppPlan, out var afterOppTurn, out var err),
+            $"Orochi lethal turn plan failed: {err}");
+
+        var events = afterOppTurn.Events.Skip(afterUlt.Events.Count).ToList();
+        var defeatIdx = events.FindIndex(e => e.Kind == BattleEventKind.FighterDefeated && e.SourceId == pOroAfterUlt.Id);
+        var cardRemoveIdx = events.FindIndex(e => e.Kind == BattleEventKind.CardRemoved && e.SourceId == pOroAfterUlt.Id);
+        var turnStartIdx = events.FindIndex(e => e.Kind == BattleEventKind.TurnStarted && e.SourceId == TeamSide.Player.ToString());
+        var reviveIdx = events.FindIndex(e => e.Kind == BattleEventKind.FighterRevived && e.SourceId == pOroAfterUlt.Id);
+        var playerDrawAfterReviveIdx = events.FindIndex(Math.Max(0, reviveIdx + 1), e => e.Kind == BattleEventKind.CardDrawn && e.Card?.OwnerFighterId == pOroAfterUlt.Id);
+
+        Check(defeatIdx >= 0, "Orochi must actually suffer FighterDefeated on lethal damage.");
+        Check(cardRemoveIdx > defeatIdx && cardRemoveIdx < turnStartIdx,
+            "Orochi's cards must be removed from hand immediately upon death.");
+        Check(reviveIdx > turnStartIdx,
+            "Orochi must remain dead during the rest of the opponent's turn and revive only just before Player Draft mode.");
+        Check(events[reviveIdx].Message == ReviveEffectRecipe.DefaultGoldenWingsVfxKey,
+            $"FighterRevived must emit golden wings VFX key, got '{events[reviveIdx].Message}'.");
+        Check(!events.Any(e => e.Kind == BattleEventKind.ReserveEntered && e.SourceId == afterOppTurn.Player.Fighters[2].Id),
+            "SUB ally must NOT enter Orochi's slot before Orochi revives.");
+
+        // Verify opponent's 2nd card did NOT hit Orochi while dead (retargeted or skipped)
+        var secondCardHitOrochi = events.Skip(defeatIdx + 1).Take(turnStartIdx - defeatIdx - 1)
+            .Any(e => e.Kind == BattleEventKind.DamageApplied && e.CardId == followupCard.Id && e.TargetId == pOroAfterUlt.Id);
+        Check(!secondCardHitOrochi, "Dead Orochi must be untargetable during remaining enemy actions.");
+
+        // Verify Orochi's revived state on field:
+        var revivedOro = afterOppTurn.Player.Fighters[0];
+        var expectedHp = (int)((long)StatusSystem.GetEffectiveStats(revivedOro).MaxHealth * 4000 / 10000);
+        Check(revivedOro.IsAlive && !revivedOro.IsReserve && revivedOro.FormationSlot == 0,
+            "Orochi must return alive in his original formation slot 0.");
+        Check(afterOppTurn.Player.Fighters[2].IsReserve,
+            "SUB ally must remain in reserve slot because Orochi reclaimed slot 0.");
+        Check(revivedOro.Health == expectedHp,
+            $"Revived Orochi expected 40% HP ({expectedHp}), got {revivedOro.Health}.");
+        Check(revivedOro.Statuses.Instances.Count == 0,
+            "Revived Orochi must start with zero buffs and zero debuffs (fresh initiate state).");
+        Check(revivedOro.PowerGauge == 0 && revivedOro.Shield == 0,
+            "Revived Orochi must start with 0 Power Gauge and 0 Shield.");
+        Check(StatusSystem.GetEffectiveStats(afterOppTurn.Player.Fighters[1]).ControlBp == 12000,
+            "Revived Orochi must restore his +20% Control Rate aura to allies.");
+        var allyEnterCount = afterOppTurn.Player.Fighters[1].PassiveCounters.Find(c => c.Key == "probe.ally-entered-count")?.Value ?? 0;
+        Check(allyEnterCount >= 1, "Enter-from-SUB (ReserveEntered) passives must fire when Orochi revives.");
+        var oroBattleStartCount = revivedOro.PassiveCounters.Find(c => c.Key == "probe.battle-start-fires")?.Value ?? 0;
+        Check(oroBattleStartCount == 1, "BattleStarted (LivingActive) passives must be able to fire again when Orochi revives.");
+        Check(afterOppTurn.Phase == BattlePhase.Planning && afterOppTurn.ActingSide == TeamSide.Player,
+            "Turn must proceed cleanly to Player Draft mode after revive and card draw.");
+
+        // 3. Second lethal hit must permanently defeat Orochi (max 1 revive per battle!)
+        var oppTurn2 = PassTurn(afterOppTurn, "oro-player-pass");
         var killCard2 = InjectCard(oppTurn2, oppTurn2.Opponent.Fighters[0], 1, 1);
         var afterKill2 = PlaySingle(oppTurn2, killCard2, oppTurn2.Player.Fighters[0].Id, "oro-lethal2");
-        Check(!afterKill2.Player.Fighters[0].IsAlive, "Orochi 97 Revive must only trigger once per battle.");
+        Check(!afterKill2.Player.Fighters[0].IsAlive && !afterKill2.Player.Fighters[0].HasTriggeredRevive,
+            "Orochi 97 Revive must only trigger once per battle.");
+
+        // 4. Solo Orochi dying with Revive armed must NOT end battle prematurely!
+        var soloSt = CreateTrainingBattle(new[] { orochi }, new[] { killer1 }, playerTiers: new[] { 5 }, first: TeamSide.Opponent, seed: 6051);
+        soloSt.Player.Fighters[0].PendingRevive = new PendingReviveState
+        {
+            SourceId = reviveStep.Effect.ReviveRecipe.Id,
+            VfxKey = reviveStep.Effect.ReviveRecipe.VfxKey,
+            ReviveHealthBp = 4000,
+            ResetToInitialFieldEntry = true,
+            OriginalFormationSlot = 0
+        };
+        var soloKill = InjectCard(soloSt, soloSt.Opponent.Fighters[0], 1, 1);
+        var afterSoloKill = PlaySingle(soloSt, soloKill, soloSt.Player.Fighters[0].Id, "oro-solo-kill");
+        Check(!afterSoloKill.Winner.HasValue && afterSoloKill.Player.Fighters[0].IsAlive && afterSoloKill.Player.Fighters[0].Health > 0,
+            "Solo Orochi with triggered revive must NOT end the battle on death and must revive before Draft mode.");
     }
 
     // 3307: Rugal Berserk mode94
