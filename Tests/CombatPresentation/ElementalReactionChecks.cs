@@ -46,9 +46,9 @@ internal static partial class BattlePlaybackChecks
             after.ElementStatuses.Instances[0].RemainingDuration = 1;
             Check(!after.ElementStatuses.Apply(element, "new-source", "new-id") && after.ElementStatuses.Instances[0].RemainingDuration == 1,
                 "Same-element aura refreshed or stacked.");
-            Check(StatusSystem.Remove(after, StatusPolarity.Debuff, true) == 0 && after.ElementStatuses.Has(element), "Cleanse removed a neutral aura.");
             Check(!CardEffectSystem.ConditionsPass(new List<EffectConditionDefinition> { new EffectConditionDefinition { Kind = EffectConditionKind.TargetHasDebuff } },
                 new CardEffectContext { Battle = next, Actor = next.Player.Fighters[0], EffectOwner = next.Player.Fighters[0] }, after), "Aura counts toward debuff conditions.");
+            Check(StatusSystem.Remove(after, StatusPolarity.Debuff, true) == 1 && !after.ElementStatuses.Has(element), "Cleanse did not remove an elemental aura.");
         }
         foreach (var element in new[] { ElementId.Anemo, ElementId.Geo })
         {
@@ -60,7 +60,9 @@ internal static partial class BattlePlaybackChecks
         StatusSystem.Apply(immune.Opponent.Fighters[0], "immune", TeamSide.Opponent,
             new StatusRecipeDefinition { Id = "immune", Polarity = StatusPolarity.Buff, DebuffImmunity = true }, "immune", "fixture", 1);
         var immuneNext = PlayKind(immune, CardCategory.Attack, EffectTargetScope.SelectedEnemy, ElementAttack(ElementId.Pyro));
-        Check(immuneNext.Opponent.Fighters[0].ElementStatuses.Has(ElementId.Pyro), "Debuff immunity blocked neutral aura.");
+        Check(!immuneNext.Opponent.Fighters[0].ElementStatuses.Has(ElementId.Pyro) &&
+            immuneNext.Events.Skip(immune.Events.Count).Any(e => e.Kind == BattleEventKind.StatusImmuned),
+            "Debuff immunity did not block an elemental aura.");
         var evade = ElementFixture();
         StatusSystem.Apply(evade.Opponent.Fighters[0], "evade", TeamSide.Opponent,
             new StatusRecipeDefinition { Id = "evade", Polarity = StatusPolarity.Buff, EvadeAttacks = true }, "evade", "fixture", 1);

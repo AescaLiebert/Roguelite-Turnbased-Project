@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9666d9fe4691a054dae7deae827391e9, type: 3}
   m_Name: IncreaseHP-Related
   m_EditorClassIdentifier: Assembly-CSharp::FightingAllstar.Presentation.Combat.StatusVisualData
-  id: status.increase.hp.related
+  id: status.buff.stat.hp-related
   displayName: HP-Related UP
   icon: {fileID: 21300000, guid: 7ed590ebf21b2794089f6795a9bbf14b, type: 3}
   actorVisualEffect: 0
@@ -20,6 +20,8 @@ MonoBehaviour:
   polarity: 0
   keywords:
   - Increase HP Related
+  - status.buff.stat.hp-related
   - status.increase.hp.related
+  - status.increase.HP-related
   description: 
   useRecipeDescription: 0

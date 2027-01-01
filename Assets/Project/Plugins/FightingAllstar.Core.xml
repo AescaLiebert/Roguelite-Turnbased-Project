@@ -133,7 +133,7 @@
         <member name="M:FightingAllstar.Core.Combat.BattleEngine.ExecutePassiveOperation(FightingAllstar.Core.Combat.BattleState,FightingAllstar.Core.Combat.FighterState,FightingAllstar.Core.Combat.CardEffectContext,FightingAllstar.Core.Content.CardEffectOperationDefinition,System.String,System.String)">
             <summary>Resolves supported effect operations emitted by passive reactions against their authored targets.</summary>
         </member>
-        <member name="M:FightingAllstar.Core.Combat.BattleEngine.ExecuteGeneratedAbilityCast(FightingAllstar.Core.Combat.BattleState,FightingAllstar.Core.Combat.FighterState,FightingAllstar.Core.Combat.FighterState,FightingAllstar.Core.Content.CastAbilityMode,System.Int32,System.Int32,System.Boolean,System.String,FightingAllstar.Core.Combat.DeterministicRandom,System.Boolean)">
+        <member name="M:FightingAllstar.Core.Combat.BattleEngine.ExecuteGeneratedAbilityCast(FightingAllstar.Core.Combat.BattleState,FightingAllstar.Core.Combat.FighterState,FightingAllstar.Core.Combat.FighterState,FightingAllstar.Core.Content.CastAbilityMode,System.Int32,System.Int32,System.Boolean,System.String,FightingAllstar.Core.Combat.DeterministicRandom,System.Boolean,System.Boolean,System.Boolean)">
             <summary>
             Executes a generated skill or ultimate cast triggered by a passive or card effect
             (e.g., Sneck shield-break Skill 2 counter, Mumen Rider turn-start free Ultimate,
@@ -197,7 +197,7 @@
         <member name="M:FightingAllstar.Core.Combat.CardTargetingSystem.GetActiveTaunter(FightingAllstar.Core.Combat.BattleTeamState)">
             <summary>The most recently applied living, active taunt wins until it is removed.</summary>
         </member>
-        <member name="M:FightingAllstar.Core.Combat.CardTargetingSystem.GetForcedTarget(FightingAllstar.Core.Combat.BattleState,FightingAllstar.Core.Combat.FighterState)">
+        <member name="M:FightingAllstar.Core.Combat.CardTargetingSystem.GetForcedTarget(FightingAllstar.Core.Combat.BattleState,FightingAllstar.Core.Combat.FighterState,FightingAllstar.Core.Combat.CardState)">
             <summary>When an attacker carries a ForceTargetSource debuff (e.g. Confusion), returns its living active source.</summary>
         </member>
         <member name="M:FightingAllstar.Core.Combat.CharacterPassiveRuntime.ApplyBeforeDamageReactions(FightingAllstar.Core.Combat.BattleState,FightingAllstar.Core.Combat.FighterState,FightingAllstar.Core.Combat.FighterState,FightingAllstar.Core.Content.DamageFamily,FightingAllstar.Core.Combat.CardState,FightingAllstar.Core.Combat.AttackEffectCalculation)">

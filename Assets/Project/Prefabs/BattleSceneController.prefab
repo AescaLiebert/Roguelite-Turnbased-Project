@@ -1,0 +1,89 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &9222419941126966827
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7751357399276991987}
+  - component: {fileID: 7824785617599617504}
+  - component: {fileID: 3829391970375941967}
+  m_Layer: 0
+  m_Name: BattleSceneController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7751357399276991987
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9222419941126966827}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7824785617599617504
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9222419941126966827}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a434ab330f244c1ba0a01778b99af3f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FightingAllstar.Presentation.Combat.CoreBattleSceneController
+  characterInspectHoldSeconds: 0.45
+  returnScene: Combat
+  eventDelay: 0.25
+  battleDocument: {fileID: 0}
+  cardTemplate: {fileID: 9197481963319205126, guid: c61f3b08657e4af9ab8610c92c24b7e3, type: 3}
+  rankOneFrameTexture: {fileID: 2800000, guid: 730d2d85e012acf41ae69b213f9a1090, type: 3}
+  rankTwoFrameTexture: {fileID: 2800000, guid: 16447786b09ddc24591864ca96109896, type: 3}
+  rankThreeFrameTexture: {fileID: 2800000, guid: f677aba8e5d37fc4992ab8f028fa790d, type: 3}
+  damageTotalPanel: {fileID: 0}
+  damageTotalValue: {fileID: 0}
+  fctSettings: {fileID: 0}
+--- !u!114 &3829391970375941967
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9222419941126966827}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7e984bc53474664aae4d05229983861, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FightingAllstar.Presentation.Combat.BattleStagePresenter
+  windUpCameraDuration: 0.14
+  attackCameraDuration: 0.12
+  restCameraDuration: 0.16
+  counterApproachDuration: 0.22
+  counterStrikeDuration: 0.32
+  counterRecoverDuration: 0.24
+  counterLungeDistance: 1.15
+  electrifyTravelDuration: 0.5
+  electrifyFadeDuration: 0.35
+  attackAnimationSpeed: 0.5
+  ultimateAnimationSpeed: 1
+  reactionDuration: 0.65
+  knockBackDistance: 1.6
+  knockBackHoldDuration: 1
+  knockUpHeight: 2.4
+  knockUpDistance: 1.8
+  knockUpDuration: 2
+  knockReactionSpeed: 1.35
+  ultimateRestCameraDuration: 0.22

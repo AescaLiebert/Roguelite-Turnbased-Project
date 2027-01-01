@@ -17,7 +17,7 @@ MonoBehaviour:
   statusVisuals: []
   ranks:
   - Wording:
-      rid: 1000
+      rid: 1003
     description: "\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 200% \u0E2A\u0E30\u0E1A\u0E31\u0E49\u0E19"
     skillType: 0
     runtimeEffect:
@@ -547,13 +547,14 @@ MonoBehaviour:
       CastCardRank: 1
       CastConsumePowerGauge: 0
       CastDisallowNested: 0
+      CastAsCounter: 0
       Target: 1
       TargetingRules: []
       AttributeAdvantageDamageBonusBp: 0
       Batches: []
       Sequence: []
   - Wording:
-      rid: 1001
+      rid: 1004
     description: "\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 320% \u0E2A\u0E30\u0E1A\u0E31\u0E49\u0E19"
     skillType: 0
     runtimeEffect:
@@ -1083,13 +1084,14 @@ MonoBehaviour:
       CastCardRank: 1
       CastConsumePowerGauge: 0
       CastDisallowNested: 0
+      CastAsCounter: 0
       Target: 1
       TargetingRules: []
       AttributeAdvantageDamageBonusBp: 0
       Batches: []
       Sequence: []
   - Wording:
-      rid: 1002
+      rid: 1005
     description: "\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 450% \u0E2A\u0E30\u0E1A\u0E31\u0E49\u0E19"
     skillType: 0
     runtimeEffect:
@@ -1619,17 +1621,18 @@ MonoBehaviour:
       CastCardRank: 1
       CastConsumePowerGauge: 0
       CastDisallowNested: 0
+      CastAsCounter: 0
       Target: 1
       TargetingRules: []
       AttributeAdvantageDamageBonusBp: 0
       Batches: []
       Sequence: []
   studioSchema: 1
-  studioDefinitionJson: "{\"Id\":\"fighter.official.lily.skill.2\",\"Slot\":2,\"Category\":0,\"HasAuthoredCategory\":true,\"TargetScope\":1,\"DamageAnimation\":{\"HitCount\":3,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":3},\"SourceTarget\":\"SelectedEnemy\",\"SourceType\":\"Attack\",\"SourceEffectTags\":null,\"Ranks\":[{\"Rank\":1,\"HasCardKind\":true,\"Category\":0,\"TargetScope\":1,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":3,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":3},\"Spread\":null,\"Id\":\"fighter.official.lily.s2.r1\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":15000,\"KeywordFactorBp\":10000,\"KeywordId\":\"attack.sever\",\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"Target\":1,\"DamageRecipe\":null,\"DamageHitCount\":3,\"Summon\":null,\"Field\":null},\"DescriptionKey\":null,\"Description\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 200% \u0E2A\u0E30\u0E1A\u0E31\u0E49\u0E19\",\"SourceDescription\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 200% \u0E2A\u0E30\u0E1A\u0E31\u0E49\u0E19\",\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict <color=#38BDF8><b>Sever</b></color> damage equal to <color=#FBBF24><b>150%</b></color> of Attack on one enemy.\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Rank\":2,\"HasCardKind\":true,\"Category\":0,\"TargetScope\":1,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":3,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":3},\"Spread\":null,\"Id\":\"fighter.official.lily.s2.r2\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":24000,\"KeywordFactorBp\":10000,\"KeywordId\":\"attack.sever\",\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"Target\":1,\"DamageRecipe\":null,\"DamageHitCount\":3,\"Summon\":null,\"Field\":null},\"DescriptionKey\":null,\"Description\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 320% \u0E2A\u0E30\u0E1A\u0E31\u0E49\u0E19\",\"SourceDescription\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 320% \u0E2A\u0E30\u0E1A\u0E31\u0E49\u0E19\",\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict <color=#38BDF8><b>Sever</b></color> damage equal to <color=#FBBF24><b>240%</b></color> of Attack on one enemy.\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Rank\":3,\"HasCardKind\":true,\"Category\":0,\"TargetScope\":1,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":3,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":3},\"Spread\":null,\"Id\":\"fighter.official.lily.s2.r3\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":45000,\"KeywordFactorBp\":10000,\"KeywordId\":\"attack.sever\",\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"Target\":1,\"DamageRecipe\":null,\"DamageHitCount\":3,\"Summon\":null,\"Field\":null},\"DescriptionKey\":null,\"Description\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 450% \u0E2A\u0E30\u0E1A\u0E31\u0E49\u0E19\",\"SourceDescription\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 450% \u0E2A\u0E30\u0E1A\u0E31\u0E49\u0E19\",\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict <color=#38BDF8><b>Sever</b></color> damage equal to <color=#FBBF24><b>450%</b></color> of Attack on one enemy.\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}}],\"Variants\":[],\"ValueOverrides\":[]}"
+  studioDefinitionJson: "{\"Id\":\"fighter.official.lily.skill.2\",\"Slot\":2,\"Category\":0,\"HasAuthoredCategory\":true,\"TargetScope\":1,\"DamageAnimation\":{\"HitCount\":3,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":3},\"SourceTarget\":\"SelectedEnemy\",\"SourceType\":\"Attack\",\"SourceEffectTags\":null,\"Ranks\":[{\"Rank\":1,\"HasCardKind\":true,\"Category\":0,\"TargetScope\":1,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":3,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":3},\"Spread\":null,\"Id\":\"fighter.official.lily.s2.r1\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":15000,\"KeywordFactorBp\":10000,\"KeywordId\":\"attack.sever\",\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":1,\"DamageRecipe\":null,\"DamageHitCount\":3,\"Summon\":null,\"Field\":null},\"DescriptionKey\":null,\"Description\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 200% \u0E2A\u0E30\u0E1A\u0E31\u0E49\u0E19\",\"SourceDescription\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 200% \u0E2A\u0E30\u0E1A\u0E31\u0E49\u0E19\",\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict <color=#38BDF8><b>Sever</b></color> damage equal to <color=#FBBF24><b>150%</b></color> of Attack on one enemy.\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Rank\":2,\"HasCardKind\":true,\"Category\":0,\"TargetScope\":1,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":3,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":3},\"Spread\":null,\"Id\":\"fighter.official.lily.s2.r2\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":24000,\"KeywordFactorBp\":10000,\"KeywordId\":\"attack.sever\",\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":1,\"DamageRecipe\":null,\"DamageHitCount\":3,\"Summon\":null,\"Field\":null},\"DescriptionKey\":null,\"Description\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 320% \u0E2A\u0E30\u0E1A\u0E31\u0E49\u0E19\",\"SourceDescription\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 320% \u0E2A\u0E30\u0E1A\u0E31\u0E49\u0E19\",\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict <color=#38BDF8><b>Sever</b></color> damage equal to <color=#FBBF24><b>240%</b></color> of Attack on one enemy.\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Rank\":3,\"HasCardKind\":true,\"Category\":0,\"TargetScope\":1,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":3,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":3},\"Spread\":null,\"Id\":\"fighter.official.lily.s2.r3\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":45000,\"KeywordFactorBp\":10000,\"KeywordId\":\"attack.sever\",\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":1,\"DamageRecipe\":null,\"DamageHitCount\":3,\"Summon\":null,\"Field\":null},\"DescriptionKey\":null,\"Description\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 450% \u0E2A\u0E30\u0E1A\u0E31\u0E49\u0E19\",\"SourceDescription\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 450% \u0E2A\u0E30\u0E1A\u0E31\u0E49\u0E19\",\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict <color=#38BDF8><b>Sever</b></color> damage equal to <color=#FBBF24><b>450%</b></color> of Attack on one enemy.\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}}],\"Variants\":[],\"ValueOverrides\":[]}"
   references:
     version: 2
     RefIds:
-    - rid: 1000
+    - rid: 1003
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
         Text: Inflict <color=#38BDF8><b>Sever</b></color> damage equal to <color=#FBBF24><b>150%</b></color> of Attack on one enemy.
@@ -1637,7 +1640,7 @@ MonoBehaviour:
         AutomaticKeywords: 1
         KeywordNotes: 
         Highlights: []
-    - rid: 1001
+    - rid: 1004
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
         Text: Inflict <color=#38BDF8><b>Sever</b></color> damage equal to <color=#FBBF24><b>240%</b></color> of Attack on one enemy.
@@ -1645,7 +1648,7 @@ MonoBehaviour:
         AutomaticKeywords: 1
         KeywordNotes: 
         Highlights: []
-    - rid: 1002
+    - rid: 1005
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
         Text: Inflict <color=#38BDF8><b>Sever</b></color> damage equal to <color=#FBBF24><b>450%</b></color> of Attack on one enemy.

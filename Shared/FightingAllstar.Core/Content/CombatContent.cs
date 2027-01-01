@@ -247,6 +247,7 @@ namespace FightingAllstar.Core.Content
         public bool WasCritical;
         public bool WasBlocked;
         public bool WasEndured;
+        public bool WasDamageImmune;
         public bool Executed;
         public bool WasCapped;
     }
@@ -323,6 +324,7 @@ namespace FightingAllstar.Core.Content
         public int CastCardRank = 1;
         public bool CastConsumePowerGauge;
         public bool CastDisallowNested;
+        public bool CastAsCounter;
         public EffectTargetScope Target = EffectTargetScope.SelectedEnemy;
         /// <summary>Optional bounded target query overriding simple EffectTargetScope on sequence steps.</summary>
         [field: NonSerialized]
@@ -385,6 +387,7 @@ namespace FightingAllstar.Core.Content
             copy.CastCardRank = CastCardRank;
             copy.CastConsumePowerGauge = CastConsumePowerGauge;
             copy.CastDisallowNested = CastDisallowNested;
+            copy.CastAsCounter = CastAsCounter;
         }
 
         public EffectDefinition ToEffectDefinition()

@@ -54,7 +54,7 @@ public static class ConfigureSCIIIvyKit
         });
         definition.Reactions.Add(attackBonus);
 
-        var teamAttackUp = Status("status.increase.attack-related", "Increase ATK-Related", StatusPolarity.Buff, 2,
+        var teamAttackUp = Status("status.buff.stat.attack-related", "Increase ATK-Related", StatusPolarity.Buff, 2,
             Stat(StatId.Attack, 1000));
         var criticalBuffReaction = new PassiveReactionDefinition
         {

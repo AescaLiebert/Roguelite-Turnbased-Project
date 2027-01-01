@@ -587,7 +587,7 @@ namespace FightingAllstar.Core.Combat
                 var active = target?.Statuses?.Instances;
                 if (active == null) continue;
                 var owned = active.FindAll(status => status?.SourceFighterId == defeated.Id &&
-                    StatusSystem.EndsOnOwnerDefeat(status.Recipe));
+                    StatusSystem.EndsOnOwnerDefeat(status));
                 if (owned.Count == 0) continue;
                 var previous = active.ConvertAll(status => status?.Clone());
                 var oldMaximum = Math.Max(1, StatusSystem.GetEffectiveStats(target).MaxHealth);

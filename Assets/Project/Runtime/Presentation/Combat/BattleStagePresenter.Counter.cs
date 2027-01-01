@@ -45,6 +45,7 @@ namespace FightingAllstar.Presentation.Combat
         {
             yield return RecoverCounter();
             if (!TryView(sourceId, out var source) || !source.gameObject.activeInHierarchy) yield break;
+            SettleReactionForActor(source);
             SuspendDraftStanceForExecution(sourceId);
 
             if (isTeamWide && _camera != null)
@@ -108,17 +109,18 @@ namespace FightingAllstar.Presentation.Combat
                     separation = Mathf.Max(separation, FighterRadius(source) + FighterRadius(target) + .45f);
                 var travel = float.MaxValue;
                 foreach (var target in counter.Targets)
-                    travel = Mathf.Min(travel, Vector3.Dot(target.position - source.position, counter.Direction) - separation);
+                    travel = Mathf.Min(travel, Vector3.Dot(TargetHomePosition(target) - source.position, counter.Direction) - separation);
                 if (travel < float.MaxValue)
                     end += counter.Direction * Mathf.Max(0f, travel);
             }
 
             var startPos = source.position;
             var startRot = source.rotation;
+            var speed = AttackAnimationSpeed;
             if (Vector3.Distance(startPos, end) > .01f)
             {
                 PlayCounterAnimator(source, trigger);
-                yield return Tween(counterApproachDuration, t =>
+                yield return Tween(counterApproachDuration / speed, t =>
                 {
                     if (source == null) return;
                     source.position = Vector3.Lerp(startPos, end, t) + Vector3.up * (Mathf.Sin(t * Mathf.PI) * .12f);
@@ -141,7 +143,7 @@ namespace FightingAllstar.Presentation.Combat
                 PlayCue(SfxCue.CounterActivate);
                 Pulse(counter.SourceId, new Color(1f, .78f, .28f));
                 var scale = source.localScale;
-                yield return Tween(counterStrikeDuration, t =>
+                yield return Tween(counterStrikeDuration / speed, t =>
                 {
                     if (source == null) return;
                     var pulse = Mathf.Sin(t * Mathf.PI);
@@ -175,7 +177,8 @@ namespace FightingAllstar.Presentation.Combat
             var style = anim.Style;
             var ranged = counter.Range == AttackRange.Long || style == CounterAnimationStyle.EnergyBurst;
             var hitCount = Mathf.Max(1, counter.Hits);
-            var duration = hitCount == 1 ? counterStrikeDuration : Mathf.Clamp(.6f / hitCount, .12f, counterStrikeDuration);
+            var speed = AttackAnimationSpeed;
+            var duration = (hitCount == 1 ? counterStrikeDuration : Mathf.Clamp(.6f / hitCount, .12f, counterStrikeDuration)) / speed;
             var side = Vector3.Cross(Vector3.up, counter.Direction);
             var sign = index % 2 == 1 ? 1f : -1f;
 
@@ -240,7 +243,7 @@ namespace FightingAllstar.Presentation.Combat
                     var to = FighterBounds(target).center;
                     projectiles.Add((CreateStrikeLine(color, style == CounterAnimationStyle.EnergyBurst ? .15f : .1f), from, to));
                 }
-                var projectileDuration = hitCount == 1 ? .18f : Mathf.Clamp(.36f / hitCount, .08f, .18f);
+                var projectileDuration = (hitCount == 1 ? .18f : Mathf.Clamp(.36f / hitCount, .08f, .18f)) / speed;
                 yield return Tween(projectileDuration, t =>
                 {
                     foreach (var bolt in projectiles)
@@ -283,7 +286,7 @@ namespace FightingAllstar.Presentation.Combat
         {
             if (_counterExecution == null) yield break;
             var counter = _counterExecution;
-            yield return WaitForTargetReactions();
+            ReleaseHeldTargetReactions();
             if (TryView(counter.SourceId, out var source) && source.gameObject.activeInHierarchy && !_lethalDeadTransforms.Contains(source))
             {
                 var startPos = source.position;
@@ -292,7 +295,7 @@ namespace FightingAllstar.Presentation.Combat
                 if (Vector3.Distance(startPos, counter.HomePose.position) > .005f ||
                     Quaternion.Angle(startRot, counter.HomePose.rotation) > .5f)
                 {
-                    yield return Tween(counterRecoverDuration, t =>
+                    yield return Tween(counterRecoverDuration / AttackAnimationSpeed, t =>
                     {
                         if (source == null) return;
                         source.SetPositionAndRotation(

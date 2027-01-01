@@ -1057,7 +1057,7 @@ namespace GenerateOfficialMiddle
                 var coeff = 42000 + tier * 4200;
                 var pct = coeff / 100;
                 return (AttackWithSteps($"{id}.ult.t{tier}", coeff, EffectTargetScope.SelectedEnemy, HitAnim(7, HitReaction.KnockUp), null,
-                        Step(CardEffectTiming.BeforeAction, SelfStatus(id + ".ult.basic", "status.orochi-iori97.ult-basic-up", "Basic Stats Up",
+                        Step(CardEffectTiming.BeforeAction, SelfStatus(id + ".ult.basic", "status.buff.stat.basic", "Basic Stats Up",
                             StatusPolarity.Buff, 3, BundleMod(StatBundleKind.BasicStats, 5000))),
                         Step(CardEffectTiming.BeforeAction, TargetStatus(id + ".ult.def-down", "status.decrease.defense", "Decrease Defense",
                             StatusPolarity.Debuff, EffectTargetScope.SelectedEnemy, 2, StatMod(StatId.Defense, ModifierOperation.PercentOfBase, -3000))),
@@ -1768,14 +1768,15 @@ namespace GenerateOfficialMiddle
                 Id = eid,
                 Kind = EffectKind.ApplyStatus,
                 Target = EffectTargetScope.Self,
-                StatusDurationOverride = 2,
+                StatusDurationOverride = 0,
                 StatusRecipe = new StatusRecipeDefinition
                 {
                     Id = "status.stance.counter",
                     NameKey = "Stance Counter",
                     Polarity = StatusPolarity.Neutral,
                     Behavior = StatusBehavior.Stance,
-                    DefaultDuration = 2,
+                    DurationClock = StatusDurationClock.Permanent,
+                    DefaultDuration = 0,
                     CounterEnabled = true,
                     CounterMaxTriggers = 1,
                     CounterCategory = CardCategory.Attack,
@@ -1794,14 +1795,14 @@ namespace GenerateOfficialMiddle
 
             c.Skills.Add(MakeSkill(id, 2, CardCategory.Stance, EffectTargetScope.Self, null,
                 (1, CardCategory.Stance, TidecallerStance(id + ".s2.r1", 15000),
-                    "ตั้งท่า สวนกลับโจมตีหมู่ธาตุไฟฟ้า 150% ของ HP ที่หายไปของตนเอง (1 ครั้ง, 2 เทิร์น)",
-                    "Assume a Stance for <color=#FBBF24><b>2 turns</b></color>: when attacked, counter all enemies once with <color=#A78BFA><b>Electro</b></color> damage equal to <color=#FBBF24><b>150%</b></color> of own missing HP."),
+                    "ตั้งท่า สวนกลับโจมตีหมู่ธาตุไฟฟ้า 150% ของ HP ที่หายไปของตนเอง (1 ครั้ง)",
+                    "Assume a permanent Stance until triggered: when attacked, counter all enemies once with <color=#A78BFA><b>Electro</b></color> damage equal to <color=#FBBF24><b>150%</b></color> of own missing HP."),
                 (2, CardCategory.Stance, TidecallerStance(id + ".s2.r2", 20000),
-                    "ตั้งท่า สวนกลับโจมตีหมู่ธาตุไฟฟ้า 200% ของ HP ที่หายไปของตนเอง (1 ครั้ง, 2 เทิร์น)",
-                    "Assume a Stance for <color=#FBBF24><b>2 turns</b></color>: when attacked, counter all enemies once with <color=#A78BFA><b>Electro</b></color> damage equal to <color=#FBBF24><b>200%</b></color> of own missing HP."),
+                    "ตั้งท่า สวนกลับโจมตีหมู่ธาตุไฟฟ้า 200% ของ HP ที่หายไปของตนเอง (1 ครั้ง)",
+                    "Assume a permanent Stance until triggered: when attacked, counter all enemies once with <color=#A78BFA><b>Electro</b></color> damage equal to <color=#FBBF24><b>200%</b></color> of own missing HP."),
                 (3, CardCategory.Stance, TidecallerStance(id + ".s2.r3", 25000),
-                    "ตั้งท่า สวนกลับโจมตีหมู่ธาตุไฟฟ้า 250% ของ HP ที่หายไปของตนเอง (1 ครั้ง, 2 เทิร์น)",
-                    "Assume a Stance for <color=#FBBF24><b>2 turns</b></color>: when attacked, counter all enemies once with <color=#A78BFA><b>Electro</b></color> damage equal to <color=#FBBF24><b>250%</b></color> of own missing HP.")));
+                    "ตั้งท่า สวนกลับโจมตีหมู่ธาตุไฟฟ้า 250% ของ HP ที่หายไปของตนเอง (1 ครั้ง)",
+                    "Assume a permanent Stance until triggered: when attacked, counter all enemies once with <color=#A78BFA><b>Electro</b></color> damage equal to <color=#FBBF24><b>250%</b></color> of own missing HP.")));
 
             SetUltimate(c, CardCategory.AttackDebuff, EffectTargetScope.AllEnemies, HitAnim(5, HitReaction.KnockUp), tier =>
             {

@@ -528,11 +528,11 @@ namespace GenerateOfficialLate
                         Target = EffectTargetScope.AllEnemies,
                         Status = new StatusApplicationRecipe
                         {
-                            StatusRecipeId = "status.decrease.atk-related",
+                            StatusRecipeId = "status.debuff.stat.attack-related",
                             DurationOverride = 3,
                             InlineRecipe = new StatusRecipeDefinition
                             {
-                                Id = "status.decrease.atk-related",
+                                Id = "status.debuff.stat.attack-related",
                                 NameKey = "ATK-Related Down",
                                 Polarity = StatusPolarity.Debuff,
                                 Behavior = StatusBehavior.Stat,
@@ -568,7 +568,8 @@ namespace GenerateOfficialLate
                         CastMode = CastAbilityMode.OwnSkill,
                         CastSkillSlot = 2,
                         CastCardRank = 1,
-                        CastConsumePowerGauge = false
+                        CastConsumePowerGauge = false,
+                        CastAsCounter = true
                     })
                 }
             });
@@ -942,7 +943,7 @@ namespace GenerateOfficialLate
             {
                 var coeff = 30000 + tier * 5000;
                 var eff = AttackWithSteps($"{id}.ult.t{tier}", coeff, EffectTargetScope.AllEnemies, HitAnim(5, HitReaction.KnockUp), "attack.dot-explosion",
-                    Step(CardEffectTiming.BeforeAction, SelfStatus(id + ".ult.basic", "status.maiko.ult-basic-up", "Basic Stats Up",
+                    Step(CardEffectTiming.BeforeAction, SelfStatus(id + ".ult.basic", "status.buff.stat.basic", "Basic Stats Up",
                         StatusPolarity.Buff, 3, BundleMod(StatBundleKind.BasicStats, 5000))));
                 eff.DotType = DotType.Shock;
                 eff.KeywordFactorBp = 30000; // 3x Shock DoT explosion
@@ -1022,7 +1023,7 @@ namespace GenerateOfficialLate
                 StatusDurationOverride = dur,
                 StatusRecipe = new StatusRecipeDefinition
                 {
-                    Id = "status.increase.attack-related",
+                    Id = "status.buff.stat.attack-related",
                     NameKey = "ATK-Related Up",
                     Polarity = StatusPolarity.Buff,
                     Behavior = StatusBehavior.Stat,

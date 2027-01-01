@@ -228,6 +228,8 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 if (op.CastMode != CastAbilityMode.OwnUltimate)
                     IntControl(parent, "Card rank (1–3)", op.CastCardRank, v => op.CastCardRank = Math.Max(1, Math.Min(3, v)));
                 ToggleControl(parent, "Consume Power Gauge", op.CastConsumePowerGauge, v => op.CastConsumePowerGauge = v);
+                if (op.CastMode != CastAbilityMode.OwnUltimate)
+                    ToggleControl(parent, "Cast as counter", op.CastAsCounter, v => op.CastAsCounter = v);
             }
             if (op.Kind == CardEffectOperationKind.Damage)
             {

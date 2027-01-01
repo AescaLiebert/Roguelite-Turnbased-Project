@@ -154,7 +154,7 @@ namespace GenerateOfficialLate
                 var coeff = 30000 + tier * 5000;
                 var allStatsBp = 500 + tier * 500; // 5% -> 30%
                 return (AttackWithSteps($"{id}.ult.t{tier}", coeff, EffectTargetScope.AllEnemies, HitAnim(5, HitReaction.KnockUp), null,
-                        Step(CardEffectTiming.BeforeAction, SelfStatus(id + ".ult.allstats", "status.increase.all-stat", "All Stats Up",
+                        Step(CardEffectTiming.BeforeAction, SelfStatus(id + ".ult.allstats", "status.buff.stat.all", "All Stats Up",
                             StatusPolarity.Buff, 2, BundleMod(StatBundleKind.AllStats, allStatsBp)))),
                     $"เพิ่มทุกเเสตทตนเอง {allStatsBp / 100}% 2 เทิร์น ทำดาเมจหมู่ {coeff / 100}%",
                     $"Increase own All Stats by <color=#FBBF24><b>{allStatsBp / 100}%</b></color> for <color=#FBBF24><b>2 turns</b></color>, then inflict damage equal to <color=#FBBF24><b>{coeff / 100}%</b></color> of Attack on all enemies.");
@@ -223,29 +223,29 @@ namespace GenerateOfficialLate
 
             c.Skills.Add(MakeSkill(id, 1, CardCategory.Attack, EffectTargetScope.SelectedEnemy, HitAnim(3),
                 (1, CardCategory.Attack, AttackWithSteps(id + ".s1.r1", 18000, EffectTargetScope.SelectedEnemy, HitAnim(3), null,
-                    Step(CardEffectTiming.AfterAction, SelfStatus(id + ".s1.buff1", "status.increase.all-stat", "All Stats Up", StatusPolarity.Buff, 2, BundleMod(StatBundleKind.AllStats, 1000)))),
+                    Step(CardEffectTiming.AfterAction, SelfStatus(id + ".s1.buff1", "status.buff.stat.all", "All Stats Up", StatusPolarity.Buff, 2, BundleMod(StatBundleKind.AllStats, 1000)))),
                     "ทำดาเมจ 180% เพิ่มทุกเเสตทตนเอง 10% 2 เทิร์น",
                     "Inflict damage equal to <color=#FBBF24><b>180%</b></color> of Attack on one enemy, then increase own All Stats by <color=#FBBF24><b>10%</b></color> for <color=#FBBF24><b>2 turns</b></color>."),
                 (2, CardCategory.Attack, AttackWithSteps(id + ".s1.r2", 27000, EffectTargetScope.SelectedEnemy, HitAnim(3), null,
-                    Step(CardEffectTiming.AfterAction, SelfStatus(id + ".s1.buff2", "status.increase.all-stat", "All Stats Up", StatusPolarity.Buff, 2, BundleMod(StatBundleKind.AllStats, 1500)))),
+                    Step(CardEffectTiming.AfterAction, SelfStatus(id + ".s1.buff2", "status.buff.stat.all", "All Stats Up", StatusPolarity.Buff, 2, BundleMod(StatBundleKind.AllStats, 1500)))),
                     "ทำดาเมจ 270% เพิ่มทุกเเสตทตนเอง 15% 2 เทิร์น",
                     "Inflict damage equal to <color=#FBBF24><b>270%</b></color> of Attack on one enemy, then increase own All Stats by <color=#FBBF24><b>15%</b></color> for <color=#FBBF24><b>2 turns</b></color>."),
                 (3, CardCategory.Attack, AttackWithSteps(id + ".s1.r3", 45000, EffectTargetScope.SelectedEnemy, HitAnim(3), null,
-                    Step(CardEffectTiming.AfterAction, SelfStatus(id + ".s1.buff3", "status.increase.all-stat", "All Stats Up", StatusPolarity.Buff, 2, BundleMod(StatBundleKind.AllStats, 2000)))),
+                    Step(CardEffectTiming.AfterAction, SelfStatus(id + ".s1.buff3", "status.buff.stat.all", "All Stats Up", StatusPolarity.Buff, 2, BundleMod(StatBundleKind.AllStats, 2000)))),
                     "ทำดาเมจ 450% เพิ่มทุกเเสตทตนเอง 20% 2 เทิร์น",
                     "Inflict damage equal to <color=#FBBF24><b>450%</b></color> of Attack on one enemy, then increase own All Stats by <color=#FBBF24><b>20%</b></color> for <color=#FBBF24><b>2 turns</b></color>.")));
 
             c.Skills.Add(MakeSkill(id, 2, CardCategory.AttackDebuff, EffectTargetScope.SelectedEnemy, HitAnim(3),
                 (1, CardCategory.AttackDebuff, AttackWithSteps(id + ".s2.r1", 15000, EffectTargetScope.SelectedEnemy, HitAnim(3), null,
-                    Step(CardEffectTiming.AfterAction, TargetStatus(id + ".s2.def1", "status.decrease.defense-related", "DEF-Related Down", StatusPolarity.Debuff, EffectTargetScope.SelectedEnemy, 2, BundleMod(StatBundleKind.DefenseRelated, -2000)))),
+                    Step(CardEffectTiming.AfterAction, TargetStatus(id + ".s2.def1", "status.debuff.stat.defense-related", "DEF-Related Down", StatusPolarity.Debuff, EffectTargetScope.SelectedEnemy, 2, BundleMod(StatBundleKind.DefenseRelated, -2000)))),
                     "ทำดาเมจ 150% ลดความสามารถด้านพลังป้องกันศัตรู 20% 2 เทิร์น",
                     "Inflict damage equal to <color=#FBBF24><b>150%</b></color> of Attack on one enemy and decrease Defense-Related Stats by <color=#FBBF24><b>20%</b></color> for <color=#FBBF24><b>2 turns</b></color>."),
                 (2, CardCategory.AttackDebuff, AttackWithSteps(id + ".s2.r2", 22000, EffectTargetScope.SelectedEnemy, HitAnim(3), null,
-                    Step(CardEffectTiming.AfterAction, TargetStatus(id + ".s2.def2", "status.decrease.defense-related", "DEF-Related Down", StatusPolarity.Debuff, EffectTargetScope.SelectedEnemy, 2, BundleMod(StatBundleKind.DefenseRelated, -3000)))),
+                    Step(CardEffectTiming.AfterAction, TargetStatus(id + ".s2.def2", "status.debuff.stat.defense-related", "DEF-Related Down", StatusPolarity.Debuff, EffectTargetScope.SelectedEnemy, 2, BundleMod(StatBundleKind.DefenseRelated, -3000)))),
                     "ทำดาเมจ 220% ลดความสามารถด้านพลังป้องกันศัตรู 30% 2 เทิร์น",
                     "Inflict damage equal to <color=#FBBF24><b>220%</b></color> of Attack on one enemy and decrease Defense-Related Stats by <color=#FBBF24><b>30%</b></color> for <color=#FBBF24><b>2 turns</b></color>."),
                 (3, CardCategory.AttackDebuff, AttackWithSteps(id + ".s2.r3", 30000, EffectTargetScope.SelectedEnemy, HitAnim(3), null,
-                    Step(CardEffectTiming.AfterAction, TargetStatus(id + ".s2.def3", "status.decrease.defense-related", "DEF-Related Down", StatusPolarity.Debuff, EffectTargetScope.SelectedEnemy, 2, BundleMod(StatBundleKind.DefenseRelated, -4000)))),
+                    Step(CardEffectTiming.AfterAction, TargetStatus(id + ".s2.def3", "status.debuff.stat.defense-related", "DEF-Related Down", StatusPolarity.Debuff, EffectTargetScope.SelectedEnemy, 2, BundleMod(StatBundleKind.DefenseRelated, -4000)))),
                     "ทำดาเมจ 300% ลดความสามารถด้านพลังป้องกันศัตรู 40% 2 เทิร์น",
                     "Inflict damage equal to <color=#FBBF24><b>300%</b></color> of Attack on one enemy and decrease Defense-Related Stats by <color=#FBBF24><b>40%</b></color> for <color=#FBBF24><b>2 turns</b></color>.")));
 
@@ -466,7 +466,7 @@ namespace GenerateOfficialLate
             {
                 var eff = new EffectDefinition { Id = eid, Kind = EffectKind.Cleanse, Target = EffectTargetScope.AllAllies };
                 if (basicBp > 0)
-                    eff.Sequence.Add(Step(CardEffectTiming.AfterAction, TargetStatus(eid + ".basic", "status.kasumi2000.basic-up", "Basic Stats Up",
+                    eff.Sequence.Add(Step(CardEffectTiming.AfterAction, TargetStatus(eid + ".basic", "status.buff.stat.basic", "Basic Stats Up",
                         StatusPolarity.Buff, EffectTargetScope.AllAllies, dur, BundleMod(StatBundleKind.BasicStats, basicBp))));
                 if (immunity)
                     eff.Sequence.Add(Step(CardEffectTiming.AfterAction, new EffectOperationDefinition

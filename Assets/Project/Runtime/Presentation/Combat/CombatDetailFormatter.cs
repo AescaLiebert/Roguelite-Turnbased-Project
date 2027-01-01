@@ -108,7 +108,7 @@ namespace FightingAllstar.Presentation.Combat
             return label + " " + value;
         }
 
-        public static IEnumerable<string> DescribeStatusModifiers(StatusRecipeDefinition recipe, int? potencyBp = null, int stacks = 1)
+        public static IEnumerable<string> DescribeStatusModifiers(StatusRecipeDefinition recipe, int? potencyBp = null, int stacks = 1, int damageTakenDebuffPotencyBonusBp = 0)
         {
             foreach (var modifier in recipe.Modifiers ?? Enumerable.Empty<StatModifierDefinition>())
             {
@@ -116,6 +116,16 @@ namespace FightingAllstar.Presentation.Combat
                 var amount = modifier.ScaleByStatusPotency ? (long)(potencyBp ?? recipe.DefaultPotencyBp) * modifier.PotencyCoefficientBp / 10000 : modifier.Amount;
                 if (recipe.Stacking == StatusStackingPolicy.AddStacks && modifier.ResolvedOperation != ModifierOperation.Multiplier)
                     amount *= Math.Max(1, stacks);
+                if (modifier.ResolvedTarget == ModifierTarget.DamageTaken && amount > 0 &&
+                    recipe.Polarity == StatusPolarity.Debuff && damageTakenDebuffPotencyBonusBp > 0)
+                {
+                    var baseAmount = amount;
+                    amount = Math.Min(int.MaxValue, amount * (10000L + damageTakenDebuffPotencyBonusBp) / 10000L);
+                    yield return DescribeModifier(modifier, amount) + " (" +
+                        (baseAmount / 100d).ToString("+0.##;-0.##;0") + "% × " +
+                        ((10000L + damageTakenDebuffPotencyBonusBp) / 10000d).ToString("0.##") + ").";
+                    continue;
+                }
                 yield return DescribeModifier(modifier, amount) + ".";
             }
             foreach (var modifier in recipe.ElementalModifiers ?? Enumerable.Empty<ElementalModifierDefinition>())
@@ -618,9 +628,11 @@ namespace FightingAllstar.Presentation.Combat
                 case ModifierTarget.StatBundle:
                     switch (modifier.ResolvedBundle)
                     {
-                        case StatBundleKind.AttackRelated: return prefix + (increase ? "attack-related" : "atk-related");
-                        case StatBundleKind.DefenseRelated: return increase ? null : prefix + "defense-related";
-                        case StatBundleKind.HpRelated: return prefix + (increase ? "hp.related" : "hp-related");
+                        case StatBundleKind.BasicStats: return increase ? "status.buff.stat.basic" : "status.debuff.stat.basic";
+                        case StatBundleKind.AttackRelated: return increase ? "status.buff.stat.attack-related" : "status.debuff.stat.attack-related";
+                        case StatBundleKind.DefenseRelated: return increase ? "status.buff.stat.defense-related" : "status.debuff.stat.defense-related";
+                        case StatBundleKind.HpRelated: return increase ? "status.buff.stat.hp-related" : "status.debuff.stat.hp-related";
+                        case StatBundleKind.AllStats: return increase ? "status.buff.stat.all" : "status.debuff.stat.all";
                         default: return null;
                     }
                 case ModifierTarget.AttributeAdvantageDamageDealt:

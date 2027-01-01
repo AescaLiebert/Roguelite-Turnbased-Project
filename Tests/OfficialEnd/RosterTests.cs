@@ -661,7 +661,7 @@ internal static partial class Program
         var turn2 = PassTurn(afterS1, "tina-p2");
         var ult = InjectCard(turn2, turn2.Player.Fighters[0], 0);
         var afterUlt = PlaySingle(turn2, ult, turn2.Opponent.Fighters[0].Id, "tina-ult");
-        Check(afterUlt.Opponent.Fighters[0].Statuses.Instances.Any(s => s.RecipeId == "status.decrease.hp-related"),
+        Check(afterUlt.Opponent.Fighters[0].Statuses.Instances.Any(s => s.RecipeId == "status.debuff.stat.hp-related"),
             "Tina Ult C5 must apply HP-related / Resistance / Defense debuff.");
         Check(StatusSystem.GetEffectiveStats(afterUlt.Opponent.Fighters[0]).Defense == 0,
             $"Tina Ult C5 -100% Defense debuff must drop target Defense to 0, got {StatusSystem.GetEffectiveStats(afterUlt.Opponent.Fighters[0]).Defense}.");
@@ -698,7 +698,7 @@ internal static partial class Program
         // Turn-start undamaged grants team +10% ATK-related 2t; S1 disables card effects except Recovery & Stance
         var st2 = CreateBattle(new[] { ayane }, new[] { attacker }, seed: 7016);
         var turn2 = PassTurn(PassTurn(st2, "ay-p1"), "ay-e1");
-        Check(turn2.Player.Fighters[0].Statuses.Instances.Any(s => s.RecipeId == "status.increase.attack-related"),
+        Check(turn2.Player.Fighters[0].Statuses.Instances.Any(s => s.RecipeId == "status.buff.stat.attack-related"),
             "Ayane undamaged at turn start must grant team +10% ATK-related 2t.");
         var s1 = InjectCard(turn2, turn2.Player.Fighters[0], 1, 1);
         var afterS1 = PlaySingle(turn2, s1, turn2.Opponent.Fighters[0].Id, "ay-s1");
@@ -881,7 +881,7 @@ internal static partial class Program
         var afterS1 = PlaySingle(st, s1, st.Opponent.Fighters[0].Id, "k9-s1");
         Check(CountStacks(afterS1.Opponent.Fighters[0], "status.debuff.ignite") == 0,
             "K'9999 S1 must consume all Ignite stacks on target.");
-        Check(afterS1.Player.Fighters[0].Statuses.Instances.Any(s => s.RecipeId == "status.increase.attack-related" && s.RemainingDuration == 4),
+        Check(afterS1.Player.Fighters[0].Statuses.Instances.Any(s => s.RecipeId == "status.buff.stat.attack-related" && s.RemainingDuration == 4),
             "K'9999 S1 must grant +15% ATK-related for 4 turns.");
         var e1DefAfter = StatusSystem.GetEffectiveStats(afterS1.Opponent.Fighters[0]).Defense;
         Check(e1DefAfter == 425, $"K'9999 S1 consuming 3 Ignites must apply -15% DEF-related (500 -> 425), got {e1DefAfter} (before={e1DefBefore}).");

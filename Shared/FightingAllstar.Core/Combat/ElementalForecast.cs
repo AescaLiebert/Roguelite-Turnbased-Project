@@ -129,11 +129,13 @@ namespace FightingAllstar.Core.Combat
                 var decision = decisions[i];
                 if (decision == null)
                 {
-                    AddFuel(target, rules, incoming, "forecast:" + action + ":" + i);
+                    if (!scope[i].DebuffImmune)
+                        AddFuel(target, rules, incoming, "forecast:" + action + ":" + i);
                     continue;
                 }
                 if (decision.Reaction.Id == ElementalReactionId.Swirl) { swirls.Add((target, decision)); continue; }
-                if (decision.Reaction.PreserveFuel) AddFuel(target, rules, incoming, "forecast:" + action + ":" + i);
+                if (decision.Reaction.PreserveFuel && !scope[i].DebuffImmune)
+                    AddFuel(target, rules, incoming, "forecast:" + action + ":" + i);
                 var rootLine = Record(branch, target, decision, action, result);
                 deferredOutputs.Add((target, decision));
                 deferredFreezes.Add((target, rootLine, scope[i].FreezeImmune));
@@ -155,13 +157,14 @@ namespace FightingAllstar.Core.Combat
                     {
                         if (receipts.Add(recipient.Id + ":" + decision.Reaction.Id))
                         {
-                            if (decision.Reaction.PreserveFuel) AddFuel(recipient, rules, swirl.decision.Reaction.OutputElement, "forecast:" + action + ":" + recipient.Id);
+                            if (decision.Reaction.PreserveFuel && publicTarget?.DebuffImmune != true)
+                                AddFuel(recipient, rules, swirl.decision.Reaction.OutputElement, "forecast:" + action + ":" + recipient.Id);
                             var childLine = Record(branch, recipient, decision, action, result);
                             deferredOutputs.Add((recipient, decision));
                             deferredFreezes.Add((recipient, childLine, publicTarget?.FreezeImmune == true));
                         }
                     }
-                    else if (publicTarget?.EvadesAttacks != true)
+                    else if (publicTarget?.EvadesAttacks != true && publicTarget?.DebuffImmune != true)
                         AddFuel(recipient, rules, swirl.decision.Reaction.OutputElement, "forecast:" + action + ":spread:" + recipient.Id);
                 }
             }

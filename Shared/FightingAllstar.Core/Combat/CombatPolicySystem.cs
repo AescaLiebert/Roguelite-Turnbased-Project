@@ -61,7 +61,17 @@ namespace FightingAllstar.Core.Combat
             (int Health, int Shield)? available)
         {
             var receipt = new CombatPolicyReceipt { BypassFatalSave = damagePolicy?.BypassFatalSave == true };
-            if (state == null || target == null || damage == null || damage.CalculatedDamage <= 0) return receipt;
+            if (state == null || target == null || damage == null) return receipt;
+            var family = damagePolicy?.Family ?? DamageFamily.Normal;
+            if (damage.CalculatedDamage <= 0)
+            {
+                if (IsDamageFamilyImmune(target, family))
+                {
+                    damage.WasEndured = false;
+                    damage.WasDamageImmune = true;
+                }
+                return receipt;
+            }
             void Allocate() => DamageResolver.Allocate(damage, damagePolicy ?? new DamagePolicy(),
                 available?.Health ?? target.Health, available?.Shield ?? target.Shield);
 
@@ -145,16 +155,33 @@ namespace FightingAllstar.Core.Combat
         }
 
         public static bool IsDamageImmune(FighterState target) =>
-            target?.Statuses?.Instances?.Exists(s => s.Recipe?.DamageImmunity == true) == true;
+            target?.Statuses?.Instances?.Exists(s => s?.Recipe?.DamageImmunity == true) == true;
+
+        public static bool IsAdditionalDamageImmune(FighterState target) =>
+            target?.Statuses?.Instances?.Exists(s => s?.Recipe?.AdditionalDamageImmunity == true) == true;
+
+        public static bool IsDamageFamilyImmune(FighterState target, DamageFamily family) =>
+            IsDamageImmune(target) ||
+            ((family == DamageFamily.Additional || family == DamageFamily.ElementalReaction) &&
+             IsAdditionalDamageImmune(target));
 
         private static bool PreventImmuneDamage(BattleState state, FighterState source, FighterState target,
             DamageResult damage, DamagePolicy policy, string rootActionId, (int Health, int Shield)? available)
         {
-            if (!IsDamageImmune(target)) return false;
+            var fullImmune = IsDamageImmune(target);
+            var family = policy?.Family ?? DamageFamily.Normal;
+            var additionalImmune = !fullImmune &&
+                (family == DamageFamily.Additional || family == DamageFamily.ElementalReaction) &&
+                IsAdditionalDamageImmune(target);
+            if (!fullImmune && !additionalImmune) return false;
             damage.FormulaDamage = damage.CalculatedDamage = damage.ConstructAbsorbed = 0;
             damage.WasCritical = damage.WasBlocked = damage.WasEndured = damage.WasCapped = false;
+            damage.WasDamageImmune = true;
             DamageResolver.Allocate(damage, policy ?? new DamagePolicy(), available?.Health ?? target.Health, available?.Shield ?? target.Shield);
-            Emit(state, BattleEventKind.AttackEvaded, source, target, rootActionId, 0, "Invincible");
+            if (fullImmune)
+                Emit(state, BattleEventKind.AttackEvaded, source, target, rootActionId, 0, "Invincible");
+            else
+                Emit(state, BattleEventKind.StatusImmuned, source, target, rootActionId, 0, "Additional damage immunity.");
             return true;
         }
 
@@ -254,7 +281,7 @@ namespace FightingAllstar.Core.Combat
                 if (policy.CleanseDebuffs)
                 {
                     recoveredState = target.Clone();
-                    recoveredState.Statuses.Remove(StatusPolarity.Debuff, true);
+                    StatusSystem.Remove(recoveredState, StatusPolarity.Debuff, true);
                 }
                 var effectiveStats = StatusSystem.GetEffectiveStats(recoveredState);
                 var amount = policy.HealStatCoefficientBp > 0
@@ -269,7 +296,8 @@ namespace FightingAllstar.Core.Combat
                 if (policy.CleanseDebuffs)
                 {
                     var oldMaximum = Math.Max(1, StatusSystem.GetEffectiveStats(target).MaxHealth);
-                    var removed = target.Statuses.Remove(StatusPolarity.Debuff, true);
+                    var hadElementStatuses = target.ElementStatuses?.HasAny == true;
+                    var removed = StatusSystem.Remove(target, StatusPolarity.Debuff, true);
                     if (removed > 0)
                     {
                         StatusSystem.RescaleCurrentHealthForMaxHealthChange(target, oldMaximum);
@@ -280,6 +308,11 @@ namespace FightingAllstar.Core.Combat
                         var removal = Emit(state, BattleEventKind.StatusRemoved, target, target, rootActionId, removed,
                             "BeforeDefeat cleanse: " + policy.Id);
                         removal.StatusesAfter = target.Statuses.Instances.ConvertAll(s => s.Clone());
+                        if (hadElementStatuses)
+                        {
+                            removal.ElementStatusesAfter = target.ElementStatuses.Instances.ConvertAll(s => s.Clone());
+                            removal.ElementalReactionStatusesAfter = target.ElementStatuses.ReactionStatuses.ConvertAll(s => s.Clone());
+                        }
                         removal.ShieldAfter = target.Shield;
                         removal.ShieldChanged = shieldBefore != shieldAfter;
                     }

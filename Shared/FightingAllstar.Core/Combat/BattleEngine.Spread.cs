@@ -196,6 +196,7 @@ namespace FightingAllstar.Core.Combat
                 fact.HealthLost = target.CannotDie ? 0 : damage.HealthLost;
                 fact.ShieldLost = damage.ShieldLost;
                 fact.WasEndured = damage.WasEndured;
+                fact.WasDamageImmune |= damage.WasDamageImmune;
                 fact.StatusesAfter = target.Statuses.Instances.ConvertAll(s => s.Clone());
                 SetImpactReaction(state, context, target, fact);
                 CharacterPassiveRuntime.RecordStatusRemovals(state, context.Source, target, before, StatusRemovalReason.Broken, context.Card.Id);

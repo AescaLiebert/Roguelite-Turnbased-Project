@@ -23,7 +23,9 @@ namespace FightingAllstar.Core.Combat
             bool consumePowerGauge,
             string rootActionId,
             DeterministicRandom rng,
-            bool disallowNested = false)
+            bool disallowNested = false,
+            bool asCounter = false,
+            bool counterIsTeamWide = false)
         {
             if (state == null || effectOwner == null || state.GeneratedCastDepth >= MaxGeneratedCastDepth) return;
             if (disallowNested && state.GeneratedCastDepth > 0) return;
@@ -46,6 +48,12 @@ namespace FightingAllstar.Core.Combat
 
             var ownedRng = rng == null;
             var activeRng = rng ?? DeterministicRandom.Restore(state.RngState, state.RngDrawCount);
+            // Full generated card/Ultimate casts (e.g. Mumen Rider's turn-start auto-Ult and ally Chase)
+            // should allow normal AfterAction/BeforeAction card reactions such as Orochi Iori's passive.
+            var resetReactionDepth = (mode == CastAbilityMode.OwnUltimate || mode == CastAbilityMode.TargetAllyRandomAbility) &&
+                state.PassiveSession != null;
+            var previousReactionDepth = resetReactionDepth ? state.PassiveSession.ReactionDepth : 0;
+            if (resetReactionDepth) state.PassiveSession.ReactionDepth = 0;
             state.GeneratedCastDepth++;
             try
             {
@@ -137,11 +145,16 @@ namespace FightingAllstar.Core.Combat
                 PrepareSupportAction(state, caster, syntheticCard, effect, targets, resolution, activeRng);
                 resolution.AttackTargets.UnionWith(targets.ConvertAll(item => item.Id));
 
-                var castLabel = mode == CastAbilityMode.OwnUltimate ? "GENERATED CAST" : "CHASE";
+                var castLabel = mode == CastAbilityMode.OwnUltimate ? "GENERATED CAST" : asCounter ? "COUNTER" : "FOLLOW-UP";
                 AddEvent(state, BattleEventKind.CounterStarted, caster.Id, targets[0].Id, syntheticCard.Id, 0, castLabel);
                 var started = state.Events[state.Events.Count - 1];
                 started.Card = syntheticCard.Clone();
                 started.TargetIds = targets.ConvertAll(f => f.Id);
+                if (asCounter && mode != CastAbilityMode.OwnUltimate)
+                {
+                    started.CounterIsTeamWide = counterIsTeamWide || targets.Count > 1 || syntheticCard.TargetScope == EffectTargetScope.AllEnemies;
+                    started.CounterAnimation = new CounterAnimationDefinition();
+                }
                 SetAttackFacts(started, effect, dealsDamage);
 
                 EmitActionTiming(state, caster, syntheticCard, CardEffectTiming.BeforeAction);
@@ -163,6 +176,8 @@ namespace FightingAllstar.Core.Combat
             finally
             {
                 state.GeneratedCastDepth--;
+                if (resetReactionDepth && state.PassiveSession != null)
+                    state.PassiveSession.ReactionDepth = previousReactionDepth;
                 if (ownedRng)
                 {
                     state.RngState = activeRng.State;

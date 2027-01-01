@@ -12,11 +12,41 @@ namespace FightingAllstar.Presentation.Combat
         public ActorCardPhase Phase { get; private set; }
         public event Action<ActorCardPhase> PhaseChanged;
         private Animator _animator;
+        private bool _speedModified;
+        private float _baseAnimatorSpeed = 1f;
+
+        public void SetPlaybackSpeed(float speed)
+        {
+            _animator = GetComponentInChildren<Animator>();
+            if (_animator == null) return;
+            var clamped = Mathf.Max(.1f, speed);
+            if (Mathf.Abs(clamped - 1f) < .001f)
+            {
+                ResetPlaybackSpeed();
+                return;
+            }
+            if (!_speedModified)
+            {
+                if (_animator.speed <= .001f) return;
+                _baseAnimatorSpeed = _animator.speed;
+                _speedModified = true;
+            }
+            if (_animator.speed > .001f) _animator.speed = _baseAnimatorSpeed * clamped;
+        }
+
+        public void ResetPlaybackSpeed()
+        {
+            if (!_speedModified) return;
+            _speedModified = false;
+            if (_animator != null && _animator.speed > .001f)
+                _animator.speed = _baseAnimatorSpeed;
+        }
 
         public bool Enter(ActorCardPhase phase, string actionTrigger = null)
         {
             Phase = phase;
             _animator = GetComponentInChildren<Animator>();
+            if (phase == ActorCardPhase.Rest) ResetPlaybackSpeed();
             var authored = false;
             if (phase == ActorCardPhase.Action)
                 authored = Play(actionTrigger) || Play("Action");

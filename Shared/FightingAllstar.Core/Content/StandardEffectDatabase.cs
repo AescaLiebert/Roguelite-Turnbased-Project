@@ -85,8 +85,8 @@ namespace FightingAllstar.Core.Content
                     DurationClock = StatusDurationClock.TargetTurnEnd, DefaultDuration = 1, MaxStacks = 10,
                     Tags = new List<string> { CombatTags.Explosion },
                     PeriodicDamage = new PeriodicDamageDefinition {
-                        Family = DamageFamily.DamageOverTime, Timing = StatusTickTiming.TargetTurnEnd,
-                        Scaling = StatusSnapshotScaling.TriggeringHealthDamage, CoefficientBp = 15000, ConsumeOnTrigger = true } },
+                        Family = DamageFamily.DamageOverTime, Timing = StatusTickTiming.OnExpire,
+                        Scaling = StatusSnapshotScaling.TriggeringHealthDamage, CoefficientBp = 15000, ConsumeOnTrigger = false } },
                 new StatusRecipeDefinition { Id = "status.debuff.broken-fracture", NameKey = "Broken Fracture",
                     Polarity = StatusPolarity.Debuff, Behavior = StatusBehavior.Triggered,
                     Stacking = StatusStackingPolicy.RefreshDuration, Identity = StatusIdentityScope.RecipeAndSource,
@@ -94,7 +94,7 @@ namespace FightingAllstar.Core.Content
                     Tags = new List<string> { CombatTags.BrokenFracture },
                     PeriodicDamage = new PeriodicDamageDefinition {
                         Family = DamageFamily.Additional, Timing = StatusTickTiming.WhenTargetTakesDamage,
-                        Scaling = StatusSnapshotScaling.SourceAttack, CoefficientBp = 12000, ConsumeOnTrigger = true } },
+                        Scaling = StatusSnapshotScaling.SourceAttack, CoefficientBp = 12000 } },
                 new StatusRecipeDefinition { Id = "status.buff.opm-focus", NameKey = "OPM Focus",
                     Polarity = StatusPolarity.Neutral, Color = StatusColor.Grey, Behavior = StatusBehavior.Stat,
                     Stacking = StatusStackingPolicy.AddStacks, Identity = StatusIdentityScope.Recipe,

@@ -30,6 +30,22 @@ namespace FightingAllstar.Presentation.Combat
             public bool Support => Category == CardCategory.Buff || Category == CardCategory.Recovery;
         }
 
+        public const float DefaultAttackSpeed = 1.10f;
+        public const float DefaultUltimateSpeed = 1.35f;
+        [Header("Animation Speed (starting values)")]
+        [SerializeField, Range(.5f, 3f)] private float attackAnimationSpeed = DefaultAttackSpeed;
+        [SerializeField, Range(.5f, 3f)] private float ultimateAnimationSpeed = DefaultUltimateSpeed;
+        public float AttackAnimationSpeed => Mathf.Max(.1f, attackAnimationSpeed);
+        public float UltimateAnimationSpeed => Mathf.Max(.1f, ultimateAnimationSpeed);
+        private float ExecutionSpeedScale => _execution == null ? 1f :
+            _execution.Ultimate ? UltimateAnimationSpeed :
+            IsAcceleratedAttack(_execution) ? AttackAnimationSpeed : 1f;
+        private static bool IsAcceleratedAttack(CardExecution execution) =>
+            execution != null &&
+            execution.Category != CardCategory.Buff &&
+            execution.Category != CardCategory.Recovery &&
+            execution.Category != CardCategory.Stance;
+
         private CardExecution _execution;
         private bool _cutFromSupport;
         private readonly Dictionary<string, TeamSide> _teams = new Dictionary<string, TeamSide>();
@@ -59,7 +75,11 @@ namespace FightingAllstar.Presentation.Combat
         {
             var selected = ResolveViews(targetIds);
             TryView(sourceId, out var source);
-            var bounds = FighterBounds(selected.Count > 0 ? selected[0] : source);
+            Bounds HomeBoundsFor(string id, Transform view) =>
+                !string.IsNullOrEmpty(id) && _reactionPoses.ContainsKey(view) && _formationBounds.TryGetValue(id, out var home)
+                    ? home : FighterBounds(view);
+            var firstId = targetIds != null && targetIds.Count > 0 ? targetIds[0] : sourceId;
+            var bounds = selected.Count > 0 ? HomeBoundsFor(firstId, selected[0]) : FighterBounds(source);
             if (wholeTeam || support)
             {
                 var teamId = support ? sourceId : targetIds != null && targetIds.Count > 0 ? targetIds[0] : sourceId;
@@ -73,7 +93,11 @@ namespace FightingAllstar.Presentation.Combat
                 }
                 return bounds;
             }
-            for (var i = 1; i < selected.Count; i++) bounds.Encapsulate(FighterBounds(selected[i]));
+            for (var i = 1; i < selected.Count; i++)
+            {
+                var id = targetIds != null && i < targetIds.Count ? targetIds[i] : null;
+                bounds.Encapsulate(HomeBoundsFor(id, selected[i]));
+            }
             return bounds;
         }
 
@@ -93,6 +117,7 @@ namespace FightingAllstar.Presentation.Combat
             yield return RecoverAttacker();
             EndExecutionContext();
             if (!TryView(sourceId, out var source) || !source.gameObject.activeInHierarchy) yield break;
+            SettleReactionForActor(source);
             SuspendDraftStanceForExecution(sourceId);
             var actor = source.GetComponent<ActorCardPresentation>() ?? source.gameObject.AddComponent<ActorCardPresentation>();
             _execution = new CardExecution { SourceId = sourceId, Actor = actor, Rank = Mathf.Clamp(rank, 1, 3),
@@ -118,6 +143,7 @@ namespace FightingAllstar.Presentation.Combat
             _templateHits = _templateHit = 0;
             _templateTargets.Clear();
             actor.PhaseChanged += OnActorPhaseChanged;
+            actor.SetPlaybackSpeed(ExecutionSpeedScale);
 
             if (!_execution.SelfTarget && (!_execution.Support || singleTargetUltimate))
                 source.rotation = Quaternion.LookRotation(_execution.Direction);
@@ -126,8 +152,15 @@ namespace FightingAllstar.Presentation.Combat
                 foreach (var target in ResolveViews(preparedTargets))
                 {
                     if (target == source) continue;
-                    _execution.TargetRotations[target] = target.rotation;
-                    target.rotation = Quaternion.LookRotation(GroundDirection(source.position - target.position, -_execution.Direction));
+                    if (_reactionPoses.TryGetValue(target, out var activeReaction))
+                    {
+                        _execution.TargetRotations[target] = activeReaction.Rotation;
+                    }
+                    else
+                    {
+                        _execution.TargetRotations[target] = target.rotation;
+                        target.rotation = Quaternion.LookRotation(GroundDirection(source.position - target.position, -_execution.Direction));
+                    }
                 }
             }
             _attackRoll = 0;
@@ -154,7 +187,7 @@ namespace FightingAllstar.Presentation.Combat
                 if (_execution.Portrait || _execution.Support || _cutFromSupport)
                     CutToShot(_execution.WindUpShot);
                 else
-                    MoveToShot(_execution.WindUpShot, source.position, windUpCameraDuration);
+                    MoveToShot(_execution.WindUpShot, source.position, windUpCameraDuration / ExecutionSpeedScale);
                 yield return WaitForCameraTransition();
                 yield break;
             }
@@ -185,7 +218,8 @@ namespace FightingAllstar.Presentation.Combat
             var rotation = source.rotation;
             // Starting feedback timings: retain the ranked anticipation already used by the
             // project; short Rank 1 preparation can be tuned using ActorDrivenExecution.md.
-            yield return Tween(ultimate ? .8f : rank >= 3 ? .85f : rank >= 2 ? .65f : .18f, t =>
+            var windUpSpeed = ExecutionSpeedScale;
+            yield return Tween((ultimate ? .8f : rank >= 3 ? .85f : rank >= 2 ? .65f : .18f) / windUpSpeed, t =>
             {
                 if (authored) return;
                 var pulse = Mathf.Sin(t * Mathf.PI);
@@ -245,14 +279,14 @@ namespace FightingAllstar.Presentation.Combat
                 if (_execution.Portrait)
                     CutToShot(PortraitShot(source, _execution.Rank >= 3 || _execution.Ultimate));
                 else if (_cutFromSupport) CutToShot(_execution.WindUpShot);
-                else MoveToShot(_execution.WindUpShot, source.position, windUpCameraDuration);
+                else MoveToShot(_execution.WindUpShot, source.position, windUpCameraDuration / ExecutionSpeedScale);
                 _cutFromSupport = false;
             }
             else if (phase == ActorCardPhase.Action)
             {
                 if (_execution.Portrait) CutToShot(_execution.WindUpShot);
                 _followAttackerCamera = true;
-                MoveToShot(AttackShot(source, _execution.Direction), source.position, attackCameraDuration);
+                MoveToShot(AttackShot(source, _execution.Direction), source.position, attackCameraDuration / ExecutionSpeedScale);
             }
             else if (phase == ActorCardPhase.Recovery)
             { CancelCameraTransition(); _followAttackerCamera = false; }
@@ -305,6 +339,7 @@ namespace FightingAllstar.Presentation.Combat
                 }
             }
             if (useAnimationTiming && TryView(sourceId, out var actionSource)) PrepareAnimationTiming(actionSource);
+            _execution.Actor.SetPlaybackSpeed(ExecutionSpeedScale);
             if (!_execution.Support)
             {
                 SnapshotReactionPath(sourceId, targetIds, reaction);
@@ -328,11 +363,17 @@ namespace FightingAllstar.Presentation.Combat
             if (_execution.Actor != null)
             {
                 _execution.Actor.PhaseChanged -= OnActorPhaseChanged;
+                _execution.Actor.ResetPlaybackSpeed();
                 _execution.Actor.Enter(ActorCardPhase.Rest);
             }
             foreach (var target in _execution.TargetRotations)
-                if (target.Key != null && target.Key.gameObject.activeInHierarchy && !_lethalDeadTransforms.Contains(target.Key))
+            {
+                if (target.Key == null || !target.Key.gameObject.activeInHierarchy || _lethalDeadTransforms.Contains(target.Key)) continue;
+                if (_reactionPoses.TryGetValue(target.Key, out var activeReaction))
+                    activeReaction.Rotation = target.Value;
+                else
                     target.Key.rotation = target.Value;
+            }
             _execution = null;
         }
     }

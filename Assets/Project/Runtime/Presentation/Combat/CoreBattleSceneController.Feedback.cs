@@ -111,7 +111,8 @@ namespace FightingAllstar.Presentation.Combat
             if (_executionOverlay != null) _executionOverlay.style.visibility = Visibility.Hidden;
             try
             {
-                yield return BattleStagePresenter.Tween(UltimateCutInView.Duration, t =>
+                var speed = _stage != null ? _stage.UltimateAnimationSpeed : BattleStagePresenter.DefaultUltimateSpeed;
+                yield return BattleStagePresenter.Tween(UltimateCutInView.Duration / speed, t =>
                 {
                     var width = Mathf.Max(1, _effectsLayer.resolvedStyle.width);
                     var height = Mathf.Max(1, _effectsLayer.resolvedStyle.height);

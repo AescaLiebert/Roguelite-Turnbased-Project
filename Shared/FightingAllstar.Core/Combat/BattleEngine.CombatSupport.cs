@@ -177,7 +177,8 @@ namespace FightingAllstar.Core.Combat
                     support.RequiresElementalTeam && !state.Team(actor.Side).ElementalReactionsEnabled || target.Health <= 0) continue;
                 var recipe = StandardEffectDatabase.CreateStatusRecipes().Find(r => r.Id == support.AfterAttackStatusRecipeId);
                 ApplyCardUtilityEffectSingle(state, rng, actor, target, new EffectDefinition {
-                    Kind = EffectKind.ApplyStatus, StatusRecipe = recipe }, card.Id, false);
+                    Kind = EffectKind.ApplyStatus, StatusRecipe = recipe }, card.Id, false,
+                    actionContext: new CardEffectContext { Provenance = new EffectProvenance { Origin = EffectOrigin.CharacterPassive } });
             }
             HealLowestAllyFromDamage(state, actor, actualDamage, card.Id);
             if (!cardEffectsDisabled && effect.OnKillSelfHealMaxHealthBp > 0 && killed && actor.Health > 0)

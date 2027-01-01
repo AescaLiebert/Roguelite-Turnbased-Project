@@ -15,6 +15,7 @@ namespace FightingAllstar.Presentation.Combat
         [SerializeField, Min(0f)] private float knockUpHeight = 2.4f;
         [SerializeField, Min(0f)] private float knockUpDistance = 1.8f;
         [SerializeField, Min(.05f)] private float knockUpDuration = 2f;
+        [SerializeField, Range(.5f, 3f)] private float knockReactionSpeed = 1.35f;
 
         private sealed class ReactionPose
         {
@@ -28,6 +29,8 @@ namespace FightingAllstar.Presentation.Combat
             public float Duration, GroundCenterHeight, GroundY, Elapsed, BlendElapsed;
             public Vector3 BlendPosition, BlendScale;
             public Quaternion BlendRotation;
+            public bool AnimatorSpeedModified;
+            public float BaseAnimatorSpeed = 1f;
         }
 
         private readonly Dictionary<Transform, ReactionPose> _reactionPoses = new Dictionary<Transform, ReactionPose>();
@@ -36,10 +39,61 @@ namespace FightingAllstar.Presentation.Combat
         public bool TargetsReady => _reactionPoses.Count == 0;
         public bool HasHandledLethalReaction(string id) => !string.IsNullOrEmpty(id) && _lethalReactionHandled.Contains(id);
 
+        private float ReactionPlaybackSpeed(HitReaction kind) =>
+            kind == HitReaction.KnockBack || kind == HitReaction.KnockUp ? Mathf.Max(.1f, knockReactionSpeed) : 1f;
+
+        private Vector3 TargetHomePosition(Transform target) =>
+            target != null && _reactionPoses.TryGetValue(target, out var pose) ? pose.Position :
+            target != null ? target.position : Vector3.zero;
+
+        /// <summary>Release held multi-hit responses without blocking the attacker or next card.</summary>
+        public void ReleaseHeldTargetReactions()
+        {
+            foreach (var entry in _reactionPoses.Values) entry.Holding = false;
+        }
+
+        /// <summary>Snap an acting fighter out of any lingering non-lethal reaction before it attacks or counters.</summary>
+        private void SettleReactionForActor(Transform actor)
+        {
+            if (actor == null || !_reactionPoses.TryGetValue(actor, out var entry) || entry.IsLethal) return;
+            _reactionPoses.Remove(actor);
+            RestoreReaction(entry);
+            if (entry.Kind != HitReaction.Hit) PlayReactionAnimation(actor, "Idle");
+        }
+
+        private void ApplyReactionAnimatorSpeed(ReactionPose entry)
+        {
+            if (entry?.Target == null) return;
+            var speed = ReactionPlaybackSpeed(entry.Kind);
+            var animator = entry.Target.GetComponentInChildren<Animator>();
+            if (animator == null) return;
+            if (Mathf.Abs(speed - 1f) < .001f)
+            {
+                RestoreReactionAnimatorSpeed(entry);
+                return;
+            }
+            if (!entry.AnimatorSpeedModified)
+            {
+                if (animator.speed <= .001f) return;
+                entry.BaseAnimatorSpeed = animator.speed;
+                entry.AnimatorSpeedModified = true;
+            }
+            if (animator.speed > .001f) animator.speed = entry.BaseAnimatorSpeed * speed;
+        }
+
+        private static void RestoreReactionAnimatorSpeed(ReactionPose entry)
+        {
+            if (entry == null || !entry.AnimatorSpeedModified) return;
+            entry.AnimatorSpeedModified = false;
+            var animator = entry.Target != null ? entry.Target.GetComponentInChildren<Animator>() : null;
+            if (animator != null && animator.speed > .001f)
+                animator.speed = entry.BaseAnimatorSpeed;
+        }
+
         /// <summary>Release held multi-hit responses, then wait for fall/get-up before an action boundary.</summary>
         public IEnumerator WaitForTargetReactions()
         {
-            foreach (var entry in _reactionPoses.Values) entry.Holding = false;
+            ReleaseHeldTargetReactions();
             while (!TargetsReady) yield return null;
         }
 
@@ -55,9 +109,13 @@ namespace FightingAllstar.Presentation.Combat
         {
             if (impacts == null || impacts.Count == 0) yield break;
             var facts = new Dictionary<string, BattleEvent>();
+            var hitProgress = new Dictionary<string, (int HitIndex, int HitCount)>();
             foreach (var item in impacts)
             {
                 if (item == null || string.IsNullOrEmpty(item.TargetId)) continue;
+                if (item.HitCount > 0 && (!hitProgress.TryGetValue(item.TargetId, out var prevProgress) ||
+                    item.HitCount > prevProgress.HitCount || item.HitIndex > prevProgress.HitIndex))
+                    hitProgress[item.TargetId] = (item.HitIndex, item.HitCount);
                 if (!facts.TryGetValue(item.TargetId, out var existing) || item.WasStanceCancelled ||
                     !existing.WasStanceCancelled && HitReactionRules.ImpactPriority(item) > HitReactionRules.ImpactPriority(existing))
                     facts[item.TargetId] = item;
@@ -82,7 +140,14 @@ namespace FightingAllstar.Presentation.Combat
                 if (isKoTarget && (kind == HitReaction.Hit || kind == HitReaction.None))
                     kind = item.WasCritical ? HitReaction.KnockUp : HitReaction.KnockBack;
                 var lethalKnockDeath = isLethalTarget && (kind == HitReaction.KnockUp || kind == HitReaction.KnockBack || kind == HitReaction.KnockDown);
-                var moreHits = item.HitCount > 1 && item.HitIndex > 0 && item.HitIndex < item.HitCount && !isLethalTarget;
+                var effectiveHitIndex = item.HitIndex;
+                var effectiveHitCount = item.HitCount;
+                if (effectiveHitCount <= 0 && hitProgress.TryGetValue(item.TargetId, out var progress))
+                {
+                    effectiveHitIndex = progress.HitIndex;
+                    effectiveHitCount = progress.HitCount;
+                }
+                var moreHits = effectiveHitCount > 1 && effectiveHitIndex > 0 && effectiveHitIndex < effectiveHitCount && !isLethalTarget;
                 if (_reactionPoses.TryGetValue(target, out var active))
                 {
                     // Light recoil/None cannot reset a target already launched or knocked down.
@@ -96,12 +161,59 @@ namespace FightingAllstar.Presentation.Combat
                     }
                     if (kind == active.Kind && kind != HitReaction.Hit)
                     {
-                        active.Holding = moreHits && !item.WasStanceCancelled && !active.IsLethal;
+                        if (!active.IsLethal)
+                        {
+                            active.BlendPosition = target.position;
+                            active.BlendRotation = target.rotation;
+                            active.BlendScale = target.localScale;
+                            active.Blending = true;
+                            active.BlendElapsed = 0;
+                            active.Elapsed = 0;
+                            active.Duration = StrongReactionDuration(kind);
+                            active.Fell = active.Recovering = active.Returning = false;
+                            ApplyReactionAnimatorSpeed(active);
+                        }
+                        active.Holding = moreHits && !active.IsLethal;
+                        TriggerReaction(target, kind);
+                        entries.Add(active);
+                        continue;
+                    }
+                    if (kind == HitReaction.Hit && active.Kind == HitReaction.Hit && !active.IsLethal)
+                    {
+                        active.Elapsed = 0;
+                        active.Duration = feedbackDuration;
+                        TriggerReaction(target, kind);
+                        entries.Add(active);
+                        continue;
+                    }
+                    if (kind == HitReaction.Hit && !active.IsLethal && (!active.Holding || active.Recovering || active.Returning))
+                    {
+                        active.BlendPosition = target.position;
+                        active.BlendRotation = target.rotation;
+                        active.BlendScale = target.localScale;
+                        active.Blending = true;
+                        active.BlendElapsed = 0;
+                        active.Kind = HitReaction.Hit;
+                        active.Elapsed = 0;
+                        active.Fell = active.Recovering = active.Returning = false;
+                        active.Duration = feedbackDuration;
+                        active.Holding = false;
+                        ApplyReactionAnimatorSpeed(active);
+                        TriggerReaction(target, kind);
                         entries.Add(active);
                         continue;
                     }
                     if (kind == HitReaction.None || kind == HitReaction.Hit)
                     {
+                        if (moreHits && !active.IsLethal && active.Kind == HitReaction.KnockBack)
+                        {
+                            active.Holding = true;
+                            TriggerReaction(target, active.Kind);
+                        }
+                        else if (kind == HitReaction.Hit && !active.IsLethal)
+                        {
+                            TriggerReaction(target, kind);
+                        }
                         entries.Add(active);
                         continue;
                     }
@@ -115,7 +227,8 @@ namespace FightingAllstar.Presentation.Combat
                     active.Elapsed = 0;
                     active.Fell = active.Recovering = active.Returning = active.DeathTriggered = false;
                     active.Duration = active.IsLethal ? LethalReactionDuration(kind) : StrongReactionDuration(kind);
-                    active.Holding = moreHits && !item.WasStanceCancelled && !active.IsLethal;
+                    active.Holding = moreHits && !active.IsLethal;
+                    ApplyReactionAnimatorSpeed(active);
                     entries.Add(active);
                     TriggerReaction(target, kind);
                     continue;
@@ -136,7 +249,7 @@ namespace FightingAllstar.Presentation.Combat
                     UseScaledTime = isKoTarget,
                     Duration = lethalKnockDeath ? LethalReactionDuration(kind) :
                         kind == HitReaction.Hit ? feedbackDuration : StrongReactionDuration(kind),
-                    Holding = kind != HitReaction.Hit && moreHits && !item.WasStanceCancelled && !lethalKnockDeath };
+                    Holding = kind != HitReaction.Hit && moreHits && !lethalKnockDeath };
                 if (lethalKnockDeath)
                 {
                     _lethalReactionHandled.Add(item.TargetId);
@@ -145,6 +258,7 @@ namespace FightingAllstar.Presentation.Combat
                 }
                 _reactionPoses[target] = entry;
                 entries.Add(entry);
+                ApplyReactionAnimatorSpeed(entry);
                 TriggerReaction(target, kind);
                 StartCoroutine(RunTargetReaction(entry));
             }
@@ -208,12 +322,26 @@ namespace FightingAllstar.Presentation.Combat
             foreach (var target in ResolveViews(targetIds))
             {
                 if (!TryView(sourceId, out var source) || target == source) continue;
-                var bounds = FighterBounds(target);
-                var entry = new ReactionPose { Position = target.position,
-                    Away = GroundDirection(target.position - source.position, -target.forward),
-                    CenterOffset = bounds.center - target.position,
-                    FootOffset = new Vector3(bounds.center.x, bounds.min.y, bounds.center.z) - target.position,
-                    BodySize = bounds.size, GroundCenterHeight = Mathf.Max(.08f, Mathf.Min(bounds.extents.x, bounds.extents.z)) };
+                ReactionPose entry;
+                Bounds bounds;
+                if (_reactionPoses.TryGetValue(target, out var active))
+                {
+                    var homeCenter = active.Position + active.CenterOffset;
+                    bounds = new Bounds(homeCenter, active.BodySize);
+                    entry = new ReactionPose { Position = active.Position,
+                        Away = GroundDirection(active.Position - source.position, -(active.Rotation * Vector3.forward)),
+                        CenterOffset = active.CenterOffset, FootOffset = active.FootOffset,
+                        BodySize = active.BodySize, GroundCenterHeight = active.GroundCenterHeight };
+                }
+                else
+                {
+                    bounds = FighterBounds(target);
+                    entry = new ReactionPose { Position = target.position,
+                        Away = GroundDirection(target.position - source.position, -target.forward),
+                        CenterOffset = bounds.center - target.position,
+                        FootOffset = new Vector3(bounds.center.x, bounds.min.y, bounds.center.z) - target.position,
+                        BodySize = bounds.size, GroundCenterHeight = Mathf.Max(.08f, Mathf.Min(bounds.extents.x, bounds.extents.z)) };
+                }
                 // Stance cancellation can always force a knockback, so reserve it too.
                 _execution.TargetBounds.Encapsulate(new Bounds(bounds.center + entry.Away * knockBackDistance, bounds.size));
                 if (kind == HitReaction.KnockUp) EncapsulateKnockUpPath(entry);
@@ -235,10 +363,12 @@ namespace FightingAllstar.Presentation.Combat
 
         private IEnumerator RunTargetReaction(ReactionPose entry)
         {
-            while (entry.Target != null && entry.Target.gameObject.activeInHierarchy && entry.Elapsed < entry.Duration)
+            while (entry.Target != null && entry.Target.gameObject.activeInHierarchy &&
+                _reactionPoses.TryGetValue(entry.Target, out var current) && current == entry &&
+                entry.Elapsed < entry.Duration)
             {
                 var dt = entry.UseScaledTime ? Time.deltaTime : Time.unscaledDeltaTime;
-                entry.Elapsed += dt;
+                entry.Elapsed += dt * ReactionPlaybackSpeed(entry.Kind);
                 // Pause before descent/recovery, preserving the original snapshot across hits.
                 var holdAt = entry.Kind == HitReaction.KnockUp ? .35f :
                     entry.Kind == HitReaction.KnockBack ? .2f / entry.Duration : .32f;
@@ -258,10 +388,13 @@ namespace FightingAllstar.Presentation.Combat
                 }
                 yield return null;
             }
+            if (entry.Target == null || !_reactionPoses.TryGetValue(entry.Target, out var active) || active != entry)
+                yield break;
             if (entry.Target != null)
             {
                 if (entry.IsLethal)
                 {
+                    RestoreReactionAnimatorSpeed(entry);
                     // Lethal KnockUp/KnockBack/KnockDown stays downed: never stand back up or run home.
                     if (!entry.IsKoFinish && entry.Target.gameObject.activeInHierarchy)
                     {
@@ -282,7 +415,8 @@ namespace FightingAllstar.Presentation.Combat
                     if (entry.Kind != HitReaction.Hit) PlayReactionAnimation(entry.Target, "Idle");
                 }
             }
-            _reactionPoses.Remove(entry.Target);
+            if (_reactionPoses.TryGetValue(entry.Target, out var finished) && finished == entry)
+                _reactionPoses.Remove(entry.Target);
         }
 
         private void AnimateLethalReaction(ReactionPose entry, float t)
@@ -488,6 +622,7 @@ namespace FightingAllstar.Presentation.Combat
 
         private static void RestoreReaction(ReactionPose entry)
         {
+            RestoreReactionAnimatorSpeed(entry);
             if (entry.Target == null) return;
             entry.Target.SetPositionAndRotation(entry.Position, entry.Rotation);
             entry.Target.localScale = entry.Scale;

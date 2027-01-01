@@ -671,13 +671,13 @@ namespace FightingAllstar.EditorTools
                     };
                     var basicStats = new StatusRecipeDefinition
                     {
-                        Id = source.DefinitionId + ".ultimate.basic-stats",
+                        Id = "status.buff.stat.basic",
                         NameKey = "Basic Stats Up",
                         Polarity = StatusPolarity.Buff,
                         Behavior = StatusBehavior.Stat,
                         DefaultDuration = 3,
                         DurationClock = StatusDurationClock.TargetTurnEnd,
-                        Stacking = StatusStackingPolicy.RefreshDuration,
+                        Stacking = StatusStackingPolicy.RefreshStronger,
                         Modifiers = new List<StatModifierDefinition>
                         {
                             new StatModifierDefinition { Target = ModifierTarget.StatBundle, Bundle = StatBundleKind.BasicStats,
@@ -774,9 +774,12 @@ namespace FightingAllstar.EditorTools
                 case "heidern95":
                 {
                     var effect = Attack(source, "ultimate", 475, EffectTargetScope.SelectedEnemy);
+                    var basicStatDown = StatRecipe(source, "ultimate-basic-stat-down", "Basic Stats Down", StatusPolarity.Debuff, 2,
+                        BundleModifier(StatBundleKind.BasicStats, ModifierOperation.PercentOfBase, -2500));
+                    basicStatDown.Id = "status.debuff.stat.basic";
+                    basicStatDown.Stacking = StatusStackingPolicy.RefreshStronger;
                     AddStep(effect, ApplyStatus(source, "ultimate-basic-stat-down", "Basic Stats Down", EffectTargetScope.SelectedEnemy,
-                            StatRecipe(source, "ultimate-basic-stat-down", "Basic Stats Down", StatusPolarity.Debuff, 2,
-                            BundleModifier(StatBundleKind.BasicStats, ModifierOperation.PercentOfBase, -2500)), 2), CardEffectTiming.AfterDamage);
+                        basicStatDown, 2), CardEffectTiming.AfterDamage);
                     AddStep(effect, ApplyStandardStatus(source, "ultimate-shock", "status.debuff.shock", EffectTargetScope.SelectedEnemy, 4), CardEffectTiming.AfterDamage);
                     AddStep(effect, new EffectDefinition { Id = source.DefinitionId + ".ultimate-team-heal", Kind = EffectKind.Heal,
                         Target = EffectTargetScope.AllAllies, HealValue = new EffectValueDefinition { Source = EffectValueSource.ActualHealthDamage, CoefficientBp = 3000 } }, CardEffectTiming.AfterDamage);

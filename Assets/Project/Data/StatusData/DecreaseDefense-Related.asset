@@ -12,12 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9666d9fe4691a054dae7deae827391e9, type: 3}
   m_Name: DecreaseDefense-Related
   m_EditorClassIdentifier: Assembly-CSharp::FightingAllstar.Presentation.Combat.StatusVisualData
-  id: status.decrease.defense-related
+  id: status.debuff.stat.defense-related
   displayName: Decrease Defense-Related
   icon: {fileID: 21300000, guid: e13232eb71a0f9744943bee7dbccb033, type: 3}
   actorVisualEffect: 5
   polarity: 1
   keywords:
   - Decrease Defense
+  - status.debuff.stat.defense-related
   - status.decrease.defense-related
   description: 

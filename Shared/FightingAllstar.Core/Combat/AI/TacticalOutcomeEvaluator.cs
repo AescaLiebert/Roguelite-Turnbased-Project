@@ -220,7 +220,7 @@ namespace FightingAllstar.Core.Combat.AI
                     _ => tick.FixedAmount > 0 ? tick.FixedAmount : status.Snapshot?.FixedAmount ?? 0
                 };
                 futureDamage += Math.Max(0, basis) * (Math.Max(0, tick.CoefficientBp) / 10000d) * Math.Max(1, status.StackCount) *
-                    (tick.ConsumeOnTrigger ? Math.Min(1, duration) : duration);
+                    (tick.ConsumeOnTrigger || tick.Timing == StatusTickTiming.OnExpire ? Math.Min(1, duration) : duration);
             }
             foreach (var status in fighter.ElementStatuses.ReactionStatuses)
             {

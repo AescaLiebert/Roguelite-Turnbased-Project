@@ -24,7 +24,7 @@ namespace FightingAllstar.Presentation.Combat
             {
                 // The lead-in travels even after support cards.
                 _cutFromSupport = false;
-                MoveToShot(shot, area ? _arenaCenter : source.position, ultimateRestCameraDuration);
+                MoveToShot(shot, area ? _arenaCenter : source.position, ultimateRestCameraDuration / UltimateAnimationSpeed);
                 yield return WaitForCameraTransition();
             }
             finally { UltimateLeadInActive = false; }
@@ -54,8 +54,9 @@ namespace FightingAllstar.Presentation.Combat
             {
                 // Energy reveal plays inside the fixed Wind Up shot, with no extra
                 // detail/hero camera states or actor tracking.
-                yield return new WaitForSecondsRealtime(.3f);
-                yield return Tween(1.15f, t =>
+                var speed = UltimateAnimationSpeed;
+                yield return new WaitForSecondsRealtime(.3f / speed);
+                yield return Tween(1.15f / speed, t =>
                 {
                     source.position = pose.position + Vector3.up * height * .16f * Mathf.Sin(t * Mathf.PI * .5f);
                     for (var i = 0; i < spiral.positionCount; i++)
@@ -70,7 +71,7 @@ namespace FightingAllstar.Presentation.Combat
                 });
                 Pulse(_execution.SourceId, new Color(.6f, .95f, 1f));
                 PlayCue(SfxCue.UltimateReveal);
-                yield return Tween(.4f, t =>
+                yield return Tween(.4f / speed, t =>
                 {
                     source.rotation = pose.rotation * Quaternion.Euler(-12f * Mathf.Sin(t * Mathf.PI), 0, 0);
                     spiral.widthMultiplier = height * .035f * (1f + t * 4f);

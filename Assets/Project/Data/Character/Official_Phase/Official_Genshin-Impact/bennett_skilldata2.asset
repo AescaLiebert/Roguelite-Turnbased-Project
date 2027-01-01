@@ -25,6 +25,7 @@ MonoBehaviour:
         Id: 
         ExplicitTrueDamage: 0
         GuaranteedCritical: 0
+        CannotCrit: 0
         CannotBlock: 0
         TrueDamageBonusBp: 2000
         BypassDefense: 0
@@ -43,6 +44,7 @@ MonoBehaviour:
       SourceStackDotScaleBp: 0
       ConsumeSourceStacks: 0
       OnKillSelfHealMaxHealthBp: 0
+      OnKillSelfHealDamageDealtBp: 0
       DamageElement: 0
       ElementalApplication:
         Element: 0
@@ -136,6 +138,7 @@ MonoBehaviour:
         BarrierSourceStat: 0
         BarrierDurationPolicy: 0
         BarrierAmountPolicy: 0
+        BaseDamageReductionBp: 0
         BypassDebuffImmunity: 0
         BreakRule: 0
         DisableMask: 0
@@ -160,9 +163,14 @@ MonoBehaviour:
         DamageImmunity: 0
         Taunt: 0
         EvadeAttacks: 0
+        ForceTargetSource: 0
+        BreakDamageBonusBp: 0
+        PurgeNonGreyStatusesOnApply: 0
+        BlocksNonGreyStatusesWhileActive: 0
         StanceChildren: []
         RecoverDamageTakenBp: 0
         CounterEnabled: 0
+        CounterMaxTriggers: 0
         CounterTriggersOnAllyAttacked: 0
         AllyDamageRedirectReductionBp: 0
         OwnerRedirectedDamageBp: 0
@@ -185,6 +193,7 @@ MonoBehaviour:
           Target: 1
           Family: 0
           DotType: 0
+          DamageElement: 0
           Scaling: 0
           CoefficientBp: 10000
           Magnitude: 0
@@ -279,6 +288,7 @@ MonoBehaviour:
           BarrierSourceStat: 0
           BarrierDurationPolicy: 0
           BarrierAmountPolicy: 0
+          BaseDamageReductionBp: 0
           BypassDebuffImmunity: 0
           BreakRule: 0
           DisableMask: 0
@@ -303,9 +313,14 @@ MonoBehaviour:
           DamageImmunity: 0
           Taunt: 0
           EvadeAttacks: 0
+          ForceTargetSource: 0
+          BreakDamageBonusBp: 0
+          PurgeNonGreyStatusesOnApply: 0
+          BlocksNonGreyStatusesWhileActive: 0
           StanceChildren: []
           RecoverDamageTakenBp: 0
           CounterEnabled: 0
+          CounterMaxTriggers: 0
           CounterTriggersOnAllyAttacked: 0
           AllyDamageRedirectReductionBp: 0
           OwnerRedirectedDamageBp: 0
@@ -328,6 +343,7 @@ MonoBehaviour:
             Target: 1
             Family: 0
             DotType: 0
+            DamageElement: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -419,6 +435,7 @@ MonoBehaviour:
           BarrierSourceStat: 0
           BarrierDurationPolicy: 0
           BarrierAmountPolicy: 0
+          BaseDamageReductionBp: 0
           BypassDebuffImmunity: 0
           BreakRule: 0
           DisableMask: 0
@@ -443,9 +460,14 @@ MonoBehaviour:
           DamageImmunity: 0
           Taunt: 0
           EvadeAttacks: 0
+          ForceTargetSource: 0
+          BreakDamageBonusBp: 0
+          PurgeNonGreyStatusesOnApply: 0
+          BlocksNonGreyStatusesWhileActive: 0
           StanceChildren: []
           RecoverDamageTakenBp: 0
           CounterEnabled: 0
+          CounterMaxTriggers: 0
           CounterTriggersOnAllyAttacked: 0
           AllyDamageRedirectReductionBp: 0
           OwnerRedirectedDamageBp: 0
@@ -468,6 +490,7 @@ MonoBehaviour:
             Target: 1
             Family: 0
             DotType: 0
+            DamageElement: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -513,6 +536,18 @@ MonoBehaviour:
       HealCoefficientBp: 0
       PowerGaugeAmount: 0
       DrainGaugePerRankReduced: 0
+      DrainGaugePerCardRemoved: 0
+      RemoveSingle: 0
+      RemoveStatusTag: 
+      ScaleStacksByRemovedCount: 0
+      ScalePotencyByRemovedCount: 0
+      UseTotalActionRemovedCount: 0
+      CastMode: 0
+      CastSkillSlot: 1
+      CastCardRank: 1
+      CastConsumePowerGauge: 0
+      CastDisallowNested: 0
+      CastAsCounter: 0
       Target: 1
       TargetingRules: []
       AttributeAdvantageDamageBonusBp: 0
@@ -527,6 +562,7 @@ MonoBehaviour:
         Id: 
         ExplicitTrueDamage: 0
         GuaranteedCritical: 0
+        CannotCrit: 0
         CannotBlock: 0
         TrueDamageBonusBp: 2000
         BypassDefense: 0
@@ -545,6 +581,7 @@ MonoBehaviour:
       SourceStackDotScaleBp: 0
       ConsumeSourceStacks: 0
       OnKillSelfHealMaxHealthBp: 0
+      OnKillSelfHealDamageDealtBp: 0
       DamageElement: 0
       ElementalApplication:
         Element: 0
@@ -638,6 +675,7 @@ MonoBehaviour:
         BarrierSourceStat: 0
         BarrierDurationPolicy: 0
         BarrierAmountPolicy: 0
+        BaseDamageReductionBp: 0
         BypassDebuffImmunity: 0
         BreakRule: 0
         DisableMask: 0
@@ -662,9 +700,14 @@ MonoBehaviour:
         DamageImmunity: 0
         Taunt: 0
         EvadeAttacks: 0
+        ForceTargetSource: 0
+        BreakDamageBonusBp: 0
+        PurgeNonGreyStatusesOnApply: 0
+        BlocksNonGreyStatusesWhileActive: 0
         StanceChildren: []
         RecoverDamageTakenBp: 0
         CounterEnabled: 0
+        CounterMaxTriggers: 0
         CounterTriggersOnAllyAttacked: 0
         AllyDamageRedirectReductionBp: 0
         OwnerRedirectedDamageBp: 0
@@ -687,6 +730,7 @@ MonoBehaviour:
           Target: 1
           Family: 0
           DotType: 0
+          DamageElement: 0
           Scaling: 0
           CoefficientBp: 10000
           Magnitude: 0
@@ -781,6 +825,7 @@ MonoBehaviour:
           BarrierSourceStat: 0
           BarrierDurationPolicy: 0
           BarrierAmountPolicy: 0
+          BaseDamageReductionBp: 0
           BypassDebuffImmunity: 0
           BreakRule: 0
           DisableMask: 0
@@ -805,9 +850,14 @@ MonoBehaviour:
           DamageImmunity: 0
           Taunt: 0
           EvadeAttacks: 0
+          ForceTargetSource: 0
+          BreakDamageBonusBp: 0
+          PurgeNonGreyStatusesOnApply: 0
+          BlocksNonGreyStatusesWhileActive: 0
           StanceChildren: []
           RecoverDamageTakenBp: 0
           CounterEnabled: 0
+          CounterMaxTriggers: 0
           CounterTriggersOnAllyAttacked: 0
           AllyDamageRedirectReductionBp: 0
           OwnerRedirectedDamageBp: 0
@@ -830,6 +880,7 @@ MonoBehaviour:
             Target: 1
             Family: 0
             DotType: 0
+            DamageElement: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -921,6 +972,7 @@ MonoBehaviour:
           BarrierSourceStat: 0
           BarrierDurationPolicy: 0
           BarrierAmountPolicy: 0
+          BaseDamageReductionBp: 0
           BypassDebuffImmunity: 0
           BreakRule: 0
           DisableMask: 0
@@ -945,9 +997,14 @@ MonoBehaviour:
           DamageImmunity: 0
           Taunt: 0
           EvadeAttacks: 0
+          ForceTargetSource: 0
+          BreakDamageBonusBp: 0
+          PurgeNonGreyStatusesOnApply: 0
+          BlocksNonGreyStatusesWhileActive: 0
           StanceChildren: []
           RecoverDamageTakenBp: 0
           CounterEnabled: 0
+          CounterMaxTriggers: 0
           CounterTriggersOnAllyAttacked: 0
           AllyDamageRedirectReductionBp: 0
           OwnerRedirectedDamageBp: 0
@@ -970,6 +1027,7 @@ MonoBehaviour:
             Target: 1
             Family: 0
             DotType: 0
+            DamageElement: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -1015,6 +1073,18 @@ MonoBehaviour:
       HealCoefficientBp: 0
       PowerGaugeAmount: 0
       DrainGaugePerRankReduced: 0
+      DrainGaugePerCardRemoved: 0
+      RemoveSingle: 0
+      RemoveStatusTag: 
+      ScaleStacksByRemovedCount: 0
+      ScalePotencyByRemovedCount: 0
+      UseTotalActionRemovedCount: 0
+      CastMode: 0
+      CastSkillSlot: 1
+      CastCardRank: 1
+      CastConsumePowerGauge: 0
+      CastDisallowNested: 0
+      CastAsCounter: 0
       Target: 1
       TargetingRules: []
       AttributeAdvantageDamageBonusBp: 0
@@ -1029,6 +1099,7 @@ MonoBehaviour:
         Id: 
         ExplicitTrueDamage: 0
         GuaranteedCritical: 0
+        CannotCrit: 0
         CannotBlock: 0
         TrueDamageBonusBp: 2000
         BypassDefense: 0
@@ -1047,6 +1118,7 @@ MonoBehaviour:
       SourceStackDotScaleBp: 0
       ConsumeSourceStacks: 0
       OnKillSelfHealMaxHealthBp: 0
+      OnKillSelfHealDamageDealtBp: 0
       DamageElement: 0
       ElementalApplication:
         Element: 0
@@ -1140,6 +1212,7 @@ MonoBehaviour:
         BarrierSourceStat: 0
         BarrierDurationPolicy: 0
         BarrierAmountPolicy: 0
+        BaseDamageReductionBp: 0
         BypassDebuffImmunity: 0
         BreakRule: 0
         DisableMask: 0
@@ -1164,9 +1237,14 @@ MonoBehaviour:
         DamageImmunity: 0
         Taunt: 0
         EvadeAttacks: 0
+        ForceTargetSource: 0
+        BreakDamageBonusBp: 0
+        PurgeNonGreyStatusesOnApply: 0
+        BlocksNonGreyStatusesWhileActive: 0
         StanceChildren: []
         RecoverDamageTakenBp: 0
         CounterEnabled: 0
+        CounterMaxTriggers: 0
         CounterTriggersOnAllyAttacked: 0
         AllyDamageRedirectReductionBp: 0
         OwnerRedirectedDamageBp: 0
@@ -1189,6 +1267,7 @@ MonoBehaviour:
           Target: 1
           Family: 0
           DotType: 0
+          DamageElement: 0
           Scaling: 0
           CoefficientBp: 10000
           Magnitude: 0
@@ -1283,6 +1362,7 @@ MonoBehaviour:
           BarrierSourceStat: 0
           BarrierDurationPolicy: 0
           BarrierAmountPolicy: 0
+          BaseDamageReductionBp: 0
           BypassDebuffImmunity: 0
           BreakRule: 0
           DisableMask: 0
@@ -1307,9 +1387,14 @@ MonoBehaviour:
           DamageImmunity: 0
           Taunt: 0
           EvadeAttacks: 0
+          ForceTargetSource: 0
+          BreakDamageBonusBp: 0
+          PurgeNonGreyStatusesOnApply: 0
+          BlocksNonGreyStatusesWhileActive: 0
           StanceChildren: []
           RecoverDamageTakenBp: 0
           CounterEnabled: 0
+          CounterMaxTriggers: 0
           CounterTriggersOnAllyAttacked: 0
           AllyDamageRedirectReductionBp: 0
           OwnerRedirectedDamageBp: 0
@@ -1332,6 +1417,7 @@ MonoBehaviour:
             Target: 1
             Family: 0
             DotType: 0
+            DamageElement: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -1423,6 +1509,7 @@ MonoBehaviour:
           BarrierSourceStat: 0
           BarrierDurationPolicy: 0
           BarrierAmountPolicy: 0
+          BaseDamageReductionBp: 0
           BypassDebuffImmunity: 0
           BreakRule: 0
           DisableMask: 0
@@ -1447,9 +1534,14 @@ MonoBehaviour:
           DamageImmunity: 0
           Taunt: 0
           EvadeAttacks: 0
+          ForceTargetSource: 0
+          BreakDamageBonusBp: 0
+          PurgeNonGreyStatusesOnApply: 0
+          BlocksNonGreyStatusesWhileActive: 0
           StanceChildren: []
           RecoverDamageTakenBp: 0
           CounterEnabled: 0
+          CounterMaxTriggers: 0
           CounterTriggersOnAllyAttacked: 0
           AllyDamageRedirectReductionBp: 0
           OwnerRedirectedDamageBp: 0
@@ -1472,6 +1564,7 @@ MonoBehaviour:
             Target: 1
             Family: 0
             DotType: 0
+            DamageElement: 0
             Scaling: 0
             CoefficientBp: 10000
             Magnitude: 0
@@ -1517,13 +1610,25 @@ MonoBehaviour:
       HealCoefficientBp: 0
       PowerGaugeAmount: 0
       DrainGaugePerRankReduced: 0
+      DrainGaugePerCardRemoved: 0
+      RemoveSingle: 0
+      RemoveStatusTag: 
+      ScaleStacksByRemovedCount: 0
+      ScalePotencyByRemovedCount: 0
+      UseTotalActionRemovedCount: 0
+      CastMode: 0
+      CastSkillSlot: 1
+      CastCardRank: 1
+      CastConsumePowerGauge: 0
+      CastDisallowNested: 0
+      CastAsCounter: 0
       Target: 1
       TargetingRules: []
       AttributeAdvantageDamageBonusBp: 0
       Batches: []
       Sequence: []
   studioSchema: 1
-  studioDefinitionJson: "{\"Id\":\"fighter.official.bennett.skill.2\",\"Slot\":2,\"Category\":0,\"HasAuthoredCategory\":true,\"TargetScope\":1,\"DamageAnimation\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"SourceTarget\":\"SelectedEnemy\",\"SourceType\":\"Attack\",\"SourceEffectTags\":null,\"Ranks\":[{\"Rank\":1,\"HasCardKind\":true,\"Category\":0,\"TargetScope\":1,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":3,\"BatchId\":null,\"Effect\":{\"DamageProfile\":{\"Id\":\"profile.self-current-hp-recoil\",\"ExplicitTrueDamage\":false,\"GuaranteedCritical\":false,\"CannotBlock\":false,\"TrueDamageBonusBp\":2000,\"BypassDefense\":true,\"BypassResistance\":true,\"BypassGenericReduction\":true,\"BypassFinalReduction\":true,\"BypassShield\":false,\"BypassConstruct\":false,\"BypassDamageCap\":false,\"BypassFatalSave\":false},\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.official.bennett.skill.2.self-recoil\",\"Kind\":0,\"Family\":1,\"DotType\":0,\"Scaling\":5,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":2000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"Target\":0,\"DamageRecipe\":{\"ActingEntityKey\":null,\"DamageElement\":0,\"AfterActionFollowUp\":false,\"Profile\":null,\"Family\":2,\"DotType\":0,\"Scaling\":5,\"StatSource\":0,\"ScalingStat\":0,\"FixedAmount\":0,\"CoefficientBp\":1000,\"KeywordFactorBp\":10000,\"AttackEffectId\":null,\"CannotCrit\":true,\"CannotBlock\":true,\"ProcChanceBp\":10000,\"ScaleFromTargetMaxHealth\":false},\"DamageHitCount\":1,\"Summon\":null,\"Field\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":1,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.official.bennett.skill.2.rank.1\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":32000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"Target\":1,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null,\"Field\":null},\"DescriptionKey\":null,\"Description\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 Pyro 700% \u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E01\u0E31\u0E1A\u0E15\u0E19\u0E40\u0E2D\u0E07 20% \u0E02\u0E2D\u0E07 Current HP\",\"SourceDescription\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 Pyro 700% \u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E01\u0E31\u0E1A\u0E15\u0E19\u0E40\u0E2D\u0E07 20% \u0E02\u0E2D\u0E07 Current HP\",\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict <color=#FF9D00>Pyro</color> damage equal to <color=#fbbf24><b>320%</b></color> of the hero's <color=#60a5fa><b>Attack</b></color> on one enemy,<color=#808080> inflict additional damage equal to <color=#fbbf24><b>10%</b></color> of current HP on self</color>\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Rank\":2,\"HasCardKind\":true,\"Category\":0,\"TargetScope\":1,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":3,\"BatchId\":null,\"Effect\":{\"DamageProfile\":{\"Id\":\"profile.self-current-hp-recoil\",\"ExplicitTrueDamage\":false,\"GuaranteedCritical\":false,\"CannotBlock\":false,\"TrueDamageBonusBp\":2000,\"BypassDefense\":true,\"BypassResistance\":true,\"BypassGenericReduction\":true,\"BypassFinalReduction\":true,\"BypassShield\":false,\"BypassConstruct\":false,\"BypassDamageCap\":false,\"BypassFatalSave\":false},\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.official.bennett.skill.2.self-recoil\",\"Kind\":0,\"Family\":1,\"DotType\":0,\"Scaling\":5,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":2000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"Target\":0,\"DamageRecipe\":{\"ActingEntityKey\":null,\"DamageElement\":0,\"AfterActionFollowUp\":false,\"Profile\":null,\"Family\":2,\"DotType\":0,\"Scaling\":5,\"StatSource\":0,\"ScalingStat\":0,\"FixedAmount\":0,\"CoefficientBp\":800,\"KeywordFactorBp\":10000,\"AttackEffectId\":null,\"CannotCrit\":true,\"CannotBlock\":true,\"ProcChanceBp\":10000,\"ScaleFromTargetMaxHealth\":false},\"DamageHitCount\":1,\"Summon\":null,\"Field\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":1,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.official.bennett.skill.2.rank.2\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":50000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"Target\":1,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null,\"Field\":null},\"DescriptionKey\":null,\"Description\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 Pyro 700% \u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E01\u0E31\u0E1A\u0E15\u0E19\u0E40\u0E2D\u0E07 20% \u0E02\u0E2D\u0E07 Current HP\",\"SourceDescription\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 Pyro 700% \u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E01\u0E31\u0E1A\u0E15\u0E19\u0E40\u0E2D\u0E07 20% \u0E02\u0E2D\u0E07 Current HP\",\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict <color=#FF9D00>Pyro</color> damage equal to <color=#fbbf24><b>500%</b></color> of the hero's <color=#60a5fa><b>Attack</b></color> on one enemy, <color=#808080> inflict additional damage equal to <color=#fbbf24><b>8%</b></color> of current HP on self</color>\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Rank\":3,\"HasCardKind\":true,\"Category\":0,\"TargetScope\":1,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":3,\"BatchId\":null,\"Effect\":{\"DamageProfile\":{\"Id\":\"profile.self-current-hp-recoil\",\"ExplicitTrueDamage\":false,\"GuaranteedCritical\":false,\"CannotBlock\":false,\"TrueDamageBonusBp\":2000,\"BypassDefense\":true,\"BypassResistance\":true,\"BypassGenericReduction\":true,\"BypassFinalReduction\":true,\"BypassShield\":false,\"BypassConstruct\":false,\"BypassDamageCap\":false,\"BypassFatalSave\":false},\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.official.bennett.skill.2.self-recoil\",\"Kind\":0,\"Family\":1,\"DotType\":0,\"Scaling\":5,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":2000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"Target\":0,\"DamageRecipe\":{\"ActingEntityKey\":null,\"DamageElement\":0,\"AfterActionFollowUp\":false,\"Profile\":null,\"Family\":2,\"DotType\":0,\"Scaling\":5,\"StatSource\":0,\"ScalingStat\":0,\"FixedAmount\":0,\"CoefficientBp\":500,\"KeywordFactorBp\":10000,\"AttackEffectId\":null,\"CannotCrit\":true,\"CannotBlock\":true,\"ProcChanceBp\":10000,\"ScaleFromTargetMaxHealth\":false},\"DamageHitCount\":1,\"Summon\":null,\"Field\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"DamageElement\":1,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.official.bennett.skill.2.rank.3\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":70000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"Target\":1,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null,\"Field\":null},\"DescriptionKey\":null,\"Description\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 Pyro 700% \u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E01\u0E31\u0E1A\u0E15\u0E19\u0E40\u0E2D\u0E07 20% \u0E02\u0E2D\u0E07 Current HP\",\"SourceDescription\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 Pyro 700% \u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E01\u0E31\u0E1A\u0E15\u0E19\u0E40\u0E2D\u0E07 20% \u0E02\u0E2D\u0E07 Current HP\",\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict <color=#FF9D00>Pyro</color> damage equal to <color=#fbbf24><b>700%</b></color> of the hero's <color=#60a5fa><b>Attack</b></color> on one enemy, <color=#808080> inflict additional damage equal to <color=#fbbf24><b>5%</b></color> of current HP on self</color>\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}}],\"Variants\":[],\"ValueOverrides\":[]}"
+  studioDefinitionJson: "{\"Id\":\"fighter.official.bennett.skill.2\",\"Slot\":2,\"Category\":0,\"HasAuthoredCategory\":true,\"TargetScope\":1,\"DamageAnimation\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"SourceTarget\":\"SelectedEnemy\",\"SourceType\":\"Attack\",\"SourceEffectTags\":null,\"Ranks\":[{\"Rank\":1,\"HasCardKind\":true,\"Category\":0,\"TargetScope\":1,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":3,\"BatchId\":null,\"Effect\":{\"DamageProfile\":{\"Id\":\"profile.self-current-hp-recoil\",\"ExplicitTrueDamage\":false,\"GuaranteedCritical\":false,\"CannotCrit\":false,\"CannotBlock\":false,\"TrueDamageBonusBp\":2000,\"BypassDefense\":true,\"BypassResistance\":true,\"BypassGenericReduction\":true,\"BypassFinalReduction\":true,\"BypassShield\":false,\"BypassConstruct\":false,\"BypassDamageCap\":false,\"BypassFatalSave\":false},\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.official.bennett.skill.2.self-recoil\",\"Kind\":0,\"Family\":1,\"DotType\":0,\"Scaling\":5,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":2000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":0,\"DamageRecipe\":{\"ActingEntityKey\":null,\"DamageElement\":0,\"AfterActionFollowUp\":false,\"Profile\":null,\"Family\":2,\"DotType\":0,\"Scaling\":5,\"StatSource\":0,\"ScalingStat\":0,\"FixedAmount\":0,\"CoefficientBp\":1000,\"KeywordFactorBp\":10000,\"AttackEffectId\":null,\"CannotCrit\":true,\"CannotBlock\":true,\"ProcChanceBp\":10000,\"ScaleFromTargetMaxHealth\":false},\"DamageHitCount\":1,\"Summon\":null,\"Field\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":1,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.official.bennett.skill.2.rank.1\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":32000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":1,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null,\"Field\":null},\"DescriptionKey\":null,\"Description\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 Pyro 700% \u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E01\u0E31\u0E1A\u0E15\u0E19\u0E40\u0E2D\u0E07 20% \u0E02\u0E2D\u0E07 Current HP\",\"SourceDescription\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 Pyro 700% \u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E01\u0E31\u0E1A\u0E15\u0E19\u0E40\u0E2D\u0E07 20% \u0E02\u0E2D\u0E07 Current HP\",\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict <color=#FF9D00>Pyro</color> damage equal to <color=#fbbf24><b>320%</b></color> of the hero's <color=#60a5fa><b>Attack</b></color> on one enemy,<color=#808080> inflict additional damage equal to <color=#fbbf24><b>10%</b></color> of current HP on self</color>\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Rank\":2,\"HasCardKind\":true,\"Category\":0,\"TargetScope\":1,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":3,\"BatchId\":null,\"Effect\":{\"DamageProfile\":{\"Id\":\"profile.self-current-hp-recoil\",\"ExplicitTrueDamage\":false,\"GuaranteedCritical\":false,\"CannotCrit\":false,\"CannotBlock\":false,\"TrueDamageBonusBp\":2000,\"BypassDefense\":true,\"BypassResistance\":true,\"BypassGenericReduction\":true,\"BypassFinalReduction\":true,\"BypassShield\":false,\"BypassConstruct\":false,\"BypassDamageCap\":false,\"BypassFatalSave\":false},\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.official.bennett.skill.2.self-recoil\",\"Kind\":0,\"Family\":1,\"DotType\":0,\"Scaling\":5,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":2000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":0,\"DamageRecipe\":{\"ActingEntityKey\":null,\"DamageElement\":0,\"AfterActionFollowUp\":false,\"Profile\":null,\"Family\":2,\"DotType\":0,\"Scaling\":5,\"StatSource\":0,\"ScalingStat\":0,\"FixedAmount\":0,\"CoefficientBp\":800,\"KeywordFactorBp\":10000,\"AttackEffectId\":null,\"CannotCrit\":true,\"CannotBlock\":true,\"ProcChanceBp\":10000,\"ScaleFromTargetMaxHealth\":false},\"DamageHitCount\":1,\"Summon\":null,\"Field\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":1,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.official.bennett.skill.2.rank.2\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":50000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":1,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null,\"Field\":null},\"DescriptionKey\":null,\"Description\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 Pyro 700% \u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E01\u0E31\u0E1A\u0E15\u0E19\u0E40\u0E2D\u0E07 20% \u0E02\u0E2D\u0E07 Current HP\",\"SourceDescription\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 Pyro 700% \u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E01\u0E31\u0E1A\u0E15\u0E19\u0E40\u0E2D\u0E07 20% \u0E02\u0E2D\u0E07 Current HP\",\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict <color=#FF9D00>Pyro</color> damage equal to <color=#fbbf24><b>500%</b></color> of the hero's <color=#60a5fa><b>Attack</b></color> on one enemy, <color=#808080> inflict additional damage equal to <color=#fbbf24><b>8%</b></color> of current HP on self</color>\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Rank\":3,\"HasCardKind\":true,\"Category\":0,\"TargetScope\":1,\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":3,\"BatchId\":null,\"Effect\":{\"DamageProfile\":{\"Id\":\"profile.self-current-hp-recoil\",\"ExplicitTrueDamage\":false,\"GuaranteedCritical\":false,\"CannotCrit\":false,\"CannotBlock\":false,\"TrueDamageBonusBp\":2000,\"BypassDefense\":true,\"BypassResistance\":true,\"BypassGenericReduction\":true,\"BypassFinalReduction\":true,\"BypassShield\":false,\"BypassConstruct\":false,\"BypassDamageCap\":false,\"BypassFatalSave\":false},\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.official.bennett.skill.2.self-recoil\",\"Kind\":0,\"Family\":1,\"DotType\":0,\"Scaling\":5,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":2000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":0,\"DamageRecipe\":{\"ActingEntityKey\":null,\"DamageElement\":0,\"AfterActionFollowUp\":false,\"Profile\":null,\"Family\":2,\"DotType\":0,\"Scaling\":5,\"StatSource\":0,\"ScalingStat\":0,\"FixedAmount\":0,\"CoefficientBp\":500,\"KeywordFactorBp\":10000,\"AttackEffectId\":null,\"CannotCrit\":true,\"CannotBlock\":true,\"ProcChanceBp\":10000,\"ScaleFromTargetMaxHealth\":false},\"DamageHitCount\":1,\"Summon\":null,\"Field\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":1,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.official.bennett.skill.2.rank.3\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":70000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":1,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null,\"Field\":null},\"DescriptionKey\":null,\"Description\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 Pyro 700% \u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E01\u0E31\u0E1A\u0E15\u0E19\u0E40\u0E2D\u0E07 20% \u0E02\u0E2D\u0E07 Current HP\",\"SourceDescription\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08 Pyro 700% \u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E01\u0E31\u0E1A\u0E15\u0E19\u0E40\u0E2D\u0E07 20% \u0E02\u0E2D\u0E07 Current HP\",\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict <color=#FF9D00>Pyro</color> damage equal to <color=#fbbf24><b>700%</b></color> of the hero's <color=#60a5fa><b>Attack</b></color> on one enemy, <color=#808080> inflict additional damage equal to <color=#fbbf24><b>5%</b></color> of current HP on self</color>\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}}],\"Variants\":[],\"ValueOverrides\":[]}"
   references:
     version: 2
     RefIds:

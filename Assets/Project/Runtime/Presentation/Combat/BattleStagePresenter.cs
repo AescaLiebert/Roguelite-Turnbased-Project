@@ -108,9 +108,9 @@ namespace FightingAllstar.Presentation.Combat
             if (_attacker != sourceId) yield return RecoverAttacker();
             if (!TryView(sourceId, out var source) || !TryView(targetId, out var target)) yield break;
             _attacker = sourceId;
-            var direction = GroundDirection(target.position - source.position, Facing(source));
+            var direction = GroundDirection(TargetHomePosition(target) - source.position, Facing(source));
             var separation = Mathf.Max(1.15f, FighterRadius(source) + FighterRadius(target) + .45f);
-            var travel = Mathf.Max(0f, Vector3.Distance(source.position, target.position) - separation);
+            var travel = Mathf.Max(0f, Vector3.Distance(source.position, TargetHomePosition(target)) - separation);
             var end = source.position + direction * travel;
             end.y = source.position.y;
             yield return EnterAction(sourceId, new[] { targetId }, attackDebuff ? CardCategory.AttackDebuff : CardCategory.Attack, false, "Attack", true);
@@ -216,7 +216,7 @@ namespace FightingAllstar.Presentation.Combat
         public IEnumerator RecoverAttacker()
         {
             if (ProfilePlayback?.LiveActive == true) yield return ProfilePlayback.FinishAction();
-            yield return WaitForTargetReactions();
+            ReleaseHeldTargetReactions();
             var deadline = Time.realtimeSinceStartup + 8f;
             while (!_actionMotionDone && Time.realtimeSinceStartup < deadline) yield return null;
             if (!_actionMotionDone)
@@ -235,7 +235,7 @@ namespace FightingAllstar.Presentation.Combat
             var cameraEnd = _execution.WindUpShot;
             var start = new Pose(view.position, view.rotation);
             var startScale = view.localScale;
-            yield return Tween(.32f, t =>
+            yield return Tween(.32f / ExecutionSpeedScale, t =>
             {
                 view.SetPositionAndRotation(Vector3.Lerp(start.position, pose.position, t),
                     Quaternion.Slerp(start.rotation, pose.rotation, t));

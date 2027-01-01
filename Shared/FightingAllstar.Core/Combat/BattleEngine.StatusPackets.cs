@@ -94,6 +94,8 @@ namespace FightingAllstar.Core.Combat
             evt.ShieldLost = damage.ShieldLost;
             evt.HealthLost = target.CannotDie ? 0 : damage.HealthLost;
             evt.FormulaDamage = damage.FormulaDamage;
+            evt.WasEndured = damage.WasEndured;
+            evt.WasDamageImmune |= damage.WasDamageImmune;
             CharacterPassiveRuntime.RecordStatusRemovals(state, source, target, statusesBefore, StatusRemovalReason.Broken, rootActionId);
             CombatPolicySystem.NotifyDamageCommitted(state, source, target, damage, receipt, rootActionId, breaksOnDamageTaken: false);
             CharacterPassiveRuntime.NotifyDamageResolved(state, source, target, damage.CalculatedDamage, rootActionId,

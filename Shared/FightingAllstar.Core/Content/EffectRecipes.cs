@@ -48,7 +48,7 @@ namespace FightingAllstar.Core.Content
 
     public enum StatusIdentityScope { Recipe, RecipeAndSource }
     public enum StatusDurationClock { TargetTurnStart, TargetTurnEnd, SourceTurnEnd, ActionEnd, Permanent }
-    public enum StatusTickTiming { None, TargetTurnStart, TargetTurnEnd, WhenTargetTakesDamage }
+    public enum StatusTickTiming { None, TargetTurnStart, TargetTurnEnd, WhenTargetTakesDamage, OnExpire }
     public enum StatusSnapshotScaling { Fixed, TriggeringHealthDamage, SourceAttack, TargetMaxHealth }
     public enum StatusHealScaling { Fixed, SourceAttack, TargetMaxHealth, TurnStartRecovery, TargetMissingHealth, SourceMaxHealth }
     public enum StatusBreakRule { None, OnDamageTaken, OnCardUsed, OnSourceDefeated }
@@ -583,6 +583,7 @@ namespace FightingAllstar.Core.Content
         public int CastCardRank = 1;
         public bool CastConsumePowerGauge;
         public bool CastDisallowNested;
+        public bool CastAsCounter;
         public string ResultBinding;
         public EffectValueDefinition Value;
 

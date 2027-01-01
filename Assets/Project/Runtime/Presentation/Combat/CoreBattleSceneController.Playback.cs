@@ -474,7 +474,7 @@ namespace FightingAllstar.Presentation.Combat
         private IEnumerator FinishActionVisual()
         {
             _damageTotalActionOpen = false;
-            if (_stage != null) yield return _stage.WaitForTargetReactions();
+            _stage?.ReleaseHeldTargetReactions();
             yield return RecoverExecutionActorVisuals();
             yield return WaitForFeedback();
             SetUltimateHud(false);
@@ -547,7 +547,7 @@ namespace FightingAllstar.Presentation.Combat
         {
             var (impacts, hitCount, visible) = ApplyFeedbackBatch(batch);
             if (restoreUltimateHud) SetUltimateHud(false);
-            if (impacts.Count > 0) yield return _stage.ReactMultiple(impacts, HitImpactScale(hitCount), lethalTargetIds);
+            if (impacts.Count > 0) yield return _stage.ReactMultiple(impacts, HitImpactScale(hitCount), lethalTargetIds, waitForCompletion: !_hitWindow);
             else if (visible) _stage.PlayCue(SfxCue.GenericFeedback);
             if (visible && !_hitWindow && eventDelay > 0) yield return new WaitForSecondsRealtime(eventDelay);
         }
@@ -917,7 +917,7 @@ namespace FightingAllstar.Presentation.Combat
                     {
                         if (_ultimateHudHidden) SetUltimateHud(false);
                         yield return _stage.WaitForLastHit();
-                        yield return _stage.WaitForTargetReactions();
+                        _stage.ReleaseHeldTargetReactions();
                         yield return _stage.WaitForDefeatAnimations();
                     }
                     else if (item.Timing == CardEffectTiming.AfterAction)
@@ -925,7 +925,7 @@ namespace FightingAllstar.Presentation.Combat
                         if (_stage.IsCounterActive)
                         {
                             _damageTotalActionOpen = false;
-                            yield return _stage.WaitForTargetReactions();
+                            _stage.ReleaseHeldTargetReactions();
                             yield return _stage.RecoverCounter();
                             yield return WaitForFeedback();
                         }
@@ -1002,7 +1002,7 @@ namespace FightingAllstar.Presentation.Combat
                     {
                         FloatText(item.TargetId, item.Message, "status");
                     }
-                    if (item.WasStanceCancelled) yield return _stage.React(item);
+                    if (item.WasStanceCancelled) yield return _stage.ReactMultiple(new[] { item }, waitForCompletion: !_hitWindow && _pendingActionMotion == null);
                     yield break;
                 case BattleEventKind.AttackEvaded:
                     FloatText(item.TargetId, item.Message == "Invincible" ? "Invincible" : "Evade", "evade");
@@ -1116,12 +1116,12 @@ namespace FightingAllstar.Presentation.Combat
                     var counterCategory = CardRules.GetEffectCategory(item.Card);
                     var counterTargets = item.TargetIds != null && item.TargetIds.Count > 0
                         ? item.TargetIds : new List<string> { item.TargetId };
-                    if (item.Card != null && (item.Message == "CHASE" || item.Message == "GENERATED CAST"))
+                    if (item.Card != null && (item.Message == "FOLLOW-UP" || item.Message == "CHASE" || item.Message == "GENERATED CAST"))
                     {
                         _generatedCastNormalExecutionDepth++;
                         _pendingActionMotion = item;
-                        if (item.Message == "CHASE")
-                            FloatText(item.SourceId, "CHASE", "passive");
+                        if (item.Message == "FOLLOW-UP" || item.Message == "CHASE")
+                            FloatText(item.SourceId, "FOLLOW-UP", "passive");
                         DisplayCardExecution(item.Card, counterUser);
                         SetPhase(BattlePresentationPhase.CardExecution);
                         UpdateDisplayedHud(item.SourceId);
@@ -1159,7 +1159,7 @@ namespace FightingAllstar.Presentation.Combat
                     }
                     _damageTotalActionOpen = false;
                     _pendingCounterMotion = null;
-                    yield return _stage.WaitForTargetReactions();
+                    _stage.ReleaseHeldTargetReactions();
                     yield return _stage.RecoverCounter();
                     yield return _stage.WaitForDefeatAnimations();
                     yield return WaitForFeedback();
@@ -1221,7 +1221,7 @@ namespace FightingAllstar.Presentation.Combat
                     }
                     if (!item.WasEndured || _resolvingTeamStatuses) UpdateDamageTotal(item.SourceId, item.Amount);
                     PresentShieldDamage(item, item.HitCount, textLifetimeScale);
-                    yield return _stage.React(item, HitImpactScale(item.HitCount));
+                    yield return _stage.ReactMultiple(new[] { item }, HitImpactScale(item.HitCount), waitForCompletion: !_hitWindow);
                     if (eventDelay > 0) yield return new WaitForSecondsRealtime(eventDelay);
                     if (_isExecutionOverlayVisible)
                     {
@@ -1292,13 +1292,27 @@ namespace FightingAllstar.Presentation.Combat
             RenderEnemyHand();
         }
 
+        private bool IsSameTeam(string fighterIdA, string fighterIdB)
+        {
+            if (string.IsNullOrEmpty(fighterIdA) || string.IsNullOrEmpty(fighterIdB)) return false;
+            if (fighterIdA == fighterIdB) return true;
+            var a = _displayState?.Player?.FindFighter(fighterIdA) ?? _displayState?.Opponent?.FindFighter(fighterIdA);
+            var b = _displayState?.Player?.FindFighter(fighterIdB) ?? _displayState?.Opponent?.FindFighter(fighterIdB);
+            return a != null && b != null && a.Side == b.Side;
+        }
+
         private void UpdateDamageTotal(string ownerId, long appliedDamage)
         {
             if (appliedDamage <= 0) return;
             if (!_resolvingTeamStatuses)
             {
                 if (string.IsNullOrEmpty(ownerId)) return;
-                if (_damageTotalOwnerId != ownerId)
+                if (string.IsNullOrEmpty(_damageTotalOwnerId))
+                {
+                    _damageTotalOwnerId = ownerId;
+                    _damageTotalAmount = 0;
+                }
+                else if (_damageTotalOwnerId != ownerId && !(_damageTotalActionOpen && IsSameTeam(_damageTotalOwnerId, ownerId)))
                 {
                     _damageTotalOwnerId = ownerId;
                     _damageTotalAmount = 0;
@@ -1353,6 +1367,7 @@ namespace FightingAllstar.Presentation.Combat
             {
                 BattlePlaybackState.Apply(_displayState, item);
                 UpdateDisplayedHud(item.TargetId, item);
+                if (item.WasDamageImmune) continue;
                 if (item.WasEndured)
                 {
                     FloatDamageText(item, "Patience", "status");
@@ -1362,13 +1377,13 @@ namespace FightingAllstar.Presentation.Combat
                     var caption = (item.WasBlocked ? "BLOCK\n" : "") + item.Amount.ToString("N0");
                     FloatDamageText(item, caption, item.WasCritical ? "critical" : item.WasBlocked ? "blocked" : "damage");
                 }
-                if (!item.WasDamageImmune && (!item.WasEndured || _resolvingTeamStatuses))
+                if (!item.WasEndured || _resolvingTeamStatuses)
                     UpdateDamageTotal(item.SourceId, item.Amount);
                 PresentShieldDamage(item);
                 impacts.Add(item);
             }
 
-            yield return _stage.ReactMultiple(impacts);
+            if (impacts.Count > 0) yield return _stage.ReactMultiple(impacts);
             if (eventDelay > 0) yield return new WaitForSecondsRealtime(eventDelay);
             if (_isExecutionOverlayVisible)
             {
@@ -1410,7 +1425,7 @@ namespace FightingAllstar.Presentation.Combat
             if (!_fighterBillboards.TryGetValue(id, out var hud) || hud == null) return;
             var currentMaxHealth = StatusSystem.GetEffectiveStats(fighter).MaxHealth;
             hud.SetCoreHealth(fighter.Health, currentMaxHealth);
-            hud.SetShield(fighter.Shield, currentMaxHealth);
+            hud.SetShield(BattleCharacterInspector.EffectiveShield(fighter), currentMaxHealth);
             var shownStatuses = CoreFighterHud.DisplayStatuses(fighter);
             foreach (var status in shownStatuses)
             {

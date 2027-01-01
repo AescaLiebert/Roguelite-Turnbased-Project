@@ -208,7 +208,7 @@ namespace FightingAllstar.Presentation.Combat
         {
             var start = source.position;
             var rotation = source.rotation;
-            yield return Tween(.38f, t =>
+            yield return Tween(.38f / ExecutionSpeedScale, t =>
             {
                 source.position = Vector3.Lerp(start, end, t) + Vector3.up * Mathf.Sin(t * Mathf.PI) * .18f;
                 source.rotation = Quaternion.Slerp(rotation, Quaternion.LookRotation(direction), t);

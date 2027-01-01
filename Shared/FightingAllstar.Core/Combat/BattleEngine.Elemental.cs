@@ -131,8 +131,11 @@ namespace FightingAllstar.Core.Combat
                 SourceAttack = attacker.Attack, HitIndex = hitIndex, HitCount = packet.HitCount };
             if (target.Side != source.Side && state.Team(source.Side).ElementalReactionsEnabled)
                 contact.Decision = ElementalReactionRules.Evaluate(state.ElementalRules, target, element);
-            packet.Policy.AmplificationBp = contact.Decision?.Reaction.AmplificationBp ?? 10000;
-            if (contact.Decision != null)
+            var amplifyNullified = contact.Decision != null &&
+                ElementalRuleSet.IsAmplifying(contact.Decision.Reaction.Id) &&
+                CombatPolicySystem.IsAdditionalDamageImmune(target);
+            packet.Policy.AmplificationBp = amplifyNullified ? 10000 : contact.Decision?.Reaction.AmplificationBp ?? 10000;
+            if (contact.Decision != null && !amplifyNullified)
                 ElementalReactionRules.ApplyAmplificationDotScaling(packet.Policy,
                     AmplificationDotDealtBp(state, source, target, contact.Decision), contact.Decision.Reaction.Id, source);
             return contact;
@@ -255,8 +258,12 @@ namespace FightingAllstar.Core.Combat
             ElementalContactCommit contact, IEnumerable<string> reactionTargetIds = null)
         {
             var decision = contact.Decision;
+            var nullifiedByAdditionalImmunity = ElementalRuleSet.IsAdditionalDamageReaction(decision.Reaction.Id) &&
+                CombatPolicySystem.IsAdditionalDamageImmune(contact.Target);
+            var amplificationBp = nullifiedByAdditionalImmunity && ElementalRuleSet.IsAmplifying(decision.Reaction.Id)
+                ? 10000 : decision.Reaction.AmplificationBp;
             AddEvent(state, BattleEventKind.ElementalReactionTriggered, source.Id, contact.Target.Id, card.Id,
-                decision.Reaction.AmplificationBp, decision.Reaction.Id.ToString());
+                amplificationBp, decision.Reaction.Id.ToString());
             var reaction = state.Events[state.Events.Count - 1];
             SetElementalFacts(reaction, contact, card.Id);
             contact.ReactionEventId = reaction.Id;
@@ -264,6 +271,13 @@ namespace FightingAllstar.Core.Combat
             reaction.DamageElement = decision.Reaction.Id == ElementalReactionId.Shatter ? ElementId.Cryo : decision.Reaction.ExistingElement;
             reaction.TriggerElement = decision.IncomingElement;
             reaction.ConsumedStatusInstanceIds.AddRange(decision.ConsumedInstanceIds);
+            if (nullifiedByAdditionalImmunity)
+            {
+                reaction.ReactionOutputBlocked = true;
+                AddEvent(state, BattleEventKind.StatusImmuned, source.Id, contact.Target.Id, card?.Id, 0,
+                    "Additional damage immunity blocked elemental reaction: " + decision.Reaction.Id);
+                return;
+            }
             // Queue passive-owned follow-ups until the triggering reaction outputs have committed.
             // Follow-up reactions cannot enqueue another generation of follow-ups.
             if (!state.ResolvingEntityReaction)
@@ -331,7 +345,7 @@ namespace FightingAllstar.Core.Combat
                     recipient.Shield = damage.RemainingShield;
                     var damageStatusesBefore = recipient.Statuses.Instances.ConvertAll(s => s.Clone());
                     ConsumeBarrierShield(recipient, damage.ShieldLost);
-                    var freezeBroken = StatusSystem.BreakFreezeOnAttack(recipient);
+                    var freezeBroken = damage.CalculatedDamage > 0 && StatusSystem.BreakFreezeOnAttack(recipient);
                     AddEvent(state, BattleEventKind.DamageApplied, source.Id, recipient.Id, card.Id, damage.CalculatedDamage, "Overload");
                     var evt = state.Events[state.Events.Count - 1];
                     SetElementalFacts(evt, contact, card.Id);
@@ -343,6 +357,8 @@ namespace FightingAllstar.Core.Combat
                     evt.ShieldLost = damage.ShieldLost;
                     evt.FormulaDamage = damage.FormulaDamage;
                     evt.ConstructAbsorbed = damage.ConstructAbsorbed;
+                    evt.WasEndured = damage.WasEndured;
+                    evt.WasDamageImmune |= damage.WasDamageImmune;
                     evt.StatusesAfter = recipient.Statuses.Instances.ConvertAll(s => s.Clone());
                     CharacterPassiveRuntime.RecordStatusRemovals(state, source, recipient, damageStatusesBefore,
                         StatusRemovalReason.Broken, card.Id);
@@ -361,6 +377,7 @@ namespace FightingAllstar.Core.Combat
             if (!contact.Target.ElementStatuses.Instances.Exists(s => decision.SourceInstanceIds.Contains(s.InstanceId)) ||
                 context.ReactionReceipts.Contains(contact.Target.Id + ":" + ElementalReactionId.Swirl)) return;
             CommitReactionFacts(state, source, card, contact, context);
+            if (CombatPolicySystem.IsAdditionalDamageImmune(contact.Target)) return;
             var parentId = state.Events[state.Events.Count - 1].Id;
             foreach (var recipient in state.Team(contact.Target.Side).LivingActive())
             {
@@ -373,8 +390,11 @@ namespace FightingAllstar.Core.Combat
                 ElementalReactionRules.ConfigureReactionDamagePolicy(policy, ElementalReactionId.Swirl);
                 policy.CannotCrit = policy.CannotBlock = true;
                 policy.DamageCap = state.ElementalRules.ReactionDamageCap;
-                policy.AmplificationBp = childDecision?.Reaction.AmplificationBp ?? 10000;
-                if (childDecision != null)
+                var amplifyNullified = childDecision != null &&
+                    ElementalRuleSet.IsAmplifying(childDecision.Reaction.Id) &&
+                    CombatPolicySystem.IsAdditionalDamageImmune(recipient);
+                policy.AmplificationBp = amplifyNullified ? 10000 : childDecision?.Reaction.AmplificationBp ?? 10000;
+                if (childDecision != null && !amplifyNullified)
                     ElementalReactionRules.ApplyAmplificationDotScaling(policy,
                         AmplificationDotDealtBp(state, source, recipient, childDecision), childDecision.Reaction.Id, source);
                 policy.ExplosionFactorBp = TeamSwirlFactor(state, source);
@@ -391,7 +411,7 @@ namespace FightingAllstar.Core.Combat
                 recipient.Shield = damage.RemainingShield;
                 var damageStatusesBefore = recipient.Statuses.Instances.ConvertAll(s => s.Clone());
                 ConsumeBarrierShield(recipient, damage.ShieldLost);
-                var freezeBroken = StatusSystem.BreakFreezeOnAttack(recipient);
+                var freezeBroken = damage.CalculatedDamage > 0 && StatusSystem.BreakFreezeOnAttack(recipient);
                 var child = new ElementalContactCommit { Target = recipient, Decision = childDecision,
                     SourceAttack = contact.SourceAttack, HealthDamage = recipient.CannotDie ? 0 : damage.HealthLost,
                     HitIndex = contact.HitIndex, HitCount = contact.HitCount, ParentEventId = parentId };
@@ -407,10 +427,13 @@ namespace FightingAllstar.Core.Combat
                 evt.ShieldLost = damage.ShieldLost;
                 evt.FormulaDamage = damage.FormulaDamage;
                 evt.ConstructAbsorbed = damage.ConstructAbsorbed;
+                evt.WasEndured = damage.WasEndured;
+                evt.WasDamageImmune |= damage.WasDamageImmune;
                 evt.StatusesAfter = recipient.Statuses.Instances.ConvertAll(s => s.Clone());
                 CharacterPassiveRuntime.RecordStatusRemovals(state, source, recipient, damageStatusesBefore,
                     StatusRemovalReason.Broken, card.Id);
                 CombatPolicySystem.NotifyDamageCommitted(state, source, recipient, damage, policyReceipt, card.Id);
+                if (damage.WasDamageImmune) continue;
                 if (freezeBroken) QueueShatter(state, recipient, evt, context);
                 child.ParentEventId = evt.Id;
                 if (childDecision?.Reaction.PreserveFuel == true)
@@ -434,8 +457,23 @@ namespace FightingAllstar.Core.Combat
             ElementId element, string actionId, long parentId = 0, bool bypassTeamRequirement = false)
         {
             if ((!bypassTeamRequirement && !state.Team(source.Side).ElementalReactionsEnabled) || target.Health <= 0 ||
-                !target.ElementStatuses.Apply(element, source.Id, "element:" + (state.Events.Count + 1),
-                    StatusSystem.GetExplicitFamilyDamageDealtBp(source, DamageFamily.DamageOverTime))) return false;
+                !ElementStatusContainer.CanApply(element)) return false;
+            if (StatusSystem.IsDebuffImmune(target))
+            {
+                if (!state.Events.Exists(e => e.Kind == BattleEventKind.StatusImmuned &&
+                    (e.CardId == actionId || e.RootActionId == actionId) && e.TargetId == target.Id))
+                {
+                    AddEvent(state, BattleEventKind.StatusImmuned, source?.Id, target.Id, actionId, 0,
+                        "Immune to elemental aura: " + element);
+                    var blocked = state.Events[state.Events.Count - 1];
+                    blocked.DamageElement = element;
+                    blocked.RootActionId = actionId;
+                    blocked.ParentEventId = parentId;
+                }
+                return false;
+            }
+            if (!target.ElementStatuses.Apply(element, source.Id, "element:" + (state.Events.Count + 1),
+                StatusSystem.GetExplicitFamilyDamageDealtBp(source, DamageFamily.DamageOverTime))) return false;
             AddEvent(state, BattleEventKind.ElementStatusApplied, source.Id, target.Id, actionId, 1, element.ToString());
             var evt = state.Events[state.Events.Count - 1];
             evt.DamageElement = element;

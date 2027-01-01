@@ -20,6 +20,8 @@ namespace FightingAllstar.Core.Combat
                 if (!context.FinalOutputs.Contains(contact)) context.FinalOutputs.Add(contact);
                 return;
             }
+            if (ElementalRuleSet.IsAdditionalDamageReaction(id) && CombatPolicySystem.IsAdditionalDamageImmune(contact.Target))
+                return;
             switch (id)
             {
                 case ElementalReactionId.Overload:
@@ -33,8 +35,10 @@ namespace FightingAllstar.Core.Combat
                         context.DeferredFreezes.Add(contact);
                     break;
                 case ElementalReactionId.ElectroCharged:
-                    ApplyElementalReactionStatus(state, source, contact.Target, card, contact, ElementalReactionId.ElectroCharged);
-                    SpreadElectroCharged(state, source, contact.Target, card, contact);
+                    var electroChargedActive = ApplyElementalReactionStatus(state, source, contact.Target, card, contact, ElementalReactionId.ElectroCharged) ||
+                        contact.Target.ElementStatuses.HasReaction(ElementalReactionId.ElectroCharged);
+                    if (electroChargedActive)
+                        SpreadElectroCharged(state, source, contact.Target, card, contact);
                     break;
                 case ElementalReactionId.Burning:
                     ApplyElementalReactionStatus(state, source, contact.Target, card, contact, ElementalReactionId.Burning);
@@ -60,7 +64,7 @@ namespace FightingAllstar.Core.Combat
                         recipient.Shield = damage.RemainingShield;
                         var damageStatusesBefore = recipient.Statuses.Instances.ConvertAll(s => s.Clone());
                         ConsumeBarrierShield(recipient, damage.ShieldLost);
-                        var freezeBroken = StatusSystem.BreakFreezeOnAttack(recipient);
+                        var freezeBroken = damage.CalculatedDamage > 0 && StatusSystem.BreakFreezeOnAttack(recipient);
                         AddEvent(state, BattleEventKind.DamageApplied, source.Id, recipient.Id, card.Id, damage.CalculatedDamage, "Superconduct");
                         var evt = state.Events[state.Events.Count - 1];
                         SetElementalFacts(evt, contact, card.Id);
@@ -72,12 +76,15 @@ namespace FightingAllstar.Core.Combat
                         evt.ShieldLost = damage.ShieldLost;
                         evt.FormulaDamage = damage.FormulaDamage;
                         evt.ConstructAbsorbed = damage.ConstructAbsorbed;
+                        evt.WasEndured = damage.WasEndured;
+                        evt.WasDamageImmune |= damage.WasDamageImmune;
                         evt.StatusesAfter = recipient.Statuses.Instances.ConvertAll(s => s.Clone());
                         CharacterPassiveRuntime.RecordStatusRemovals(state, source, recipient, damageStatusesBefore,
                             StatusRemovalReason.Broken, card.Id);
                         CombatPolicySystem.NotifyDamageCommitted(state, source, recipient, damage, policyReceipt, card.Id);
                         if (freezeBroken) QueueShatter(state, recipient, evt, context);
-                        ApplyElementalReactionStatus(state, source, recipient, card, contact, ElementalReactionId.Superconduct);
+                        if (!damage.WasDamageImmune)
+                            ApplyElementalReactionStatus(state, source, recipient, card, contact, ElementalReactionId.Superconduct);
                         if (recipient.Health <= 0 && !recipient.CannotDie && !pendingDefeats.Contains(recipient)) pendingDefeats.Add(recipient);
                     }
                     break;
@@ -119,6 +126,8 @@ namespace FightingAllstar.Core.Combat
             evt.ShieldLost = damage.ShieldLost;
             evt.FormulaDamage = damage.FormulaDamage;
             evt.ConstructAbsorbed = damage.ConstructAbsorbed;
+            evt.WasEndured = damage.WasEndured;
+            evt.WasDamageImmune |= damage.WasDamageImmune;
             evt.StatusesAfter = target.Statuses.Instances.ConvertAll(s => s.Clone());
             CharacterPassiveRuntime.RecordStatusRemovals(state, source, target, damageStatusesBefore,
                 StatusRemovalReason.Broken, card.Id);
@@ -186,10 +195,11 @@ namespace FightingAllstar.Core.Combat
             CardState card, ElementalContactCommit contact, StatusRecipeDefinition recipe, long resolvedDamage = 0)
         {
             if (target.Health <= 0) return false;
-            if (recipe == null || !source.IsAlive && StatusSystem.EndsOnOwnerDefeat(recipe)) return false;
+            if (recipe == null || !source.IsAlive && StatusSystem.EndsOnOwnerDefeat(recipe, EffectOrigin.Unspecified)) return false;
             var recipeId = recipe.Id;
             var order = state.Events.Count + 1;
             var shieldBefore = target.Shield;
+            var hadElementStatuses = target.ElementStatuses?.HasAny == true;
             var sourceStats = StatusSystem.GetEffectiveStats(source);
             var result = StatusSystem.Apply(target, source.Id, source.Side, recipe, "reaction:" + order,
                 card.Id, order, new StatusSnapshot { SourceAttack = sourceStats.Attack, ResolvedDamage = resolvedDamage,
@@ -217,6 +227,11 @@ namespace FightingAllstar.Core.Combat
             evt.StatusRecipeId = recipeId;
             evt.StatusOutcome = result.Outcome;
             evt.StatusesAfter = target.Statuses.Instances.ConvertAll(s => s.Clone());
+            if (hadElementStatuses && target.ElementStatuses?.HasAny != true)
+            {
+                evt.ElementStatusesAfter = target.ElementStatuses.Instances.ConvertAll(s => s.Clone());
+                evt.ElementalReactionStatusesAfter = target.ElementStatuses.ReactionStatuses.ConvertAll(s => s.Clone());
+            }
             if (barrier != 0 || shieldBefore != target.Shield) { evt.ShieldAfter = target.Shield; evt.ShieldChanged = true; }
             return true;
         }
@@ -226,9 +241,15 @@ namespace FightingAllstar.Core.Combat
         {
             if (target == null || target.Health <= 0 || source == null) return false;
             if (BattleFieldSystem.IsImmuneToReaction(state, target, reaction) ||
+                CombatPolicySystem.IsAdditionalDamageImmune(target) ||
                 target.Statuses.Instances.Exists(s => s?.Recipe != null &&
                     (s.Recipe.DebuffImmunity || s.Recipe.ImmuneReactions?.Contains(reaction) == true)))
             {
+                if (contact?.ReactionEventId > 0)
+                {
+                    var reactionEvent = state.Events.Find(candidate => candidate.Id == contact.ReactionEventId);
+                    if (reactionEvent != null) reactionEvent.ReactionOutputBlocked = true;
+                }
                 AddEvent(state, BattleEventKind.StatusImmuned, source.Id, target.Id, card?.Id, 0,
                     "Immune to elemental reaction: " + reaction);
                 return false;

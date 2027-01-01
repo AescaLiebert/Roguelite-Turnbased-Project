@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9666d9fe4691a054dae7deae827391e9, type: 3}
   m_Name: DecreaseAllStat
   m_EditorClassIdentifier: Assembly-CSharp::FightingAllstar.Presentation.Combat.StatusVisualData
-  id: status.decrease.all-stat
+  id: status.debuff.stat.all
   displayName: All Stats Down
   icon: {fileID: 21300000, guid: 22017f2f142ec93408b75b4593cd349e, type: 3}
   actorVisualEffect: 0
@@ -20,6 +20,7 @@ MonoBehaviour:
   polarity: 1
   keywords:
   - Decrease All Stat
+  - status.debuff.stat.all
   - status.decrease.all-stat
   description: 
   useRecipeDescription: 0

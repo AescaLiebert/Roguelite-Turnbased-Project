@@ -15,8 +15,12 @@ MonoBehaviour:
   id: status.debuff.shock
   displayName: Shock
   icon: {fileID: 21300000, guid: 7aceb3100614c134faefb6bf5245432d, type: 3}
+  actorVisualEffect: 0
+  shieldVisualProfile: {fileID: 0}
   polarity: 1
   keywords:
   - Shock
   - status.debuff.shock
+  - status.dot
   description: 
+  useRecipeDescription: 0

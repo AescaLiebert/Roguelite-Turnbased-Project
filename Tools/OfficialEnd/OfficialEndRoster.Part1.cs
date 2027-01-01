@@ -1107,11 +1107,11 @@ namespace GenerateOfficialEnd
                         Target = EffectTargetScope.TriggerTarget,
                         Status = new StatusApplicationRecipe
                         {
-                            StatusRecipeId = "status.increase.attack-related",
+                            StatusRecipeId = "status.buff.stat.attack-related",
                             DurationOverride = 2,
                             InlineRecipe = new StatusRecipeDefinition
                             {
-                                Id = "status.increase.attack-related",
+                                Id = "status.buff.stat.attack-related",
                                 NameKey = "ATK-Related UP",
                                 Polarity = StatusPolarity.Buff,
                                 Behavior = StatusBehavior.Stat,

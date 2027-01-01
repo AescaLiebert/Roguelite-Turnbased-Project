@@ -127,6 +127,50 @@ namespace FightingAllstar.Core.Combat
         }
         public bool RemoveInstance(string id) => Instances.RemoveAll(s => s.InstanceId == id) > 0;
         public bool RemoveReaction(string id) => ReactionStatuses != null && ReactionStatuses.RemoveAll(s => s.InstanceId == id) > 0;
+        public bool HasAny => (Instances != null && Instances.Count > 0) ||
+            (ReactionStatuses != null && ReactionStatuses.Count > 0);
+        public int ClearAll()
+        {
+            var count = (Instances?.Count ?? 0) + (ReactionStatuses?.Count ?? 0);
+            Instances?.Clear();
+            ReactionStatuses?.Clear();
+            return count;
+        }
+        public int RemoveForCleanse(int maxCount, string recipeId = null)
+        {
+            if (maxCount <= 0) return 0;
+            var removed = 0;
+            if (ReactionStatuses != null && ReactionStatuses.Count > 0)
+            {
+                for (var i = 0; i < ReactionStatuses.Count && removed < maxCount;)
+                {
+                    var status = ReactionStatuses[i];
+                    if (status != null && (string.IsNullOrEmpty(recipeId) ||
+                        string.Equals(status.RecipeId, recipeId, StringComparison.OrdinalIgnoreCase)))
+                    {
+                        ReactionStatuses.RemoveAt(i);
+                        removed++;
+                    }
+                    else i++;
+                }
+            }
+            if (Instances != null && Instances.Count > 0)
+            {
+                for (var i = 0; i < Instances.Count && removed < maxCount;)
+                {
+                    var aura = Instances[i];
+                    var auraRecipeId = aura == null ? null : "status.element." + aura.Element.ToString().ToLowerInvariant();
+                    if (aura != null && (string.IsNullOrEmpty(recipeId) ||
+                        string.Equals(auraRecipeId, recipeId, StringComparison.OrdinalIgnoreCase)))
+                    {
+                        Instances.RemoveAt(i);
+                        removed++;
+                    }
+                    else i++;
+                }
+            }
+            return removed;
+        }
         public bool AdvanceTargetTurnEnd()
         {
             if ((Instances == null || Instances.Count == 0) && (ReactionStatuses == null || ReactionStatuses.Count == 0)) return false;

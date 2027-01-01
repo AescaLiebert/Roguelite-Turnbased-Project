@@ -381,7 +381,7 @@ namespace GenerateOfficialEnd
                 };
                 if (tier == 5) mods.Add(StatMod(StatId.Defense, ModifierOperation.PercentOfBase, -10000));
                 var eff = AttackWithSteps($"{id}.ult.t{tier}", pct * 100, EffectTargetScope.AllEnemies, HitAnim(4, HitReaction.KnockBack), null,
-                    Step(CardEffectTiming.BeforeAction, TargetStatus($"{id}.ult.deb{tier}", "status.decrease.hp-related", "Decrease HP-Related",
+                    Step(CardEffectTiming.BeforeAction, TargetStatus($"{id}.ult.deb{tier}", "status.debuff.stat.hp-related", "Decrease HP-Related",
                         StatusPolarity.Debuff, EffectTargetScope.AllEnemies, 2, mods.ToArray())));
                 var th = tier == 5
                     ? $"ลดความสามารถด้านพลังชีวิตศัตรู {hpDown}% ลดอัตราทนทาน 30% และพลังป้องกัน 100% 2 เทิร์น ทำดาเมจ {pct}%"
@@ -444,11 +444,11 @@ namespace GenerateOfficialEnd
                         Target = EffectTargetScope.AllAllies,
                         Status = new StatusApplicationRecipe
                         {
-                            StatusRecipeId = "status.increase.attack-related",
+                            StatusRecipeId = "status.buff.stat.attack-related",
                             DurationOverride = 2,
                             InlineRecipe = new StatusRecipeDefinition
                             {
-                                Id = "status.increase.attack-related",
+                                Id = "status.buff.stat.attack-related",
                                 NameKey = "ATK-Related UP",
                                 Polarity = StatusPolarity.Buff,
                                 Behavior = StatusBehavior.Stat,
@@ -500,15 +500,15 @@ namespace GenerateOfficialEnd
             // Skill 2: Single 180% / 270% / 450%, Self DEF-related +20%/30%/40% 2t.
             c.Skills.Add(MakeSkill(id, 2, CardCategory.Attack, EffectTargetScope.SelectedEnemy, HitAnim(3),
                 (1, CardCategory.Attack, AttackWithSteps(id + ".s2.r1", 18000, EffectTargetScope.SelectedEnemy, HitAnim(3), null,
-                    Step(CardEffectTiming.AfterAction, SelfStatus(id + ".s2.def1", "status.increase.DEF-related", "DEF-Related UP", StatusPolarity.Buff, 2, BundleMod(StatBundleKind.DefenseRelated, 2000)))),
+                    Step(CardEffectTiming.AfterAction, SelfStatus(id + ".s2.def1", "status.buff.stat.defense-related", "DEF-Related UP", StatusPolarity.Buff, 2, BundleMod(StatBundleKind.DefenseRelated, 2000)))),
                     "ทำดาเมจ 180% เพิ่มความสามารถด้านพลังป้องกันตนเอง 20% 2 เทิร์น",
                     "Inflict damage equal to <color=#FBBF24><b>180%</b></color> of Attack on one enemy and increase own Defense-related stats by <color=#FBBF24><b>20%</b></color> for <color=#FBBF24><b>2 turns</b></color>."),
                 (2, CardCategory.Attack, AttackWithSteps(id + ".s2.r2", 27000, EffectTargetScope.SelectedEnemy, HitAnim(3), null,
-                    Step(CardEffectTiming.AfterAction, SelfStatus(id + ".s2.def2", "status.increase.DEF-related", "DEF-Related UP", StatusPolarity.Buff, 2, BundleMod(StatBundleKind.DefenseRelated, 3000)))),
+                    Step(CardEffectTiming.AfterAction, SelfStatus(id + ".s2.def2", "status.buff.stat.defense-related", "DEF-Related UP", StatusPolarity.Buff, 2, BundleMod(StatBundleKind.DefenseRelated, 3000)))),
                     "ทำดาเมจ 270% เพิ่มความสามารถด้านพลังป้องกันตนเอง 30% 2 เทิร์น",
                     "Inflict damage equal to <color=#FBBF24><b>270%</b></color> of Attack on one enemy and increase own Defense-related stats by <color=#FBBF24><b>30%</b></color> for <color=#FBBF24><b>2 turns</b></color>."),
                 (3, CardCategory.Attack, AttackWithSteps(id + ".s2.r3", 45000, EffectTargetScope.SelectedEnemy, HitAnim(3), null,
-                    Step(CardEffectTiming.AfterAction, SelfStatus(id + ".s2.def3", "status.increase.DEF-related", "DEF-Related UP", StatusPolarity.Buff, 2, BundleMod(StatBundleKind.DefenseRelated, 4000)))),
+                    Step(CardEffectTiming.AfterAction, SelfStatus(id + ".s2.def3", "status.buff.stat.defense-related", "DEF-Related UP", StatusPolarity.Buff, 2, BundleMod(StatBundleKind.DefenseRelated, 4000)))),
                     "ทำดาเมจ 450% เพิ่มความสามารถด้านพลังป้องกันตนเอง 40% 2 เทิร์น",
                     "Inflict damage equal to <color=#FBBF24><b>450%</b></color> of Attack on one enemy and increase own Defense-related stats by <color=#FBBF24><b>40%</b></color> for <color=#FBBF24><b>2 turns</b></color>.")));
 
@@ -886,7 +886,8 @@ namespace GenerateOfficialEnd
                         CastMode = CastAbilityMode.OwnSkill,
                         CastSkillSlot = 1,
                         CastCardRank = 1,
-                        CastDisallowNested = true
+                        CastDisallowNested = true,
+                        CastAsCounter = true
                     }),
                     new PassiveCommandDefinition
                     {
@@ -913,15 +914,15 @@ namespace GenerateOfficialEnd
             // Skill 2: Single 140% / 200% / 300%, enemy Attack-related -20%/30%/40% 2t.
             c.Skills.Add(MakeSkill(id, 2, CardCategory.AttackDebuff, EffectTargetScope.SelectedEnemy, HitAnim(2),
                 (1, CardCategory.AttackDebuff, AttackWithSteps(id + ".s2.r1", 14000, EffectTargetScope.SelectedEnemy, HitAnim(2), null,
-                    Step(CardEffectTiming.AfterAction, TargetStatus(id + ".s2.ar1", "status.decrease.attack-related", "Decrease ATK-Related", StatusPolarity.Debuff, EffectTargetScope.SelectedEnemy, 2, BundleMod(StatBundleKind.AttackRelated, -2000)))),
+                    Step(CardEffectTiming.AfterAction, TargetStatus(id + ".s2.ar1", "status.debuff.stat.attack-related", "Decrease ATK-Related", StatusPolarity.Debuff, EffectTargetScope.SelectedEnemy, 2, BundleMod(StatBundleKind.AttackRelated, -2000)))),
                     "ทำดาเมจ 140% ลดความสามารถด้านพลังโจมตีศัตรู 20% 2 เทิร์น",
                     "Inflict damage equal to <color=#FBBF24><b>140%</b></color> of Attack on one enemy and decrease Attack-related stats by <color=#FBBF24><b>20%</b></color> for <color=#FBBF24><b>2 turns</b></color>."),
                 (2, CardCategory.AttackDebuff, AttackWithSteps(id + ".s2.r2", 20000, EffectTargetScope.SelectedEnemy, HitAnim(2), null,
-                    Step(CardEffectTiming.AfterAction, TargetStatus(id + ".s2.ar2", "status.decrease.attack-related", "Decrease ATK-Related", StatusPolarity.Debuff, EffectTargetScope.SelectedEnemy, 2, BundleMod(StatBundleKind.AttackRelated, -3000)))),
+                    Step(CardEffectTiming.AfterAction, TargetStatus(id + ".s2.ar2", "status.debuff.stat.attack-related", "Decrease ATK-Related", StatusPolarity.Debuff, EffectTargetScope.SelectedEnemy, 2, BundleMod(StatBundleKind.AttackRelated, -3000)))),
                     "ทำดาเมจ 200% ลดความสามารถด้านพลังโจมตีศัตรู 30% 2 เทิร์น",
                     "Inflict damage equal to <color=#FBBF24><b>200%</b></color> of Attack on one enemy and decrease Attack-related stats by <color=#FBBF24><b>30%</b></color> for <color=#FBBF24><b>2 turns</b></color>."),
                 (3, CardCategory.AttackDebuff, AttackWithSteps(id + ".s2.r3", 30000, EffectTargetScope.SelectedEnemy, HitAnim(2), null,
-                    Step(CardEffectTiming.AfterAction, TargetStatus(id + ".s2.ar3", "status.decrease.attack-related", "Decrease ATK-Related", StatusPolarity.Debuff, EffectTargetScope.SelectedEnemy, 2, BundleMod(StatBundleKind.AttackRelated, -4000)))),
+                    Step(CardEffectTiming.AfterAction, TargetStatus(id + ".s2.ar3", "status.debuff.stat.attack-related", "Decrease ATK-Related", StatusPolarity.Debuff, EffectTargetScope.SelectedEnemy, 2, BundleMod(StatBundleKind.AttackRelated, -4000)))),
                     "ทำดาเมจ 300% ลดความสามารถด้านพลังโจมตีศัตรู 40% 2 เทิร์น",
                     "Inflict damage equal to <color=#FBBF24><b>300%</b></color> of Attack on one enemy and decrease Attack-related stats by <color=#FBBF24><b>40%</b></color> for <color=#FBBF24><b>2 turns</b></color>.")));
 
@@ -1011,7 +1012,7 @@ namespace GenerateOfficialEnd
             {
                 var pct = 350 + tier * 40;
                 var eff = AttackWithSteps($"{id}.ult.t{tier}", pct * 100, EffectTargetScope.SelectedEnemy, HitAnim(5, HitReaction.KnockBack), null,
-                    Step(CardEffectTiming.BeforeAction, SelfStatus($"{id}.ult.ar{tier}", "status.increase.attack-related", "ATK-Related UP", StatusPolarity.Buff, 3, BundleMod(StatBundleKind.AttackRelated, 3000))));
+                    Step(CardEffectTiming.BeforeAction, SelfStatus($"{id}.ult.ar{tier}", "status.buff.stat.attack-related", "ATK-Related UP", StatusPolarity.Buff, 3, BundleMod(StatBundleKind.AttackRelated, 3000))));
                 return (eff,
                     $"เพิ่มความสามารถพลังโจมตี 30% 3 เทิร์น ทำดาเมจ {pct}%",
                     $"Increase own Attack-related stats by <color=#FBBF24><b>30%</b></color> for <color=#FBBF24><b>3 turns</b></color> and inflict damage equal to <color=#FBBF24><b>{pct}%</b></color> of Attack on one enemy.");
@@ -1118,7 +1119,7 @@ namespace GenerateOfficialEnd
                     },
                     StatusRecipe = new StatusRecipeDefinition
                     {
-                        Id = "status.increase.attack-related",
+                        Id = "status.buff.stat.attack-related",
                         NameKey = "ATK-Related UP",
                         Polarity = StatusPolarity.Buff,
                         Behavior = StatusBehavior.Stat,
@@ -1152,7 +1153,7 @@ namespace GenerateOfficialEnd
                     UseTotalActionRemovedCount = false,
                     StatusRecipe = new StatusRecipeDefinition
                     {
-                        Id = "status.decrease.defense-related",
+                        Id = "status.debuff.stat.defense-related",
                         NameKey = "Decrease Defense-Related",
                         Polarity = StatusPolarity.Debuff,
                         Behavior = StatusBehavior.Stat,

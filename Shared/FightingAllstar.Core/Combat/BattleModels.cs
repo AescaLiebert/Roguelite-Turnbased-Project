@@ -238,6 +238,7 @@ namespace FightingAllstar.Core.Combat
         public string EffectOwnerId;
         public string ActorId;
         public string SelectedTargetId;
+        public string EventFactTargetId;
         public string RootActionId;
         public string ReactionId;
         public CardCategory CardCategory;
@@ -252,6 +253,7 @@ namespace FightingAllstar.Core.Combat
         public PendingPassiveEffect Clone() => new PendingPassiveEffect {
             Provenance = Provenance?.Clone(),
             EffectOwnerId = EffectOwnerId, ActorId = ActorId, SelectedTargetId = SelectedTargetId,
+            EventFactTargetId = EventFactTargetId,
             RootActionId = RootActionId, ReactionId = ReactionId,
             CardCategory = CardCategory, CardRank = CardRank,
             IsUltimate = IsUltimate, DamageFamily = DamageFamily, WasCritical = WasCritical,

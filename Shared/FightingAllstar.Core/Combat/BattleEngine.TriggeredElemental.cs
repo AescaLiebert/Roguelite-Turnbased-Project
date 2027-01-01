@@ -92,8 +92,11 @@ namespace FightingAllstar.Core.Combat
             policy.OutgoingIncreaseBp = (int)Math.Min(int.MaxValue, (long)policy.OutgoingIncreaseBp + attack.DamageBonusBp);
             policy.CannotCrit = policy.CannotBlock = true;
             policy.DamageCap = damageCap;
-            policy.AmplificationBp = decision?.Reaction.AmplificationBp ?? 10000;
-            if (decision != null)
+            var amplifyNullified = decision != null &&
+                ElementalRuleSet.IsAmplifying(decision.Reaction.Id) &&
+                CombatPolicySystem.IsAdditionalDamageImmune(target);
+            policy.AmplificationBp = amplifyNullified ? 10000 : decision?.Reaction.AmplificationBp ?? 10000;
+            if (decision != null && !amplifyNullified)
                 ElementalReactionRules.ApplyAmplificationDotScaling(policy,
                     AmplificationDotDealtBp(state, source, target, decision), decision.Reaction.Id);
             if (attack.Explosion) policy.ExplosionFactorBp = TeamExplosionFactor(state, source);
@@ -188,6 +191,8 @@ namespace FightingAllstar.Core.Combat
             evt.ShieldLost = damage.ShieldLost;
             evt.FormulaDamage = damage.FormulaDamage;
             evt.ConstructAbsorbed = damage.ConstructAbsorbed;
+            evt.WasEndured = damage.WasEndured;
+            evt.WasDamageImmune |= damage.WasDamageImmune;
             evt.StatusesAfter = target.Statuses.Instances.ConvertAll(s => s.Clone());
             CharacterPassiveRuntime.RecordStatusRemovals(state, source, target, damageStatusesBefore,
                 StatusRemovalReason.Broken, card.Id);

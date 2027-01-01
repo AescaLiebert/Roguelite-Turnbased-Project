@@ -167,6 +167,8 @@ namespace FightingAllstar.Core.Combat
                     };
                     ResolveStanceCounters(state, owner, hostileTargets, entityCard, state.ActiveRandom, triggeredByDamage: true);
                     FinalizeAllPendingDefeats(state, hostileTargets, localPendingDefeats, originActionId, owner, entityCard);
+                    ResolvePendingPassiveCastAbilities(state, originActionId);
+                    FinalizeAllPendingDefeats(state, hostileTargets, localPendingDefeats, originActionId, owner, entityCard);
                 }
             }
         }
@@ -258,7 +260,7 @@ namespace FightingAllstar.Core.Combat
             var freezeStart = state.Events.Count;
             foreach (var freeze in freezes) freeze();
             StampEntityFacts(state, entity, actionId, freezeStart);
-            ResolveCompletedActionOutputs(state, actionId);
+            ResolveCompletedActionOutputs(state, actionId, includeCastAbility: false);
             if (sharedPendingDefeats == null)
             {
                 ApplyPendingDefeats(state, pending, actionId, owner);
@@ -283,11 +285,16 @@ namespace FightingAllstar.Core.Combat
                     Rank = 1
                 };
                 ResolveStanceCounters(state, owner, hostileTargets, entityCard, rng, triggeredByDamage: true);
+                ResolvePendingPassiveCastAbilities(state, actionId);
                 if (sharedPendingDefeats == null)
                 {
                     FinalizeAllPendingDefeats(state, hostileTargets, pending, actionId, owner, entityCard);
                     CheckOutcome(state);
                 }
+            }
+            else
+            {
+                ResolvePendingPassiveCastAbilities(state, actionId);
             }
         }
 

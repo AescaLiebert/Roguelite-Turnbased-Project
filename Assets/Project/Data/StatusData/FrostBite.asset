@@ -16,8 +16,11 @@ MonoBehaviour:
   displayName: Frost Bite
   icon: {fileID: 21300000, guid: c059ee34e9bdf06458aa636949fad4c6, type: 3}
   actorVisualEffect: 21
+  shieldVisualProfile: {fileID: 0}
   polarity: 1
   keywords:
   - Frost Bite
   - status.debuff.frost-bite
+  - status.dot
   description: 
+  useRecipeDescription: 0

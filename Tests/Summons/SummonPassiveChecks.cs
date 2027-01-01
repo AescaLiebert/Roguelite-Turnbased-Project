@@ -260,11 +260,19 @@ internal static partial class Program
             if (scenario == "immune") StatusSystem.Apply(target, target.Id, target.Side, new StatusRecipeDefinition {
                 Id = "fixture.additional-immunity", DefaultDuration = 2, AdditionalDamageImmunity = true }, "fixture", "fixture", 1);
             var result = Play(state, 1);
+            if (scenario == "immune")
+            {
+                Check(result.Events.Any(e => e.Kind == BattleEventKind.ElementalReactionTriggered &&
+                    e.ElementalReaction == ElementalReactionId.Overload && e.ReactionOutputBlocked),
+                    "Additional immunity nullifies Overload on the immune target.");
+                Check(!result.Events.Any(e => e.Kind == BattleEventKind.DamageApplied && e.EffectId == FischlReactionRule),
+                    "Nullified Overload does not trigger Oz's reaction follow-up.");
+                continue;
+            }
             var followup = result.Events.First(e => e.Kind == BattleEventKind.DamageApplied && e.EffectId == FischlReactionRule);
             Check(result.Events.Any(e => e.Kind == BattleEventKind.ElementStatusApplied && e.ParentEventId == followup.Id &&
                 e.DamageElement == ElementId.Electro) == (scenario == "additional"),
                 "Only a landed elemental Additional packet applies Electro; terminal families and immune packets do not: " + scenario);
-            if (scenario == "immune") Check(followup.Amount == 0, "Additional immunity blocks Oz's follow-up and its elemental application.");
         }
     }
 

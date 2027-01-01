@@ -15,7 +15,7 @@ namespace FightingAllstar.Presentation.Combat
         private Vector3 _templateDirection;
         private Quaternion _templateFacing;
         private readonly List<Transform> _templateTargets = new List<Transform>();
-        private float TemplateStrikeDuration => .72f / _templateHits;
+        private float TemplateStrikeDuration => (.72f / _templateHits) / ExecutionSpeedScale;
 
         // Starting timings and distances. See Tests/CombatPresentation/MultiHit.md.
         public IEnumerator BeginDamageAttack(string sourceId, IReadOnlyList<string> targetIds,
@@ -46,7 +46,7 @@ namespace FightingAllstar.Presentation.Combat
                 // through a front-row fighter on their way toward the group center.
                 var travel = float.MaxValue;
                 foreach (var target in _templateTargets)
-                    travel = Mathf.Min(travel, Vector3.Dot(target.position - source.position, _templateDirection) - separation);
+                    travel = Mathf.Min(travel, Vector3.Dot(TargetHomePosition(target) - source.position, _templateDirection) - separation);
                 end += _templateDirection * Mathf.Max(0, travel);
             }
             yield return EnterAction(sourceId, targetIds, _execution?.Category ?? CardCategory.Attack, area, "Attack", false, reaction);
@@ -73,7 +73,8 @@ namespace FightingAllstar.Presentation.Combat
             var triple = _templateHits == 3;
             // More barrage hits shorten each beat while keeping their combined strike
             // window fixed. The approach and recovery still run once for the action.
-            var duration = heavy ? .42f : _templateHits > 3 ? TemplateStrikeDuration : finisher ? .23f : .2f;
+            var speed = ExecutionSpeedScale;
+            var duration = (heavy ? .42f : _templateHits > 3 ? (.72f / _templateHits) : finisher ? .23f : .2f) / speed;
             TriggerIfPresent(source, "Attack");
             PlayCue(SfxCue.MultiHitSwing);
             var begin = source.position;
@@ -106,7 +107,7 @@ namespace FightingAllstar.Presentation.Combat
                         : FighterBounds(source).center + side * sign * .35f + Vector3.up * (triple ? index * .18f : 0);
                     projectiles.Add((CreateStrikeLine(color, heavy ? .16f : .08f), from, impact));
                 }
-                var projectileDuration = heavy ? .26f : _templateHits > 3 ? TemplateStrikeDuration : .12f;
+                var projectileDuration = (heavy ? .26f : _templateHits > 3 ? (.72f / _templateHits) : .12f) / speed;
                 yield return Tween(projectileDuration, t =>
                 {
                     foreach (var bolt in projectiles)

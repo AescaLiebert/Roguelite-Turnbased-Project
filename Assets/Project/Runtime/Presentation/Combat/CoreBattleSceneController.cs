@@ -368,7 +368,7 @@ namespace FightingAllstar.Presentation.Combat
             if (level <= 0) level = 1;
             var currentMaxHealth = StatusSystem.GetEffectiveStats(fighter).MaxHealth;
             var hud = factory.CreateFighterHud(target, ShortId(fighter.Definition.Id), fighter.Health,
-                currentMaxHealth, fighter.Shield, fighter.PowerGauge, attrId, level);
+                currentMaxHealth, BattleCharacterInspector.EffectiveShield(fighter), fighter.PowerGauge, attrId, level);
             if (hud != null)
             {
                 hud.SetTeamSide(fighter.Side);
@@ -1045,7 +1045,7 @@ namespace FightingAllstar.Presentation.Combat
                     billboard.gameObject.SetActive(visible && _hudRevealed);
                     billboard.SetCoreHealth(fighter.Health, StatusSystem.GetEffectiveStats(fighter).MaxHealth);
                     billboard.SetPowerGaugeVisible(!fighter.PowerGaugeDisabled);
-                    billboard.SetShield(fighter.Shield, StatusSystem.GetEffectiveStats(fighter).MaxHealth);
+                    billboard.SetShield(BattleCharacterInspector.EffectiveShield(fighter), StatusSystem.GetEffectiveStats(fighter).MaxHealth);
                     ShowPowerGauge(billboard, fighter);
                     billboard.SetStatuses(CoreFighterHud.DisplayStatuses(fighter));
                     billboard.SetElementStatuses(fighter.ElementStatuses.Instances, fighter.ElementStatuses.ReactionStatuses);

@@ -42,6 +42,7 @@ namespace FightingAllstar.Presentation.Combat
         private float cameraFov;
         private bool disposed;
         private float lastTime = -1, liveClock;
+        private float _liveSpeedScale = 1f;
         private int liveFrame;
         private AbilityPresentationProfile ability;
         private BattleEvent action;
@@ -122,6 +123,11 @@ namespace FightingAllstar.Presentation.Combat
             }
             if(camera!=null) {cameraHome=new Pose(camera.transform.position,camera.transform.rotation);cameraFov=camera.fieldOfView;}
             liveClock=0;liveFrame=Time.frameCount; liveFacts.Add(action); lastTime=-1;
+            var cardCategory = CardRules.GetEffectCategory(played?.Card);
+            var isUltimate = played?.Card?.Kind == CardKind.Ultimate;
+            var isAttack = cardCategory != CardCategory.Buff && cardCategory != CardCategory.Recovery && cardCategory != CardCategory.Stance;
+            _liveSpeedScale = isUltimate ? BattleStagePresenter.DefaultUltimateSpeed :
+                isAttack ? BattleStagePresenter.DefaultAttackSpeed : 1f;
             yield return WaitContact(1);
         }
         public IEnumerator WaitContact(int index)
@@ -141,7 +147,7 @@ namespace FightingAllstar.Presentation.Combat
         }
         private readonly List<float> liveTimes = new List<float>();
         public void TickLive()
-        { if(!LiveActive)return; if(liveFrame!=Time.frameCount) { liveClock+=Mathf.Min(.1f,Time.unscaledDeltaTime);liveFrame=Time.frameCount; }Render(liveClock,true,true); }
+        { if(!LiveActive)return; if(liveFrame!=Time.frameCount) { liveClock+=Mathf.Min(.1f,Time.unscaledDeltaTime)*_liveSpeedScale;liveFrame=Time.frameCount; }Render(liveClock,true,true); }
         public IEnumerator FinishAction()
         {
             if (!LiveActive) yield break;
@@ -252,7 +258,7 @@ namespace FightingAllstar.Presentation.Combat
             foreach(var effect in effects.Values) Destroy(effect); effects.Clear(); audible.Clear(); liveFacts.Clear(); liveTimes.Clear();
             if(audio!=null) audio.Stop(); foreach(var rig in rigs.Values) {if(rig.Root!=null && (isolated || LiveActive)) Reset(rig);if(!isolated && rig.Animator!=null)rig.Animator.enabled=rig.AnimatorEnabled;}
             if(camera!=null && (isolated || LiveActive)) { camera.transform.SetPositionAndRotation(cameraHome.position,cameraHome.rotation); camera.fieldOfView=cameraFov; }
-            action=null; lastTime=-1; LastContact=null; Health=new Dictionary<string,int>();
+            action=null; lastTime=-1; _liveSpeedScale=1f; LastContact=null; Health=new Dictionary<string,int>();
         }
         private void ThrowIfDisposed() { if(disposed) throw new ObjectDisposedException(nameof(BattlePlaybackDriver)); }
         private static void Destroy(Object obj) { if(obj==null)return; if(Application.isPlaying) Object.Destroy(obj); else Object.DestroyImmediate(obj); }

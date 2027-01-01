@@ -16,8 +16,11 @@ MonoBehaviour:
   displayName: Explosion
   icon: {fileID: 21300000, guid: 3c6ade9327dafa54fab7f7c709a70912, type: 3}
   actorVisualEffect: 17
+  shieldVisualProfile: {fileID: 0}
   polarity: 1
   keywords:
   - Explosion
   - status.debuff.explosion
+  - status.dot
   description: 
+  useRecipeDescription: 0

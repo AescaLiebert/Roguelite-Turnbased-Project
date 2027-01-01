@@ -15,8 +15,12 @@ MonoBehaviour:
   id: status.debuff.posion
   displayName: Poison
   icon: {fileID: 21300000, guid: b81d943669dcf7a42bbcb228259632a3, type: 3}
+  actorVisualEffect: 0
+  shieldVisualProfile: {fileID: 0}
   polarity: 1
   keywords:
   - Poison
   - status.debuff.posion
+  - status.dot
   description: 
+  useRecipeDescription: 0

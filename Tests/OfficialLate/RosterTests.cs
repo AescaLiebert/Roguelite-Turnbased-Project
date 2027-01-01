@@ -553,8 +553,9 @@ internal static partial class Program
         // Enemy attacks and breaks Sneck's Barrier -> Sneck counters with Skill 2 R1 (10% Target Max HP = 2000)!
         var enemyHit = InjectCard(afterUlt, afterUlt.Opponent.Fighters[0], 1, 1);
         var afterHit = PlaySingle(afterUlt, enemyHit, afterUlt.Player.Fighters[0].Id, "sneck-break");
-        Check(afterHit.Events.Any(e => e.Kind == BattleEventKind.CounterStarted && e.SourceId == pSneck.Id),
-            "Sneck must counter-attack with Skill 2 R1 when his Barrier breaks.");
+        var sneckCounter = afterHit.Events.FirstOrDefault(e => e.Kind == BattleEventKind.CounterStarted && e.SourceId == pSneck.Id);
+        Check(sneckCounter != null && sneckCounter.Message == "COUNTER",
+            $"Sneck must counter-attack as COUNTER with Skill 2 R1 when his Barrier breaks (got {sneckCounter?.Message}).");
         var addEvt = afterHit.Events.FirstOrDefault(e => e.Kind == BattleEventKind.DamageApplied && e.DamageFamily == DamageFamily.Additional && e.SourceId == pSneck.Id);
         Check(addEvt != null && addEvt.Amount == 2000,
             $"Sneck S2 R1 counter expected 2000 Additional Damage (10% of 20000 target Max HP), got {addEvt?.Amount}.");
@@ -624,9 +625,9 @@ internal static partial class Program
         var pTurn2 = PassTurn(afterS1, "mai-opp-pass");
         var ult = InjectCard(pTurn2, pTurn2.Player.Fighters[0], 0);
         var afterUlt = PlaySingle(pTurn2, ult, pTurn2.Opponent.Fighters[0].Id, "mai-ult");
-        Check(afterUlt.Player.Fighters[0].Statuses.Instances.Any(s => s.RecipeId == "status.maiko.ult-basic-up"),
+        Check(afterUlt.Player.Fighters[0].Statuses.Instances.Any(s => s.RecipeId == "status.buff.stat.basic"),
             "Maiko Ult must grant +50% Basic Stats to herself.");
-        Check(!afterUlt.Player.Fighters[1].Statuses.Instances.Any(s => s.RecipeId == "status.maiko.ult-basic-up"),
+        Check(!afterUlt.Player.Fighters[1].Statuses.Instances.Any(s => s.RecipeId == "status.buff.stat.basic"),
             "Maiko Ult +50% Basic Stats must be self-only.");
         Check(afterUlt.Events.Any(e => e.Kind == BattleEventKind.DamageApplied && e.StatusRecipeId == "attack.dot-explosion"),
             "Maiko Ult must trigger 3x Shock DoT Explosion.");

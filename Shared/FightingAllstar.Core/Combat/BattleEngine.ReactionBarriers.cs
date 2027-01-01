@@ -27,17 +27,18 @@ namespace FightingAllstar.Core.Combat
 
     public static partial class BattleEngine
     {
-        private static void ResolveCompletedActionOutputs(BattleState state, string rootActionId)
+        private static void ResolveCompletedActionOutputs(BattleState state, string rootActionId, bool includeCastAbility = true)
         {
             using (CharacterPassiveRuntime.BeginRootResolution(state, rootActionId))
             {
                 do
                 {
                     CharacterPassiveRuntime.ResolveAfterActionDamageReactions(state, rootActionId);
-                    ResolvePendingPassiveEffects(state, rootActionId);
+                    ResolvePendingPassiveEffects(state, rootActionId, includeCastAbility);
                 }
                 while (state.PendingAfterActionDamageFacts.Exists(f => f.RootActionId == rootActionId) ||
-                    state.PendingPassiveEffects.Exists(e => e.RootActionId == rootActionId));
+                    state.PendingPassiveEffects.Exists(e => e.RootActionId == rootActionId &&
+                        (includeCastAbility || e.Operation?.Kind != CardEffectOperationKind.CastAbility)));
                 ResolveActionReactionBarriers(state, rootActionId);
                 FlushCompletedElementalPassives(state, rootActionId);
                 FinalizeAllPendingDefeats(state, null, null, rootActionId);

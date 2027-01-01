@@ -133,7 +133,7 @@ namespace FightingAllstar.Presentation.Combat
             }
             var health=Box(content,"Health",Raised);Height(health,54);
             var hp=Text(health,"<color=#94AABD>HP</color>  "+selected.Health.ToString("N0")+" / "+effective.MaxHealth.ToString("N0")+
-                (selected.Shield>0?"    <color=#94AABD>SHIELD</color>  "+selected.Shield.ToString("N0"):""),20);Stretch(hp.rectTransform,16,12,16,8);
+                (selected.Shield>0?"    <color=#94AABD>SHIELD</color>  "+EffectiveShield(selected).ToString("N0"):""),20);Stretch(hp.rectTransform,16,12,16,8);
             Heading(content,"DETAILED STATS");
             var stats=((StatId[])Enum.GetValues(typeof(StatId))).Where(s=>s>=StatId.Pierce&&
                 s!=StatId.ReflectDamage&&s!=StatId.Evade&&s!=StatId.Perception&&s!=StatId.Control&&s!=StatId.Avoidance&&
@@ -212,7 +212,7 @@ namespace FightingAllstar.Presentation.Combat
                 var visual=StatusVisualData.Get(status.RecipeId,polarity);
                 string duration=status.Recipe?.DurationClock==StatusDurationClock.Permanent?"Permanent":status.RemainingDuration+" turn"+(status.RemainingDuration==1?"":"s");
                 var metadata=duration+(status.StackCount>1?"  ·  "+status.StackCount+" stacks":"");
-                var desc=Describe(status);
+                var desc=Describe(status,selected);
                 var recipeName=status.Recipe?.NameKey;
                 var title=!string.IsNullOrWhiteSpace(recipeName)&&!recipeName.StartsWith("status.",StringComparison.OrdinalIgnoreCase)
                     ?CombatTextCatalog.Normalize(recipeName)
@@ -235,7 +235,7 @@ namespace FightingAllstar.Presentation.Combat
                     else
                     {
                         if(entity?.Definition.TurnEndAttack!=null)desc+=" Acts at the end of "+(entity.Definition.ActOnBothSidesTurnEnd?"either team's turn.":"the owner's turn.");
-                        if(entity!=null&&entity.MaximumCapacity>0)desc+=" Shared team capacity: "+entity.Capacity.ToString("N0")+" / "+entity.MaximumCapacity.ToString("N0")+". Excess damage reaches the protected ally.";
+                        if(entity!=null&&entity.MaximumCapacity>0){var cur=entity.Definition?.CapacityIsShield==true?EffectiveShield(selected,entity.Capacity):entity.Capacity;var max=entity.Definition?.CapacityIsShield==true?EffectiveShield(selected,entity.MaximumCapacity):entity.MaximumCapacity;desc+=" Shared team capacity: "+cur.ToString("N0")+" / "+max.ToString("N0")+". Excess damage reaches the protected ally.";}
                     }
                 }
                 if(string.IsNullOrWhiteSpace(desc))desc=visual?.Description;
@@ -319,6 +319,12 @@ namespace FightingAllstar.Presentation.Combat
             return catalog?.Find(key)?.statusVisualData;
         }
 
+        internal static int EffectiveShield(FighterState fighter) =>
+            fighter == null ? 0 : EffectiveShield(fighter, fighter.Shield);
+
+        internal static int EffectiveShield(FighterState fighter, int rawShield) =>
+            rawShield <= 0 ? 0 : (int)Math.Min(int.MaxValue, (long)rawShield * Math.Max(1, StatusSystem.GetShieldEfficiencyBp(fighter)) / 10000);
+
         private static string FormatEntityStatusDescription(string template, BattleEntityInstance entity, FighterState shieldBearer)
         {
             if (string.IsNullOrEmpty(template)) return template;
@@ -326,9 +332,8 @@ namespace FightingAllstar.Presentation.Combat
             var maximumCapacity = Math.Max(0, entity?.MaximumCapacity ?? 0);
             if (entity?.Definition?.CapacityIsShield == true && shieldBearer != null)
             {
-                var efficiency = Math.Max(1, StatusSystem.GetShieldEfficiencyBp(shieldBearer));
-                currentCapacity = (int)Math.Min(int.MaxValue, (long)currentCapacity * efficiency / 10000);
-                maximumCapacity = (int)Math.Min(int.MaxValue, (long)maximumCapacity * efficiency / 10000);
+                currentCapacity = EffectiveShield(shieldBearer, currentCapacity);
+                maximumCapacity = EffectiveShield(shieldBearer, maximumCapacity);
             }
             return template.Replace("{cur_cap}", currentCapacity.ToString("N0"))
                 .Replace("{max_cap}", maximumCapacity.ToString("N0"));
@@ -408,11 +413,12 @@ namespace FightingAllstar.Presentation.Combat
             var type=slot==0?null:art?.Type(skill?.GetRankData(rank)?.skillType??SkillType.Attack);
             if(type!=null){var icon=Picture(face,"Card badge",type);Place(icon,-30,6,24,24,true);}
         }
-        private static string Describe(StatusInstance status)
+        private static string Describe(StatusInstance status, FighterState target = null)
         {
             var r = status.Recipe;
             if (r == null) return "Active combat effect.";
-            var parts = new System.Collections.Generic.List<string>(CombatDetailFormatter.DescribeStatusModifiers(r, status.PotencyBp, status.StackCount));
+            var debuffPotencyBonusBp = StatusSystem.GetDamageTakenDebuffPotencyBonusBp(target);
+            var parts = new System.Collections.Generic.List<string>(CombatDetailFormatter.DescribeStatusModifiers(r, status.PotencyBp, status.StackCount, debuffPotencyBonusBp));
             var endTurnPowerGaugeLossShown = false;
             if (r.PeriodicDamage != null && (r.Behavior & StatusBehavior.DamageOverTime) != 0)
             {
@@ -430,14 +436,17 @@ namespace FightingAllstar.Presentation.Combat
                 else
                 {
                     var timing = r.PeriodicDamage.Timing == StatusTickTiming.None
-                        ? string.Empty : " at " + Label(r.PeriodicDamage.Timing.ToString()).ToLowerInvariant();
+                        ? string.Empty
+                        : r.PeriodicDamage.Timing == StatusTickTiming.OnExpire
+                            ? " when it expires"
+                            : " at " + Label(r.PeriodicDamage.Timing.ToString()).ToLowerInvariant();
                     parts.Add("Deals " + damage + timing + ".");
                 }
             }
             if (r.EndTurnPowerGaugeLoss > 0 && !endTurnPowerGaugeLossShown)
                 parts.Add("Reduces Power Gauge by " + r.EndTurnPowerGaugeLoss + " at the end of the target's turn.");
-            if (r.DebuffImmunity) parts.Add("Prevents debuffs.");
-            if (r.AdditionalDamageImmunity) parts.Add("Prevents additional damage.");
+            if (r.DebuffImmunity) parts.Add("Prevents debuffs, elemental auras, and elemental reaction effects.");
+            if (r.AdditionalDamageImmunity) parts.Add("Prevents additional damage and elemental reactions.");
             if (r.DamageImmunity) parts.Add("Immune to all damage, including ultimates, additional damage and DOT.");
             if (r.HasTaunt) parts.Add("Forces enemy single-target cards to target this fighter.");
             if (r.EvadeAttacks) parts.Add("Evades attacks.");

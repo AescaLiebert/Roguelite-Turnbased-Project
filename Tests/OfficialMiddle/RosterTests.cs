@@ -408,7 +408,7 @@ internal static partial class Program
         var ult = InjectCard(st, pIori, 0);
         var after = PlaySingle(st, ult, st.Opponent.Fighters[0].Id, "iori-ult");
         var ioriAfter = after.Player.Fighters[0];
-        Check(StatusSystem.Count(ioriAfter, recipeId: "status.orochi-iori97.ult-basic-up") == 1, "Orochi Iori Ult applies BasicStats +50%.");
+        Check(StatusSystem.Count(ioriAfter, recipeId: "status.buff.stat.basic") == 1, "Orochi Iori Ult applies BasicStats +50%.");
         Check(StatusSystem.Count(after.Opponent.Fighters[0], recipeId: "status.decrease.defense") == 1, "Orochi Iori Ult applies target DEF -30%.");
         Check(StatusSystem.Count(ioriAfter, recipeId: "status.orochi-iori97.riot-of-blood") == 1, "Orochi Iori passive triggers Riot of Blood AfterAction on Ultimate.");
     }
@@ -533,6 +533,14 @@ internal static partial class Program
         var s2 = InjectCard(stCtr, stCtr.Player.Fighters[0], 2, rank: 3);
         var afterStance = PlaySingle(stCtr, s2, stCtr.Player.Fighters[0].Id, "bei-s2");
         Check(StatusSystem.Count(afterStance.Player.Fighters[0], recipeId: "status.stance.counter") == 1, "Beidou S2 applies Tidecaller stance.");
+        for (var t = 0; t < 4; t++)
+        {
+            afterStance.Player.Fighters[0].Statuses.Advance(StatusDurationClock.TargetTurnEnd);
+            afterStance.Player.Fighters[0].Statuses.Advance(StatusDurationClock.SourceTurnEnd, afterStance.Player.Fighters[0].Id);
+            afterStance.Player.Fighters[0].Statuses.Advance(StatusDurationClock.TargetTurnStart);
+        }
+        Check(StatusSystem.Count(afterStance.Player.Fighters[0], recipeId: "status.stance.counter") == 1,
+            "Beidou Tidecaller stance remains permanent until triggered.");
 
         // Enemy attacks Beidou -> AoE Electro counter fires once and removes stance
         var eAtk = InjectCard(afterStance, afterStance.Opponent.Fighters[0], 1, rank: 1);

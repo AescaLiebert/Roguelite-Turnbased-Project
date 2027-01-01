@@ -104,6 +104,15 @@ namespace FightingAllstar.Core.Content
             id == ElementalReactionId.Swirl ||
             id == ElementalReactionId.Burning;
 
+        public static bool IsAmplifying(ElementalReactionId id) =>
+            id == ElementalReactionId.Melt ||
+            id == ElementalReactionId.Vaporize ||
+            id == ElementalReactionId.ReverseMelt ||
+            id == ElementalReactionId.ReverseVaporize;
+
+        public static bool IsAdditionalDamageReaction(ElementalReactionId id) =>
+            IsTransformative(id) || IsAmplifying(id);
+
         public ElementalReactionDefinition FindReaction(ElementalReactionId id) =>
             Reactions?.Find(r => r != null && r.Id == id);
 

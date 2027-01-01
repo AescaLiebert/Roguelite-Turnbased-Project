@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9666d9fe4691a054dae7deae827391e9, type: 3}
   m_Name: IncreaseATK-Related
   m_EditorClassIdentifier: Assembly-CSharp::FightingAllstar.Presentation.Combat.StatusVisualData
-  id: status.increase.attack-related
+  id: status.buff.stat.attack-related
   displayName: ATK-Related UP
   icon: {fileID: 21300000, guid: c21c29d49206958488119a6557970872, type: 3}
   actorVisualEffect: 2
@@ -20,6 +20,7 @@ MonoBehaviour:
   polarity: 0
   keywords:
   - Increase ATK-Related
+  - status.buff.stat.attack-related
   - status.increase.attack-related
   description: 
   useRecipeDescription: 0

@@ -64,7 +64,7 @@ namespace FightingAllstar.Presentation.Combat
                 }
                 if (cause?.Kind == BattleEventKind.DamageApplied && TryView(cause.SourceId, out var attacker))
                     slot.Visual.ImpactFrom(attacker.position);
-                slot.Visual.Synchronize(pair.Value, cause?.Kind == BattleEventKind.StatusApplied,
+                slot.Visual.Synchronize(BattleCharacterInspector.EffectiveShield(fighter, pair.Value), cause?.Kind == BattleEventKind.StatusApplied,
                     cause?.Kind == BattleEventKind.DamageApplied, Time.unscaledTime);
             }
             foreach (var slot in new List<ProfiledShieldSlot>(_profiledShields.Values))

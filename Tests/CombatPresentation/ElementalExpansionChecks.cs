@@ -37,9 +37,6 @@ internal static partial class BattlePlaybackChecks
         foreach (var target in charged.Opponent.LivingActive())
         {
             target.ElementStatuses.Apply(ElementId.Hydro, "setup", "hydro:" + target.Id);
-            StatusSystem.Apply(target, "immune", TeamSide.Opponent,
-                new StatusRecipeDefinition { Id = "charged-immunity", Polarity = StatusPolarity.Buff, DebuffImmunity = true },
-                "charged-immunity", "fixture", 1);
         }
         charged.Opponent.Fighters[0].ElementStatuses.Instances[0].RemainingDuration = 1;
         var chargedNext = PlayKind(charged, CardCategory.Attack, EffectTargetScope.SelectedEnemy, zeroElectro);
@@ -60,8 +57,10 @@ internal static partial class BattlePlaybackChecks
             Check(status.RemainingDuration == 2 && status.FixedDamageSnapshot == 1000, "Charged spread did not use a two-turn level snapshot.");
             Check(!target.Statuses.Instances.Any(s => s.RecipeId == "status.reaction.charged"), "Charged entered the ordinary status container.");
             Check(target.ElementStatuses.Has(ElementId.Hydro), "Charged consumed Hydro.");
-            StatusSystem.Remove(target, StatusPolarity.Debuff, true);
-            Check(target.ElementStatuses.HasReaction(ElementalReactionId.ElectroCharged), "Cleanse removed an elemental reaction status.");
+            var cleanseCopy = target.Clone();
+            Check(StatusSystem.Remove(cleanseCopy, StatusPolarity.Debuff, true) > 0 &&
+                !cleanseCopy.ElementStatuses.HasReaction(ElementalReactionId.ElectroCharged) &&
+                !cleanseCopy.ElementStatuses.Has(ElementId.Hydro), "Cleanse did not remove Electro-Charged and elemental aura.");
         }
         Check(chargedNext.Opponent.Fighters[0].ElementStatuses.Has(ElementId.Electro) && chargedNext.Opponent.Fighters[0].ElementStatuses.Instances.First(s => s.Element == ElementId.Hydro).RemainingDuration == 1,
             "Charged consumed incoming Electro or refreshed existing Hydro.");
@@ -97,10 +96,6 @@ internal static partial class BattlePlaybackChecks
         Check(lateTick.Opponent.Fighters[1].ElementStatuses.ReactionStatuses.Any(s => s.Reaction == ElementalReactionId.ElectroCharged && s.RemainingDuration == 2), "Charged tick did not spread to newly Hydro neighbor with full duration.");
         Check(lateTick.Events.Skip(lateStart.Events.Count).Count(e => e.Kind == BattleEventKind.DamageApplied && e.StatusRecipeId == "status.reaction.charged") == 1, "New spread ticked in the same batch.");
         var superconduct = ElementFixture(); superconduct.Player.Fighters[0].Level = 10; DotBonus(superconduct.Player.Fighters[0], 5000);
-        foreach (var recipient in superconduct.Opponent.LivingActive())
-            StatusSystem.Apply(recipient, "immune", TeamSide.Opponent,
-                new StatusRecipeDefinition { Id = "superconduct-immunity", Polarity = StatusPolarity.Buff, DebuffImmunity = true },
-                "superconduct-immunity", "fixture", 1);
         superconduct.Opponent.Fighters[0].ElementStatuses.Apply(ElementId.Cryo, "setup", "cryo");
         var superNext = PlayKind(superconduct, CardCategory.Attack, EffectTargetScope.SelectedEnemy, zeroElectro);
         var firstSuperconduct = superNext.Events.Skip(superconduct.Events.Count)
@@ -114,8 +109,9 @@ internal static partial class BattlePlaybackChecks
             var status = recipient.ElementStatuses.ReactionStatuses.Single(s => s.Reaction == ElementalReactionId.Superconduct);
             Check(status.RemainingDuration == 2, "Superconduct must last two turns.");
             Check(!recipient.Statuses.Instances.Any(s => s.RecipeId == "status.reaction.superconduct"), "Superconduct entered the ordinary status container.");
-            StatusSystem.Remove(recipient, StatusPolarity.Debuff, true);
-            Check(recipient.ElementStatuses.HasReaction(ElementalReactionId.Superconduct), "Cleanse removed Superconduct.");
+            var cleanseCopy = recipient.Clone();
+            Check(StatusSystem.Remove(cleanseCopy, StatusPolarity.Debuff, true) > 0 &&
+                !cleanseCopy.ElementStatuses.HasReaction(ElementalReactionId.Superconduct), "Cleanse did not remove Superconduct.");
             foreach (var family in new[] { DamageFamily.Normal, DamageFamily.True, DamageFamily.Additional, DamageFamily.DamageOverTime })
             {
                 var policy = StatusSystem.BuildDamagePolicy(superNext.Player.Fighters[0], recipient, family);
@@ -203,8 +199,6 @@ internal static partial class BattlePlaybackChecks
             source.Stats.ElementalModifiers.Add(new ElementalModifierDefinition { Element=ElementId.Pyro,DamageDealtBp=2000 });
             target.Stats.ElementalModifiers.Add(new ElementalModifierDefinition { Element=ElementId.Pyro,ResistanceBp=2000 });
             target.ElementStatuses.Apply(existing,"setup","burning");
-            StatusSystem.Apply(target,"immune",TeamSide.Opponent,
-                new StatusRecipeDefinition { Id="burning-immunity",Polarity=StatusPolarity.Buff,DebuffImmunity=true },"immune","fixture",1);
             var hit=ElementAttack(existing==ElementId.Pyro?ElementId.Dendro:ElementId.Pyro,3);
             var next=PlayKind(state,CardCategory.Attack,EffectTargetScope.SelectedEnemy,hit);
             var damage=next.Events.Skip(state.Events.Count).Where(e=>e.Kind==BattleEventKind.DamageApplied &&
