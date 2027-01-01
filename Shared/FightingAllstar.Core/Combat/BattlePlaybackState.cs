@@ -45,6 +45,12 @@ namespace FightingAllstar.Core.Combat
             if (target != null && item.ElementalReactionStatusesAfter != null)
                 target.ElementStatuses.ReactionStatuses = item.ElementalReactionStatusesAfter.ConvertAll(status => status.Clone());
             if (target != null && item.ShieldChanged) target.Shield = item.ShieldAfter;
+            if (target != null && !string.IsNullOrEmpty(item.PassiveCounterKey))
+            {
+                var counter = target.PassiveCounters.Find(c => c.Key == item.PassiveCounterKey);
+                if (counter == null) target.PassiveCounters.Add(new PassiveCounterState { Key = item.PassiveCounterKey, Value = item.PassiveCounterValueAfter });
+                else counter.Value = item.PassiveCounterValueAfter;
+            }
             if (source != null && item.PowerGaugeAfter >= 0 && item.Kind != BattleEventKind.PowerGaugeChanged)
                 source.PowerGauge = item.PowerGaugeAfter;
             if (source != null && item.PowerGaugeRemainderAfter >= 0 && item.Kind != BattleEventKind.PowerGaugeChanged)
@@ -126,7 +132,27 @@ namespace FightingAllstar.Core.Combat
                     if (source != null)
                     {
                         source.IsAlive = false;
-                        source.Health = source.PowerGauge = source.Shield = 0;
+                        source.Health = source.PowerGauge = source.PowerGaugeRemainderBp = source.Shield = 0;
+                        source.Statuses?.Instances.Clear();
+                        source.ElementStatuses?.Instances.Clear();
+                        source.ElementStatuses?.ReactionStatuses.Clear();
+                        source.PassiveContributions?.Clear();
+                    }
+                    break;
+                case BattleEventKind.FighterRevived:
+                    if (source != null)
+                    {
+                        source.IsAlive = true;
+                        source.IsReserve = false;
+                        if (item.DestinationIndex >= 0) source.FormationSlot = item.DestinationIndex;
+                        source.Health = item.HealthAfter > 0 ? item.HealthAfter : item.Amount;
+                        source.Shield = 0;
+                        source.PowerGauge = 0;
+                        source.PowerGaugeRemainderBp = 0;
+                        source.Statuses?.Instances.Clear();
+                        source.ElementStatuses?.Instances.Clear();
+                        source.ElementStatuses?.ReactionStatuses.Clear();
+                        source.PassiveContributions?.Clear();
                     }
                     break;
                 case BattleEventKind.ReserveEntered:

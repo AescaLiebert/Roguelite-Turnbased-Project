@@ -29,7 +29,7 @@ MonoBehaviour:
   passiveDefinition: {fileID: 11400000, guid: 0321641549787b042acb5e0986be5f7c, type: 2}
   studioSchema: 1
   studioMetadataJson: '{"CategoryId":1329,"MainPhase":1,"SubPhase":4,"SchemaVersion":1,"RuntimeReady":true,"Id":"fighter.heavyd94","SourceId":"fighter.heavyd94","SourceRecord":0,"DisplayName":"Heavy
-    D! 94","FamilyId":"family.heavy-d","Role":"Glass Attacker","SeriesId":"series.kof94","AttributeId":"attribute.red","RarityId":"rarity.sr","TraitIds":["trait.american","trait.series-kof"],"BaseStats":{"Attack":390,"Defense":180,"MaxHealth":4100,"CombatClass":3000,"HasDerivedCombatClass":false,"CombatClassReferenceValue":0,"CombatClassFlatBonus":0,"ConstellationCombatClassBonus":0,"CombatClassReferenceScore":0,"CombatClassGrowthScore":0,"PierceBp":2000,"ResistanceBp":1000,"RegenerationBp":1000,"CritChanceBp":3000,"CritDamageBp":16000,"CritResistanceBp":5000,"CritDefenseBp":1500,"RecoveryBp":11000,"BlockChanceBp":500,"BlockPowerBp":2000,"LifeStealBp":1600,"EvadeBp":0,"PerceptionBp":10000,"ControlBp":10000,"AvoidanceBp":10000,"ReflectDamageBp":0,"DamageOverTimeDealtBp":0,"DamageDealtBp":0,"AdditionalDamageDealtBp":0,"ShieldEfficiencyBp":0,"ElementalModifiers":[]},"StatGrowth":{"AttackBp":2635,"DefenseBp":2635,"HealthBp":2635,"CombatClassBp":0},"ArtifactLoadout":[],"Skills":[],"PassiveId":"fighter.heavyd94.passive.source","PassiveSource":{"SourceType":"On-Field","Description":"Reduces
+    D! 94","FamilyId":"family.heavy-d","Role":"Glass Attacker","SeriesId":"series.kof94","AttributeId":"attribute.red","RarityId":"rarity.sr","TraitIds":["trait.american","trait.series-kof"],"BaseStats":{"Attack":390,"Defense":180,"MaxHealth":4100,"CombatClass":3000,"HasDerivedCombatClass":false,"CombatClassReferenceValue":0,"CombatClassFlatBonus":0,"ConstellationCombatClassBonus":0,"CombatClassReferenceScore":0,"CombatClassGrowthScore":0,"PierceBp":2000,"ResistanceBp":1000,"RegenerationBp":1000,"CritChanceBp":3000,"CritDamageBp":16000,"CritResistanceBp":5000,"CritDefenseBp":1500,"RecoveryBp":11000,"BlockChanceBp":500,"BlockPowerBp":2000,"LifeStealBp":1600,"EvadeBp":0,"PerceptionBp":10000,"ControlBp":10000,"AvoidanceBp":10000,"ReflectDamageBp":0,"DamageOverTimeDealtBp":0,"DamageDealtBp":0,"AdditionalDamageDealtBp":0,"ShieldEfficiencyBp":0,"ElementalModifiers":[]},"StatGrowth":{"AttackBp":2235,"DefenseBp":2235,"HealthBp":2235,"CombatClassBp":0},"ArtifactLoadout":[],"Skills":[],"PassiveId":"fighter.heavyd94.passive.source","PassiveSource":{"SourceType":"On-Field","Description":"Reduces
     enemy''s Crit Chance by half of his the hero''s Crit Resistance.","Restriction":"All","Provenance":"CharacterObject","Wording":null},"Passive":null,"HolyRelicSource":null,"ReviewNotes":[],"SourceTraits":[],"SourceStats":[],"UltimateTiers":[],"HasUltimateCardSettings":true,"UltimateCategory":0,"UltimateTargetScope":1,"UltimateDamageAnimation":{"HitCount":2,"Range":0,"Reaction":3,"ReactionTiming":0,"ResolvedHitCount":2},"StatsProvenance":0}'
   studioBundleHash: studio-bundle-v1:68f8855a25c310407fea24a4c70e6e014efc15e6b0bd8031030e4aa01b2d97ca
   studioAuthoringJson: '{"SchemaVersion":5,"Id":"studio.native.25f56b56141afc64ab893cb2f3a2cd99","Name":"Heavy
@@ -63,9 +63,9 @@ MonoBehaviour:
   fighterAwakening: 0
   fighterUltimateLevel: 0
   LevelGrowth:
-    AttackBp: 2635
-    DefenseBp: 2635
-    HealthBp: 2635
+    AttackBp: 2235
+    DefenseBp: 2235
+    HealthBp: 2235
   Classpower: 3000
   attack: 390
   defense: 180

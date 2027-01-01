@@ -11,7 +11,28 @@ namespace FightingAllstar.Core.Combat
     public enum BattleEventKind { BattleStarted, TurnStarted, CardDrawn, CardsMerged, CardMoved, CardPlayed, DamageApplied, HealApplied, StatusApplied, StatusRemoved, FighterDefeated, ReserveEntered, TurnEnded, BattleCompleted, ActionFizzled,
         PassiveStatsChanged, PassiveTriggered, PowerGaugeChanged, CardRemoved, CardRankChanged, CounterStarted, CounterEnded, AttackEvaded, StatusesChanged, ActionTiming, ActionCompleted, StatusResolutionStarted, StatusResolutionEnded, StatusImmuned, RecoveryBlocked, HitStarted, StatusWeaker, TurnPlanCommitted, ElementalReactionTriggered, ElementStatusApplied, ElementStatusesChanged, AbilityVariantChanged,
         EntityCreated, EntityActionStarted, EntityActionEnded, EntityAbsorbedDamage, EntityRemoved,
-        FieldCreated, FieldRemoved, LateGameWarning }
+        FieldCreated, FieldRemoved, LateGameWarning, FighterRevived }
+
+    /// <summary>Armed or triggered revive aura state carried on a fighter outside StatusContainer.</summary>
+    [Serializable]
+    public sealed class PendingReviveState
+    {
+        public string SourceId;
+        public string VfxKey;
+        public int ReviveHealthBp = 4000;
+        public bool ResetToInitialFieldEntry = true;
+        public bool Triggered;
+        public int OriginalFormationSlot;
+        public PendingReviveState Clone() => (PendingReviveState)MemberwiseClone();
+    }
+
+    [Serializable]
+    public sealed class ReviveUsageRecord
+    {
+        public string ReviveId;
+        public int Count;
+        public ReviveUsageRecord Clone() => (ReviveUsageRecord)MemberwiseClone();
+    }
 
     [Serializable]
     public sealed class FighterState
@@ -42,6 +63,27 @@ namespace FightingAllstar.Core.Combat
         public List<TurnAttackContact> TurnAttackContacts = new List<TurnAttackContact>();
         public List<AbilityVariantState> AbilityVariants = new List<AbilityVariantState>();
         public List<PassiveStatContribution> PassiveContributions = new List<PassiveStatContribution>();
+        public PendingReviveState PendingRevive;
+        public List<ReviveUsageRecord> ReviveUsages = new List<ReviveUsageRecord>();
+
+        [Newtonsoft.Json.JsonIgnore]
+        public bool HasTriggeredRevive => !IsAlive && PendingRevive != null && PendingRevive.Triggered;
+
+        public int GetReviveUsageCount(string reviveId)
+        {
+            if (string.IsNullOrWhiteSpace(reviveId) || ReviveUsages == null) return 0;
+            var entry = ReviveUsages.Find(r => r != null && string.Equals(r.ReviveId, reviveId, StringComparison.Ordinal));
+            return entry?.Count ?? 0;
+        }
+
+        public void IncrementReviveUsage(string reviveId)
+        {
+            if (string.IsNullOrWhiteSpace(reviveId)) return;
+            if (ReviveUsages == null) ReviveUsages = new List<ReviveUsageRecord>();
+            var entry = ReviveUsages.Find(r => r != null && string.Equals(r.ReviveId, reviveId, StringComparison.Ordinal));
+            if (entry == null) ReviveUsages.Add(new ReviveUsageRecord { ReviveId = reviveId, Count = 1 });
+            else entry.Count++;
+        }
 
         public FighterState Clone() => Clone(shareDefinition: false);
 
@@ -54,11 +96,13 @@ namespace FightingAllstar.Core.Combat
             StatReductionImmune = StatReductionImmune, FieldPowerGaugeGainBp = FieldPowerGaugeGainBp,
             ConstellationTier = ConstellationTier, Level = Level, ElementStatuses = ElementStatuses?.Clone() ?? new ElementStatusContainer(), OwnerTurnsCompleted = OwnerTurnsCompleted,
             FreezeRecoveryUntilOwnerTurn = FreezeRecoveryUntilOwnerTurn,
-            Statuses = Statuses?.Clone() ?? new StatusContainer() };
+            Statuses = Statuses?.Clone() ?? new StatusContainer(),
+            PendingRevive = PendingRevive?.Clone() };
             foreach (var counter in PassiveCounters) copy.PassiveCounters.Add(counter.Clone());
             if (TurnAttackContacts != null) foreach (var contact in TurnAttackContacts) copy.TurnAttackContacts.Add(contact.Clone());
             foreach (var variant in AbilityVariants) copy.AbilityVariants.Add(variant.Clone());
             foreach (var contribution in PassiveContributions) copy.PassiveContributions.Add(contribution.Clone());
+            if (ReviveUsages != null) foreach (var usage in ReviveUsages) if (usage != null) copy.ReviveUsages.Add(usage.Clone());
             return copy;
         }
         public StatBlock Stats => Definition.BaseStats;
@@ -378,6 +422,8 @@ namespace FightingAllstar.Core.Combat
         public int HealthLost;
         public int HealthRestored;
         public int EffectiveMaxHealth;
+        public string PassiveCounterKey;
+        public int PassiveCounterValueAfter;
         public List<PassiveStatContribution> PassiveContributions = new List<PassiveStatContribution>();
         public BattleEvent Clone()
         {

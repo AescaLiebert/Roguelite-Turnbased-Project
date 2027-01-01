@@ -19,6 +19,7 @@ namespace FightingAllstar.Presentation.Combat
         private readonly Dictionary<string, Pose> _poses = new Dictionary<string, Pose>();
         private readonly Dictionary<string, Vector3> _scales = new Dictionary<string, Vector3>();
         private readonly List<Coroutine> _defeatAnimations = new List<Coroutine>();
+        private readonly Dictionary<string, Coroutine> _defeatByFighter = new Dictionary<string, Coroutine>();
         private string _attacker;
         public BattlePlaybackDriver ProfilePlayback { get; set; }
 
@@ -203,7 +204,9 @@ namespace FightingAllstar.Presentation.Combat
                     foreach (var collider in handledView.GetComponentsInChildren<Collider>()) collider.enabled = false;
                 return;
             }
-            _defeatAnimations.Add(StartCoroutine(Defeat(id)));
+            var routine = StartCoroutine(Defeat(id));
+            _defeatByFighter[id] = routine;
+            _defeatAnimations.Add(routine);
         }
 
         public IEnumerator WaitForDefeatAnimations()
@@ -211,6 +214,7 @@ namespace FightingAllstar.Presentation.Combat
             for (var i = 0; i < _defeatAnimations.Count; i++)
                 if (_defeatAnimations[i] != null) yield return _defeatAnimations[i];
             _defeatAnimations.Clear();
+            _defeatByFighter.Clear();
         }
 
         public IEnumerator RecoverAttacker()
@@ -308,6 +312,7 @@ namespace FightingAllstar.Presentation.Combat
             ClearUltimateReveal();
             UltimateLeadInActive = false;
             _defeatAnimations.Clear();
+            _defeatByFighter.Clear();
             _actionMotion = null;
             _actionMotionDone = true;
             _animationTiming = null;
