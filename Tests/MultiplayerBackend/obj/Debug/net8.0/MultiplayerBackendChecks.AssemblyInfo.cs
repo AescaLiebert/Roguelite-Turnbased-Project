@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MultiplayerBackendChecks")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+60efbbe39422f1bf584b15e0c2bf2b1cc94bdc3a")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+46bfba0db8d0533c0e28a20f6784131bd6b8fe9f")]
 [assembly: System.Reflection.AssemblyProductAttribute("MultiplayerBackendChecks")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MultiplayerBackendChecks")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

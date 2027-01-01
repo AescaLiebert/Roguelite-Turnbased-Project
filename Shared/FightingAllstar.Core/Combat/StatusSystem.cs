@@ -666,11 +666,123 @@ namespace FightingAllstar.Core.Combat
             return fighter?.Statuses?.Instances?.RemoveAll(s => s?.RecipeId == FreezeRecipeId) > 0;
         }
 
+        private static readonly StatId[] BasicStatExpansionOrder = { StatId.Attack, StatId.Defense, StatId.MaxHealth };
+
+        public static string CanonicalBasicStatRecipeId(StatId stat, bool increase) => stat switch
+        {
+            StatId.Attack => increase ? "status.increase.attack" : "status.decrease.atk",
+            StatId.Defense => increase ? "status.increase.DEF" : "status.decrease.defense",
+            StatId.MaxHealth => increase ? "status.increase.hp" : "status.decrease.hp",
+            _ => null
+        };
+
+        private static string CanonicalBasicStatNameKey(StatId stat, bool increase) => stat switch
+        {
+            StatId.Attack => increase ? "ATK UP" : "Decrease ATK",
+            StatId.Defense => increase ? "DEF Up" : "Decrease Defense",
+            StatId.MaxHealth => increase ? "Increase HP" : "Decrease HP",
+            _ => null
+        };
+
+        public static bool IsSplitBasicStatsRecipe(StatusRecipeDefinition recipe)
+        {
+            if (recipe == null || recipe.Color == StatusColor.Grey || recipe.Behavior != StatusBehavior.Stat)
+                return false;
+            if (recipe.Taunt || recipe.EvadeAttacks || recipe.DamageImmunity || recipe.DebuffImmunity ||
+                recipe.AdditionalDamageImmunity || recipe.CardDisableImmunityMask != 0)
+                return false;
+            if (recipe.Reactions != null && recipe.Reactions.Count > 0) return false;
+            if (recipe.StanceChildren != null && recipe.StanceChildren.Count > 0) return false;
+            if (recipe.Modifiers == null || recipe.Modifiers.Count == 0) return false;
+            return recipe.Modifiers.Exists(m => m != null &&
+                m.ResolvedTarget == ModifierTarget.StatBundle &&
+                m.ResolvedBundle == StatBundleKind.BasicStats);
+        }
+
+        /// <summary>
+        /// Splits a plain BasicStats bundle status recipe into 3 separate ATK / DEF / HP recipes using canonical
+        /// status IDs so each stat can be independently refreshed or replaced by other buffs/debuffs of the same ID.
+        /// Non-BasicStats recipes are returned unchanged as a single-element list.
+        /// </summary>
+        public static List<StatusRecipeDefinition> ExpandBasicStatBundle(StatusRecipeDefinition recipe, int potencyBp = 0)
+        {
+            var expanded = new List<StatusRecipeDefinition>();
+            if (recipe == null) return expanded;
+            if (!IsSplitBasicStatsRecipe(recipe))
+            {
+                expanded.Add(recipe);
+                return expanded;
+            }
+
+            var remainingModifiers = new List<StatModifierDefinition>();
+            var resolvedPotency = potencyBp != 0 ? potencyBp : recipe.DefaultPotencyBp;
+            foreach (var modifier in recipe.Modifiers)
+            {
+                if (modifier == null) continue;
+                if (modifier.ResolvedTarget != ModifierTarget.StatBundle ||
+                    modifier.ResolvedBundle != StatBundleKind.BasicStats)
+                {
+                    remainingModifiers.Add(modifier.Clone());
+                    continue;
+                }
+
+                var effectiveAmount = modifier.ScaleByStatusPotency
+                    ? (long)modifier.PotencyCoefficientBp * resolvedPotency / 10000
+                    : modifier.Amount;
+                if (modifier.ResolvedOperation == ModifierOperation.Multiplier) effectiveAmount -= 10000;
+                var isIncrease = effectiveAmount > 0 || (effectiveAmount == 0 && recipe.Polarity != StatusPolarity.Debuff);
+
+                foreach (var stat in BasicStatExpansionOrder)
+                {
+                    var part = recipe.Clone();
+                    part.Id = CanonicalBasicStatRecipeId(stat, isIncrease);
+                    part.NameKey = CanonicalBasicStatNameKey(stat, isIncrease);
+                    var statModifier = modifier.Clone();
+                    statModifier.Target = ModifierTarget.Stat;
+                    statModifier.SerializedTarget = -1;
+                    statModifier.Stat = stat;
+                    statModifier.SerializedStat = -1;
+                    statModifier.Bundle = StatBundleKind.None;
+                    statModifier.SerializedBundle = -1;
+                    statModifier.Operation = ModifierOperation.PercentOfBase;
+                    statModifier.SerializedOperation = -1;
+                    part.Modifiers = new List<StatModifierDefinition> { statModifier };
+                    expanded.Add(part);
+                }
+            }
+
+            if (remainingModifiers.Count > 0)
+            {
+                var remainder = recipe.Clone();
+                remainder.Modifiers = remainingModifiers;
+                expanded.Add(remainder);
+            }
+
+            if (expanded.Count == 0) expanded.Add(recipe);
+            return expanded;
+        }
+
         public static StatusApplyResult Apply(FighterState target, string sourceFighterId, TeamSide sourceSide,
             StatusRecipeDefinition recipe, string instanceId, string rootActionId, long appliedOrder,
             StatusSnapshot snapshot = null, int potencyBp = 0, int stackCount = 1, int duration = 0,
             bool skipNextDurationClock = false, EffectOrigin origin = EffectOrigin.Unspecified)
         {
+            if (IsSplitBasicStatsRecipe(recipe))
+            {
+                var parts = ExpandBasicStatBundle(recipe, potencyBp);
+                StatusApplyResult firstAccepted = null;
+                StatusApplyResult firstResult = null;
+                for (var i = 0; i < parts.Count; i++)
+                {
+                    var partId = string.IsNullOrEmpty(instanceId) ? instanceId : instanceId + ":basic:" + i;
+                    var partResult = Apply(target, sourceFighterId, sourceSide, parts[i], partId, rootActionId,
+                        appliedOrder + i, snapshot, potencyBp, stackCount, duration, skipNextDurationClock, origin);
+                    firstResult ??= partResult;
+                    if (partResult.Accepted && firstAccepted == null) firstAccepted = partResult;
+                }
+                return firstAccepted ?? firstResult ?? new StatusApplyResult { Outcome = StatusApplyOutcome.Rejected, Reason = "Empty BasicStats expansion." };
+            }
+
             if (target == null || !target.IsAlive)
                 return new StatusApplyResult { Outcome = StatusApplyOutcome.Rejected, Reason = "Target is not alive." };
             if (target.Statuses == null) target.Statuses = new StatusContainer();
@@ -685,8 +797,10 @@ namespace FightingAllstar.Core.Combat
             if (recipe?.Id == FreezeRecipeId && IsFreezeRecoveryActive(target))
                 return new StatusApplyResult { Outcome = StatusApplyOutcome.Rejected, Reason = "Freeze recovery." };
             if (recipe != null && recipe.Polarity == StatusPolarity.Debuff && !recipe.BypassDebuffImmunity &&
-                target.Statuses.Instances.Exists(s => s?.Recipe != null && (s.Recipe.DebuffImmunity ||
-                    s.Recipe.ImmuneStatusTags.Exists(tag => recipe.Tags.Contains(tag)))))
+                (target.Statuses.Instances.Exists(s => s?.Recipe != null && (s.Recipe.DebuffImmunity ||
+                    s.Recipe.ImmuneStatusTags.Exists(tag => recipe.Tags.Contains(tag)))) ||
+                 target.PassiveImmuneStatusTags?.Exists(tag => recipe.Tags.Exists(rt =>
+                    string.Equals(rt, tag, StringComparison.OrdinalIgnoreCase))) == true))
                 return new StatusApplyResult { Outcome = StatusApplyOutcome.Rejected, Reason = "Debuff immunity." };
             var result = target.Statuses.Apply(new StatusApplyRequest { Recipe = recipe, InstanceId = instanceId,
                 SourceFighterId = sourceFighterId, SourceSide = sourceSide, TargetFighterId = target.Id,

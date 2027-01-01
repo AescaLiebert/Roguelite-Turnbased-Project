@@ -63,6 +63,7 @@ namespace FightingAllstar.Core.Combat
         public List<TurnAttackContact> TurnAttackContacts = new List<TurnAttackContact>();
         public List<AbilityVariantState> AbilityVariants = new List<AbilityVariantState>();
         public List<PassiveStatContribution> PassiveContributions = new List<PassiveStatContribution>();
+        public List<string> PassiveImmuneStatusTags = new List<string>();
         public PendingReviveState PendingRevive;
         public List<ReviveUsageRecord> ReviveUsages = new List<ReviveUsageRecord>();
 
@@ -102,6 +103,7 @@ namespace FightingAllstar.Core.Combat
             if (TurnAttackContacts != null) foreach (var contact in TurnAttackContacts) copy.TurnAttackContacts.Add(contact.Clone());
             foreach (var variant in AbilityVariants) copy.AbilityVariants.Add(variant.Clone());
             foreach (var contribution in PassiveContributions) copy.PassiveContributions.Add(contribution.Clone());
+            if (PassiveImmuneStatusTags != null) copy.PassiveImmuneStatusTags.AddRange(PassiveImmuneStatusTags);
             if (ReviveUsages != null) foreach (var usage in ReviveUsages) if (usage != null) copy.ReviveUsages.Add(usage.Clone());
             return copy;
         }

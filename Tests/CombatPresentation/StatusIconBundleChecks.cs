@@ -40,8 +40,9 @@ public static class StatusIconBundleChecks
             var target = new FighterState { Id = "bundle-target", Health = 1000, IsAlive = true, Definition = new CharacterDefinition {
                 BaseStats = new StatBlock { Attack = 100, Defense = 100, MaxHealth = 1000 } } };
             StatusSystem.Apply(target, "source", TeamSide.Player, recipe, "single-bundle", "test", 1);
-            Check(target.Statuses.Instances.Count == 1 && CombatDetailFormatter.BasicStatBundleIcons(target.Statuses.Instances[0]).Count == 3,
-                "One real status application projects three visual icons.");
+            Check(target.Statuses.Instances.Count == 3 &&
+                target.Statuses.Instances.Select(s => s.RecipeId).SequenceEqual(expected),
+                "BasicStats splits into 3 separate ATK/DEF/HP status instances using canonical status IDs.");
             var stats = StatusSystem.GetEffectiveStats(target);
             Check(stats.Attack == (up ? 125 : 75) && stats.Defense == (up ? 125 : 75) && stats.MaxHealth == (up ? 1250 : 750), "All three gameplay stats are still modified exactly once.");
             var mirrored = recipe.Clone(); var modifier = mirrored.Modifiers[0];

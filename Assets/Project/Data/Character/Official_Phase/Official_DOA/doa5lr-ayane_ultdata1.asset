@@ -220,6 +220,20 @@ MonoBehaviour:
         IgnoreCritDefenseBp: 0
         ImmuneStatusTags: []
         ImmuneReactions: 
+        HudPresentation:
+          Zone: 0
+          ColorHex: 
+          IconKey: 
+          CounterKey: 
+          MaxValue: 0
+          MaxValueByLevel:
+            MinLevel: 1
+            MaxLevel: 90
+            MinValue: 0
+            MaxValue: 0
+          ShowAmountLabel: 1
+          ShowWhenZero: 0
+          SortOrder: 0
       StatTransfer:
         CoefficientBp: 5000
         Stats: 0000000001000000i
@@ -370,6 +384,20 @@ MonoBehaviour:
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
           ImmuneReactions: 
+          HudPresentation:
+            Zone: 0
+            ColorHex: 
+            IconKey: 
+            CounterKey: 
+            MaxValue: 0
+            MaxValueByLevel:
+              MinLevel: 1
+              MaxLevel: 90
+              MinValue: 0
+              MaxValue: 0
+            ShowAmountLabel: 1
+            ShowWhenZero: 0
+            SortOrder: 0
         TargetStatus:
           DamageInfusionElement: 0
           StructuralEntityMarker: 0
@@ -517,6 +545,26 @@ MonoBehaviour:
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
           ImmuneReactions: 
+          HudPresentation:
+            Zone: 0
+            ColorHex: 
+            IconKey: 
+            CounterKey: 
+            MaxValue: 0
+            MaxValueByLevel:
+              MinLevel: 1
+              MaxLevel: 90
+              MinValue: 0
+              MaxValue: 0
+            ShowAmountLabel: 1
+            ShowWhenZero: 0
+            SortOrder: 0
+      ReviveRecipe:
+        Id: 
+        HealthBp: 4000
+        MaxTriggersPerBattle: 1
+        ResetToInitialFieldEntry: 1
+        VfxKey: revive.golden-wings
       StatusDurationOverride: 0
       StatusStackCount: 1
       StatusPotencyBp: 0
@@ -758,6 +806,20 @@ MonoBehaviour:
         IgnoreCritDefenseBp: 0
         ImmuneStatusTags: []
         ImmuneReactions: 
+        HudPresentation:
+          Zone: 0
+          ColorHex: 
+          IconKey: 
+          CounterKey: 
+          MaxValue: 0
+          MaxValueByLevel:
+            MinLevel: 1
+            MaxLevel: 90
+            MinValue: 0
+            MaxValue: 0
+          ShowAmountLabel: 1
+          ShowWhenZero: 0
+          SortOrder: 0
       StatTransfer:
         CoefficientBp: 5000
         Stats: 0000000001000000i
@@ -908,6 +970,20 @@ MonoBehaviour:
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
           ImmuneReactions: 
+          HudPresentation:
+            Zone: 0
+            ColorHex: 
+            IconKey: 
+            CounterKey: 
+            MaxValue: 0
+            MaxValueByLevel:
+              MinLevel: 1
+              MaxLevel: 90
+              MinValue: 0
+              MaxValue: 0
+            ShowAmountLabel: 1
+            ShowWhenZero: 0
+            SortOrder: 0
         TargetStatus:
           DamageInfusionElement: 0
           StructuralEntityMarker: 0
@@ -1055,6 +1131,26 @@ MonoBehaviour:
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
           ImmuneReactions: 
+          HudPresentation:
+            Zone: 0
+            ColorHex: 
+            IconKey: 
+            CounterKey: 
+            MaxValue: 0
+            MaxValueByLevel:
+              MinLevel: 1
+              MaxLevel: 90
+              MinValue: 0
+              MaxValue: 0
+            ShowAmountLabel: 1
+            ShowWhenZero: 0
+            SortOrder: 0
+      ReviveRecipe:
+        Id: 
+        HealthBp: 4000
+        MaxTriggersPerBattle: 1
+        ResetToInitialFieldEntry: 1
+        VfxKey: revive.golden-wings
       StatusDurationOverride: 0
       StatusStackCount: 1
       StatusPotencyBp: 0
@@ -1296,6 +1392,20 @@ MonoBehaviour:
         IgnoreCritDefenseBp: 0
         ImmuneStatusTags: []
         ImmuneReactions: 
+        HudPresentation:
+          Zone: 0
+          ColorHex: 
+          IconKey: 
+          CounterKey: 
+          MaxValue: 0
+          MaxValueByLevel:
+            MinLevel: 1
+            MaxLevel: 90
+            MinValue: 0
+            MaxValue: 0
+          ShowAmountLabel: 1
+          ShowWhenZero: 0
+          SortOrder: 0
       StatTransfer:
         CoefficientBp: 5000
         Stats: 0000000001000000i
@@ -1446,6 +1556,20 @@ MonoBehaviour:
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
           ImmuneReactions: 
+          HudPresentation:
+            Zone: 0
+            ColorHex: 
+            IconKey: 
+            CounterKey: 
+            MaxValue: 0
+            MaxValueByLevel:
+              MinLevel: 1
+              MaxLevel: 90
+              MinValue: 0
+              MaxValue: 0
+            ShowAmountLabel: 1
+            ShowWhenZero: 0
+            SortOrder: 0
         TargetStatus:
           DamageInfusionElement: 0
           StructuralEntityMarker: 0
@@ -1593,6 +1717,26 @@ MonoBehaviour:
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
           ImmuneReactions: 
+          HudPresentation:
+            Zone: 0
+            ColorHex: 
+            IconKey: 
+            CounterKey: 
+            MaxValue: 0
+            MaxValueByLevel:
+              MinLevel: 1
+              MaxLevel: 90
+              MinValue: 0
+              MaxValue: 0
+            ShowAmountLabel: 1
+            ShowWhenZero: 0
+            SortOrder: 0
+      ReviveRecipe:
+        Id: 
+        HealthBp: 4000
+        MaxTriggersPerBattle: 1
+        ResetToInitialFieldEntry: 1
+        VfxKey: revive.golden-wings
       StatusDurationOverride: 0
       StatusStackCount: 1
       StatusPotencyBp: 0
@@ -1834,6 +1978,20 @@ MonoBehaviour:
         IgnoreCritDefenseBp: 0
         ImmuneStatusTags: []
         ImmuneReactions: 
+        HudPresentation:
+          Zone: 0
+          ColorHex: 
+          IconKey: 
+          CounterKey: 
+          MaxValue: 0
+          MaxValueByLevel:
+            MinLevel: 1
+            MaxLevel: 90
+            MinValue: 0
+            MaxValue: 0
+          ShowAmountLabel: 1
+          ShowWhenZero: 0
+          SortOrder: 0
       StatTransfer:
         CoefficientBp: 5000
         Stats: 0000000001000000i
@@ -1984,6 +2142,20 @@ MonoBehaviour:
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
           ImmuneReactions: 
+          HudPresentation:
+            Zone: 0
+            ColorHex: 
+            IconKey: 
+            CounterKey: 
+            MaxValue: 0
+            MaxValueByLevel:
+              MinLevel: 1
+              MaxLevel: 90
+              MinValue: 0
+              MaxValue: 0
+            ShowAmountLabel: 1
+            ShowWhenZero: 0
+            SortOrder: 0
         TargetStatus:
           DamageInfusionElement: 0
           StructuralEntityMarker: 0
@@ -2131,6 +2303,26 @@ MonoBehaviour:
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
           ImmuneReactions: 
+          HudPresentation:
+            Zone: 0
+            ColorHex: 
+            IconKey: 
+            CounterKey: 
+            MaxValue: 0
+            MaxValueByLevel:
+              MinLevel: 1
+              MaxLevel: 90
+              MinValue: 0
+              MaxValue: 0
+            ShowAmountLabel: 1
+            ShowWhenZero: 0
+            SortOrder: 0
+      ReviveRecipe:
+        Id: 
+        HealthBp: 4000
+        MaxTriggersPerBattle: 1
+        ResetToInitialFieldEntry: 1
+        VfxKey: revive.golden-wings
       StatusDurationOverride: 0
       StatusStackCount: 1
       StatusPotencyBp: 0
@@ -2372,6 +2564,20 @@ MonoBehaviour:
         IgnoreCritDefenseBp: 0
         ImmuneStatusTags: []
         ImmuneReactions: 
+        HudPresentation:
+          Zone: 0
+          ColorHex: 
+          IconKey: 
+          CounterKey: 
+          MaxValue: 0
+          MaxValueByLevel:
+            MinLevel: 1
+            MaxLevel: 90
+            MinValue: 0
+            MaxValue: 0
+          ShowAmountLabel: 1
+          ShowWhenZero: 0
+          SortOrder: 0
       StatTransfer:
         CoefficientBp: 5000
         Stats: 0000000001000000i
@@ -2522,6 +2728,20 @@ MonoBehaviour:
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
           ImmuneReactions: 
+          HudPresentation:
+            Zone: 0
+            ColorHex: 
+            IconKey: 
+            CounterKey: 
+            MaxValue: 0
+            MaxValueByLevel:
+              MinLevel: 1
+              MaxLevel: 90
+              MinValue: 0
+              MaxValue: 0
+            ShowAmountLabel: 1
+            ShowWhenZero: 0
+            SortOrder: 0
         TargetStatus:
           DamageInfusionElement: 0
           StructuralEntityMarker: 0
@@ -2669,6 +2889,26 @@ MonoBehaviour:
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
           ImmuneReactions: 
+          HudPresentation:
+            Zone: 0
+            ColorHex: 
+            IconKey: 
+            CounterKey: 
+            MaxValue: 0
+            MaxValueByLevel:
+              MinLevel: 1
+              MaxLevel: 90
+              MinValue: 0
+              MaxValue: 0
+            ShowAmountLabel: 1
+            ShowWhenZero: 0
+            SortOrder: 0
+      ReviveRecipe:
+        Id: 
+        HealthBp: 4000
+        MaxTriggersPerBattle: 1
+        ResetToInitialFieldEntry: 1
+        VfxKey: revive.golden-wings
       StatusDurationOverride: 0
       StatusStackCount: 1
       StatusPotencyBp: 0
@@ -2910,6 +3150,20 @@ MonoBehaviour:
         IgnoreCritDefenseBp: 0
         ImmuneStatusTags: []
         ImmuneReactions: 
+        HudPresentation:
+          Zone: 0
+          ColorHex: 
+          IconKey: 
+          CounterKey: 
+          MaxValue: 0
+          MaxValueByLevel:
+            MinLevel: 1
+            MaxLevel: 90
+            MinValue: 0
+            MaxValue: 0
+          ShowAmountLabel: 1
+          ShowWhenZero: 0
+          SortOrder: 0
       StatTransfer:
         CoefficientBp: 5000
         Stats: 0000000001000000i
@@ -3060,6 +3314,20 @@ MonoBehaviour:
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
           ImmuneReactions: 
+          HudPresentation:
+            Zone: 0
+            ColorHex: 
+            IconKey: 
+            CounterKey: 
+            MaxValue: 0
+            MaxValueByLevel:
+              MinLevel: 1
+              MaxLevel: 90
+              MinValue: 0
+              MaxValue: 0
+            ShowAmountLabel: 1
+            ShowWhenZero: 0
+            SortOrder: 0
         TargetStatus:
           DamageInfusionElement: 0
           StructuralEntityMarker: 0
@@ -3207,6 +3475,26 @@ MonoBehaviour:
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
           ImmuneReactions: 
+          HudPresentation:
+            Zone: 0
+            ColorHex: 
+            IconKey: 
+            CounterKey: 
+            MaxValue: 0
+            MaxValueByLevel:
+              MinLevel: 1
+              MaxLevel: 90
+              MinValue: 0
+              MaxValue: 0
+            ShowAmountLabel: 1
+            ShowWhenZero: 0
+            SortOrder: 0
+      ReviveRecipe:
+        Id: 
+        HealthBp: 4000
+        MaxTriggersPerBattle: 1
+        ResetToInitialFieldEntry: 1
+        VfxKey: revive.golden-wings
       StatusDurationOverride: 0
       StatusStackCount: 1
       StatusPotencyBp: 0
@@ -3245,7 +3533,7 @@ MonoBehaviour:
       Batches: []
       Sequence: []
   studioSchema: 1
-  studioDefinitionJson: "[{\"Category\":0,\"Tier\":0,\"SourceLabel\":\"[DOA5LR] Ayane \xB7 Ultimate\",\"Description\":\"\u0E25\u0E1A\u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E17\u0E35\u0E21\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14 \u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 300%\",\"SourceDescription\":\"\u0E25\u0E1A\u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E17\u0E35\u0E21\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14 \u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 300%\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":0,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.official.doa5lr-ayane.ult.cl0\",\"Kind\":3,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":4,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null,\"Field\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":5,\"Range\":0,\"Reaction\":2,\"ReactionTiming\":0,\"ResolvedHitCount\":5},\"Spread\":null,\"Id\":\"fighter.official.doa5lr-ayane.ult.t0\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":30000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":5,\"Summon\":null,\"Field\":null},\"Provenance\":0,\"Wording\":{\"Text\":\"<color=#38BDF8>Cleanse Debuffs from all allies</color> and inflict damage equal to <color=#FBBF24><b>300%</b></color> of Attack on all enemies.\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Category\":0,\"Tier\":1,\"SourceLabel\":\"[DOA5LR] Ayane \xB7 Ultimate\",\"Description\":\"\u0E25\u0E1A\u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E17\u0E35\u0E21\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14 \u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 330%\",\"SourceDescription\":\"\u0E25\u0E1A\u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E17\u0E35\u0E21\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14 \u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 330%\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":0,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.official.doa5lr-ayane.ult.cl1\",\"Kind\":3,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":4,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null,\"Field\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":5,\"Range\":0,\"Reaction\":2,\"ReactionTiming\":0,\"ResolvedHitCount\":5},\"Spread\":null,\"Id\":\"fighter.official.doa5lr-ayane.ult.t1\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":33000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":5,\"Summon\":null,\"Field\":null},\"Provenance\":0,\"Wording\":{\"Text\":\"<color=#38BDF8>Cleanse Debuffs from all allies</color> and inflict damage equal to <color=#FBBF24><b>330%</b></color> of Attack on all enemies.\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Category\":0,\"Tier\":2,\"SourceLabel\":\"[DOA5LR] Ayane \xB7 Ultimate\",\"Description\":\"\u0E25\u0E1A\u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E17\u0E35\u0E21\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14 \u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 360%\",\"SourceDescription\":\"\u0E25\u0E1A\u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E17\u0E35\u0E21\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14 \u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 360%\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":0,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.official.doa5lr-ayane.ult.cl2\",\"Kind\":3,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":4,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null,\"Field\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":5,\"Range\":0,\"Reaction\":2,\"ReactionTiming\":0,\"ResolvedHitCount\":5},\"Spread\":null,\"Id\":\"fighter.official.doa5lr-ayane.ult.t2\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":36000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":5,\"Summon\":null,\"Field\":null},\"Provenance\":0,\"Wording\":{\"Text\":\"<color=#38BDF8>Cleanse Debuffs from all allies</color> and inflict damage equal to <color=#FBBF24><b>360%</b></color> of Attack on all enemies.\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Category\":0,\"Tier\":3,\"SourceLabel\":\"[DOA5LR] Ayane \xB7 Ultimate\",\"Description\":\"\u0E25\u0E1A\u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E17\u0E35\u0E21\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14 \u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 390%\",\"SourceDescription\":\"\u0E25\u0E1A\u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E17\u0E35\u0E21\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14 \u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 390%\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":0,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.official.doa5lr-ayane.ult.cl3\",\"Kind\":3,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":4,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null,\"Field\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":5,\"Range\":0,\"Reaction\":2,\"ReactionTiming\":0,\"ResolvedHitCount\":5},\"Spread\":null,\"Id\":\"fighter.official.doa5lr-ayane.ult.t3\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":39000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":5,\"Summon\":null,\"Field\":null},\"Provenance\":0,\"Wording\":{\"Text\":\"<color=#38BDF8>Cleanse Debuffs from all allies</color> and inflict damage equal to <color=#FBBF24><b>390%</b></color> of Attack on all enemies.\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Category\":0,\"Tier\":4,\"SourceLabel\":\"[DOA5LR] Ayane \xB7 Ultimate\",\"Description\":\"\u0E25\u0E1A\u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E17\u0E35\u0E21\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14 \u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 420%\",\"SourceDescription\":\"\u0E25\u0E1A\u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E17\u0E35\u0E21\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14 \u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 420%\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":0,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.official.doa5lr-ayane.ult.cl4\",\"Kind\":3,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":4,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null,\"Field\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":5,\"Range\":0,\"Reaction\":2,\"ReactionTiming\":0,\"ResolvedHitCount\":5},\"Spread\":null,\"Id\":\"fighter.official.doa5lr-ayane.ult.t4\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":42000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":5,\"Summon\":null,\"Field\":null},\"Provenance\":0,\"Wording\":{\"Text\":\"<color=#38BDF8>Cleanse Debuffs from all allies</color> and inflict damage equal to <color=#FBBF24><b>420%</b></color> of Attack on all enemies.\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Category\":0,\"Tier\":5,\"SourceLabel\":\"[DOA5LR] Ayane \xB7 Ultimate\",\"Description\":\"\u0E25\u0E1A\u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E17\u0E35\u0E21\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14 \u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 450%\",\"SourceDescription\":\"\u0E25\u0E1A\u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E17\u0E35\u0E21\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14 \u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 450%\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":0,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.official.doa5lr-ayane.ult.cl5\",\"Kind\":3,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":4,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null,\"Field\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":5,\"Range\":0,\"Reaction\":2,\"ReactionTiming\":0,\"ResolvedHitCount\":5},\"Spread\":null,\"Id\":\"fighter.official.doa5lr-ayane.ult.t5\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":45000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":5,\"Summon\":null,\"Field\":null},\"Provenance\":0,\"Wording\":{\"Text\":\"<color=#38BDF8>Cleanse Debuffs from all allies</color> and inflict damage equal to <color=#FBBF24><b>450%</b></color> of Attack on all enemies.\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}}]"
+  studioDefinitionJson: "[{\"Category\":0,\"Tier\":0,\"SourceLabel\":\"[DOA5LR] Ayane \xB7 Ultimate\",\"Description\":\"\u0E25\u0E1A\u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E17\u0E35\u0E21\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14 \u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 300%\",\"SourceDescription\":\"\u0E25\u0E1A\u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E17\u0E35\u0E21\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14 \u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 300%\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":0,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.official.doa5lr-ayane.ult.cl0\",\"Kind\":3,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"ReviveRecipe\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":4,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null,\"Field\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":5,\"Range\":0,\"Reaction\":2,\"ReactionTiming\":0,\"ResolvedHitCount\":5},\"Spread\":null,\"Id\":\"fighter.official.doa5lr-ayane.ult.t0\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":30000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"ReviveRecipe\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":5,\"Summon\":null,\"Field\":null},\"Provenance\":0,\"Wording\":{\"Text\":\"<color=#38BDF8>Cleanse Debuffs from all allies</color> and inflict damage equal to <color=#FBBF24><b>300%</b></color> of Attack on all enemies.\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Category\":0,\"Tier\":1,\"SourceLabel\":\"[DOA5LR] Ayane \xB7 Ultimate\",\"Description\":\"\u0E25\u0E1A\u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E17\u0E35\u0E21\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14 \u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 330%\",\"SourceDescription\":\"\u0E25\u0E1A\u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E17\u0E35\u0E21\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14 \u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 330%\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":0,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.official.doa5lr-ayane.ult.cl1\",\"Kind\":3,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"ReviveRecipe\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":4,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null,\"Field\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":5,\"Range\":0,\"Reaction\":2,\"ReactionTiming\":0,\"ResolvedHitCount\":5},\"Spread\":null,\"Id\":\"fighter.official.doa5lr-ayane.ult.t1\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":33000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"ReviveRecipe\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":5,\"Summon\":null,\"Field\":null},\"Provenance\":0,\"Wording\":{\"Text\":\"<color=#38BDF8>Cleanse Debuffs from all allies</color> and inflict damage equal to <color=#FBBF24><b>330%</b></color> of Attack on all enemies.\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Category\":0,\"Tier\":2,\"SourceLabel\":\"[DOA5LR] Ayane \xB7 Ultimate\",\"Description\":\"\u0E25\u0E1A\u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E17\u0E35\u0E21\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14 \u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 360%\",\"SourceDescription\":\"\u0E25\u0E1A\u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E17\u0E35\u0E21\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14 \u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 360%\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":0,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.official.doa5lr-ayane.ult.cl2\",\"Kind\":3,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"ReviveRecipe\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":4,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null,\"Field\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":5,\"Range\":0,\"Reaction\":2,\"ReactionTiming\":0,\"ResolvedHitCount\":5},\"Spread\":null,\"Id\":\"fighter.official.doa5lr-ayane.ult.t2\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":36000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"ReviveRecipe\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":5,\"Summon\":null,\"Field\":null},\"Provenance\":0,\"Wording\":{\"Text\":\"<color=#38BDF8>Cleanse Debuffs from all allies</color> and inflict damage equal to <color=#FBBF24><b>360%</b></color> of Attack on all enemies.\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Category\":0,\"Tier\":3,\"SourceLabel\":\"[DOA5LR] Ayane \xB7 Ultimate\",\"Description\":\"\u0E25\u0E1A\u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E17\u0E35\u0E21\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14 \u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 390%\",\"SourceDescription\":\"\u0E25\u0E1A\u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E17\u0E35\u0E21\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14 \u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 390%\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":0,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.official.doa5lr-ayane.ult.cl3\",\"Kind\":3,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"ReviveRecipe\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":4,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null,\"Field\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":5,\"Range\":0,\"Reaction\":2,\"ReactionTiming\":0,\"ResolvedHitCount\":5},\"Spread\":null,\"Id\":\"fighter.official.doa5lr-ayane.ult.t3\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":39000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"ReviveRecipe\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":5,\"Summon\":null,\"Field\":null},\"Provenance\":0,\"Wording\":{\"Text\":\"<color=#38BDF8>Cleanse Debuffs from all allies</color> and inflict damage equal to <color=#FBBF24><b>390%</b></color> of Attack on all enemies.\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Category\":0,\"Tier\":4,\"SourceLabel\":\"[DOA5LR] Ayane \xB7 Ultimate\",\"Description\":\"\u0E25\u0E1A\u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E17\u0E35\u0E21\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14 \u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 420%\",\"SourceDescription\":\"\u0E25\u0E1A\u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E17\u0E35\u0E21\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14 \u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 420%\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":0,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.official.doa5lr-ayane.ult.cl4\",\"Kind\":3,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"ReviveRecipe\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":4,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null,\"Field\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":5,\"Range\":0,\"Reaction\":2,\"ReactionTiming\":0,\"ResolvedHitCount\":5},\"Spread\":null,\"Id\":\"fighter.official.doa5lr-ayane.ult.t4\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":42000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"ReviveRecipe\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":5,\"Summon\":null,\"Field\":null},\"Provenance\":0,\"Wording\":{\"Text\":\"<color=#38BDF8>Cleanse Debuffs from all allies</color> and inflict damage equal to <color=#FBBF24><b>420%</b></color> of Attack on all enemies.\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Category\":0,\"Tier\":5,\"SourceLabel\":\"[DOA5LR] Ayane \xB7 Ultimate\",\"Description\":\"\u0E25\u0E1A\u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E17\u0E35\u0E21\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14 \u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 450%\",\"SourceDescription\":\"\u0E25\u0E1A\u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E17\u0E35\u0E21\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14 \u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 450%\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":0,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.official.doa5lr-ayane.ult.cl5\",\"Kind\":3,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"ReviveRecipe\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":4,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null,\"Field\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":5,\"Range\":0,\"Reaction\":2,\"ReactionTiming\":0,\"ResolvedHitCount\":5},\"Spread\":null,\"Id\":\"fighter.official.doa5lr-ayane.ult.t5\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":45000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"ReviveRecipe\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":5,\"Summon\":null,\"Field\":null},\"Provenance\":0,\"Wording\":{\"Text\":\"<color=#38BDF8>Cleanse Debuffs from all allies</color> and inflict damage equal to <color=#FBBF24><b>450%</b></color> of Attack on all enemies.\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}}]"
   hasStudioCardSettings: 1
   studioCategory: 0
   studioTargetScope: 3

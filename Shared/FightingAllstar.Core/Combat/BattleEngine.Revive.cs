@@ -51,6 +51,7 @@ namespace FightingAllstar.Core.Combat
             target.ElementStatuses?.Instances.Clear();
             target.ElementStatuses?.ReactionStatuses.Clear();
             target.PassiveContributions?.Clear();
+            target.PassiveImmuneStatusTags?.Clear();
             target.PassiveCounters?.Clear();
             target.TurnAttackContacts?.Clear();
         }
@@ -89,6 +90,7 @@ namespace FightingAllstar.Core.Combat
                 fighter.ElementStatuses.Instances.Clear();
                 fighter.ElementStatuses.ReactionStatuses.Clear();
                 fighter.PassiveContributions.Clear();
+                fighter.PassiveImmuneStatusTags?.Clear();
                 fighter.TurnAttackContacts.Clear();
                 if (revive.ResetToInitialFieldEntry)
                 {

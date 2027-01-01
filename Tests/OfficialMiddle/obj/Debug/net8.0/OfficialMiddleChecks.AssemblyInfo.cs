@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("OfficialMiddleChecks")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a8f1f80d4b2991496f2262b01fa7fb778876a6f4")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+46bfba0db8d0533c0e28a20f6784131bd6b8fe9f")]
 [assembly: System.Reflection.AssemblyProductAttribute("OfficialMiddleChecks")]
 [assembly: System.Reflection.AssemblyTitleAttribute("OfficialMiddleChecks")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

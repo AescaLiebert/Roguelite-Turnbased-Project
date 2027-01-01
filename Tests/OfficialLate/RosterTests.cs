@@ -781,9 +781,12 @@ internal static partial class Program
         var pTurn2 = PassTurn(afterS1, "mai-opp-pass");
         var ult = InjectCard(pTurn2, pTurn2.Player.Fighters[0], 0);
         var afterUlt = PlaySingle(pTurn2, ult, pTurn2.Opponent.Fighters[0].Id, "mai-ult");
-        Check(afterUlt.Player.Fighters[0].Statuses.Instances.Any(s => s.RecipeId == "status.buff.stat.basic"),
-            "Maiko Ult must grant +50% Basic Stats to herself.");
-        Check(!afterUlt.Player.Fighters[1].Statuses.Instances.Any(s => s.RecipeId == "status.buff.stat.basic"),
+        Check(afterUlt.Player.Fighters[0].Statuses.Instances.Any(s => s.RecipeId == "status.increase.attack") &&
+              afterUlt.Player.Fighters[0].Statuses.Instances.Any(s => s.RecipeId == "status.increase.DEF") &&
+              afterUlt.Player.Fighters[0].Statuses.Instances.Any(s => s.RecipeId == "status.increase.hp"),
+            "Maiko Ult must grant +50% Basic Stats as 3 separate ATK/DEF/HP buffs to herself.");
+        Check(!afterUlt.Player.Fighters[1].Statuses.Instances.Any(s =>
+              s.RecipeId == "status.increase.attack" || s.RecipeId == "status.increase.DEF" || s.RecipeId == "status.increase.hp"),
             "Maiko Ult +50% Basic Stats must be self-only.");
         Check(afterUlt.Events.Any(e => e.Kind == BattleEventKind.DamageApplied && e.StatusRecipeId == "attack.dot-explosion"),
             "Maiko Ult must trigger 3x Shock DoT Explosion.");

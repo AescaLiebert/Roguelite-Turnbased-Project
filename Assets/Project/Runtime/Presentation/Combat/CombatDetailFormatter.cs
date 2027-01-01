@@ -451,16 +451,9 @@ namespace FightingAllstar.Presentation.Combat
                 StatusVisualData.Get(recipeId, StatusPolarity.Neutral) ??
                 StatusVisualData.Get(recipe.NameKey, polarity);
 
-            if (!HasBasicStatBundle(recipe) && authoredVisual != null &&
-                (authoredVisual.UseRecipeDescription || !string.IsNullOrWhiteSpace(authoredVisual.Description)))
-            {
-                addBadge(authoredVisual.DisplayName, polarity, recipeId, recipe);
-                return;
-            }
-
-            // Display actual stat changes, even when authors reuse another preset's ID.
-            // Select art from the stat and direction, never from an unrelated recipe name.
-            if (IsPlainStatRecipe(recipe))
+            // BasicStats is the sole stat-bundle exception: it expands into 3 separate ATK / DEF / HP statuses
+            // both at runtime and in card/skill previews.
+            if (HasBasicStatBundle(recipe))
             {
                 foreach (var (modifier, fromBasicStats) in VisualModifiers(recipe.Modifiers))
                 {
@@ -486,11 +479,34 @@ namespace FightingAllstar.Presentation.Combat
                 return;
             }
 
-            var visual = authoredVisual;
-            if (visual != null)
+            // All other statuses resolve 1 badge directly by recipe.Id via authored StatusVisualData.
+            if (authoredVisual != null)
             {
-                addBadge(visual.DisplayName, polarity, recipeId, recipe);
+                addBadge(authoredVisual.DisplayName, polarity, recipeId, recipe);
                 return;
+            }
+
+            // Fallback when no StatusVisualData exists for recipe.Id: emit 1 badge without multiplying by modifier count.
+            if (IsPlainStatRecipe(recipe))
+            {
+                var modifier = recipe.Modifiers.FirstOrDefault(m => m != null);
+                if (modifier != null)
+                {
+                    var amount = modifier.ScaleByStatusPotency ? (long)modifier.PotencyCoefficientBp *
+                        (potencyBp ?? recipe.DefaultPotencyBp) / 10000 : modifier.Amount;
+                    if (modifier.ResolvedOperation == ModifierOperation.Multiplier) amount -= 10000;
+                    var label = modifier.ResolvedTarget == ModifierTarget.Stat ? CombatTextCatalog.StatName(modifier.ResolvedStat) :
+                        modifier.ResolvedTarget == ModifierTarget.StatBundle ? BundleName(modifier.ResolvedBundle) :
+                        DescribeModifier(modifier, 0).Replace(" 0%", "").Replace(" 0", "");
+                    var direction = amount >= 0 ? "Increase " : "Decrease ";
+                    var name = direction + label;
+                    if (modifier.ResolvedTarget == ModifierTarget.NormalDamageReduction || modifier.ResolvedTarget == ModifierTarget.FinalDamageReduction)
+                        name = amount >= 0 ? "Reduce Damage Taken" : "Increase Damage Taken";
+                    var iconId = ModifierIconId(modifier, amount) ??
+                        (polarity == StatusPolarity.Buff ? "stat_up" : polarity == StatusPolarity.Debuff ? "stat_down" : "neutral_default");
+                    addBadge(name, polarity, iconId, recipe);
+                    return;
+                }
             }
 
             string iconKey;

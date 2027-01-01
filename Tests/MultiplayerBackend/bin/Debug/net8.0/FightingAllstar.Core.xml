@@ -133,11 +133,24 @@
         <member name="M:FightingAllstar.Core.Combat.BattleEngine.ExecutePassiveOperation(FightingAllstar.Core.Combat.BattleState,FightingAllstar.Core.Combat.FighterState,FightingAllstar.Core.Combat.CardEffectContext,FightingAllstar.Core.Content.CardEffectOperationDefinition,System.String,System.String)">
             <summary>Resolves supported effect operations emitted by passive reactions against their authored targets.</summary>
         </member>
+        <member name="M:FightingAllstar.Core.Combat.BattleEngine.ExecuteGeneratedAbilityCast(FightingAllstar.Core.Combat.BattleState,FightingAllstar.Core.Combat.FighterState,FightingAllstar.Core.Combat.FighterState,FightingAllstar.Core.Content.CastAbilityMode,System.Int32,System.Int32,System.Boolean,System.String,FightingAllstar.Core.Combat.DeterministicRandom,System.Boolean,System.Boolean,System.Boolean)">
+            <summary>
+            Executes a generated skill or ultimate cast triggered by a passive or card effect
+            (e.g., Sneck shield-break Skill 2 counter, Mumen Rider turn-start free Ultimate,
+            or Mumen Rider's ally random S1/S2/Ultimate follow-up chase).
+            </summary>
+        </member>
         <member name="M:FightingAllstar.Core.Combat.BattleEngine.SourceStackCoefficient(FightingAllstar.Core.Combat.FighterState,FightingAllstar.Core.Content.EffectDefinition,FightingAllstar.Core.Combat.BattleEngine.ActionResolutionContext)">
             <summary>Generic owner-layer damage scaling; no character identity is required by the engine.</summary>
         </member>
         <member name="M:FightingAllstar.Core.Combat.BattleEngine.ResolveActionReactionBarriers(FightingAllstar.Core.Combat.BattleState,System.String)">
-            <summary>Commit one reaction barrier per source and action after every owned damage packet has resolved.</summary>
+            <summary>Commit one reaction barrier per source and action using damage to reaction targets only.</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Combat.BattleEngine.ResolvePendingRevives(FightingAllstar.Core.Combat.BattleState,FightingAllstar.Core.Combat.BattleTeamState,System.Collections.Generic.HashSet{System.String})">
+            <summary>
+            Resolves any fighters whose revive aura was triggered upon death, right before Draft mode
+            and before a SUB fighter can occupy their original slot.
+            </summary>
         </member>
         <member name="T:FightingAllstar.Core.Combat.BattleEntitySystem">
             <summary>Owns entity identity and lifetime links; damage allocation is a separate capability.</summary>
@@ -156,6 +169,9 @@
         </member>
         <member name="T:FightingAllstar.Core.Combat.BattleFieldSystem">
             <summary>Owns team-wide field slots (1 per team, unremovable, owner-linked, owner-turn-start duration).</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Combat.PendingReviveState">
+            <summary>Armed or triggered revive aura state carried on a fighter outside StatusContainer.</summary>
         </member>
         <member name="T:FightingAllstar.Core.Combat.BattlePlaybackState">
             <summary>Display-only event reducer. Never submitted back to the battle authority.</summary>
@@ -182,13 +198,16 @@
             <summary>Resolves ordered recipe operations and ownership-aware conditions without mutating battle state.</summary>
         </member>
         <member name="M:FightingAllstar.Core.Combat.CardRules.ApplySharedSkillSettings(FightingAllstar.Core.Content.SkillDefinition)">
-            <summary>Normalizes every rank to the skill-root target and damage animation.</summary>
+            <summary>Normalizes non-overridden ranks to the skill-root target and applies shared damage animation.</summary>
         </member>
         <member name="M:FightingAllstar.Core.Combat.CardRules.ApplySharedDamageSettings(FightingAllstar.Core.Content.EffectDefinition,FightingAllstar.Core.Content.EffectTargetScope,FightingAllstar.Core.Content.DamageAttackDefinition)">
             <summary>Applies card-root targeting and optional shared choreography to each top-level damage action.</summary>
         </member>
         <member name="M:FightingAllstar.Core.Combat.CardTargetingSystem.GetActiveTaunter(FightingAllstar.Core.Combat.BattleTeamState)">
             <summary>The most recently applied living, active taunt wins until it is removed.</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Combat.CardTargetingSystem.GetForcedTarget(FightingAllstar.Core.Combat.BattleState,FightingAllstar.Core.Combat.FighterState,FightingAllstar.Core.Combat.CardState)">
+            <summary>When an attacker carries a ForceTargetSource debuff (e.g. Confusion), returns its living active source.</summary>
         </member>
         <member name="M:FightingAllstar.Core.Combat.CharacterPassiveRuntime.ApplyBeforeDamageReactions(FightingAllstar.Core.Combat.BattleState,FightingAllstar.Core.Combat.FighterState,FightingAllstar.Core.Combat.FighterState,FightingAllstar.Core.Content.DamageFamily,FightingAllstar.Core.Combat.CardState,FightingAllstar.Core.Combat.AttackEffectCalculation)">
             <summary>Applies Before Damage reaction commands to the local hit calculation.</summary>
@@ -293,6 +312,21 @@
         <member name="M:FightingAllstar.Core.Combat.StatusContainer.ConsumeLayers(System.String,System.Int32,System.String,System.Boolean,FightingAllstar.Core.Content.StatusRemovalReason)">
             <summary>Consume oldest matching layers. Insufficient exact requests never mutate any instance.</summary>
         </member>
+        <member name="T:FightingAllstar.Core.Combat.PassiveSideIndicator">
+            <summary>One vertical side-slot passive indicator (icon + accent tint + numeric amount).</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Combat.PassiveUpperBarIndicator">
+            <summary>One upper horizontal slider bar indicator rendered on top of the fighter's StatusContainer.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Combat.PassiveHudSnapshot">
+            <summary>Snapshot of all Side and Upper unique passive HUD elements for a fighter.</summary>
+        </member>
+        <member name="T:FightingAllstar.Core.Combat.PassiveHudResolver">
+            <summary>
+            Data-driven resolver that maps declarative passive policies and status HUD presentations
+            into Side (vertical) and Upper (slider) HUD slots without character-specific hardcoding.
+            </summary>
+        </member>
         <member name="T:FightingAllstar.Core.Combat.PassiveRuleTrace">
             <summary>Optional observer record captured by the production dispatcher without RNG draws or battle events.</summary>
         </member>
@@ -310,6 +344,13 @@
         </member>
         <member name="F:FightingAllstar.Core.Combat.StatusSnapshot.ResolvedDamage">
             <summary>Final resolved damage summed by the granting operation, independently of HP/shield allocation.</summary>
+        </member>
+        <member name="M:FightingAllstar.Core.Combat.StatusSystem.ExpandBasicStatBundle(FightingAllstar.Core.Content.StatusRecipeDefinition,System.Int32)">
+            <summary>
+            Splits a plain BasicStats bundle status recipe into 3 separate ATK / DEF / HP recipes using canonical
+            status IDs so each stat can be independently refreshed or replaced by other buffs/debuffs of the same ID.
+            Non-BasicStats recipes are returned unchanged as a single-element list.
+            </summary>
         </member>
         <member name="M:FightingAllstar.Core.Combat.StatusSystem.RescaleCurrentHealthForMaxHealthChange(FightingAllstar.Core.Combat.FighterState,System.Int32)">
             <summary>Keep a living fighter's current-HP percentage when effective MaxHP changes.</summary>
@@ -396,6 +437,9 @@
         <member name="T:FightingAllstar.Core.Content.CharacterStatGrowth">
             <summary>Linear growth as a fraction of level-one stats, in basis points per level.</summary>
         </member>
+        <member name="T:FightingAllstar.Core.Content.LevelScaledInt">
+            <summary>Linearly interpolated integer parameter across fighter levels (e.g. Lv.1 -&gt; Lv.90).</summary>
+        </member>
         <member name="T:FightingAllstar.Core.Content.CombatClassRules">
             <summary>Starting weights: HP .2, ATK 1, DEF 1.5, secondary percentage points 100. Integer score units are tenths.</summary>
         </member>
@@ -420,8 +464,9 @@
         <member name="F:FightingAllstar.Core.Content.DamagePolicy.FinalReductionBp">
             <summary>Final-tier target damage reduction across all damage families, before the final floor and damage cap.</summary>
         </member>
-        <member name="T:FightingAllstar.Core.Content.EffectOperationDefinition">
+        <member name="T:FightingAllstar.Core.Content.ReviveEffectRecipe">
             <summary>Non-recursive effect payload shared by root effects and sequence steps.</summary>
+            <summary>Declarative pre-draft revive aura (not a status buff; triggers after full death before sub-entry &amp; draft).</summary>
         </member>
         <member name="P:FightingAllstar.Core.Content.EffectOperationDefinition.Command">
             <summary>Ability-owned calculation command. Valid only in a BeforeDamage sequence step.</summary>
@@ -444,6 +489,9 @@
         </member>
         <member name="F:FightingAllstar.Core.Content.EffectOperationDefinition.StatusApplyChanceBonusStat">
             <summary>Adds a fraction of the effect owner's current stat to the authored status proc chance.</summary>
+        </member>
+        <member name="P:FightingAllstar.Core.Content.EffectOperationDefinition.TargetQuery">
+            <summary>Optional bounded target query overriding simple EffectTargetScope on sequence steps.</summary>
         </member>
         <member name="F:FightingAllstar.Core.Content.EffectDefinition.AttributeAdvantageDamageBonusBp">
             <summary>Extra damage dealt when this card hits a target with attribute advantage, in basis points.</summary>
@@ -481,8 +529,29 @@
         <member name="T:FightingAllstar.Core.Content.DamageAnimationTemplate">
             <summary>Reusable choreography presets. Hit count remains editable from 1 through 10.</summary>
         </member>
+        <member name="T:FightingAllstar.Core.Content.StatusHudPresentationDefinition">
+            <summary>Declarative HUD slot placement for unique/passive statuses (Side vertical counter or Upper slider bar).</summary>
+        </member>
         <member name="F:FightingAllstar.Core.Content.StatusRecipeDefinition.BarrierCoefficientBp">
             <summary>Shield granted when this Barrier status is applied, as a fraction of its selected source stat.</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Content.StatusRecipeDefinition.BaseDamageReductionBp">
+            <summary>Reduces un-bonused base hit damage in basis points (10000 = 100%), leaving keyword/crit/bonus/additional damage.</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Content.StatusRecipeDefinition.ForceTargetSource">
+            <summary>When true, forces the affected fighter's enemy-targeting attacks onto this status's source.</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Content.StatusRecipeDefinition.BreakDamageBonusBp">
+            <summary>Bonus final damage taken (in basis points) applied to the attack that breaks Freeze.</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Content.StatusRecipeDefinition.PurgeNonGreyStatusesOnApply">
+            <summary>When true, applying this status purges existing non-grey buffs, debuffs, stances and barriers (like Freeze/Petrify).</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Content.StatusRecipeDefinition.BlocksNonGreyStatusesWhileActive">
+            <summary>When true, prevents new non-grey statuses from being applied while active (like Freeze/Petrify).</summary>
+        </member>
+        <member name="F:FightingAllstar.Core.Content.StatusRecipeDefinition.CounterMaxTriggers">
+            <summary>Zero is unlimited; positive values consume and remove the stance after that many counters.</summary>
         </member>
         <member name="M:FightingAllstar.Core.Content.StatusRecipeDefinition.NormalizePolarity">
             <summary>Preserves authored Neutral statuses and migrates legacy stance/healing buffs.</summary>

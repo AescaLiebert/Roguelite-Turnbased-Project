@@ -544,36 +544,12 @@ namespace GenerateOfficialEnd
 
             AddDoaTrait(c);
 
-            c.Passive.Reactions.Add(new PassiveReactionDefinition
+            c.Passive.Auras.Add(new PassiveAuraDefinition
             {
-                Id = "nyotengyu-bleed-immune",
-                ExecutionVersion = 1,
-                Trigger = PassiveEventKind.BattleStarted,
+                Id = "nyotengyu-bleed-immune-aura",
                 Gate = Gate(PassivePresence.LivingActive),
-                Commands =
-                {
-                    ExecOp(new CardEffectOperationDefinition
-                    {
-                        Id = "nyotengyu.apply-bleed-immune",
-                        Kind = CardEffectOperationKind.ApplyStatus,
-                        Target = EffectTargetScope.Self,
-                        Status = new StatusApplicationRecipe
-                        {
-                            StatusRecipeId = "status.buff.nyotengyu-bleed-immune",
-                            InlineRecipe = new StatusRecipeDefinition
-                            {
-                                Id = "status.buff.nyotengyu-bleed-immune",
-                                NameKey = "Debuff Immunity",
-                                Polarity = StatusPolarity.Buff,
-                                Color = StatusColor.Grey,
-                                Behavior = StatusBehavior.Stat,
-                                Stacking = StatusStackingPolicy.ReplaceAlways,
-                                DurationClock = StatusDurationClock.Permanent,
-                                ImmuneStatusTags = new List<string> { CombatTags.Bleed }
-                            }
-                        }
-                    })
-                }
+                Targets = SelfTarget(),
+                ImmuneStatusTags = new List<string> { CombatTags.Bleed }
             });
 
             c.Passive.Reactions.Add(new PassiveReactionDefinition

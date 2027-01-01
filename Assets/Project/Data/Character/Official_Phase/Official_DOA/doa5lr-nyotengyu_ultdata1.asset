@@ -17,7 +17,7 @@ MonoBehaviour:
   statusVisuals: []
   levels:
   - Wording:
-      rid: 1006
+      rid: 1000
     level: 0
     description: "\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 200% \u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E28\u0E31\u0E15\u0E23\u0E39 Tengu's Poison 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19"
     skillType: 5
@@ -220,6 +220,20 @@ MonoBehaviour:
         IgnoreCritDefenseBp: 0
         ImmuneStatusTags: []
         ImmuneReactions: 
+        HudPresentation:
+          Zone: 0
+          ColorHex: 
+          IconKey: 
+          CounterKey: 
+          MaxValue: 0
+          MaxValueByLevel:
+            MinLevel: 1
+            MaxLevel: 90
+            MinValue: 0
+            MaxValue: 0
+          ShowAmountLabel: 1
+          ShowWhenZero: 0
+          SortOrder: 0
       StatTransfer:
         CoefficientBp: 5000
         Stats: 0000000001000000i
@@ -370,6 +384,20 @@ MonoBehaviour:
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
           ImmuneReactions: 
+          HudPresentation:
+            Zone: 0
+            ColorHex: 
+            IconKey: 
+            CounterKey: 
+            MaxValue: 0
+            MaxValueByLevel:
+              MinLevel: 1
+              MaxLevel: 90
+              MinValue: 0
+              MaxValue: 0
+            ShowAmountLabel: 1
+            ShowWhenZero: 0
+            SortOrder: 0
         TargetStatus:
           DamageInfusionElement: 0
           StructuralEntityMarker: 0
@@ -517,6 +545,26 @@ MonoBehaviour:
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
           ImmuneReactions: 
+          HudPresentation:
+            Zone: 0
+            ColorHex: 
+            IconKey: 
+            CounterKey: 
+            MaxValue: 0
+            MaxValueByLevel:
+              MinLevel: 1
+              MaxLevel: 90
+              MinValue: 0
+              MaxValue: 0
+            ShowAmountLabel: 1
+            ShowWhenZero: 0
+            SortOrder: 0
+      ReviveRecipe:
+        Id: 
+        HealthBp: 4000
+        MaxTriggersPerBattle: 1
+        ResetToInitialFieldEntry: 1
+        VfxKey: revive.golden-wings
       StatusDurationOverride: 0
       StatusStackCount: 1
       StatusPotencyBp: 0
@@ -548,13 +596,14 @@ MonoBehaviour:
       CastCardRank: 1
       CastConsumePowerGauge: 0
       CastDisallowNested: 0
+      CastAsCounter: 0
       Target: 1
       TargetingRules: []
       AttributeAdvantageDamageBonusBp: 0
       Batches: []
       Sequence: []
   - Wording:
-      rid: 1007
+      rid: 1001
     level: 1
     description: "\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 220% \u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E28\u0E31\u0E15\u0E23\u0E39 Tengu's Poison 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19"
     skillType: 5
@@ -757,6 +806,20 @@ MonoBehaviour:
         IgnoreCritDefenseBp: 0
         ImmuneStatusTags: []
         ImmuneReactions: 
+        HudPresentation:
+          Zone: 0
+          ColorHex: 
+          IconKey: 
+          CounterKey: 
+          MaxValue: 0
+          MaxValueByLevel:
+            MinLevel: 1
+            MaxLevel: 90
+            MinValue: 0
+            MaxValue: 0
+          ShowAmountLabel: 1
+          ShowWhenZero: 0
+          SortOrder: 0
       StatTransfer:
         CoefficientBp: 5000
         Stats: 0000000001000000i
@@ -907,6 +970,20 @@ MonoBehaviour:
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
           ImmuneReactions: 
+          HudPresentation:
+            Zone: 0
+            ColorHex: 
+            IconKey: 
+            CounterKey: 
+            MaxValue: 0
+            MaxValueByLevel:
+              MinLevel: 1
+              MaxLevel: 90
+              MinValue: 0
+              MaxValue: 0
+            ShowAmountLabel: 1
+            ShowWhenZero: 0
+            SortOrder: 0
         TargetStatus:
           DamageInfusionElement: 0
           StructuralEntityMarker: 0
@@ -1054,6 +1131,26 @@ MonoBehaviour:
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
           ImmuneReactions: 
+          HudPresentation:
+            Zone: 0
+            ColorHex: 
+            IconKey: 
+            CounterKey: 
+            MaxValue: 0
+            MaxValueByLevel:
+              MinLevel: 1
+              MaxLevel: 90
+              MinValue: 0
+              MaxValue: 0
+            ShowAmountLabel: 1
+            ShowWhenZero: 0
+            SortOrder: 0
+      ReviveRecipe:
+        Id: 
+        HealthBp: 4000
+        MaxTriggersPerBattle: 1
+        ResetToInitialFieldEntry: 1
+        VfxKey: revive.golden-wings
       StatusDurationOverride: 0
       StatusStackCount: 1
       StatusPotencyBp: 0
@@ -1085,13 +1182,14 @@ MonoBehaviour:
       CastCardRank: 1
       CastConsumePowerGauge: 0
       CastDisallowNested: 0
+      CastAsCounter: 0
       Target: 1
       TargetingRules: []
       AttributeAdvantageDamageBonusBp: 0
       Batches: []
       Sequence: []
   - Wording:
-      rid: 1008
+      rid: 1002
     level: 2
     description: "\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 240% \u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E28\u0E31\u0E15\u0E23\u0E39 Tengu's Poison 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19"
     skillType: 5
@@ -1294,6 +1392,20 @@ MonoBehaviour:
         IgnoreCritDefenseBp: 0
         ImmuneStatusTags: []
         ImmuneReactions: 
+        HudPresentation:
+          Zone: 0
+          ColorHex: 
+          IconKey: 
+          CounterKey: 
+          MaxValue: 0
+          MaxValueByLevel:
+            MinLevel: 1
+            MaxLevel: 90
+            MinValue: 0
+            MaxValue: 0
+          ShowAmountLabel: 1
+          ShowWhenZero: 0
+          SortOrder: 0
       StatTransfer:
         CoefficientBp: 5000
         Stats: 0000000001000000i
@@ -1444,6 +1556,20 @@ MonoBehaviour:
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
           ImmuneReactions: 
+          HudPresentation:
+            Zone: 0
+            ColorHex: 
+            IconKey: 
+            CounterKey: 
+            MaxValue: 0
+            MaxValueByLevel:
+              MinLevel: 1
+              MaxLevel: 90
+              MinValue: 0
+              MaxValue: 0
+            ShowAmountLabel: 1
+            ShowWhenZero: 0
+            SortOrder: 0
         TargetStatus:
           DamageInfusionElement: 0
           StructuralEntityMarker: 0
@@ -1591,6 +1717,26 @@ MonoBehaviour:
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
           ImmuneReactions: 
+          HudPresentation:
+            Zone: 0
+            ColorHex: 
+            IconKey: 
+            CounterKey: 
+            MaxValue: 0
+            MaxValueByLevel:
+              MinLevel: 1
+              MaxLevel: 90
+              MinValue: 0
+              MaxValue: 0
+            ShowAmountLabel: 1
+            ShowWhenZero: 0
+            SortOrder: 0
+      ReviveRecipe:
+        Id: 
+        HealthBp: 4000
+        MaxTriggersPerBattle: 1
+        ResetToInitialFieldEntry: 1
+        VfxKey: revive.golden-wings
       StatusDurationOverride: 0
       StatusStackCount: 1
       StatusPotencyBp: 0
@@ -1622,13 +1768,14 @@ MonoBehaviour:
       CastCardRank: 1
       CastConsumePowerGauge: 0
       CastDisallowNested: 0
+      CastAsCounter: 0
       Target: 1
       TargetingRules: []
       AttributeAdvantageDamageBonusBp: 0
       Batches: []
       Sequence: []
   - Wording:
-      rid: 1009
+      rid: 1003
     level: 3
     description: "\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 260% \u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E28\u0E31\u0E15\u0E23\u0E39 Tengu's Poison 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19"
     skillType: 5
@@ -1831,6 +1978,20 @@ MonoBehaviour:
         IgnoreCritDefenseBp: 0
         ImmuneStatusTags: []
         ImmuneReactions: 
+        HudPresentation:
+          Zone: 0
+          ColorHex: 
+          IconKey: 
+          CounterKey: 
+          MaxValue: 0
+          MaxValueByLevel:
+            MinLevel: 1
+            MaxLevel: 90
+            MinValue: 0
+            MaxValue: 0
+          ShowAmountLabel: 1
+          ShowWhenZero: 0
+          SortOrder: 0
       StatTransfer:
         CoefficientBp: 5000
         Stats: 0000000001000000i
@@ -1981,6 +2142,20 @@ MonoBehaviour:
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
           ImmuneReactions: 
+          HudPresentation:
+            Zone: 0
+            ColorHex: 
+            IconKey: 
+            CounterKey: 
+            MaxValue: 0
+            MaxValueByLevel:
+              MinLevel: 1
+              MaxLevel: 90
+              MinValue: 0
+              MaxValue: 0
+            ShowAmountLabel: 1
+            ShowWhenZero: 0
+            SortOrder: 0
         TargetStatus:
           DamageInfusionElement: 0
           StructuralEntityMarker: 0
@@ -2128,6 +2303,26 @@ MonoBehaviour:
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
           ImmuneReactions: 
+          HudPresentation:
+            Zone: 0
+            ColorHex: 
+            IconKey: 
+            CounterKey: 
+            MaxValue: 0
+            MaxValueByLevel:
+              MinLevel: 1
+              MaxLevel: 90
+              MinValue: 0
+              MaxValue: 0
+            ShowAmountLabel: 1
+            ShowWhenZero: 0
+            SortOrder: 0
+      ReviveRecipe:
+        Id: 
+        HealthBp: 4000
+        MaxTriggersPerBattle: 1
+        ResetToInitialFieldEntry: 1
+        VfxKey: revive.golden-wings
       StatusDurationOverride: 0
       StatusStackCount: 1
       StatusPotencyBp: 0
@@ -2159,13 +2354,14 @@ MonoBehaviour:
       CastCardRank: 1
       CastConsumePowerGauge: 0
       CastDisallowNested: 0
+      CastAsCounter: 0
       Target: 1
       TargetingRules: []
       AttributeAdvantageDamageBonusBp: 0
       Batches: []
       Sequence: []
   - Wording:
-      rid: 1010
+      rid: 1004
     level: 4
     description: "\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 280% \u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E28\u0E31\u0E15\u0E23\u0E39 Tengu's Poison 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19"
     skillType: 5
@@ -2368,6 +2564,20 @@ MonoBehaviour:
         IgnoreCritDefenseBp: 0
         ImmuneStatusTags: []
         ImmuneReactions: 
+        HudPresentation:
+          Zone: 0
+          ColorHex: 
+          IconKey: 
+          CounterKey: 
+          MaxValue: 0
+          MaxValueByLevel:
+            MinLevel: 1
+            MaxLevel: 90
+            MinValue: 0
+            MaxValue: 0
+          ShowAmountLabel: 1
+          ShowWhenZero: 0
+          SortOrder: 0
       StatTransfer:
         CoefficientBp: 5000
         Stats: 0000000001000000i
@@ -2518,6 +2728,20 @@ MonoBehaviour:
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
           ImmuneReactions: 
+          HudPresentation:
+            Zone: 0
+            ColorHex: 
+            IconKey: 
+            CounterKey: 
+            MaxValue: 0
+            MaxValueByLevel:
+              MinLevel: 1
+              MaxLevel: 90
+              MinValue: 0
+              MaxValue: 0
+            ShowAmountLabel: 1
+            ShowWhenZero: 0
+            SortOrder: 0
         TargetStatus:
           DamageInfusionElement: 0
           StructuralEntityMarker: 0
@@ -2665,6 +2889,26 @@ MonoBehaviour:
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
           ImmuneReactions: 
+          HudPresentation:
+            Zone: 0
+            ColorHex: 
+            IconKey: 
+            CounterKey: 
+            MaxValue: 0
+            MaxValueByLevel:
+              MinLevel: 1
+              MaxLevel: 90
+              MinValue: 0
+              MaxValue: 0
+            ShowAmountLabel: 1
+            ShowWhenZero: 0
+            SortOrder: 0
+      ReviveRecipe:
+        Id: 
+        HealthBp: 4000
+        MaxTriggersPerBattle: 1
+        ResetToInitialFieldEntry: 1
+        VfxKey: revive.golden-wings
       StatusDurationOverride: 0
       StatusStackCount: 1
       StatusPotencyBp: 0
@@ -2696,13 +2940,14 @@ MonoBehaviour:
       CastCardRank: 1
       CastConsumePowerGauge: 0
       CastDisallowNested: 0
+      CastAsCounter: 0
       Target: 1
       TargetingRules: []
       AttributeAdvantageDamageBonusBp: 0
       Batches: []
       Sequence: []
   - Wording:
-      rid: 1011
+      rid: 1005
     level: 5
     description: "\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 300% \u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E28\u0E31\u0E15\u0E23\u0E39 Tengu's Poison 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19"
     skillType: 5
@@ -2905,6 +3150,20 @@ MonoBehaviour:
         IgnoreCritDefenseBp: 0
         ImmuneStatusTags: []
         ImmuneReactions: 
+        HudPresentation:
+          Zone: 0
+          ColorHex: 
+          IconKey: 
+          CounterKey: 
+          MaxValue: 0
+          MaxValueByLevel:
+            MinLevel: 1
+            MaxLevel: 90
+            MinValue: 0
+            MaxValue: 0
+          ShowAmountLabel: 1
+          ShowWhenZero: 0
+          SortOrder: 0
       StatTransfer:
         CoefficientBp: 5000
         Stats: 0000000001000000i
@@ -3055,6 +3314,20 @@ MonoBehaviour:
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
           ImmuneReactions: 
+          HudPresentation:
+            Zone: 0
+            ColorHex: 
+            IconKey: 
+            CounterKey: 
+            MaxValue: 0
+            MaxValueByLevel:
+              MinLevel: 1
+              MaxLevel: 90
+              MinValue: 0
+              MaxValue: 0
+            ShowAmountLabel: 1
+            ShowWhenZero: 0
+            SortOrder: 0
         TargetStatus:
           DamageInfusionElement: 0
           StructuralEntityMarker: 0
@@ -3202,6 +3475,26 @@ MonoBehaviour:
           IgnoreCritDefenseBp: 0
           ImmuneStatusTags: []
           ImmuneReactions: 
+          HudPresentation:
+            Zone: 0
+            ColorHex: 
+            IconKey: 
+            CounterKey: 
+            MaxValue: 0
+            MaxValueByLevel:
+              MinLevel: 1
+              MaxLevel: 90
+              MinValue: 0
+              MaxValue: 0
+            ShowAmountLabel: 1
+            ShowWhenZero: 0
+            SortOrder: 0
+      ReviveRecipe:
+        Id: 
+        HealthBp: 4000
+        MaxTriggersPerBattle: 1
+        ResetToInitialFieldEntry: 1
+        VfxKey: revive.golden-wings
       StatusDurationOverride: 0
       StatusStackCount: 1
       StatusPotencyBp: 0
@@ -3233,19 +3526,20 @@ MonoBehaviour:
       CastCardRank: 1
       CastConsumePowerGauge: 0
       CastDisallowNested: 0
+      CastAsCounter: 0
       Target: 1
       TargetingRules: []
       AttributeAdvantageDamageBonusBp: 0
       Batches: []
       Sequence: []
   studioSchema: 1
-  studioDefinitionJson: "[{\"Category\":5,\"Tier\":0,\"SourceLabel\":\"[DOA5LR] Nyotengyu \xB7 Ultimate\",\"Description\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 200% \u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E28\u0E31\u0E15\u0E23\u0E39 Tengu's Poison 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\",\"SourceDescription\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 200% \u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E28\u0E31\u0E15\u0E23\u0E39 Tengu's Poison 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":3,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.official.doa5lr-nyotengyu.ult.t0.tengu-poison\",\"Kind\":1,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"status.debuff.tengu-poison\",\"NameKey\":\"Tengu's Poison\",\"Polarity\":1,\"Color\":0,\"Behavior\":4,\"Stacking\":1,\"Identity\":1,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BaseDamageReductionBp\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":64,\"Tags\":[\"disable.rank\",\"status.disable\"],\"Modifiers\":[],\"PeriodicDamage\":null,\"PeriodicHealing\":null,\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"ForceTargetSource\":false,\"BreakDamageBonusBp\":0,\"PurgeNonGreyStatusesOnApply\":false,\"BlocksNonGreyStatusesWhileActive\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterMaxTriggers\":0,\"CounterTriggersOnAllyAttacked\":false,\"AllyDamageRedirectReductionBp\":0,\"OwnerRedirectedDamageBp\":0,\"DisableBlock\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":null,\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"ImmuneReactions\":[],\"HasTaunt\":false,\"Reactions\":[]},\"StatTransfer\":null,\"StatusDurationOverride\":2,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null,\"Field\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":4,\"Range\":0,\"Reaction\":2,\"ReactionTiming\":0,\"ResolvedHitCount\":4},\"Spread\":null,\"Id\":\"fighter.official.doa5lr-nyotengyu.ult.t0\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":20000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":4,\"Summon\":null,\"Field\":null},\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict damage equal to <color=#FBBF24><b>200%</b></color> of Attack on all enemies and apply <color=#38BDF8><b>Tengu's Poison</b></color> for <color=#FBBF24><b>2 turns</b></color> (disables Rank 2/3 cards; deals <color=#FBBF24><b>300%</b></color> Attack damage when removed).\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Category\":5,\"Tier\":1,\"SourceLabel\":\"[DOA5LR] Nyotengyu \xB7 Ultimate\",\"Description\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 220% \u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E28\u0E31\u0E15\u0E23\u0E39 Tengu's Poison 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\",\"SourceDescription\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 220% \u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E28\u0E31\u0E15\u0E23\u0E39 Tengu's Poison 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":3,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.official.doa5lr-nyotengyu.ult.t1.tengu-poison\",\"Kind\":1,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"status.debuff.tengu-poison\",\"NameKey\":\"Tengu's Poison\",\"Polarity\":1,\"Color\":0,\"Behavior\":4,\"Stacking\":1,\"Identity\":1,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BaseDamageReductionBp\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":64,\"Tags\":[\"disable.rank\",\"status.disable\"],\"Modifiers\":[],\"PeriodicDamage\":null,\"PeriodicHealing\":null,\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"ForceTargetSource\":false,\"BreakDamageBonusBp\":0,\"PurgeNonGreyStatusesOnApply\":false,\"BlocksNonGreyStatusesWhileActive\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterMaxTriggers\":0,\"CounterTriggersOnAllyAttacked\":false,\"AllyDamageRedirectReductionBp\":0,\"OwnerRedirectedDamageBp\":0,\"DisableBlock\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":null,\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"ImmuneReactions\":[],\"HasTaunt\":false,\"Reactions\":[]},\"StatTransfer\":null,\"StatusDurationOverride\":2,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null,\"Field\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":4,\"Range\":0,\"Reaction\":2,\"ReactionTiming\":0,\"ResolvedHitCount\":4},\"Spread\":null,\"Id\":\"fighter.official.doa5lr-nyotengyu.ult.t1\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":22000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":4,\"Summon\":null,\"Field\":null},\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict damage equal to <color=#FBBF24><b>220%</b></color> of Attack on all enemies and apply <color=#38BDF8><b>Tengu's Poison</b></color> for <color=#FBBF24><b>2 turns</b></color> (disables Rank 2/3 cards; deals <color=#FBBF24><b>300%</b></color> Attack damage when removed).\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Category\":5,\"Tier\":2,\"SourceLabel\":\"[DOA5LR] Nyotengyu \xB7 Ultimate\",\"Description\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 240% \u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E28\u0E31\u0E15\u0E23\u0E39 Tengu's Poison 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\",\"SourceDescription\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 240% \u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E28\u0E31\u0E15\u0E23\u0E39 Tengu's Poison 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":3,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.official.doa5lr-nyotengyu.ult.t2.tengu-poison\",\"Kind\":1,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"status.debuff.tengu-poison\",\"NameKey\":\"Tengu's Poison\",\"Polarity\":1,\"Color\":0,\"Behavior\":4,\"Stacking\":1,\"Identity\":1,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BaseDamageReductionBp\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":64,\"Tags\":[\"disable.rank\",\"status.disable\"],\"Modifiers\":[],\"PeriodicDamage\":null,\"PeriodicHealing\":null,\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"ForceTargetSource\":false,\"BreakDamageBonusBp\":0,\"PurgeNonGreyStatusesOnApply\":false,\"BlocksNonGreyStatusesWhileActive\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterMaxTriggers\":0,\"CounterTriggersOnAllyAttacked\":false,\"AllyDamageRedirectReductionBp\":0,\"OwnerRedirectedDamageBp\":0,\"DisableBlock\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":null,\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"ImmuneReactions\":[],\"HasTaunt\":false,\"Reactions\":[]},\"StatTransfer\":null,\"StatusDurationOverride\":2,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null,\"Field\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":4,\"Range\":0,\"Reaction\":2,\"ReactionTiming\":0,\"ResolvedHitCount\":4},\"Spread\":null,\"Id\":\"fighter.official.doa5lr-nyotengyu.ult.t2\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":24000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":4,\"Summon\":null,\"Field\":null},\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict damage equal to <color=#FBBF24><b>240%</b></color> of Attack on all enemies and apply <color=#38BDF8><b>Tengu's Poison</b></color> for <color=#FBBF24><b>2 turns</b></color> (disables Rank 2/3 cards; deals <color=#FBBF24><b>300%</b></color> Attack damage when removed).\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Category\":5,\"Tier\":3,\"SourceLabel\":\"[DOA5LR] Nyotengyu \xB7 Ultimate\",\"Description\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 260% \u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E28\u0E31\u0E15\u0E23\u0E39 Tengu's Poison 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\",\"SourceDescription\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 260% \u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E28\u0E31\u0E15\u0E23\u0E39 Tengu's Poison 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":3,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.official.doa5lr-nyotengyu.ult.t3.tengu-poison\",\"Kind\":1,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"status.debuff.tengu-poison\",\"NameKey\":\"Tengu's Poison\",\"Polarity\":1,\"Color\":0,\"Behavior\":4,\"Stacking\":1,\"Identity\":1,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BaseDamageReductionBp\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":64,\"Tags\":[\"disable.rank\",\"status.disable\"],\"Modifiers\":[],\"PeriodicDamage\":null,\"PeriodicHealing\":null,\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"ForceTargetSource\":false,\"BreakDamageBonusBp\":0,\"PurgeNonGreyStatusesOnApply\":false,\"BlocksNonGreyStatusesWhileActive\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterMaxTriggers\":0,\"CounterTriggersOnAllyAttacked\":false,\"AllyDamageRedirectReductionBp\":0,\"OwnerRedirectedDamageBp\":0,\"DisableBlock\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":null,\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"ImmuneReactions\":[],\"HasTaunt\":false,\"Reactions\":[]},\"StatTransfer\":null,\"StatusDurationOverride\":2,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null,\"Field\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":4,\"Range\":0,\"Reaction\":2,\"ReactionTiming\":0,\"ResolvedHitCount\":4},\"Spread\":null,\"Id\":\"fighter.official.doa5lr-nyotengyu.ult.t3\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":26000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":4,\"Summon\":null,\"Field\":null},\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict damage equal to <color=#FBBF24><b>260%</b></color> of Attack on all enemies and apply <color=#38BDF8><b>Tengu's Poison</b></color> for <color=#FBBF24><b>2 turns</b></color> (disables Rank 2/3 cards; deals <color=#FBBF24><b>300%</b></color> Attack damage when removed).\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Category\":5,\"Tier\":4,\"SourceLabel\":\"[DOA5LR] Nyotengyu \xB7 Ultimate\",\"Description\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 280% \u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E28\u0E31\u0E15\u0E23\u0E39 Tengu's Poison 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\",\"SourceDescription\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 280% \u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E28\u0E31\u0E15\u0E23\u0E39 Tengu's Poison 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":3,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.official.doa5lr-nyotengyu.ult.t4.tengu-poison\",\"Kind\":1,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"status.debuff.tengu-poison\",\"NameKey\":\"Tengu's Poison\",\"Polarity\":1,\"Color\":0,\"Behavior\":4,\"Stacking\":1,\"Identity\":1,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BaseDamageReductionBp\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":64,\"Tags\":[\"disable.rank\",\"status.disable\"],\"Modifiers\":[],\"PeriodicDamage\":null,\"PeriodicHealing\":null,\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"ForceTargetSource\":false,\"BreakDamageBonusBp\":0,\"PurgeNonGreyStatusesOnApply\":false,\"BlocksNonGreyStatusesWhileActive\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterMaxTriggers\":0,\"CounterTriggersOnAllyAttacked\":false,\"AllyDamageRedirectReductionBp\":0,\"OwnerRedirectedDamageBp\":0,\"DisableBlock\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":null,\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"ImmuneReactions\":[],\"HasTaunt\":false,\"Reactions\":[]},\"StatTransfer\":null,\"StatusDurationOverride\":2,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null,\"Field\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":4,\"Range\":0,\"Reaction\":2,\"ReactionTiming\":0,\"ResolvedHitCount\":4},\"Spread\":null,\"Id\":\"fighter.official.doa5lr-nyotengyu.ult.t4\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":28000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":4,\"Summon\":null,\"Field\":null},\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict damage equal to <color=#FBBF24><b>280%</b></color> of Attack on all enemies and apply <color=#38BDF8><b>Tengu's Poison</b></color> for <color=#FBBF24><b>2 turns</b></color> (disables Rank 2/3 cards; deals <color=#FBBF24><b>300%</b></color> Attack damage when removed).\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Category\":5,\"Tier\":5,\"SourceLabel\":\"[DOA5LR] Nyotengyu \xB7 Ultimate\",\"Description\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 300% \u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E28\u0E31\u0E15\u0E23\u0E39 Tengu's Poison 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\",\"SourceDescription\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 300% \u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E28\u0E31\u0E15\u0E23\u0E39 Tengu's Poison 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":3,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.official.doa5lr-nyotengyu.ult.t5.tengu-poison\",\"Kind\":1,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"status.debuff.tengu-poison\",\"NameKey\":\"Tengu's Poison\",\"Polarity\":1,\"Color\":0,\"Behavior\":4,\"Stacking\":1,\"Identity\":1,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BaseDamageReductionBp\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":64,\"Tags\":[\"disable.rank\",\"status.disable\"],\"Modifiers\":[],\"PeriodicDamage\":null,\"PeriodicHealing\":null,\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"ForceTargetSource\":false,\"BreakDamageBonusBp\":0,\"PurgeNonGreyStatusesOnApply\":false,\"BlocksNonGreyStatusesWhileActive\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterMaxTriggers\":0,\"CounterTriggersOnAllyAttacked\":false,\"AllyDamageRedirectReductionBp\":0,\"OwnerRedirectedDamageBp\":0,\"DisableBlock\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":null,\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"ImmuneReactions\":[],\"HasTaunt\":false,\"Reactions\":[]},\"StatTransfer\":null,\"StatusDurationOverride\":2,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null,\"Field\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":4,\"Range\":0,\"Reaction\":2,\"ReactionTiming\":0,\"ResolvedHitCount\":4},\"Spread\":null,\"Id\":\"fighter.official.doa5lr-nyotengyu.ult.t5\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":30000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":4,\"Summon\":null,\"Field\":null},\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict damage equal to <color=#FBBF24><b>300%</b></color> of Attack on all enemies and apply <color=#38BDF8><b>Tengu's Poison</b></color> for <color=#FBBF24><b>2 turns</b></color> (disables Rank 2/3 cards; deals <color=#FBBF24><b>300%</b></color> Attack damage when removed).\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}}]"
+  studioDefinitionJson: "[{\"Category\":5,\"Tier\":0,\"SourceLabel\":\"[DOA5LR] Nyotengyu \xB7 Ultimate\",\"Description\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 200% \u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E28\u0E31\u0E15\u0E23\u0E39 Tengu's Poison 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\",\"SourceDescription\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 200% \u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E28\u0E31\u0E15\u0E23\u0E39 Tengu's Poison 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":3,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.official.doa5lr-nyotengyu.ult.t0.tengu-poison\",\"Kind\":1,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"status.debuff.tengu-poison\",\"NameKey\":\"Tengu's Poison\",\"Polarity\":1,\"Color\":0,\"Behavior\":4,\"Stacking\":1,\"Identity\":1,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BaseDamageReductionBp\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":64,\"Tags\":[\"disable.rank\",\"status.disable\"],\"Modifiers\":[],\"PeriodicDamage\":null,\"PeriodicHealing\":null,\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"ForceTargetSource\":false,\"BreakDamageBonusBp\":0,\"PurgeNonGreyStatusesOnApply\":false,\"BlocksNonGreyStatusesWhileActive\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterMaxTriggers\":0,\"CounterTriggersOnAllyAttacked\":false,\"AllyDamageRedirectReductionBp\":0,\"OwnerRedirectedDamageBp\":0,\"DisableBlock\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":null,\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"ImmuneReactions\":[],\"HudPresentation\":null,\"HasTaunt\":false,\"Reactions\":[]},\"StatTransfer\":null,\"ReviveRecipe\":null,\"StatusDurationOverride\":2,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null,\"Field\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":4,\"Range\":0,\"Reaction\":2,\"ReactionTiming\":0,\"ResolvedHitCount\":4},\"Spread\":null,\"Id\":\"fighter.official.doa5lr-nyotengyu.ult.t0\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":20000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"ReviveRecipe\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":4,\"Summon\":null,\"Field\":null},\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict damage equal to <color=#FBBF24><b>200%</b></color> of Attack on all enemies and apply <color=#38BDF8><b>Tengu's Poison</b></color> for <color=#FBBF24><b>2 turns</b></color>\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\u203BTengu's Poison: Disables Rank 2 and Rank 3 cards. When removed by expiry or cleanse, deals Additional damage equal to <color=#FBBF24><b>300%</b></color> of Nyotengyu's Attack.\",\"Highlights\":[]}},{\"Category\":5,\"Tier\":1,\"SourceLabel\":\"[DOA5LR] Nyotengyu \xB7 Ultimate\",\"Description\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 220% \u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E28\u0E31\u0E15\u0E23\u0E39 Tengu's Poison 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\",\"SourceDescription\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 220% \u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E28\u0E31\u0E15\u0E23\u0E39 Tengu's Poison 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":3,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.official.doa5lr-nyotengyu.ult.t1.tengu-poison\",\"Kind\":1,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"status.debuff.tengu-poison\",\"NameKey\":\"Tengu's Poison\",\"Polarity\":1,\"Color\":0,\"Behavior\":4,\"Stacking\":1,\"Identity\":1,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BaseDamageReductionBp\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":64,\"Tags\":[\"disable.rank\",\"status.disable\"],\"Modifiers\":[],\"PeriodicDamage\":null,\"PeriodicHealing\":null,\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"ForceTargetSource\":false,\"BreakDamageBonusBp\":0,\"PurgeNonGreyStatusesOnApply\":false,\"BlocksNonGreyStatusesWhileActive\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterMaxTriggers\":0,\"CounterTriggersOnAllyAttacked\":false,\"AllyDamageRedirectReductionBp\":0,\"OwnerRedirectedDamageBp\":0,\"DisableBlock\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":null,\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"ImmuneReactions\":[],\"HudPresentation\":null,\"HasTaunt\":false,\"Reactions\":[]},\"StatTransfer\":null,\"ReviveRecipe\":null,\"StatusDurationOverride\":2,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null,\"Field\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":4,\"Range\":0,\"Reaction\":2,\"ReactionTiming\":0,\"ResolvedHitCount\":4},\"Spread\":null,\"Id\":\"fighter.official.doa5lr-nyotengyu.ult.t1\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":22000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"ReviveRecipe\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":4,\"Summon\":null,\"Field\":null},\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict damage equal to <color=#FBBF24><b>220%</b></color> of Attack on all enemies and apply <color=#38BDF8><b>Tengu's Poison</b></color> for <color=#FBBF24><b>2 turns</b></color>\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Category\":5,\"Tier\":2,\"SourceLabel\":\"[DOA5LR] Nyotengyu \xB7 Ultimate\",\"Description\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 240% \u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E28\u0E31\u0E15\u0E23\u0E39 Tengu's Poison 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\",\"SourceDescription\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 240% \u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E28\u0E31\u0E15\u0E23\u0E39 Tengu's Poison 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":3,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.official.doa5lr-nyotengyu.ult.t2.tengu-poison\",\"Kind\":1,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"status.debuff.tengu-poison\",\"NameKey\":\"Tengu's Poison\",\"Polarity\":1,\"Color\":0,\"Behavior\":4,\"Stacking\":1,\"Identity\":1,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BaseDamageReductionBp\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":64,\"Tags\":[\"disable.rank\",\"status.disable\"],\"Modifiers\":[],\"PeriodicDamage\":null,\"PeriodicHealing\":null,\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"ForceTargetSource\":false,\"BreakDamageBonusBp\":0,\"PurgeNonGreyStatusesOnApply\":false,\"BlocksNonGreyStatusesWhileActive\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterMaxTriggers\":0,\"CounterTriggersOnAllyAttacked\":false,\"AllyDamageRedirectReductionBp\":0,\"OwnerRedirectedDamageBp\":0,\"DisableBlock\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":null,\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"ImmuneReactions\":[],\"HudPresentation\":null,\"HasTaunt\":false,\"Reactions\":[]},\"StatTransfer\":null,\"ReviveRecipe\":null,\"StatusDurationOverride\":2,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null,\"Field\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":4,\"Range\":0,\"Reaction\":2,\"ReactionTiming\":0,\"ResolvedHitCount\":4},\"Spread\":null,\"Id\":\"fighter.official.doa5lr-nyotengyu.ult.t2\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":24000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"ReviveRecipe\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":4,\"Summon\":null,\"Field\":null},\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict damage equal to <color=#FBBF24><b>240%</b></color> of Attack on all enemies and apply <color=#38BDF8><b>Tengu's Poison</b></color> for <color=#FBBF24><b>2 turns</b></color>\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Category\":5,\"Tier\":3,\"SourceLabel\":\"[DOA5LR] Nyotengyu \xB7 Ultimate\",\"Description\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 260% \u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E28\u0E31\u0E15\u0E23\u0E39 Tengu's Poison 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\",\"SourceDescription\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 260% \u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E28\u0E31\u0E15\u0E23\u0E39 Tengu's Poison 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":3,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.official.doa5lr-nyotengyu.ult.t3.tengu-poison\",\"Kind\":1,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"status.debuff.tengu-poison\",\"NameKey\":\"Tengu's Poison\",\"Polarity\":1,\"Color\":0,\"Behavior\":4,\"Stacking\":1,\"Identity\":1,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BaseDamageReductionBp\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":64,\"Tags\":[\"disable.rank\",\"status.disable\"],\"Modifiers\":[],\"PeriodicDamage\":null,\"PeriodicHealing\":null,\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"ForceTargetSource\":false,\"BreakDamageBonusBp\":0,\"PurgeNonGreyStatusesOnApply\":false,\"BlocksNonGreyStatusesWhileActive\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterMaxTriggers\":0,\"CounterTriggersOnAllyAttacked\":false,\"AllyDamageRedirectReductionBp\":0,\"OwnerRedirectedDamageBp\":0,\"DisableBlock\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":null,\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"ImmuneReactions\":[],\"HudPresentation\":null,\"HasTaunt\":false,\"Reactions\":[]},\"StatTransfer\":null,\"ReviveRecipe\":null,\"StatusDurationOverride\":2,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null,\"Field\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":4,\"Range\":0,\"Reaction\":2,\"ReactionTiming\":0,\"ResolvedHitCount\":4},\"Spread\":null,\"Id\":\"fighter.official.doa5lr-nyotengyu.ult.t3\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":26000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"ReviveRecipe\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":4,\"Summon\":null,\"Field\":null},\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict damage equal to <color=#FBBF24><b>260%</b></color> of Attack on all enemies and apply <color=#38BDF8><b>Tengu's Poison</b></color> for <color=#FBBF24><b>2 turns</b></color>\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Category\":5,\"Tier\":4,\"SourceLabel\":\"[DOA5LR] Nyotengyu \xB7 Ultimate\",\"Description\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 280% \u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E28\u0E31\u0E15\u0E23\u0E39 Tengu's Poison 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\",\"SourceDescription\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 280% \u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E28\u0E31\u0E15\u0E23\u0E39 Tengu's Poison 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":3,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.official.doa5lr-nyotengyu.ult.t4.tengu-poison\",\"Kind\":1,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"status.debuff.tengu-poison\",\"NameKey\":\"Tengu's Poison\",\"Polarity\":1,\"Color\":0,\"Behavior\":4,\"Stacking\":1,\"Identity\":1,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BaseDamageReductionBp\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":64,\"Tags\":[\"disable.rank\",\"status.disable\"],\"Modifiers\":[],\"PeriodicDamage\":null,\"PeriodicHealing\":null,\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"ForceTargetSource\":false,\"BreakDamageBonusBp\":0,\"PurgeNonGreyStatusesOnApply\":false,\"BlocksNonGreyStatusesWhileActive\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterMaxTriggers\":0,\"CounterTriggersOnAllyAttacked\":false,\"AllyDamageRedirectReductionBp\":0,\"OwnerRedirectedDamageBp\":0,\"DisableBlock\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":null,\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"ImmuneReactions\":[],\"HudPresentation\":null,\"HasTaunt\":false,\"Reactions\":[]},\"StatTransfer\":null,\"ReviveRecipe\":null,\"StatusDurationOverride\":2,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null,\"Field\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":4,\"Range\":0,\"Reaction\":2,\"ReactionTiming\":0,\"ResolvedHitCount\":4},\"Spread\":null,\"Id\":\"fighter.official.doa5lr-nyotengyu.ult.t4\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":28000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"ReviveRecipe\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":4,\"Summon\":null,\"Field\":null},\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict damage equal to <color=#FBBF24><b>280%</b></color> of Attack on all enemies and apply <color=#38BDF8><b>Tengu's Poison</b></color> for <color=#FBBF24><b>2 turns</b></color>\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}},{\"Category\":5,\"Tier\":5,\"SourceLabel\":\"[DOA5LR] Nyotengyu \xB7 Ultimate\",\"Description\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 300% \u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E28\u0E31\u0E15\u0E23\u0E39 Tengu's Poison 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\",\"SourceDescription\":\"\u0E17\u0E33\u0E14\u0E32\u0E40\u0E21\u0E08\u0E2B\u0E21\u0E39\u0E48 300% \u0E14\u0E35\u0E1A\u0E31\u0E1E\u0E28\u0E31\u0E15\u0E23\u0E39 Tengu's Poison 2 \u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\",\"Effect\":{\"AttributeAdvantageDamageBonusBp\":0,\"Batches\":[],\"Sequence\":[{\"Timing\":3,\"BatchId\":null,\"Effect\":{\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":1,\"Range\":0,\"Reaction\":0,\"ReactionTiming\":0,\"ResolvedHitCount\":1},\"Spread\":null,\"Id\":\"fighter.official.doa5lr-nyotengyu.ult.t5.tengu-poison\",\"Kind\":1,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":10000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":{\"DamageInfusionElement\":0,\"StructuralEntityMarker\":false,\"PowerGaugeGainBp\":0,\"EndTurnPowerGaugeLoss\":0,\"PhysicalDamageReceivedBp\":0,\"PhysicalDamageDealtBp\":0,\"CardDisableImmunityMask\":0,\"SkipApplyingTurnEnd\":false,\"NaturalExpiryAttack\":null,\"Retaliation\":null,\"ElementalModifiers\":[],\"Id\":\"status.debuff.tengu-poison\",\"NameKey\":\"Tengu's Poison\",\"Polarity\":1,\"Color\":0,\"Behavior\":4,\"Stacking\":1,\"Identity\":1,\"DurationClock\":1,\"DefaultDuration\":2,\"MaxStacks\":1,\"DefaultPotencyBp\":0,\"BarrierCoefficientBp\":0,\"BarrierMaxHealthCapBp\":0,\"BarrierSourceStat\":0,\"BarrierDurationPolicy\":0,\"BarrierAmountPolicy\":0,\"BaseDamageReductionBp\":0,\"BypassDebuffImmunity\":false,\"BreakRule\":0,\"DisableMask\":64,\"Tags\":[\"disable.rank\",\"status.disable\"],\"Modifiers\":[],\"PeriodicDamage\":null,\"PeriodicHealing\":null,\"DebuffImmunity\":false,\"AdditionalDamageImmunity\":false,\"DamageImmunity\":false,\"Taunt\":false,\"EvadeAttacks\":false,\"ForceTargetSource\":false,\"BreakDamageBonusBp\":0,\"PurgeNonGreyStatusesOnApply\":false,\"BlocksNonGreyStatusesWhileActive\":false,\"StanceChildren\":[],\"RecoverDamageTakenBp\":0,\"CounterEnabled\":false,\"CounterMaxTriggers\":0,\"CounterTriggersOnAllyAttacked\":false,\"AllyDamageRedirectReductionBp\":0,\"OwnerRedirectedDamageBp\":0,\"DisableBlock\":false,\"CounterCategory\":0,\"CounterTarget\":1,\"CounterConditions\":[],\"CounterEffect\":null,\"SurviveLethalCharges\":0,\"IgnoreCritResistanceBp\":0,\"IgnoreCritDefenseBp\":0,\"ImmuneStatusTags\":[],\"ImmuneReactions\":[],\"HudPresentation\":null,\"HasTaunt\":false,\"Reactions\":[]},\"StatTransfer\":null,\"ReviveRecipe\":null,\"StatusDurationOverride\":2,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":1,\"Summon\":null,\"Field\":null}}],\"DamageProfile\":null,\"Explosion\":false,\"ConsumeTargetRecipeId\":null,\"DamagePerConsumedStackBp\":0,\"SourceStackRecipeId\":null,\"SourceStackDamageBp\":0,\"SourceStackDotScaleBp\":0,\"ConsumeSourceStacks\":false,\"OnKillSelfHealMaxHealthBp\":0,\"OnKillSelfHealDamageDealtBp\":0,\"DamageElement\":0,\"ElementalApplication\":null,\"Attack\":{\"HitCount\":4,\"Range\":0,\"Reaction\":2,\"ReactionTiming\":0,\"ResolvedHitCount\":4},\"Spread\":null,\"Id\":\"fighter.official.doa5lr-nyotengyu.ult.t5\",\"Kind\":0,\"Family\":0,\"DotType\":0,\"Scaling\":0,\"ScalingStat\":0,\"Magnitude\":0,\"CoefficientBp\":30000,\"KeywordFactorBp\":10000,\"KeywordId\":null,\"Conditions\":[],\"StatusRecipe\":null,\"StatTransfer\":null,\"ReviveRecipe\":null,\"StatusDurationOverride\":0,\"StatusStackCount\":1,\"StatusPotencyBp\":0,\"StatusApplyChanceBp\":10000,\"StatusApplyChanceBonusStat\":7,\"StatusApplyChanceBonusCoefficientBp\":0,\"HealValue\":null,\"HealScalingStat\":0,\"HealCoefficientBp\":0,\"PowerGaugeAmount\":0,\"DrainGaugePerRankReduced\":false,\"DrainGaugePerCardRemoved\":false,\"RemoveSingle\":false,\"RemoveStatusTag\":null,\"ScaleStacksByRemovedCount\":false,\"ScalePotencyByRemovedCount\":false,\"UseTotalActionRemovedCount\":false,\"CastMode\":0,\"CastSkillSlot\":1,\"CastCardRank\":1,\"CastConsumePowerGauge\":false,\"CastDisallowNested\":false,\"CastAsCounter\":false,\"Target\":3,\"DamageRecipe\":null,\"DamageHitCount\":4,\"Summon\":null,\"Field\":null},\"Provenance\":0,\"Wording\":{\"Text\":\"Inflict damage equal to <color=#FBBF24><b>300%</b></color> of Attack on all enemies and apply <color=#38BDF8><b>Tengu's Poison</b></color> for <color=#FBBF24><b>2 turns</b></color>\",\"AutoHighlight\":false,\"AutomaticKeywords\":true,\"KeywordNotes\":\"\",\"Highlights\":[]}}]"
   hasStudioCardSettings: 1
   studioCategory: 5
   studioTargetScope: 3
   studioDamageAnimation:
     HitCount: 4
-    Range: 0
+    Range: 1
     Reaction: 2
     ReactionTiming: 0
   studioCardSettingsVersion: 1
@@ -3253,50 +3547,50 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 1006
+    - rid: 1000
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
-        Text: Inflict damage equal to <color=#FBBF24><b>200%</b></color> of Attack on all enemies and apply <color=#38BDF8><b>Tengu's Poison</b></color> for <color=#FBBF24><b>2 turns</b></color> (disables Rank 2/3 cards; deals <color=#FBBF24><b>300%</b></color> Attack damage when removed).
+        Text: Inflict damage equal to <color=#FBBF24><b>200%</b></color> of Attack on all enemies and apply <color=#38BDF8><b>Tengu's Poison</b></color> for <color=#FBBF24><b>2 turns</b></color>
+        AutoHighlight: 0
+        AutomaticKeywords: 1
+        KeywordNotes: "\u203BTengu's Poison: Disables Rank 2 and Rank 3 cards. When removed by expiry or cleanse, deals Additional damage equal to <color=#FBBF24><b>300%</b></color> of Nyotengyu's Attack."
+        Highlights: []
+    - rid: 1001
+      type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
+      data:
+        Text: Inflict damage equal to <color=#FBBF24><b>220%</b></color> of Attack on all enemies and apply <color=#38BDF8><b>Tengu's Poison</b></color> for <color=#FBBF24><b>2 turns</b></color>
         AutoHighlight: 0
         AutomaticKeywords: 1
         KeywordNotes: 
         Highlights: []
-    - rid: 1007
+    - rid: 1002
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
-        Text: Inflict damage equal to <color=#FBBF24><b>220%</b></color> of Attack on all enemies and apply <color=#38BDF8><b>Tengu's Poison</b></color> for <color=#FBBF24><b>2 turns</b></color> (disables Rank 2/3 cards; deals <color=#FBBF24><b>300%</b></color> Attack damage when removed).
+        Text: Inflict damage equal to <color=#FBBF24><b>240%</b></color> of Attack on all enemies and apply <color=#38BDF8><b>Tengu's Poison</b></color> for <color=#FBBF24><b>2 turns</b></color>
         AutoHighlight: 0
         AutomaticKeywords: 1
         KeywordNotes: 
         Highlights: []
-    - rid: 1008
+    - rid: 1003
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
-        Text: Inflict damage equal to <color=#FBBF24><b>240%</b></color> of Attack on all enemies and apply <color=#38BDF8><b>Tengu's Poison</b></color> for <color=#FBBF24><b>2 turns</b></color> (disables Rank 2/3 cards; deals <color=#FBBF24><b>300%</b></color> Attack damage when removed).
+        Text: Inflict damage equal to <color=#FBBF24><b>260%</b></color> of Attack on all enemies and apply <color=#38BDF8><b>Tengu's Poison</b></color> for <color=#FBBF24><b>2 turns</b></color>
         AutoHighlight: 0
         AutomaticKeywords: 1
         KeywordNotes: 
         Highlights: []
-    - rid: 1009
+    - rid: 1004
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
-        Text: Inflict damage equal to <color=#FBBF24><b>260%</b></color> of Attack on all enemies and apply <color=#38BDF8><b>Tengu's Poison</b></color> for <color=#FBBF24><b>2 turns</b></color> (disables Rank 2/3 cards; deals <color=#FBBF24><b>300%</b></color> Attack damage when removed).
+        Text: Inflict damage equal to <color=#FBBF24><b>280%</b></color> of Attack on all enemies and apply <color=#38BDF8><b>Tengu's Poison</b></color> for <color=#FBBF24><b>2 turns</b></color>
         AutoHighlight: 0
         AutomaticKeywords: 1
         KeywordNotes: 
         Highlights: []
-    - rid: 1010
+    - rid: 1005
       type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
       data:
-        Text: Inflict damage equal to <color=#FBBF24><b>280%</b></color> of Attack on all enemies and apply <color=#38BDF8><b>Tengu's Poison</b></color> for <color=#FBBF24><b>2 turns</b></color> (disables Rank 2/3 cards; deals <color=#FBBF24><b>300%</b></color> Attack damage when removed).
-        AutoHighlight: 0
-        AutomaticKeywords: 1
-        KeywordNotes: 
-        Highlights: []
-    - rid: 1011
-      type: {class: AuthoredDescription, ns: FightingAllstar.Core.Content, asm: FightingAllstar.Core}
-      data:
-        Text: Inflict damage equal to <color=#FBBF24><b>300%</b></color> of Attack on all enemies and apply <color=#38BDF8><b>Tengu's Poison</b></color> for <color=#FBBF24><b>2 turns</b></color> (disables Rank 2/3 cards; deals <color=#FBBF24><b>300%</b></color> Attack damage when removed).
+        Text: Inflict damage equal to <color=#FBBF24><b>300%</b></color> of Attack on all enemies and apply <color=#38BDF8><b>Tengu's Poison</b></color> for <color=#FBBF24><b>2 turns</b></color>
         AutoHighlight: 0
         AutomaticKeywords: 1
         KeywordNotes: 

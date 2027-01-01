@@ -213,6 +213,8 @@ namespace FightingAllstar.Core.Combat
             {
                 previous.Add(fighter.Id, fighter.PassiveContributions);
                 fighter.PassiveContributions = new List<PassiveStatContribution>();
+                if (fighter.PassiveImmuneStatusTags == null) fighter.PassiveImmuneStatusTags = new List<string>();
+                else fighter.PassiveImmuneStatusTags.Clear();
                 fighter.StatReductionImmune = HasStatReductionImmunity(state, fighter);
                 fighter.FieldPowerGaugeGainBp = BattleFieldSystem.GetFieldPowerGaugeGainBp(state, fighter);
             }
@@ -520,6 +522,16 @@ namespace FightingAllstar.Core.Combat
                 {
                     if (!Matches(owner, target, rule.Targets)) continue;
                     if (!auraEligibility.Contains(AuraEligibilityKey(owner, prefix, rule, target))) continue;
+                    if (rule.ImmuneStatusTags != null && rule.ImmuneStatusTags.Count > 0)
+                    {
+                        if (target.PassiveImmuneStatusTags == null) target.PassiveImmuneStatusTags = new List<string>();
+                        foreach (var immuneTag in rule.ImmuneStatusTags)
+                        {
+                            if (!string.IsNullOrWhiteSpace(immuneTag) &&
+                                !target.PassiveImmuneStatusTags.Exists(t => string.Equals(t, immuneTag, StringComparison.OrdinalIgnoreCase)))
+                                target.PassiveImmuneStatusTags.Add(immuneTag);
+                        }
+                    }
                     foreach (var definition in rule.Modifiers)
                     {
                         var modifier = definition.Clone();

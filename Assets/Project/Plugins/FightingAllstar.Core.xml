@@ -345,6 +345,13 @@
         <member name="F:FightingAllstar.Core.Combat.StatusSnapshot.ResolvedDamage">
             <summary>Final resolved damage summed by the granting operation, independently of HP/shield allocation.</summary>
         </member>
+        <member name="M:FightingAllstar.Core.Combat.StatusSystem.ExpandBasicStatBundle(FightingAllstar.Core.Content.StatusRecipeDefinition,System.Int32)">
+            <summary>
+            Splits a plain BasicStats bundle status recipe into 3 separate ATK / DEF / HP recipes using canonical
+            status IDs so each stat can be independently refreshed or replaced by other buffs/debuffs of the same ID.
+            Non-BasicStats recipes are returned unchanged as a single-element list.
+            </summary>
+        </member>
         <member name="M:FightingAllstar.Core.Combat.StatusSystem.RescaleCurrentHealthForMaxHealthChange(FightingAllstar.Core.Combat.FighterState,System.Int32)">
             <summary>Keep a living fighter's current-HP percentage when effective MaxHP changes.</summary>
         </member>

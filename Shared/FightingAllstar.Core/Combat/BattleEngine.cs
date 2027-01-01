@@ -1623,72 +1623,81 @@ namespace FightingAllstar.Core.Combat
                         if (effect.ScalePotencyByRemovedCount)
                             resolvedPotencyBp = (int)Math.Min(int.MaxValue, (long)resolvedPotencyBp * removedBasis);
                     }
-                    var shieldBeforeStatus = effectTarget.Shield;
-                    var statusesBeforeApplication = effectTarget.Statuses.Instances.ConvertAll(s => s.Clone());
-                    var hadElementStatuses = effectTarget.ElementStatuses?.HasAny == true;
-                    var applyResult = appliedRecipe != null
-                        ? StatusSystem.Apply(effectTarget, owner?.Id, owner?.Side ?? TeamSide.Player, appliedRecipe, statusInstanceId,
-                            cardId, state.Events.Count + 1, snapshot: snapshot, potencyBp: resolvedPotencyBp,
-                            stackCount: resolvedStackCount,
-                            duration: effect.StatusDurationOverride,
-                            skipNextDurationClock: (appliedRecipe.SkipApplyingTurnEnd || (effect.StatusRecipe.Behavior & StatusBehavior.Stance) != 0) &&
-                                appliedRecipe.DurationClock == StatusDurationClock.TargetTurnEnd && effectTarget.Side == state.ActingSide,
-                            origin: statusOrigin)
+                    var expandedRecipes = appliedRecipe != null
+                        ? StatusSystem.ExpandBasicStatBundle(appliedRecipe, resolvedPotencyBp)
                         : null;
-                    if (applyResult != null && applyResult.Accepted)
+                    if (expandedRecipes != null && expandedRecipes.Count > 0)
                     {
-                        if (IsStanceStatus(effect) && !string.IsNullOrEmpty(parentStanceInstanceId))
+                        for (var partIndex = 0; partIndex < expandedRecipes.Count; partIndex++)
                         {
-                            var oldMaximum = Math.Max(1, StatusSystem.GetEffectiveStats(effectTarget).MaxHealth);
-                            foreach (var previousChild in statusesBeforeApplication)
-                                if (previousChild.ParentInstanceId == parentStanceInstanceId &&
-                                    previousChild.ParentFighterId == parentStanceFighterId && previousChild.RecipeId == appliedRecipe.Id)
-                                    effectTarget.Statuses.RemoveInstance(previousChild.InstanceId);
-                            StatusSystem.RescaleCurrentHealthForMaxHealthChange(effectTarget, oldMaximum);
-                            applyResult.Instance.ParentInstanceId = parentStanceInstanceId;
-                            applyResult.Instance.ParentFighterId = parentStanceFighterId;
-                        }
-                        RemoveExpiredBarrierShield(effectTarget, statusesBeforeApplication);
-                        var barrier = GrantBarrierShield(effectTarget, appliedRecipe, applyResult.Instance);
-                        foreach (var localChild in effectTarget.Statuses.Instances)
-                            if (localChild.ParentInstanceId == applyResult.Instance.InstanceId)
-                                barrier += GrantBarrierShield(effectTarget, localChild.Recipe, localChild);
-                        var recipeId = effect.StatusRecipe.Id;
-                        AddEvent(state, BattleEventKind.StatusApplied, owner?.Id, effectTarget.Id, cardId, Math.Max(1, effect.StatusStackCount),
-                            recipeId);
-                        var statusEvt = state.Events[state.Events.Count - 1];
-                        statusEvt.StatusInstanceId = applyResult.Instance.InstanceId;
-                        statusEvt.StatusRecipeId = recipeId;
-                        statusEvt.StatusOutcome = applyResult.Outcome;
-                        statusEvt.StatusesAfter = effectTarget.Statuses.Instances.ConvertAll(s => s.Clone());
-                        if (hadElementStatuses && effectTarget.ElementStatuses?.HasAny != true)
-                        {
-                            statusEvt.ElementStatusesAfter = effectTarget.ElementStatuses.Instances.ConvertAll(s => s.Clone());
-                            statusEvt.ElementalReactionStatusesAfter = effectTarget.ElementStatuses.ReactionStatuses.ConvertAll(s => s.Clone());
-                        }
-                        if (barrier != 0 || shieldBeforeStatus != effectTarget.Shield)
-                        {
-                            statusEvt.ShieldAfter = effectTarget.Shield;
-                            statusEvt.ShieldChanged = true;
-                        }
-                        CharacterPassiveRuntime.RecordStatusRemovals(state, owner, effectTarget, statusesBeforeApplication,
-                            StatusRemovalReason.Replaced, cardId, cardOrigin);
-                        CharacterPassiveRuntime.NotifyStatusApplied(state, owner, effectTarget, applyResult.Instance, cardId, cardOrigin);
-                        ApplyExternalStanceChildren(state, rng, owner, effectTarget, applyResult.Instance, cardId, isUltimate, cardOrigin);
-                    }
-                    else if (applyResult?.Outcome == StatusApplyOutcome.IgnoredWeaker)
-                    {
-                        AddEvent(state, BattleEventKind.StatusWeaker, owner?.Id, effectTarget.Id, cardId, 0, null);
-                        var weakerEvent = state.Events[state.Events.Count - 1];
-                        weakerEvent.StatusRecipeId = effect.StatusRecipe?.Id;
-                        weakerEvent.StatusOutcome = applyResult.Outcome;
-                    }
-                    else if (isDebuff)
-                    {
-                        var alreadyImmuned = state.Events.Exists(e => e.Kind == BattleEventKind.StatusImmuned && e.CardId == cardId && e.TargetId == effectTarget.Id);
-                        if (!alreadyImmuned)
-                        {
-                            AddEvent(state, BattleEventKind.StatusImmuned, owner?.Id, effectTarget.Id, cardId, 0, "Immunity");
+                            var partRecipe = expandedRecipes[partIndex];
+                            var partInstanceId = partIndex == 0 ? statusInstanceId : NextStatusInstanceId(state);
+                            var shieldBeforeStatus = effectTarget.Shield;
+                            var statusesBeforeApplication = effectTarget.Statuses.Instances.ConvertAll(s => s.Clone());
+                            var hadElementStatuses = effectTarget.ElementStatuses?.HasAny == true;
+                            var applyResult = StatusSystem.Apply(effectTarget, owner?.Id, owner?.Side ?? TeamSide.Player, partRecipe, partInstanceId,
+                                cardId, state.Events.Count + 1, snapshot: snapshot, potencyBp: resolvedPotencyBp,
+                                stackCount: resolvedStackCount,
+                                duration: effect.StatusDurationOverride,
+                                skipNextDurationClock: (partRecipe.SkipApplyingTurnEnd || (effect.StatusRecipe.Behavior & StatusBehavior.Stance) != 0) &&
+                                    partRecipe.DurationClock == StatusDurationClock.TargetTurnEnd && effectTarget.Side == state.ActingSide,
+                                origin: statusOrigin);
+                            if (applyResult != null && applyResult.Accepted)
+                            {
+                                if (IsStanceStatus(effect) && !string.IsNullOrEmpty(parentStanceInstanceId))
+                                {
+                                    var oldMaximum = Math.Max(1, StatusSystem.GetEffectiveStats(effectTarget).MaxHealth);
+                                    foreach (var previousChild in statusesBeforeApplication)
+                                        if (previousChild.ParentInstanceId == parentStanceInstanceId &&
+                                            previousChild.ParentFighterId == parentStanceFighterId && previousChild.RecipeId == partRecipe.Id)
+                                            effectTarget.Statuses.RemoveInstance(previousChild.InstanceId);
+                                    StatusSystem.RescaleCurrentHealthForMaxHealthChange(effectTarget, oldMaximum);
+                                    applyResult.Instance.ParentInstanceId = parentStanceInstanceId;
+                                    applyResult.Instance.ParentFighterId = parentStanceFighterId;
+                                }
+                                RemoveExpiredBarrierShield(effectTarget, statusesBeforeApplication);
+                                var barrier = GrantBarrierShield(effectTarget, partRecipe, applyResult.Instance);
+                                foreach (var localChild in effectTarget.Statuses.Instances)
+                                    if (localChild.ParentInstanceId == applyResult.Instance.InstanceId)
+                                        barrier += GrantBarrierShield(effectTarget, localChild.Recipe, localChild);
+                                var recipeId = partRecipe.Id;
+                                AddEvent(state, BattleEventKind.StatusApplied, owner?.Id, effectTarget.Id, cardId, Math.Max(1, effect.StatusStackCount),
+                                    recipeId);
+                                var statusEvt = state.Events[state.Events.Count - 1];
+                                statusEvt.StatusInstanceId = applyResult.Instance.InstanceId;
+                                statusEvt.StatusRecipeId = recipeId;
+                                statusEvt.StatusOutcome = applyResult.Outcome;
+                                statusEvt.StatusesAfter = effectTarget.Statuses.Instances.ConvertAll(s => s.Clone());
+                                if (hadElementStatuses && effectTarget.ElementStatuses?.HasAny != true)
+                                {
+                                    statusEvt.ElementStatusesAfter = effectTarget.ElementStatuses.Instances.ConvertAll(s => s.Clone());
+                                    statusEvt.ElementalReactionStatusesAfter = effectTarget.ElementStatuses.ReactionStatuses.ConvertAll(s => s.Clone());
+                                }
+                                if (barrier != 0 || shieldBeforeStatus != effectTarget.Shield)
+                                {
+                                    statusEvt.ShieldAfter = effectTarget.Shield;
+                                    statusEvt.ShieldChanged = true;
+                                }
+                                CharacterPassiveRuntime.RecordStatusRemovals(state, owner, effectTarget, statusesBeforeApplication,
+                                    StatusRemovalReason.Replaced, cardId, cardOrigin);
+                                CharacterPassiveRuntime.NotifyStatusApplied(state, owner, effectTarget, applyResult.Instance, cardId, cardOrigin);
+                                ApplyExternalStanceChildren(state, rng, owner, effectTarget, applyResult.Instance, cardId, isUltimate, cardOrigin);
+                            }
+                            else if (applyResult?.Outcome == StatusApplyOutcome.IgnoredWeaker)
+                            {
+                                AddEvent(state, BattleEventKind.StatusWeaker, owner?.Id, effectTarget.Id, cardId, 0, null);
+                                var weakerEvent = state.Events[state.Events.Count - 1];
+                                weakerEvent.StatusRecipeId = partRecipe?.Id ?? effect.StatusRecipe?.Id;
+                                weakerEvent.StatusOutcome = applyResult.Outcome;
+                            }
+                            else if (isDebuff)
+                            {
+                                var alreadyImmuned = state.Events.Exists(e => e.Kind == BattleEventKind.StatusImmuned && e.CardId == cardId && e.TargetId == effectTarget.Id);
+                                if (!alreadyImmuned)
+                                {
+                                    AddEvent(state, BattleEventKind.StatusImmuned, owner?.Id, effectTarget.Id, cardId, 0, "Immunity");
+                                }
+                            }
                         }
                     }
                     break;

@@ -76,6 +76,7 @@ namespace FightingAllstar.Core.Content
         public List<EffectConditionDefinition> Conditions = new List<EffectConditionDefinition>();
         public int MaximumUnits = int.MaxValue;
         public List<StatModifierDefinition> Modifiers = new List<StatModifierDefinition>();
+        public List<string> ImmuneStatusTags = new List<string>();
         public PassiveAuraDefinition Clone()
         {
             var copy = (PassiveAuraDefinition)MemberwiseClone();
@@ -84,6 +85,7 @@ namespace FightingAllstar.Core.Content
             copy.Conditions = Conditions?.ConvertAll(c => c?.Clone()) ?? new List<EffectConditionDefinition>();
             copy.Modifiers = new List<StatModifierDefinition>();
             if (Modifiers != null) foreach (var modifier in Modifiers) copy.Modifiers.Add(modifier?.Clone());
+            copy.ImmuneStatusTags = ImmuneStatusTags == null ? new List<string>() : new List<string>(ImmuneStatusTags);
             return copy;
         }
     }
@@ -298,9 +300,10 @@ namespace FightingAllstar.Core.Content
                 if ((rule.Scaling == PassiveScaling.OwnerRemainingHealth || rule.Scaling == PassiveScaling.OwnerMissingHealth) &&
                     (rule.HealthStepBp < 1 || rule.HealthStepBp > 10000))
                     errors.Add(rule.Id + ": HP scaling step must be 1–10000 basis points.");
-                if (rule.Modifiers == null || rule.Modifiers.Count == 0)
-                    errors.Add(rule.Id + ": at least one modifier is required.");
-                else foreach (var modifier in rule.Modifiers)
+                var hasImmuneTags = rule.ImmuneStatusTags != null && rule.ImmuneStatusTags.Count > 0;
+                if ((rule.Modifiers == null || rule.Modifiers.Count == 0) && !hasImmuneTags)
+                    errors.Add(rule.Id + ": at least one modifier or status immunity tag is required.");
+                else if (rule.Modifiers != null) foreach (var modifier in rule.Modifiers)
                 {
                     var statModifier = modifier != null && modifier.ResolvedTarget == ModifierTarget.Stat &&
                         Enum.IsDefined(typeof(StatId), modifier.ResolvedStat) &&
