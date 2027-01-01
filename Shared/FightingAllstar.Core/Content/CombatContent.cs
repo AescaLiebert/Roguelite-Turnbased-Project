@@ -16,7 +16,7 @@ namespace FightingAllstar.Core.Content
         // Append new values to keep numeric IDs in saved stat lines and authored content stable.
         DamageOverTimeDealt, DamageDealt, AdditionalDamageDealt, ShieldEfficiency
     }
-    public enum EffectKind { Damage, ApplyStatus, Heal, Cleanse, RemoveBuffs, RemoveDebuffs, ChangePowerGauge, ModifyCardRank, RemoveStance, None, Summon, TransferStats, ExecuteCommand, ApplyField, RemoveCard, CastAbility, GrantRevive }
+    public enum EffectKind { Damage, ApplyStatus, Heal, Cleanse, RemoveBuffs, RemoveDebuffs, ChangePowerGauge, ModifyCardRank, RemoveStance, None, Summon, TransferStats, ExecuteCommand, ApplyField, RemoveCard, CastAbility }
     public enum StatusPolarity { Buff, Debuff, Neutral }
     public enum StatusColor { Normal, Grey }
     public enum ModifierOperation { Flat, PercentOfBase, PercentagePoints, Multiplier }
@@ -253,31 +253,6 @@ namespace FightingAllstar.Core.Content
     }
 
     /// <summary>Non-recursive effect payload shared by root effects and sequence steps.</summary>
-    /// <summary>Declarative pre-draft revive aura (not a status buff; triggers after full death before sub-entry &amp; draft).</summary>
-    [Serializable]
-    public sealed class ReviveEffectRecipe
-    {
-        public const string DefaultGoldenWingsVfxKey = "revive.golden-wings";
-
-        public string Id;
-        public int HealthBp = 4000;
-        public int MaxTriggersPerBattle = 1;
-        public bool ResetToInitialFieldEntry = true;
-        public string VfxKey = DefaultGoldenWingsVfxKey;
-        public bool IsConfigured => !string.IsNullOrWhiteSpace(Id);
-        public ReviveEffectRecipe Clone() => (ReviveEffectRecipe)MemberwiseClone();
-
-        public List<string> Validate()
-        {
-            var errors = new List<string>();
-            if (HealthBp < 1 || HealthBp > 10000)
-                errors.Add("Revive health percentage must be between 1 and 10000 basis points.");
-            if (MaxTriggersPerBattle < 1)
-                errors.Add("Revive max triggers per battle must be at least 1.");
-            return errors;
-        }
-    }
-
     [Serializable]
     public class EffectOperationDefinition
     {
@@ -320,7 +295,6 @@ namespace FightingAllstar.Core.Content
         public List<EffectConditionDefinition> Conditions = new List<EffectConditionDefinition>();
         public StatusRecipeDefinition StatusRecipe;
         public StatTransferRecipeDefinition StatTransfer;
-        public ReviveEffectRecipe ReviveRecipe;
         // Native assets persist the authoritative entity graph in their Studio JSON payload.
         [field: NonSerialized]
         public BattleEntityDefinition Summon { get; set; }
@@ -387,7 +361,6 @@ namespace FightingAllstar.Core.Content
             copy.Conditions = Conditions?.ConvertAll(c => c?.Clone()) ?? new List<EffectConditionDefinition>();
             copy.StatusRecipe = StatusRecipe?.Clone();
             copy.StatTransfer = StatTransfer?.Clone();
-            copy.ReviveRecipe = ReviveRecipe?.Clone();
             copy.Summon = Summon?.Clone();
             copy.Field = Field?.Clone();
             copy.StatusDurationOverride = StatusDurationOverride;
@@ -626,7 +599,6 @@ namespace FightingAllstar.Core.Content
         public int Rank;
         public bool HasCardKind;
         public CardCategory Category;
-        public bool HasTargetOverride;
         public EffectTargetScope TargetScope;
         public EffectDefinition Effect;
         public string DescriptionKey;
@@ -634,7 +606,7 @@ namespace FightingAllstar.Core.Content
         public string SourceDescription;
         public SourceProvenance Provenance;
         public AuthoredDescription Wording;
-        public SkillRankDefinition Clone() => new SkillRankDefinition { Rank = Rank, HasCardKind = HasCardKind, Category = Category, HasTargetOverride = HasTargetOverride, TargetScope = TargetScope, Effect = Effect == null ? null : Effect.Clone(),
+        public SkillRankDefinition Clone() => new SkillRankDefinition { Rank = Rank, HasCardKind = HasCardKind, Category = Category, TargetScope = TargetScope, Effect = Effect == null ? null : Effect.Clone(),
             DescriptionKey = DescriptionKey, Description = Description, SourceDescription = SourceDescription, Provenance = Provenance, Wording = Wording?.Clone() };
     }
 

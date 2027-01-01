@@ -257,8 +257,7 @@ namespace FightingAllstar.Core.Studio
         {
             var n = nodes[id];
             return new EffectConditionDefinition { StudioNodeId = n.Id, Logic = n.Logic, Kind = n.Kind, Subject = n.Subject,
-                Threshold = string.IsNullOrEmpty(n.ThresholdParameterId) ? n.Threshold : parameters[n.ThresholdParameterId].Value,
-                ThresholdByLevel = n.ThresholdByLevel?.Clone(), Negate = n.Negate,
+                Threshold = string.IsNullOrEmpty(n.ThresholdParameterId) ? n.Threshold : parameters[n.ThresholdParameterId].Value, Negate = n.Negate,
                 StringValue = n.StringValue, RecipeId = n.RecipeId, Tag = n.Tag, RosterFilter = n.RosterFilter?.Clone(), InitialRoster = n.InitialRoster,
                 Children = (n.Children ?? new List<string>()).Select(child => CompileNode(child, nodes, parameters)).ToList() };
         }

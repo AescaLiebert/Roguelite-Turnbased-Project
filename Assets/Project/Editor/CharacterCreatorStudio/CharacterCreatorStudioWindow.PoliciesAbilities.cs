@@ -79,12 +79,12 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 {
                     var r = new Foldout { text = "Variant card rank " + rank.Rank, value = false }; group.Add(r);
                     IntControl(r, "Card rank", rank.Rank, value => rank.Rank = value);
-                    ToggleControl(r, "Override card category", rank.HasCardKind, value => rank.HasCardKind = value, true);
+                    ToggleControl(r, "Override card category / target", rank.HasCardKind, value => rank.HasCardKind = value, true);
                     if (rank.HasCardKind)
+                    {
                         EnumControl(r, "Card category", rank.Category, value => rank.Category = (CardCategory)value);
-                    ToggleControl(r, "Override card target", rank.HasTargetOverride, value => rank.HasTargetOverride = value, true);
-                    if (rank.HasTargetOverride)
                         EnumControl(r, "Card target", rank.TargetScope, value => rank.TargetScope = (EffectTargetScope)value);
+                    }
                     DrawVariantEffect(r, rank.Effect, "Primary effect");
                     foreach (var step in rank.Effect.Sequence.ToArray())
                     {

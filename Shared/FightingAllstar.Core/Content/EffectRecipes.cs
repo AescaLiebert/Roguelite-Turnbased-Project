@@ -81,7 +81,7 @@ namespace FightingAllstar.Core.Content
 
     public enum CardCategory { Attack, Debuff, Buff, Recovery, Stance, AttackDebuff, Ultimate }
     public enum EffectTargetScope { Self, SelectedEnemy, SelectedAlly, AllEnemies, AllAllies, TriggerActor, TriggerTarget, StatusOwner, OperationTarget }
-    public enum CardEffectOperationKind { Damage, ApplyStatus, RemoveStatus, Cleanse, Heal, ChangePowerGauge, RemoveCard, ModifyCardRank, TransferStats, Summon, ReduceCurrentDamage, ApplyField, ApplyElementalAura, CastAbility, GrantRevive }
+    public enum CardEffectOperationKind { Damage, ApplyStatus, RemoveStatus, Cleanse, Heal, ChangePowerGauge, RemoveCard, ModifyCardRank, TransferStats, Summon, ReduceCurrentDamage, ApplyField, ApplyElementalAura, CastAbility }
     public enum CastAbilityMode { OwnSkill, OwnUltimate, TargetAllyRandomAbility }
     public enum CardEffectWindow { BeforeAction, Damaging, Damage, AfterDamage, AfterAction }
     public enum EffectConditionKind
@@ -298,41 +298,6 @@ namespace FightingAllstar.Core.Content
         }
     }
 
-    public enum PassiveHudZone
-    {
-        Standard = 0,
-        SideVertical = 1,
-        UpperSlider = 2,
-        Hidden = 3
-    }
-
-    /// <summary>Declarative HUD slot placement for unique/passive statuses (Side vertical counter or Upper slider bar).</summary>
-    [Serializable]
-    public sealed class StatusHudPresentationDefinition
-    {
-        public PassiveHudZone Zone = PassiveHudZone.Standard;
-        public string ColorHex;
-        public string IconKey;
-        public string CounterKey;
-        public int MaxValue;
-        public LevelScaledInt MaxValueByLevel;
-        public bool ShowAmountLabel = true;
-        public bool ShowWhenZero;
-        public int SortOrder;
-
-        public int ResolveMaxValue(int level) =>
-            MaxValueByLevel != null && MaxValueByLevel.IsConfigured
-                ? MaxValueByLevel.Evaluate(level)
-                : MaxValue;
-
-        public StatusHudPresentationDefinition Clone()
-        {
-            var copy = (StatusHudPresentationDefinition)MemberwiseClone();
-            copy.MaxValueByLevel = MaxValueByLevel?.Clone();
-            return copy;
-        }
-    }
-
     [Serializable]
     public sealed class StatusRecipeDefinition
     {
@@ -409,7 +374,6 @@ namespace FightingAllstar.Core.Content
         public int IgnoreCritDefenseBp;
         public List<string> ImmuneStatusTags = new List<string>();
         public List<ElementalReactionId> ImmuneReactions = new List<ElementalReactionId>();
-        public StatusHudPresentationDefinition HudPresentation;
         // Character/status reaction authoring belongs in PassiveDefinition. Keeping this as a
         // property preserves runtime and JSON scenarios without creating the Unity type cycle
         // StatusRecipe -> Reaction -> Command -> InlineRecipe -> StatusRecipe.
@@ -451,7 +415,6 @@ namespace FightingAllstar.Core.Content
             if (StanceChildren != null) foreach (var child in StanceChildren) copy.StanceChildren.Add(child?.Clone());
             copy.ImmuneStatusTags = new List<string>(ImmuneStatusTags ?? new List<string>());
             copy.ImmuneReactions = new List<ElementalReactionId>(ImmuneReactions ?? new List<ElementalReactionId>());
-            copy.HudPresentation = HudPresentation?.Clone();
             copy.Reactions = new List<PassiveReactionDefinition>();
             if (Reactions != null) foreach (var reaction in Reactions) copy.Reactions.Add(reaction.Clone());
             return copy;
@@ -471,7 +434,6 @@ namespace FightingAllstar.Core.Content
         public string Tag;
         public string StringValue;
         public int Threshold;
-        public LevelScaledInt ThresholdByLevel;
         public bool Negate;
         public ConditionLogic Logic;
         public ConditionSubject Subject;
@@ -482,16 +444,9 @@ namespace FightingAllstar.Core.Content
         public List<EffectConditionDefinition> Children { get; set; } = new List<EffectConditionDefinition>();
         public PassiveTargetFilter RosterFilter;
         public bool InitialRoster;
-
-        public int ResolveThreshold(int level) =>
-            ThresholdByLevel != null && ThresholdByLevel.IsConfigured
-                ? ThresholdByLevel.Evaluate(level)
-                : Threshold;
-
         public EffectConditionDefinition Clone()
         {
             var copy = (EffectConditionDefinition)MemberwiseClone();
-            copy.ThresholdByLevel = ThresholdByLevel?.Clone();
             copy.Children = new List<EffectConditionDefinition>();
             if (Children != null) foreach (var child in Children) copy.Children.Add(child?.Clone());
             copy.RosterFilter = RosterFilter?.Clone();
@@ -612,7 +567,6 @@ namespace FightingAllstar.Core.Content
         public BattleFieldDefinition Field { get; set; }
         public StatusApplicationRecipe Status;
         public StatTransferRecipeDefinition StatTransfer;
-        public ReviveEffectRecipe Revive;
         public StatusPolarity RemovePolarity;
         public string RemoveRecipeId;
         public string RemoveTag;
@@ -644,7 +598,6 @@ namespace FightingAllstar.Core.Content
             copy.Field = Field?.Clone();
             copy.Status = Status?.Clone();
             copy.StatTransfer = StatTransfer?.Clone();
-            copy.Revive = Revive?.Clone();
             copy.Value = Value?.Clone();
             return copy;
         }

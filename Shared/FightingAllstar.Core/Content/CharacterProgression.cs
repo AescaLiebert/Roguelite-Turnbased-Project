@@ -8,53 +8,10 @@ namespace FightingAllstar.Core.Content
     [Serializable]
     public sealed class CharacterStatGrowth
     {
-        public const int DefaultSsrGrowthBp = 2135;
-        public const int DefaultSrGrowthBp = 2235;
-        public const int DefaultRGrowthBp = 2235;
-
         public int AttackBp = 100, DefenseBp = 100, HealthBp = 100;
         // Legacy serialized data only. CC is derived from stat gains, never this rate.
         public int CombatClassBp { get; set; }
         public CharacterStatGrowth Clone() => (CharacterStatGrowth)MemberwiseClone();
-
-        public static int DefaultBasisPointsForRarity(string rarityId) => (rarityId ?? string.Empty).Trim().ToLowerInvariant() switch
-        {
-            "rarity.r" or "r" => DefaultRGrowthBp,
-            "rarity.sr" or "sr" => DefaultSrGrowthBp,
-            _ => DefaultSsrGrowthBp
-        };
-
-        public static CharacterStatGrowth ForRarity(string rarityId)
-        {
-            var bp = DefaultBasisPointsForRarity(rarityId);
-            return new CharacterStatGrowth { AttackBp = bp, DefenseBp = bp, HealthBp = bp, CombatClassBp = 0 };
-        }
-    }
-
-    /// <summary>Linearly interpolated integer parameter across fighter levels (e.g. Lv.1 -&gt; Lv.90).</summary>
-    [Serializable]
-    public sealed class LevelScaledInt
-    {
-        public int MinLevel = 1;
-        public int MaxLevel = CharacterProgression.MaxLevel;
-        public int MinValue;
-        public int MaxValue;
-
-        public bool IsConfigured => MinValue > 0 || MaxValue > 0;
-
-        public int Evaluate(int level)
-        {
-            var minLv = Math.Max(1, MinLevel);
-            var maxLv = Math.Max(minLv, MaxLevel);
-            var clamped = Math.Max(minLv, Math.Min(maxLv, level));
-            if (maxLv == minLv) return Math.Max(0, MinValue);
-            var span = maxLv - minLv;
-            var progress = clamped - minLv;
-            var scaled = MinValue + ((long)(MaxValue - MinValue) * progress + span / 2) / span;
-            return (int)Math.Min(int.MaxValue, Math.Max(0L, scaled));
-        }
-
-        public LevelScaledInt Clone() => (LevelScaledInt)MemberwiseClone();
     }
 
     public static class CharacterProgression

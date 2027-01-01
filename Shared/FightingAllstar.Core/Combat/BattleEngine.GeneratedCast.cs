@@ -196,7 +196,7 @@ namespace FightingAllstar.Core.Combat
             var rankDef = skill.Ranks?.Find(r => r != null && r.Rank == rank) ?? skill.Ranks?.Find(r => r != null);
             if (rankDef == null) return false;
             var category = rankDef.HasCardKind ? rankDef.Category : skill.Category;
-            var scope = CardRules.ResolveTargetScope(skill, rankDef);
+            var scope = rankDef.HasCardKind ? rankDef.TargetScope : skill.TargetScope;
             card = new CardState
             {
                 Id = (rootActionId ?? "gen") + ":cast:s" + slot + ":" + seq,

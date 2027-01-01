@@ -267,23 +267,17 @@ namespace FightingAllstar.Core.Combat
                     return observed.Value <= condition.Threshold;
                 case EffectConditionKind.TargetHealthAtMost: return HealthRatioBp(subject) <= condition.Threshold;
                 case EffectConditionKind.CounterAtLeast:
-                {
-                    var owner = context.EffectOwner ?? source;
-                    observed = CharacterPassiveRuntime.Counter(owner,
+                    observed = CharacterPassiveRuntime.Counter(context.EffectOwner ?? source,
                         FirstValue(condition.StringValue, condition.Tag, condition.RecipeId));
-                    return observed >= condition.ResolveThreshold(owner?.Level ?? 1);
-                }
+                    return observed >= condition.Threshold;
                 case EffectConditionKind.ResourceEnteredAtLeast:
                 case EffectConditionKind.ResourceExitedBelow:
-                {
                     observed = context.ResourceValue;
                     if (context.EventFact?.Kind != PassiveEventKind.ResourceChanged ||
                         !string.IsNullOrEmpty(condition.StringValue) && condition.StringValue != context.ResourceKey) return false;
-                    var threshold = condition.ResolveThreshold((context.EffectOwner ?? source)?.Level ?? 1);
                     return condition.Kind == EffectConditionKind.ResourceEnteredAtLeast
-                        ? TurnLedger.CrossedAtLeast(context.PreviousResourceValue, context.ResourceValue, threshold)
-                        : TurnLedger.CrossedBelow(context.PreviousResourceValue, context.ResourceValue, threshold);
-                }
+                        ? TurnLedger.CrossedAtLeast(context.PreviousResourceValue, context.ResourceValue, condition.Threshold)
+                        : TurnLedger.CrossedBelow(context.PreviousResourceValue, context.ResourceValue, condition.Threshold);
                 case EffectConditionKind.RemovedLayersAtLeast:
                     observed = context.RemovedStatus?.RemovedLayers ?? 0;
                     return context.RemovedStatus != null && (string.IsNullOrEmpty(condition.RecipeId) ||

@@ -58,12 +58,12 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 throw new ArgumentException("Choose a different destination from R1 to R3.", nameof(destinationRanks));
 
             if (skill.Ranks == null) skill.Ranks = new List<SkillRankDefinition>();
+            var targetScope = CardRules.ResolveTargetScope(skill);
             // Prepare every copy before replacing anything, including when copying to all ranks.
             var copies = destinationRanks.Distinct().Select(r =>
             {
                 var copy = source.Clone();
                 copy.Rank = r;
-                var targetScope = CardRules.ResolveTargetScope(skill, copy);
                 copy.TargetScope = targetScope;
                 CardRules.ApplySharedDamageSettings(copy.Effect, targetScope, skill.DamageAnimation);
                 return copy;

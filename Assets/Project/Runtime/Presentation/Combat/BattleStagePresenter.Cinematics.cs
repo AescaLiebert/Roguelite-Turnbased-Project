@@ -63,53 +63,6 @@ namespace FightingAllstar.Presentation.Combat
             TriggerIfPresent(view, "Idle");
         }
 
-        /// <summary>
-        /// Restores a defeated fighter to their original formation slot with a one-shot golden wing VFX burst
-        /// (no looping status aura) before Draft mode and SUB deployment.
-        /// </summary>
-        public IEnumerator ReviveAtOriginalPosition(string id, string vfxKey)
-        {
-            yield return RecoverAttacker();
-            if (string.IsNullOrEmpty(id) || !TryView(id, out var view)) yield break;
-
-            if (_defeatByFighter.TryGetValue(id, out var defeatRoutine))
-            {
-                if (defeatRoutine != null) StopCoroutine(defeatRoutine);
-                _defeatByFighter.Remove(id);
-            }
-            _lethalReactionHandled.Remove(id);
-            _lethalDeadTransforms.Remove(view);
-            _reactionPoses.Remove(view);
-
-            var targetScale = _scales.TryGetValue(id, out var savedScale) ? savedScale : Vector3.one;
-            var targetPose = new Pose(view.position, view.rotation);
-            view.gameObject.SetActive(true);
-            foreach (var collider in view.GetComponentsInChildren<Collider>(includeInactive: true))
-                collider.enabled = true;
-            view.SetPositionAndRotation(targetPose.position, targetPose.rotation);
-            view.localScale = targetScale;
-            RememberPose(id);
-            TriggerIfPresent(view, "Idle");
-
-            // Play the one-shot golden wing revive VFX aura (no looping animation for state).
-            var effectKind = ActorVisualEffectRules.ResolveReviveEffect(vfxKey);
-            ActorEffects(id)?.Play(effectKind);
-            PlayCue(SfxCue.PassiveTriggered);
-            Pulse(id, new Color(1f, 0.84f, 0.16f));
-
-            yield return Tween(0.85f, t =>
-            {
-                var rise = Mathf.Sin(t * Mathf.PI) * 0.16f;
-                var scalePulse = 1f + 0.06f * Mathf.Sin(t * Mathf.PI);
-                view.position = targetPose.position + Vector3.up * rise;
-                view.localScale = targetScale * scalePulse;
-            });
-
-            view.SetPositionAndRotation(targetPose.position, targetPose.rotation);
-            view.localScale = targetScale;
-            TriggerIfPresent(view, "Idle");
-        }
-
         private static float FighterRadius(Transform view)
         {
             return TryGetFighterBounds(view, out var bounds)

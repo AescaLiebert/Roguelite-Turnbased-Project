@@ -94,7 +94,6 @@ namespace FightingAllstar.Core.Content
         public PassiveCommandKind Kind;
         public string CounterKey;
         public int CounterCap = int.MaxValue;
-        public LevelScaledInt CounterCapByLevel;
         public PassiveValueSource ValueSource;
         public string ValueBinding;
         public PassiveEffectBindingField EffectBinding;
@@ -106,16 +105,9 @@ namespace FightingAllstar.Core.Content
         public string SkillId;
         public string VariantId;
         public bool VariantUnlocked;
-
-        public int ResolveCounterCap(int level) =>
-            CounterCapByLevel != null && CounterCapByLevel.IsConfigured
-                ? CounterCapByLevel.Evaluate(level)
-                : CounterCap;
-
         public PassiveCommandDefinition Clone()
         {
             var copy = (PassiveCommandDefinition)MemberwiseClone();
-            copy.CounterCapByLevel = CounterCapByLevel?.Clone();
             copy.Effect = Effect?.Clone();
             copy.DamageProfile = DamageProfile?.Clone();
             return copy;
@@ -467,18 +459,9 @@ namespace FightingAllstar.Core.Content
             if (command.Kind == PassiveCommandKind.ExecuteEffect && command.Effect?.Kind == CardEffectOperationKind.TransferStats)
                 foreach (var error in EffectRecipeValidator.ValidateStatTransfer(command.Effect.StatTransfer))
                     errors.Add(rule.Id + ": " + error);
-            if (command.Kind == PassiveCommandKind.ExecuteEffect && command.Effect?.Kind == CardEffectOperationKind.GrantRevive)
-            {
-                if (command.Effect.Revive == null) errors.Add(rule.Id + ": GrantRevive requires a revive recipe.");
-                else foreach (var error in command.Effect.Revive.Validate()) errors.Add(rule.Id + ": " + error);
-            }
             if (command.Kind == PassiveCommandKind.IncrementCounter || command.Kind == PassiveCommandKind.SetCounter)
             {
-                var invalidCap = command.CounterCap <= 0 && command.CounterCapByLevel == null;
-                var invalidScaled = command.CounterCapByLevel != null &&
-                    (command.CounterCapByLevel.MinLevel < 1 || command.CounterCapByLevel.MaxLevel < command.CounterCapByLevel.MinLevel ||
-                     command.CounterCapByLevel.MinValue < 1 || command.CounterCapByLevel.MaxValue < 1);
-                if (string.IsNullOrWhiteSpace(command.CounterKey) || invalidCap || invalidScaled)
+                if (string.IsNullOrWhiteSpace(command.CounterKey) || command.CounterCap <= 0)
                     errors.Add(rule.Id + ": invalid counter key/cap.");
                 else counters.Add(command.CounterKey);
             }

@@ -288,7 +288,7 @@ namespace FightingAllstar.Core.Studio
         private static string Condition(StudioDocument d, EffectConditionDefinition c, string seed)
         {
             var node = new StudioConditionNode { Id = Unique(d, seed), Logic = c.Logic, Kind = c.Kind, Subject = c.Subject,
-                Negate = c.Negate, Threshold = c.Threshold, ThresholdByLevel = c.ThresholdByLevel?.Clone(), RecipeId = c.RecipeId, Tag = c.Tag, StringValue = c.StringValue,
+                Negate = c.Negate, Threshold = c.Threshold, RecipeId = c.RecipeId, Tag = c.Tag, StringValue = c.StringValue,
                 RosterFilter = c.RosterFilter?.Clone(), InitialRoster = c.InitialRoster };
             d.Conditions.Add(node);
             foreach (var child in c.Children) node.Children.Add(Condition(d, child, seed + ".child"));

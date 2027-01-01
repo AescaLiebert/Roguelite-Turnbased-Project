@@ -30,7 +30,7 @@ namespace FightingAllstar.Core.Combat
             var fighter = new FighterState { Level = level, ConstellationTier = tier };
             ApplyOverrides(effect, skill.ValueOverrides, fighter, rank);
             if (variant != null) ApplyOverrides(effect, variant.Overrides, fighter, rank);
-            CardRules.ApplySharedDamageSettings(effect, CardRules.ResolveTargetScope(skill, data), skill.DamageAnimation);
+            CardRules.ApplySharedDamageSettings(effect, CardRules.ResolveTargetScope(skill), skill.DamageAnimation);
             return effect;
         }
 
@@ -87,15 +87,14 @@ namespace FightingAllstar.Core.Combat
             effect = data.Effect.Clone();
             ApplyOverrides(effect, skill.ValueOverrides, fighter, card.Rank);
             if (variant != null) ApplyOverrides(effect, variant.Overrides, fighter, card.Rank);
-            var resolvedTarget = CardRules.ResolveTargetScope(skill, data);
-            CardRules.ApplySharedDamageSettings(effect, resolvedTarget, skill.DamageAnimation);
+            CardRules.ApplySharedDamageSettings(effect, CardRules.ResolveTargetScope(skill), skill.DamageAnimation);
             card.VariantId = variant?.Id;
             CardRules.RefreshCardKind(card, fighter.Definition);
             if (variant != null)
             {
                 card.EffectCategory = data.HasCardKind ? data.Category : skill.Category;
                 card.Category = card.EffectCategory;
-                card.TargetScope = resolvedTarget;
+                card.TargetScope = CardRules.ResolveTargetScope(skill);
             }
             return true;
         }

@@ -106,9 +106,9 @@ namespace GenerateOfficialLate
             DamageOverTimeDealtBp = dotDealt * 100
         };
 
-        private static CharacterStatGrowth SsrGrowth() => CharacterStatGrowth.ForRarity("rarity.ssr");
-        private static CharacterStatGrowth SrGrowth() => CharacterStatGrowth.ForRarity("rarity.sr");
-        private static CharacterStatGrowth RGrowth() => CharacterStatGrowth.ForRarity("rarity.r");
+        private static CharacterStatGrowth SsrGrowth() => new() { AttackBp = 2135, DefenseBp = 2135, HealthBp = 2135, CombatClassBp = 0 };
+        private static CharacterStatGrowth SrGrowth() => new() { AttackBp = 2635, DefenseBp = 2635, HealthBp = 2635, CombatClassBp = 0 };
+        private static CharacterStatGrowth RGrowth() => new() { AttackBp = 2735, DefenseBp = 2735, HealthBp = 2735, CombatClassBp = 0 };
 
         private static PassiveGate Gate(PassivePresence presence, BattleModeMask modes = BattleModeMask.All) =>
             new() { MinimumTier = 0, MaximumTier = 5, Modes = modes, Presence = presence };

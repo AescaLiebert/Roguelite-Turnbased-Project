@@ -339,7 +339,6 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                     Rank = i + 1,
                     HasCardKind = true,
                     Category = ConvertSkillType(rank.skillType),
-                    HasTargetOverride = effect.Target != skill.TargetScope,
                     TargetScope = effect.Target,
                     Effect = effect,
                     Description = CardDescriptionText.Format(rank.description, effect, rank.Wording),

@@ -27,7 +27,6 @@ namespace FightingAllstar.Core.Studio
         public EffectConditionKind Kind;
         public ConditionSubject Subject;
         public int Threshold;
-        public LevelScaledInt ThresholdByLevel;
         public string ThresholdParameterId;
         public string StringValue;
         public string RecipeId;

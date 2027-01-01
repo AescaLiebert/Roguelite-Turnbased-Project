@@ -67,9 +67,7 @@ namespace FightingAllstar.EditorTools.VFX
                 BuildModelStatusVfx.TexAnimeFlameFlipbookPath,
                 BuildModelStatusVfx.TexAnimeFlameCorePath,
                 BuildModelStatusVfx.TexFlameGroundRingPath,
-                BuildModelStatusVfx.TexFlameEmberPath,
-                BuildModelStatusVfx.TexReviveWingsPath,
-                BuildModelStatusVfx.TexRevivePillarPath
+                BuildModelStatusVfx.TexFlameEmberPath
             })
             {
                 var imp = AssetImporter.GetAtPath(texPath) as TextureImporter;
@@ -84,8 +82,7 @@ namespace FightingAllstar.EditorTools.VFX
                 ActorVisualEffectKind.ResistanceUp,
                 ActorVisualEffectKind.CardDisable,
                 ActorVisualEffectKind.Ignite,
-                ActorVisualEffectKind.EvilFlame,
-                ActorVisualEffectKind.ReviveWings
+                ActorVisualEffectKind.EvilFlame
             })
             {
                 var preset = catalog.FindPreset(kind);
@@ -105,7 +102,6 @@ namespace FightingAllstar.EditorTools.VFX
             Check(catalog.FindPreset(ActorVisualEffectKind.AdditionalDamageImmunity).enableModelGlow, "AdditionalDamageImmunity enables soft purple model glow");
             Check(catalog.FindPreset(ActorVisualEffectKind.ResistanceUp).isOneShotTrigger, "ResistanceUp is One-Shot Trigger (no loop)");
             Check(catalog.FindPreset(ActorVisualEffectKind.CardDisable).isOneShotTrigger, "CardDisable is One-Shot Trigger (no loop)");
-            Check(catalog.FindPreset(ActorVisualEffectKind.ReviveWings).isOneShotTrigger, "ReviveWings is One-Shot Trigger (no loop)");
             Check(catalog.FindPreset(ActorVisualEffectKind.Ignite).vfxAsset == catalog.FindPreset(ActorVisualEffectKind.EvilFlame).vfxAsset,
                 "Ignite and EvilFlame share the same GPU-instanced VFX Graph asset with palette overrides");
         }
@@ -183,9 +179,8 @@ namespace FightingAllstar.EditorTools.VFX
                 // One-shot triggers via Play()
                 ave.Play(ActorVisualEffectKind.ResistanceUp);
                 ave.Play(ActorVisualEffectKind.CardDisable);
-                ave.Play(ActorVisualEffectKind.ReviveWings);
-                Check(ave.ActiveTriggeredModelStatusCount == 3,
-                    "ResistanceUp, CardDisable & ReviveWings trigger via Play() as one-shot triggers");
+                Check(ave.ActiveTriggeredModelStatusCount == 2,
+                    "ResistanceUp & CardDisable trigger via Play() as one-shot triggers");
                 Check(ave.ActiveModelStatusCount == 5,
                     "One-shot triggers do NOT inflate persistent ActiveModelStatusCount");
 

@@ -155,12 +155,10 @@ namespace FightingAllstar.Presentation.Content
                     throw new InvalidOperationException(character.DefinitionId + " Skill " + slot + " has invalid rank data at rank " + (i + 1) + ".");
                 var effect = BuildRuntimeEffect(rank.runtimeEffect,
                     character.DefinitionId + " Skill " + slot + " rank " + (i + 1));
-                var rankTarget = Target(effect);
                 skill.Ranks.Add(new SkillRankDefinition
                 {
                     Rank = i + 1,
-                    HasCardKind = true, Category = Category(rank.skillType),
-                    HasTargetOverride = rankTarget != skill.TargetScope, TargetScope = rankTarget,
+                    HasCardKind = true, Category = Category(rank.skillType), TargetScope = Target(effect),
                     Effect = effect,
                     Description = CardDescriptionText.Format(rank.description, effect, rank.Wording),
                     Wording = rank.Wording?.Clone(),

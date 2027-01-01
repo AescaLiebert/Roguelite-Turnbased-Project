@@ -110,15 +110,6 @@ namespace FightingAllstar.Core.Content
                     errors.AddRange(EffectRecipeValidator.ValidateStatTransfer(op.StatTransfer).ConvertAll(error => path + ": " + error));
                 else if (EffectRecipeValidator.IsStatTransferConfigured(op.StatTransfer))
                     errors.Add(path + ": a stat-transfer recipe requires the TransferStats action.");
-                if (op.Kind == EffectKind.GrantRevive)
-                {
-                    if (op.ReviveRecipe == null) errors.Add(path + ": GrantRevive requires a revive recipe.");
-                    else errors.AddRange(op.ReviveRecipe.Validate().ConvertAll(error => path + ": " + error));
-                    if (op.StatusApplyChanceBp < 0 || op.StatusApplyChanceBp > 10000)
-                        errors.Add(path + ": invalid revive proc chance.");
-                }
-                else if (op.ReviveRecipe != null && op.ReviveRecipe.IsConfigured)
-                    errors.Add(path + ": a revive recipe requires the GrantRevive action.");
             }
             void Effect(EffectDefinition effect, string path)
             {

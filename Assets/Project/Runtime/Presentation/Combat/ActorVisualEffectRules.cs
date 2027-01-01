@@ -12,7 +12,7 @@ namespace FightingAllstar.Presentation.Combat
         CardDisable, ExtortBuff, ExtortDebuff, Explosion, Rejuvenation, ExplosionDetonation,
         Freeze, FrostBite, GlacialWaltz, GuhuaSword, Raincutter,
         BasicStatIncrease, BasicStatDecrease, DamageModifyIncrease, DamageModifyDecrease,
-        DebuffImmunity, Evade, ResistanceUp, AdditionalDamageImmunity, EvilFlame, ReviveWings
+        DebuffImmunity, Evade, ResistanceUp, AdditionalDamageImmunity, EvilFlame
     }
 
     /// <summary>Presentation-only mapping. Uses recipe semantics, including bundles and potency.</summary>
@@ -72,16 +72,7 @@ namespace FightingAllstar.Presentation.Combat
 
         public static bool IsTriggeredModelStatusVfx(ActorVisualEffectKind kind) =>
             kind == ActorVisualEffectKind.ResistanceUp ||
-            kind == ActorVisualEffectKind.CardDisable ||
-            kind == ActorVisualEffectKind.ReviveWings;
-
-        public static ActorVisualEffectKind ResolveReviveEffect(string vfxKey)
-        {
-            if (string.IsNullOrWhiteSpace(vfxKey) ||
-                string.Equals(vfxKey, ReviveEffectRecipe.DefaultGoldenWingsVfxKey, StringComparison.OrdinalIgnoreCase))
-                return ActorVisualEffectKind.ReviveWings;
-            return ActorVisualEffectKind.ReviveWings;
-        }
+            kind == ActorVisualEffectKind.CardDisable;
 
         public static bool IsModelStatusVfx(ActorVisualEffectKind kind) =>
             IsPersistentModelStatusVfx(kind) || IsTriggeredModelStatusVfx(kind);

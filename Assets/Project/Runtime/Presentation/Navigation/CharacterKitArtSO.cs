@@ -27,7 +27,7 @@ namespace FightingAllstar.Presentation.Navigation
             var skill = owner?.Definition?.Skills?.FirstOrDefault(s => s.Id == card?.SkillId);
             var rank = skill?.Ranks?.FirstOrDefault(r => r.Rank == card?.Rank);
             var category = rank?.HasCardKind == true ? rank.Category : skill != null ? CardRules.ResolveCategory(skill) : CardRules.GetEffectCategory(card);
-            var target = skill != null ? CardRules.ResolveTargetScope(skill, rank) : card?.TargetScope ?? EffectTargetScope.SelectedEnemy;
+            var target = skill != null ? CardRules.ResolveTargetScope(skill) : card?.TargetScope ?? EffectTargetScope.SelectedEnemy;
             return category switch
             {
                 CardCategory.Buff => skillBuff,

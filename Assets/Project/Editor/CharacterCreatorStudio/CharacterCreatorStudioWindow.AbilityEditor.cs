@@ -84,22 +84,10 @@ namespace FightingAllstar.EditorTools.CharacterCreatorStudio
                 ToggleControl(settings, "Override category for " + scope, rank.HasCardKind, v => rank.HasCardKind = v, true);
                 if (rank.HasCardKind)
                     EnumControl(settings, "Category · " + scope, rank.Category, v => rank.Category = (CardCategory)v, true);
-                ToggleControl(settings, "Override target for " + scope, rank.HasTargetOverride, v => {
-                    rank.HasTargetOverride = v;
-                    if (!v) rank.TargetScope = skill.TargetScope;
-                    else if (rank.Effect != null && rank.Effect.Kind != EffectKind.Damage) rank.TargetScope = rank.Effect.Target;
-                    CardRules.ApplySharedSkillSettings(skill);
-                }, true);
-                if (rank.HasTargetOverride)
-                    EnumControl(settings, "Target · " + scope, rank.TargetScope, v => {
-                        rank.TargetScope = (EffectTargetScope)v;
-                        if (rank.Effect != null && rank.Effect.Kind != EffectKind.Damage) rank.Effect.Target = rank.TargetScope;
-                        CardRules.ApplySharedSkillSettings(skill);
-                    }, true);
-                Body(settings, "Damage choreography is shared by every rank. A rank may override its card category and target.", "studio-subtle");
+                Body(settings, "Target and damage choreography are shared by every rank. A rank may override its card category.", "studio-subtle");
             }
             var sharedAnimation = ultimate ? RootUltimateDamageAnimation(character, tier) : RootSkillDamageAnimation(skill);
-            var sharedTarget = ultimate ? RootUltimateTarget(character, tier) : CardRules.ResolveTargetScope(skill, rank);
+            var sharedTarget = ultimate ? RootUltimateTarget(character, tier) : CardRules.ResolveTargetScope(skill);
             _kitAbilityRootTarget = sharedTarget;
             if (ultimate ? character.UltimateTiers.Any(t => AbilityOperations(t?.Effect).Any(e => e.Kind == EffectKind.Damage)) :
                 skill.Ranks.Any(r => AbilityOperations(r?.Effect).Any(e => e.Kind == EffectKind.Damage)))

@@ -513,8 +513,7 @@ namespace FightingAllstar.Presentation.Combat
         private bool ShouldPresentPassiveActivation(BattleEvent item)
         {
             if (item == null || item.EffectOrigin == EffectOrigin.SkillGrantedStatus ||
-                item.Message == "BeforeDefeat" || item.Message == "DamageCapReached" ||
-                !string.IsNullOrEmpty(item.PassiveCounterKey)) return false;
+                item.Message == "BeforeDefeat" || item.Message == "DamageCapReached") return false;
             var actionId = string.IsNullOrEmpty(item.RootActionId) ? item.CardId : item.RootActionId;
             if (string.IsNullOrEmpty(actionId)) return true;
             return _passiveActivationActionsPresented.Add(actionId);
@@ -857,12 +856,6 @@ namespace FightingAllstar.Presentation.Combat
                     _stage.RememberPose(item.SourceId);
                     FloatText(item.SourceId, "SUB ENTER", "status");
                     StartCoroutine(_stage.EnterFromSky(item.SourceId));
-                    break;
-                case BattleEventKind.FighterRevived:
-                    RefreshWorldViews();
-                    UpdateDisplayedHud(item.SourceId, item);
-                    FloatText(item.SourceId, "REVIVE", "passive");
-                    StartCoroutine(_stage.ReviveAtOriginalPosition(item.SourceId, item.Message));
                     break;
             }
         }
@@ -1257,14 +1250,6 @@ namespace FightingAllstar.Presentation.Combat
                     FloatText(item.SourceId, "SUB ENTER", "status");
                     yield return new WaitForSecondsRealtime(.2f);
                     yield break;
-                case BattleEventKind.FighterRevived:
-                    BattlePlaybackState.Apply(_displayState, item);
-                    RefreshWorldViews();
-                    UpdateDisplayedHud(item.SourceId, item);
-                    FloatText(item.SourceId, "REVIVE", "passive");
-                    yield return _stage.ReviveAtOriginalPosition(item.SourceId, item.Message);
-                    yield return new WaitForSecondsRealtime(.15f);
-                    yield break;
                 case BattleEventKind.ActionFizzled:
                     BattlePlaybackState.Apply(_displayState, item);
                     AdvanceExecution(item);
@@ -1452,7 +1437,6 @@ namespace FightingAllstar.Presentation.Combat
             }
             hud.SetStatuses(shownStatuses);
             hud.SetElementStatuses(fighter.ElementStatuses.Instances, fighter.ElementStatuses.ReactionStatuses);
-            hud.SetPassiveIndicators(fighter);
 
             ShowPowerGauge(hud, fighter);
         }

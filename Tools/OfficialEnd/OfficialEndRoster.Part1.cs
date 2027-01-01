@@ -1204,19 +1204,11 @@ namespace GenerateOfficialEnd
                 new[] { "trait.women", "trait.soul-calibur" },
                 Stats(3870, 575, 270, 5400, 40, 15, 10, 60, 185, 15, 15, rec: 100, ls: 10),
                 SsrGrowth(),
-                "เมื่อเริ่มเกมตนเองได้รับบัพ \"วิบัตเทพระบำ\" (บัพเทา)\n- วิบัตเทพระบำ: เมื่อตนเองทำดาเมจหรือรับดาเมจได้ครบตามขีดจำกัด (5,000 ที่ Lv.1 -> 100,000 ที่ Lv.90) จะลบบัพนี้ออกเเละได้รับ \"ดาบเกอิชา\"\n- ดาบเกอิชา: การโจมตีครั้งต่อไปจะเพิ่มความสามารถด้านพลังโจมตี 30% ทำดาเมจจริง (เพิ่มดาเมจที่ทำได้ 30% ไม่สนโล่เเละพลังป้องกันเเละอัตราลดดาเมจศัตรู) ดีบัพห้ามศัตรูเคาเตอร์หรือไล่โจมตี 1 เทิร์นเเละลบบัพนี้ ได้รับ \"วิบัตเทพระบำ\"\n[Soul Calibur : เพิ่มพลังชีวิตตนเอง 10% เเละป้องกันคริติคอล 10% เมื่อโจมตีจะเพิ่มพลังโจมตี 12%]",
-                "At Battle Start, gains <color=#38BDF8><b>Calamity Dance</b></color> (Grey Buff).\n- <color=#38BDF8><b>Calamity Dance</b></color>: Upon dealing or taking cumulative damage up to the level-scaled cap (<color=#FBBF24><b>5,000</b></color> at Lv.1 -> <color=#FBBF24><b>100,000</b></color> at Lv.90), removes itself and grants <color=#38BDF8><b>Geisha Blade</b></color>.\n- <color=#38BDF8><b>Geisha Blade</b></color>: Increases Attack-related stats by <color=#FBBF24><b>30%</b></color>. Next attack deals True Damage (<color=#FBBF24><b>+30%</b></color> damage, ignoring Shield, Defense, Resistance, and damage reduction), inflicts <color=#38BDF8><b>Disable Counter & Follow-Up</b></color> for <color=#FBBF24><b>1 turn</b></color>, then removes itself and re-applies <color=#38BDF8><b>Calamity Dance</b></color>.\n[Soul Calibur] Increases Max HP by <color=#FBBF24><b>10%</b></color>, Crit Defense by <color=#FBBF24><b>10%</b></color>, and Attack by <color=#FBBF24><b>12%</b></color> when attacking.",
+                "เมื่อเริ่มเกมตนเองได้รับบัพ \"วิบัตเทพระบำ\" (บัพเทา)\n- วิบัตเทพระบำ: เมื่อตนเองทำดาเมจหรือรับดาเมจได้มากกว่า 100,000 จะลบบัพนี้ออกเเละได้รับ \"ดาบเกอิชา\"\n- ดาบเกอิชา: การโจมตีครั้งต่อไปจะเพิ่มความสามารถด้านพลังโจมตี 30% ทำดาเมจจริง (เพิ่มดาเมจที่ทำได้ 30% ไม่สนโล่เเละพลังป้องกันเเละอัตราลดดาเมจศัตรู) ดีบัพห้ามศัตรูเคาเตอร์หรือไล่โจมตี 1 เทิร์นเเละลบบัพนี้ ได้รับ \"วิบัตเทพระบำ\"\n[Soul Calibur : เพิ่มพลังชีวิตตนเอง 10% เเละป้องกันคริติคอล 10% เมื่อโจมตีจะเพิ่มพลังโจมตี 12%]",
+                "At Battle Start, gains <color=#38BDF8><b>Calamity Dance</b></color> (Grey Buff).\n- <color=#38BDF8><b>Calamity Dance</b></color>: Upon dealing or taking <color=#FBBF24><b>100,000</b></color> cumulative damage, removes itself and grants <color=#38BDF8><b>Geisha Blade</b></color>.\n- <color=#38BDF8><b>Geisha Blade</b></color>: Increases Attack-related stats by <color=#FBBF24><b>30%</b></color>. Next attack deals True Damage (<color=#FBBF24><b>+30%</b></color> damage, ignoring Shield, Defense, Resistance, and damage reduction), inflicts <color=#38BDF8><b>Disable Counter & Follow-Up</b></color> for <color=#FBBF24><b>1 turn</b></color>, then removes itself and re-applies <color=#38BDF8><b>Calamity Dance</b></color>.\n[Soul Calibur] Increases Max HP by <color=#FBBF24><b>10%</b></color>, Crit Defense by <color=#FBBF24><b>10%</b></color>, and Attack by <color=#FBBF24><b>12%</b></color> when attacking.",
                 "[Holy Relic : เมื่อโจมตีด้วยดาบเกอิชาจะทำดาเมจเพิ่มเติมจาก Max HP ตนเอง 20%]");
 
             AddSoulCaliburTrait(c);
-
-            static LevelScaledInt CalamityCapByLevel() => new()
-            {
-                MinLevel = 1,
-                MaxLevel = CharacterProgression.MaxLevel,
-                MinValue = 5000,
-                MaxValue = 100000
-            };
 
             static StatusRecipeDefinition CalamityDanceRecipe() => new()
             {
@@ -1226,16 +1218,7 @@ namespace GenerateOfficialEnd
                 Color = StatusColor.Grey,
                 Behavior = StatusBehavior.Stat,
                 Stacking = StatusStackingPolicy.ReplaceAlways,
-                DurationClock = StatusDurationClock.Permanent,
-                HudPresentation = new StatusHudPresentationDefinition
-                {
-                    Zone = PassiveHudZone.UpperSlider,
-                    ColorHex = "#E11D48",
-                    CounterKey = "setsuka.calamity-damage",
-                    MaxValue = 100000,
-                    MaxValueByLevel = CalamityCapByLevel(),
-                    ShowAmountLabel = false
-                }
+                DurationClock = StatusDurationClock.Permanent
             };
 
             static StatusRecipeDefinition GeishaBladeRecipe() => new()
@@ -1293,8 +1276,7 @@ namespace GenerateOfficialEnd
                         CounterKey = "setsuka.calamity-damage",
                         ValueSource = PassiveValueSource.EventDamage,
                         Amount = 1,
-                        CounterCap = 100000,
-                        CounterCapByLevel = CalamityCapByLevel()
+                        CounterCap = 100000
                     }
                 }
             });
@@ -1320,8 +1302,7 @@ namespace GenerateOfficialEnd
                         CounterKey = "setsuka.calamity-damage",
                         ValueSource = PassiveValueSource.EventDamage,
                         Amount = 1,
-                        CounterCap = 100000,
-                        CounterCapByLevel = CalamityCapByLevel()
+                        CounterCap = 100000
                     }
                 }
             });
@@ -1341,13 +1322,12 @@ namespace GenerateOfficialEnd
                         Kind = EffectConditionKind.ResourceEnteredAtLeast,
                         Subject = ConditionSubject.Owner,
                         StringValue = "setsuka.calamity-damage",
-                        Threshold = 100000,
-                        ThresholdByLevel = CalamityCapByLevel()
+                        Threshold = 100000
                     }
                 },
                 Commands =
                 {
-                    new PassiveCommandDefinition { Kind = PassiveCommandKind.SetCounter, CounterKey = "setsuka.calamity-damage", Amount = 0, CounterCap = 100000, CounterCapByLevel = CalamityCapByLevel() },
+                    new PassiveCommandDefinition { Kind = PassiveCommandKind.SetCounter, CounterKey = "setsuka.calamity-damage", Amount = 0, CounterCap = 100000 },
                     ExecOp(new CardEffectOperationDefinition
                     {
                         Id = "setsuka.remove-calamity",
